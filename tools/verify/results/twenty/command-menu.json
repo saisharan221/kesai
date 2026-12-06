@@ -329,8 +329,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-06T22:16:47.416Z",
-  "kitHash": "kh1:sha256:af834b95389a39cb1bf71b5491212863a5254a881d623f4875f965add8a2773e",
+  "checkedAt": "2026-12-06T22:21:44.243Z",
+  "kitHash": "kh1:sha256:06dbc5461d7857c3ccacf4b800469a1dc431d170d8a1db070b715b9f3d424e38",
   "renders": [
     {
       "state": "default",
@@ -747,9 +747,9 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3422/demo/?part=twenty/command-menu",
-      "checkedAt": "2026-12-06T22:16:47.416Z",
-      "kitHash": "kh1:sha256:af834b95389a39cb1bf71b5491212863a5254a881d623f4875f965add8a2773e",
+      "url": "http://localhost:3421/demo/?part=twenty/command-menu",
+      "checkedAt": "2026-12-06T22:21:44.243Z",
+      "kitHash": "kh1:sha256:06dbc5461d7857c3ccacf4b800469a1dc431d170d8a1db070b715b9f3d424e38",
       "behaviour": {
         "passed": 9,
         "total": 11,
@@ -802,8 +802,8 @@
               "runs": [
                 "see-deleted"
               ],
-              "urlBefore": "http://localhost:3422/demo/?part=twenty/command-menu",
-              "urlAfter": "http://localhost:3422/demo/?part=twenty/command-menu",
+              "urlBefore": "http://localhost:3421/demo/?part=twenty/command-menu",
+              "urlAfter": "http://localhost:3421/demo/?part=twenty/command-menu",
               "pageChanged": true
             },
             "kind": "keyboard"

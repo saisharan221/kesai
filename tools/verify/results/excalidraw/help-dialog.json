@@ -191,8 +191,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-06T22:20:31.735Z",
-  "kitHash": "kh1:sha256:02c5df37f2a5c488fbb224812736abc84d9774066d9ee24405f94aa776ac6518",
+  "checkedAt": "2026-12-06T22:22:41.663Z",
+  "kitHash": "kh1:sha256:35f210770e5169c287351b8bbad0cd586ca3f7bbb9d22b8fa23e26b57e64315c",
   "renders": [
     {
       "state": "default",
@@ -297,15 +297,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-06T22:20:31.754Z"
+    "checkedAt": "2026-12-06T22:22:41.686Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3422/demo/?part=excalidraw/help-dialog",
-      "checkedAt": "2026-12-06T22:20:31.735Z",
-      "kitHash": "kh1:sha256:02c5df37f2a5c488fbb224812736abc84d9774066d9ee24405f94aa776ac6518",
+      "url": "http://localhost:3421/demo/?part=excalidraw/help-dialog",
+      "checkedAt": "2026-12-06T22:22:41.663Z",
+      "kitHash": "kh1:sha256:35f210770e5169c287351b8bbad0cd586ca3f7bbb9d22b8fa23e26b57e64315c",
       "behaviour": {
         "passed": 11,
         "total": 11,
@@ -579,7 +579,7 @@
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/excalidraw/site.json",
-      "checkedAt": "2026-12-06T22:20:31.754Z",
+      "checkedAt": "2026-12-06T22:22:41.686Z",
       "behaviour": {
         "passed": 8,
         "total": 11,
