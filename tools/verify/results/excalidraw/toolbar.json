@@ -3,7 +3,7 @@
     {
       "against": "original",
       "url": "http://localhost:3030/",
-      "checkedAt": "2026-12-06T21:56:41.029Z",
+      "checkedAt": "2026-12-06T22:27:23.669Z",
       "behaviour": {
         "passed": 6,
         "total": 8,
@@ -183,7 +183,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-06T21:56:47.215Z"
+        "checkedAt": "2026-12-06T22:27:30.701Z"
       }
     }
   ]

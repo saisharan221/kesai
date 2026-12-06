@@ -10,7 +10,7 @@ import { screenReaderSchema } from "@cc/core/sites";
 import { chromium } from "playwright";
 import { suiteFor } from "./checks.ts";
 import { loadPart, VERIFY_DIR } from "./data.ts";
-import { formatRun } from "./format.ts";
+import { formatRun, pairTranscripts } from "./format.ts";
 import { recordedOriginal, verificationFile } from "./results.ts";
 import type { Run } from "./run.ts";
 import {
@@ -79,7 +79,42 @@ describe("the capture's transcript of the original", () => {
       checks: suiteFor([{ check: "Escape closes the dialog", pass: true }]),
     };
     expect(flowOf(dialog, empty)?.flow).toBe("open-tab-escape");
+    expect(flowOf(loadPart("excalidraw", "toolbar"), empty)).toEqual({
+      flow: "tab-arrow-tab",
+      keys: ["Tab", "ArrowRight", "ArrowRight", "Tab"],
+    });
     expect(flowOf({ ...menu, checks: [] }, empty)).toBeNull();
+  });
+
+  test("a toolbar's transcripts line up on the arrival at the first tool", () => {
+    // Excalidraw's page has a menu button before the toolbar; a kit's page may not.
+    const original = capturedTranscript({ site: "excalidraw", part: "toolbar" })?.steps ?? [];
+    expect(original.map((s) => s.key)).toEqual([
+      "Tab",
+      "Tab",
+      "Tab",
+      "ArrowRight",
+      "ArrowRight",
+      "Tab",
+    ]);
+    const kit = [
+      { key: "Tab", spoken: ["checkbox, Lock"] },
+      { key: "Tab", spoken: ["radio, Selection"] },
+      { key: "ArrowRight", spoken: ["radio, Rectangle"] },
+      { key: "ArrowRight", spoken: ["radio, Diamond"] },
+      { key: "Tab", spoken: ["button, More tools"] },
+    ];
+    const rows = pairTranscripts(original, kit) ?? [];
+    expect(rows.map((r) => r.key)).toEqual(original.map((s) => s.key));
+    // The original's first Tab has no kit step beside it; every later row has both.
+    expect(rows.map((r) => r.kit?.[0])).toEqual([undefined, ...kit.map((s) => s.spoken[0])]);
+    expect(rows.map((r) => r.original)).toEqual(original.map((s) => s.spoken));
+    // The second arrow: the original says nothing, the kit names the next tool.
+    expect(rows[4]).toEqual({ key: "ArrowRight", original: [], kit: ["radio, Diamond"] });
+    // Different keys after the Tabs: not the same flow, so nothing is paired.
+    expect(
+      pairTranscripts(original, [...kit.slice(0, 3), { key: "Escape", spoken: [] }]),
+    ).toBeNull();
   });
 
   test("an original run gets the capture's transcript unless it recorded its own", () => {
@@ -170,15 +205,19 @@ describe("the recorder on the fixtures", () => {
   );
 
   test.skipIf(!BROWSER)(
-    "a standing part is not opened: every key is pressed as written from the page start",
+    "a standing part is not opened: Tab is pressed until focus is on a tool, then the keys as written",
     async () => {
-      const said = await heard(fixture("toolbar.html"), ["Tab", "Tab", "ArrowRight", "Tab"]);
-      expect(said.map((s) => s.spoken[0])).toEqual([
-        "button, Menu",
-        "radio, Selection, checked, key shortcuts V 1, position 2, set size 5",
-        "radio, Rectangle, checked, key shortcuts R 2, position 3, set size 5",
-        "button, Library",
+      // One leading Tab in the flow; this page needs two to get to the tools.
+      const said = await heard(fixture("toolbar.html"), ["Tab", "ArrowRight", "Tab"]);
+      expect(said.map((s) => [s.key, s.spoken[0]])).toEqual([
+        ["Tab", "button, Menu"],
+        ["Tab", "radio, Selection, checked, key shortcuts V 1, position 2, set size 5"],
+        ["ArrowRight", "radio, Rectangle, checked, key shortcuts R 2, position 3, set size 5"],
+        ["Tab", "button, Library"],
       ]);
+      // The hook on a row around each tool: focus on the control inside counts as on the tool.
+      const rows = await heard(`${fixture("toolbar.html")}?hook=row`, ["Tab", "ArrowRight"]);
+      expect(rows.map((s) => s.key)).toEqual(["Tab", "Tab", "ArrowRight"]);
     },
     120_000,
   );

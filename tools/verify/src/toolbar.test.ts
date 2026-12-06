@@ -66,9 +66,9 @@ describe("toolbar checks", () => {
     expect(spec).toContain('async "number-key-selects"(page, a)');
   });
 
-  const failed = async (flags: string) => {
+  const failed = async (flags: string, query = "") => {
     const r = await run(toolbar, {
-      url: flags ? `${TOOLBAR}?broken=${flags}` : TOOLBAR,
+      url: `${TOOLBAR}?${query}${flags ? `&broken=${flags}` : ""}`,
       adapter: KIT_ADAPTER,
       against: "kit",
       visual: false,
@@ -82,6 +82,19 @@ describe("toolbar checks", () => {
     "an accessible toolbar passes every check",
     async () => {
       expect(await failed("")).toEqual({});
+    },
+    120_000,
+  );
+
+  test.skipIf(!BROWSER)(
+    "the hook on a row around each tool: the tool is the control inside it",
+    async () => {
+      expect(await failed("", "hook=row")).toEqual({});
+      expect(Object.keys(await failed("arrows,group,shortcuts", "hook=row"))).toEqual([
+        "arrow-moves",
+        "group-named",
+        "shortcuts-exposed",
+      ]);
     },
     120_000,
   );

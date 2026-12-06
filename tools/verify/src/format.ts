@@ -37,24 +37,63 @@ export function formatTranscript(part: PartData, r: Run): string {
   ].join("\n");
 }
 
+type Spoken = { key: string; spoken: string[] };
+
+/** Leading Tab presses: how a standing part's flow gets to its first tool on that page. */
+const leadTabs = (steps: Spoken[]) => {
+  let n = 0;
+  while (steps[n]?.key === "Tab") n++;
+  return n;
+};
+
+/**
+ * The two transcripts, row by row, when they are the same flow: the same keys after the leading
+ * Tabs. Those are lined up on the last one (the arrival on the first tool), since the two pages
+ * need different numbers of them. Null: not the same flow.
+ */
+export function pairTranscripts(
+  original: Spoken[],
+  kit: Spoken[],
+): { key: string; original?: string[]; kit?: string[] }[] | null {
+  const lo = leadTabs(original);
+  const lk = leadTabs(kit);
+  const ro = original.slice(lo);
+  const rk = kit.slice(lk);
+  if (ro.length !== rk.length || !ro.every((s, i) => s.key === rk[i]?.key)) return null;
+  const lead = Math.max(lo, lk);
+  const side = (steps: Spoken[], own: number, i: number) => steps[i - (lead - own)]?.spoken;
+  return [
+    ...Array.from({ length: lead }, (_, i) => ({
+      key: "Tab",
+      ...(side(original, lo, i) ? { original: side(original, lo, i) } : {}),
+      ...(side(kit, lk, i) ? { kit: side(kit, lk, i) } : {}),
+    })),
+    ...ro.map((s, i) => ({ key: s.key, original: s.spoken, kit: rk[i]?.spoken ?? [] })),
+  ];
+}
+
 /**
  * The transcript, key by key. A kit's run shows the original's line above its own when the
- * capture recorded the same keys.
+ * capture recorded the same flow.
  */
 function transcriptLines(part: PartData, r: Run): string[] {
   const steps = r.screenReader?.steps ?? [];
   const captured = r.against === "kit" ? capturedTranscript(part)?.steps : undefined;
-  const paired =
-    captured?.length === steps.length && captured.every((o, i) => o.key === steps[i]?.key);
-  const said = (spoken: string[] | undefined) => spoken?.join(" · ") || "(nothing)";
+  const paired = captured ? pairTranscripts(captured, steps) : null;
+  const said = (spoken: string[]) => spoken.join(" · ") || "(nothing)";
   const lines = ["Screen reader"];
-  for (const [i, s] of steps.entries()) {
-    const key = s.key.padEnd(10);
-    if (!paired) lines.push(`  ${key} ${said(s.spoken)}`);
-    else {
-      lines.push(`  ${key} original  ${said(captured?.[i]?.spoken)}`);
-      lines.push(`  ${"".padEnd(10)} kit       ${said(s.spoken)}`);
-    }
+  if (!paired) {
+    for (const s of steps) lines.push(`  ${s.key.padEnd(10)} ${said(s.spoken)}`);
+    return lines;
+  }
+  for (const row of paired) {
+    const sides = [
+      ...(row.original ? [`original  ${said(row.original)}`] : []),
+      ...(row.kit ? [`kit       ${said(row.kit)}`] : []),
+    ];
+    sides.forEach((text, i) => {
+      lines.push(`  ${(i ? "" : row.key).padEnd(10)} ${text}`);
+    });
   }
   return lines;
 }

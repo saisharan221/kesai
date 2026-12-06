@@ -627,9 +627,13 @@ export async function runCheck(
  * its page has no trigger (a standing part).
  *
  * Kit hooks: `data-kesai-part` on the tool group, `data-kesai-item` on every tool, and no
- * `data-kesai-trigger`. The active tool is the item matched by TOOL_ON.
+ * `data-kesai-trigger`. The item hook sits on the tool's control or on the row around it (a
+ * `<label>` wrapping a native radio): the tool is the control, the first match of TOOL_CONTROL.
+ * The active tool is the control matched by TOOL_ON.
  */
 const TOOL_ON = ':checked, [aria-checked="true"], [aria-pressed="true"]';
+const TOOL_CONTROL =
+  'input, button, [role="radio"], [role="button"], [role="checkbox"], [tabindex]';
 
 const pause = (page: Page, ms: number) => page.waitForTimeout(ms);
 
@@ -676,12 +680,15 @@ interface Tool {
 /** Every tool in the part, in DOM order. */
 const toolsOf = (page: Page, a: Adapter): Promise<Tool[]> =>
   page.evaluate(
-    ({ part, item, on }) => {
+    ({ part, item, on, control }) => {
       const root = document.querySelector(part);
       if (!root) return [];
       const text = (s: string | null | undefined) => (s ?? "").trim().replace(/\s+/g, " ");
       const lone = (s: string) => /(?:^|\s)(\d)(?=\s|$)/.exec(s)?.[1] ?? "";
-      return [...root.querySelectorAll<HTMLElement>(item)].map((el) => {
+      return [...root.querySelectorAll<HTMLElement>(item)].map((hooked) => {
+        const el = hooked.matches(control)
+          ? hooked
+          : (hooked.querySelector<HTMLElement>(control) ?? hooked);
         const label = (el as HTMLInputElement).labels?.[0] ?? null;
         const byId = (el.getAttribute("aria-labelledby") ?? "")
           .split(/\s+/)
@@ -695,7 +702,7 @@ const toolsOf = (page: Page, a: Adapter): Promise<Tool[]> =>
           text(el.textContent) ||
           text(el.getAttribute("title"));
         const keys = text(el.getAttribute("aria-keyshortcuts"));
-        const shown = [el.textContent, label?.textContent, el.title, label?.title]
+        const shown = [hooked.textContent, label?.textContent, el.title, hooked.title, label?.title]
           .map(text)
           .join(" ");
         return {
@@ -707,7 +714,7 @@ const toolsOf = (page: Page, a: Adapter): Promise<Tool[]> =>
         };
       });
     },
-    { part: a.part, item: a.item, on: TOOL_ON },
+    { part: a.part, item: a.item, on: TOOL_ON, control: TOOL_CONTROL },
   );
 
 /** A tool by its name, or by its place when it has none. */

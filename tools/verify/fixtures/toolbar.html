@@ -7,17 +7,19 @@
     arrows     Arrow selects, then focus drops group   no group role and no label
     names      the first tool has no name      shortcuts  no aria-keyshortcuts
     ring       no focus indicator
+  ?hook=row puts data-kesai-item on a row around each tool instead of on the tool, the way a kit
+  with a label around each native radio emits it.
 -->
 <html lang="en">
 <head><meta charset="utf-8"><title>Fixture toolbar</title>
 <style>
   body { margin: 0; padding: 24px; font: 14px system-ui, sans-serif; }
   [data-kesai-part] { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #ccc; border-radius: 8px; }
-  [data-kesai-item] { position: relative; width: 36px; height: 36px; border: 0; border-radius: 6px; background: none; }
-  [data-kesai-item][aria-checked="true"] { background: #e0dfff; }
-  [data-kesai-item] kbd { position: absolute; right: 3px; bottom: 2px; font-size: 10px; }
+  [data-kesai-part] button { position: relative; width: 36px; height: 36px; border: 0; border-radius: 6px; background: none; }
+  [data-kesai-part] button[aria-checked="true"] { background: #e0dfff; }
+  [data-kesai-part] kbd { position: absolute; right: 3px; bottom: 2px; font-size: 10px; }
   button:focus-visible { outline: 2px solid #6965db; }
-  .no-ring [data-kesai-item]:focus-visible { outline: none; }
+  .no-ring [data-kesai-part] button:focus-visible { outline: none; }
 </style></head>
 <body>
 <button type="button" id="menu">Menu</button>
@@ -39,6 +41,15 @@
     bar.append(b);
   }
   const tools = [...bar.children];
+  if (new URLSearchParams(location.search).get("hook") === "row") {
+    for (const t of tools) {
+      const row = document.createElement("span");
+      row.dataset.kesaiItem = "";
+      delete t.dataset.kesaiItem;
+      t.replaceWith(row);
+      row.append(t);
+    }
+  }
   if (flags.has("names")) tools[0].removeAttribute("aria-label");
   if (flags.has("group")) { bar.removeAttribute("role"); bar.removeAttribute("aria-label"); }
   if (flags.has("ring")) document.body.classList.add("no-ring");

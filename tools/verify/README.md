@@ -140,7 +140,7 @@ Scores in the JSON are 0–1. The printed result shows them out of 100.
 
 A toolbar is a standing part: it's on the page from the start, and nothing opens it. The suite treats a part as standing when the page has no `data-kesai-trigger`. It then opens nothing, and every check starts from the page start.
 
-The hooks are `data-kesai-part` on the toolbar and `data-kesai-item` on every tool. The active tool is the one that's `:checked`, `aria-checked="true"` or `aria-pressed="true"`. A tool's number key is read from its `aria-keyshortcuts`, or from the digit shown on the tool.
+The hooks are `data-kesai-part` on the toolbar and `data-kesai-item` on every tool. The item hook can sit on the tool's control or on a row around it, such as the `<label>` around a native radio; the tool is the control. The active tool is the one that's `:checked`, `aria-checked="true"` or `aria-pressed="true"`. A tool's number key is read from its `aria-keyshortcuts`, or from the digit shown on the tool.
 
 | id                        | Passes when                                                                             |
 | ------------------------- | --------------------------------------------------------------------------------------- |
@@ -156,7 +156,9 @@ On a standing part, `focus-visible` Tabs from the page start into the part and c
 
 The checks are in `src/toolbar.ts`, which adds them to the suite's registry. A portable spec carries them only when its part records one of them.
 
-Excalidraw's toolbar passes 6 of 8 (`bun run src/original.ts excalidraw/toolbar`, with Excalidraw on :3030). Arrow Right selects the next tool but drops focus out of the tools, and nothing groups the tools. There's no toolbar kit yet, so the tests run the checks on `fixtures/toolbar.html`. A standing part has no visual score yet, because the state recipes open a part from its trigger.
+Excalidraw's toolbar passes 6 of 8 (`bun run src/original.ts excalidraw/toolbar`, with Excalidraw on :3030). Arrow Right selects the next tool but drops focus out of the tools, and nothing groups the tools. The toolbar kit passes all 8. The tests run the checks on `fixtures/toolbar.html`.
+
+A standing part has no visual score yet, because the state recipes open a part from its trigger. A results file needs a kit's visual score, so the toolbar kit's run isn't stored yet.
 
 ## Screen-reader transcript
 
@@ -173,7 +175,9 @@ Screen reader
 
 **The reader.** It's `@guidepup/virtual-screen-reader`, injected into the page under test. It's the copy `tools/sites` installs, started and read the way the capture does it (`tools/sites/src/screenreader.ts`). It reads the accessibility tree and follows focus and live regions. It isn't VoiceOver or NVDA, so quote it as "a virtual screen reader announces".
 
-**The keys.** The flow is the capture's own (`screenReader` in `tools/sites/content/<site>/evidence/<part>.json`). Without one, the keys come from the part's checks: open, arrows, Enter and Escape for a menu; open, Tab and Escape for a dialog. The flow starts where the capture's did, at the page start with focus on nothing. Only a part with no shortcut starts on its trigger, where Enter opens it.
+**The keys.** The flow is the capture's own (`screenReader` in `tools/sites/content/<site>/evidence/<part>.json`). Without one, the keys come from the part's checks: open, arrows, Enter and Escape for a menu; open, Tab and Escape for a dialog; Tab, arrows and Tab for a toolbar. The flow starts where the capture's did, at the page start with focus on nothing. Only a part with no shortcut starts on its trigger, where Enter opens it.
+
+**A standing part.** A toolbar's flow begins with the Tab presses that take focus to its first tool. How many that takes depends on what the page has before the toolbar, so Tab is pressed until focus is on a tool, and the rest of the keys are pressed as written. The printout lines the two transcripts up on that arrival.
 
 **One added rule.** The virtual reader speaks when focus moves. It says nothing when a key moves `aria-activedescendant` on the element that keeps focus, which is how a combobox tells a real screen reader which option is active. So when a key changes that attribute and focus stays put, the option it now points at is read with the same reader, and the step is marked `via: "aria-activedescendant"`. A part that moves its highlight without the attribute stays silent, as it does for a real screen reader.
 

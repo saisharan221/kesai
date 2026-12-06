@@ -150,25 +150,41 @@ export function flowOf(
   if (has("escape-closes")) {
     return { flow: "open-tab-escape", keys: ["open", "Tab", "Tab", "Shift+Tab", "Escape"] };
   }
+  if (has("arrow-moves") && has("one-tab-stop")) {
+    return { flow: "tab-arrow-tab", keys: ["Tab", "ArrowRight", "ArrowRight", "Tab"] };
+  }
   return null;
 }
 
 /** Keys the capture gave longer to settle: they run or close the part. */
 const SLOW = new Set(["Enter", "Escape"]);
+/** The most Tab presses a standing part's flow spends getting to its first tool. */
+const LEAD_MAX = 20;
+
+/** Is focus on one of the part's items, or on the control inside one? */
+const onItem = (page: Page, a: Adapter): Promise<boolean> =>
+  page.evaluate((item) => !!document.activeElement?.closest(item), a.item);
 
 /**
  * Press each key and record what was announced after it. `keys` are labels: the first one opens
  * the part (pressed as the part's own open key), and so does every later key with the same label;
- * the rest are pressed as written ("ArrowDown", "Shift+Tab"). A standing part (a toolbar) is not
- * opened, so every key is pressed as written.
+ * the rest are pressed as written ("ArrowDown", "Shift+Tab").
  *
  * The flow starts where the capture's did: at the page start, with focus on nothing. Only a part
  * with no shortcut is opened from its trigger, since Enter has to land on something.
+ *
+ * A standing part (a toolbar) is not opened. Its flow begins with the Tab presses that take focus
+ * to its first tool, and how many that takes depends on what the page has before the part. So
+ * the leading Tabs are pressed until focus is on a tool, however many the capture's page needed,
+ * and the rest of the keys are pressed as written.
  */
 export async function transcribe(page: Page, a: Adapter, keys: string[]): Promise<SpokenStep[]> {
   let openLabel: string | undefined;
   let openKey = "";
-  if (!(await standing(page, a))) {
+  let lead = 0;
+  if (await standing(page, a)) {
+    while (a.item && keys[lead] === "Tab") lead++;
+  } else {
     const trigger = page.locator(a.trigger).first();
     await trigger.waitFor({ state: "visible", timeout: 30_000 });
     await ensureClosed(page, a);
@@ -180,7 +196,7 @@ export async function transcribe(page: Page, a: Adapter, keys: string[]): Promis
   await startScreenReader(page);
   await page.waitForTimeout(600);
   const steps: SpokenStep[] = [];
-  for (const key of keys) {
+  const press = async (key: string) => {
     const opens = key === openLabel;
     await markFocus(page);
     await page.keyboard.press(opens ? openKey : key);
@@ -200,7 +216,11 @@ export async function transcribe(page: Page, a: Adapter, keys: string[]): Promis
       spoken: heard?.spoken ?? [],
       ...(heard?.viaActiveDescendant ? { via: "aria-activedescendant" as const } : {}),
     });
+  };
+  if (lead) {
+    while (steps.length < LEAD_MAX && !(await onItem(page, a))) await press("Tab");
   }
+  for (const key of keys.slice(lead)) await press(key);
   return steps;
 }
 
