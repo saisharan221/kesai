@@ -91,7 +91,7 @@ export const partSchema = z
     selector: selector.optional(),
     /** Selector on the phone layout, if the part is visible there. */
     phoneSelector: selector.optional(),
-    /** Pixels added around the measured element. */
+    /** CSS px added on every side of the measured element; `box` and `boxPhone` include it. */
     pad: z.number().int().min(0).max(40).default(4),
     box: partBoxSchema.optional(),
     boxPhone: partBoxSchema.optional(),

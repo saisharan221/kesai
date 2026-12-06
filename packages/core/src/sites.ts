@@ -66,7 +66,11 @@ export type PartStatus = (typeof PART_STATUSES)[number];
 export const SCREEN_VARIANTS = ["light", "dark", "phone"] as const;
 export type ScreenVariant = (typeof SCREEN_VARIANTS)[number];
 
-/** A box in relative coordinates (0–1) of the screenshot it sits on. */
+/**
+ * A box in relative coordinates (0–1) of the screenshot it sits on. A captured box already
+ * includes the part's `pad` (default 4 px on every side, clamped to the viewport): compare it
+ * with the element's own size only after taking the pad off.
+ */
 export interface PartBox {
   x: number;
   y: number;
@@ -867,7 +871,11 @@ export const partA11ySchema = z
     /** The ARIA role the part exposes (computed), e.g. `combobox`, `grid`, `tablist`. */
     role: z.string().trim().min(2).max(40),
     keyboard: z.array(keyboardCheckSchema).max(12).default([]),
-    /** axe-core run scoped to the part: how many rules were violated, which, and when. */
+    /**
+     * axe-core run scoped to the part: how many rules were violated, which, and when. The capture
+     * runs it once, on the open part in the light desktop variant; it does not cover phone or
+     * dark (tools/verify runs axe per state and variant on the kit and the original).
+     */
     axe: z
       .object({
         violations: z.number().int().min(0).max(500),

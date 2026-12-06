@@ -452,7 +452,9 @@ const run = (against: "kit" | "original", restores: boolean) => ({
         : { id: "escape-restores-focus", pass: false, note: "Focus goes to body" },
     ],
   },
-  ...(against === "kit" ? { visual: { score: 0.9, perState: [] } } : {}),
+  ...(against === "kit"
+    ? { visual: { score: 0.9, perState: [], size: { score: 1, perState: [] } } }
+    : {}),
   against,
   checkedAt: "2026-12-06T10:00:00.000Z",
 });
@@ -541,6 +543,10 @@ describe("teardowns gate", () => {
         };
       });
     expect(failuresOf(sized(0.96))).toEqual([]);
+    const unsized = withKit((p) => {
+      (p.verification as Record<string, unknown>).visual = { score: 0.9, perState: [] };
+    });
+    expect(failuresOf(unsized)).toEqual(["verification"]);
     expect(failuresOf(sized(0.92))).toEqual(["verification"]);
   });
 

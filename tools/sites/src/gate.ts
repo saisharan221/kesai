@@ -151,7 +151,9 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
         fail("verification", "the verification measured a different version of the kit: rerun it");
       }
       const size = v.visual?.size;
-      if (size && size.score < KIT_SIZE_MIN) {
+      if (!size) {
+        fail("verification", "the verification has no size score (visual.size): rerun it");
+      } else if (size.score < KIT_SIZE_MIN) {
         fail(
           "verification",
           `the kit's size matches the original at ${size.score.toFixed(2)} (needs ${KIT_SIZE_MIN})`,
