@@ -7,10 +7,10 @@
 // template literals, no `${`. Bump AUDIT_VERSION whenever the output shape changes; checks.ts
 // reads the same shape (AuditReport).
 
-export const AUDIT_VERSION = "kesai-audit/7";
+export const AUDIT_VERSION = "kesai-audit/8";
 
 const SOURCE = String.raw`(() => {
-  const VERSION = "kesai-audit/7";
+  const VERSION = "kesai-audit/8";
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
   const pageW = Math.max(root.scrollWidth, W), pageH = Math.max(root.scrollHeight, H);
@@ -376,8 +376,11 @@ const SOURCE = String.raw`(() => {
     const r = rects.get(el), s = st(el);
     const inline = el.tagName === "A" && s.display === "inline" && clip(el.parentElement && el.parentElement.innerText, 400).length > clip(el.innerText, 400).length + 10;
     if (inline || ((el.type === "checkbox" || el.type === "radio") && el.closest("label"))) continue;
-    if (r.width < 24 || r.height < 24) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); }
-    else if (r.width < 44 || r.height < 44) under44++;
+    // WCAG 2.2 target size (minimum): an undersized target passes when its 24px circle clears every other target.
+    const cxy = (q) => [q.left + q.width / 2, q.top + q.height / 2];
+    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(rects.get(o))[0] - x, cxy(rects.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); } }
+    // The 44px touch size is for controls; links and chips in running content follow the 24px rule.
+    else if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) under44++;
   }
 
   // Copy ----------------------------------------------------------------------------------------
@@ -425,6 +428,8 @@ const SOURCE = String.raw`(() => {
 
   // First viewport: does the main job show up before decoration? ---------------------------------
   const foldBtns = btns.filter(inFold);
+  // Anchor-to-action: a first-viewport "#section" link and the buttons in the section it jumps to.
+  const anchors = visible.filter((a) => a.matches("a[href^='#']") && inFold(a) && a.getAttribute("href").length > 1).slice(0, 6).map((a) => { const tg = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); return [clip(a.innerText, 40), tg ? Array.from(tg.querySelectorAll("button,a,[role=button]")).slice(0, 6).map((b) => clip(b.innerText || b.getAttribute("aria-label"), 40)).join(" | ") : ""]; });
   const filled = foldBtns.filter((b) => { const c = rgba(st(b).backgroundColor); return c && c.a > 0.5 && !!(family(c) || lum(c) < 0.06 || lum(c) > 0.9); });
   let summaryH = 0, gradFold = 0;
   for (const g of grids) if (g.fold && g.kind !== "card") { const r = rects.get(g.el); summaryH = Math.max(summaryH, Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)); }
@@ -902,6 +907,68 @@ const SOURCE = String.raw`(() => {
   }
   const brokenImages = Array.from(document.images).filter((im) => im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 0).length;
 
+  // Readability (v8): line length, label columns, repeated text, contradicted empty states, media fill, crammed side panels.
+  let measOver = 0, measMax = 0, nMeas = 0, gapRows = 0, gapWide = 0, gapMax = 0, emptyLies = 0, bands = 0, blurFill = 0, crammed = 0;
+  const measEx = [], gapEx = [], repEx = [], emptyEx = [], mediaEx = [], panelEx = [], reps = new Map(), panelSet = new Set();
+  // Measure in ch, as CSS does: the widest line over the width of "0" in the element's font.
+  const measureCh = (el, s) => { const rg = document.createRange(); rg.selectNodeContents(el); let w = 0; const tops = new Set(); for (const q of rg.getClientRects()) if (q.width > 2) { tops.add(Math.round(q.top)); w = Math.max(w, q.width); } cx.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily; const ch = cx.measureText("0").width; return tops.size >= 2 && ch ? Math.round(w / ch) : 0; };
+  const COMPARE = /\b(vs\.?|versus|before|after|compared|was|now)\b|→|\d+\s*(of|\/)\s*\d+\D+\d+\s*(of|\/)\s*\d+/i;
+  const EMPTY = /^(no\s+(\w+\s+){0,3}(yet|found|results?|matches?|items?|data|parts?)|nothing\s+(here|yet|to show|found)|0\s+(results|items|matches)|none\s+yet)\b/i;
+  for (const el of visible) {
+    const t = directText(el); if (!t) continue;
+    if (t.length >= 120 && nMeas < 300 && !el.closest("pre,code,table,[role=grid]")) { nMeas++; const cpl = measureCh(el, st(el)); measMax = Math.max(measMax, cpl); if (cpl > 75) { measOver++; ex(measEx, cpl + "ch " + desc(el)); } }
+    if (t.length >= 24 && words(t).length >= 4 && !COMPARE.test(t) && !el.closest("nav,header,footer,table,[role=grid],[role=navigation],button,a,option,select,code,pre,[aria-hidden=true]")) { const k = t.toLowerCase(), prev = reps.get(k); if (!prev) reps.set(k, [el]); else if (!prev.some((q) => q.contains(el) || el.contains(q))) prev.push(el); }
+    if (t.length <= 80 && EMPTY.test(t)) {
+      const box = el.closest("section,article,[role=region],[role=tabpanel],dialog,aside") || (el.parentElement && el.parentElement.parentElement);
+      const rows = box ? Array.from(box.querySelectorAll("tbody tr,li,[role=row],[role=listitem],[role=option]")).filter((q) => rects.has(q) && !q.contains(el) && clip(q.innerText, 4)).length : 0;
+      if (rows) { emptyLies++; ex(emptyEx, desc(el) + " beside " + rows + " items"); }
+    }
+    if (/blur\(/.test(st(el).filter) && st(el).backgroundImage !== "none" && rects.get(el).width >= 80) { blurFill++; ex(mediaEx, "blurred backdrop " + desc(el)); }
+  }
+  const repeated = Array.from(reps.entries()).filter((e) => e[1].length >= 2);
+  for (const [k, els] of repeated) ex(repEx, els.length + "x " + JSON.stringify(k.slice(0, 50)));
+  // Label columns: rows of label + value whose columns line up (2+ rows), with a wide gap between.
+  const gapCands = [], gapCols = new Map();
+  for (const row of visible) {
+    const kids = Array.from(row.children).filter((c) => rects.has(c));
+    if (kids.length !== 2 || !(row.tagName === "TR" || /flex|grid/.test(st(row).display))) continue;
+    const a = kids[0], b = kids[1], ra = rects.get(a), rb = rects.get(b), lt = clip(a.innerText, 40);
+    if (!lt || lt.length > 32 || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.querySelector("input,select,textarea,button,[role=switch]")) continue;
+    const rg = document.createRange(); rg.selectNodeContents(a);
+    const key = Math.round(ra.left) + ":" + Math.round(rb.left);
+    gapCands.push({ gap: Math.round(rb.left - rg.getBoundingClientRect().right), w: rects.get(row).width, lt, key }); bump(gapCols, key);
+  }
+  for (const g of gapCands) {
+    if (gapCols.get(g.key) < 2) continue;
+    gapRows++; gapMax = Math.max(gapMax, g.gap);
+    if (g.gap >= 80 && g.gap > 0.12 * g.w) { gapWide++; ex(gapEx, g.gap + "px after " + JSON.stringify(g.lt)); }
+  }
+  for (const m of Array.from(document.querySelectorAll("img,video")).slice(0, 300)) {
+    const r = m.getBoundingClientRect(); if (r.width < 80 || r.height < 60) continue;
+    const s = st(m), nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight, bl = /blur\(([\d.]+)px/.exec(s.filter);
+    if (nw && nh && /contain|scale-down/.test(s.objectFit) && Math.abs(nw / nh - r.width / r.height) / (r.width / r.height) > 0.06) { bands++; ex(mediaEx, "letterboxed " + desc(m)); }
+    if (bl && px(bl[1]) >= 6) { blurFill++; ex(mediaEx, "blurred " + desc(m)); }
+  }
+  if (W >= 1000) for (const p of visible) {
+    const r = rects.get(p), par = p.parentElement;
+    if (r.width < 200 || r.width > 360 || r.height < 300 || p.closest("nav,[role=navigation]")) continue;
+    if (!(p.matches("aside,[role=complementary]") || (par && rects.has(par) && rects.get(par).width >= 2.2 * r.width && /flex|grid/.test(st(par).display)))) continue;
+    if (Array.from(panelSet).some((q) => q.contains(p))) continue;
+    let facts = 0; for (const el of p.getElementsByTagName("*")) if (rects.has(el) && directText(el) && !el.closest("a,button,nav,[role=navigation],option,label")) facts++;
+    if (facts >= 14) { panelSet.add(p); crammed++; ex(panelEx, facts + " facts in " + Math.round(r.width) + "px " + desc(p)); }
+  }
+
+  // Disclosures whose summary doesn't state the conclusion; command pills that wrap or can't be copied.
+  let discN = 0, discVague = 0, cmdN = 0, cmdWrap = 0, cmdNoCopy = 0; const discEx = [], cmdEx = [];
+  for (const sm of visible.filter((el) => el.tagName === "SUMMARY")) { discN++; const t = clip(sm.innerText, 60); if (/^(details?|more|show (more|all|details)|see more|advanced|expand|info|more info|read more|other)$/i.test(t.replace(/[▸▾›»]/g, "").trim())) { discVague++; ex(discEx, t); } }
+  for (const el of visible.filter((q) => q.matches("code,pre,kbd,samp,[class*=mono]") && /^\s*(\$\s*)?(npx|bunx|npm|pnpm|yarn|bun|curl|git|brew|pip|uv|cargo|go)\s+\S/.test(q.innerText || "")).slice(0, 40)) {
+    if (el.parentElement && el.parentElement.closest("code,pre,kbd,samp,[class*=mono]") && el.parentElement.closest("code,pre,kbd,samp,[class*=mono]") !== el) continue;
+    cmdN++; const rg = document.createRange(); rg.selectNodeContents(el); const tops = new Set(Array.from(rg.getClientRects()).filter((q) => q.width > 2).map((q) => Math.round(q.top)));
+    if (tops.size >= 2 && !/\n/.test((el.innerText || "").trim())) { cmdWrap++; ex(cmdEx, "wraps: " + desc(el)); }
+    let box = el; for (let i = 0; i < 2 && box.parentElement && box.parentElement.getBoundingClientRect().height <= rects.get(el).height + 80; i++) box = box.parentElement;
+    if (!Array.from(box.querySelectorAll("button,[role=button]")).some((b) => /copy/i.test((b.innerText || "") + (b.getAttribute("aria-label") || "") + (b.getAttribute("title") || "")))) { cmdNoCopy++; ex(cmdEx, "no copy: " + desc(el)); }
+  }
+
   const h1 = document.querySelector("h1");
   const h1Share = h1 && rects.has(h1) ? per(rects.get(h1).height, H) : 0;
   const pillText = pillEl ? clip(pillEl.innerText, 40) : null;
@@ -927,7 +994,7 @@ const SOURCE = String.raw`(() => {
     contrast: { checked, fails, greyOnTint, worst: worst.slice(0, 4) },
     targets: { n: interactive.length, under24, under44, examples: targetEx },
     focus: { tested, none: noRing, fv, examples: focusEx },
-    fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
+    fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), anchors, filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
     style: { warmNeutralBg: warmNeutral, bigImages, lucide: svgs.filter((g) => /lucide/.test(cls(g))).length, svgIcons: svgs.length, landingTemplate: landing, dashboardTemplate: dashboard },
     layout: { overflowX: root.scrollWidth > W + 1, overflowXBy: Math.max(0, root.scrollWidth - W), overflowXExamples: overXEx, overflowText, overflowTextExamples: overTextEx, flushCards, brokenImages, brokenImageExamples: brokenEx, distorted, distortedExamples: distortEx, cropped, croppedExamples: cropEx, crushed, crushedExamples: crushedEx },
     overlap: { sampled, text: occl.size, textExamples: occlEx, floatingBars: floatingBars.size, boxes: collisions, boxExamples: collEx, seams, seamExamples: seamEx },
@@ -938,6 +1005,9 @@ const SOURCE = String.raw`(() => {
     resources: { failed: failedRes.length, examples: resEx },
     headings: { skipped, rhythm, stragglers },
     polish: { justified, cramped, bounce, wideTrack, halos, blobShapes },
+    read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: gapEx }, repeats: { n: repeated.length, examples: repEx },
+      emptyClaims: { n: emptyLies, examples: emptyEx }, media: { bands, blur: blurFill, examples: mediaEx }, panels: { crammed, examples: panelEx },
+      disclosure: { n: discN, vague: discVague, examples: discEx }, commands: { n: cmdN, wraps: cmdWrap, noCopy: cmdNoCopy, examples: cmdEx } },
   });
 })()`;
 
