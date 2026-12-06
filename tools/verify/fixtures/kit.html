@@ -5,6 +5,7 @@
   (no aria-activedescendant) and Escape drops focus to the body.
   ?bad=<flags> breaks one more thing each, for checks that must not pass on a broken kit:
     ring   no outline on focus; rows carry a resting card shadow instead
+    hiddenring  the focus outline is drawn on controls at opacity 0 (a visually hidden radio)
     tab    Tab from the search field skips the Close button
     enter  Enter only closes the menu: no kesai:run, nothing outside changes
 -->
@@ -47,6 +48,12 @@
     document.head.insertAdjacentHTML(
       "beforeend",
       "<style>button:focus-visible, #list > div:focus-visible { outline: none; } #list > div:not(.head) { box-shadow: 0 1px 2px rgba(0,0,0,.2); }</style>",
+    );
+  }
+  if (bad.has("hiddenring")) {
+    document.head.insertAdjacentHTML(
+      "beforeend",
+      "<style>[data-kesai-part] button, [data-kesai-part] input { opacity: 0; } [data-kesai-part] :focus-visible { outline: 2px solid #6965db; }</style>",
     );
   }
   const ROWS = ["Create Company", "Export View", "See deleted Companies", "Import Companies", "Hide Deleted", "Go to People", "Go to Opportunities", "Go to Tasks", "Go to Notes", "Go to Settings"];

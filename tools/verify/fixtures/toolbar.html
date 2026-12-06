@@ -7,6 +7,7 @@
     arrows     Arrow selects, then focus drops group   no group role and no label
     names      the first tool has no name      shortcuts  no aria-keyshortcuts
     ring       no focus indicator
+    hiddenring the focus ring is drawn on tools at opacity 0, as Excalidraw's hidden radios
 -->
 <html lang="en">
 <head><meta charset="utf-8"><title>Fixture toolbar</title>
@@ -18,6 +19,7 @@
   [data-kesai-item] kbd { position: absolute; right: 3px; bottom: 2px; font-size: 10px; }
   button:focus-visible { outline: 2px solid #6965db; }
   .no-ring [data-kesai-item]:focus-visible { outline: none; }
+  .hidden-ring [data-kesai-item] { opacity: 0; }
 </style></head>
 <body>
 <button type="button" id="menu">Menu</button>
@@ -42,6 +44,7 @@
   if (flags.has("names")) tools[0].removeAttribute("aria-label");
   if (flags.has("group")) { bar.removeAttribute("role"); bar.removeAttribute("aria-label"); }
   if (flags.has("ring")) document.body.classList.add("no-ring");
+  if (flags.has("hiddenring")) document.body.classList.add("hidden-ring");
   const select = (i) => {
     tools.forEach((t, n) => {
       t.setAttribute("aria-checked", String(n === i));

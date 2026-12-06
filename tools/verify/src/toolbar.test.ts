@@ -115,6 +115,14 @@ describe("toolbar checks", () => {
   );
 
   test.skipIf(!BROWSER)(
+    "a ring on a tool nobody can see (opacity 0) is not a visible focus indicator",
+    async () => {
+      expect(Object.keys(await failed("hiddenring"))).toEqual(["focus-visible"]);
+    },
+    120_000,
+  );
+
+  test.skipIf(!BROWSER)(
     "dead number keys and a Tab stop per tool fail the three checks about them",
     async () => {
       expect(await failed("keys,roving")).toEqual({

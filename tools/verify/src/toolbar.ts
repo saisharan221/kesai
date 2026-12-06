@@ -122,6 +122,14 @@ const ringOnFocus = (page: Page): Promise<boolean> =>
     const ring = (x: Element | null) => {
       if (!x) return false;
       const cs = getComputedStyle(x);
+      // A ring on an element nobody can see (a radio at opacity 0) is no indicator.
+      let opacity = 1;
+      for (let n: Element | null = x; n; n = n.parentElement) {
+        opacity *= Number.parseFloat(getComputedStyle(n).opacity || "1");
+      }
+      const r = x.getBoundingClientRect();
+      if (opacity <= 0.05 || cs.visibility === "hidden" || r.width < 4 || r.height < 4)
+        return false;
       const outline = cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0;
       return outline || (cs.boxShadow !== "none" && cs.boxShadow !== "");
     };

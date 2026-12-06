@@ -48,6 +48,8 @@ describe("behaviour suite on the fixture", () => {
     };
     // A resting shadow is not a focus ring.
     expect(await failed("ring")).toEqual(["focus-visible"]);
+    // A ring drawn on a control nobody can see (opacity 0) is not visible.
+    expect(await failed("hiddenring")).toEqual(["focus-visible"]);
     // A control Tab can't reach.
     expect(await failed("tab")).toEqual(["tab-reaches-all"]);
     // Enter that only closes the part runs nothing.
