@@ -87,6 +87,20 @@ describe("toolbar checks", () => {
   );
 
   test.skipIf(!BROWSER)(
+    "a tool marked on a <label> around its control is checked through that control",
+    async () => {
+      const r = await run(toolbar, {
+        url: `${TOOLBAR}?wrapped`,
+        adapter: KIT_ADAPTER,
+        against: "kit",
+        visual: false,
+      });
+      expect(r.behaviour.checks.filter((c) => !c.pass).map((c) => c.id)).toEqual([]);
+    },
+    120_000,
+  );
+
+  test.skipIf(!BROWSER)(
     "the broken toolbar fails what Excalidraw fails: the arrow drops focus, no named group",
     async () => {
       expect(await failed("arrows,group")).toEqual({

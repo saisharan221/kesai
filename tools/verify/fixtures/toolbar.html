@@ -8,6 +8,8 @@
     names      the first tool has no name      shortcuts  no aria-keyshortcuts
     ring       no focus indicator
     hiddenring the focus ring is drawn on tools at opacity 0, as Excalidraw's hidden radios
+  ?wrapped wraps each tool in a <label data-kesai-item>, as the Excalidraw kit does: the control
+  inside the item takes focus, is checked and carries the ARIA, and nothing else changes.
 -->
 <html lang="en">
 <head><meta charset="utf-8"><title>Fixture toolbar</title>
@@ -27,6 +29,7 @@
 <button type="button" id="library">Library</button>
 <div id="panel" tabindex="-1">Shape properties</div>
 <script>
+  const wrapped = new URLSearchParams(location.search).has("wrapped");
   const flags = new Set((new URLSearchParams(location.search).get("broken") ?? "").split(",").filter(Boolean));
   const TOOLS = [["Hand", "H", ""], ["Selection", "V 1", "1"], ["Rectangle", "R 2", "2"], ["Diamond", "D 3", "3"], ["Ellipse", "O 4", "4"]];
   const bar = document.querySelector("[data-kesai-part]");
@@ -38,9 +41,16 @@
     b.setAttribute("aria-label", name);
     if (!flags.has("shortcuts")) b.setAttribute("aria-keyshortcuts", keys);
     if (digit) b.innerHTML = `<kbd aria-hidden="true">${digit}</kbd>`;
-    bar.append(b);
+    if (wrapped) {
+      const label = document.createElement("label");
+      label.title = name;
+      label.dataset.kesaiItem = "";
+      delete b.dataset.kesaiItem;
+      label.append(b);
+      bar.append(label);
+    } else bar.append(b);
   }
-  const tools = [...bar.children];
+  const tools = [...bar.querySelectorAll('[role="radio"]')];
   if (flags.has("names")) tools[0].removeAttribute("aria-label");
   if (flags.has("group")) { bar.removeAttribute("role"); bar.removeAttribute("aria-label"); }
   if (flags.has("ring")) document.body.classList.add("no-ring");

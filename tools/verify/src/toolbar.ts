@@ -66,8 +66,14 @@ const toolsOf = (page: Page, a: Adapter): Promise<Tool[]> =>
       if (!root) return [];
       const text = (s: string | null | undefined) => (s ?? "").trim().replace(/\s+/g, " ");
       const lone = (s: string) => /(?:^|\s)(\d)(?=\s|$)/.exec(s)?.[1] ?? "";
-      return [...root.querySelectorAll<HTMLElement>(item)].map((el) => {
-        const label = (el as HTMLInputElement).labels?.[0] ?? null;
+      // The item may wrap its control (a <label> around a visually hidden radio): the control is
+      // what takes focus, is checked and carries the ARIA; the wrapper's title still counts.
+      const CONTROL = 'input, button, [role="radio"], [role="button"], [tabindex]';
+      return [...root.querySelectorAll<HTMLElement>(item)].map((wrap) => {
+        const el = wrap.matches(CONTROL)
+          ? wrap
+          : (wrap.querySelector<HTMLElement>(CONTROL) ?? wrap);
+        const label = (el as HTMLInputElement).labels?.[0] ?? (wrap !== el ? wrap : null);
         const byId = (el.getAttribute("aria-labelledby") ?? "")
           .split(/\s+/)
           .filter(Boolean)
