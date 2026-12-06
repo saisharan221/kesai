@@ -8,10 +8,10 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-04.v3.5";
+export const PLAYBOOK_VERSION = "2026-12-06.v3.6";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 59;
+export const CHECK_COUNT = 67;
 
 export const PATTERNS = [
   "dashboard",
@@ -37,7 +37,10 @@ export const PRINCIPLES = [
   "Point of view first. Before building, write who it is for, the one job, and what this product does that a generic one would not. Without that, the model's trend-leaning default fills the gap.",
   "Real references before pixels. Look at shipped product UI for the same pattern, then decide. Agents design far better after seeing top-tier work than from rules alone.",
   "Every visible value needs a reason: what it does to the person, why this value and not the default, what breaks if it is removed. If nothing breaks, remove it.",
-  "Text earns its place. App UI: labels and data, explanations in tooltips. Website: short, specific copy. Never say the same thing twice.",
+  "Text earns its place. App UI: labels and data, explanations in tooltips. Website: short, specific copy. Each fact once (one comparison is one fact).",
+  "Lead with the flagship; legacy or secondary items go below it or behind a link.",
+  "Readable first: headed sections (heading above content, no wide label column), text ≤ ~65ch, side panels with a few facts.",
+  "Never contradict the data: no empty state beside items, counts match rows, media cropped to its subject.",
   "Composition before polish: width budget, grouping and hierarchy with realistic content, then borders, colour and motion.",
   "Done is not 'renders'. Done is: every state works, it holds up at real size on desktop and phone, the checks pass, and you can name the reason for each visible choice.",
   "Keep what is already good. A conventional screen that serves its task is a valid result; don't make it 'distinctive' by adding flourish.",
@@ -274,7 +277,7 @@ export const TELLS: Tell[] = [
     why: "Redundancy reads as padding and makes the real comparison harder to find.",
     instead: "State each comparison once, next to the value it qualifies.",
     scope: "universal",
-    checks: ["subtitle-stack"],
+    checks: ["subtitle-stack", "repeated-text"],
   },
   {
     id: "orphan-meta",
@@ -622,9 +625,11 @@ export const CONTEXT_RULES = [
 ];
 
 export const SELF_CHECK = [
-  "Any dot or '·' separator? Any thin accent line or coloured left stripe?",
+  "Any dot or '·' separator (use commas or line breaks)? Any thin accent line or coloured left stripe?",
   "Any frame inside a frame? Any card whose only job is to wrap a table?",
-  "Is a value or comparison stated twice? Is there a second subtitle?",
+  "Is a value stated twice (one explicit comparison is one fact)? Is there a second subtitle?",
+  "Flagship first? Any wide label column, line over ~65ch, or crammed side panel?",
+  "Does any message contradict the data? Any image with bands or backdrop slivers?",
   "A segmented control used for views or states? A numbered-circle stepper?",
   "Any squashed area or empty band? Any hard seam between sections?",
   "Red used for something that isn't a real error?",
@@ -635,6 +640,60 @@ export const SELF_CHECK = [
   "Does the first viewport serve the main job, with the primary action visible without scrolling?",
   "Did text shrink anywhere to fit? Did you check every page and state you changed?",
   "At phone width: is anything covered, overlapping or cut off? Does every sideways-scrolling table show that it scrolls?",
+];
+
+/** Small named patterns that recur across screens, each with the check that measures it. */
+export interface ElementPattern {
+  id: string;
+  name: string;
+  use: string;
+  rules: string[];
+  checks: string[];
+}
+
+export const ELEMENT_PATTERNS: ElementPattern[] = [
+  {
+    id: "disclosure",
+    name: "Disclosure (`<details>`)",
+    use: "Secondary detail most readers skip: raw check lists, full logs, long inventories, methodology.",
+    rules: [
+      "The summary states the conclusion (“7 of 9 keyboard checks pass”), never “Details” or “Show more”.",
+      "The flagship fact stays outside; a disclosure never hides the page's main job.",
+      "One level only: no disclosure inside a disclosure.",
+    ],
+    checks: ["disclosure-summary"],
+  },
+  {
+    id: "copy-command",
+    name: "Copy-command pill",
+    use: "Any shell command the reader runs: install, init, verify.",
+    rules: [
+      "One monospace line with a Copy button beside it; it never wraps.",
+      "On phone, truncate in the middle so the start (`npx shadcn add`) and the end (the item) stay visible; Copy always copies the full command.",
+      "Copy confirms in place (“Copied”) for ~1.5s; no toast.",
+    ],
+    checks: ["copy-command"],
+  },
+  {
+    id: "anchor-to-action",
+    name: "Anchor to the action",
+    use: "A step-ordered page (read, install, verify) whose primary action lives in a later step.",
+    rules: [
+      "Keep the steps in order; put one anchor button in the first viewport, labelled with the action (“Install”), that jumps to its section.",
+      "The section it lands on carries the real button; the anchor is not a second copy of it.",
+    ],
+    checks: ["primary-action"],
+  },
+  {
+    id: "comparison-line",
+    name: "Comparison line",
+    use: "Before/after or original/ours values: “Original 7 of 9, kit 9 of 9”.",
+    rules: [
+      "One line, the same unit on both sides, the baseline first.",
+      "It counts as one fact: don't restate either number elsewhere on the page.",
+    ],
+    checks: ["repeated-text"],
+  },
 ];
 
 export interface PatternGuide {
@@ -696,8 +755,9 @@ export const PATTERN_GUIDES: Record<Pattern, PatternGuide> = {
     job: "Understand one object fully and act on it.",
     keep: "The object's name and status at the top, its fields grouped below, actions next to the object.",
     structure: [
-      "Title with the key value (amount, status) in the header; primary action top-right; a clear way back.",
-      "Properties as aligned label/value rows; activity as a true timeline (a connector is right here because order is real).",
+      "Title with the key value (amount, status) in the header; primary action top-right (step-ordered page: an anchor-to-action button instead); a clear way back.",
+      "Properties as headed sections or tight label/value pairs (no wide label column); activity as a true timeline (order is real).",
+      "Detail most readers skip goes in a disclosure whose summary states the conclusion.",
       "Related objects linked, not duplicated.",
     ],
     avoid: ["nested-frames", "subtitle-stack", "said-twice"],
