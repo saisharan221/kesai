@@ -11,6 +11,7 @@ import type {
   PartA11y,
   PartBox,
   PartCrop,
+  PartDeep,
   PartKit,
   PartMatch,
   PartReview,
@@ -175,6 +176,8 @@ export const siteParts = appSchema.table(
     review: jsonb("review").$type<PartReview>(),
     /** The part's quality gate result, written by build-sites; the page reads it as is. */
     gate: jsonb("gate").$type<GateOutcome>(),
+    /** Deep capture: measured values, keyboard recordings (storage keys), screen reader (0009). */
+    deep: jsonb("deep").$type<PartDeep>(),
     /** One plain sentence: what the part is and where it sits (0008). */
     summary: text("summary"),
     /** The installable kit (shadcn registry item) for this part, from tools/kits (0007). */

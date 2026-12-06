@@ -67,7 +67,7 @@ export function imageFiles(dir = DIST_DIR): { key: string; file: string }[] {
   return fs
     .readdirSync(root, { recursive: true })
     .map(String)
-    .filter((rel) => /\.(webp|png)$/.test(rel) && fs.statSync(path.join(root, rel)).isFile())
+    .filter((rel) => /\.(webp|png|webm)$/.test(rel) && fs.statSync(path.join(root, rel)).isFile())
     .map((rel) => ({ key: `sites/${rel.split(path.sep).join("/")}`, file: path.join(root, rel) }))
     .sort((a, b) => a.key.localeCompare(b.key));
 }
@@ -89,6 +89,13 @@ function r2(env: ServerEnv): S3Client {
   });
 }
 
+/** R2 content type by extension: screenshots and crops, plus deep-capture recordings. */
+export function contentType(key: string): string {
+  if (key.endsWith(".png")) return "image/png";
+  if (key.endsWith(".webm")) return "video/webm";
+  return "image/webp";
+}
+
 async function upload(client: S3Client, bucket: string, files: { key: string; file: string }[]) {
   let uploaded = 0;
   const queue = [...files];
@@ -105,7 +112,7 @@ async function upload(client: S3Client, bucket: string, files: { key: string; fi
             Bucket: bucket,
             Key: f.key,
             Body: fs.readFileSync(f.file),
-            ContentType: f.key.endsWith(".png") ? "image/png" : "image/webp",
+            ContentType: contentType(f.key),
             CacheControl: IMMUTABLE,
           }),
         );
@@ -234,6 +241,7 @@ async function writeRows(databaseUrl: string, plan: Plan) {
                 "verification",
                 "legacy",
                 "summary",
+                "deep",
               ].map((c) => [
                 c.replace(/_([a-z])/g, (_, l: string) => l.toUpperCase()),
                 excluded(c),
@@ -266,6 +274,9 @@ async function main() {
       rows.parts.flatMap((p) =>
         (p.states ?? []).flatMap((st) => Object.values(st.crops ?? {}).map((c) => c?.key)),
       ),
+    )
+    .concat(
+      rows.parts.flatMap((p) => (p.deep?.recordings ?? []).flatMap((r) => [r.file, ...r.frames])),
     )
     .concat(rows.sites.map((site) => site.logo?.key))
     .filter((k): k is string => Boolean(k) && !files.some((f) => f.key === k));
