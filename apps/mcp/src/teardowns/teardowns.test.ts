@@ -439,6 +439,34 @@ describe("verify_build", () => {
     expect(res.content[0]?.text).toContain("or the wiring is off");
   });
 
+  test("a check the verifier can't automate is neither a pass nor a failure", () => {
+    const r = readVerifyResult(
+      {
+        behaviour: {
+          passed: 1,
+          total: 2,
+          checks: [
+            { id: "escape-closes", pass: true },
+            {
+              id: "dialog-named",
+              pass: false,
+              note: 'No automated check exists for "dialog-named"',
+            },
+          ],
+        },
+      },
+      null,
+      null,
+    );
+    expect(r.failing).toEqual([]);
+    expect(r.unchecked).toEqual(["dialog-named"]);
+    expect(r.behaviour).toEqual({ passed: 1, total: 1 });
+    expect(r.verdict).toBe("pass");
+    expect(r.fixes[0]).toContain(
+      "Not checked (no automated check in @kesai/verify yet): dialog-named",
+    );
+  });
+
   test("many weak states collapse to one line; the rerun reuses the page that was checked", async () => {
     const { call } = setup();
     const states = ["default", "hover", "focus", "open", "filled"].map((state, i) => ({

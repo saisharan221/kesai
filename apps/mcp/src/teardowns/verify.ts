@@ -60,6 +60,8 @@ export interface VerifyReading {
   behaviour: { passed: number; total: number };
   failing: (VerificationCheck & { fixedByKit?: string; publishedPass?: boolean })[];
   notRun: string[];
+  /** Checks the verifier has no automation for yet: neither passed nor failed. */
+  unchecked: string[];
   visual: {
     yours: number | null;
     published: number | null;
@@ -120,6 +122,7 @@ export function readVerifyResult(
     behaviour: { passed: 0, total: 0 },
     failing: [],
     notRun: [],
+    unchecked: [],
     visual: { yours: null, published: published?.visual?.score ?? null, worseStates: [] },
     fixes: [],
   };
@@ -139,8 +142,13 @@ export function readVerifyResult(
 
   const publishedById = new Map(published?.behaviour.checks.map((c) => [c.id, c]) ?? []);
   const fixByCheck = new Map(kit?.fixes.map((f) => [f.check, f.note]) ?? []);
+  // @kesai/verify reports a check it can't automate as pass:false with this note. That is a gap
+  // in the verifier, not a failure the agent can fix.
+  const isUnchecked = (c: VerificationCheck) =>
+    !c.pass && /^no automated check/i.test(c.note ?? "");
+  const unchecked = checks.filter(isUnchecked).map((c) => c.id);
   const failing = checks
-    .filter((c) => !c.pass)
+    .filter((c) => !c.pass && !isUnchecked(c))
     .map((c) => ({
       ...c,
       ...(fixByCheck.has(c.id) ? { fixedByKit: fixByCheck.get(c.id) } : {}),
@@ -169,6 +177,11 @@ export function readVerifyResult(
         : `${c.id}: ${c.note ?? "failed"}${c.publishedPass ? " (passes in the published kit, so compare your edits with the kit's files)" : ""}.`,
     ),
     ...visualFixes(worseStates),
+    ...(unchecked.length
+      ? [
+          `Not checked (no automated check in @kesai/verify yet): ${unchecked.join(", ")}. Not failures; check them by hand against the dossier's keyboard list.`,
+        ]
+      : []),
     ...(notRun.length
       ? [
           `Not run: ${notRun.join(", ")}. Run the full command without filters so every check reports.`,
@@ -189,10 +202,11 @@ export function readVerifyResult(
     verdict: failing.length || !visualOk || worseStates.length || notRun.length ? "fix" : "pass",
     behaviour: {
       passed: checks.filter((c) => c.pass).length,
-      total: checks.length,
+      total: checks.length - unchecked.length,
     },
     failing,
     notRun,
+    unchecked,
     visual: { yours: yoursScore, published: publishedScore, worseStates },
     fixes,
   };
