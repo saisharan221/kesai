@@ -77,3 +77,11 @@ The builder:
 It again read only `builder-in/` (the spec, catalogue and captures) and `builder-app/`. Outside those, it only listed the Playwright browser cache and wrote a preview log to the scratchpad. D copied the files in unchanged.
 
 In the proof demo, D removed "Collapse sidebar" and the Developer group on phone to match the phone capture, which the spec also notes.
+
+## Demo host edits by D (not the kit)
+
+- 2026-12-06: in `proof/app/demos/twenty-command-menu.tsx` (the host page around the kit, not a
+  kit file), D changed the table's "Created by" text from "Demo seed" to "Kesai seed", the
+  fictional seed's name as shown in the capture screenshot, and hid the demo's theme button and
+  "Last run" line under `?embed`. Both are host chrome and observed text; no Twenty source was
+  involved, and the kit files are unchanged.

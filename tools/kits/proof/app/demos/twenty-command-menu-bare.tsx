@@ -12,13 +12,15 @@ export default function TwentyCommandMenuBare() {
     <div className="flex h-dvh">
       <main className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div className="flex items-center gap-2">
-          <h1 className="text-lg font-semibold">Host app</h1>
+          <h1 className="in-data-kesai-embed:invisible text-lg font-semibold">Host app</h1>
           <button type="button" className="ml-auto rounded-md border px-2 py-1 text-sm">
             Filter
           </button>
           <CommandMenuTrigger open={open} onClick={() => setOpen((o) => !o)} />
         </div>
-        <p className="text-sm text-muted-foreground">Last run: {last || "nothing yet"}</p>
+        <p className="in-data-kesai-embed:hidden text-sm text-muted-foreground">
+          Last run: {last || "nothing yet"}
+        </p>
       </main>
       <CommandMenu
         open={open}

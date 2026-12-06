@@ -468,7 +468,7 @@ export default function TwentyCommandMenuDemo() {
           <button
             type="button"
             onClick={() => setDark((d) => !d)}
-            className="flex h-8 w-full items-center gap-2 rounded-md px-1.5 text-[#666] hover:bg-black/5 dark:text-[#b3b3b3] dark:hover:bg-white/10"
+            className="in-data-kesai-embed:hidden flex h-8 w-full items-center gap-2 rounded-md px-1.5 text-[#666] hover:bg-black/5 dark:text-[#b3b3b3] dark:hover:bg-white/10"
           >
             {dark ? (
               <Sun className="size-4" strokeWidth={1.6} />
@@ -588,7 +588,7 @@ export default function TwentyCommandMenuDemo() {
                   </td>
                   <td className="border-r border-[#ebebeb] px-2 dark:border-[#222]">
                     <span className="flex items-center gap-1.5">
-                      <Zap className="size-3.5 text-[#999]" /> Demo seed
+                      <Zap className="size-3.5 text-[#999]" /> Kesai seed
                     </span>
                   </td>
                   <td className="border-r border-[#ebebeb] px-2 dark:border-[#222]" />
@@ -608,7 +608,9 @@ export default function TwentyCommandMenuDemo() {
               </tr>
             </tbody>
           </table>
-          {lastRun && <p className="px-3 py-2 text-[#999]">Last run: {lastRun}</p>}
+          {lastRun && (
+            <p className="in-data-kesai-embed:hidden px-3 py-2 text-[#999]">Last run: {lastRun}</p>
+          )}
         </div>
       </main>
 

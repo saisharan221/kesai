@@ -28,7 +28,7 @@ export default function ExcalidrawToolbarDemo() {
         )}
       </div>
       {moreOpen && (
-        <p className="mx-auto mt-3 w-fit rounded-lg border px-3 py-2 text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">
+        <p className="in-data-kesai-embed:hidden mx-auto mt-3 w-fit rounded-lg border px-3 py-2 text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">
           More tools opens your own menu here. Excalidraw's dropdown is a separate part.
         </p>
       )}
