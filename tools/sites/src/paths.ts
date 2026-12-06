@@ -30,3 +30,6 @@ export function onlyList(argv: readonly string[]): string[] {
     .map((s) => s.trim())
     .filter(Boolean);
 }
+
+/** Self-hosting kits for open-source products we capture from source (`selfhost/<slug>/`). */
+export const SELFHOST_DIR = path.join(SITES_DIR, "selfhost");
