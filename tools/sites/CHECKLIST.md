@@ -21,6 +21,15 @@ If something is false, don't tick it to get through. Fix it, or leave the part a
 
 - **Self-hosted parts** have a `source`, a `default` state and at least one interactive state
   (`hover`, `focus`, `open`, `filled` or `selected`), plus `a11y` with at least one keyboard check.
+  If axe found violations, `axe.rules` lists each one (`id`, `impact`, `nodes`), one entry per
+  violation.
+- **Self-hosted seed data is fictional**: the site declares
+  `seed: { description, fictional: true }`, and no part's label, notes or state notes name a
+  well-known real brand (`REAL_BRANDS`: Airbnb, Anthropic, Linear, Stripe, Vercel, …).
+- **State images**: every variant listed under a state has its screenshot,
+  `content/<site>/<screen>.<part>.<state>.<variant>.webp` (`default` can use the screen's own),
+  and phone states have a phone box. `check` reports any that are missing, and the build crops
+  each one. Give a state its own `box` when the part changes size in it (an open menu).
 - **Matches**: every listed match has a `grade` and a `diff`, or the part has `noMatch` and no
   graded matches. Delete matches you didn't grade. Don't leave machine suggestions next to reviewed
   ones.
@@ -69,6 +78,19 @@ pass.
 - [ ] Self-hosted: the seed data is synthetic (Twenty's demo seed is fine). Your own workspace
       isn't.
 
+### `seed-fictional`: records are made up, including companies and logos
+
+- [ ] Every company, person, deal, email domain and logo in every captured screenshot is
+      fictional. Twenty's stock dev seed uses real companies (Airbnb, Anthropic, Linear, Stripe,
+      Vercel and more) with their logos. Replace them before capturing. Real names as CRM
+      records look like customer data and use those companies' marks.
+- [ ] Logos and avatars are generated placeholders (initials, abstract marks), not favicons
+      fetched from real domains. Twenty fetches logos from the company's domain, so fictional
+      names need non-resolving domains (e.g. `.example`).
+- [ ] Email domains are `example.com` / `.example`. Phone numbers come from a fictional range.
+- [ ] `seed.description` says what was replaced and how, so the next capture can repeat it.
+- [ ] The text guard only reads labels and notes. You are the check for what is in the pixels.
+
 ### `source-opened`: the link opens on the code that renders it
 
 - [ ] Click `source.url`. It opens at the pinned SHA, not `main`, and the highlighted line is the
@@ -85,6 +107,9 @@ pass.
 - [ ] For each entry in `states`, open the screenshot for every variant listed and find that state.
       Focus has a visible ring, hover shows a change, and open shows the menu.
 - [ ] Nothing is listed that wasn't captured. A state you inferred from the code doesn't count.
+- [ ] Open each state's crop from the build (`dist/sites/<site>/<screen>-<part>-<state>-<variant>-*.webp`).
+      The part is fully inside it in that state: the whole open menu, the focus ring, the error
+      message under the field.
 - [ ] `filled` shows real-looking (synthetic) content. `empty` shows the empty state, not a
       loading flash.
 - [ ] `note` says how you reached the state when it isn't obvious ("type 'ac' in the search").
@@ -97,6 +122,8 @@ pass.
 - [ ] Failures are recorded as `pass: false` with a note. A product's real accessibility bug is
       data, so don't drop it.
 - [ ] `axe` was run scoped to the part, in the captured state, and `checkedAt` is that run's date.
+- [ ] Every violated rule is in `axe.rules` with axe's own `id`, `impact` and node count. Don't
+      drop a `minor` one to make the list look better.
 
 ### `grades-honest`: each grade fits its definition
 

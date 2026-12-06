@@ -10,6 +10,7 @@ import {
   componentTypeSchema,
   noMatchSchema,
   PART_STATUSES,
+  type PartState,
   parseGithubBlob,
   partA11ySchema,
   partBoxSchema,
@@ -25,6 +26,7 @@ import {
   type ScreenVariant,
   SITE_CATEGORIES,
   screenSpecsSchema,
+  siteSeedSchema,
   siteVersionSchema,
   slugSchema,
   spdxSchema,
@@ -162,6 +164,8 @@ export const siteSchema = z
     licence: spdxSchema.optional(),
     repo: repoUrlSchema.optional(),
     version: siteVersionSchema.optional(),
+    /** Self-hosted: what the capture was seeded with; must be fictional (CHECKLIST seed-fictional). */
+    seed: siteSeedSchema.optional(),
     position: z.number().int().min(0).default(100),
     /**
      * The product's own icon, fetched by `src/logo.ts` into `logo.png` next to this file.
@@ -249,6 +253,38 @@ export function imageFile(
   contentDir = CONTENT_DIR,
 ): string {
   return path.join(siteDir(site, contentDir), `${screen}.${variant}.webp`);
+}
+
+/**
+ * `content/<site>/<screen>.<part>.<state>.<variant>.webp`: the whole screen with the part in that
+ * state. `default` may use the screen's own screenshot instead.
+ */
+export function stateImageFile(
+  site: string,
+  screen: string,
+  part: string,
+  state: PartState,
+  variant: ScreenVariant,
+  contentDir = CONTENT_DIR,
+): string {
+  return path.join(siteDir(site, contentDir), `${screen}.${part}.${state}.${variant}.webp`);
+}
+
+/** The screenshot a state is cut from, or null when there is none for that variant. */
+export function stateSourceFile(
+  site: string,
+  screen: Pick<Screen, "slug" | "variants">,
+  part: string,
+  state: PartState,
+  variant: ScreenVariant,
+  contentDir = CONTENT_DIR,
+): string | null {
+  const own = stateImageFile(site, screen.slug, part, state, variant, contentDir);
+  if (fs.existsSync(own)) return own;
+  if (state === "default" && screen.variants.includes(variant)) {
+    return imageFile(site, screen.slug, variant, contentDir);
+  }
+  return null;
 }
 
 /** `content/<site>/logo.png`: the product's own icon, 128px, unchanged otherwise. */
@@ -389,6 +425,18 @@ export function checkSite(site: Site, contentDir = CONTENT_DIR): ContentProblem[
       if (!part.box) add(`${id}: no box (capture did not find "${part.selector}")`);
       if (part.status === "approved" && part.matches.length === 0 && !part.noMatch) {
         add(`${id}: approved without matches (or a noMatch reason)`);
+      }
+      for (const st of part.states ?? []) {
+        for (const variant of st.variants) {
+          if (!stateSourceFile(site.slug, screen, part.slug, st.state, variant, contentDir)) {
+            add(
+              `${id}: state ${st.state} lists ${variant} but ${screen.slug}.${part.slug}.${st.state}.${variant}.webp is missing`,
+            );
+          }
+        }
+        if (st.variants.includes("phone") && !st.boxPhone && !part.boxPhone) {
+          add(`${id}: state ${st.state} lists phone but has no phone box`);
+        }
       }
       if (part.status === "hidden" && !part.review?.note) {
         add(`${id}: hidden without a review note`);

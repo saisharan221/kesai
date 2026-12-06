@@ -60,11 +60,19 @@ release with seeded data. Such a site declares `licence` (SPDX), `repo` and
 
 - `source`: `{ path, line, component, url }`, where the URL is a GitHub blob pinned to the
   site's commit
-- `states`: the states captured (default, hover, focus, open, …) per variant
-- `a11y`: the computed role, the keyboard checks done by hand, and an axe run
+- `states`: the states captured (default, hover, focus, open, …) per variant, each from its own
+  screenshot `content/<site>/<screen>.<part>.<state>.<variant>.webp` (`default` falls back to
+  the screen's), with an optional per-state `box`. `build-sites` crops each one like the part.
+- `a11y`: the computed role, the keyboard checks done by hand, and an axe run (count plus
+  `rules: [{ id, impact, nodes, help? }]`)
 - graded `matches`: `grade` (`exact`, `close`, `adapt`) plus a `diff` of `same`, `missing` and
   `differs`; or `noMatch: { reason }` when nothing in the catalogue is fair
 - `review`: `{ checklist, by, at }`, plus an optional `note`
+
+Self-hosted sites also declare `seed: { description, fictional: true }`. Seed records must be made
+up, company names and logos included. `build-sites` writes the gate result,
+`gate: { pass, failures, checkedAt }`, for each part and for the site, and publish stores it, so
+pages read the result instead of re-deriving it.
 
 Whether the product's code may be copied into closed source (`canCopyIntoClosedSource`) is
 derived from the licence in `@cc/core` and never stored.

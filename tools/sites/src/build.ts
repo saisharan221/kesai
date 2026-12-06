@@ -17,13 +17,14 @@ import {
   boxToPixels,
   type PartBox,
   type PartCrop,
+  type PublishedPartState,
   type ScreenTheme,
   type ScreenVariant,
 } from "@cc/core/sites";
 import type { NewSite, NewSitePart, NewSiteScreen } from "@cc/db";
 import sharp, { type Sharp } from "sharp";
-import { imageFile, loadSites, logoFile, type Site } from "./content.ts";
-import { gateEnforced, gateSite } from "./gate.ts";
+import { imageFile, loadSites, logoFile, type Site, stateSourceFile } from "./content.ts";
+import { type GateResult, gateEnforced, gateSite, partOutcome, siteOutcome } from "./gate.ts";
 import { CONTENT_DIR, DIST_DIR, onlyList } from "./paths.ts";
 
 export const THUMB_WIDTH = 960;
@@ -195,12 +196,51 @@ export async function siteThemes(
   return themes;
 }
 
-/** Approved parts of a source-traced site that fail the quality gate: the build refuses them. */
-export async function gateBlockers(site: Site, contentDir = CONTENT_DIR): Promise<string[]> {
+/** Approved parts that fail the quality gate, on a site where it is enforced. */
+function blockersOf(site: Site, results: readonly GateResult[]): string[] {
   if (!gateEnforced(site)) return [];
-  return gateSite(site, await siteThemes(site, contentDir))
+  return results
     .filter((r) => r.part.status === "approved" && r.failures.length)
     .map((r) => `${site.slug}/${r.id}: ${r.failures.map((f) => f.message).join("; ")}`);
+}
+
+/** Approved parts of a source-traced site that fail the quality gate: the build refuses them. */
+export async function gateBlockers(site: Site, contentDir = CONTENT_DIR): Promise<string[]> {
+  return blockersOf(site, gateSite(site, await siteThemes(site, contentDir)));
+}
+
+/** Crop every captured state of a part, per variant, from its own screenshot. */
+async function stateCrops(
+  site: Site,
+  screen: Site["screens"][number],
+  part: Site["screens"][number]["parts"][number],
+  files: Files,
+  contentDir: string,
+): Promise<PublishedPartState[]> {
+  const out: PublishedPartState[] = [];
+  for (const st of part.states ?? []) {
+    const crops: PublishedPartState["crops"] = {};
+    for (const variant of st.variants) {
+      const box = variant === "phone" ? (st.boxPhone ?? part.boxPhone) : (st.box ?? part.box);
+      const file = stateSourceFile(site.slug, screen, part.slug, st.state, variant, contentDir);
+      if (!box || !file) {
+        throw new Error(
+          `${site.slug}/${screen.slug}/${part.slug}: no ${variant} image or box for state ${st.state}`,
+        );
+      }
+      const c = await cropOne(fs.readFileSync(file), box);
+      const key = imageKey(
+        site.slug,
+        screen.slug,
+        `${part.slug}-${st.state}-${variant}`,
+        shortHash(c.data),
+      );
+      files.put(key, c.data);
+      crops[variant] = { key, width: c.width, height: c.height, tone: c.tone };
+    }
+    out.push({ ...st, crops });
+  }
+  return out;
 }
 
 export async function buildSite(
@@ -216,7 +256,10 @@ export async function buildSite(
     files.put(key, data);
     logo = { key, tone: await logoTone(data) };
   }
-  const blockers = await gateBlockers(site, contentDir);
+  const checkedAt = new Date().toISOString();
+  const results = gateSite(site, await siteThemes(site, contentDir));
+  const gateById = new Map(results.map((r) => [r.id, partOutcome(r.failures, checkedAt)]));
+  const blockers = blockersOf(site, results);
   if (blockers.length) {
     throw new Error(`Approved parts fail the quality gate:\n  ${blockers.join("\n  ")}`);
   }
@@ -323,7 +366,8 @@ export async function buildSite(
         matches: part.noMatch ? [] : part.matches,
         status: part.status,
         source: part.source ?? null,
-        states: part.states ?? [],
+        states:
+          part.status === "hidden" ? [] : await stateCrops(site, screen, part, files, contentDir),
         a11y: part.a11y ?? null,
         noMatch: part.noMatch ?? null,
         // Only a completed review is public (who approved it and when); notes stay in git.
@@ -331,6 +375,7 @@ export async function buildSite(
           part.review?.checklist && part.review.by && part.review.at
             ? { checklist: part.review.checklist, by: part.review.by, at: part.review.at }
             : null,
+        gate: gateById.get(`${screen.slug}/${part.slug}`) ?? null,
       });
     }
   }
@@ -347,6 +392,8 @@ export async function buildSite(
         licence: site.licence ?? null,
         repo: site.repo ?? null,
         version: site.version ?? null,
+        seed: site.seed ?? null,
+        gate: siteOutcome(results, checkedAt),
         builtWith: site.builtWith,
         position: site.position,
         hero: site.hero ? `${site.slug}/${site.hero}` : null,

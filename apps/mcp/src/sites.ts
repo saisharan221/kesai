@@ -8,12 +8,14 @@ import {
   type BuiltWithTag,
   buildPartPrompt,
   copyVerdict,
+  type GateOutcome,
   liveMatches,
   type NoMatch,
   type PartA11y,
   type PartMatch,
   type PartSource,
   type PartStateCapture,
+  type PublishedPartState,
   type ScreenDensity,
   type ScreenMode,
   type ScreenPattern,
@@ -80,7 +82,9 @@ export interface PartRecord {
   cropDark?: string | null;
   /** Sites v2: source at the pinned commit, captured states, a11y checks, an honest no-match. */
   source?: PartSource | null;
-  states?: PartStateCapture[];
+  states?: (PartStateCapture & { crops?: PublishedPartState["crops"] })[];
+  /** The stored quality gate result for this part. */
+  gate?: GateOutcome | null;
   a11y?: PartA11y | null;
   noMatch?: NoMatch | null;
   /** When and by whom the part was reviewed (the checklist itself stays internal). */
@@ -177,6 +181,7 @@ function toPart(row: typeof siteParts.$inferSelect, screenSlug: string): PartRec
     noMatch: row.noMatch ?? null,
     reviewedBy: row.review?.by ?? null,
     reviewedAt: row.review?.at ?? null,
+    gate: row.gate ?? null,
   };
 }
 
@@ -486,7 +491,15 @@ async function partView(
     builtWith: claimView(part.builtWith),
     style: part.notes,
     source: part.source ?? null,
-    states: part.states ?? [],
+    states: (part.states ?? []).map(({ crops, box: _box, boxPhone: _boxPhone, ...st }) => ({
+      ...st,
+      images: Object.fromEntries(
+        Object.entries(crops ?? {}).flatMap(([variant, c]) =>
+          c ? [[variant, previewAssetUrl(site.previewOrigin, c.key)]] : [],
+        ),
+      ) as Partial<Record<"light" | "dark" | "phone", string>>,
+    })),
+    gate: part.gate ? { pass: part.gate.pass, failures: part.gate.failures } : null,
     a11y: part.a11y ?? null,
     noMatch: part.noMatch ?? null,
     reviewed: part.reviewedBy ? { by: part.reviewedBy, at: part.reviewedAt ?? null } : null,
@@ -511,7 +524,7 @@ async function partView(
       licence: owner.licence ?? null,
       version: owner.version ?? null,
       source: part.source ?? null,
-      states: part.states ?? null,
+      states: part.states?.map(({ crops: _crops, ...st }) => st) ?? null,
       noMatch: part.noMatch ?? null,
     }),
     kesaiUrl: url,

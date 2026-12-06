@@ -385,3 +385,54 @@ describe("prompt with source, states, grades and licence", () => {
     expect(prompt).toContain("you may reuse its code");
   });
 });
+
+describe("follow-up: axe rules, state boxes, seed", () => {
+  const checkedAt = "2026-12-01T10:00:00.000Z";
+  it("lists axe rules matching the violation count", async () => {
+    const { partA11ySchema } = await import("./sites.ts");
+    const rule = { id: "color-contrast", impact: "serious", nodes: 3, help: "Text contrast" };
+    expect(
+      ok(partA11ySchema, { role: "grid", axe: { violations: 1, rules: [rule], checkedAt } }),
+    ).toBe(true);
+    expect(
+      ok(partA11ySchema, { role: "grid", axe: { violations: 2, rules: [rule], checkedAt } }),
+    ).toBe(false);
+    expect(
+      ok(partA11ySchema, { role: "grid", axe: { violations: 2, rules: [rule, rule], checkedAt } }),
+    ).toBe(false);
+    // The count alone still parses (the gate asks for rules once violations > 0).
+    expect(ok(partA11ySchema, { role: "grid", axe: { violations: 2, checkedAt } })).toBe(true);
+  });
+
+  it("rejects unknown impacts, zero nodes and non-axe ids", async () => {
+    const { axeRuleSchema } = await import("./sites.ts");
+    expect(ok(axeRuleSchema, { id: "color-contrast", impact: "high", nodes: 1 })).toBe(false);
+    expect(ok(axeRuleSchema, { id: "color-contrast", impact: "minor", nodes: 0 })).toBe(false);
+    expect(ok(axeRuleSchema, { id: "Color Contrast", impact: "minor", nodes: 1 })).toBe(false);
+  });
+
+  it("takes a per-state box inside the image", async () => {
+    const { partStateSchema } = await import("./sites.ts");
+    const box = { x: 0.1, y: 0.1, w: 0.3, h: 0.4 };
+    expect(ok(partStateSchema, { state: "open", variants: ["light"], box })).toBe(true);
+    expect(
+      ok(partStateSchema, { state: "open", variants: ["light"], box: { ...box, w: 0.95 } }),
+    ).toBe(false);
+  });
+
+  it("only accepts fictional seed data", async () => {
+    const { siteSeedSchema } = await import("./sites.ts");
+    expect(
+      ok(siteSeedSchema, { description: "Fictional companies and people", fictional: true }),
+    ).toBe(true);
+    expect(ok(siteSeedSchema, { description: "Stock Twenty seed", fictional: false })).toBe(false);
+  });
+
+  it("spots real brands but not UI words", async () => {
+    const { REAL_BRANDS } = await import("./sites.ts");
+    for (const t of ["Airbnb", "Anthropic", "Linear", "Stripe", "Vercel"])
+      expect(REAL_BRANDS.test(t), t).toBe(true);
+    for (const t of ["linear progress", "striped rows", "an apple-green badge"])
+      expect(REAL_BRANDS.test(t), t).toBe(false);
+  });
+});

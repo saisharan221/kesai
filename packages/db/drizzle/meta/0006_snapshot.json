@@ -1262,6 +1262,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "gate": {
+          "name": "gate",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp with time zone",
@@ -1610,6 +1616,18 @@
         },
         "version": {
           "name": "version",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "seed": {
+          "name": "seed",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gate": {
+          "name": "gate",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false

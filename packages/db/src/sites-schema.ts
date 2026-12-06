@@ -6,6 +6,7 @@ import type {
   BuiltWithClaim,
   BuiltWithTag,
   CaptureMethod,
+  GateOutcome,
   NoMatch,
   PartA11y,
   PartBox,
@@ -13,8 +14,8 @@ import type {
   PartMatch,
   PartReview,
   PartSource,
-  PartStateCapture,
   PartStatus,
+  PublishedPartState,
   ScreenDensity,
   ScreenMode,
   ScreenPattern,
@@ -22,6 +23,7 @@ import type {
   ScreenTheme,
   SiteCategory,
   SiteLogo,
+  SiteSeed,
   SiteVersion,
 } from "@cc/core/sites";
 import { sql } from "drizzle-orm";
@@ -64,6 +66,10 @@ export const sites = appSchema.table(
     licence: text("licence"),
     repo: text("repo"),
     version: jsonb("version").$type<SiteVersion>(),
+    /** Self-hosted captures: the (fictional) seed data they ran on. */
+    seed: jsonb("seed").$type<SiteSeed>(),
+    /** Quality gate roll-up over the approved parts, written by build-sites. */
+    gate: jsonb("gate").$type<GateOutcome>(),
     /** Site-wide "built with" evidence; every confirmed/likely claim carries a source URL. */
     builtWith: jsonb("built_with").$type<BuiltWithClaim[]>().notNull().default([]),
     position: integer("position").notNull().default(0),
@@ -152,13 +158,15 @@ export const siteParts = appSchema.table(
     // Sites v2 (0006_sites_v2), reviewed in git like everything else here.
     /** Where the part lives in the product's source, pinned to the captured commit. */
     source: jsonb("source").$type<PartSource>(),
-    /** Interaction states the part was captured in. */
-    states: jsonb("states").$type<PartStateCapture[]>().notNull().default([]),
+    /** Interaction states the part was captured in, each with a crop per captured variant. */
+    states: jsonb("states").$type<PublishedPartState[]>().notNull().default([]),
     a11y: jsonb("a11y").$type<PartA11y>(),
     /** Set instead of matches when no installable component is close enough. */
     noMatch: jsonb("no_match").$type<NoMatch>(),
     /** Who approved the part, when, and the checklist they ticked. */
     review: jsonb("review").$type<PartReview>(),
+    /** The part's quality gate result, written by build-sites; the page reads it as is. */
+    gate: jsonb("gate").$type<GateOutcome>(),
     updatedAt: updatedAt(),
   },
   (t) => [

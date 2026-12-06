@@ -260,9 +260,21 @@ describe("Sites v2 fields", () => {
             url: `https://github.com/twentyhq/twenty/blob/${SHA}/${FILE}#L12`,
           },
           states: [
-            { state: "default", variants: ["light"] },
+            {
+              state: "default",
+              variants: ["light"],
+              crops: {
+                light: {
+                  key: "sites/twenty/people-modal-default-light-abc.webp",
+                  width: 400,
+                  height: 300,
+                  tone: "#ffffff",
+                },
+              },
+            },
             { state: "focus", variants: ["light"] },
           ],
+          gate: { pass: true, failures: [], checkedAt: "2026-12-06T09:00:00.000Z" },
           reviewedBy: "keenan",
           reviewedAt: "2026-12-06T09:00:00.000Z",
           matches: [
@@ -298,6 +310,11 @@ describe("Sites v2 fields", () => {
     expect(modal.source.component).toBe("Modal");
     expect(modal.states.map((s: { state: string }) => s.state)).toEqual(["default", "focus"]);
     expect(modal.reviewed).toEqual({ by: "keenan", at: "2026-12-06T09:00:00.000Z" });
+    expect(modal.states[0].images).toEqual({
+      light: "https://previews.test/sites/twenty/people-modal-default-light-abc.webp",
+    });
+    expect(modal.states[1].images).toEqual({});
+    expect(modal.gate).toEqual({ pass: true, failures: [] });
     // Reviewed grades outrank raw similarity.
     expect(modal.matches.map((m: { id: string; grade: string | null }) => [m.id, m.grade])).toEqual(
       [

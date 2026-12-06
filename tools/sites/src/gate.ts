@@ -4,8 +4,10 @@
 // reports it on the rest; `audit` prints the per-site table.
 import {
   checklistGaps,
+  type GateOutcome,
   GENERIC_PRAISE,
   INTERACTIVE_STATES,
+  REAL_BRANDS,
   type ScreenTheme,
   specsSanity,
 } from "@cc/core/sites";
@@ -17,6 +19,7 @@ export const GATE_RULES = {
   source: "self-hosted part without source",
   states: "self-hosted part without default + an interactive state",
   a11y: "self-hosted part without a role and keyboard checks",
+  seed: "self-hosted seed data not declared fictional, or a real brand in the part's text",
   "no-match-decision": "no matches and no noMatch reason",
   ungraded: "a match without grade and diff",
   specs: "screen specs fail the sanity check",
@@ -30,7 +33,7 @@ export interface GateFailure {
 }
 
 export interface GateContext {
-  site: Pick<Site, "captureMethod" | "repo">;
+  site: Pick<Site, "captureMethod" | "repo" | "seed">;
   screen: Pick<Screen, "specs">;
   /** The measured theme of the screen's light capture (what specs were measured on). */
   theme: ScreenTheme | null;
@@ -55,6 +58,15 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
     }
     if (!part.a11y) fail("a11y");
     else if (!part.a11y.keyboard.length) fail("a11y", "no keyboard checks recorded");
+    else if (part.a11y.axe?.violations && !part.a11y.axe.rules?.length) {
+      fail("a11y", "axe found violations but the rules are not listed");
+    }
+    if (!ctx.site.seed) fail("seed", "self-hosted site does not declare fictional seed data");
+    const text = [part.label, part.notes, ...(part.states ?? []).map((s) => s.note)]
+      .filter(Boolean)
+      .join(" ");
+    const brand = REAL_BRANDS.exec(text)?.[0];
+    if (brand) fail("seed", `"${brand}" is a real brand: seed records must be fictional`);
   }
 
   if (!part.noMatch) {
@@ -98,6 +110,27 @@ export function gateSite(
       failures: gatePart(part, { site, screen, theme: themes.get(screen.slug) ?? null }),
     })),
   );
+}
+
+/** A part's gate result as stored in the database. */
+export function partOutcome(failures: readonly GateFailure[], checkedAt: string): GateOutcome {
+  return {
+    pass: failures.length === 0,
+    failures: failures.map((f) => `${f.rule}: ${f.message}`),
+    checkedAt,
+  };
+}
+
+/**
+ * The site's roll-up: it passes when it has approved parts and every one passes. Failures name
+ * the approved part (`<screen>/<part> rule: message`); drafts are expected to fail and are left out.
+ */
+export function siteOutcome(results: readonly GateResult[], checkedAt: string): GateOutcome {
+  const approved = results.filter((r) => r.part.status === "approved");
+  const failures = approved.flatMap((r) =>
+    r.failures.map((f) => `${r.id} ${f.rule}: ${f.message}`),
+  );
+  return { pass: approved.length > 0 && failures.length === 0, failures, checkedAt };
 }
 
 /** Whether `check` fails on gate failures for this site (otherwise they are reported only). */

@@ -7,8 +7,15 @@ import path from "node:path";
 import { REVIEW_CHECKLIST_KEYS } from "@cc/core/sites";
 import sharp from "sharp";
 import { buildSite, gateBlockers } from "./build.ts";
-import { formatSite, imageFile, parseSite, type Site } from "./content.ts";
-import { gatePart, gateSite } from "./gate.ts";
+import {
+  checkSite,
+  formatSite,
+  imageFile,
+  parseSite,
+  type Site,
+  stateImageFile,
+} from "./content.ts";
+import { gatePart, gateSite, siteOutcome } from "./gate.ts";
 import { planPublish } from "./publish.ts";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
@@ -31,6 +38,7 @@ function raw(): RawSite {
     licence: "AGPL-3.0",
     repo: REPO,
     version: { tag: "v0.40.0", commit: SHA },
+    seed: { description: "Twenty dev seed with fictional companies and people", fictional: true },
     screens: [
       {
         slug: "people",
@@ -217,6 +225,55 @@ describe("quality gate", () => {
     expect(failuresOf(site)).toEqual(["specs", "specs"]);
   });
 
+  it("needs fictional seed data on self-hosted sites", () => {
+    expect(failuresOf(parsed((r) => delete r.seed))).toEqual(["seed"]);
+    expect(() =>
+      parsed((r) => {
+        r.seed = { description: "Stock seed with real companies", fictional: false };
+      }),
+    ).toThrow(/seed/);
+    for (const brand of ["Airbnb", "Anthropic", "Linear", "Stripe", "Vercel"]) {
+      expect(
+        failuresOf(
+          parsed((r) => (part0(r).notes = `Row for ${brand} with its logo in the first cell.`)),
+        ),
+        brand,
+      ).toEqual(["seed"]);
+    }
+    expect(
+      failuresOf(
+        parsed((r) => (part0(r).notes = "28px rows, linear progress bar under the header.")),
+      ),
+    ).toEqual([]);
+  });
+
+  it("needs the axe rules when axe found violations", () => {
+    const axe = { violations: 1, checkedAt: "2026-12-01T00:00:00.000Z" };
+    expect(
+      failuresOf(parsed((r) => ((part0(r).a11y as Record<string, unknown>).axe = axe))),
+    ).toEqual(["a11y"]);
+    expect(
+      failuresOf(
+        parsed(
+          (r) =>
+            ((part0(r).a11y as Record<string, unknown>).axe = {
+              ...axe,
+              rules: [{ id: "button-name", impact: "critical", nodes: 1 }],
+            }),
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it("rolls approved failures up to the site", () => {
+    const site = parsed((r) => delete part0(r).source);
+    expect(siteOutcome(gateSite(site), "2026-12-06T00:00:00.000Z")).toEqual({
+      pass: false,
+      failures: ["people/sort source: self-hosted part without source"],
+      checkedAt: "2026-12-06T00:00:00.000Z",
+    });
+  });
+
   it("fails praise in style notes", () => {
     const site = parsed((r) => (part0(r).notes = "A sleek select with a clean menu."));
     const part = site.screens[0]?.parts[0];
@@ -246,8 +303,62 @@ describe("v2 build and publish", () => {
     await sharp({ create: { width: 300, height: 200, channels: 3, background: "#fafafa" } })
       .webp()
       .toFile(imageFile("twenty", "people", "light", d));
+    // The open state has its own screenshot: a dark menu, so its crop is told apart by tone.
+    await sharp({ create: { width: 300, height: 200, channels: 3, background: "#202020" } })
+      .webp()
+      .toFile(stateImageFile("twenty", "people", "sort", "open", "light", d));
     return d;
   }
+
+  it("crops every state per variant, default from the screen, others from their own image", async () => {
+    const rows = await buildSite(parsed(), { put: () => {} }, await dir());
+    const [def, open] = rows.parts[0]?.states ?? [];
+    expect(def?.crops.light?.key).toMatch(
+      /^sites\/twenty\/people-sort-default-light-[0-9a-f]{10}\.webp$/,
+    );
+    expect(open?.crops.light?.key).toMatch(/^sites\/twenty\/people-sort-open-light-/);
+    expect(def?.crops.light?.tone).toMatch(/^#f[9ab]/);
+    expect(open?.crops.light?.tone).toMatch(/^#(1f|20|21)/); // lossy webp
+    expect(open?.crops.light?.width).toBeGreaterThan(0);
+  });
+
+  it("uses a state's own box when it differs from the part's", async () => {
+    const site = parsed((r) => {
+      const states = part0(r).states as Record<string, unknown>[];
+      (states[1] as Record<string, unknown>).box = { x: 0.1, y: 0.1, w: 0.5, h: 0.5 };
+    });
+    const rows = await buildSite(site, { put: () => {} }, await dir());
+    const [def, open] = rows.parts[0]?.states ?? [];
+    expect(open?.crops.light?.height ?? 0).toBeGreaterThan(def?.crops.light?.height ?? 0);
+  });
+
+  it("reports a state image that was listed but not captured", async () => {
+    const d = await dir();
+    const site = parsed((r) => {
+      (part0(r).states as Record<string, unknown>[]).push({ state: "hover", variants: ["light"] });
+    });
+    expect(checkSite(site, d).map((p) => p.message)).toContain(
+      "people/sort: state hover lists light but people.sort.hover.light.webp is missing",
+    );
+  });
+
+  it("stores the gate result per part and per site", async () => {
+    const rows = await buildSite(parsed(), { put: () => {} }, await dir());
+    expect(rows.parts[0]?.gate).toMatchObject({ pass: true, failures: [] });
+    expect(rows.sites[0]?.gate).toMatchObject({ pass: true, failures: [] });
+    expect(Date.parse(rows.sites[0]?.gate?.checkedAt ?? "")).not.toBeNaN();
+    const draft = parsed((r) => {
+      part0(r).status = "draft";
+      delete part0(r).source;
+    });
+    const out = await buildSite(draft, { put: () => {} }, await dir());
+    expect(out.parts[0]?.gate).toMatchObject({
+      pass: false,
+      failures: ["source: self-hosted part without source"],
+    });
+    // Drafts are expected to fail; with nothing approved the site does not pass either.
+    expect(out.sites[0]?.gate).toMatchObject({ pass: false, failures: [] });
+  });
 
   it("carries licence, repo, version, source, states, a11y, grades and the review into rows", async () => {
     const rows = await buildSite(parsed(), { put: () => {} }, await dir());

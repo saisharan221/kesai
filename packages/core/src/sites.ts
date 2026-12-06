@@ -779,9 +779,34 @@ export const partStateSchema = z
       .refine((v) => new Set(v).size === v.length, "Repeated variant"),
     /** What changes in this state, or how it was reached. */
     note: z.string().trim().min(3).max(200).optional(),
+    /**
+     * The part's box in this state's screenshot, when it differs from the part's own (an open
+     * menu is taller than its trigger). Relative 0–1, like `PartBox`; capture measures it.
+     */
+    box: partBoxSchema.optional(),
+    boxPhone: partBoxSchema.optional(),
   })
   .strict();
 export type PartStateCapture = z.output<typeof partStateSchema>;
+
+/**
+ * One state of a part cut out of its screenshot in one variant, written by build-sites the same
+ * way as the part's own crop. Screenshots live in git as
+ * `content/<site>/<screen>.<part>.<state>.<variant>.webp`; `default` falls back to the screen's.
+ */
+export interface StateCrop {
+  /** R2 key under `sites/`. */
+  key: string;
+  width: number;
+  height: number;
+  /** Colour at the crop's edges, for a matching stage. */
+  tone: string;
+}
+
+/** A captured state as published: the capture record plus a crop per captured variant. */
+export interface PublishedPartState extends PartStateCapture {
+  crops: Partial<Record<ScreenVariant, StateCrop>>;
+}
 
 export const partStatesSchema = z
   .array(partStateSchema)
@@ -801,18 +826,45 @@ export const keyboardCheckSchema = z
     path: ["note"],
   });
 
+/** axe-core impact levels, least to most serious. */
+export const AXE_IMPACTS = ["minor", "moderate", "serious", "critical"] as const;
+export type AxeImpact = (typeof AXE_IMPACTS)[number];
+
+export const axeRuleSchema = z
+  .object({
+    /** axe rule id, e.g. `color-contrast`, `button-name`. */
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use the axe rule id, e.g. color-contrast"),
+    impact: z.enum(AXE_IMPACTS),
+    /** How many elements in the part violate it. */
+    nodes: z.number().int().min(1).max(1000),
+    /** axe's one-line help text. */
+    help: z.string().trim().min(3).max(200).optional(),
+  })
+  .strict();
+export type AxeRule = z.output<typeof axeRuleSchema>;
+
 export const partA11ySchema = z
   .object({
     /** The ARIA role the part exposes (computed), e.g. `combobox`, `grid`, `tablist`. */
     role: z.string().trim().min(2).max(40),
     keyboard: z.array(keyboardCheckSchema).max(12).default([]),
-    /** axe-core run scoped to the part: how many violations, and when. */
+    /** axe-core run scoped to the part: how many rules were violated, which, and when. */
     axe: z
       .object({
         violations: z.number().int().min(0).max(500),
+        /** One entry per violated rule (axe `results.violations`), most serious first. */
+        rules: z.array(axeRuleSchema).max(100).optional(),
         checkedAt: z.string().datetime(),
       })
       .strict()
+      .refine((a) => !a.rules || a.rules.length === a.violations, {
+        message: "violations must equal the number of rules listed",
+        path: ["rules"],
+      })
+      .refine((a) => !a.rules || new Set(a.rules.map((r) => r.id)).size === a.rules.length, {
+        message: "Each axe rule once",
+        path: ["rules"],
+      })
       .optional(),
   })
   .strict();
@@ -839,6 +891,8 @@ export const REVIEW_CHECKLIST = {
   "licence-right": "Site licence, version and repo are correct and the copy verdict reads right.",
   "built-with-sourced": "Built-with claims open on evidence that says what they claim.",
   "specs-sane": "Measured specs agree with the screenshot (theme, spacing, sizes).",
+  "seed-fictional":
+    "Self-hosted seed data is fictional: no real companies, brands, logos or people as records.",
   "notes-mechanism": "Style notes and why notes name mechanisms an agent can reproduce.",
 } as const;
 export type ReviewChecklistKey = keyof typeof REVIEW_CHECKLIST;
@@ -883,6 +937,35 @@ export const partReviewSchema = z.preprocess(
   partReviewObject,
 );
 export type PartReview = z.output<typeof partReviewObject>;
+
+/**
+ * What a self-hosted capture was seeded with. `fictional` is an attestation that can only be true:
+ * real companies, brands, logos or people as records read as customer data and use their marks.
+ */
+export const siteSeedSchema = z
+  .object({
+    /** The dataset, e.g. "Twenty dev seed, company names and logos replaced with fictional ones". */
+    description: z.string().trim().min(10).max(300),
+    fictional: z.literal(true),
+  })
+  .strict();
+export type SiteSeed = z.output<typeof siteSeedSchema>;
+
+/**
+ * Well-known real brands that must not appear as records in seed data (Twenty's stock seed uses
+ * several). Case-sensitive, so UI words ("linear progress") pass. A guard for the text we can
+ * read (labels, notes); screenshots still need the human check.
+ */
+export const REAL_BRANDS =
+  /\b(Airbnb|Anthropic|Linear|Stripe|Vercel|Google|Alphabet|Apple|Microsoft|Amazon|Facebook|Instagram|WhatsApp|Netflix|Spotify|Uber|Lyft|Slack|Notion|Figma|GitHub|GitLab|OpenAI|Salesforce|HubSpot|Shopify|Twitter|Tesla|Nvidia|NVIDIA|Dropbox|Atlassian|Intercom|Qonto|Sequoia|Y Combinator)\b/;
+
+/** The stored outcome of the quality gate (per part, and rolled up per site), written by build. */
+export interface GateOutcome {
+  pass: boolean;
+  /** `rule: message`, e.g. "source: self-hosted part without source". Empty when it passes. */
+  failures: string[];
+  checkedAt: string;
+}
 
 /** Checklist items not ticked (missing or false). Empty means the checklist passes. */
 export function checklistGaps(review: PartReview | null | undefined): ReviewChecklistKey[] {

@@ -148,6 +148,8 @@ async function writeRows(databaseUrl: string, plan: Plan) {
             licence: excluded("licence"),
             repo: excluded("repo"),
             version: excluded("version"),
+            seed: excluded("seed"),
+            gate: excluded("gate"),
             builtWith: excluded("built_with"),
             position: excluded("position"),
             hero: excluded("hero"),
@@ -224,6 +226,7 @@ async function writeRows(databaseUrl: string, plan: Plan) {
                 "a11y",
                 "no_match",
                 "review",
+                "gate",
               ].map((c) => [
                 c.replace(/_([a-z])/g, (_, l: string) => l.toUpperCase()),
                 excluded(c),
@@ -252,6 +255,11 @@ async function main() {
   const missing = rows.screens
     .flatMap((s) => [s.imageLight, s.imageDark, s.imagePhone, s.thumb])
     .concat(rows.parts.flatMap((p) => [p.crop?.light, p.crop?.dark]))
+    .concat(
+      rows.parts.flatMap((p) =>
+        (p.states ?? []).flatMap((st) => Object.values(st.crops ?? {}).map((c) => c?.key)),
+      ),
+    )
     .concat(rows.sites.map((site) => site.logo?.key))
     .filter((k): k is string => Boolean(k) && !files.some((f) => f.key === k));
   if (missing.length)
