@@ -118,7 +118,13 @@ export interface KitRender extends StateImage {
  * key doesn't resolve is left out.
  */
 export function kitRendersOf(
-  rows: readonly { state: PartState; variant: ScreenVariant; key: string }[],
+  rows: readonly {
+    state: PartState;
+    variant: ScreenVariant;
+    key: string;
+    width?: number;
+    height?: number;
+  }[],
   states: readonly StateView[],
   url: (key: string) => string,
 ): KitRender[] {
@@ -133,8 +139,10 @@ export function kitRendersOf(
             state: r.state,
             variant: r.variant,
             image,
-            width: original.width,
-            height: original.height,
+            // The render's own size when the build recorded it, so it's laid out as it is;
+            // older records fall back to the original's.
+            width: r.width ?? original.width,
+            height: r.height ?? original.height,
           },
         ]
       : [];
