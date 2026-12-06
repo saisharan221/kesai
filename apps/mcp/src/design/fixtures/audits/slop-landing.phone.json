@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "slop-landing.html",
   "title": "FlowAI — slop landing",
   "vp": { "w": 390, "h": 844 },
@@ -44,7 +44,8 @@
     "eyebrowExamples": [
       "div.eyebrow \"FEATURES\"",
       "div.eyebrow \"TESTIMONIALS\"",
-      "div.eyebrow \"PRICING\""
+      "div.eyebrow \"PRICING\"",
+      "div.eyebrow \"FAQ\""
     ],
     "indices": 0,
     "subStacks": 1,
@@ -54,7 +55,9 @@
     "explainerExamples": [
       "h2 \"Everything you need. Nothing you don\"",
       "h3 \"Lightning fast\"",
-      "h3 \"Secure by default\""
+      "h3 \"Secure by default\"",
+      "h3 \"Seamless integrations\"",
+      "h2 \"Loved by 10,000+ teams\""
     ],
     "paragraphs": 0,
     "longLines": 0,
@@ -130,7 +133,22 @@
       [6, 2]
     ],
     "distinct": 11,
-    "off4": 188
+    "off4": 188,
+    "off": [[19, 12], [14, 8], [6, 2]],
+    "total": 117,
+    "all": [
+      [28, 24],
+      [40, 20],
+      [16, 14],
+      [24, 12],
+      [19, 12],
+      [80, 10],
+      [14, 8],
+      [12, 8],
+      [20, 4],
+      [32, 3],
+      [6, 2]
+    ]
   },
   "frames": {
     "n": 1,
@@ -167,16 +185,24 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 2, "maxWords": 2, "long": [], "unnamed": 0, "genericCtas": 2 },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 26, "fails": 0, "greyOnTint": 0, "worst": [] },
+  "contrast": {
+    "checked": 26,
+    "fails": 0,
+    "greyOnTint": 0,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
   "targets": {
     "n": 4,
-    "under24": 1,
-    "under44": 0,
-    "examples": ["310×18 summary \"Is there a free trial?\""]
+    "under24": 0,
+    "under44": 1,
+    "examples": [],
+    "examples44": ["310×18 summary \"Is there a free trial?\""]
   },
   "focus": { "tested": 4, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["Get started", "Learn more"],
+    "anchors": [],
     "filled": 0,
     "headings": ["Transform your workflow with AI"],
     "firstControlY": 636,
@@ -248,5 +274,50 @@
     "wideTrack": 0,
     "halos": 1,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 1, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 4, "body": 16, "examples": [] },
+    "sub13": {
+      "chars": 30,
+      "examples": [
+        "12px section:nth-of-type(1) > div.eyebrow [40,952 310×15] \"Features\"",
+        "12px section:nth-of-type(2) > div.eyebrow [40,1751 310×15] \"Testimonials\"",
+        "12px section:nth-of-type(3) > div.eyebrow [40,2122 310×15] \"Pricing\"",
+        "12px section:nth-of-type(4) > div.eyebrow [40,2734 310×15] \"FAQ\""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 0,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 0, "examples": [] },
+    "claims": { "empty": [], "counts": [], "items": 0 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [100, 268, 245, 192, 245], "near": 1, "examples": ["244px vs 268px"] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

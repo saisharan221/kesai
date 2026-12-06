@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "slop-pinned.html",
   "title": "Harbor Pine workspace: members",
   "vp": { "w": 390, "h": 844 },
@@ -85,7 +85,10 @@
   "spacing": {
     "values": [[16, 80], [14, 36], [24, 2], [12, 2], [64, 1]],
     "distinct": 5,
-    "off4": 297.5
+    "off4": 297.5,
+    "off": [[14, 36]],
+    "total": 121,
+    "all": [[16, 80], [14, 36], [24, 2], [12, 2], [64, 1]]
   },
   "frames": {
     "n": 1,
@@ -118,11 +121,18 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 2, "maxWords": 1, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 40, "fails": 0, "greyOnTint": 1, "worst": [] },
-  "targets": { "n": 2, "under24": 0, "under44": 0, "examples": [] },
+  "contrast": {
+    "checked": 40,
+    "fails": 0,
+    "greyOnTint": 1,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": { "n": 2, "under24": 0, "under44": 0, "examples": [], "examples44": [] },
   "focus": { "tested": 2, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["Discard", "Save"],
+    "anchors": [],
     "filled": 2,
     "headings": ["Members"],
     "firstControlY": 390,
@@ -197,5 +207,42 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 0, "body": 16, "examples": [] },
+    "sub13": { "chars": 0, "examples": [] },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 0, "examples": [] },
+    "claims": { "empty": [], "counts": [], "items": 18 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [25], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

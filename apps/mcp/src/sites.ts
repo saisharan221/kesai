@@ -14,6 +14,7 @@ import {
   type NoMatch,
   type PartA11y,
   type PartBox,
+  type PartDeep,
   type PartKit,
   type PartMatch,
   type PartSource,
@@ -112,6 +113,8 @@ export interface PartRecord {
   legacy?: boolean;
   /** One plain line: what the part is and where it sits (0008). */
   summary?: string | null;
+  /** Deep capture (0009): measured values with source and token, motion, keyboard recordings. */
+  deep?: PartDeep | null;
 }
 
 /** Legacy per the stored flag, or derived from the record when the flag is absent. */
@@ -215,6 +218,7 @@ function toPart(row: typeof siteParts.$inferSelect, screenSlug: string): PartRec
     verification: row.verification ?? null,
     legacy: row.legacy,
     summary: row.summary ?? null,
+    deep: row.deep ?? null,
   };
 }
 

@@ -1,0 +1,442 @@
+{
+  "v": "kesai-audit/12",
+  "url": "file:///private/tmp/claude-501/-Users-keenansylo--videntic-t3code-worktrees-component-library-t3-teardowns-mcp-f5cd39d4d09de1bf/58bfa95e-106e-4491-b6ea-8b785499",
+  "title": "",
+  "vp": {
+    "w": 1440,
+    "h": 900
+  },
+  "page": {
+    "h": 8668
+  },
+  "theme": "light",
+  "elements": 56,
+  "truncated": false,
+  "textChars": 1276,
+  "type": {
+    "sizes": [[15, 1263], [30, 13]],
+    "weights": [[400, 1263], [700, 13]],
+    "families": [["system-ui", 1276]],
+    "bodyPx": 15,
+    "h1Px": 30,
+    "small": 0,
+    "smallExamples": [],
+    "upper": 0,
+    "mono": 0,
+    "serifHeadings": 0,
+    "italicDisplay": 0,
+    "tightBody": 0,
+    "tightLeading": 0,
+    "twoTone": 0,
+    "accentWord": 0,
+    "h1Share": 53.3,
+    "titleCase": 0,
+    "largest": [
+      [30, "Spacing steps"],
+      [15, "Row 0-0 with padding 4"],
+      [15, "Row 0-1 with padding 4"],
+      [15, "Row 0-2 with padding 4"],
+      [15, "Row 1-0 with padding 8"]
+    ]
+  },
+  "text": {
+    "centered": 0,
+    "flush": 0,
+    "slogans": 0,
+    "arrowLinks": 0,
+    "heroPill": null,
+    "eyebrows": 0,
+    "eyebrowExamples": [],
+    "indices": 0,
+    "subStacks": 1,
+    "subExamples": ["h1 \"Spacing steps\""],
+    "echoes": 0,
+    "explainers": 0,
+    "explainerExamples": [],
+    "paragraphs": 0,
+    "longLines": 0,
+    "hype": [],
+    "fake": [],
+    "emDash": 0,
+    "words": 164
+  },
+  "color": {
+    "families": []
+  },
+  "gradients": {
+    "n": 0,
+    "area": 0,
+    "text": 0,
+    "purple": false,
+    "families": []
+  },
+  "effects": {
+    "borderShadow": 0,
+    "hardShadows": 0,
+    "loops": 0,
+    "shadows": 0,
+    "distinctShadows": 0,
+    "glows": 0,
+    "glass": 0,
+    "textGlow": 0,
+    "blobs": 0,
+    "patternBg": 0,
+    "infinite": 0,
+    "entrance": 0,
+    "revealHidden": 0,
+    "slowTransitions": 0
+  },
+  "shape": {
+    "surfaces": 54,
+    "pills": 0,
+    "radius": [[8, 54]],
+    "topRadiusShare": 1000,
+    "roles": {
+      "controls": [],
+      "containers": [[8, 48]],
+      "ctl": [0, 0],
+      "box": [48, 0]
+    },
+    "offCorner": 0,
+    "cornerEx": []
+  },
+  "spacing": {
+    "values": [
+      [24, 19],
+      [20, 17],
+      [4, 15],
+      [8, 15],
+      [12, 15],
+      [16, 15],
+      [28, 15],
+      [32, 15],
+      [36, 15],
+      [40, 15],
+      [44, 15],
+      [48, 15],
+      [56, 15],
+      [64, 15]
+    ],
+    "distinct": 18,
+    "off4": 0,
+    "off": [],
+    "total": 276,
+    "all": [
+      [24, 19],
+      [20, 17],
+      [4, 15],
+      [8, 15],
+      [12, 15],
+      [16, 15],
+      [28, 15],
+      [32, 15],
+      [36, 15],
+      [40, 15],
+      [44, 15],
+      [48, 15],
+      [56, 15],
+      [64, 15],
+      [72, 15],
+      [80, 15],
+      [96, 15],
+      [112, 15]
+    ]
+  },
+  "frames": {
+    "n": 42,
+    "nested": 0,
+    "nestedData": 0,
+    "examples": [],
+    "cardedShare": 615.7,
+    "fieldCards": 0
+  },
+  "marks": {
+    "sepDots": 0,
+    "statusDots": 0,
+    "bareDots": 0,
+    "dotExamples": [],
+    "stripes": 0,
+    "stripeExamples": [],
+    "hairlines": 0,
+    "iconTiles": 0,
+    "tileExamples": [],
+    "bulletIcons": 0,
+    "steppers": 0,
+    "bareDeltas": 0,
+    "deltaExamples": [],
+    "emoji": 0,
+    "emojiExamples": [],
+    "sparkles": 0
+  },
+  "badges": {
+    "n": 0,
+    "hues": 0,
+    "inRows": 0,
+    "hype": 0,
+    "examples": []
+  },
+  "grids": [
+    {
+      "n": 3,
+      "w": 960,
+      "h": 66,
+      "kind": "card",
+      "fold": true
+    }
+  ],
+  "deadBand": {
+    "share": 0,
+    "px": 0
+  },
+  "buttons": {
+    "n": 0,
+    "maxWords": 0,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0
+  },
+  "tables": {
+    "numeric": 0,
+    "tabular": 0,
+    "mixedCols": 0
+  },
+  "contrast": {
+    "checked": 55,
+    "fails": 0,
+    "greyOnTint": 0,
+    "worst": [],
+    "apca": {
+      "low": 0,
+      "share": 0,
+      "examples": []
+    }
+  },
+  "targets": {
+    "n": 0,
+    "under24": 0,
+    "under44": 0,
+    "examples": [],
+    "examples44": []
+  },
+  "focus": {
+    "tested": 0,
+    "none": 0,
+    "fv": false,
+    "examples": []
+  },
+  "fold": {
+    "buttons": [],
+    "anchors": [],
+    "filled": 0,
+    "headings": ["Spacing steps"],
+    "firstControlY": 8668,
+    "summaryCardsH": 0,
+    "gradientShare": 0
+  },
+  "style": {
+    "warmNeutralBg": false,
+    "bigImages": 0,
+    "lucide": 0,
+    "svgIcons": 0,
+    "landingTemplate": 0,
+    "dashboardTemplate": 0
+  },
+  "layout": {
+    "overflowX": false,
+    "overflowXBy": 0,
+    "overflowXExamples": [],
+    "overflowText": 0,
+    "overflowTextExamples": [],
+    "flushCards": 0,
+    "brokenImages": 0,
+    "brokenImageExamples": [],
+    "distorted": 0,
+    "distortedExamples": [],
+    "cropped": 0,
+    "croppedExamples": [],
+    "crushed": 0,
+    "crushedExamples": []
+  },
+  "overlap": {
+    "sampled": 165,
+    "text": 0,
+    "textExamples": [],
+    "floatingBars": 0,
+    "boxes": 0,
+    "boxExamples": [],
+    "seams": 0,
+    "seamExamples": []
+  },
+  "clip": {
+    "text": 0,
+    "textExamples": [],
+    "scrollNoCue": 0,
+    "scrollCued": 0,
+    "scrollExamples": [],
+    "chartCut": 0,
+    "chartEdge": 0,
+    "chartSpill": 0,
+    "chartCollide": 0,
+    "chartOnLine": 0,
+    "chartExamples": []
+  },
+  "entities": {
+    "unmarked": 0,
+    "same": 0,
+    "colours": 0,
+    "examples": []
+  },
+  "truncation": {
+    "n": 0,
+    "identity": 0,
+    "examples": []
+  },
+  "prices": [],
+  "resources": {
+    "failed": 0,
+    "examples": []
+  },
+  "headings": {
+    "skipped": 0,
+    "rhythm": 0,
+    "stragglers": 0
+  },
+  "polish": {
+    "justified": 0,
+    "cramped": 0,
+    "bounce": 0,
+    "wideTrack": 0,
+    "halos": 0,
+    "blobShapes": 0
+  },
+  "read": {
+    "measure": {
+      "over": 0,
+      "max": 0,
+      "examples": []
+    },
+    "labelGap": {
+      "rows": 0,
+      "wide": 0,
+      "max": 0,
+      "examples": []
+    },
+    "repeats": {
+      "n": 0,
+      "examples": []
+    },
+    "emptyClaims": {
+      "n": 0,
+      "examples": []
+    },
+    "media": {
+      "bands": 0,
+      "blur": 0,
+      "examples": []
+    },
+    "panels": {
+      "crammed": 0,
+      "examples": []
+    },
+    "disclosure": {
+      "n": 0,
+      "vague": 0,
+      "examples": []
+    },
+    "commands": {
+      "n": 0,
+      "wraps": 0,
+      "noCopy": 0,
+      "examples": []
+    }
+  },
+  "gate": {
+    "flatHeads": {
+      "n": 0,
+      "same": 0,
+      "h2": 0,
+      "body": 15,
+      "examples": []
+    },
+    "sub13": {
+      "chars": 0,
+      "examples": []
+    },
+    "cutCopy": {
+      "n": 0,
+      "examples": []
+    },
+    "cutCaptions": {
+      "n": 0,
+      "examples": []
+    },
+    "pairs": {
+      "n": 0,
+      "examples": []
+    },
+    "surfaces": {
+      "n": 0,
+      "examples": []
+    },
+    "jumps": [],
+    "filled": 0,
+    "farControls": {
+      "n": 0,
+      "examples": []
+    },
+    "labelCols": {
+      "lists": 0,
+      "xs": []
+    },
+    "twice": {
+      "n": 0,
+      "examples": []
+    },
+    "primary44": {
+      "n": 0,
+      "examples": []
+    },
+    "claims": {
+      "empty": [],
+      "counts": [],
+      "items": 0
+    }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": {
+      "gaps": [
+        20, 16, 16, 20, 16, 20, 24, 20, 24, 28, 24, 28, 32, 28, 32, 36, 32, 36, 40, 36, 40, 44, 40,
+        44, 48, 44, 48, 56, 48, 56, 64, 56, 64, 72, 64, 72, 80, 72, 80, 96, 80, 96, 112, 96, 112,
+        112
+      ],
+      "near": 12,
+      "examples": ["16px vs 20px", "20px vs 24px", "24px vs 28px"]
+    },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": {
+      "near": 0,
+      "examples": []
+    },
+    "headings": {
+      "widows": 0,
+      "orphans": 0,
+      "examples": []
+    },
+    "focusDom": {
+      "positiveTabindex": 0,
+      "reordered": 0,
+      "examples": []
+    }
+  },
+  "scope": {
+    "reproduction": {
+      "regions": 0,
+      "names": [],
+      "share": 0
+    }
+  }
+}

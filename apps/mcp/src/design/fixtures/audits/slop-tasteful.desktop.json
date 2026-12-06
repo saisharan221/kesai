@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "slop-tasteful.html",
   "title": "Hearth — second-gen slop",
   "vp": { "w": 1440, "h": 900 },
@@ -97,7 +97,22 @@
       [8, 2]
     ],
     "distinct": 11,
-    "off4": 264.2
+    "off4": 264.2,
+    "off": [[19, 6], [14, 4], [22, 4]],
+    "total": 53,
+    "all": [
+      [28, 12],
+      [48, 8],
+      [16, 8],
+      [19, 6],
+      [14, 4],
+      [22, 4],
+      [32, 3],
+      [24, 2],
+      [64, 2],
+      [96, 2],
+      [8, 2]
+    ]
   },
   "frames": {
     "n": 0,
@@ -139,12 +154,18 @@
       { "t": "02", "r": 2.2, "px": 13 },
       { "t": "03", "r": 2.2, "px": 13 },
       { "t": "02 / PHILOSOPHY", "r": 2.5, "px": 13 }
-    ]
+    ],
+    "apca": {
+      "low": 3,
+      "share": 19,
+      "examples": ["\"01\" Lc 39 at 13px", "\"02\" Lc 39 at 13px", "\"03\" Lc 39 at 13px"]
+    }
   },
-  "targets": { "n": 2, "under24": 0, "under44": 2, "examples": [] },
+  "targets": { "n": 2, "under24": 0, "under44": 0, "examples": [], "examples44": [] },
   "focus": { "tested": 2, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["BEGIN THE JOURNEY →"],
+    "anchors": [],
     "filled": 1,
     "headings": ["Software that feels like home."],
     "firstControlY": 425,
@@ -210,5 +231,52 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 1, "body": 18, "examples": [] },
+    "sub13": {
+      "chars": 57,
+      "examples": [
+        "12px div.hero > div.kicker [48,129 1344×14] \"01 — A new way to gather\"",
+        "12px div.hero > a.btn [616,425 209×42] \"Begin the journey →\"",
+        "12px section > a.btn [637,1489 165×42] \"Explore more →\""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": {
+      "n": 2,
+      "examples": ["209×42 a.btn \"BEGIN THE JOURNEY →\"", "165×42 a.btn \"EXPLORE MORE →\""]
+    },
+    "claims": { "empty": [], "counts": [], "items": 0 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [88], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

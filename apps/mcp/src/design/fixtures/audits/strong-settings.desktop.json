@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "strong-settings.html",
   "title": "Workspace settings — strong",
   "vp": { "w": 1440, "h": 900 },
@@ -102,7 +102,22 @@
       [8, 2]
     ],
     "distinct": 11,
-    "off4": 469.9
+    "off4": 469.9,
+    "off": [[6, 19], [10, 10], [3, 6], [14, 4]],
+    "total": 83,
+    "all": [
+      [6, 19],
+      [12, 14],
+      [24, 12],
+      [10, 10],
+      [32, 7],
+      [3, 6],
+      [48, 4],
+      [14, 4],
+      [16, 3],
+      [40, 2],
+      [8, 2]
+    ]
   },
   "frames": {
     "n": 0,
@@ -135,11 +150,29 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 2, "maxWords": 2, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 21, "fails": 0, "greyOnTint": 1, "worst": [] },
-  "targets": { "n": 11, "under24": 0, "under44": 8, "examples": [] },
+  "contrast": {
+    "checked": 21,
+    "fails": 0,
+    "greyOnTint": 1,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": {
+    "n": 11,
+    "under24": 0,
+    "under44": 4,
+    "examples": [],
+    "examples44": [
+      "320×36 input#name",
+      "320×36 select#tz \"Europe/Amsterdam (UTC+1)\"",
+      "152×36 button.danger \"Delete workspace\"",
+      "127×36 button.primary \"Save changes\""
+    ]
+  },
   "focus": { "tested": 11, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["Delete workspace", "Save changes"],
+    "anchors": [["General", ""], ["Notifications", ""], ["Members", ""], ["Billing", ""]],
     "filled": 2,
     "headings": ["Workspace settings", "General", "Notifications", "Delete workspace"],
     "firstControlY": 158,
@@ -205,5 +238,42 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 3, "body": 15, "examples": [] },
+    "sub13": { "chars": 0, "examples": [] },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 1, "examples": ["127×36 button.primary \"Save changes\""] },
+    "claims": { "empty": [], "counts": [], "items": 0 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [32, 77, 77], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }
