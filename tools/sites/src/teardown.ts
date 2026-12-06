@@ -54,6 +54,24 @@ export function effectiveBackground(page: Page, selector: string): Promise<strin
  * it (`content/<site>/<screen>.<part>.<state>.<variant>.webp`), with the part's measured box (plus
  * `pad` px). The part's computed background is checked against the pixels inside the part.
  */
+/** Jump every finite CSS/Web animation to its end state (infinite ones are left alone). */
+export async function finishAnimations(page: Page): Promise<void> {
+  await page
+    .evaluate(() => {
+      for (const a of document.getAnimations()) {
+        const timing = a.effect?.getComputedTiming();
+        if (timing && timing.endTime !== Number.POSITIVE_INFINITY) {
+          try {
+            a.finish();
+          } catch {
+            // not finishable: leave it
+          }
+        }
+      }
+    })
+    .catch(() => {});
+}
+
 export async function shootState(
   page: Page,
   opts: {
@@ -70,6 +88,10 @@ export async function shootState(
   const pad = opts.pad ?? 0;
   const el = page.locator(opts.selector).first();
   await el.waitFor({ state: "visible", timeout: 15_000 });
+  // Finish open animations first. FREEZE_CSS pauses them where they are (a dialog at
+  // scale(0.9)), and the screenshot below fast-forwards them: measuring before that would box the
+  // part smaller than it is drawn.
+  await finishAnimations(page);
   const rect = await el.boundingBox();
   const vp = page.viewportSize();
   if (!rect || !vp) throw new Error(`${opts.part}/${opts.state}: ${opts.selector} has no box`);

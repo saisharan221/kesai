@@ -217,9 +217,9 @@
           "summary": "A keyboard-shortcut list that opens over the canvas, with help links.",
           "type": "dialog",
           "selector": ".Modal__content",
-          "pad": 4,
-          "box": { "x": 0.2, "y": 0.09, "w": 0.6, "h": 0.82 },
-          "boxPhone": { "x": 0.05, "y": 0.05, "w": 0.9, "h": 0.9 },
+          "pad": 16,
+          "box": { "x": 0.1556, "y": 0.0267, "w": 0.6889, "h": 0.9467 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
           "builtWith": {
             "name": "Excalidraw Dialog",
             "tag": "confirmed",
@@ -320,7 +320,7 @@
                 "pass": false,
                 "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
               },
-              { "id": "dialog-named", "check": "The dialog has an accessible name (\"Help\")", "pass": false, "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"hPpo91VVyTKhoNjkC3yoD-dialog-title\", so the dialog has no name" },
+              { "id": "dialog-named", "check": "The dialog has an accessible name (\"Help\")", "pass": false, "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"xP3gL6QxrdZAYrToQgy94-dialog-title\", so the dialog has no name" },
               { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog, wrapping at each end", "pass": true },
               { "id": "shift-tab-wraps", "check": "Shift+Tab from the first control wraps to the last", "pass": true },
               { "id": "page-down-scrolls", "check": "Page Down scrolls the shortcut list while a link has focus", "pass": true },
@@ -333,7 +333,7 @@
               "rules": [
                 { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
               ],
-              "checkedAt": "2026-12-06T21:17:12.727Z"
+              "checkedAt": "2026-12-06T21:30:58.423Z"
             }
           }
         }
@@ -520,11 +520,11 @@
           "slug": "toolbar",
           "label": "Shape toolbar",
           "summary": "A row of drawing tools floating at the top of the canvas, one per number key.",
-          "type": "button",
+          "type": "toolbar",
           "selector": ".App-toolbar",
-          "pad": 0,
-          "box": { "x": 0.309, "y": 0.0178, "w": 0.3819, "h": 0.0489 },
-          "boxPhone": { "x": 0.0218, "y": 0.019, "w": 0.9563, "h": 0.0474 },
+          "pad": 16,
+          "box": { "x": 0.2979, "y": 0, "w": 0.4042, "h": 0.0844 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 0.0853 },
           "builtWith": null,
           "notes": null,
           "status": "draft",
@@ -627,7 +627,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-06T21:17:55.755Z"
+              "checkedAt": "2026-12-06T21:31:42.099Z"
             }
           }
         }
@@ -725,10 +725,10 @@
           "slug": "colour-picker",
           "label": "Colour picker",
           "summary": "A colour swatch popover that opens from the shape-properties panel.",
-          "type": "popover",
+          "type": "color-picker",
           "selector": ".color-picker-content",
-          "pad": 0,
-          "box": { "x": 0.1708, "y": 0.1193, "w": 0.1278, "h": 0.31 },
+          "pad": 16,
+          "box": { "x": 0.1597, "y": 0.1015, "w": 0.15, "h": 0.3456 },
           "builtWith": null,
           "notes": null,
           "status": "draft",
@@ -835,7 +835,7 @@
               "rules": [
                 { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
               ],
-              "checkedAt": "2026-12-06T21:14:08.644Z"
+              "checkedAt": "2026-12-06T21:32:37.979Z"
             }
           }
         }
