@@ -1,0 +1,416 @@
+{
+  "v": "kesai-audit/12",
+  "url": "file:///private/tmp/claude-501/-Users-keenansylo--videntic-t3code-worktrees-component-library-t3-teardowns-mcp-f5cd39d4d09de1bf/58bfa95e-106e-4491-b6ea-8b785499",
+  "title": "",
+  "vp": {
+    "w": 390,
+    "h": 844
+  },
+  "page": {
+    "h": 1305
+  },
+  "theme": "dark",
+  "elements": 32,
+  "truncated": false,
+  "textChars": 373,
+  "type": {
+    "sizes": [[15, 284], [24, 50], [48, 39]],
+    "weights": [[400, 273], [700, 89], [600, 11]],
+    "families": [["system-ui", 373]],
+    "bodyPx": 15,
+    "h1Px": 48,
+    "small": 0,
+    "smallExamples": [],
+    "upper": 0,
+    "mono": 0,
+    "serifHeadings": 0,
+    "italicDisplay": 0,
+    "tightBody": 0,
+    "tightLeading": 0,
+    "twoTone": 0,
+    "accentWord": 0,
+    "h1Share": 250.2,
+    "titleCase": 0,
+    "largest": [
+      [48, "Ship the command menu your users expect"],
+      [24, "Measured, not guessed"],
+      [24, "Verified against the original"],
+      [15, "Product"],
+      [15, "Pricing"]
+    ]
+  },
+  "text": {
+    "centered": 0,
+    "flush": 0,
+    "slogans": 0,
+    "arrowLinks": 0,
+    "heroPill": null,
+    "eyebrows": 0,
+    "eyebrowExamples": [],
+    "indices": 0,
+    "subStacks": 0,
+    "subExamples": [],
+    "echoes": 0,
+    "explainers": 0,
+    "explainerExamples": [],
+    "paragraphs": 0,
+    "longLines": 0,
+    "hype": [],
+    "fake": [],
+    "emDash": 0,
+    "words": 59
+  },
+  "color": {
+    "families": [
+      {
+        "f": "blue",
+        "uses": 1,
+        "area": 9.9,
+        "text": 0
+      }
+    ]
+  },
+  "gradients": {
+    "n": 0,
+    "area": 0,
+    "text": 0,
+    "purple": false,
+    "families": []
+  },
+  "effects": {
+    "borderShadow": 0,
+    "hardShadows": 0,
+    "loops": 0,
+    "shadows": 0,
+    "distinctShadows": 0,
+    "glows": 0,
+    "glass": 0,
+    "textGlow": 0,
+    "blobs": 0,
+    "patternBg": 0,
+    "infinite": 0,
+    "entrance": 0,
+    "revealHidden": 0,
+    "slowTransitions": 0
+  },
+  "shape": {
+    "surfaces": 2,
+    "pills": 1,
+    "radius": [[8, 1]],
+    "topRadiusShare": 1000,
+    "roles": {
+      "controls": [[8, 1]],
+      "containers": [],
+      "ctl": [2, 1],
+      "box": [0, 0]
+    },
+    "offCorner": 0,
+    "cornerEx": []
+  },
+  "spacing": {
+    "values": [[12, 10], [24, 8], [8, 8], [16, 6], [96, 3], [20, 2]],
+    "distinct": 6,
+    "off4": 0,
+    "off": [],
+    "total": 37,
+    "all": [[12, 10], [24, 8], [8, 8], [16, 6], [96, 3], [20, 2]]
+  },
+  "frames": {
+    "n": 0,
+    "nested": 0,
+    "nestedData": 0,
+    "examples": [],
+    "cardedShare": 0,
+    "fieldCards": 0
+  },
+  "marks": {
+    "sepDots": 0,
+    "statusDots": 0,
+    "bareDots": 0,
+    "dotExamples": [],
+    "stripes": 0,
+    "stripeExamples": [],
+    "hairlines": 0,
+    "iconTiles": 0,
+    "tileExamples": [],
+    "bulletIcons": 0,
+    "steppers": 0,
+    "bareDeltas": 0,
+    "deltaExamples": [],
+    "emoji": 0,
+    "emojiExamples": [],
+    "sparkles": 0
+  },
+  "badges": {
+    "n": 0,
+    "hues": 0,
+    "inRows": 0,
+    "hype": 0,
+    "examples": []
+  },
+  "grids": [],
+  "deadBand": {
+    "share": 0,
+    "px": 0
+  },
+  "buttons": {
+    "n": 1,
+    "maxWords": 3,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0
+  },
+  "tables": {
+    "numeric": 0,
+    "tabular": 0,
+    "mixedCols": 0
+  },
+  "contrast": {
+    "checked": 21,
+    "fails": 0,
+    "greyOnTint": 1,
+    "worst": [],
+    "apca": {
+      "low": 0,
+      "share": 0,
+      "examples": []
+    }
+  },
+  "targets": {
+    "n": 5,
+    "under24": 0,
+    "under44": 0,
+    "examples": [],
+    "examples44": []
+  },
+  "focus": {
+    "tested": 5,
+    "none": 0,
+    "fv": true,
+    "examples": []
+  },
+  "fold": {
+    "buttons": ["Get the kit"],
+    "anchors": [["Product", "Get the kit"], ["Pricing", ""], ["Docs", ""]],
+    "filled": 1,
+    "headings": ["Ship the command menu your users expect", "Measured, not guessed"],
+    "firstControlY": 468,
+    "summaryCardsH": 0,
+    "gradientShare": 0
+  },
+  "style": {
+    "warmNeutralBg": false,
+    "bigImages": 2,
+    "lucide": 0,
+    "svgIcons": 0,
+    "landingTemplate": 0,
+    "dashboardTemplate": 0
+  },
+  "layout": {
+    "overflowX": false,
+    "overflowXBy": 0,
+    "overflowXExamples": [],
+    "overflowText": 0,
+    "overflowTextExamples": [],
+    "flushCards": 0,
+    "brokenImages": 0,
+    "brokenImageExamples": [],
+    "distorted": 0,
+    "distortedExamples": [],
+    "cropped": 0,
+    "croppedExamples": [],
+    "crushed": 0,
+    "crushedExamples": []
+  },
+  "overlap": {
+    "sampled": 75,
+    "text": 0,
+    "textExamples": [],
+    "floatingBars": 0,
+    "boxes": 0,
+    "boxExamples": [],
+    "seams": 0,
+    "seamExamples": []
+  },
+  "clip": {
+    "text": 0,
+    "textExamples": [],
+    "scrollNoCue": 0,
+    "scrollCued": 0,
+    "scrollExamples": [],
+    "chartCut": 0,
+    "chartEdge": 0,
+    "chartSpill": 0,
+    "chartCollide": 0,
+    "chartOnLine": 0,
+    "chartExamples": []
+  },
+  "entities": {
+    "unmarked": 0,
+    "same": 0,
+    "colours": 0,
+    "examples": []
+  },
+  "truncation": {
+    "n": 0,
+    "identity": 0,
+    "examples": []
+  },
+  "prices": [],
+  "resources": {
+    "failed": 0,
+    "examples": []
+  },
+  "headings": {
+    "skipped": 0,
+    "rhythm": 0,
+    "stragglers": 0
+  },
+  "polish": {
+    "justified": 0,
+    "cramped": 0,
+    "bounce": 0,
+    "wideTrack": 0,
+    "halos": 0,
+    "blobShapes": 0
+  },
+  "read": {
+    "measure": {
+      "over": 0,
+      "max": 0,
+      "examples": []
+    },
+    "labelGap": {
+      "rows": 0,
+      "wide": 0,
+      "max": 0,
+      "examples": []
+    },
+    "repeats": {
+      "n": 0,
+      "examples": []
+    },
+    "emptyClaims": {
+      "n": 0,
+      "examples": []
+    },
+    "media": {
+      "bands": 0,
+      "blur": 0,
+      "examples": []
+    },
+    "panels": {
+      "crammed": 0,
+      "examples": []
+    },
+    "disclosure": {
+      "n": 0,
+      "vague": 0,
+      "examples": []
+    },
+    "commands": {
+      "n": 0,
+      "wraps": 0,
+      "noCopy": 0,
+      "examples": []
+    }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": {
+      "gaps": [328, 96],
+      "near": 0,
+      "examples": []
+    },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": {
+      "near": 0,
+      "examples": []
+    },
+    "headings": {
+      "widows": 0,
+      "orphans": 0,
+      "examples": []
+    },
+    "focusDom": {
+      "positiveTabindex": 0,
+      "reordered": 0,
+      "examples": []
+    }
+  },
+  "scope": {
+    "reproduction": {
+      "regions": 0,
+      "names": [],
+      "share": 0
+    }
+  },
+  "probe": {
+    "v": "kesai-probe/1",
+    "reducedMotion": false,
+    "states": {
+      "tested": 4,
+      "deltas": [
+        {
+          "desc": "a \"Product\"",
+          "kind": "link",
+          "hover": 0.6134538152610441,
+          "focus": 0.11184738955823294,
+          "active": 0
+        },
+        {
+          "desc": "a \"Pricing\"",
+          "kind": "link",
+          "hover": 0.6103070175438596,
+          "focus": 0.1168859649122807,
+          "active": 0
+        },
+        {
+          "desc": "a \"Docs\"",
+          "kind": "link",
+          "hover": 0.584375,
+          "focus": 0.12526041666666668,
+          "active": 0
+        },
+        {
+          "desc": "button \"Get the kit\"",
+          "kind": "button",
+          "hover": 0.6029246344206974,
+          "focus": 0.1046119235095613,
+          "active": 0.6438413948256468
+        }
+      ]
+    },
+    "focusOrder": {
+      "stops": 5,
+      "backward": 0,
+      "examples": []
+    },
+    "focal": {
+      "candidates": 3,
+      "top": [
+        {
+          "desc": "h1 \"Ship the command menu yo\"",
+          "share": 0.75
+        },
+        {
+          "desc": "picture",
+          "share": 0.16
+        },
+        {
+          "desc": "button \"Get the kit\"",
+          "share": 0.09
+        }
+      ],
+      "ratio": 4.74
+    },
+    "blowout": {
+      "n": 0,
+      "examples": []
+    },
+    "motion": null
+  }
+}

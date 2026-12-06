@@ -7,10 +7,10 @@
 // template literals, no `${`. Bump AUDIT_VERSION whenever the output shape changes; checks.ts
 // reads the same shape (AuditReport).
 
-export const AUDIT_VERSION = "kesai-audit/11";
+export const AUDIT_VERSION = "kesai-audit/12";
 
 const SOURCE = String.raw`(() => {
-  const VERSION = "kesai-audit/11";
+  const VERSION = "kesai-audit/12";
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
   const scopeSel = typeof globalThis.__kesaiAuditRoot === "string" && globalThis.__kesaiAuditRoot.trim() ? globalThis.__kesaiAuditRoot.trim() : null;
@@ -66,6 +66,16 @@ const SOURCE = String.raw`(() => {
   const tint = (c) => c && hsl(c).s >= 0.15 && hsl(c).chroma >= 0.03;
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
   const over = (fg, bg) => ({ r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a), a: 1 });
+  // APCA (W3 0.0.98G-4g): perceptual lightness contrast, Lc ±0–106. Unlike the WCAG ratio it
+  // weights dark-mode pairs correctly (light text on near-black reads weaker than the ratio says).
+  const apcaY = (c) => { const f = (v) => Math.pow(v / 255, 2.4); return 0.2126729 * f(c.r) + 0.7151522 * f(c.g) + 0.072175 * f(c.b); };
+  const apca = (fg, bg) => {
+    const clampY = (y) => (y > 0.022 ? y : y + Math.pow(0.022 - y, 1.414));
+    const t = clampY(apcaY(fg)), b = clampY(apcaY(bg));
+    if (Math.abs(b - t) < 0.0005) return 0;
+    if (b > t) { const v = (Math.pow(b, 0.56) - Math.pow(t, 0.57)) * 1.14; return v < 0.1 ? 0 : (v - 0.027) * 100; }
+    const v = (Math.pow(b, 0.65) - Math.pow(t, 0.62)) * 1.14; return v > -0.1 ? 0 : (v + 0.027) * 100;
+  };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const effBg = (el) => {
     const layers = [];
@@ -113,12 +123,18 @@ const SOURCE = String.raw`(() => {
   // is out of flow, so it can't overflow the element; page-level widening is measured separately.
   const PSEUDO_OFF = "data-kesai-measure";
   const pseudoOff = document.createElement("style");
-  pseudoOff.textContent = "[" + PSEUDO_OFF + "]::before,[" + PSEUDO_OFF + "]::after{display:none!important}";
+  pseudoOff.textContent = "[" + PSEUDO_OFF + "]::before,[" + PSEUDO_OFF + "]::after{display:none!important;transition:none!important}";
   const floatsPseudo = (el) => ["::before", "::after"].some((p) => { const ps = getComputedStyle(el, p); return ps.content !== "none" && ps.display !== "none" && /absolute|fixed/.test(ps.position); });
+  // The tooltip may hang off a descendant (a link inside a paragraph), so switch off every floater inside.
+  let floaterList = null;
   const ownScrollW = (el) => {
-    if (!floatsPseudo(el)) return el.scrollWidth;
+    if (!floaterList) floaterList = [...document.querySelectorAll("body *")].filter(floatsPseudo);
+    const inside = floaterList.filter((f) => f === el || el.contains(f));
+    if (!inside.length) return el.scrollWidth;
     if (!pseudoOff.isConnected) (document.head || root).appendChild(pseudoOff);
-    el.setAttribute(PSEUDO_OFF, ""); const w = el.scrollWidth; el.removeAttribute(PSEUDO_OFF);
+    for (const f of inside) f.setAttribute(PSEUDO_OFF, "");
+    const w = el.scrollWidth;
+    for (const f of inside) f.removeAttribute(PSEUDO_OFF);
     return w;
   };
   const directText = (el) => { let t = ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.nodeValue; return t.replace(/\s+/g, " ").trim(); };
@@ -131,6 +147,7 @@ const SOURCE = String.raw`(() => {
   const SERIF = /serif|playfair|fraunces|garamond|cormorant|lora|newsreader|baskerville|crimson|tiempos|sectra|canela|instrument serif|dm serif|merriweather|caslon|georgia|times|recoleta|ivar|editorial/i;
   const sizes = new Map(), weights = new Map(), fams = new Map();
   const famUse = new Map(), famArea = new Map(), famText = new Map();
+  let apcaLow = 0, apcaChars = 0; const apcaEx = [];
   let textChars = 0, smallChars = 0, upperChars = 0, monoChars = 0, headChars = 0, serifHead = 0, tightBody = 0;
   let centered = 0, flush = 0, tightLeading = 0, greyOnTint = 0, italicDisplay = 0, titleCase = 0, titleCands = 0, slogans = 0, arrowLinks = 0;
   let checked = 0, fails = 0, longLines = 0, sepDots = 0, bareDeltas = 0, emoji = 0, eyebrows = 0, indices = 0, paragraphs = 0;
@@ -180,6 +197,10 @@ const SOURCE = String.raw`(() => {
         checked++;
         const v = ratio(over(fg, bg), bg);
         if (v < (size >= 24 || (size >= 18.6 && weight >= 700) ? 3 : 4.5)) { fails++; worst.push({ t: t.slice(0, 28), r: r1(v), px: size }); }
+        // APCA floor by size: Lc 45 for body-size text, 30 for large/bold (well under the
+        // recommended 60/45, so only clearly weak text counts).
+        const lc = Math.abs(apca(over(fg, bg), bg));
+        if (lc < (size >= 24 || (size >= 16 && weight >= 600) ? 30 : 45)) { apcaLow++; apcaChars += n; if (apcaEx.length < 4) apcaEx.push(JSON.stringify(t.slice(0, 28)) + " Lc " + Math.round(lc) + " at " + size + "px"); }
         if (!f && tint(bg) && hsl(fg).s < 0.12 && hsl(bg).l > 0.15 && hsl(bg).l < 0.97) greyOnTint++;
       }
     }
@@ -394,16 +415,20 @@ const SOURCE = String.raw`(() => {
 
   // Targets -------------------------------------------------------------------------------------
   const interactive = visible.filter((el) => el.matches("a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[tabindex]:not([tabindex='-1'])"));
-  let under24 = 0, under44 = 0; const targetEx = [];
+  let under24 = 0, under44 = 0; const targetEx = [], target44Ex = [];
   for (const el of interactive) {
     const r = rects.get(el), s = st(el);
-    const inline = el.tagName === "A" && s.display === "inline" && clip(el.parentElement && el.parentElement.innerText, 400).length > clip(el.innerText, 400).length + 10;
+    // WCAG 2.5.8 inline exception: a link inside a sentence (any inline-level display, e.g. an
+    // inline-flex link with an icon) is sized by the line it sits in.
+    const block = el.parentElement && el.parentElement.closest("p,li,dd,td,figcaption,blockquote,span,div");
+    const around = block ? words(block.innerText).length - words(el.innerText).length : 0;
+    const inline = (el.tagName === "A" || el.getAttribute("role") === "link") && s.display.startsWith("inline") && around >= 3;
     if (inline || ((el.type === "checkbox" || el.type === "radio") && el.closest("label"))) continue;
     // WCAG 2.2 target size (minimum): an undersized target passes when its 24px circle clears every other target.
     const cxy = (q) => [q.left + q.width / 2, q.top + q.height / 2];
     if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(rects.get(o))[0] - x, cxy(rects.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); } }
     // The 44px touch size is for controls; links and chips in running content follow the 24px rule.
-    else if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) under44++;
+    else if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) { under44++; ex(target44Ex, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); }
   }
 
   // Copy ----------------------------------------------------------------------------------------
@@ -1032,6 +1057,82 @@ const SOURCE = String.raw`(() => {
   const h1 = document.querySelector("h1");
   const h1Share = h1 && rects.has(h1) ? per(rects.get(h1).height, H) : 0;
   const pillText = pillEl ? clip(pillEl.innerText, 40) : null;
+
+  // Visual quality (audit/12) ---------------------------------------------------------------------
+  // A region-scoped audit (__kesaiAuditRoot) measures that region's sections, not the page's main.
+  const qMain = scopeSel && scopeEl !== document.body ? scopeEl : mainEl;
+  // Borders that disappear: a card, field or divider whose border is within 1.12:1 of both its own
+  // fill and the surface behind it, when the fill doesn't separate it either (dark themes).
+  let ghostBorders = 0, ghostFields = 0; const ghostEx = [];
+  for (const el of visible) {
+    const r = rects.get(el); if (r.width < 40 || r.height < 20) continue;
+    const s = st(el), top = px(s.borderTopWidth) > 0, w = top ? px(s.borderTopWidth) : px(s.borderBottomWidth);
+    if (!w || w > 3 || (top ? s.borderTopStyle : s.borderBottomStyle) !== "solid") continue;
+    const bc = rgba(top ? s.borderTopColor : s.borderBottomColor); if (!bc || bc.a < 0.02) continue;
+    const inner = effBg(el), outer = el.parentElement ? effBg(el.parentElement) : inner;
+    if (!inner || !outer || ratio(inner, outer) >= 1.12) continue;
+    const b = over(bc, inner);
+    if (ratio(b, inner) < 1.12 && ratio(b, outer) < 1.12) {
+      ghostBorders++; if (el.matches("input,select,textarea,[role=textbox],[role=combobox]")) ghostFields++;
+      if (ghostEx.length < 3) ghostEx.push(desc(el) + " border " + r1(ratio(b, inner)) + ":1");
+    }
+  }
+  // Vertical rhythm: the visible gap between consecutive top-level blocks of main, from the last
+  // content of one to the first content of the next. Near-misses (48 vs 52) read as sloppy;
+  // deliberately different gaps (a hero's 96 vs 48 between sections) don't.
+  const contentBox = (sec) => { let t = Infinity, b = -Infinity; for (const el of visible) { if (!sec.contains(el) || pinned(el)) continue; if (!(directText(el).length >= 2 || /^(IMG|VIDEO|CANVAS|svg|INPUT|BUTTON)$/.test(el.tagName))) continue; const q = rects.get(el); t = Math.min(t, q.top); b = Math.max(b, q.bottom); } return t < b ? { t, b } : null; };
+  const secs = Array.from(qMain.children).filter((c) => rects.has(c) && !pinned(c)).map((c) => ({ c, box: contentBox(c) })).filter((x) => x.box);
+  const gaps = [];
+  for (let i = 1; i < secs.length; i++) { const g = Math.round(secs[i].box.t - secs[i - 1].box.b); if (g >= 16 && g <= 400) gaps.push(g); }
+  let gapNear = 0; const qGapEx = [];
+  const snap4 = (g) => Math.round(g / 4) * 4, uniq = [...new Set(gaps.map(snap4))].sort((a, b) => a - b);
+  for (let i = 1; i < uniq.length; i++) { const a = uniq[i - 1], b = uniq[i]; if (b - a <= Math.max(8, a * 0.12)) { gapNear++; if (qGapEx.length < 3) qGapEx.push(a + "px vs " + b + "px"); } }
+  // Image scale: a large landscape screenshot shown as a thumbnail of its text, not linked to a
+  // bigger view and not a specimen.
+  let thumbs = 0; const thumbEx = [];
+  for (const im of mine("img")) {
+    const r = im.getBoundingClientRect(), nw = im.naturalWidth, nh = im.naturalHeight;
+    if (r.width < 80 || nw < 1000 || nw / Math.max(1, nh) < 1.2 || im.closest("a[href],button,[data-kesai-specimen]")) continue;
+    const col = (im.closest("section,article,main") || document.body).getBoundingClientRect().width;
+    if (r.width / nw < 0.35 && r.width < 0.5 * col) { thumbs++; if (thumbEx.length < 3) thumbEx.push(desc(im) + " at " + Math.round((r.width / nw) * 100) + "% (" + Math.round(r.width) + " of " + nw + "px) in a " + Math.round(col) + "px column"); }
+  }
+  // Alignment: text that starts 3–8px from a neighbour's start in the same section reads as a
+  // mistake. Display type (≥32px) is left out: its side bearing shifts the glyphs by a few px.
+  let nearAlign = 0; const alignEx = [];
+  const textStart = (el) => { for (const n of el.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); const q = rg.getClientRects()[0]; return q ? q.left : null; } return null; };
+  for (const sec of Array.from(qMain.querySelectorAll(":scope > *, section, article"))) {
+    if (!rects.has(sec)) continue;
+    const starts = [];
+    for (const el of visible) {
+      if (!sec.contains(el) || el === sec || !/^(H[1-6]|P|FIGCAPTION|BLOCKQUOTE|DT|DD|LABEL)$/.test(el.tagName)) continue;
+      const s = st(el); if (s.textAlign === "center" || s.textAlign === "right" || px(s.fontSize) >= 32 || el.closest("nav,table,ul,ol,button,a,pre,code,[role=tablist]")) continue;
+      const x = textStart(el); if (x !== null) starts.push({ x: Math.round(x), el });
+    }
+    const xs = [...new Set(starts.map((q) => q.x))].sort((a, b) => a - b);
+    for (let i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] >= 3 && xs[i] - xs[i - 1] <= 8) { nearAlign++; if (alignEx.length < 3) { const a = starts.find((q) => q.x === xs[i - 1]), b = starts.find((q) => q.x === xs[i]); alignEx.push(desc(a.el) + " at x=" + xs[i - 1] + " vs " + desc(b.el) + " at x=" + xs[i]); } }
+  }
+  // Headings: a last line holding one short word (widow), or a heading with nothing after it.
+  let widows = 0, orphanHeads = 0; const headBreakEx = [];
+  for (const h of visible.filter((el) => /^H[1-4]$/.test(el.tagName))) {
+    const rg = document.createRange(); rg.selectNodeContents(h);
+    const lines = new Map(); for (const q of Array.from(rg.getClientRects())) { if (q.width < 1) continue; const k = Math.round(q.top / 4); lines.set(k, (lines.get(k) || 0) + q.width); }
+    const ws = Array.from(lines.values());
+    if (ws.length >= 2 && words(h.innerText).length >= 4 && ws[ws.length - 1] < 0.2 * Math.max(...ws)) { widows++; if (headBreakEx.length < 3) headBreakEx.push("widow in " + desc(h)); }
+    let next = h.nextElementSibling; while (next && !rects.has(next)) next = next.nextElementSibling;
+    if (!next && h.parentElement && h.parentElement !== qMain && /^H[2-4]$/.test(h.tagName)) {
+      const after = Array.from(h.parentElement.children).filter((c) => c !== h && rects.has(c) && rects.get(c).top >= rects.get(h).bottom - 1);
+      if (!after.length && clip(h.parentElement.innerText, 400).length <= clip(h.innerText, 400).length + 2) { orphanHeads++; if (headBreakEx.length < 3) headBreakEx.push("nothing after " + desc(h)); }
+    }
+  }
+  // Focus order in the DOM: positive tabindex, and focusables a container reorders visually.
+  const posTab = mine("[tabindex]").filter((el) => Number(el.getAttribute("tabindex")) > 0).length;
+  let reordered = 0; const reorderEx = [];
+  for (const el of visible) {
+    const s = st(el); if (!/flex|grid/.test(s.display)) continue;
+    const kids = Array.from(el.children).filter((c) => rects.has(c) && c.matches("a[href],button,input,select,textarea,[tabindex]:not([tabindex='-1'])") || (rects.has(c) && c.querySelector("a[href],button,input,select,textarea")));
+    if (kids.length < 2) continue;
+    if (/reverse/.test(s.flexDirection) || kids.some((c) => st(c).order !== "0")) { reordered++; if (reorderEx.length < 3) reorderEx.push(desc(el) + (/reverse/.test(s.flexDirection) ? " (" + s.flexDirection + ")" : " (order)")); }
+  }
   pseudoOff.remove();
   const cleanUrl = ((location.origin && location.origin !== "null" ? location.origin : "") + (location.pathname || "")).slice(0, 160);
   return JSON.stringify({
@@ -1046,15 +1147,15 @@ const SOURCE = String.raw`(() => {
     effects: { borderShadow, hardShadows, loops, shadows, distinctShadows: shadowSet.size, glows, glass, textGlow, blobs, patternBg, infinite, entrance, revealHidden, slowTransitions: slowT },
     shape: { surfaces, pills, radius: radiusTop, topRadiusShare: surfaces ? per(radiusTop.length ? radiusTop[0][1] : 0, surfaces - pills) : 0,
       roles: { controls: top(roleR.control, 5), containers: top(roleR.container, 5), ctl: roleN.control, box: roleN.container }, offCorner, cornerEx },
-    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp), off: Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).sort((a, b) => b[1] - a[1]).slice(0, 5), total: sumSp },
+    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp), off: Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).sort((a, b) => b[1] - a[1]).slice(0, 5), total: sumSp, all: top(spacing, 40) },
     frames: { n: frames.size, nested, nestedData, examples: nestedEx, cardedShare: per(cardedArea, Math.max(mr.width * Math.max(mr.height, H), 1)), fieldCards },
     marks: { sepDots, statusDots, bareDots, dotExamples: dotEx, stripes, stripeExamples: stripeEx, hairlines, iconTiles, tileExamples: tileEx, bulletIcons, steppers, bareDeltas, deltaExamples: deltaEx, emoji, emojiExamples: emojiEx, sparkles },
     badges: { n: badges, hues: badgeFams.size, inRows: rowBadges, hype: hypePills, examples: badgeEx },
     grids: grids.map(({ el, ...g }) => g), deadBand: { share: Math.round(deadBand * 100) / 100, px: Math.round(deadPx) },
     buttons: { n: btns.length, maxWords, long, unnamed, genericCtas: pairs },
     tables: { numeric, tabular, mixedCols },
-    contrast: { checked, fails, greyOnTint, worst: worst.slice(0, 4) },
-    targets: { n: interactive.length, under24, under44, examples: targetEx },
+    contrast: { checked, fails, greyOnTint, worst: worst.slice(0, 4), apca: { low: apcaLow, share: per(apcaChars, textChars), examples: apcaEx } },
+    targets: { n: interactive.length, under24, under44, examples: targetEx, examples44: target44Ex },
     focus: { tested, none: noRing, fv, examples: focusEx },
     fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), anchors, filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
     style: { warmNeutralBg: warmNeutral, bigImages, lucide: svgs.filter((g) => /lucide/.test(cls(g))).length, svgIcons: svgs.length, landingTemplate: landing, dashboardTemplate: dashboard },
@@ -1067,9 +1168,10 @@ const SOURCE = String.raw`(() => {
     resources: { failed: failedRes.length, examples: resEx },
     headings: { skipped, rhythm, stragglers },
     polish: { justified, cramped, bounce, wideTrack, halos, blobShapes },
-    read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: gapEx }, repeats: { n: repeated.length, examples: repEx },
+    read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: qGapEx }, repeats: { n: repeated.length, examples: repEx },
       emptyClaims: { n: emptyLies, examples: emptyEx }, media: { bands, blur: blurFill, examples: mediaEx }, panels: { crammed, examples: panelEx },
       disclosure: { n: discN, vague: discVague, examples: discEx }, commands: { n: cmdN, wraps: cmdWrap, noCopy: cmdNoCopy, examples: cmdEx } },
+    quality: { ghostBorders, ghostFields, ghostExamples: ghostEx, rhythm: { gaps, near: gapNear, examples: qGapEx }, thumbs, thumbExamples: thumbEx, align: { near: nearAlign, examples: alignEx }, headings: { widows, orphans: orphanHeads, examples: headBreakEx }, focusDom: { positiveTabindex: posTab, reordered, examples: reorderEx } },
     scope: { reproduction: { regions: reproRoots.length, names: reproRoots.slice(0, 4).map((el) => clip(el.getAttribute("data-kesai-reproduction") || el.getAttribute("aria-label") || el.id || el.tagName.toLowerCase(), 40)), share: per(reproChars, reproChars + textChars) } },
   });
 })()`;

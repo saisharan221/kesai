@@ -8,10 +8,10 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.9";
+export const PLAYBOOK_VERSION = "2026-12-06.v3.10";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 73;
+export const CHECK_COUNT = 84;
 
 export const AGGRESSIVENESS_LEVELS = ["subtle", "bold", "overhaul"] as const;
 export type Aggressiveness = (typeof AGGRESSIVENESS_LEVELS)[number];
@@ -693,6 +693,8 @@ export interface ElementPattern {
   use: string;
   rules: string[];
   checks: string[];
+  /** Drawn from Kesai's own pages: what right looks like, and the version to avoid. */
+  example?: { do: string; dont: string };
 }
 
 export const ELEMENT_PATTERNS: ElementPattern[] = [
@@ -737,6 +739,67 @@ export const ELEMENT_PATTERNS: ElementPattern[] = [
       "It counts as one fact: don't restate either number elsewhere on the page.",
     ],
     checks: ["repeated-text"],
+  },
+  {
+    id: "before-after-slider",
+    name: "Before/after comparison slider",
+    use: "The original and a rebuild of the same state, compared in one frame (a part's /compare view).",
+    rules: [
+      "Both renders at the same size, state and crop, aligned pixel for pixel, so only the differences move.",
+      "The handle is a real control: role slider, arrow keys move it 10%, Home and End go to either side, and both ends stay labelled.",
+      "Starts at 50% and never animates on its own; at phone width, switch to a two-way toggle.",
+    ],
+    checks: ["image-scale", "state-delta", "focus-order"],
+    example: {
+      do: "For the command-menu compare: Twenty's menu and the kit's at the same width in the same open state, the handle labelled Original and Kit, arrow keys moving it.",
+      dont: "Two screenshots of different sizes side by side with Before and After captions under them, so the eye compares crops instead of the component.",
+    },
+  },
+  {
+    id: "playground-frame",
+    name: "Live component playground frame",
+    use: "A running copy of a part the reader can try on the page.",
+    rules: [
+      "Mark it `data-kesai-reproduction`: it keeps the original's density and type, and is scored by @kesai/verify, not the page rules.",
+      "One frame on the original's own surface colour, never a card inside a card.",
+      "The keys it answers to sit beside it as text (⌘K opens, arrows move, Enter runs); it takes focus only when the reader clicks or Tabs in, never on load.",
+      "A Reset control returns it to its first state.",
+    ],
+    checks: ["nested-frames", "focus-order", "reduced-motion"],
+    example: {
+      do: "On the command-menu part page: the live menu in one bordered frame on Twenty's surface, its keys listed beside it and Reset under it.",
+      dont: "An iframe in a card in a section card that grabs focus on load, so Tab skips the page's own links.",
+    },
+  },
+  {
+    id: "keyboard-flow-replay",
+    name: "Keyboard-flow replay",
+    use: "Showing a part's keyboard and screen-reader behaviour step by step.",
+    rules: [
+      "One row per step: the key pressed, what changed on screen, what the screen reader said.",
+      "A key that says nothing reads “(silent)”; it is a finding, not a gap to hide.",
+      "It plays only when asked; previous and next are buttons, and with reduced motion it jumps between steps.",
+    ],
+    checks: ["reduced-motion", "state-delta"],
+    example: {
+      do: "The Excalidraw help-dialog transcript: “?” opens it and is spoken as “dialog, modal” then “link, Read our blog”; each Tab names the next link; PageDown and Escape say nothing and show as (silent).",
+      dont: "An autoplaying GIF of keys being pressed with no transcript, which a screen-reader user can't follow and a reader can't pause.",
+    },
+  },
+  {
+    id: "evidence-table",
+    name: "Evidence table",
+    use: "Measured values with where they came from: padding, radius, timing, each with its source line and token.",
+    rules: [
+      "Columns: element, property, value, source. Group rows by element and name each element once.",
+      "Values tabular and aligned; the token sits beside the raw value (#ffffff, --island-bg-color); the source links to file and line.",
+      "No card around it and no KPI tiles: it is a table.",
+    ],
+    checks: ["tabular-nums", "carded", "label-gap"],
+    example: {
+      do: "The Excalidraw help-dialog evidence: dialog radius 12px from Modal.scss:74, background #ffffff (--island-bg-color) from Modal.scss:70, then the title's 20px from Dialog.scss:12 under its own element.",
+      dont: "A grid of cards that each show one big number without its source, so nobody can check it or rebuild from it.",
+    },
   },
 ];
 

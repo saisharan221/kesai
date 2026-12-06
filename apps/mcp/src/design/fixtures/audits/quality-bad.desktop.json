@@ -1,0 +1,490 @@
+{
+  "v": "kesai-audit/12",
+  "url": "file:///private/tmp/claude-501/-Users-keenansylo--videntic-t3code-worktrees-component-library-t3-teardowns-mcp-f5cd39d4d09de1bf/58bfa95e-106e-4491-b6ea-8b785499",
+  "title": "",
+  "vp": {
+    "w": 1440,
+    "h": 900
+  },
+  "page": {
+    "h": 1745
+  },
+  "theme": "light",
+  "elements": 41,
+  "truncated": false,
+  "textChars": 452,
+  "type": {
+    "sizes": [[15, 341], [24, 61], [17.6, 42], [22.5, 8]],
+    "weights": [[400, 341], [700, 111]],
+    "families": [["system-ui", 452]],
+    "bodyPx": 15,
+    "h1Px": null,
+    "small": 0,
+    "smallExamples": [],
+    "upper": 0,
+    "mono": 0,
+    "serifHeadings": 0,
+    "italicDisplay": 0,
+    "tightBody": 0,
+    "tightLeading": 0,
+    "twoTone": 0,
+    "accentWord": 0,
+    "h1Share": 0,
+    "titleCase": 0,
+    "largest": [
+      [24, "A heading that wraps so its last word sits alone on a line o"],
+      [22.5, "Overview"],
+      [17.6, "Feature"],
+      [17.6, "Feature"],
+      [17.6, "Feature"]
+    ]
+  },
+  "text": {
+    "centered": 0,
+    "flush": 0,
+    "slogans": 0,
+    "arrowLinks": 0,
+    "heroPill": null,
+    "eyebrows": 0,
+    "eyebrowExamples": [],
+    "indices": 0,
+    "subStacks": 1,
+    "subExamples": ["h2 \"Overview\""],
+    "echoes": 0,
+    "explainers": 5,
+    "explainerExamples": [
+      "h3 \"Feature\"",
+      "h3 \"Feature\"",
+      "h3 \"Feature\"",
+      "h3 \"Feature\"",
+      "h2 \"Overview\""
+    ],
+    "paragraphs": 0,
+    "longLines": 0,
+    "hype": [],
+    "fake": [],
+    "emDash": 0,
+    "words": 86
+  },
+  "color": {
+    "families": []
+  },
+  "gradients": {
+    "n": 0,
+    "area": 0,
+    "text": 0,
+    "purple": false,
+    "families": []
+  },
+  "effects": {
+    "borderShadow": 0,
+    "hardShadows": 0,
+    "loops": 0,
+    "shadows": 0,
+    "distinctShadows": 0,
+    "glows": 0,
+    "glass": 0,
+    "textGlow": 0,
+    "blobs": 0,
+    "patternBg": 0,
+    "infinite": 0,
+    "entrance": 0,
+    "revealHidden": 0,
+    "slowTransitions": 0
+  },
+  "shape": {
+    "surfaces": 6,
+    "pills": 0,
+    "radius": [[0, 6]],
+    "topRadiusShare": 1000,
+    "roles": {
+      "controls": [[0, 2]],
+      "containers": [[0, 4]],
+      "ctl": [2, 0],
+      "box": [4, 0]
+    },
+    "offCorner": 0,
+    "cornerEx": []
+  },
+  "spacing": {
+    "values": [
+      [16, 20],
+      [15, 16],
+      [18, 10],
+      [8, 4],
+      [24, 2],
+      [52, 2],
+      [19, 2],
+      [56, 2],
+      [12, 2],
+      [20, 2],
+      [10, 2],
+      [48, 1],
+      [4, 1],
+      [60, 1]
+    ],
+    "distinct": 14,
+    "off4": 447.8,
+    "off": [[15, 16], [18, 10], [19, 2], [10, 2]],
+    "total": 67,
+    "all": [
+      [16, 20],
+      [15, 16],
+      [18, 10],
+      [8, 4],
+      [24, 2],
+      [52, 2],
+      [19, 2],
+      [56, 2],
+      [12, 2],
+      [20, 2],
+      [10, 2],
+      [48, 1],
+      [4, 1],
+      [60, 1]
+    ]
+  },
+  "frames": {
+    "n": 4,
+    "nested": 0,
+    "nestedData": 0,
+    "examples": [],
+    "cardedShare": 84.4,
+    "fieldCards": 0
+  },
+  "marks": {
+    "sepDots": 0,
+    "statusDots": 0,
+    "bareDots": 0,
+    "dotExamples": [],
+    "stripes": 0,
+    "stripeExamples": [],
+    "hairlines": 0,
+    "iconTiles": 0,
+    "tileExamples": [],
+    "bulletIcons": 0,
+    "steppers": 0,
+    "bareDeltas": 0,
+    "deltaExamples": [],
+    "emoji": 0,
+    "emojiExamples": [],
+    "sparkles": 0
+  },
+  "badges": {
+    "n": 0,
+    "hues": 0,
+    "inRows": 0,
+    "hype": 0,
+    "examples": []
+  },
+  "grids": [],
+  "deadBand": {
+    "share": 0,
+    "px": 0
+  },
+  "buttons": {
+    "n": 1,
+    "maxWords": 1,
+    "long": [],
+    "unnamed": 0,
+    "genericCtas": 0
+  },
+  "tables": {
+    "numeric": 0,
+    "tabular": 0,
+    "mixedCols": 0
+  },
+  "contrast": {
+    "checked": 25,
+    "fails": 1,
+    "greyOnTint": 0,
+    "worst": [
+      {
+        "t": "Save",
+        "r": 3.5,
+        "px": 15
+      }
+    ],
+    "apca": {
+      "low": 0,
+      "share": 0,
+      "examples": []
+    }
+  },
+  "targets": {
+    "n": 10,
+    "under24": 0,
+    "under44": 2,
+    "examples": [],
+    "examples44": ["163×33 input", "65×38 button.btn \"Save\""]
+  },
+  "focus": {
+    "tested": 10,
+    "none": 9,
+    "fv": true,
+    "examples": [
+      "a.more \"Learn more\"",
+      "a.more \"Learn more\"",
+      "a.more \"Learn more\"",
+      "a.more \"Learn more\"",
+      "a \"First\"",
+      "a \"Second\"",
+      "a \"Third\"",
+      "a \"Jump\""
+    ]
+  },
+  "fold": {
+    "buttons": [],
+    "anchors": [["First", ""], ["Second", ""], ["Third", ""], ["Jump", ""]],
+    "filled": 0,
+    "headings": ["Feature", "Feature", "Feature", "Feature"],
+    "firstControlY": 170,
+    "summaryCardsH": 0,
+    "gradientShare": 0
+  },
+  "style": {
+    "warmNeutralBg": false,
+    "bigImages": 1,
+    "lucide": 0,
+    "svgIcons": 0,
+    "landingTemplate": 0,
+    "dashboardTemplate": 0
+  },
+  "layout": {
+    "overflowX": false,
+    "overflowXBy": 0,
+    "overflowXExamples": [],
+    "overflowText": 0,
+    "overflowTextExamples": [],
+    "flushCards": 0,
+    "brokenImages": 0,
+    "brokenImageExamples": [],
+    "distorted": 0,
+    "distortedExamples": [],
+    "cropped": 0,
+    "croppedExamples": [],
+    "crushed": 0,
+    "crushedExamples": []
+  },
+  "overlap": {
+    "sampled": 75,
+    "text": 0,
+    "textExamples": [],
+    "floatingBars": 0,
+    "boxes": 0,
+    "boxExamples": [],
+    "seams": 0,
+    "seamExamples": []
+  },
+  "clip": {
+    "text": 0,
+    "textExamples": [],
+    "scrollNoCue": 0,
+    "scrollCued": 0,
+    "scrollExamples": [],
+    "chartCut": 0,
+    "chartEdge": 0,
+    "chartSpill": 0,
+    "chartCollide": 0,
+    "chartOnLine": 0,
+    "chartExamples": []
+  },
+  "entities": {
+    "unmarked": 0,
+    "same": 0,
+    "colours": 0,
+    "examples": []
+  },
+  "truncation": {
+    "n": 0,
+    "identity": 0,
+    "examples": []
+  },
+  "prices": [],
+  "resources": {
+    "failed": 0,
+    "examples": []
+  },
+  "headings": {
+    "skipped": 0,
+    "rhythm": 0,
+    "stragglers": 0
+  },
+  "polish": {
+    "justified": 0,
+    "cramped": 0,
+    "bounce": 0,
+    "wideTrack": 0,
+    "halos": 0,
+    "blobShapes": 0
+  },
+  "read": {
+    "measure": {
+      "over": 0,
+      "max": 0,
+      "examples": []
+    },
+    "labelGap": {
+      "rows": 0,
+      "wide": 0,
+      "max": 0,
+      "examples": ["84px vs 92px"]
+    },
+    "repeats": {
+      "n": 1,
+      "examples": ["4x \"some text about it here.\""]
+    },
+    "emptyClaims": {
+      "n": 0,
+      "examples": []
+    },
+    "media": {
+      "bands": 0,
+      "blur": 0,
+      "examples": []
+    },
+    "panels": {
+      "crammed": 0,
+      "examples": []
+    },
+    "disclosure": {
+      "n": 0,
+      "vague": 0,
+      "examples": []
+    },
+    "commands": {
+      "n": 0,
+      "wraps": 0,
+      "noCopy": 0,
+      "examples": []
+    }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": {
+      "gaps": [91, 246, 83],
+      "near": 1,
+      "examples": ["84px vs 92px"]
+    },
+    "thumbs": 1,
+    "thumbExamples": ["img.thumb at 13% (300 of 2400px) in a 1040px column"],
+    "align": {
+      "near": 1,
+      "examples": [
+        "h2 \"Overview\" at x=200 vs p.indent \"This paragraph starts four pixels to\" at x=204"
+      ]
+    },
+    "headings": {
+      "widows": 0,
+      "orphans": 1,
+      "examples": ["nothing after h3 \"Lonely heading\""]
+    },
+    "focusDom": {
+      "positiveTabindex": 1,
+      "reordered": 1,
+      "examples": ["div.rev \"First Second Third\" (row-reverse)"]
+    }
+  },
+  "scope": {
+    "reproduction": {
+      "regions": 0,
+      "names": [],
+      "share": 0
+    }
+  },
+  "probe": {
+    "v": "kesai-probe/1",
+    "reducedMotion": false,
+    "states": {
+      "tested": 8,
+      "deltas": [
+        {
+          "desc": "a \"Learn more\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        },
+        {
+          "desc": "a \"Learn more\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        },
+        {
+          "desc": "a \"Learn more\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        },
+        {
+          "desc": "a \"Learn more\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        },
+        {
+          "desc": "a \"First\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        },
+        {
+          "desc": "a \"Second\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        },
+        {
+          "desc": "a \"Third\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        },
+        {
+          "desc": "a \"Jump\"",
+          "kind": "link",
+          "hover": 0,
+          "focus": 0,
+          "active": 0
+        }
+      ]
+    },
+    "focusOrder": {
+      "stops": 10,
+      "backward": 1,
+      "examples": ["a \"Jump\" → a \"Learn more\" (499px up)"]
+    },
+    "focal": {
+      "candidates": 7,
+      "top": [
+        {
+          "desc": "img \"Dashboard\"",
+          "share": 0.45
+        },
+        {
+          "desc": "h2 \"A heading that wraps so \"",
+          "share": 0.33
+        },
+        {
+          "desc": "h2 \"Overview\"",
+          "share": 0.07
+        }
+      ],
+      "ratio": 1.38
+    },
+    "blowout": {
+      "n": 0,
+      "examples": []
+    },
+    "motion": null
+  }
+}

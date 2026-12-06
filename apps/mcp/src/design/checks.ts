@@ -101,7 +101,15 @@ export interface AuditReport {
     cornerEx?: string[];
   };
   /** `off`: the most-used values off the 4px grid, [px, uses]; `total`: all uses (audit/10). */
-  spacing: { values: Pair[]; distinct: number; off4: number; off?: Pair[]; total?: number };
+  spacing: {
+    values: Pair[];
+    distinct: number;
+    off4: number;
+    off?: Pair[];
+    total?: number;
+    /** Every distinct value with its uses (audit/12). */
+    all?: Pair[];
+  };
   frames: {
     n: number;
     nested: number;
@@ -138,8 +146,16 @@ export interface AuditReport {
     fails: number;
     greyOnTint: number;
     worst: { t: string; r: number; px: number }[];
+    /** APCA (W3 0.0.98G): text under Lc 45 (body) / Lc 30 (large or bold); share in ‰ (audit/12). */
+    apca?: { low: number; share: number; examples: string[] };
   };
-  targets: { n: number; under24: number; under44: number; examples: string[] };
+  targets: {
+    n: number;
+    under24: number;
+    under44: number;
+    examples: string[];
+    examples44?: string[];
+  };
   focus: { tested: number; none: number; fv: boolean; examples: string[] };
   fold: {
     buttons: string[];
@@ -230,6 +246,38 @@ export interface AuditReport {
     wideTrack: number;
     halos: number;
     blobShapes: number;
+  };
+  /** Visual quality (audit/12): borders, rhythm, image scale, alignment, heading breaks, DOM order. */
+  quality?: {
+    ghostBorders: number;
+    ghostFields: number;
+    ghostExamples: string[];
+    rhythm: { gaps: number[]; near: number; examples: string[] };
+    thumbs: number;
+    thumbExamples: string[];
+    align: { near: number; examples: string[] };
+    headings: { widows: number; orphans: number; examples: string[] };
+    focusDom: { positiveTabindex: number; reordered: number; examples: string[] };
+  };
+  /** The screenshot probe (tools/design --probe / --matrix): real input and pixels. */
+  probe?: {
+    v: string;
+    reducedMotion: boolean;
+    /** Share of the control's pixels that change from rest, per state. */
+    states: {
+      tested: number;
+      deltas: {
+        desc: string;
+        kind: "button" | "link" | "field" | "tab";
+        hover: number;
+        focus: number;
+        active: number;
+      }[];
+    };
+    focusOrder: { stops: number; backward: number; examples: string[] };
+    focal: { candidates: number; top: { desc: string; share: number }[]; ratio: number | null };
+    blowout: { n: number; examples: string[] };
+    motion: { n: number; examples: string[] } | null;
   };
 }
 
@@ -410,6 +458,13 @@ export interface CheckResult {
   /** What the checks didn't judge, and why (reproduction surfaces). */
   scope?: string;
   findings: Finding[];
+  /** One verdict per audited viewport and theme, when more than one was sent (breakpoint sweep). */
+  byViewport?: {
+    viewport: string;
+    verdict: "fix" | "warn" | "pass";
+    fail: string[];
+    warn: string[];
+  }[];
   missing: string[];
   next: string[];
   aggressivenessGuidance?: string;
@@ -1304,29 +1359,56 @@ export const CHECKS: CheckDef[] = [
       const d = a.spacing?.distinct;
       if (!isNum(d)) return null;
       const declared = c.specs?.spacing ?? [];
+      const all = (a.spacing?.all ?? []).filter(
+        (p): p is Pair => !!p && isNum(p[0]) && isNum(p[1]) && p[0] > 2,
+      );
+      const total = a.spacing?.total;
+      const uses = (ps: Pair[]) => ps.reduce((n, p) => n + p[1], 0);
+      const fmtPairs = (ps: Pair[]) =>
+        [...ps]
+          .sort((x, y) => y[1] - x[1])
+          .slice(0, 5)
+          .map(([v, n]) => `${v}px ×${n}`)
+          .join(", ");
+      // A declared scale is the contract: only values outside it are strays.
+      if (declared.length && all.length && isNum(total) && total > 0) {
+        const strays = all.filter((p) => !declared.includes(p[0]));
+        const share = Math.round((uses(strays) / total) * 1000);
+        const m = `${d} values, ${strays.length} outside your scale (${fmt(share / 10)}% of uses)`;
+        if (share > 100 || strays.length >= 4)
+          return { status: "warn", measured: `${m}: ${fmtPairs(strays)}` };
+        return pass(strays.length ? `${m}: ${fmtPairs(strays)}` : m);
+      }
+      // Older audits (no `all`): declared values are still exempt from the off-grid list.
       const offPairs = (a.spacing?.off ?? []).filter(
         (p): p is Pair => !!p && isNum(p[0]) && isNum(p[1]) && !declared.includes(p[0]),
       );
-      const total = a.spacing?.total;
-      // audit/10 lists the offenders; older audits only have the share.
       const off =
         a.spacing?.off && isNum(total) && total > 0
-          ? Math.round((offPairs.reduce((n, p) => n + p[1], 0) / total) * 1000)
+          ? Math.round((uses(offPairs) / total) * 1000)
           : (a.spacing?.off4 ?? 0);
-      const top = offPairs.length
-        ? `; top off-grid: ${offPairs.map(([v, n]) => `${v}px ×${n}`).join(", ")}`
-        : "";
-      if (d > 16 || off > 600)
+      const offText = offPairs.length ? `; top off-grid: ${fmtPairs(offPairs)}` : "";
+      if (off > 600)
         return {
           status: "warn",
-          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid${top}`,
+          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid${offText}`,
         };
+      if (d > 16) {
+        // Too many steps, on grid or not: name the ones to merge (used least, next to a neighbour).
+        const steps = all.map((p) => p[0]).sort((x, y) => x - y);
+        const rare = all.filter((p) => p[1] <= 2).map((p) => p[0]);
+        return {
+          status: "warn",
+          measured: `${d} distinct steps (${steps.join("/")}px), more than a 5–8 step scale${rare.length ? `; used ≤2×: ${rare.sort((x, y) => x - y).join("/")}px` : ""}${offText}`,
+          fix: "Merge to 5–8 steps: fold the rarely used values into their nearest neighbour, or declare your scale in specs.spacing.",
+        };
+      }
       if (d <= 3 && (a.textChars ?? 0) > 400)
         return {
           status: "warn",
           measured: `only ${d} spacing values: no rhythm between and within groups`,
         };
-      return pass(`${d} spacing values, ${fmt(off / 10)}% off the 4px grid${top}`);
+      return pass(`${d} spacing values, ${fmt(off / 10)}% off the 4px grid${offText}`);
     },
   },
   // Templates --------------------------------------------------------------------------------
@@ -1579,7 +1661,10 @@ export const CHECKS: CheckDef[] = [
           measured: `${u} targets under 24px (${list(a.targets?.examples as string[], 2)})`,
         };
       if (c.phone && (a.targets?.under44 ?? 0) >= 3)
-        return { status: "warn", measured: `${a.targets?.under44} targets under 44px on phone` };
+        return {
+          status: "warn",
+          measured: `${a.targets?.under44} controls under 44px on phone${a.targets?.examples44?.length ? ` (${list(a.targets.examples44 as string[], 3)})` : ""}`,
+        };
       return pass(`${a.targets?.n} targets ok`);
     },
   },
@@ -1599,6 +1684,281 @@ export const CHECKS: CheckDef[] = [
             measured: `${n} of ${t} controls show no focus change (${list(a.focus?.examples as string[], 2)})`,
           }
         : pass(`${t} controls show focus`);
+    },
+  },
+  // Visual quality (audit/12 + the screenshot probe) ------------------------------------------
+  {
+    id: "state-delta",
+    title: "Hover, focus and press are visible",
+    measures:
+      "Screenshot probe: drives a real mouse hover, keyboard focus and mouse press on up to 12 first-viewport controls and measures the share of each control's pixels that change from rest.",
+    fix: "Give every control a visible :hover (background or underline), a :focus-visible ring and a pressed state on buttons (a darker fill or 1px inset), all from theme tokens.",
+    run(a) {
+      const d = a.probe?.states?.deltas;
+      if (!Array.isArray(d) || !d.length) return null;
+      // Under 0.5% of the control's pixels is no visible change (a subtle #fff → #f4f5f7 hover moves 4%+).
+      const none = (v: unknown) => isNum(v) && v < 0.005;
+      const names = (xs: typeof d) => [...new Set(xs.map((x) => x?.desc ?? "?"))];
+      const noFocus = d.filter((x) => none(x?.focus));
+      const noHover = d.filter((x) => x?.kind !== "field" && none(x?.hover));
+      const noPress = d.filter((x) => x?.kind === "button" && none(x?.active));
+      const evidence = [
+        ...noFocus.map((x) => `${x?.desc}: no pixel change on keyboard focus`),
+        ...noHover.map((x) => `${x?.desc}: no pixel change on hover`),
+        ...noPress.map((x) => `${x?.desc}: no pixel change when pressed`),
+      ];
+      if (noFocus.length)
+        return {
+          status: "fail",
+          measured: `${noFocus.length} of ${d.length} controls look the same with keyboard focus (${list(names(noFocus), 3)})${noHover.length ? `; ${noHover.length} with no hover` : ""}`,
+          evidence,
+        };
+      if (noHover.length || noPress.length)
+        return {
+          status: "warn",
+          measured: [
+            noHover.length
+              ? `${noHover.length} of ${d.length} controls show no hover (${list(names(noHover), 3)})`
+              : "",
+            noPress.length
+              ? `${noPress.length} buttons show no pressed state (${list(names(noPress), 2)})`
+              : "",
+          ]
+            .filter(Boolean)
+            .join("; "),
+          evidence,
+        };
+      return pass(`${d.length} controls change visibly on hover, focus and press`);
+    },
+  },
+  {
+    id: "focus-order",
+    title: "Tab order follows the reading order",
+    measures:
+      "Screenshot probe: Tabs through the page and flags a stop that jumps back up the page within the same column; audit: positive tabindex and flex/grid reordering (row-reverse, order) around focusable children.",
+    fix: "Make DOM order match visual order: drop positive tabindex, and reorder the markup instead of using order or *-reverse on rows with links or buttons.",
+    run(a) {
+      const back = a.probe?.focusOrder?.backward;
+      const dom = a.quality?.focusDom;
+      if (!isNum(back) && !dom) return null;
+      const pos = dom?.positiveTabindex ?? 0;
+      const re = dom?.reordered ?? 0;
+      const evidence = [
+        ...strs(a.probe?.focusOrder?.examples).map((e) => `Tab jumps back: ${e}`),
+        ...(pos ? [`${pos} element${pos === 1 ? "" : "s"} with tabindex > 0`] : []),
+        ...strs(dom?.examples).map((e) => `reordered: ${e}`),
+      ];
+      const causes = [
+        pos ? `${pos} positive tabindex` : "",
+        re ? `${re} reordered row${re === 1 ? "" : "s"}` : "",
+      ].filter(Boolean);
+      // A measured backward jump with a cause in the DOM is a confirmed failure (WCAG 2.4.3).
+      if ((back ?? 0) >= 1 && causes.length)
+        return {
+          status: "fail",
+          measured: `Tab jumps back up the page ${back}× (${causes.join(", ")})`,
+          evidence,
+        };
+      if ((back ?? 0) >= 1 || causes.length)
+        return {
+          status: "warn",
+          measured:
+            (back ?? 0) >= 1
+              ? `Tab jumps back up the page ${back}×`
+              : `${causes.join(", ")}: focus order may not match what's on screen`,
+          evidence,
+        };
+      return pass(
+        isNum(back)
+          ? `${a.probe?.focusOrder?.stops} Tab stops in reading order`
+          : "no tab-order overrides",
+      );
+    },
+  },
+  {
+    id: "apca-contrast",
+    title: "Perceptual contrast (APCA)",
+    measures:
+      "APCA Lc (W3 0.0.98G) of every text node against its background, alongside WCAG: body text under Lc 45, large or bold text under Lc 30. Catches thin grey text on dark surfaces that passes the WCAG ratio.",
+    fix: "Use the theme's muted foreground token, not a hand-picked grey; on dark surfaces lift muted text to ≥ Lc 45 (about #9ca3af on #0a0a0a) or make it larger.",
+    run(a) {
+      const x = a.contrast?.apca;
+      if (!x || !isNum(x.low)) return null;
+      return x.low >= 1
+        ? {
+            status: "warn",
+            measured: `${x.low} text node${x.low === 1 ? "" : "s"} below APCA Lc 45/30 (${list(strs(x.examples), 2)})`,
+            evidence: strs(x.examples),
+          }
+        : pass("all text clears APCA Lc 45 (body) / 30 (large)");
+    },
+  },
+  {
+    id: "invisible-borders",
+    title: "Borders and fields you can see",
+    measures:
+      "Borders under 1.12:1 against both sides (they vanish, most often after switching to dark) and inputs whose edge and fill both disappear into the page.",
+    fix: "Use the theme's border token for both themes (it has a dark value); a field needs a visible edge or fill (≥ 3:1 for its boundary, WCAG 1.4.11).",
+    run(a) {
+      const q = a.quality;
+      if (!q || !isNum(q.ghostBorders)) return null;
+      const ev = strs(q.ghostExamples);
+      if ((q.ghostFields ?? 0) >= 1)
+        return {
+          status: "fail",
+          measured: `${q.ghostFields} input${q.ghostFields === 1 ? "" : "s"} with no visible edge${q.ghostBorders ? `; ${q.ghostBorders} invisible borders` : ""}`,
+          evidence: ev,
+        };
+      if (q.ghostBorders >= 3)
+        return {
+          status: "warn",
+          measured: `${q.ghostBorders} borders under 1.12:1 on both sides (${list(ev, 2)})`,
+          evidence: ev,
+        };
+      return pass("borders are visible");
+    },
+  },
+  {
+    id: "image-blowout",
+    title: "Images sit in the theme",
+    measures:
+      "Screenshot probe: images and screenshots whose mean luminance is above 0.8 while the 8px around them is under 0.2 (a white screenshot glaring on a dark page).",
+    fix: 'Serve a dark screenshot through <picture><source media="(prefers-color-scheme: dark)">, or frame the light one in a surface that steps down to it.',
+    run(a) {
+      const b = a.probe?.blowout;
+      if (!b || !isNum(b.n)) return null;
+      return b.n >= 1
+        ? {
+            status: "warn",
+            measured: `${b.n} image${b.n === 1 ? "" : "s"} glare on the ${a.theme ?? ""} surface (${list(strs(b.examples), 2)})`,
+            evidence: strs(b.examples),
+          }
+        : pass("no image glares against its surface");
+    },
+  },
+  {
+    id: "reduced-motion",
+    title: "Reduced motion means no movement",
+    measures:
+      "Screenshot probe with prefers-reduced-motion: reduce: running animations and transitions that change anything but opacity (spinners and progress bars exempt).",
+    fix: "Wrap transforms, slides and scroll effects in @media (prefers-reduced-motion: no-preference), or swap them for an opacity fade.",
+    run(a) {
+      const m = a.probe?.motion;
+      if (!m || !isNum(m.n)) return null;
+      return m.n >= 1
+        ? {
+            status: "fail",
+            measured: `${m.n} animation${m.n === 1 ? " still moves" : "s still move"} with reduced motion (${list(strs(m.examples), 2)})`,
+            evidence: strs(m.examples),
+          }
+        : pass("only opacity animates with reduced motion");
+    },
+  },
+  {
+    id: "focal-point",
+    title: "One clear focal point above the fold",
+    measures:
+      "Screenshot probe: salience (ink × contrast × height on screen) of headings, buttons and media in the first viewport; the top one should carry clearly more than the next.",
+    fix: "Make one thing win: a larger or heavier h1, or the one primary button; step the competing heading or image down in size or contrast.",
+    lookFor: "how one element (headline or product shot) owns the first viewport",
+    run(a) {
+      const f = a.probe?.focal;
+      if (!f || !isNum(f.ratio)) return null;
+      const top = f.top ?? [];
+      const first = top[0];
+      const second = top[1];
+      // Two things nearly tied and neither owning half the salience: the eye has nowhere to land.
+      if (f.ratio < 1.5 && (first?.share ?? 1) < 0.5)
+        return {
+          status: "warn",
+          measured: `no focal point: ${first?.desc} (${Math.round((first?.share ?? 0) * 100)}%) vs ${second?.desc} (${Math.round((second?.share ?? 0) * 100)}%)`,
+          evidence: top.map(
+            (t) => `${t?.desc}: ${Math.round((t?.share ?? 0) * 100)}% of first-viewport salience`,
+          ),
+        };
+      return pass(`${first?.desc ?? "one element"} leads (${fmt(f.ratio)}× the next)`);
+    },
+  },
+  {
+    id: "vertical-rhythm",
+    title: "Section gaps share a rhythm",
+    measures:
+      "Gaps between the main column's top-level sections: two gaps a few px apart (84 vs 92) read as a mistake, not a choice.",
+    fix: "Pick one section gap from the spacing scale (e.g. 64 or 96) and use it everywhere; vary it only by a clear step.",
+    run(a) {
+      const r = a.quality?.rhythm;
+      if (!r || !isNum(r.near)) return null;
+      return r.near >= 1
+        ? {
+            status: "warn",
+            measured: `section gaps almost match (${list(strs(r.examples), 2)})`,
+            evidence: strs(r.examples),
+          }
+        : pass(
+            `${(r.gaps ?? []).length} section gap${(r.gaps ?? []).length === 1 ? "" : "s"} in rhythm`,
+          );
+    },
+  },
+  {
+    id: "image-scale",
+    title: "Screenshots are readable",
+    measures:
+      "Large screenshots (≥ 1000px wide) shown under 35% of their size and under half the column: a thumbnail of text nobody can read.",
+    fix: "Show the screenshot at column width, crop to the part that matters, or link a thumbnail to the full size.",
+    run(a) {
+      const q = a.quality;
+      if (!q || !isNum(q.thumbs)) return null;
+      return q.thumbs >= 1
+        ? {
+            status: "warn",
+            measured: `${q.thumbs} screenshot${q.thumbs === 1 ? "" : "s"} shrunk to a thumbnail (${list(strs(q.thumbExamples), 2)})`,
+            evidence: strs(q.thumbExamples),
+          }
+        : pass("screenshots shown at a readable scale");
+    },
+  },
+  {
+    id: "alignment",
+    title: "Shared left edges",
+    measures:
+      "Text blocks in one section whose left edges are 3–8px apart: close enough to look intended, far enough to look wrong.",
+    fix: "Snap them to one edge: remove the stray padding or margin, or indent by a full spacing step (16px+) if the offset is meant.",
+    run(a) {
+      const al = a.quality?.align;
+      if (!al || !isNum(al.near)) return null;
+      return al.near >= 1
+        ? {
+            status: "warn",
+            measured: `${al.near} near-miss left edge${al.near === 1 ? "" : "s"}`,
+            evidence: strs(al.examples),
+          }
+        : pass("text shares left edges");
+    },
+  },
+  {
+    id: "heading-breaks",
+    title: "Headings without widows or orphans",
+    measures:
+      "Headings whose last line is one short word (under 20% of the longest line), and section headings with nothing after them.",
+    fix: "Use text-wrap: balance on headings; remove a heading with no content, or move it next to the content it names.",
+    run(a) {
+      const h = a.quality?.headings;
+      if (!h || !isNum(h.widows)) return null;
+      const n = h.widows + (h.orphans ?? 0);
+      return n >= 1
+        ? {
+            status: "warn",
+            measured: [
+              h.widows ? `${h.widows} widowed heading${h.widows === 1 ? "" : "s"}` : "",
+              h.orphans
+                ? `${h.orphans} heading${h.orphans === 1 ? "" : "s"} with nothing after`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(", "),
+            evidence: strs(h.examples),
+          }
+        : pass("headings break cleanly");
     },
   },
   {
@@ -2452,7 +2812,7 @@ export function parseAudit(raw: string): { audit?: Audit; error?: string } {
 const vpLabel = (a: Audit): string => {
   const w = a.vp?.w ?? 0;
   const kind = w <= 480 ? "phone" : w < 1100 ? "tablet" : "desktop";
-  return `${kind} ${w}×${a.vp?.h ?? "?"}${a.theme ? ` ${a.theme}` : ""}`;
+  return `${kind} ${w}×${a.vp?.h ?? "?"}${a.theme ? ` ${a.theme}` : ""}${a.probe?.reducedMotion ? " reduced-motion" : ""}`;
 };
 
 const RANK: Record<Status, number> = { fail: 2, warn: 1, pass: 0 };
@@ -2514,6 +2874,9 @@ export function checkDesign(input: CheckInput): CheckResult {
       : undefined;
   const findings: Finding[] = [];
   let skipped = 0;
+  const perView = new Map(
+    parsed.map((p) => [p.label, { fail: [] as string[], warn: [] as string[] }]),
+  );
   for (const def of CHECKS) {
     let worst: (Outcome & { where: string[]; ev: string[] }) | null = null;
     for (const [index, { audit, label }] of parsed.entries()) {
@@ -2542,6 +2905,10 @@ export function checkDesign(input: CheckInput): CheckResult {
         out = null;
       }
       if (!out) continue;
+      if (out.status !== "pass" && !exceptions.has(def.id)) {
+        const soft = def.id.startsWith("spec-") && specSource ? "warn" : out.status;
+        perView.get(label)?.[soft].push(def.id);
+      }
       const kind = label.split(" ")[0] ?? label;
       const ev = (out.evidence ?? []).map((e) => (parsed.length > 1 ? `${kind}: ${e}` : e));
       if (!worst || RANK[out.status] > RANK[worst.status])
@@ -2618,6 +2985,10 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (!widths.some((w) => w <= 480)) missing.push("Phone audit (390×844).");
     if (!widths.some((w) => w > 480 && w < 1100)) suggested.push("Tablet audit (820×1180).");
     const themes = new Set(parsed.map((p) => p.audit.theme));
+    if (!parsed.some((p) => p.audit.probe))
+      suggested.push(
+        "Screenshot probe (hover/focus/press deltas, Tab order, focal point, image glare, reduced motion): `bun run check <url> --matrix` in tools/design.",
+      );
     if (dials.theme === "both" && themes.size < 2)
       missing.push(
         `Audit in ${themes.has("dark") ? "light" : "dark"} theme too (dials.theme = both).`,
@@ -2710,6 +3081,23 @@ export function checkDesign(input: CheckInput): CheckResult {
     summary: { fail, warn, pass: passN, skipped, exitCode: fail ? 1 : 0 },
     ...(suggested.length ? { suggested } : {}),
     ...(scope ? { scope } : {}),
+    ...(parsed.length > 1
+      ? {
+          byViewport: parsed.map(({ label }) => {
+            const v = perView.get(label) ?? { fail: [], warn: [] };
+            return {
+              viewport: label,
+              verdict: v.fail.length
+                ? ("fix" as const)
+                : v.warn.length
+                  ? ("warn" as const)
+                  : ("pass" as const),
+              fail: v.fail,
+              warn: v.warn,
+            };
+          }),
+        }
+      : {}),
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
@@ -2746,6 +3134,15 @@ export function renderCheckResult(r: CheckResult): string {
       : `**${r.verdict.toUpperCase()}** — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
   if (r.scope) lines.push(`Scope: ${r.scope}`);
+  if (r.byViewport?.length)
+    lines.push(
+      `By viewport: ${r.byViewport
+        .map(
+          (v) =>
+            `${v.viewport} ${v.verdict.toUpperCase()}${v.fail.length || v.warn.length ? ` (${[...v.fail.map((id) => `✗${id}`), ...v.warn.map((id) => `!${id}`)].join(" ")})` : ""}`,
+        )
+        .join(" · ")}`,
+    );
   for (const f of r.findings) {
     lines.push(
       `${icon[f.status]} **${f.id}** — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,

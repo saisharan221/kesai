@@ -48,6 +48,8 @@ const run = (name: string, extra: Partial<CheckInput> = {}) => {
     ...extra,
   });
 };
+const findId = (r: ReturnType<typeof checkDesign>, id: string) =>
+  r.findings.find((f) => f.id === id);
 const ids = (r: ReturnType<typeof checkDesign>, s: "fail" | "warn") =>
   r.findings.filter((f) => f.status === s).map((f) => f.id);
 
@@ -621,6 +623,122 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
   });
 });
 
+describe("visual quality gate (playbook v3.9, audit/12 + screenshot probe)", () => {
+  // Real Chromium: one good page and one with every flaw planted, each captured at 1440 and 390,
+  // light and dark, plus 1440 with prefers-reduced-motion, all with the screenshot probe.
+  const QUALITY = ["desktop", "desktop-dark", "phone", "phone-dark", "desktop-reduced"];
+  const sweep = (name: string) =>
+    QUALITY.map((v) => readFileSync(join(FIX, "audits", `quality-${name}.${v}.json`), "utf8"));
+  const NEW = [
+    "state-delta",
+    "focus-order",
+    "apca-contrast",
+    "invisible-borders",
+    "image-blowout",
+    "reduced-motion",
+    "focal-point",
+    "vertical-rhythm",
+    "image-scale",
+    "alignment",
+    "heading-breaks",
+  ];
+  const good = checkDesign({ audits: sweep("good"), review: "page", verbose: true });
+  const bad = checkDesign({ audits: sweep("bad"), review: "page", verbose: true });
+
+  test("the good page passes every new rule in every width, theme and motion setting", () => {
+    for (const id of NEW) expect([id, findId(good, id)?.status]).toEqual([id, "pass"]);
+    expect(good.summary.fail).toBe(0);
+    expect(
+      good.byViewport?.every((v) => !v.fail.length && v.warn.every((id) => !NEW.includes(id))),
+    ).toBe(true);
+  });
+
+  test("the bad page fails or warns on every planted flaw, with evidence", () => {
+    expect(ids(bad, "fail")).toEqual(
+      expect.arrayContaining(["state-delta", "focus-order", "invisible-borders", "reduced-motion"]),
+    );
+    expect(ids(bad, "warn")).toEqual(
+      expect.arrayContaining([
+        "apca-contrast",
+        "image-blowout",
+        "focal-point",
+        "vertical-rhythm",
+        "image-scale",
+        "alignment",
+        "heading-breaks",
+      ]),
+    );
+    const ev = (id: string) => findId(bad, id)?.evidence?.join("\n") ?? "";
+    expect(ev("focus-order")).toContain('Tab jumps back: a "Jump" → a "Learn more"');
+    expect(ev("focus-order")).toContain("row-reverse");
+    expect(ev("apca-contrast")).toContain("Lc 26");
+    expect(ev("vertical-rhythm")).toContain("84px vs 92px");
+    expect(ev("alignment")).toContain("x=200 vs p.indent");
+    expect(ev("heading-breaks")).toContain('nothing after h3 "Lonely heading"');
+    expect(ev("reduced-motion")).toContain("span.spin animates transform");
+    expect(findId(bad, "image-blowout")?.where).toEqual(["phone 390×844 dark"]);
+  });
+
+  test("dark-only flaws are pinned to the dark viewports in the per-width verdict", () => {
+    const by = new Map(bad.byViewport?.map((v) => [v.viewport, v]));
+    expect(by.get("desktop 1440×900 dark")?.fail).toContain("invisible-borders");
+    expect(by.get("desktop 1440×900 light")?.fail).not.toContain("invisible-borders");
+    expect(by.get("desktop 1440×900 light reduced-motion")?.fail).toContain("reduced-motion");
+    expect(renderCheckResult(bad)).toContain("By viewport: desktop 1440×900 light FIX (");
+  });
+
+  test("without a probe the new pixel rules skip and the result suggests --matrix", () => {
+    const r = checkDesign({
+      audits: [audit("readability-good", "desktop")],
+      review: "page",
+      verbose: true,
+    });
+    for (const id of ["state-delta", "image-blowout", "reduced-motion", "focal-point"])
+      expect(findId(r, id)).toBeUndefined();
+    expect(r.suggested?.join(" ")).toContain("--matrix");
+    expect(r.byViewport).toBeUndefined();
+  });
+});
+
+describe("audit/11 calibration bugs from the /sites pages", () => {
+  test("a tooltip on a link inside a paragraph, with an allow-discrete display transition, isn't text overflow", () => {
+    const r = checkDesign({
+      audits: [audit("tooltip-discrete", "desktop"), audit("tooltip-discrete", "phone")],
+      verbose: true,
+    });
+    const f = findId(r, "overflow");
+    const ev = f?.evidence?.join("\n") ?? "";
+    expect(ev).not.toContain("content 416px");
+    expect(f?.measured).not.toContain("text elements overflow");
+    // Page widening by the tooltip at 390px is real and still reported.
+    expect(ev).toContain("(tooltip) widens the page by 50px");
+  });
+
+  test("an on-grid scale with too many steps says so and lists them, never '0% off the grid'", () => {
+    const f = findId(
+      checkDesign({ audits: [audit("spacing-steps", "desktop")], verbose: true }),
+      "spacing-scale",
+    );
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toContain(
+      "18 distinct steps (4/8/12/16/20/24/28/32/36/40/44/48/56/64/72/80/96/112px)",
+    );
+    expect(f?.measured).not.toContain("0% off");
+    expect(f?.fix).toContain("Merge to 5–8 steps");
+  });
+
+  test("inline links in running text are exempt from the 44px phone target; standalone controls aren't", () => {
+    const f = findId(
+      checkDesign({ audits: [audit("inline-links", "phone")], verbose: true }),
+      "targets",
+    );
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toBe(
+      '3 controls under 44px on phone (60×32 button "Copy", 63×32 button "Share", 68×32 button "Export")',
+    );
+  });
+});
+
 describe("playbook content", () => {
   test("every tell maps to real checks and every pattern to real tells", () => {
     expect(TELLS.length).toBe(30);
@@ -746,7 +864,8 @@ describe("playbook content", () => {
     // v3.6 (audit/8) readability: measure, label gap, repeats, empty truth, media, panels, commands.
     // audit/11 measures elements without their positioned tooltips (+~1K).
     // v3.7 (main) added region scoping, data-kesai-ignore, wider scroll cues and guards.
-    expect(AUDIT_SCRIPT.length).toBeLessThan(76_000);
+    // audit/12 adds APCA, invisible borders, rhythm, image scale, alignment and heading breaks (+~7K).
+    expect(AUDIT_SCRIPT.length).toBeLessThan(88_000);
   });
 });
 
