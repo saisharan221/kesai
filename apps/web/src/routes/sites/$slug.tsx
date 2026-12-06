@@ -195,6 +195,17 @@ function ProductHeader({ page }: { page: SitePage }) {
               {repoLabel(t.repo)}
             </a>
           )}
+          {s.designMd && (
+            <a
+              href={`${sitePath(s.slug)}/design.md`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={button("secondary", "sm")}
+              data-tip={`${s.name}'s design system, generated from its source`}
+            >
+              DESIGN.md
+            </a>
+          )}
           <a
             href={s.url}
             target="_blank"

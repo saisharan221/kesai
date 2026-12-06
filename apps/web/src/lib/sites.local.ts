@@ -195,6 +195,11 @@ export async function localGallery(): Promise<SitesGallery> {
   return galleryOf(live, galleryPartsOf(rows, byId, asset), bundle.screens, counts, asset);
 }
 
+export async function localDesignMd(slug: string): Promise<string | null> {
+  const { bundle } = await load();
+  return bundle.sites.find((s) => s.slug === slug && !s.archived)?.designMd ?? null;
+}
+
 export async function localSitePage(slug: string): Promise<SitePage | null> {
   const { bundle, asset, routes, byId } = await load();
   const site = bundle.sites.find((s) => s.slug === slug && !s.archived);

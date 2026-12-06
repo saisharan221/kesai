@@ -33,7 +33,7 @@ import {
 } from "@cc/db";
 import { openThumbPath, previewAsset, toEntry } from "./catalog.server.ts";
 import { isDbConfigured, withDb } from "./db.server.ts";
-import { LOCAL_ON, localGallery, localSitePage } from "./sites.local.ts";
+import { LOCAL_ON, localDesignMd, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
   gradesOf,
@@ -221,6 +221,8 @@ export interface SitePage {
     hero: string | null;
     logo: LogoView | null;
     teardown: TeardownSite | null;
+    /** A DESIGN.md generated from the product's source exists (served at `<site>/design.md`). */
+    designMd: boolean;
   };
   screens: ScreenView[];
   parts: PartView[];
@@ -553,6 +555,21 @@ export async function listSites(): Promise<SitesGallery> {
   };
 }
 
+/** The site's generated DESIGN.md (markdown), from the database or, in dev, the local bundle. */
+export async function getSiteDesignMd(slug: string): Promise<string | null> {
+  const fromDb = isDbConfigured()
+    ? await safe("getSiteDesignMd", null, async (db) => {
+        const [row] = await db
+          .select({ designMd: sites.designMd })
+          .from(sites)
+          .where(and(eq(sites.slug, slug), eq(sites.archived, false)))
+          .limit(1);
+        return row?.designMd ?? null;
+      })
+    : null;
+  return fromDb ?? (LOCAL_ON ? localDesignMd(slug) : null);
+}
+
 export async function getSitePage(slug: string): Promise<SitePage | null> {
   const page = isDbConfigured() ? await getLiveSitePage(slug) : null;
   return page ?? (LOCAL_ON ? localSitePage(slug) : null);
@@ -601,6 +618,7 @@ export function sitePageOf(
       builtWith: site.builtWith ?? [],
       captureMethod: site.captureMethod,
       hero: site.hero,
+      designMd: Boolean(site.designMd),
       logo: logoOf(site.logo, asset),
       teardown: teardownSite(site),
     },
