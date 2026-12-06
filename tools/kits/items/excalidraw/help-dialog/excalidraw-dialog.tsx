@@ -23,9 +23,11 @@
 // Made standalone: no app state or Jotai (the dialog no longer closes the library menu), no
 // i18n (English inlined), a viewport media query in place of the editor's device context, and
 // a portal on document.body in place of the editor's portal container.
-// Changed: the title's id comes from useId and the dialog's aria-labelledby points at it. In the
-// original they don't match ("dialog-title" vs "<editor id>-dialog-title"), so the dialog has
-// no accessible name.
+// Fixed, otherwise Excalidraw's own code:
+// - dialog-named / aria-dialog-name: the title's id comes from useId and the dialog's
+//   aria-labelledby points at it. In the original they don't match ("dialog-title" vs
+//   "<editor id>-dialog-title"), so the dialog has no accessible name.
+// - open-focuses-first: opening focuses the first control (see the effect below).
 import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -102,8 +104,11 @@ export const Dialog = (props: DialogProps) => {
     const focusableElements = queryFocusableElements(islandNode);
     const timer = setTimeout(() => {
       if (focusableElements.length > 0 && props.autofocus !== false) {
-        // If there's an element other than close, focus it.
-        (focusableElements[1] || focusableElements[0])?.focus();
+        // Fix (open-focuses-first): focus the first control other than the close button. The
+        // original took focusableElements[1] unconditionally, so on desktop, where there is no
+        // close button, it skipped the first control.
+        const first = focusableElements.find((el) => !el.hasAttribute("data-dialog-close"));
+        (first ?? focusableElements[0])?.focus();
       }
     });
 
@@ -157,6 +162,7 @@ export const Dialog = (props: DialogProps) => {
             onClick={onClose}
             title="Close"
             aria-label="Close"
+            data-dialog-close=""
             type="button"
           >
             {CloseIcon}
