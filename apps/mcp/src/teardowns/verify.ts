@@ -54,6 +54,8 @@ export const VERIFY_OUTPUT_GUIDE = [
 const READ_HINT = VERIFY_OUTPUT_GUIDE[0] ?? "Pass the JSON @kesai/verify printed.";
 
 export interface VerifyReading {
+  /** The page the run checked, when the output says. */
+  url?: string;
   verdict: "pass" | "fix" | "unreadable";
   behaviour: { passed: number; total: number };
   failing: (VerificationCheck & { fixedByKit?: string; publishedPass?: boolean })[];
@@ -83,6 +85,28 @@ function parse(raw: unknown): Record<string, unknown> | string {
   } catch (e) {
     return `\`result\` is not valid JSON (${e instanceof Error ? e.message : "parse error"}).`;
   }
+}
+
+const VISUAL_HINT =
+  "Compare those states' screenshots with the dossier images; check theme tokens, spacing and radius first.";
+
+/** One line per state when there are a few; one summary line (worst first) when there are many. */
+function visualFixes(states: VerifyReading["visual"]["worseStates"]): string[] {
+  const against = (p: number | null) =>
+    p === null ? `the ${VISUAL_FLOOR} floor` : `published ${p.toFixed(2)}`;
+  if (states.length <= 3)
+    return states.map(
+      (s) =>
+        `${s.state} (${s.variant}) looks different: ${s.yours.toFixed(2)} vs ${against(s.published)}. ${VISUAL_HINT}`,
+    );
+  const worst = [...states].sort((a, b) => a.yours - b.yours);
+  const list = worst
+    .slice(0, 4)
+    .map((s) => `${s.state} (${s.variant}) ${s.yours.toFixed(2)}`)
+    .join(", ");
+  return [
+    `${states.length} states look different, worst ${list}${states.length > 4 ? `, and ${states.length - 4} more` : ""}. ${VISUAL_HINT}`,
+  ];
 }
 
 /** Read @kesai/verify output against the published verification and the kit's own fixes. */
@@ -141,13 +165,10 @@ export function readVerifyResult(
   const fixes = [
     ...failing.map((c) =>
       c.fixedByKit
-        ? `${c.id}: the kit ships this fix (${c.fixedByKit}); you changed or dropped the code that does it. Reinstall the kit file or restore that behaviour.`
+        ? `${c.id}: ${c.note ?? "failed"}. The kit's code handles this (${c.fixedByKit}), so either its file was edited (diff it against the kit) or the wiring is off (check the props the kit's usage notes ask for).`
         : `${c.id}: ${c.note ?? "failed"}${c.publishedPass ? " (passes in the published kit, so compare your edits with the kit's files)" : ""}.`,
     ),
-    ...worseStates.map(
-      (s) =>
-        `${s.state} (${s.variant}) looks different: ${s.yours.toFixed(2)} vs ${s.published === null ? `the ${VISUAL_FLOOR} floor` : `published ${s.published.toFixed(2)}`}. Compare that state's screenshot with the dossier image; check theme tokens, spacing and radius first.`,
-    ),
+    ...visualFixes(worseStates),
     ...(notRun.length
       ? [
           `Not run: ${notRun.join(", ")}. Run the full command without filters so every check reports.`,
@@ -160,7 +181,11 @@ export function readVerifyResult(
       : []),
   ];
 
+  const run = Array.isArray(obj.runs) ? obj.runs.find(isObj) : undefined;
+  const url =
+    typeof obj.url === "string" ? obj.url : typeof run?.url === "string" ? run.url : undefined;
   return {
+    ...(url ? { url } : {}),
     verdict: failing.length || !visualOk || worseStates.length || notRun.length ? "fix" : "pass",
     behaviour: {
       passed: checks.filter((c) => c.pass).length,
