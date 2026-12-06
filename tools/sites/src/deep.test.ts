@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { locateRule } from "./deep.ts";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { locateRule, propSource } from "./deep.ts";
 
 const file = (rel: string, css: string) => ({ rel, lines: css.split("\n") });
 
@@ -57,5 +60,43 @@ describe("locateRule", () => {
     expect(
       locateRule("._root_1bj9c_2", "padding", [LIST_ITEM, OTHER_ROOT], undefined, LIST_ITEM.rel),
     ).toMatchObject({ path: LIST_ITEM.rel, line: 2 });
+  });
+});
+
+describe("propSource", () => {
+  const checkout = fs.mkdtempSync(path.join(os.tmpdir(), "kesai-deep-"));
+  fs.mkdirSync(path.join(checkout, "src"), { recursive: true });
+  fs.writeFileSync(
+    path.join(checkout, "src/Row.tsx"),
+    [
+      "export function Row() {",
+      "  return (",
+      "    <Grid",
+      '      columns="1fr 50px"',
+      '      paddingLeft="2"',
+      "      onClick={() => go()}",
+      "      gap",
+      "    >",
+      '      <Text weight="bold">x</Text>',
+      "    </Grid>",
+      "  );",
+      "}",
+    ].join("\n"),
+  );
+  const at = (line: number) => ({ src: `src/Row.tsx:${line}` });
+
+  it("finds the prop on the element's own multi-line tag", () => {
+    expect(propSource(checkout, at(3), "padding")).toMatchObject({ path: "src/Row.tsx", line: 5 });
+    expect(propSource(checkout, at(3), "gap")).toMatchObject({ line: 7 });
+  });
+
+  it("stops at the end of the opening tag, past an arrow function", () => {
+    expect(propSource(checkout, at(3), "fontWeight")).toBeUndefined();
+    expect(propSource(checkout, at(9), "fontWeight")).toMatchObject({ line: 9 });
+  });
+
+  it("leaves untagged elements and unknown properties alone", () => {
+    expect(propSource(checkout, { src: null }, "padding")).toBeUndefined();
+    expect(propSource(checkout, at(3), "height")).toBeUndefined();
   });
 });
