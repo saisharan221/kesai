@@ -18,14 +18,14 @@ Node needs version 23.6 or later, because the CLI is TypeScript run directly.
 
 The suite finds the part only through these attributes. Kits in `tools/kits` emit them.
 
-| Attribute | On |
-|---|---|
-| `data-kesai-part="<part>"` | The part's root, visible while open |
-| `data-kesai-trigger` | The button that opens it. Focus starts here, and must return here on Escape |
-| `data-kesai-input` | The search field |
-| `data-kesai-item` | Every row. Mark the highlighted row with `data-highlighted`, `aria-selected="true"` or `data-selected="true"` |
-| `data-kesai-expand` | A collapsible section's toggle, with `aria-expanded`. Optional; it drives the `open` state |
-| `kesai:run` event | A bubbling `CustomEvent` with `{ detail: { value } }`, fired when a row runs. A URL change also counts |
+| Attribute                  | On                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `data-kesai-part="<part>"` | The part's root, visible while open                                                                           |
+| `data-kesai-trigger`       | The button that opens it. Focus starts here, and must return here on Escape                                   |
+| `data-kesai-input`         | The search field                                                                                              |
+| `data-kesai-item`          | Every row. Mark the highlighted row with `data-highlighted`, `aria-selected="true"` or `data-selected="true"` |
+| `data-kesai-expand`        | A collapsible section's toggle, with `aria-expanded`. Optional; it drives the `open` state                    |
+| `kesai:run` event          | A bubbling `CustomEvent` with `{ detail: { value } }`, fired when a row runs. A URL change also counts        |
 
 The theme follows `class="dark"` on `<html>` (it also emulates `prefers-color-scheme`).
 
@@ -33,17 +33,17 @@ The theme follows `class="dark"` on `<html>` (it also emulates `prefers-color-sc
 
 Every check has a stable id, stored as `a11y.keyboard[].id` in the part data. Each one runs on a fresh page load.
 
-| id | Passes when |
-|---|---|
-| `open-focuses-input` | ⌘/Ctrl+K from the trigger opens the part, and focus lands in the search field |
-| `arrow-down-moves` | Arrow Down moves the highlight to another row |
-| `arrow-up-moves` | Arrow Up moves it back |
-| `highlight-announced` | The highlighted row is focused, or the input's `aria-activedescendant` points at it, or it's a selected `option` |
-| `enter-runs` | Enter fires `kesai:run`, or changes the URL or the page |
-| `escape-closes` | Escape hides the part |
-| `escape-restores-focus` | After Escape, focus is back on the trigger |
-| `tab-reaches-all` | Tab visits every focusable control in the part before leaving it |
-| `focus-visible` | Every Tab stop inside the part shows an outline or box-shadow |
+| id                      | Passes when                                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `open-focuses-input`    | ⌘/Ctrl+K from the trigger opens the part, and focus lands in the search field                                    |
+| `arrow-down-moves`      | Arrow Down moves the highlight to another row                                                                    |
+| `arrow-up-moves`        | Arrow Up moves it back                                                                                           |
+| `highlight-announced`   | The highlighted row is focused, or the input's `aria-activedescendant` points at it, or it's a selected `option` |
+| `enter-runs`            | Enter fires `kesai:run`, or changes the URL or the page                                                          |
+| `escape-closes`         | Escape hides the part                                                                                            |
+| `escape-restores-focus` | After Escape, focus is back on the trigger                                                                       |
+| `tab-reaches-all`       | Tab visits every focusable control in the part before leaving it                                                 |
+| `focus-visible`         | Every Tab stop inside the part shows an outline or box-shadow                                                    |
 
 The same functions run in three places:
 
@@ -70,14 +70,14 @@ A state the kit can't reach scores 0. The overall score is the mean.
 
 `src/visual.test.ts` calibrates the score on Twenty's crops:
 
-| Comparison | Score |
-|---|---|
-| Identical | 100 |
-| JPEG q50, or 0.67× scale | ≥ 95 |
-| Shifted 2 px | ≥ 85 |
-| Default vs filled state | < 40 |
-| Light vs dark | ≤ 10 |
-| A plain `<ul>` list | ≤ 25 |
+| Comparison               | Score |
+| ------------------------ | ----- |
+| Identical                | 100   |
+| JPEG q50, or 0.67× scale | ≥ 95  |
+| Shifted 2 px             | ≥ 85  |
+| Default vs filled state  | < 40  |
+| Light vs dark            | ≤ 10  |
+| A plain `<ul>` list      | ≤ 25  |
 
 Twenty re-rendered live against its own capture scores 93–100 per state (`bun run src/original.ts twenty/command-menu --visual`). That's the ceiling.
 
@@ -102,22 +102,33 @@ original 7/9 · kit 9/9 · visual 81/100
 JSON: /abs/path/kesai-verify/twenty/command-menu.json
 ```
 
-| Exit code | Means |
-|---|---|
-| 0 | Every behaviour check passed |
-| 1 | At least one behaviour check failed |
-| 2 | Usage or setup error, with the message on stderr |
+| Exit code | Means                                            |
+| --------- | ------------------------------------------------ |
+| 0         | Every behaviour check passed                     |
+| 1         | At least one behaviour check failed              |
+| 2         | Usage or setup error, with the message on stderr |
 
 The JSON goes to `./kesai-verify/<site>/<part>.json` (change it with `--out`, or use `--json` to print it). It's the contract's `verificationFileSchema` (`@cc/core/sites`):
 
 ```jsonc
 {
-  "behaviour": { "passed": 9, "total": 9, "checks": [{ "id": "escape-closes", "pass": true }, { "id": "…", "pass": false, "note": "…" }] },
-  "visual": { "score": 0.81, "perState": [{ "state": "default", "variant": "light", "score": 0.84 }] },
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [{ "id": "escape-closes", "pass": true }, { "id": "…", "pass": false, "note": "…" }]
+  },
+  "visual": {
+    "score": 0.81,
+    "perState": [{ "state": "default", "variant": "light", "score": 0.84 }]
+  },
   "against": "kit",
   "checkedAt": "2026-12-06T20:00:00.000Z",
-  "original": { "behaviour": { "passed": 7, "total": 9, "checks": [] }, "against": "original", "checkedAt": "…" },
-  "runs": []   // raw runs: every observation, structure/colour per state, why a state was skipped
+  "original": {
+    "behaviour": { "passed": 7, "total": 9, "checks": [] },
+    "against": "original",
+    "checkedAt": "…"
+  },
+  "runs": [] // raw runs: every observation, structure/colour per state, why a state was skipped
 }
 ```
 

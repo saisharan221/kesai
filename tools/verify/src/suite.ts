@@ -14,9 +14,12 @@ export interface Adapter {
   part: string;
   /** Where focus is before the part opens; it must come back here on Escape. */
   trigger: string;
-  /** Keys that open the part with focus on the trigger, e.g. "ControlOrMeta+k". */
+  /**
+   * Keys that open the part with focus on the trigger, e.g. "ControlOrMeta+k". Empty: the
+   * trigger's `data-kesai-open-key`, or Enter (keyboard activation of the trigger itself).
+   */
   openKey: string;
-  /** The part's search field. */
+  /** The part's search field, if it has one (a command menu does; a dialog may not). */
   input: string;
   /** Every row. */
   item: string;
@@ -35,7 +38,7 @@ export interface Adapter {
 export const KIT_ADAPTER: Adapter = {
   part: "[data-kesai-part]:not([hidden])",
   trigger: "[data-kesai-trigger]",
-  openKey: "ControlOrMeta+k",
+  openKey: "",
   input: "[data-kesai-input]",
   item: "[data-kesai-item]",
   highlighted:
@@ -62,16 +65,34 @@ async function visible(page: Page, selector: string): Promise<boolean> {
     .catch(() => false);
 }
 
-/** Load-independent: focus the trigger and open the part with the keyboard. */
-export async function openPart(page: Page, a: Adapter): Promise<void> {
+export interface Opened {
+  /** The keys that opened it. */
+  key: string;
+  /** Whether the open part has a search field. */
+  hasInput: boolean;
+}
+
+/** Focus the trigger and open the part with the keyboard. */
+export async function openPart(page: Page, a: Adapter): Promise<Opened> {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   const trigger = page.locator(a.trigger).first();
   await trigger.waitFor({ state: "visible", timeout: 30_000 });
   await trigger.focus();
-  await page.keyboard.press(a.openKey);
-  await page.locator(a.input).first().waitFor({ state: "visible", timeout: 10_000 });
+  const key = a.openKey || (await trigger.getAttribute("data-kesai-open-key")) || "Enter";
+  await page.keyboard.press(key);
+  await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
+  const hasInput = await page
+    .locator(a.input)
+    .first()
+    .waitFor({ state: "visible", timeout: 1_500 })
+    .then(() => true)
+    .catch(() => false);
   await wait(page, 500);
+  return { key, hasInput };
 }
+
+/** Open: the search field is showing, or (no search field) the part is. */
+const isOpen = (page: Page, a: Adapter, o: Opened) => visible(page, o.hasInput ? a.input : a.part);
 
 /** What has focus, described for a note. */
 export function describeFocus(page: Page, a: Adapter) {
@@ -135,14 +156,17 @@ const outsideText = (page: Page, a: Adapter) =>
 
 export const CHECKS: Record<string, Check> = {
   async "open-focuses-input"(page, a) {
-    await openPart(page, a);
+    const o = await openPart(page, a);
     const inInput = await page.evaluate((sel) => !!document.activeElement?.matches(sel), a.input);
     const f = await describeFocus(page, a);
-    return inInput
-      ? { pass: true, observed: f }
+    // A part without a search field: focus must move inside it.
+    const pass = o.hasInput ? inInput : f.inPart;
+    const where = o.hasInput ? "the search field" : "the part";
+    return pass
+      ? { pass, observed: f }
       : {
-          pass: false,
-          note: `After ${a.openKey}, focus was on ${f.tag} "${f.name}", not the search field`,
+          pass,
+          note: `After ${o.key}, focus was on ${f.tag} "${f.name}", not ${where}`,
           observed: f,
         };
   },
@@ -245,15 +269,15 @@ export const CHECKS: Record<string, Check> = {
   },
 
   async "escape-closes"(page, a) {
-    await openPart(page, a);
+    const o = await openPart(page, a);
     await page.keyboard.press("Escape");
     await wait(page, 900);
-    const closed = !(await visible(page, a.input));
+    const closed = !(await isOpen(page, a, o));
     return closed ? { pass: true } : { pass: false, note: "The part stayed open after Escape" };
   },
 
   async "escape-restores-focus"(page, a) {
-    await openPart(page, a);
+    const o = await openPart(page, a);
     await page.keyboard.press("Escape");
     await wait(page, 900);
     const f = await describeFocus(page, a);
@@ -261,7 +285,7 @@ export const CHECKS: Record<string, Check> = {
       ? { pass: true, observed: f }
       : {
           pass: false,
-          note: `Focus was on the trigger before ${a.openKey}; after Escape it went to ${f.tag === "body" ? "the document body" : `${f.tag} "${f.name}"`}`,
+          note: `Focus was on the trigger before ${o.key}; after Escape it went to ${f.tag === "body" ? "the document body" : `${f.tag} "${f.name}"`}`,
           observed: f,
         };
   },
@@ -308,6 +332,24 @@ export const CHECKS: Record<string, Check> = {
         };
   },
 
+  async "focus-trapped"(page, a) {
+    await openPart(page, a);
+    const left: string[] = [];
+    for (let i = 0; i < 25; i++) {
+      await page.keyboard.press(i % 5 === 4 ? "Shift+Tab" : "Tab");
+      await wait(page, 100);
+      const f = await describeFocus(page, a);
+      if (!f.inPart) left.push(`${f.tag} "${f.name}"`);
+    }
+    return left.length === 0
+      ? { pass: true }
+      : {
+          pass: false,
+          note: `Tab left the part ${left.length} times out of 25, e.g. to ${left[0]}`,
+          observed: left.slice(0, 5),
+        };
+  },
+
   async "focus-visible"(page, a) {
     await openPart(page, a);
     const stops: { name: string; visible: boolean }[] = [];
@@ -343,6 +385,9 @@ export const CHECKS: Record<string, Check> = {
     };
   },
 };
+
+// A part without a search field ("opening moves focus into the dialog") is the same check.
+CHECKS["open-moves-focus"] = CHECKS["open-focuses-input"] as Check;
 
 /** Run one check on a fresh load of `url`. `prepare` runs before each navigation (themes, auth). */
 export async function runCheck(

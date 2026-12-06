@@ -36,6 +36,11 @@ const MATCHERS: [id: string, re: RegExp][] = [
     "open-focuses-input",
     /(⌘|ctrl|cmd|meta).*(opens?).*focus|opens?\b.*\bfocus.*(search|input|field)/i,
   ],
+  [
+    "open-moves-focus",
+    /opens?\b.*\bfocus.*\b(inside|into|in the) (the )?(dialog|panel|part|menu)/i,
+  ],
+  ["focus-trapped", /focus.*\btrapp|\btab\b.*\b(stays|never leaves|doesn.t leave)/i],
   ["arrow-down-moves", /arrow\s*down\b.*\bmoves?/i],
   ["arrow-up-moves", /arrow\s*up\b.*\bmoves?/i],
   ["highlight-announced", /(highlight|active).*\b(exposed|announced)|screen reader/i],

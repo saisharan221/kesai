@@ -22,14 +22,17 @@ export function queryOf(note: string | undefined): string {
 }
 
 async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
-  if (!phone) return openPart(page, a);
+  if (!phone) {
+    await openPart(page, a);
+    return;
+  }
   // No keyboard shortcut on a phone: tap the trigger.
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   await page
     .locator(a.phoneTrigger ?? a.trigger)
     .first()
     .click();
-  await page.locator(a.input).first().waitFor({ state: "visible", timeout: 10_000 });
+  await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
   await page.waitForTimeout(500);
 }
 

@@ -27,6 +27,19 @@ describe("check ids", () => {
     expect(part.checks.filter((c) => c.original.pass).length).toBe(7);
   });
 
+  test("dialog sentences map to the dialog checks", () => {
+    expect(
+      checkId({
+        check: "Enter on the Help button opens it and moves focus into the dialog",
+        pass: true,
+      }),
+    ).toBe("open-moves-focus");
+    expect(checkId({ check: "Focus is trapped while the dialog is open", pass: true })).toBe(
+      "focus-trapped",
+    );
+    expect(checkId({ check: "Escape closes the dialog", pass: true })).toBe("escape-closes");
+  });
+
   test("a stored id wins; an unknown sentence keeps a slug and is marked not automated", () => {
     expect(checkId({ id: "escape-closes", check: "Something else entirely", pass: true })).toBe(
       "escape-closes",

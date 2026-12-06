@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Test fixture: a modal help dialog with the Kesai hooks; no search field. ?broken lets Tab escape. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture dialog</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; }
+  [data-kesai-part] { position: fixed; inset: 10% 20%; background: #fff; border: 1px solid #ccc; padding: 16px; }
+  [data-kesai-part][hidden] { display: none; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #6965db; }
+</style></head>
+<body>
+<button type="button" data-kesai-trigger data-kesai-open-key="Shift+?">Help</button>
+<a href="#after">A link after</a>
+<div data-kesai-part="help-dialog" role="dialog" aria-modal="true" aria-label="Help" hidden>
+  <h2>Keyboard shortcuts</h2>
+  <a href="#docs">Documentation</a>
+  <a href="#blog">Blog</a>
+  <button type="button" id="close" aria-label="Close">×</button>
+</div>
+<script>
+  const broken = new URLSearchParams(location.search).has("broken");
+  const part = document.querySelector("[data-kesai-part]");
+  const trigger = document.querySelector("[data-kesai-trigger]");
+  let before = null;
+  const focusables = () => [...part.querySelectorAll("a, button")];
+  const open = () => { before = document.activeElement; part.hidden = false; focusables()[0].focus(); };
+  const close = () => { part.hidden = true; before?.focus(); };
+  trigger.onclick = open;
+  part.querySelector("#close").onclick = close;
+  document.addEventListener("keydown", (e) => {
+    if (part.hidden) { if (e.key === "?") { e.preventDefault(); open(); } return; }
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "Tab" && !broken) {
+      const f = focusables(); const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+</script>
+</body></html>
