@@ -7,13 +7,19 @@ import {
   type BuiltWithClaim,
   type BuiltWithTag,
   buildPartPrompt,
+  copyVerdict,
   liveMatches,
+  type NoMatch,
+  type PartA11y,
   type PartMatch,
+  type PartSource,
+  type PartStateCapture,
   type ScreenDensity,
   type ScreenMode,
   type ScreenPattern,
   type ScreenSpecs,
   type ScreenTheme,
+  type SiteVersion,
   siteCategoryLabel,
 } from "@cc/core/sites";
 import { and, asc, type Database, eq, siteParts, siteScreens, sites, withDbClient } from "@cc/db";
@@ -41,6 +47,11 @@ export interface SiteRecord {
   summary: string;
   ossAlternativeTo: string | null;
   builtWith: BuiltWithClaim[];
+  /** Sites v2: how it was captured, and for source-traced sites the licence, repo and version. */
+  captureMethod?: string;
+  licence?: string | null;
+  repo?: string | null;
+  version?: SiteVersion | null;
 }
 
 export interface ScreenRecord {
@@ -67,6 +78,14 @@ export interface PartRecord {
   crop?: string | null;
   /** The same crop from the dark screenshot, when the site has one. */
   cropDark?: string | null;
+  /** Sites v2: source at the pinned commit, captured states, a11y checks, an honest no-match. */
+  source?: PartSource | null;
+  states?: PartStateCapture[];
+  a11y?: PartA11y | null;
+  noMatch?: NoMatch | null;
+  /** When and by whom the part was reviewed (the checklist itself stays internal). */
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
 }
 
 /** A whole screen offered as a design reference: approved, with patterns, notes and specs. */
@@ -132,6 +151,10 @@ function toSite(row: typeof sites.$inferSelect): SiteRecord {
     summary: row.summary,
     ossAlternativeTo: row.ossAlternativeTo,
     builtWith: row.builtWith ?? [],
+    captureMethod: row.captureMethod,
+    licence: row.licence ?? null,
+    repo: row.repo ?? null,
+    version: row.version ?? null,
   };
 }
 
@@ -148,6 +171,12 @@ function toPart(row: typeof siteParts.$inferSelect, screenSlug: string): PartRec
     matches: row.matches ?? [],
     crop: row.crop?.light ?? null,
     cropDark: row.crop?.dark ?? null,
+    source: row.source ?? null,
+    states: row.states ?? [],
+    a11y: row.a11y ?? null,
+    noMatch: row.noMatch ?? null,
+    reviewedBy: row.review?.by ?? null,
+    reviewedAt: row.review?.at ?? null,
   };
 }
 
@@ -390,14 +419,31 @@ function claimView(claim: BuiltWithClaim | null) {
     : null;
 }
 
-function matchView(c: ComponentRecord, score: number, site: SiteConfig) {
+/** The product's own licence, repo and version, with whether its code may be copied. */
+export function sourceView(owner: SiteRecord) {
+  if (!owner.licence && !owner.repo) return null;
+  const verdict = copyVerdict(owner.licence);
+  return {
+    captureMethod: owner.captureMethod ?? "public",
+    licence: owner.licence ?? null,
+    repo: owner.repo ?? null,
+    version: owner.version ?? null,
+    canCopyIntoClosedSource: verdict.canCopyIntoClosedSource,
+    copyNote: verdict.reason,
+  };
+}
+
+function matchView(m: PartMatch, c: ComponentRecord, site: SiteConfig) {
   return {
     id: c.id,
     title: c.title,
     library: c.library,
     licence: c.licence,
     installCmd: c.installCmd,
-    similarity: Math.round(score * 100) / 100,
+    similarity: Math.round(m.score * 100) / 100,
+    /** Reviewed grade (exact, close, adapt) and diff; null for unreviewed suggestions. */
+    grade: m.grade ?? null,
+    diff: m.diff ?? null,
     previewUrl: previewAssetUrl(site.previewOrigin, c.previewPath),
     kesaiUrl: kesaiUrls(site.siteUrl).component(c.lib, c.item),
   };
@@ -409,13 +455,17 @@ async function resolveMatches(
   site: SiteConfig,
   max = 3,
 ) {
+  if (part.noMatch) return [];
   const records = await Promise.all(
-    part.matches.slice(0, max + 3).map(async (m) => ({ m, c: await catalog.getComponent(m.id) })),
+    liveMatches(part.matches, () => true, max + 3).map(async (m) => ({
+      m,
+      c: await catalog.getComponent(m.id),
+    })),
   );
   const found = new Map(records.flatMap(({ m, c }) => (c ? [[m.id, { m, c }] as const] : [])));
   return liveMatches(part.matches, (id) => found.has(id), max).flatMap((m) => {
     const hit = found.get(m.id);
-    return hit ? [matchView(hit.c, m.score, site)] : [];
+    return hit ? [matchView(m, hit.c, site)] : [];
   });
 }
 
@@ -435,6 +485,12 @@ async function partView(
     image: part.crop ? previewAssetUrl(site.previewOrigin, part.crop) : null,
     builtWith: claimView(part.builtWith),
     style: part.notes,
+    source: part.source ?? null,
+    states: part.states ?? [],
+    a11y: part.a11y ?? null,
+    noMatch: part.noMatch ?? null,
+    reviewed: part.reviewedBy ? { by: part.reviewedBy, at: part.reviewedAt ?? null } : null,
+    licence: sourceView(owner),
     matches,
     prompt: buildPartPrompt({
       site: owner.name,
@@ -448,8 +504,15 @@ async function partView(
         title: m.title,
         install: m.installCmd,
         licence: m.licence,
+        grade: m.grade,
+        diff: m.diff,
       })),
       kesaiUrl: url,
+      licence: owner.licence ?? null,
+      version: owner.version ?? null,
+      source: part.source ?? null,
+      states: part.states ?? null,
+      noMatch: part.noMatch ?? null,
     }),
     kesaiUrl: url,
   };
@@ -496,8 +559,28 @@ function guard<A>(fn: (args: A) => Promise<CallToolResult>) {
   };
 }
 
-function matchLine(m: { library: string; title: string; installCmd: string | null; id: string }) {
-  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}`;
+function matchLine(m: {
+  library: string;
+  title: string;
+  installCmd: string | null;
+  id: string;
+  grade?: string | null;
+  diff?: { missing: string[] } | null;
+}) {
+  const grade = m.grade ? ` · **${m.grade}**` : "";
+  const missing = m.diff?.missing.length ? ` · lacks: ${m.diff.missing.join("; ")}` : "";
+  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${grade}${missing}`;
+}
+
+function licenceLine(l: NonNullable<ReturnType<typeof sourceView>>) {
+  return `Source: ${l.repo ?? "not linked"}${l.version ? ` @ ${l.version.tag} (${l.version.commit.slice(0, 7)})` : ""} · ${l.licence ?? "licence not stated"} · ${l.canCopyIntoClosedSource ? "may be copied with attribution" : "do not copy into closed source"}`;
+}
+
+function sourceLine(v: { source: PartSource | null; noMatch: NoMatch | null }) {
+  return [
+    v.source ? `  Source: \`${v.source.component}\` · ${v.source.url}` : null,
+    v.noMatch ? `  No installable match: ${v.noMatch.reason}` : null,
+  ];
 }
 
 /** Find a part by `<screen>/<part>`, by part slug, or by a words-in-label search. */
@@ -564,6 +647,8 @@ export function registerSiteTools(
         summary: detail.site.summary,
         ossAlternativeTo: detail.site.ossAlternativeTo,
         builtWith: detail.site.builtWith.map(claimView),
+        /** Licence, repo, pinned version and whether its code may be copied (v2 sites only). */
+        source: sourceView(detail.site),
         screens: detail.screens.map((s) => ({
           slug: s.slug,
           title: s.title,
@@ -580,9 +665,11 @@ export function registerSiteTools(
         data.builtWith.length
           ? `Built with: ${data.builtWith.map((b) => `${b?.name} (${b?.evidence})`).join(", ")}`
           : null,
+        data.source ? licenceLine(data.source) : null,
         "",
         ...parts.flatMap((p) => [
           `- **${p.label}** · ${typeLabel(p.componentType)}${p.builtWith ? ` · ${p.builtWith.name} (${p.builtWith.evidence})` : ""}`,
+          ...sourceLine(p),
           ...p.matches.map(matchLine),
         ]),
       ]
@@ -646,9 +733,14 @@ export function registerSiteTools(
             v.builtWith
               ? `Built with ${v.builtWith.name} — ${v.builtWith.evidence}${v.builtWith.source ? ` (${v.builtWith.source})` : ""}`
               : null,
-            ...(v.matches.length
-              ? ["Closest components:", ...v.matches.map(matchLine)]
-              : ["No matching previews yet."]),
+            v.licence ? licenceLine(v.licence) : null,
+            ...sourceLine(v),
+            v.states.length ? `States: ${v.states.map((s) => s.state).join(", ")}` : null,
+            ...(v.noMatch
+              ? []
+              : v.matches.length
+                ? ["Closest components:", ...v.matches.map(matchLine)]
+                : ["No matching previews yet."]),
             "",
             "Prompt:",
             "```",

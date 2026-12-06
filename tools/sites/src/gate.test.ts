@@ -16,7 +16,11 @@ const REPO = "https://github.com/twentyhq/twenty";
 const FILE = "packages/twenty-front/src/modules/ui/input/components/Select.tsx";
 const checklist = Object.fromEntries(REVIEW_CHECKLIST_KEYS.map((k) => [k, true]));
 
-function raw(): Record<string, unknown> & { screens: { parts: Record<string, unknown>[] }[] } {
+type RawSite = Record<string, unknown> & {
+  screens: (Record<string, unknown> & { parts: Record<string, unknown>[] })[];
+};
+
+function raw(): RawSite {
   return {
     slug: "twenty",
     name: "Twenty",
@@ -208,7 +212,7 @@ describe("quality gate", () => {
   it("fails specs that contradict the capture: a light palette on a dark screenshot, 59px steps", () => {
     expect(failuresOf(parsed(), "dark")).toEqual(["specs"]);
     const site = parsed((r) => {
-      (r.screens[0] as { specs: { spacing: number[] } }).specs.spacing = [4, 8, 16, 59];
+      (r.screens[0] as unknown as { specs: { spacing: number[] } }).specs.spacing = [4, 8, 16, 59];
     });
     expect(failuresOf(site)).toEqual(["specs", "specs"]);
   });
