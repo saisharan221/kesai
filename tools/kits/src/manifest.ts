@@ -57,6 +57,10 @@ export const kitManifestSchema = z
     /** Rebuilds: the catalogue component it builds on (`<library>/<item>` in the catalogue). */
     basis: z.object({ library: slug, item: slug }).strict().optional(),
     credit: text(200),
+    /** One line: what the installer must wire up (handlers, open state), or that nothing is needed. */
+    wiring: text(300).optional(),
+    /** One line: how it is themed (its own measured look, the host's tokens, how to switch). */
+    theme: text(300).optional(),
     fixes: z
       .array(
         z
