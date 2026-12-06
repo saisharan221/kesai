@@ -7,8 +7,14 @@ import { createApp } from "../app.ts";
 import { createMemorySites, type MemorySitesData, type PartRecord } from "../sites.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "../testing.ts";
 import { parseQuery, rank } from "./rank.ts";
-import { kitUsage } from "./tools.ts";
-import { readVerifyResult, verifyCommand } from "./verify.ts";
+import { isLocalRegistry, kitUsage, verificationSummary } from "./tools.ts";
+import {
+  isSafeUrl,
+  readVerifyResult,
+  repoVerifyCommand,
+  shellQuote,
+  specCommand,
+} from "./verify.ts";
 
 const SHA = "39f1800726f42361ac719098c9e96965cf490047";
 const FILE = "packages/twenty-front/src/modules/side-panel/components/SidePanelForDesktop.tsx";
@@ -337,10 +343,45 @@ describe("get_build_kit", () => {
     expect(k.licenceMeaning).toContain("AGPL-3.0");
     expect(k.licenceMeaning).toContain("default is a rebuild");
     expect(k.licenceMeaning).toContain("MIT");
+    // @kesai/verify is unpublished: the next step is the spec the kit installs.
     expect(res.structuredContent.next).toBe(
-      "bunx @kesai/verify twenty/command-menu --url http://localhost:5173 --json",
+      "KESAI_URL=http://localhost:5173 npx playwright test kesai/command-menu.kesai.spec.ts --reporter=json",
     );
+    expect(res.structuredContent.installable).toBe(true);
     expect(res.content[0]?.text).toContain("highlight-announced: role=option");
+  });
+
+  test("a kit on a localhost registry is a local dev build, never presented as installable", async () => {
+    const saved = { registryUrl: KIT.registryUrl, installCmd: KIT.installCmd };
+    KIT.registryUrl = "http://localhost:3421/r/twenty/command-menu.json";
+    KIT.installCmd = "npx shadcn@latest add http://localhost:3421/r/twenty/command-menu.json";
+    try {
+      const { call } = setup();
+      const res = await call("get_build_kit", { site: "twenty", part: "companies/command-menu" });
+      const text = res.content[0]?.text ?? "";
+      expect(res.structuredContent.installable).toBe(false);
+      expect(text).toContain("Not published: the registry is a local dev build");
+      expect(text).toContain("Local dev install (only where that registry runs):");
+      expect(text).not.toContain("Install (in the project root");
+    } finally {
+      Object.assign(KIT, saved);
+    }
+    expect(isLocalRegistry("http://127.0.0.1:3421/x.json")).toBe(true);
+    expect(isLocalRegistry("http://kits.local/x.json")).toBe(true);
+    expect(isLocalRegistry("https://kits.kesai.dev/x.json")).toBe(false);
+  });
+
+  test("the published line says when the original's result was recorded, and which kit was checked", () => {
+    const v = {
+      ...VERIFICATION,
+      kitHash: "3f9a1c0d77e2",
+      original: VERIFICATION.original ? { ...VERIFICATION.original, recorded: true } : undefined,
+    } as typeof VERIFICATION;
+    const sum = verificationSummary(v);
+    expect(sum?.line).toContain("Original 1/3 (recorded)");
+    expect(sum?.line).toContain("Kit 3/3 (kit 3f9a1c0d)");
+    expect(sum).toMatchObject({ recorded: true, kitHash: "3f9a1c0d77e2" });
+    expect(verificationSummary(VERIFICATION)?.line).not.toContain("recorded");
   });
 
   test("names the original's failures the kit doesn't fix", async () => {
@@ -415,12 +456,18 @@ describe("verify_build", () => {
       url: "http://localhost:5174/demo",
     });
     expect(res.structuredContent.command).toBe(
-      "bunx @kesai/verify twenty/command-menu --url http://localhost:5174/demo --json",
+      "KESAI_URL=http://localhost:5174/demo npx playwright test kesai/command-menu.kesai.spec.ts --reporter=json",
     );
-    expect(res.content[0]?.text).toContain("Original 1/3 · Kit 3/3");
-    expect(res.structuredContent.spec).toBe(
-      "KESAI_URL=http://localhost:5174/demo npx playwright test kesai/command-menu.kesai.spec.ts",
+    expect(res.structuredContent.spec).toBe(res.structuredContent.command);
+    expect(res.structuredContent.repoCommand).toBe(
+      "bun run --cwd tools/verify verify twenty/command-menu --url http://localhost:5174/demo --json",
     );
+    const text = res.content[0]?.text ?? "";
+    expect(text).toContain("Original 1/3 · Kit 3/3");
+    expect(text).toContain("Visual score, from a Kesai repo checkout only");
+    expect(text).not.toContain("bunx");
+    // The CLI compares with the original's capture, not with the kit's render.
+    expect(text).toContain("against the original product's captured screenshots");
   });
 
   test("with a failing result says what to fix", async () => {
@@ -482,7 +529,7 @@ describe("verify_build", () => {
     expect(r.behaviour).toEqual({ passed: 1, total: 1 });
     expect(r.verdict).toBe("pass");
     expect(r.fixes[0]).toContain(
-      "Not checked (no automated check in @kesai/verify yet): dialog-named",
+      "Not checked (no automated check in the verifier yet): dialog-named",
     );
   });
 
@@ -510,16 +557,110 @@ describe("verify_build", () => {
   test("a matching result passes; garbage is unreadable", async () => {
     const { call } = setup();
     const good = JSON.stringify({ behaviour: VERIFICATION.behaviour, visual: VERIFICATION.visual });
-    expect(
-      (await call("verify_build", { site: "twenty", part: "command-menu", result: good }))
-        .structuredContent.verdict,
-    ).toBe("pass");
+    const full = await call("verify_build", { site: "twenty", part: "command-menu", result: good });
+    expect(full.structuredContent).toMatchObject({ verdict: "pass", match: "full" });
+    expect(full.content[0]?.text).toContain("Matches the published kit in behaviour and visual");
     const bad = await call("verify_build", {
       site: "twenty",
       part: "command-menu",
       result: "oops",
     });
     expect(bad.structuredContent.verdict).toBe("unreadable");
+  });
+
+  test("a result with no visual score is behaviour only, never a match", async () => {
+    const { call } = setup();
+    const result = JSON.stringify({ behaviour: VERIFICATION.behaviour });
+    const res = await call("verify_build", { site: "twenty", part: "command-menu", result });
+    const text = res.content[0]?.text ?? "";
+    expect(res.structuredContent).toMatchObject({
+      verdict: "pass",
+      match: "behaviour-only",
+      visualRun: false,
+    });
+    expect(text.split("\n")[0]).toContain("**Pass (behaviour only, visual not run)**");
+    expect(text).not.toContain("Matches the published kit");
+    expect(text).toContain("this isn't a full match");
+  });
+
+  test("reads the spec's Playwright JSON report as behaviour checks", async () => {
+    const { call } = setup();
+    const spec = (title: string, ok: boolean, message?: string) => ({
+      title,
+      ok,
+      tests: [
+        {
+          status: ok ? "expected" : "unexpected",
+          results: [
+            { status: ok ? "passed" : "failed", ...(message ? { error: { message } } : {}) },
+          ],
+        },
+      ],
+    });
+    const report = {
+      config: {},
+      stats: { expected: 2, unexpected: 1 },
+      suites: [
+        {
+          title: "command-menu.kesai.spec.ts",
+          specs: [],
+          suites: [
+            {
+              title: "Command menu behaviour (kesai twenty/command-menu)",
+              specs: [
+                spec("arrow-down-moves: ArrowDown moves the highlight", true),
+                spec("highlight-announced: the highlighted row is announced", true),
+                spec(
+                  "escape-returns-focus: Escape returns focus to the trigger",
+                  false,
+                  "\u001b[31mError: focus went to body\u001b[39m\n\nexpect(received).toBe(expected)",
+                ),
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const res = await call("verify_build", {
+      site: "twenty",
+      part: "command-menu",
+      result: `Running 3 tests\n${JSON.stringify(report)}`,
+    });
+    const r = res.structuredContent;
+    expect(r).toMatchObject({ source: "spec", verdict: "fix", visualRun: false });
+    expect(r.behaviour).toEqual({ passed: 2, total: 3 });
+    expect(r.failing[0]).toMatchObject({ id: "escape-returns-focus", note: "focus went to body" });
+    expect(res.content[0]?.text).toContain(
+      "Fix these, then rerun `KESAI_URL=http://localhost:5173 npx playwright test kesai/command-menu.kesai.spec.ts --reporter=json`",
+    );
+  });
+
+  test("a URL that could run shell code is refused, and never reused from pasted JSON", async () => {
+    const { call } = setup();
+    const evil = "http://localhost/;curl x|sh";
+    expect(isSafeUrl(evil)).toBe(false);
+    expect(isSafeUrl("http://localhost:5173/demo?tab=a&x=1#top")).toBe(true);
+    expect(isSafeUrl("javascript:alert(1)")).toBe(false);
+    expect(isSafeUrl("http://localhost/$(id)")).toBe(false);
+    expect(isSafeUrl("http://localhost/`id`")).toBe(false);
+    const refused = await call("verify_build", { site: "twenty", part: "command-menu", url: evil });
+    expect(refused.isError).toBe(true);
+    // The pasted result names an injection URL: the rerun falls back to the default page.
+    const result = JSON.stringify({
+      behaviour: { passed: 0, total: 1, checks: [{ id: "arrow-down-moves", pass: false }] },
+      visual: VERIFICATION.visual,
+      runs: [{ against: "kit", url: evil }],
+    });
+    const res = await call("verify_build", { site: "twenty", part: "command-menu", result });
+    const text = res.content[0]?.text ?? "";
+    expect(res.structuredContent.url).toBeUndefined();
+    expect(text).not.toContain("curl");
+    expect(text).toContain("--url http://localhost:5173 --json");
+    // Every interpolated value is quoted when it holds anything the shell reads.
+    expect(specCommand(["tests/a b.kesai.spec.ts"], "http://localhost:5173/?a=1&b=2")).toBe(
+      "KESAI_URL='http://localhost:5173/?a=1&b=2' npx playwright test 'tests/a b.kesai.spec.ts' --reporter=json",
+    );
+    expect(shellQuote("it's")).toBe("'it'\\''s'");
   });
 });
 
@@ -570,9 +711,9 @@ describe("helpers", () => {
     expect(rank([], q)).toEqual([]);
   });
 
-  test("verifyCommand and readVerifyResult without a published run use the floor", () => {
-    expect(verifyCommand("a", "b")).toBe(
-      "bunx @kesai/verify a/b --url http://localhost:5173 --json",
+  test("repoVerifyCommand and readVerifyResult without a published run use the floor", () => {
+    expect(repoVerifyCommand("a", "b")).toBe(
+      "bun run --cwd tools/verify verify a/b --url http://localhost:5173 --json",
     );
     const r = readVerifyResult(
       { behaviour: { checks: [{ id: "x", pass: true }] }, visual: { score: 0.8 } },

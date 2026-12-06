@@ -84,7 +84,7 @@ export const PRINCIPLES = [
   "Lead with the flagship; legacy or secondary items go below it or behind a link.",
   "Readable first: headed sections (heading above content, no wide label column), text ≤ ~65ch, side panels with a few facts.",
   "Never contradict the data: no empty state beside items, counts match rows. Crop photos and screens to the subject; show a specimen whole on a mat (data-kesai-specimen).",
-  "Scope: these rules are for Kesai's own UI. A reproduction (a demo or proof that clones an original to be scored against it) copies the original's density and type, even under 13px: mark its root data-kesai-reproduction and check_design leaves it out; @kesai/verify scores it.",
+  "Scope: these rules are for Kesai's own UI. A reproduction (a demo or proof that clones an original to be scored against it) copies the original's density and type, even under 13px: mark its root data-kesai-reproduction and check_design leaves it out; its behaviour spec and visual score judge it.",
   "Composition before polish: width budget, grouping and hierarchy with realistic content, then borders, colour and motion.",
   "Done is not '0 fail, 6 warn': every state works on desktop and phone, fails and non-excepted warnings are resolved, and the upgrade is obvious.",
 ];
@@ -760,7 +760,7 @@ export const ELEMENT_PATTERNS: ElementPattern[] = [
     name: "Live component playground frame",
     use: "A running copy of a part the reader can try on the page.",
     rules: [
-      "Mark it `data-kesai-reproduction`: it keeps the original's density and type, and is scored by @kesai/verify, not the page rules.",
+      "Mark it `data-kesai-reproduction`: it keeps the original's density and type, and is scored against the original by its behaviour spec and visual score, not the page rules.",
       "One frame on the original's own surface colour, never a card inside a card.",
       "The keys it answers to sit beside it as text (⌘K opens, arrows move, Enter runs); it takes focus only when the reader clicks or Tabs in, never on load.",
       "A Reset control returns it to its first state.",

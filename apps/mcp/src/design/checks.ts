@@ -3119,7 +3119,7 @@ export function reproductionScope(audits: Audit[]): string | null {
   const n = Math.max(...seen.map((r) => r?.regions ?? 0));
   const what = `${n} reproduction region${n === 1 ? "" : "s"} (${names.join(", ")}; ${Math.round(share / 10)}% of the text)`;
   const verify =
-    "Its fidelity is scored against the original by `bunx @kesai/verify <site>/<part> --url <page>`, not by these rules.";
+    "Its fidelity is scored against the original by the kit's behaviour spec (`KESAI_URL=<page> npx playwright test tests/<part>.kesai.spec.ts`) and, from a Kesai repo checkout, the verifier's visual score, not by these rules.";
   return share >= 900
     ? `the page is almost all reproduction: ${what} was left out, so these findings cover only the chrome around it. ${verify}`
     : `${what} left out: a copy of an original keeps the original's density and type. ${verify}`;

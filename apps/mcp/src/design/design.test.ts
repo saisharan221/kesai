@@ -492,7 +492,7 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     for (const id of ["min-text-size", "label-gap", "line-length"])
       expect(find(marked, id)?.status ?? "pass").toBe("pass");
     expect(marked.scope).toContain("1 reproduction region (twenty/command-menu; 79% of the text)");
-    expect(marked.scope).toContain("@kesai/verify");
+    expect(marked.scope).toContain("tests/<part>.kesai.spec.ts");
     expect(renderCheckResult(marked)).toContain("Scope: 1 reproduction region");
   });
 
