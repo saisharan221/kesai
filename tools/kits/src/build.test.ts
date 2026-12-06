@@ -2,8 +2,9 @@ import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { kitRecord, lintKit, registryItem } from "./build.ts";
+import { checkOrigin, kitRecord, lintKit, registryItem } from "./build.ts";
 import { ITEMS_DIR, kitManifestSchema, type LoadedKit, loadKits } from "./manifest.ts";
+import { type ProvenancePaths, provenanceProblems } from "./provenance.ts";
 import { resolveDistPath } from "./serve.ts";
 
 const credit = "Behaviour modelled on Acme (AGPL-3.0); no Acme code";
@@ -93,19 +94,22 @@ describe("outputs", () => {
     expect(item.name).toBe("acme-menu");
     expect(item.files[0]?.path).toBe("registry/kesai/acme-menu/acme-menu.tsx");
     expect(item.registryDependencies).toEqual(["command"]);
-    const rec = kitRecord(kit().manifest, "https://kits.example/");
+    const rec = kitRecord(kit(), "https://kits.example/");
     expect(rec.registryUrl).toBe("https://kits.example/r/acme/menu.json");
     expect(rec.installCmd).toBe("npx shadcn@latest add https://kits.example/r/acme/menu.json");
     expect(rec.files).toEqual(["components/acme-menu.tsx", "lib/acme-menu-data.ts"]);
   });
   test("records follow the sites contract", () => {
-    const extracted = kit({ kind: "extracted", cleanRoom: undefined, basis: undefined }).manifest;
+    const extracted = kit({ kind: "extracted", cleanRoom: undefined, basis: undefined });
     expect(() => kitRecord(extracted)).toThrow("sourceFiles");
-    const ok = kitRecord({ ...extracted, sourceFiles: ["src/menu.tsx"] });
+    const ok = kitRecord({
+      ...extracted,
+      manifest: { ...extracted.manifest, sourceFiles: ["src/menu.tsx"] },
+    });
     expect(ok.sourceFiles).toEqual(["src/menu.tsx"]);
-    expect(() => kitRecord({ ...kit().manifest, licence: "AGPL-3.0-only" })).toThrow(
-      "closed-source",
-    );
+    expect(() =>
+      kitRecord({ ...kit(), manifest: { ...kit().manifest, licence: "AGPL-3.0-only" } }),
+    ).toThrow("closed-source");
   });
   test("dev files install at their target and declare dev deps", () => {
     const files = [
@@ -122,7 +126,7 @@ describe("outputs", () => {
     );
     expect(lintKit(k)).toEqual([]);
     expect(registryItem(k).files[2]).toMatchObject({ target: "~/tests/menu.kesai.spec.ts" });
-    expect(kitRecord(k.manifest).files[2]).toBe("tests/menu.kesai.spec.ts");
+    expect(kitRecord(k).files[2]).toBe("tests/menu.kesai.spec.ts");
     const noTarget = [{ path: "x.spec.ts", type: "registry:file" }];
     expect(kitManifestSchema.safeParse({ ...base, files: noTarget }).success).toBe(false);
   });
@@ -132,8 +136,16 @@ describe("outputs", () => {
     fs.writeFileSync(path.join(dir, "acme", "wrong", "kit.json"), JSON.stringify(base));
     expect(() => loadKits(dir)).toThrow("must match its folder");
   });
-  test("every committed kit is valid and lint-clean", () => {
-    for (const k of loadKits(ITEMS_DIR)) expect(lintKit(k)).toEqual([]);
+  test("every committed kit is valid, lint-clean and passes provenance", () => {
+    for (const k of loadKits(ITEMS_DIR)) {
+      expect([...lintKit(k), ...provenanceProblems(k.manifest)]).toEqual([]);
+    }
+  });
+  test("origins: https, or http only on localhost", () => {
+    expect(checkOrigin("http://localhost:3421")).toBeNull();
+    expect(checkOrigin("https://kits.example")).toBeNull();
+    expect(checkOrigin("http://kits.example")).toContain("https");
+    expect(checkOrigin("https://kits.example/r")).toContain("origin only");
   });
 });
 
@@ -142,6 +154,77 @@ describe("serve", () => {
     expect(resolveDistPath("/r/../../package.json", "/srv/dist")).toBeNull();
     expect(resolveDistPath("/r/twenty/command-menu.json", "/srv/dist")).toBe(
       "/srv/dist/r/twenty/command-menu.json",
+    );
+  });
+});
+
+describe("provenance", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kits-prov-"));
+  const paths: ProvenancePaths = {
+    repoRoot: dir,
+    contentDir: path.join(dir, "content"),
+    licencesDir: path.join(dir, "licences"),
+  };
+  fs.mkdirSync(path.join(dir, "content/acme"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "licences"), { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, "content/acme/site.json"),
+    JSON.stringify({
+      screens: [
+        {
+          slug: "home",
+          parts: [
+            {
+              slug: "menu",
+              a11y: {
+                keyboard: [{ id: "escape-closes" }],
+                axe: { rules: [{ id: "aria-dialog-name" }] },
+              },
+            },
+          ],
+        },
+      ],
+    }),
+  );
+  fs.writeFileSync(
+    path.join(dir, "licences/acme.json"),
+    JSON.stringify({
+      files: {
+        "src/ok.tsx": { licence: "MIT" },
+        "src/agpl.tsx": { licence: "AGPL-3.0-only" },
+        "ee/paid.tsx": { licence: "MIT", excluded: true },
+      },
+    }),
+  );
+  const fix = (check: string) => [{ check, note: "A fixed check, in tests." }];
+
+  test("a rebuild needs its spec on disk and copies no files", () => {
+    const m = kit().manifest;
+    expect(provenanceProblems(m, paths).join()).toContain("specPath");
+    fs.mkdirSync(path.join(dir, "tools/kits/specs/acme"), { recursive: true });
+    fs.writeFileSync(path.join(dir, m.cleanRoom?.specPath ?? "x"), "spec");
+    expect(provenanceProblems(m, paths)).toEqual([]);
+    expect(provenanceProblems({ ...m, sourceFiles: ["src/ok.tsx"] }, paths).join()).toContain(
+      "no sourceFiles",
+    );
+  });
+  test("an extracted kit's files must be scanned and copyable", () => {
+    const m = {
+      ...kit({ kind: "extracted", cleanRoom: undefined, basis: undefined }).manifest,
+      sourceFiles: ["src/ok.tsx", "src/agpl.tsx", "ee/paid.tsx", "src/unscanned.tsx"],
+    };
+    const problems = provenanceProblems(m, paths).join("\n");
+    expect(problems).not.toContain("src/ok.tsx");
+    expect(problems).toContain("src/agpl.tsx is AGPL-3.0-only");
+    expect(problems).toContain("ee/paid.tsx is in an excluded folder");
+    expect(problems).toContain("src/unscanned.tsx is not in the acme licence scan");
+  });
+  test("fixes name keyboard or axe checks recorded for the part", () => {
+    const m = kit().manifest;
+    expect(provenanceProblems({ ...m, fixes: fix("escape-closes") }, paths)).toEqual([]);
+    expect(provenanceProblems({ ...m, fixes: fix("aria-dialog-name") }, paths)).toEqual([]);
+    expect(provenanceProblems({ ...m, fixes: fix("made-up") }, paths).join()).toContain(
+      '"made-up" is not a check',
     );
   });
 });

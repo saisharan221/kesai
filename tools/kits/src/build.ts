@@ -6,13 +6,16 @@
  *   records/<site>/<part>.json  the part's kit record (`partKitSchema`), merged by the sites build
  *
  *   bun run build-kits                         origin http://localhost:3421
- *   KITS_ORIGIN=https://… bun run build-kits   another origin (the records carry absolute URLs)
+ *   KITS_ORIGIN=https://… bun run build-kits   the production origin (records carry absolute URLs,
+ *                                              and a relative registryPath to compose others)
  *   bun run build-kits --check                 fail if records/ is not what the build would write
  */
 import fs from "node:fs";
 import path from "node:path";
+import * as sites from "@cc/core/sites";
 import { type PartKit, partKitSchema } from "@cc/core/sites";
 import { ITEMS_DIR, type KitManifest, type LoadedKit, loadKits } from "./manifest.ts";
+import { provenanceProblems } from "./provenance.ts";
 
 export const DEFAULT_ORIGIN = "http://localhost:3421";
 const ROOT = path.resolve(import.meta.dir, "..");
@@ -28,8 +31,35 @@ const INSTALL_DIR: Record<KitManifest["files"][number]["type"], string> = {
 };
 
 export const itemName = (m: KitManifest) => `${m.site}-${m.part}`;
+/** The item's path on any registry host: `r/<site>/<part>.json`. */
+export const registryPath = (m: KitManifest) => `r/${m.site}/${m.part}.json`;
 export const registryUrl = (m: KitManifest, origin = DEFAULT_ORIGIN) =>
-  `${origin.replace(/\/$/, "")}/r/${m.site}/${m.part}.json`;
+  `${origin.replace(/\/$/, "")}/${registryPath(m)}`;
+
+/** An origin the records may carry: https, or http on localhost for development. */
+export function checkOrigin(origin: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(origin);
+  } catch {
+    return `KITS_ORIGIN ${origin} is not a URL`;
+  }
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (url.protocol !== "https:" && !(local && url.protocol === "http:")) {
+    return `KITS_ORIGIN ${origin}: use https (http only on localhost)`;
+  }
+  if (url.pathname !== "/" || url.search || url.hash) {
+    return `KITS_ORIGIN ${origin}: give the origin only (items live under /r/)`;
+  }
+  return null;
+}
+
+/**
+ * The contract's kit hash (B's recipe in @cc/core), over the registry item's files, so a
+ * verification result can be tied to the exact kit. Undefined until @cc/core exports it.
+ */
+type KitHashFn = (files: { path: string; content: string }[]) => string;
+const contractKitHash = (sites as unknown as { kitHash?: KitHashFn }).kitHash;
 
 /** Module specifiers of import/export statements (not `from` inside strings or templates). */
 const IMPORT_RE = /^\s*(?:import|export)\b[^"'`;]*?\bfrom\s+["']([^"']+)["']/gm;
@@ -104,8 +134,10 @@ export function registryItem(kit: LoadedKit) {
 }
 
 /** The part's `kit` record, validated against the sites contract. */
-export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): PartKit {
+export function kitRecord(kit: LoadedKit, origin = DEFAULT_ORIGIN): PartKit {
+  const m = kit.manifest;
   const url = registryUrl(m, origin);
+  const has = (key: string) => key in partKitSchema.shape;
   return partKitSchema.parse({
     kind: m.kind,
     licence: m.licence,
@@ -120,8 +152,12 @@ export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): PartKit {
     ...(m.cleanRoom ? { cleanRoom: m.cleanRoom } : {}),
     ...(m.sourceFiles ? { sourceFiles: m.sourceFiles } : {}),
     // B adds these to the contract; send them only once the schema knows them.
-    ...(m.wiring && "wiring" in partKitSchema.shape ? { wiring: m.wiring } : {}),
-    ...(m.theme && "theme" in partKitSchema.shape ? { theme: m.theme } : {}),
+    ...(m.wiring && has("wiring") ? { wiring: m.wiring } : {}),
+    ...(m.theme && has("theme") ? { theme: m.theme } : {}),
+    ...(has("registryPath") ? { registryPath: registryPath(m) } : {}),
+    ...(contractKitHash && has("kitHash")
+      ? { kitHash: contractKitHash(registryItem(kit).files) }
+      : {}),
   });
 }
 
@@ -132,8 +168,13 @@ const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 export function build(origin = DEFAULT_ORIGIN, { check = false } = {}): number {
   const kits = loadKits(ITEMS_DIR);
   let problems = 0;
+  const originProblem = checkOrigin(origin);
+  if (originProblem) {
+    console.error(originProblem);
+    return 1;
+  }
   for (const kit of kits) {
-    for (const p of lintKit(kit)) {
+    for (const p of [...lintKit(kit), ...provenanceProblems(kit.manifest)]) {
       problems++;
       console.error(`${kit.manifest.site}/${kit.manifest.part}: ${p}`);
     }
@@ -141,9 +182,10 @@ export function build(origin = DEFAULT_ORIGIN, { check = false } = {}): number {
   if (problems) return problems;
 
   if (check) {
-    for (const { manifest: m } of kits) {
+    for (const kit of kits) {
+      const m = kit.manifest;
       const file = recordPath(m);
-      if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== json(kitRecord(m, origin))) {
+      if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== json(kitRecord(kit, origin))) {
         problems++;
         console.error(`records/${m.site}/${m.part}.json is stale (run \`bun run build-kits\`)`);
       }
@@ -171,10 +213,11 @@ export function build(origin = DEFAULT_ORIGIN, { check = false } = {}): number {
     path.join(DIST_DIR, "r", "registry.json"),
     json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "kesai", items: index }),
   );
-  for (const { manifest: m } of kits) {
+  for (const kit of kits) {
+    const m = kit.manifest;
     const file = recordPath(m);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, json(kitRecord(m, origin)));
+    fs.writeFileSync(file, json(kitRecord(kit, origin)));
     console.log(`records/${m.site}/${m.part}.json`);
   }
   return 0;
