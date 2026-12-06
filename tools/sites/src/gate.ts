@@ -12,6 +12,7 @@ import {
   type GateOutcome,
   GENERIC_PRAISE,
   INTERACTIVE_STATES,
+  KIT_SIZE_MIN,
   REAL_BRANDS,
   type ScreenTheme,
   specsSanity,
@@ -148,6 +149,13 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
         fail("verification", "the verification does not say which kit it measured (no kitHash)");
       } else if (kit.hash && v.kitHash !== kit.hash) {
         fail("verification", "the verification measured a different version of the kit: rerun it");
+      }
+      const size = v.visual?.size;
+      if (size && size.score < KIT_SIZE_MIN) {
+        fail(
+          "verification",
+          `the kit's size matches the original at ${size.score.toFixed(2)} (needs ${KIT_SIZE_MIN})`,
+        );
       }
       const kitChecks = new Map(v.behaviour.checks.map((c) => [c.id, c.pass]));
       const original = new Map(v.original?.behaviour.checks.map((c) => [c.id, c.pass]) ?? []);

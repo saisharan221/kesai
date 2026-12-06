@@ -1255,6 +1255,12 @@ export type KitRender = z.output<typeof kitRenderSchema>;
 /** What a verification run was against: the kit, or the original product (same checks). */
 export const VERIFICATION_TARGETS = ["kit", "original"] as const;
 
+/** How a behaviour check ran. */
+export const CHECK_KINDS = ["keyboard", "axe"] as const;
+/** The lowest size score a kit may have and still count as a match for the original. */
+export const KIT_SIZE_MIN = 0.95;
+const cssSize = z.object({ w: z.number().positive(), h: z.number().positive() }).strict();
+
 const verificationRunSchema = z
   .object({
     behaviour: z
@@ -1268,6 +1274,8 @@ const verificationRunSchema = z
                 id: checkId,
                 pass: z.boolean(),
                 note: z.string().trim().min(3).max(300).optional(),
+                /** How the check ran: a keyboard script, or an axe rule. */
+                kind: z.enum(CHECK_KINDS).optional(),
               })
               .strict(),
           )
@@ -1305,14 +1313,71 @@ const verificationRunSchema = z
                 state: z.enum(PART_STATES),
                 variant: z.enum(SCREEN_VARIANTS),
                 score: z.number().min(0).max(1),
+                /**
+                 * `false`: the kit could not be driven into this state. It scores 0 (and stays in
+                 * the mean), and `note` says why, so a page can say "Not reached".
+                 */
+                reached: z.literal(false).optional(),
+                note: z.string().trim().min(3).max(300).optional(),
               })
-              .strict(),
+              .strict()
+              .superRefine((x, ctx) => {
+                if (x.reached === false && !x.note) {
+                  ctx.addIssue({
+                    code: "custom",
+                    path: ["note"],
+                    message: "Say why it was not reached",
+                  });
+                }
+                if (x.reached === false && x.score !== 0) {
+                  ctx.addIssue({
+                    code: "custom",
+                    path: ["score"],
+                    message: "An unreached state scores 0",
+                  });
+                }
+              }),
           )
           .max(40)
           .refine(
             (s) => new Set(s.map((x) => `${x.state}.${x.variant}`)).size === s.length,
             "Each state and variant once",
           ),
+        /** States the capture lists that have no original screenshot to compare against. */
+        missing: z
+          .array(
+            z
+              .object({
+                state: z.enum(PART_STATES),
+                variant: z.enum(SCREEN_VARIANTS),
+                why: z.string().trim().min(3).max(300),
+              })
+              .strict(),
+          )
+          .max(40)
+          .optional(),
+        /**
+         * How close the kit's rendered size is to the original's, in CSS px; separate from the
+         * look score. The gate fails a score under KIT_SIZE_MIN.
+         */
+        size: z
+          .object({
+            score: z.number().min(0).max(1),
+            perState: z
+              .array(
+                z
+                  .object({
+                    state: z.enum(PART_STATES),
+                    variant: z.enum(SCREEN_VARIANTS),
+                    kit: cssSize,
+                    original: cssSize,
+                  })
+                  .strict(),
+              )
+              .max(40),
+          })
+          .strict()
+          .optional(),
       })
       .strict()
       .optional(),
