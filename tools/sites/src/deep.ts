@@ -293,6 +293,48 @@ function styledSource(
   return undefined;
 }
 
+/**
+ * Props and utility classes on the element's own JSX that set a property. Design systems built on
+ * props (`<Grid padding="2">`, `<Text weight="bold">`) or Tailwind classes (`className="gap-2"`)
+ * have no stylesheet rule in the product: the line that sets the value is the element's own tag.
+ */
+const PROP_SETS: Partial<Record<Declared, RegExp>> = {
+  padding: /\bpadding(X|Y|Top|Bottom|Left|Right)?=|["'\s`]p[xytrbl]?-[\d[]/,
+  gap: /\bgap(X|Y)?(=|[\s>]|$)|["'\s`]gap(-[xy])?-[\d[]/,
+  radius: /\bborderRadius\b|["'\s`]rounded(-[\w[]+)?["'\s`]/,
+  fontSize: /\bsize=|["'\s`]text-(xs|sm|base|lg|[2-9]?xl)\b/,
+  fontWeight: /\bweight=|["'\s`]font-(thin|light|normal|medium|semibold|bold|black)\b/,
+  color: /\bcolor=/,
+  background: /\bbackgroundColor=|["'\s`]bg-[a-z]/,
+  border: /\bborder(Color)?(=|[\s>]|$)/,
+  shadow: /\bshadow=|["'\s`]shadow(-[\w[]+)?["'\s`]/,
+};
+
+export function propSource(
+  checkout: string,
+  own: { src: string | null },
+  property: Declared,
+): Found | undefined {
+  const re = PROP_SETS[property];
+  const m = own.src ? /^(.*):(\d+)$/.exec(own.src) : null;
+  if (!re || !m?.[1] || !m[2]) return undefined;
+  let lines: string[];
+  try {
+    lines = fs.readFileSync(path.join(checkout, m[1]), "utf8").split("\n");
+  } catch {
+    return undefined;
+  }
+  // The opening tag: from its line to the first line that ends it (`>` not part of `=>`).
+  const start = Number(m[2]) - 1;
+  for (let i = start; i < Math.min(lines.length, start + 30); i++) {
+    const line = lines[i] ?? "";
+    const text = i === start ? line.slice(line.indexOf("<")) : line;
+    if (re.test(text)) return { path: m[1], line: i + 1, token: tokenOf(line) };
+    if (/(^|[^=])>\s*(\{.*)?$|\/>/.test(text.replace(/=>/g, ""))) break;
+  }
+  return undefined;
+}
+
 let styleIndex: { root: string; files: { rel: string; lines: string[] }[] } | undefined;
 
 function styleFiles(checkout: string, roots: string[]): { rel: string; lines: string[] }[] {
@@ -515,6 +557,7 @@ export async function measurePart(
       if (!c) continue;
       const sourceFor = async (property: Declared, value?: string) =>
         styledSource(options.checkout, c.styled, property) ??
+        propSource(options.checkout, c.styled, property) ??
         (roots.length
           ? await ruleSource(
               cdp,

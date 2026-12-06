@@ -3,20 +3,31 @@
   "name": "Umami",
   "url": "https://umami.is",
   "category": "analytics",
-  "summary": "Simple, self-hostable web analytics. The public share dashboard for umami.is is its live demo.",
+  "summary": "Self-hostable web analytics: one overview per website, with a date filter, a site switcher and ranked tables.",
   "ossAlternativeTo": "Google Analytics",
-  "captureMethod": "public",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/umami-software/umami",
+  "version": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/umami/seed: three made-up websites on .example domains with 30 days of generated visits, .example referrers and no browser or OS names.",
+    "fictional": true
+  },
+  "designMd": "DESIGN.md",
   "position": 30,
   "logo": {
     "source": "https://umami.is/apple-touch-icon.png"
   },
-  "hero": "date-range/period-options",
+  "hero": "date-range/date-range",
   "archived": false,
   "builtWith": [
     {
       "name": "@umami/react-zen",
       "tag": "confirmed",
-      "url": "https://github.com/umami-software/umami/blob/master/package.json",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/package.json",
       "note": "Umami's own component library."
     },
     {
@@ -29,8 +40,8 @@
   "screens": [
     {
       "slug": "overview",
-      "title": "Overview",
-      "url": "https://cloud.umami.is/analytics/eu/share/LGazGOecbDtaIwDr/umami.is",
+      "title": "Website overview",
+      "route": "/websites/00000000-0000-4000-8000-00000000a002",
       "patterns": [
         "analytics",
         "dashboard"
@@ -45,27 +56,30 @@
         "Sidebar groups (Traffic, Behavior, Growth) use bold 14px labels with no icons, items carry the icons."
       ],
       "capture": {
-        "waitFor": "canvas",
-        "settleMs": 2500,
+        "waitFor": "button[role=\"combobox\"]",
+        "settleMs": 1500,
         "steps": [],
         "hide": [],
         "redact": [],
         "viewport": {
           "width": 1440,
-          "height": 1400
+          "height": 1700
         },
         "dark": true,
-        "phone": false
+        "phone": true
       },
-      "capturedAt": "2026-12-03T13:32:26.386Z",
+      "capturedAt": "2026-12-06T22:12:10.485Z",
       "width": 1440,
-      "height": 1400,
+      "height": 1700,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
       "variants": [
         "light",
-        "dark"
+        "dark",
+        "phone"
       ],
       "specs": {
-        "typeSizes": [14, 36],
+        "typeSizes": [14, 24],
         "fonts": [
           "Inter"
         ],
@@ -94,163 +108,167 @@
           "grid": "dom",
           "radius": "dom",
           "accentCount": "dom",
+          "accents": "dom",
           "palette": "dom",
-          "controlHeight": "dom",
-          "accents": "dom"
+          "controlHeight": "dom"
         }
       },
       "parts": [
         {
-          "slug": "side-nav",
-          "label": "Side navigation",
-          "type": "sidebar",
-          "selector": "div.border-r.border-edge.px-3",
-          "pad": 0,
-          "box": { "x": 0, "y": 0, "w": 0.1667, "h": 1 },
-          "builtWith": {
-            "name": "react-zen Sidebar",
-            "tag": "confirmed",
-            "url": "https://github.com/umami-software/zen/blob/master/packages/react-zen/src/components/ui/sidebar.tsx",
-            "note": null
-          },
-          "notes": "Grouped navigation: bold section labels, icon + label rows, generous spacing.",
-          "status": "draft",
-          "review": {
-            "note": "No live previews of this type on Kesai yet; approve once matches exist."
-          },
-          "matches": []
-        },
-        {
-          "slug": "metrics",
-          "label": "Metrics bar",
-          "type": "card",
-          "selector": "div.bg-surface.border:has-text(\"Bounce rate\"):not(:has(canvas))",
-          "pad": 4,
-          "box": { "x": 0.1806, "y": 0.1093, "w": 0.8056, "h": 0.1043 },
-          "builtWith": null,
-          "notes": "Five metric cells in one bordered card: label, very large number, small tinted change pill.",
-          "status": "hidden",
-          "review": {
-            "note": "The card previews are decorative Magic UI cards; none is a stat or detail card."
-          },
-          "matches": [
-            { "id": "magicui/dither-card-demo", "score": 0.438 },
-            { "id": "magicui/bento-demo", "score": 0.428 },
-            { "id": "magicui/tweet-card-demo", "score": 0.416 }
-          ]
-        },
-        {
-          "slug": "chart",
-          "label": "Visitors chart",
-          "type": "chart",
-          "selector": "div.bg-surface.border:has(canvas)",
-          "pad": 4,
-          "box": { "x": 0.1806, "y": 0.2164, "w": 0.8056, "h": 0.3786 },
-          "builtWith": null,
-          "notes": "Stacked bar chart in two blues, light gridlines, legend under the plot.",
-          "status": "draft",
-          "review": {
-            "note": "No live previews of this type on Kesai yet; approve once matches exist."
-          },
-          "matches": []
-        },
-        {
-          "slug": "period",
-          "label": "Date range select",
-          "type": "select",
-          "selector": "button[data-slot=\"select-trigger\"]",
-          "pad": 4,
-          "box": { "x": 0.8829, "y": 0.075, "w": 0.1032, "h": 0.0314 },
-          "builtWith": {
-            "name": "react-zen Select",
-            "tag": "confirmed",
-            "url": "https://github.com/umami-software/zen/blob/master/packages/react-zen/src/components/ui/select.tsx",
-            "note": "data-slot=\"select-trigger\" in the served markup, a Base UI select."
-          },
-          "notes": "Outlined 36px select trigger with a chevron.",
-          "status": "approved",
-          "matches": [
-            { "id": "ant-design/select", "score": 0.654 },
-            { "id": "mui/select", "score": 0.639 },
-            { "id": "shadcn/native-select", "score": 0.561 },
-            { "id": "headless-ui/select", "score": 0.487 },
-            { "id": "chakra-ui/select", "score": 0.479 },
-            { "id": "mantine/select", "score": 0.459 }
-          ]
-        },
-        {
           "slug": "pages-table",
           "label": "Pages table",
+          "summary": "Underline tabs over a ranked list of pages: bold count, hairline, muted share.",
           "type": "data-table",
-          "selector": "div.bg-surface.border:has-text(\"Pages\"):not(:has(canvas)):not(:has-text(\"Sources\"))",
-          "pad": 4,
-          "box": { "x": 0.1806, "y": 0.5979, "w": 0.4014, "h": 0.4021 },
+          "selector": "[data-kesai-src^=\"src/components/common/Panel.tsx\"]:has(> h2:text-is(\"Pages\"))",
+          "pad": 8,
+          "box": { "x": 0.1889, "y": 0.5276, "w": 0.4014, "h": 0.3447 },
+          "boxPhone": { "x": 0.0103, "y": 0.2358, "w": 0.9795, "h": 0.5983 },
           "builtWith": {
-            "name": "react-zen DataTable",
-            "tag": "likely",
-            "url": "https://github.com/umami-software/zen/blob/master/packages/react-zen/src/components/DataTable.tsx",
-            "note": "Umami's tables come from react-zen; this one was not traced in source."
-          },
-          "notes": "Card with a title, underline tabs and a two-metric table: value plus percentage in a muted column.",
-          "status": "approved",
-          "matches": [
-            { "id": "shadcn/table", "score": 0.625 },
-            { "id": "ant-design/data-table", "score": 0.619 },
-            { "id": "mantine/data-table", "score": 0.611 },
-            { "id": "heroui/data-table", "score": 0.607 },
-            { "id": "react-aria-components/data-table", "score": 0.601 },
-            { "id": "mui/data-table", "score": 0.566 }
-          ]
-        },
-        {
-          "slug": "report-tabs",
-          "label": "Report tabs",
-          "type": "tabs",
-          "selector": "[role=\"tablist\"]",
-          "pad": 4,
-          "box": { "x": 0.1979, "y": 0.6471, "w": 0.3667, "h": 0.0321 },
-          "builtWith": {
-            "name": "react-zen Tabs",
+            "name": "Umami MetricsTable and ListTable",
             "tag": "confirmed",
-            "url": "https://github.com/umami-software/zen/blob/master/packages/react-zen/src/components/ui/tabs.tsx",
-            "note": null
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/ListTable.tsx",
+            "note": "Rows are zen Grid divs with spring-animated counts (react-spring), inside zen Tabs."
           },
-          "notes": "Text tabs with an underline on the active one.",
-          "status": "approved",
+          "notes": "Card with underline tabs over a ranked list: bold count, hairline, muted percentage.",
+          "status": "draft",
           "matches": [
-            { "id": "mantine/tabs", "score": 0.629 },
-            { "id": "react-aria-components/tabs", "score": 0.601 },
-            { "id": "heroui/tabs", "score": 0.587 },
-            { "id": "radix-themes/tabs", "score": 0.549 },
-            { "id": "mui/tabs", "score": 0.534 },
-            { "id": "chakra-ui/tabs", "score": 0.511 }
-          ]
+            {
+              "id": "eased/table-demo",
+              "score": 0.746,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Rows with a left label and right-aligned numbers, hairline rules, a hover tint",
+                  "A bold title above the columns"
+                ],
+                "missing": [
+                  "Tabs that swap the same table between Path, URL, Entry and Exit page",
+                  "A muted percentage after each count, split by a vertical hairline",
+                  "A More link that opens the full list"
+                ],
+                "differs": [
+                  "A semantic <table> with sortable headers; Umami's rows are plain divs",
+                  "Many columns (status pills, amounts, dates); Umami ranks one count per row"
+                ]
+              }
+            },
+            {
+              "id": "ssych/holdings-table",
+              "score": 0.709,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A ranked list: one label per row, a bold value, then a muted share of the total",
+                  "Column headers in small text above the rows"
+                ],
+                "missing": [
+                  "Tabs above the list, and a More link under it",
+                  "Each label is a link that filters the dashboard"
+                ],
+                "differs": [
+                  "role=table with column headers and aria-sort; Umami exposes no table at all",
+                  "Several numeric columns and a share bar; Umami shows count and percentage only"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/metrics/ListTable.tsx",
+            "line": 33,
+            "component": "ListTable",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/ListTable.tsx#L33"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Path tab: seven paths ranked by visitors, each with its share"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row: the row gets a sunken background"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the Path tab, then Arrow Right to URL (not yet active)"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Entry page tab chosen: the column header and rows change"
+            },
+            {
+              "state": "loading",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Exit page tab chosen with the metrics request held back: the panel's spinner"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tabs-exposed", "check": "The tabs are a tablist with the current tab selected and its panel labelled", "pass": true },
+              { "id": "tab-arrows", "check": "Arrow Right and Left move between tabs, wrapping at the ends", "pass": true },
+              { "id": "tab-enter-activates", "check": "Enter on a focused tab shows its table", "pass": true },
+              { "id": "rows-are-a-table", "check": "The ranked rows expose table semantics (rows, cells, column headers)", "pass": false, "note": "the rows are plain divs (zen Grid): a screen reader hears a link, then a bare count and percentage, with no row or column header to say they are visitors" },
+              { "id": "row-links-reachable", "check": "Tab reaches each row's filter link", "pass": true },
+              { "id": "row-link-purpose", "check": "A row's link says what it does (filter the dashboard by that page)", "pass": false, "note": "the link is named only \"/\"; it filters the whole dashboard to that path (?path=eq.%2F), which nothing tells a screen reader" },
+              { "id": "more-activates", "check": "Enter and Space on More open the full list", "pass": true },
+              { "id": "focus-visible", "check": "Tabs, row links and More show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-06T22:15:11.502Z"
+            }
+          }
         }
       ]
     },
     {
-      "slug": "date-range",
-      "title": "Date range select open",
-      "url": "https://cloud.umami.is/analytics/eu/share/LGazGOecbDtaIwDr/umami.is",
+      "slug": "website-switcher",
+      "title": "Website switcher open",
+      "route": "/websites/00000000-0000-4000-8000-00000000a002",
       "patterns": [
-        "analytics"
+        "analytics",
+        "navigation"
       ],
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Same page as overview with one popover open; that screen is the reference.",
+      "referenceReview": "The overview with the website list open; that screen is the reference.",
       "why": [],
       "capture": {
-        "waitFor": "button[data-slot=\"select-trigger\"]",
+        "waitFor": "button[role=\"combobox\"]",
         "settleMs": 1500,
         "steps": [
           {
             "do": "click",
-            "selector": "button[data-slot=\"select-trigger\"]"
+            "selector": "button[role=\"combobox\"]:has-text(\"Tidepool Docs\")"
           },
           {
             "do": "waitFor",
-            "selector": "[role=\"listbox\"]"
+            "selector": "[data-slot=\"select-content\"] input[type=\"search\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
           }
         ],
         "hide": [],
@@ -260,130 +278,38 @@
           "height": 900
         },
         "dark": true,
-        "phone": false
+        "phone": true
       },
-      "capturedAt": "2026-12-03T13:11:41.252Z",
+      "capturedAt": "2026-12-06T22:12:21.148Z",
       "width": 1440,
       "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
       "variants": [
         "light",
-        "dark"
+        "dark",
+        "phone"
       ],
       "specs": {
-        "typeSizes": [14, 36],
+        "typeSizes": [14, 30, 36],
         "fonts": [
           "Inter"
         ],
         "spacing": [4, 8, 12, 16, 24],
         "grid": 4,
-        "radius": [4, 6],
+        "radius": [6, 4],
         "accentCount": 2,
         "accents": [
           "#00c950",
           "#fb2c36"
         ],
-        "controlHeight": 40,
+        "controlHeight": 36,
         "palette": {
           "background": "#fafafa",
           "surface": "#ffffff",
           "text": "#171717",
           "border": "#d4d4d4",
           "accent": "#00c950"
-        },
-        "method": {
-          "typeSizes": "dom",
-          "fonts": "dom",
-          "spacing": "dom",
-          "grid": "dom",
-          "radius": "dom",
-          "accentCount": "dom",
-          "palette": "dom",
-          "controlHeight": "dom",
-          "accents": "dom"
-        }
-      },
-      "parts": [
-        {
-          "slug": "period-options",
-          "label": "Date range options",
-          "type": "select",
-          "selector": "[data-slot=\"select-content\"]",
-          "pad": 4,
-          "box": { "x": 0.8551, "y": 0.1615, "w": 0.1444, "h": 0.5767 },
-          "builtWith": {
-            "name": "react-zen Select",
-            "tag": "confirmed",
-            "url": "https://github.com/umami-software/zen/blob/master/packages/react-zen/src/components/ui/select.tsx",
-            "note": null
-          },
-          "notes": "Popover list of presets in groups with dividers, generous row height, a check on the selected item.",
-          "status": "approved",
-          "matches": [
-            { "id": "headless-ui/select", "score": 0.658 },
-            { "id": "heroui/select", "score": 0.648 },
-            { "id": "radix-themes/select", "score": 0.634 },
-            { "id": "shadcn/select", "score": 0.632 },
-            { "id": "react-aria-components/select", "score": 0.58 },
-            { "id": "mantine/select", "score": 0.568 }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "pricing",
-      "title": "Pricing",
-      "url": "https://umami.is/pricing",
-      "patterns": [
-        "pricing"
-      ],
-      "mode": "website",
-      "density": "balanced",
-      "reference": "approved",
-      "why": [
-        "Four plans in one row; the recommended plan gets only a blue border, no badge or scale change.",
-        "Prices are the largest text in each card with '/ month' muted beside them, so they compare across.",
-        "Paid plans start with 'Everything in X, plus:', so each card lists only what it adds.",
-        "Filled blue buttons on trial plans, outlined on free and contact: the button marks the commitment."
-      ],
-      "capture": {
-        "waitFor": "header.fixed.top-0",
-        "settleMs": 2000,
-        "steps": [],
-        "hide": [],
-        "redact": [],
-        "viewport": {
-          "width": 1440,
-          "height": 900
-        },
-        "dark": true,
-        "phone": false
-      },
-      "capturedAt": "2026-12-03T18:47:00.615Z",
-      "width": 1440,
-      "height": 900,
-      "variants": [
-        "light"
-      ],
-      "specs": {
-        "typeSizes": [14, 16],
-        "fonts": [
-          "Inter"
-        ],
-        "spacing": [6, 8, 10, 12, 16, 24],
-        "grid": 4,
-        "radius": [8.5, 6, 11],
-        "accentCount": 1,
-        "accents": [
-          "#2b7fff"
-        ],
-        "controlHeight": 36,
-        "palette": {
-          "background": "#fafafa",
-          "surface": "#ffffff",
-          "text": "#0a0a0a",
-          "mutedText": "#202020",
-          "border": "#e5e5e5",
-          "accent": "#2b7fff"
         },
         "method": {
           "typeSizes": "dom",
@@ -399,43 +325,348 @@
       },
       "parts": [
         {
-          "slug": "navbar",
-          "label": "Top navigation",
-          "type": "navbar",
-          "selector": "header.fixed.top-0",
-          "pad": 0,
-          "box": { "x": 0, "y": 0, "w": 1, "h": 0.0778 },
-          "builtWith": null,
-          "notes": null,
-          "status": "hidden",
-          "review": {
-            "note": "Two of the three closest previews are docks, not top navigation bars."
+          "slug": "website-switcher",
+          "label": "Website switcher",
+          "summary": "The top-bar website switcher: a select with a search field over a checked list.",
+          "type": "combobox",
+          "selector": "[role=\"listbox\"]",
+          "pad": 16,
+          "box": { "x": 0.3736, "y": 0.0356, "w": 0.2181, "h": 0.2156 },
+          "boxPhone": { "x": 0.2231, "y": 0.109, "w": 0.7769, "h": 0.2299 },
+          "builtWith": {
+            "name": "react-zen Select with allowSearch",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/WebsiteSelect.tsx",
+            "note": "WebsiteSelect wraps zen Select (Base UI) with a search field and server-side filtering."
           },
+          "notes": "Borderless trigger with a globe icon; the popover has a search field over a checked list.",
+          "status": "draft",
           "matches": [
-            { "id": "esuiss/navbar-demo", "score": 0.729 },
-            { "id": "motion-primitives/dock", "score": 0.575 },
-            { "id": "aicanvas/glass-dock", "score": 0.547 },
-            { "id": "shadcn-space/apple-dock-01", "score": 0.509 },
-            { "id": "watermelon/dock", "score": 0.498 },
-            { "id": "cult-ui/dock-demo", "score": 0.478 }
-          ]
+            {
+              "id": "ballmac/combobox-demo",
+              "score": 0.653,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A button trigger showing the current value opens a popover with a search field over the list",
+                  "The current option is checked; a search with no match shows an empty message"
+                ],
+                "missing": [
+                  "A leading globe icon in a borderless trigger",
+                  "Server-side search: Umami refetches the user's websites on every keystroke"
+                ],
+                "differs": [
+                  "cmdk keeps focus in the search and arrows move a highlight, so search is always reachable",
+                  "Umami moves focus onto the options, where typing jumps to a name instead of searching",
+                  "Options carry a muted description line and the value can be cleared"
+                ]
+              }
+            },
+            {
+              "id": "react-aria-components/combobox",
+              "score": 0.657,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A filterable listbox of options with the current one marked selected",
+                  "Escape closes the list and focus returns to the field"
+                ],
+                "missing": [
+                  "A separate trigger button showing the current website",
+                  "A check mark on the current option, and an empty message"
+                ],
+                "differs": [
+                  "You type in the field itself; Umami's search is inside the popover",
+                  "Filtering is local; Umami asks the server"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/input/WebsiteSelect.tsx",
+            "line": 12,
+            "component": "WebsiteSelect",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/WebsiteSelect.tsx#L12"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: search field focused, the current website checked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the first website"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"fern\" typed in the search: the list narrows to one website",
+              "box": { "x": 0.3736, "y": 0.0356, "w": 0.2181, "h": 0.1267 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "A search with no match shows \"No results found\"",
+              "box": { "x": 0.3736, "y": 0.0356, "w": 0.1958, "h": 0.1711 }
+            }
+          ],
+          "a11y": {
+            "role": "listbox",
+            "keyboard": [
+              { "id": "open-with-keyboard", "check": "Enter on the focused switcher opens the list", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the list", "pass": true },
+              { "id": "open-focus-consistent", "check": "Every open lands focus in the same place (the search field)", "pass": false, "note": "search focused on 7 of 8 opens (first: key: option \"Tidepool Docs\"). zen's search has autoFocus while Base UI focuses the selected item" },
+              { "id": "search-reachable", "check": "From the list, Shift+Tab reaches the search field", "pass": false, "note": "Shift+Tab from an option went to button \"Tidepool Docs\": once focus is in the list the search can't be reached, and typing jumps to a name instead" },
+              { "id": "search-labelled", "check": "The search field has an accessible name", "pass": true },
+              { "id": "type-filters", "check": "Typing in the search narrows the list", "pass": true },
+              { "id": "arrows-move", "check": "Arrow Up and Down move between websites", "pass": true },
+              { "id": "current-exposed", "check": "The current website is marked selected for assistive tech", "pass": true },
+              { "id": "empty-announced", "check": "\"No results found\" is announced when a search matches nothing", "pass": false, "note": "\"No results found\" is shown but not in a live region, so a screen reader says nothing as the list empties" },
+              { "id": "escape-restores-focus", "check": "Escape closes the list and returns focus to the switcher", "pass": true },
+              { "id": "enter-chooses", "check": "Enter on a website switches to it", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-06T22:18:20.748Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "date-range",
+      "title": "Custom date range",
+      "route": "/websites/00000000-0000-4000-8000-00000000a002",
+      "patterns": [
+        "analytics"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "The overview with one dialog open; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "button[role=\"combobox\"]",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[role=\"combobox\"]:has-text(\"Last 24 hours\")"
+          },
+          {
+            "do": "click",
+            "selector": "[role=\"option\"]:has-text(\"Custom range\")"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[role=\"dialog\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
         },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-06T22:12:33.253Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [4, 6],
+        "accentCount": 3,
+        "accents": [
+          "#2b7fff",
+          "#00c950",
+          "#fb2c36"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#000000",
+          "text": "#171717",
+          "mutedText": "#737373",
+          "border": "#d4d4d4",
+          "accent": "#2b7fff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "palette": "Measured from the page under the dialog; the screenshot shows it through the modal's bg-black/80 scrim, so #fafafa reads as #333."
+        }
+      },
+      "parts": [
         {
-          "slug": "plans",
-          "label": "Plan cards",
-          "type": "pricing",
-          "pad": 4,
-          "box": { "x": 0.095, "y": 0.375, "w": 0.81, "h": 0.62 },
-          "builtWith": null,
-          "notes": null,
-          "status": "approved",
+          "slug": "date-range",
+          "label": "Custom date range",
+          "summary": "A modal range calendar: two months, a day-or-range toggle, Cancel and Apply.",
+          "type": "date-picker",
+          "selector": "[data-kesai-el=\"Dialog\"][data-kesai-src^=\"src/components/input/DateFilter.tsx\"]",
+          "pad": 16,
+          "box": { "x": 0.3104, "y": 0.2521, "w": 0.3792, "h": 0.4959 },
+          "boxPhone": { "x": 0.1077, "y": 0.0684, "w": 0.7846, "h": 0.8632 },
+          "builtWith": {
+            "name": "Umami DatePickerForm on zen Calendar",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/DatePickerForm.tsx",
+            "note": "zen Calendar wraps react-day-picker in range mode with two months; zen Modal and Dialog around it."
+          },
+          "notes": "Modal with a day/range toggle, two months side by side and Cancel / Apply.",
+          "status": "draft",
           "matches": [
-            { "id": "componentry/pricing-01", "score": 0.67 },
-            { "id": "moduix-react/pricing-plans", "score": 0.669 },
-            { "id": "uselayouts/pricing-card", "score": 0.484 },
-            { "id": "microkit/pricing-slide-link", "score": 0.466 },
-            { "id": "componentry/pricing-02", "score": 0.568 }
-          ]
+            {
+              "id": "xevrion/date-range-picker",
+              "score": 0.719,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Two months side by side with previous and next buttons at the outer corners",
+                  "A range is two presses with the days between filled; Apply commits it",
+                  "Arrow keys move a day or a week inside the calendar grid"
+                ],
+                "missing": [
+                  "A Single day / Date range toggle above the calendar",
+                  "A modal with Cancel around it, opened from a preset list's last option"
+                ],
+                "differs": [
+                  "Presets sit on the card as chips; Umami keeps them in the separate date select",
+                  "The picked range is read out in a polite live region; Umami's dialog says nothing",
+                  "Escape drops a half-picked end; in Umami Escape does nothing at all"
+                ]
+              }
+            },
+            {
+              "id": "ssych/date-range-picker",
+              "score": 0.695,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Two-month sheet where two presses set a range and the band between fills in",
+                  "Arrow keys by day and week inside the sheet"
+                ],
+                "missing": [
+                  "Apply and Cancel: the second press sets the window at once",
+                  "A single-day mode, and the modal around the calendar"
+                ],
+                "differs": [
+                  "A 7d / 30d / 90d switcher sits above the sheet",
+                  "The window and its length are written under the sheet in a status line"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/metrics/DatePickerForm.tsx",
+            "line": 18,
+            "component": "DatePickerForm",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/DatePickerForm.tsx#L18"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Date filter → \"Custom range\": two months, the last 24 hours already selected"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over a day in the first month"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab three times: keyboard focus on the selected start day"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "A new range picked in the first month: the 10th to the 20th"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-with-keyboard", "check": "The date filter opens with Enter and \"Custom range\" opens the dialog", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label or aria-labelledby and no heading: it is announced only as “dialog”" },
+              { "id": "mode-arrows", "check": "Arrow Right moves between “Single day” and “Date range”", "pass": true },
+              { "id": "grid-arrows", "check": "In the calendar, Arrow Right moves a day and Arrow Down a week", "pass": true },
+              { "id": "range-with-keyboard", "check": "Enter on two days picks a range and leaves Apply enabled", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the dialog",
+                "pass": false,
+                "note": "Escape does nothing: DateFilter.tsx:145 renders <Modal isOpen={true}> with no onOpenChange, so the close request is dropped; only Cancel and Apply close it"
+              },
+              { "id": "cancel-restores-focus", "check": "Cancel closes the dialog and returns focus to the date filter", "pass": false, "note": "the dialog closed but focus fell to the page body, not the date filter: the dialog's own trigger is a hidden button (ControlledDialog.tsx:8), so there is nothing visible to return to" },
+              { "id": "focus-visible", "check": "The mode toggle, a calendar day and Cancel show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-06T21:50:57.209Z"
+            }
+          }
         }
       ]
     }

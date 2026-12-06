@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/umami-software/umami",
+  "tag": "v3.5.1",
+  "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
+  "licence": "MIT",
+  "licenceNotes": "Single LICENSE at the repo root (MIT, Copyright (c) 2022 Umami Software, Inc.); package.json declares MIT. Its UI kit @umami/react-zen is a separate MIT package (umami-software/zen), read from node_modules only."
+}

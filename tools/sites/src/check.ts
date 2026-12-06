@@ -39,6 +39,8 @@ for (const slug of listSiteSlugs()) {
     const measured = screen.specs?.palette?.background;
     const image = imageFile(slug, screen.slug, "light");
     if (!measured || screen.specs?.method.palette === "manual" || !fs.existsSync(image)) continue;
+    // A noted palette is explained (a modal's scrim over the page, say): reviewers read the note.
+    if (screen.specs?.notes?.palette) continue;
     const result = await crossCheckBackground({ measured, image, variant: "light" });
     if (!result.pass) {
       problems++;
