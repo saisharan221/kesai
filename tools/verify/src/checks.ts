@@ -1,0 +1,72 @@
+/**
+ * From a part's recorded `a11y.keyboard` checks to the suite's stable check ids.
+ *
+ * A check recorded with an `id` (the contract's optional field) uses it as-is. An older record
+ * that only has the sentence is matched by what it describes. A sentence that matches nothing is
+ * kept with a slug id; the suite then reports it as having no automated check. It is never
+ * silently dropped.
+ */
+import { CHECKS } from "./suite.ts";
+
+export interface RecordedCheck {
+  id?: string;
+  check: string;
+  pass: boolean;
+  note?: string;
+}
+
+export interface SuiteCheck {
+  id: string;
+  /** The sentence from the part data, shown in results. */
+  check: string;
+  /** Whether the suite can run it. */
+  automated: boolean;
+  /** What the original did when it was captured. */
+  original: { pass: boolean; note?: string };
+}
+
+/** Stable ids, most specific first: the escape/focus one must win over plain "escape closes". */
+const MATCHERS: [id: string, re: RegExp][] = [
+  [
+    "escape-restores-focus",
+    /escape\b.*\b(returns?|restores?|back)\b.*focus|focus.*\bafter escape/i,
+  ],
+  ["escape-closes", /escape\b.*\bclose/i],
+  [
+    "open-focuses-input",
+    /(⌘|ctrl|cmd|meta).*(opens?).*focus|opens?\b.*\bfocus.*(search|input|field)/i,
+  ],
+  ["arrow-down-moves", /arrow\s*down\b.*\bmoves?/i],
+  ["arrow-up-moves", /arrow\s*up\b.*\bmoves?/i],
+  ["highlight-announced", /(highlight|active).*\b(exposed|announced)|screen reader/i],
+  ["enter-runs", /\benter\b.*\bruns?\b/i],
+  ["tab-reaches-all", /\btab\b.*\breach/i],
+  ["focus-visible", /visible focus|focus (indicator|ring)/i],
+];
+
+export const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48);
+
+export function checkId(c: RecordedCheck): string {
+  if (c.id) return c.id;
+  return MATCHERS.find(([, re]) => re.test(c.check))?.[0] ?? slug(c.check);
+}
+
+export function suiteFor(recorded: RecordedCheck[]): SuiteCheck[] {
+  const out: SuiteCheck[] = [];
+  for (const c of recorded) {
+    const id = checkId(c);
+    if (out.some((o) => o.id === id)) throw new Error(`Two recorded checks map to "${id}"`);
+    out.push({
+      id,
+      check: c.check,
+      automated: id in CHECKS,
+      original: { pass: c.pass, ...(c.note ? { note: c.note } : {}) },
+    });
+  }
+  return out;
+}

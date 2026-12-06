@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  Test fixture: a minimal command menu that emits the Kesai kit hooks (data-kesai-*). Not a kit.
+  ?broken reproduces the two failures recorded on Twenty's original: the highlight is visual only
+  (no aria-activedescendant) and Escape drops focus to the body.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture command menu</title>
+<style>
+  :root { --bg: #f1f1f1; --panel: #fff; --text: #333; --muted: #666; --hl: rgba(0,0,0,.04); }
+  .dark { --bg: #171717; --panel: #1b1b1b; --text: #ebebeb; --muted: #999; --hl: rgba(255,255,255,.06); }
+  body { margin: 0; font: 13px/1.2 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  main { padding: 16px; }
+  aside { position: fixed; top: 0; right: 0; width: 400px; height: 100vh; background: var(--panel); border-left: 1px solid rgba(127,127,127,.2); display: flex; flex-direction: column; }
+  aside[hidden] { display: none; }
+  .bar { height: 48px; display: flex; align-items: center; padding: 0 8px; gap: 8px; }
+  input { flex: 1; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+  #list { margin: 0; padding: 0 8px; overflow: auto; }
+  #list > div:not(.head) { height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 8px; color: var(--muted); }
+  #list > [data-highlighted] { background: var(--hl); color: var(--text); }
+  button:focus-visible, #list > div:focus-visible { outline: 2px solid #3e63dd; outline-offset: -2px; }
+  .head { font-size: 11px; padding: 12px 8px 4px; color: var(--muted); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main>
+  <button data-kesai-trigger type="button">Open menu</button>
+  <p id="log">Nothing run yet</p>
+</main>
+<aside data-kesai-part="command-menu" role="dialog" aria-label="Command menu" hidden>
+  <div class="bar">
+    <input data-kesai-input role="combobox" aria-expanded="true" aria-controls="list" aria-label="Search" placeholder="Search">
+    <button type="button" id="close" aria-label="Close">×</button>
+  </div>
+  <div id="list" role="listbox" aria-label="Commands"></div>
+</aside>
+<script>
+  const broken = new URLSearchParams(location.search).has("broken");
+  const ROWS = ["Create Company", "Export View", "See deleted Companies", "Import Companies", "Hide Deleted", "Go to People", "Go to Opportunities", "Go to Tasks", "Go to Notes", "Go to Settings"];
+  const MORE = ["Go to Workflows", "Go to Dashboards", "Go to Calendar", "Go to Inbox"];
+  const part = document.querySelector("[data-kesai-part]");
+  const input = part.querySelector("[data-kesai-input]");
+  const list = part.querySelector("#list");
+  const trigger = document.querySelector("[data-kesai-trigger]");
+  let rows = [], hl = 0, before = null, expanded = false;
+
+  function render() {
+    const q = input.value.toLowerCase();
+    const names = [...ROWS, ...(expanded ? MORE : [])].filter((n) => n.toLowerCase().includes(q));
+    list.innerHTML = "";
+    const head = document.createElement("div");
+    head.className = "head";
+    head.innerHTML = `<span>Actions</span><button type="button" data-kesai-expand aria-expanded="${expanded}" aria-label="Show all">${expanded ? "−" : "+"}</button>`;
+    head.querySelector("button").onclick = () => { expanded = !expanded; render(); };
+    list.appendChild(head);
+    rows = names.map((n, i) => {
+      const li = document.createElement("div");
+      li.textContent = n;
+      li.id = `opt-${i}`;
+      li.tabIndex = 0;
+      li.setAttribute("data-kesai-item", "");
+      if (!broken) li.setAttribute("role", "option");
+      li.onclick = () => runItem(n);
+      li.onkeydown = (e) => { if (e.key === "Enter") runItem(n); };
+      list.appendChild(li);
+      return li;
+    });
+    hl = Math.min(hl, rows.length - 1);
+    paint();
+  }
+  function paint() {
+    rows.forEach((r, i) => {
+      r.toggleAttribute("data-highlighted", i === hl);
+      if (!broken) r.setAttribute("aria-selected", String(i === hl));
+    });
+    if (!broken && rows[hl]) input.setAttribute("aria-activedescendant", rows[hl].id);
+  }
+  function open() {
+    before = document.activeElement;
+    part.hidden = false; hl = 0; input.value = ""; render(); input.focus();
+  }
+  function close() {
+    part.hidden = true;
+    if (!broken && before) before.focus(); else document.activeElement.blur();
+  }
+  function runItem(value) {
+    document.getElementById("log").textContent = `Ran ${value}`;
+    part.dispatchEvent(new CustomEvent("kesai:run", { bubbles: true, detail: { value } }));
+    close();
+  }
+  trigger.onclick = open;
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(); return; }
+    if (part.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (document.activeElement !== input) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); hl = Math.min(hl + 1, rows.length - 1); paint(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); hl = Math.max(hl - 1, 0); paint(); }
+    if (e.key === "Enter" && rows[hl]) { e.preventDefault(); runItem(rows[hl].textContent); }
+  });
+  input.addEventListener("input", () => { hl = 0; render(); });
+</script>
+</body>
+</html>
