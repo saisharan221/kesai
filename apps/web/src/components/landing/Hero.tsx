@@ -30,8 +30,8 @@ export function heroSubtitle({
   previewLibraryCount,
 }: Pick<HeroProps, "libraryCount" | "previewCount" | "previewLibraryCount">): string {
   if (previewCount > 0 && previewLibraryCount > 0) {
-    // Explain the cross-library workflow without implying every library has previews.
-    return "Find UI components across libraries and compare them side by side, with live previews where available. Connect Kesai MCP to let your AI coding agent install the one you choose.";
+    // Short on purpose: the pain, then the way out. The numbers live further down the page.
+    return "AI agents reach for the same defaults. Compare real components live, and let yours install the one you'd pick.";
   }
   if (libraryCount > 0) {
     return `${fmt(libraryCount)} open-source UI ${libraryCount === 1 ? "library" : "libraries"} indexed, in one place. Browse free without an account.`;
@@ -163,9 +163,9 @@ export function Hero({ tiles, libraryCount, previewCount, previewLibraryCount }:
             className="hero-title"
             delay={0.15}
             lines={[
-              // Two tones, one size: the task in white, the scope in grey.
-              { text: "Compare UI components", className: "lg:whitespace-nowrap" },
-              { text: "across libraries.", className: "text-fg-subtle lg:whitespace-nowrap" },
+              // Two tones, one size: the promise in white, the reason in grey.
+              { text: "Ship UI that doesn't look", className: "lg:whitespace-nowrap" },
+              { text: "like everyone else's.", className: "text-fg-subtle lg:whitespace-nowrap" },
             ]}
           />
           <p

@@ -22,7 +22,7 @@ import { site } from "../lib/site.ts";
 /** The board's type when nothing is published yet (the section shows its empty callout). */
 const DEFAULT_STAGE_TYPE = "date-picker";
 const HOME_DESCRIPTION =
-  "Compare UI components across libraries, try live previews where available, and use Kesai MCP to let your AI coding agent install your chosen component.";
+  "Compare UI components across libraries with live previews, measured sizes, and Kesai MCP so your AI coding agent installs the component you choose.";
 
 export const Route = createFileRoute("/")({
   loader: () => fetchLandingData(),
