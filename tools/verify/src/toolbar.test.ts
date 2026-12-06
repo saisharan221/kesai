@@ -60,10 +60,9 @@ describe("toolbar checks", () => {
   test("the committed portable spec is in step with the suite and the toolbar checks", () => {
     const spec = generateSpec(loadPart("excalidraw", "toolbar"));
     expect(fs.readFileSync(generatedPath("excalidraw", "toolbar"), "utf8")).toBe(spec);
-    // One module in the kit: nothing is imported from this repo.
-    expect(spec.match(/^import .*$/gm)).toEqual([
-      'import { expect, type Page, test } from "@playwright/test";',
-    ]);
+    // One module in the kit: packages are imported, nothing from this repo.
+    expect(spec).toContain('from "@playwright/test";');
+    expect(spec).not.toMatch(/(from|^import) "\.{1,2}\//m);
     expect(spec).toContain('async "number-key-selects"(page, a)');
   });
 
