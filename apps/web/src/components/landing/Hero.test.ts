@@ -2,12 +2,13 @@ import { describe, expect, it } from "bun:test";
 import { heroSubtitle } from "./Hero.tsx";
 
 describe("hero subtitle", () => {
-  it("leads with the pain and stays short, without totals", () => {
+  it("explains cross-library comparison and agent installation without implying universal previews", () => {
     const text = heroSubtitle({ previewCount: 1240, previewLibraryCount: 8, libraryCount: 637 });
     expect(text).toBe(
-      "AI agents reach for the same defaults. Compare real components live, and let yours install the one you'd pick.",
+      "Find UI components across libraries and compare them side by side, with live previews where available. Connect Kesai MCP to let your AI coding agent install the one you choose.",
     );
     expect(text).not.toMatch(/\d/);
+    expect(text).toContain("where available");
   });
 
   it("never claims previews before any exist", () => {
