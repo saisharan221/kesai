@@ -13,9 +13,10 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { ScreenVariant } from "@cc/core/sites";
+import { normalizeBox, type PartBox, type ScreenVariant } from "@cc/core/sites";
 import type { Browser, CDPSession, Page } from "playwright";
 import sharp from "sharp";
+import { cropMargin, cropRect } from "./build.ts";
 import { newCaptureContext, WEBP } from "./capture.ts";
 import { CONTENT_DIR } from "./paths.ts";
 import { screenReaderTool, spokenSince, startScreenReader } from "./screenreader.ts";
@@ -91,9 +92,19 @@ export interface MotionValue {
   source?: SourceLine;
 }
 
+/** Where an anatomy element sits on the part's crop (see `measureElements`). */
+export interface MeasuredElement {
+  element: string;
+  /** 0–1 of the crop image, like a `PartBox` on a screenshot. */
+  rect: PartBox;
+  variant: ScreenVariant;
+}
+
 export interface Measured {
   values: MeasuredValue[];
   motion: MotionValue[];
+  /** Element boxes on the default-state crop, per variant; absent on older captures. */
+  elements?: MeasuredElement[];
   checkedAt: string;
 }
 
@@ -594,6 +605,154 @@ export function motionSource(
   } catch {
     return undefined;
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Element boxes: where each anatomy element sits on the part's crop
+
+/** Variants whose values are measured: element boxes are recorded for the same ones. */
+export const ELEMENT_VARIANTS: readonly ScreenVariant[] = ["light", "dark"];
+
+/** The crop build-sites cuts for a part, in screenshot pixels, and the screenshot's scale. */
+export interface CropFrame {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  /** Screenshot pixels per CSS pixel (1.5 on desktop captures). */
+  scale: number;
+}
+
+type CssRect = { x: number; y: number; width: number; height: number };
+
+/**
+ * The crop of `box` on a state screenshot, exactly as build-sites cuts it (`cropRect` with the
+ * part's margin), so a box measured against it lands on the published image.
+ */
+export async function cropFrame(
+  screenshot: string,
+  box: PartBox,
+  pad: number,
+  viewport: { width: number },
+): Promise<CropFrame> {
+  const meta = await sharp(screenshot).metadata();
+  if (!meta.width || !meta.height) throw new Error(`${screenshot}: unreadable image`);
+  return {
+    ...cropRect(box, meta.width, meta.height, cropMargin({ pad })),
+    scale: meta.width / viewport.width,
+  };
+}
+
+/**
+ * A viewport rect (CSS px) as a box on the crop, 0–1 of the crop. Clipped to the crop; undefined
+ * when less than a pixel of it is inside (an element the crop does not show).
+ */
+export function rectInCrop(rect: CssRect, frame: CropFrame): PartBox | undefined {
+  const left = Math.max(frame.left, rect.x * frame.scale);
+  const top = Math.max(frame.top, rect.y * frame.scale);
+  const right = Math.min(frame.left + frame.width, (rect.x + rect.width) * frame.scale);
+  const bottom = Math.min(frame.top + frame.height, (rect.y + rect.height) * frame.scale);
+  if (right - left < 1 || bottom - top < 1) return undefined;
+  return normalizeBox({
+    x: (left - frame.left) / frame.width,
+    y: (top - frame.top) / frame.height,
+    w: (right - left) / frame.width,
+    h: (bottom - top) / frame.height,
+  });
+}
+
+/**
+ * The box of every anatomy element on the part's crop, in the page's current state: the same
+ * element `measurePart` reads (the selector's first match), cut to what shows of it (a list
+ * taller than its scroll area ends where the scroll area does). Elements that are missing, not
+ * rendered or outside the crop are left out, never placed by guess.
+ */
+export async function measureElements(
+  page: Page,
+  anatomy: AnatomyEntry[],
+  frame: CropFrame,
+  variant: ScreenVariant,
+): Promise<MeasuredElement[]> {
+  const out: MeasuredElement[] = [];
+  for (const a of anatomy) {
+    const el = page.locator(a.selector).first();
+    if (!(await el.count())) continue;
+    const css = await el
+      .evaluate((node): CssRect | null => {
+        if (!node.checkVisibility({ visibilityProperty: true })) return null;
+        const r = node.getBoundingClientRect();
+        let { left, top, right, bottom } = r;
+        // Clip by every ancestor that hides its overflow. An absolutely positioned box is only
+        // clipped from its containing block up; a fixed one not at all. On <body> and <html>
+        // overflow belongs to the viewport, which the crop already bounds.
+        let position = getComputedStyle(node).position;
+        for (let p = node.parentElement; p && p !== document.body; p = p.parentElement) {
+          if (position === "fixed" || p === document.documentElement) break;
+          const cs = getComputedStyle(p);
+          if (position === "absolute" && cs.position === "static") continue;
+          position = cs.position;
+          const b = p.getBoundingClientRect();
+          if (cs.overflowX !== "visible") {
+            left = Math.max(left, b.left + p.clientLeft);
+            right = Math.min(right, b.left + p.clientLeft + p.clientWidth);
+          }
+          if (cs.overflowY !== "visible") {
+            top = Math.max(top, b.top + p.clientTop);
+            bottom = Math.min(bottom, b.top + p.clientTop + p.clientHeight);
+          }
+        }
+        return { x: left, y: top, width: right - left, height: bottom - top };
+      })
+      .catch(() => null);
+    const rect = css && rectInCrop(css, frame);
+    if (rect) out.push({ element: a.element, rect, variant });
+  }
+  return out;
+}
+
+/**
+ * Element boxes for the default state of one variant, measured against that state's stored
+ * screenshot and box. The page must be in the state the screenshot shows. Refuses when the part
+ * is no longer where the screenshot has it: boxes on a moved part would be drawn off the image.
+ */
+export async function partElements(
+  page: Page,
+  opts: {
+    anatomy: AnatomyEntry[];
+    /** The part's root element (what the box was measured from). */
+    selector: string;
+    /** The default-state screenshot for this variant. */
+    screenshot: string;
+    box: PartBox;
+    pad: number;
+    variant: ScreenVariant;
+  },
+): Promise<MeasuredElement[]> {
+  const vp = page.viewportSize();
+  const live = await page.locator(opts.selector).first().boundingBox();
+  if (!vp || !live) throw new Error(`${opts.selector} has no box`);
+  const stored = {
+    left: opts.box.x * vp.width,
+    top: opts.box.y * vp.height,
+    right: (opts.box.x + opts.box.w) * vp.width,
+    bottom: (opts.box.y + opts.box.h) * vp.height,
+  };
+  const now = {
+    left: Math.max(0, live.x - opts.pad),
+    top: Math.max(0, live.y - opts.pad),
+    right: Math.min(vp.width, live.x + live.width + opts.pad),
+    bottom: Math.min(vp.height, live.y + live.height + opts.pad),
+  };
+  const drift = Math.max(
+    ...(["left", "top", "right", "bottom"] as const).map((k) => Math.abs(stored[k] - now[k])),
+  );
+  if (drift > 1) {
+    throw new Error(
+      `${opts.variant}: the part is ${drift.toFixed(1)}px from its stored box; re-run the full capture so screenshots and element boxes agree`,
+    );
+  }
+  const frame = await cropFrame(opts.screenshot, opts.box, opts.pad, vp);
+  return measureElements(page, opts.anatomy, frame, opts.variant);
 }
 
 // ---------------------------------------------------------------------------------------------

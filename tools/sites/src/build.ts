@@ -118,7 +118,7 @@ export async function edgeTone(image: Sharp): Promise<string> {
 }
 
 /** Build margin for a part: none when it was captured flush (`pad: 0`). */
-const cropMargin = (part: { pad: number }) => (part.pad === 0 ? 0 : 10);
+export const cropMargin = (part: { pad: number }) => (part.pad === 0 ? 0 : 10);
 
 async function cropOne(file: Buffer, box: PartBox, margin = 10) {
   const meta = await sharp(file).metadata();
