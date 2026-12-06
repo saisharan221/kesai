@@ -27,6 +27,15 @@ type RawSite = Record<string, unknown> & {
   screens: (Record<string, unknown> & { parts: Record<string, unknown>[] })[];
 };
 
+/** The fixture as an old-style public site: no v2 site fields, a public https screen url. */
+function makePublic(r: RawSite): void {
+  for (const key of ["captureMethod", "licence", "repo", "version"]) delete r[key];
+  const screen = r.screens[0];
+  if (!screen) throw new Error("fixture has no screen");
+  delete screen.route;
+  screen.url = "https://demo.twenty.com/objects/people";
+}
+
 function raw(): RawSite {
   return {
     slug: "twenty",
@@ -43,7 +52,7 @@ function raw(): RawSite {
       {
         slug: "people",
         title: "People",
-        url: "http://localhost:3000/objects/people",
+        route: "/objects/people",
         capturedAt: "2026-12-01T00:00:00.000Z",
         width: 1440,
         height: 900,
@@ -152,7 +161,7 @@ describe("site-level contract", () => {
 
   it("keeps old content valid: no v2 fields, a string review note", () => {
     const site = parsed((r) => {
-      for (const key of ["captureMethod", "licence", "repo", "version"]) delete r[key];
+      makePublic(r);
       const p = part0(r);
       for (const key of ["source", "states", "a11y"]) delete p[key];
       p.matches = [{ id: "shadcn/select", score: 0.7 }];
@@ -289,7 +298,7 @@ describe("quality gate", () => {
 
   it("does not ask public parts for source or states", () => {
     const site = parsed((r) => {
-      for (const key of ["captureMethod", "licence", "repo", "version"]) delete r[key];
+      makePublic(r);
       for (const key of ["source", "states", "a11y"]) delete part0(r)[key];
     });
     expect(failuresOf(site)).toEqual([]);

@@ -26,7 +26,7 @@
     {
       "slug": "companies",
       "title": "Companies table",
-      "url": "http://localhost:3020/objects/companies",
+      "route": "/objects/companies",
       "patterns": [
         "table",
         "search"
@@ -61,7 +61,7 @@
         "dark": true,
         "phone": false
       },
-      "capturedAt": "2026-12-06T18:40:31.297Z",
+      "capturedAt": "2026-12-06T18:44:11.631Z",
       "width": 1440,
       "height": 900,
       "variants": [

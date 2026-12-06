@@ -121,8 +121,20 @@ export const screenSchema = z
   .object({
     slug: slugSchema,
     title: z.string().trim().min(1).max(60),
-    /** The public page this screen shows. */
-    url: z.string().url(),
+    /**
+     * The public page this screen shows (public sites, https). Self-hosted screens leave it out:
+     * a localhost link would be broken for readers and leak the local setup.
+     */
+    url: z.string().url().optional(),
+    /**
+     * Self-hosted: the app route captured (`/objects/companies`), resolved against the local
+     * instance's origin from `selfhost/<slug>/session.ts` at capture time.
+     */
+    route: z
+      .string()
+      .max(300)
+      .regex(/^\/[^\s]*$/, "A route is an absolute path such as /objects/companies")
+      .optional(),
     /** Screen patterns this screen is a reference for, most fitting first. */
     patterns: z.array(z.enum(SCREEN_PATTERNS)).max(3).default([]),
     /** A product screen (platform) or a public page (website). */
@@ -198,6 +210,22 @@ export const siteSchema = z
         }
       }
     }
+    const selfHosted = site.captureMethod === "self-hosted";
+    for (const [i, screen] of site.screens.entries()) {
+      const issue = (key: string, message: string) =>
+        ctx.addIssue({ code: "custom", path: ["screens", i, key], message });
+      if (selfHosted) {
+        if (!screen.route) issue("route", "A self-hosted screen needs its app route");
+        if (screen.url) issue("url", "A self-hosted screen has a route, not a public url");
+        if (typeof screen.capture.dark === "object") {
+          issue("capture", "A self-hosted screen cannot capture dark from another url");
+        }
+      } else {
+        if (!screen.url) issue("url", "A public screen needs its url");
+        else if (!screen.url.startsWith("https://")) issue("url", "A public screen url is https");
+        if (screen.route) issue("route", "Only self-hosted screens have a route");
+      }
+    }
     for (const [i, screen] of site.screens.entries()) {
       for (const [j, part] of screen.parts.entries()) {
         if (!part.source) continue;
@@ -229,6 +257,22 @@ export const siteSchema = z
     }
   });
 export type Site = z.infer<typeof siteSchema>;
+
+/**
+ * Where a screen is credited to ("captured from …"). Public: the page itself. Self-hosted: the
+ * source tree at the captured commit, never the local instance.
+ */
+export function screenSourceUrl(
+  site: Pick<Site, "captureMethod" | "repo" | "version">,
+  screen: Pick<Screen, "url">,
+): string {
+  if (site.captureMethod === "self-hosted") {
+    if (!site.repo || !site.version) throw new Error("a self-hosted site needs repo and version");
+    return `${site.repo}/tree/${site.version.commit}`;
+  }
+  if (!screen.url) throw new Error("a public screen needs a url");
+  return screen.url;
+}
 
 /** A site that declares its source (repo, licence, version): the quality gate is enforced. */
 export function isSourceTraced(site: Pick<Site, "captureMethod" | "repo">): boolean {

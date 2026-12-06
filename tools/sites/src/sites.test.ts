@@ -22,6 +22,7 @@ import {
   loadSite,
   parseSite,
   type Site,
+  screenSourceUrl,
 } from "./content.ts";
 import { overlapAt3 } from "./evaluate.ts";
 import { featuresOf, similarity } from "./image.ts";
@@ -29,7 +30,8 @@ import { iconLinks, LOGO_SIZE, normaliseIcon, pngFromIco } from "./logo.ts";
 import { diversify, rankCandidates } from "./match.ts";
 import { CONTENT_DIR } from "./paths.ts";
 import { planPublish } from "./publish.ts";
-import { assertLoopback, isSelfHosted } from "./selfhost.ts";
+
+const isLoopback = (u: URL) => ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
 
 const solid = (r: number, g: number, b: number, width = 200, height = 120) =>
   sharp({ create: { width, height, channels: 3, background: { r, g, b } } });
@@ -201,9 +203,10 @@ describe("committed content", () => {
         formatSite(s),
       );
       for (const screen of s.screens) {
-        // Self-hosted screens are captured from the local instance; public ones over https.
-        if (isSelfHosted(s)) expect(() => assertLoopback(screen.url)).not.toThrow();
-        else expect(new URL(screen.url).protocol).toBe("https:");
+        // What the page credits the screen to: always a public https link, never the local instance.
+        const source = new URL(screenSourceUrl(s, screen));
+        expect(source.protocol).toBe("https:");
+        expect(isLoopback(source)).toBe(false);
       }
     });
   }
@@ -548,5 +551,57 @@ describe("re-matching reviewed parts", () => {
         ranked,
       ),
     ).toEqual([]);
+  });
+});
+
+describe("self-hosted screens", () => {
+  const base = {
+    slug: "demo",
+    name: "Demo",
+    url: "https://demo.example",
+    category: "productivity",
+    summary: "A fictional product used to test the content schema.",
+    licence: "AGPL-3.0-only",
+    repo: "https://github.com/example/demo",
+    version: { tag: "v1.0.0", commit: "0123456789abcdef0123456789abcdef01234567" },
+  };
+  const screen = { slug: "home", title: "Home" };
+  const parse = (site: object) => () => parseSite(site, "test");
+
+  it("needs a route and no public url", () => {
+    expect(parse({ ...base, captureMethod: "self-hosted", screens: [screen] })).toThrow(/route/);
+    expect(
+      parse({
+        ...base,
+        captureMethod: "self-hosted",
+        screens: [{ ...screen, route: "/home", url: "http://localhost:3020/home" }],
+      }),
+    ).toThrow(/route, not a public url/);
+    expect(
+      parse({
+        ...base,
+        captureMethod: "self-hosted",
+        screens: [{ ...screen, route: "/home", capture: { dark: { url: "http://localhost/x" } } }],
+      }),
+    ).toThrow(/dark/);
+    const ok = parseSite(
+      { ...base, captureMethod: "self-hosted", screens: [{ ...screen, route: "/home" }] },
+      "test",
+    );
+    expect(screenSourceUrl(ok, { url: ok.screens[0]?.url })).toBe(
+      "https://github.com/example/demo/tree/0123456789abcdef0123456789abcdef01234567",
+    );
+  });
+
+  it("keeps public screens on an https url, without a route", () => {
+    expect(parse({ ...base, screens: [screen] })).toThrow(/needs its url/);
+    expect(parse({ ...base, screens: [{ ...screen, url: "http://demo.example/" }] })).toThrow(
+      /https/,
+    );
+    expect(
+      parse({ ...base, screens: [{ ...screen, url: "https://demo.example/", route: "/" }] }),
+    ).toThrow(/Only self-hosted/);
+    const ok = parseSite({ ...base, screens: [{ ...screen, url: "https://demo.example/" }] }, "t");
+    expect(screenSourceUrl(ok, { url: ok.screens[0]?.url })).toBe("https://demo.example/");
   });
 });

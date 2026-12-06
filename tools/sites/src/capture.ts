@@ -38,7 +38,7 @@ import {
 } from "./content.ts";
 import { flagValue, onlyList } from "./paths.ts";
 import { allowedForCapture, crawlDelayFor, parseRobots, type RobotsGroup } from "./robots.ts";
-import { isSelfHosted, selfHostedGoto, selfHostedSession } from "./selfhost.ts";
+import { isSelfHosted, loadSession, selfHostedGoto, selfHostedSession } from "./selfhost.ts";
 import { collectStyleSamples, summarizeSamples } from "./specs.ts";
 
 export const AGENT_TOKEN = "KesaiSites";
@@ -218,6 +218,24 @@ export async function newCaptureContext(
   });
 }
 
+/** Public: the screen's url (or its dark url). Self-hosted: its route on the local instance. */
+async function screenCaptureUrl(
+  site: Site,
+  screen: Screen,
+  variant: ScreenVariant,
+): Promise<string> {
+  if (isSelfHosted(site)) {
+    if (!screen.route)
+      throw new Error(`${site.slug}/${screen.slug}: a self-hosted screen needs a route`);
+    const { origin } = await loadSession(site.slug);
+    return new URL(screen.route, origin).toString();
+  }
+  const config = screen.capture;
+  if (variant === "dark" && typeof config.dark === "object") return config.dark.url;
+  if (!screen.url) throw new Error(`${site.slug}/${screen.slug}: a public screen needs a url`);
+  return screen.url;
+}
+
 async function shoot(
   browser: Browser,
   site: Site,
@@ -228,7 +246,7 @@ async function shoot(
   const config = screen.capture;
   const phone = variant === "phone";
   const viewport = phone ? PHONE : config.viewport;
-  const url = variant === "dark" && typeof config.dark === "object" ? config.dark.url : screen.url;
+  const url = await screenCaptureUrl(site, screen, variant);
   const context = await newCaptureContext(browser, site, variant, viewport);
   try {
     const page = await context.newPage();

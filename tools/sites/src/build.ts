@@ -23,7 +23,14 @@ import {
 } from "@cc/core/sites";
 import type { NewSite, NewSitePart, NewSiteScreen } from "@cc/db";
 import sharp, { type Sharp } from "sharp";
-import { imageFile, loadSites, logoFile, type Site, stateSourceFile } from "./content.ts";
+import {
+  imageFile,
+  loadSites,
+  logoFile,
+  type Site,
+  screenSourceUrl,
+  stateSourceFile,
+} from "./content.ts";
 import { type GateResult, gateEnforced, gateSite, partOutcome, siteOutcome } from "./gate.ts";
 import { CONTENT_DIR, DIST_DIR, onlyList } from "./paths.ts";
 
@@ -309,7 +316,7 @@ export async function buildSite(
       phoneWidth: keys.phone ? (screen.phoneWidth ?? null) : null,
       phoneHeight: keys.phone ? (screen.phoneHeight ?? null) : null,
       capturedAt: screen.capturedAt,
-      sourceUrl: screen.url,
+      sourceUrl: screenSourceUrl(site, screen),
       patterns: screen.patterns,
       mode: screen.mode ?? null,
       density: screen.density ?? null,
