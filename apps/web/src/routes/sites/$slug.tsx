@@ -1,20 +1,25 @@
 import { humanizeSlug } from "@cc/core";
-import { button, buttonRow, chip, cn, Icon } from "@cc/ui";
+import { button, buttonRow, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound, type SearchSchemaInput } from "@tanstack/react-router";
 import { type ReactNode, useCallback } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
-import { CropStage } from "../../components/sites/Crop.tsx";
-import { Claim, MatchSection, PartDetails } from "../../components/sites/Inspector.tsx";
+import {
+  Behaviour,
+  Claim,
+  MatchSection,
+  matchHeading,
+  PartIntro,
+  SourceRows,
+} from "../../components/sites/Inspector.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
 import { StateStage } from "../../components/sites/StateStage.tsx";
-import { LicenceNote } from "../../components/sites/Teardown.tsx";
 import { useRovingRow } from "../../components/sites/useRovingRow.ts";
 import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSitePage } from "../../lib/sites.functions.ts";
-import type { PartView, SitePage, SiteSummary } from "../../lib/sites.server.ts";
+import type { PartView, SitePage } from "../../lib/sites.server.ts";
 import { captureDate, shortUrl, sitePath } from "../../lib/sites.ts";
-import { captureLine, isVerified, repoLabel } from "../../lib/teardown.ts";
+import { isVerified, repoLabel } from "../../lib/teardown.ts";
 
 interface SiteSearch {
   /** `<screen>/<part>`: the selected part, shareable. */
@@ -80,41 +85,47 @@ export const Route = createFileRoute("/sites/$slug")({
   component: SitePageView,
 });
 
-/** Every part of the site as a chip (name, then type): one row, arrow keys move between them. */
-function PartChips({
+/** The parts as large name tabs heading the page body: the name is said once, and it's the
+ * switch. One tab stop; arrow keys move between them. */
+function PartTabs({
   parts,
   selected,
   onSelect,
 }: {
   parts: readonly PartView[];
-  selected: string;
+  selected: PartView;
   onSelect: (key: string) => void;
 }) {
   const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(
     parts.map((p) => p.key),
-    selected,
+    selected.key,
     onSelect,
   );
+  const name = "text-2xl leading-tight font-medium tracking-[-0.03em]";
+  if (parts.length < 2) return <p className={cn(name, "text-fg")}>{selected.label}</p>;
   return (
     <div
       ref={ref}
       role="toolbar"
       aria-label="Parts"
       onKeyDown={onKeyDown}
-      className="-mx-[var(--frame-x)] flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
+      className="flex flex-wrap gap-x-8 gap-y-3"
     >
       {parts.map((p) => {
-        const on = p.key === selected;
+        const on = p.key === selected.key;
         return (
           <button
             key={p.key}
             type="button"
             data-key={p.key}
             aria-pressed={on}
-            title={p.typeLabel}
             tabIndex={on ? 0 : -1}
             onClick={() => onSelect(p.key)}
-            className={chip(on)}
+            className={cn(
+              name,
+              "rounded-mini text-left underline-offset-8 outline-offset-4 transition-colors",
+              on ? "text-fg underline decoration-fg decoration-2" : "text-fg-muted hover:text-fg",
+            )}
           >
             {p.label}
           </button>
@@ -124,39 +135,66 @@ function PartChips({
   );
 }
 
-/** One fact in the product header: a quiet label over its value. */
-function Fact({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
+/** One section of the part: a plain heading in the left column, its content on the right. */
+function Section({
+  id,
+  title,
+  top,
+  children,
+}: {
+  id: string;
+  title: string;
+  /** Content that opens with a picture, not text: align the heading to its top edge. */
+  top?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className={cn("min-w-0", wide && "col-span-2 lg:col-span-1")}>
-      <dt className="text-meta text-fg-subtle">{label}</dt>
-      <dd className="mt-1 min-w-0 text-sm text-fg">{children}</dd>
-    </div>
+    <section
+      aria-labelledby={id}
+      className={cn(
+        "grid gap-y-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-12",
+        top ? "items-start" : "items-baseline",
+      )}
+    >
+      <h2 id={id} className="text-ui font-semibold text-fg">
+        {title}
+      </h2>
+      <div className="min-w-0">{children}</div>
+    </section>
+  );
+}
+
+/** "twenty-ui and React and Emotion", each name linked to its evidence. */
+function ClaimList({ claims }: { claims: SitePage["site"]["builtWith"] }) {
+  return (
+    <>
+      {claims.map((c, i) => (
+        <span key={c.name}>
+          {i > 0 && (i === claims.length - 1 ? " and " : ", ")}
+          <Claim claim={c} />
+        </span>
+      ))}
+    </>
   );
 }
 
 /**
- * Product, version, licence, how it was captured and what it's built with: the facts that decide
- * how far you can trust and reuse what's below, as one calm row instead of a wall of badges.
+ * Product name, one sentence, and one quiet line of facts. The repo and site links sit together
+ * beside the name; version and licence belong to the source, so they're said there, once.
  */
 function ProductHeader({ page }: { page: SitePage }) {
-  const { site: s, parts, screens } = page;
+  const { site: s, screens } = page;
   const t = s.teardown;
-  const states = parts.reduce((n, p) => n + (p.teardown?.states.length ?? 0), 0);
   const firstCapture = screens
     .map((x) => x.capturedAt)
     .sort()
     .at(0);
   return (
     <header>
-      <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-        <div className="min-w-0 max-w-3xl">
-          <div className="flex items-center gap-3">
-            <SiteLogo name={s.name} logo={s.logo} size={24} />
-            <h1 className="text-4xl leading-none font-medium tracking-[-0.04em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-              {s.name}
-            </h1>
-          </div>
-          <p className="mt-3 text-ui text-fg-muted sm:text-lg lg:text-ui">{s.summary}</p>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <SiteLogo name={s.name} logo={s.logo} size={24} />
+          <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">{s.name}</h1>
         </div>
         <div className={buttonRow}>
           {t && (
@@ -183,96 +221,38 @@ function ProductHeader({ page }: { page: SitePage }) {
           </a>
         </div>
       </div>
-      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-10 lg:mt-7 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
-        <Fact label="Captured">
-          {t ? (
-            <a
-              href={`${t.repo}/tree/${t.version.commit}`}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="underline decoration-line-strong underline-offset-4 hover:decoration-fg"
-            >
-              {captureLine(t)}
-            </a>
-          ) : (
-            <>Public pages{firstCapture ? `, ${captureDate(firstCapture)}` : ""}</>
-          )}
-          <span className="block text-meta text-fg-subtle">
-            {parts.length} {parts.length === 1 ? "part" : "parts"}
-            {t ? `, ${states} states` : ", not traced to source yet"}
-            {t && !isVerified(t.gate) && ", in review"}
-            {t?.seed && (
-              <span title={t.seed.description} className="cursor-help">
-                , fictional data
-              </span>
+      <p className="mt-6 max-w-3xl text-ui leading-relaxed text-fg">{s.summary}</p>
+      <p className="mt-2 max-w-3xl text-ui leading-relaxed text-fg-muted">
+        {t ? (
+          <>
+            {t.captureMethod === "self-hosted" ? "Self-hosted from source" : "Public pages"}
+            {t.seed && (
+              <>
+                {", "}
+                <span
+                  title={t.seed.description}
+                  className="cursor-help underline decoration-line-strong decoration-dotted underline-offset-4"
+                >
+                  fictional data
+                </span>
+              </>
             )}
-          </span>
-        </Fact>
-        {t && (
-          <Fact label="Licence">
-            <LicenceNote licence={t.licence} copy={t.copy} />
-          </Fact>
+            {!isVerified(t.gate) && ", in review"}.
+          </>
+        ) : (
+          <>
+            Public pages{firstCapture ? `, captured ${captureDate(firstCapture)}` : ""}, not traced
+            to source yet.
+          </>
         )}
         {s.builtWith.length > 0 && (
-          <Fact label="Built with" wide>
-            <span className="flex flex-wrap gap-x-5 gap-y-1">
-              {s.builtWith.map((c) => (
-                <Claim key={c.name} claim={c} />
-              ))}
-            </span>
-          </Fact>
+          <>
+            {" "}
+            Built with <ClaimList claims={s.builtWith} />.
+          </>
         )}
-      </dl>
+      </p>
     </header>
-  );
-}
-
-/** Other sites as a light row: each one's hero part and name. */
-function MoreSites({ sites }: { sites: readonly SiteSummary[] }) {
-  if (!sites.length) return null;
-  return (
-    <section aria-labelledby="more-sites" className="mt-24">
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 id="more-sites" className="text-xl font-semibold tracking-[-0.025em]">
-          More sites
-        </h2>
-        <Link
-          to="/sites"
-          search={{}}
-          className="inline-flex min-h-6 items-center text-meta font-medium text-fg-muted hover:text-fg"
-        >
-          All sites
-        </Link>
-      </div>
-      <ul className="-mx-[var(--frame-x)] mt-5 flex gap-4 overflow-x-auto px-[var(--frame-x)] pb-2 [scrollbar-width:none]">
-        {sites.map((s) =>
-          s.hero ? (
-            <li key={s.slug} className="w-44 shrink-0 sm:w-48">
-              <Link
-                to="/sites/$slug"
-                params={{ slug: s.slug }}
-                search={{ part: s.hero.key }}
-                className="group flex flex-col gap-2 rounded-card outline-none"
-              >
-                <CropStage
-                  crop={s.hero.crop}
-                  alt={`${s.name}: ${s.hero.label}`}
-                  pad="p-3"
-                  className="aspect-[4/3] shadow-tile transition-shadow duration-200 group-hover:shadow-lift group-focus-visible:shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--fg)]"
-                />
-                <span className="px-1">
-                  <span className="flex min-w-0 items-center gap-2">
-                    <SiteLogo name={s.name} logo={s.logo} size={16} />
-                    <span className="truncate text-ui font-medium text-fg">{s.name}</span>
-                  </span>
-                  <span className="block truncate text-meta text-fg-subtle">{s.hero.label}</span>
-                </span>
-              </Link>
-            </li>
-          ) : null,
-        )}
-      </ul>
-    </section>
   );
 }
 
@@ -328,43 +308,45 @@ function SitePageView() {
       <ProductHeader page={page} />
 
       {parts.length === 0 || !selected ? (
-        <p className="mt-10 text-fg-muted">No reviewed parts yet.</p>
+        <p className="mt-16 text-ui text-fg-muted">No reviewed parts yet.</p>
       ) : (
-        <>
-          {parts.length > 1 && (
-            <div className="mt-10">
-              <PartChips parts={parts} selected={selected.key} onSelect={select} />
-            </div>
-          )}
-
-          <div className="mt-6 grid items-start gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,1fr)]">
-            <PartDetails
-              key={selected.key}
-              siteSlug={s.slug}
-              siteName={s.name}
-              siteUrl={s.url}
-              site={s.teardown}
-              part={selected}
-            />
-            <div className="min-w-0 lg:sticky lg:top-6 lg:order-first">
-              <StateStage
+        <div className="mt-16 flex flex-col gap-16">
+          <Section id="part" title="Part">
+            <div className="flex flex-col gap-6">
+              <PartTabs parts={parts} selected={selected} onSelect={select} />
+              <PartIntro
                 key={selected.key}
+                siteSlug={s.slug}
                 siteName={s.name}
-                screen={screen}
-                screenParts={screenParts}
+                siteUrl={s.url}
+                site={s.teardown}
                 part={selected}
-                onSelectPart={select}
               />
             </div>
-          </div>
-
-          <div className="mt-16">
+          </Section>
+          <Section id="states" title="States" top>
+            <StateStage
+              key={selected.key}
+              siteName={s.name}
+              screen={screen}
+              screenParts={screenParts}
+              part={selected}
+              onSelectPart={select}
+            />
+          </Section>
+          <Section id="source" title="Source">
+            <SourceRows site={s.teardown} part={selected} />
+          </Section>
+          {selected.teardown?.a11y && (
+            <Section id="behaviour" title="Behaviour">
+              <Behaviour a11y={selected.teardown.a11y} />
+            </Section>
+          )}
+          <Section id="match" title={matchHeading(selected)}>
             <MatchSection key={selected.key} siteName={s.name} part={selected} />
-          </div>
-        </>
+          </Section>
+        </div>
       )}
-
-      <MoreSites sites={page.more} />
     </div>
   );
 }

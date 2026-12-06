@@ -1,9 +1,10 @@
-// The real part, state by state. One stage shows the selected state at its real size (never past
-// 1.25×, so it stays crisp); the strip under it scrubs through every captured state, and "On
-// screen" swaps the stage for the whole screenshot zoomed to the part. Dark and Phone pick the
-// capture variant. v1 parts (no teardown) get "On screen" plus their one crop.
-import { cn, Icon, toggle } from "@cc/ui";
-import { useCallback, useEffect, useMemo, useState } from "react";
+// The real part, state by state: the largest thing on the page. One stage shows the selected
+// state at real size (never past 1.25×, so it stays crisp); plain tabs directly under it switch
+// the state, and the selected state's caption is said once below them. "On screen" swaps the
+// stage for the whole screenshot zoomed to the part. Dark and Phone pick the capture variant.
+// v1 parts (no teardown) get "On screen" plus their one crop.
+import { chip, Icon, toggle } from "@cc/ui";
+import { useEffect, useMemo, useState } from "react";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import { pickVariant, type StateImage, type StateView, stateLabel } from "../../lib/teardown.ts";
 import { CAPTURE_SCALE, MAX_REAL_SCALE } from "./Crop.tsx";
@@ -12,11 +13,8 @@ import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
 
 const SCREEN = "on-screen";
-/** Thumbnails show the part at this share of its real size, cropped from its top-left corner:
- * close enough that a 1px border or a focus ring still reads, unlike the whole part shrunk. */
-const THUMB_ZOOM = 0.75;
 
-/** v1 crop as a one-state list, so both kinds of part scrub the same way. */
+/** v1 crop as a one-state list, so both kinds of part switch the same way. */
 function statesOf(part: PartView): StateView[] {
   if (part.teardown?.states.length) return part.teardown.states;
   const c = part.crop;
@@ -37,7 +35,7 @@ function StageImage({ v, alt }: { v: StateImage; alt: string }) {
       width={v.width}
       height={v.height}
       decoding="async"
-      className="max-h-full w-auto min-w-0 rounded-[10px] object-contain shadow-tile"
+      className="max-h-full w-auto min-w-0 rounded-item object-contain shadow-tile"
       style={{ maxWidth: `min(100%, ${Math.round(real * MAX_REAL_SCALE)}px)` }}
     />
   );
@@ -70,66 +68,33 @@ export function StateStage({
   const hasPhone = list.some((s) => s.variants.some((v) => v.variant === "phone"));
   const keys = [SCREEN, ...list.map((s) => s.state)];
   const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(keys, current, setCurrent);
-  // Fade only the edges that hide more states, like the chip rails, so nothing ends mid-word.
-  const [cut, setCut] = useState({ start: false, end: false });
-  const measure = useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-    const start = el.scrollLeft > 1;
-    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
-    setCut((c) => (c.start === start && c.end === end ? c : { start, end }));
-  }, [ref]);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref, measure]);
-  const fade = (on: boolean) => (on ? "transparent" : "#000");
-  const railMask = `linear-gradient(to right, ${fade(cut.start)}, #000 56px, #000 calc(100% - 56px), ${fade(cut.end)})`;
 
   const state = list.find((s) => s.state === current) ?? null;
   const shown = state ? pickVariant(state, { dark, phone }) : null;
-  const want = (s: StateView) => pickVariant(s, { dark, phone });
+  const caption =
+    current === SCREEN
+      ? `Where it sits on the ${screen.title.toLowerCase()} screen.`
+      : (state?.note ?? null);
+
+  const tab = (key: string, label: string) => {
+    const on = key === current;
+    return (
+      <button
+        key={key}
+        type="button"
+        data-key={key}
+        aria-pressed={on}
+        tabIndex={on ? 0 : -1}
+        onClick={() => setCurrent(key)}
+        className={chip(on)}
+      >
+        {label}
+      </button>
+    );
+  };
 
   return (
     <figure className="min-w-0">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <figcaption className="min-w-0 truncate text-meta text-fg-subtle">
-          {current === SCREEN
-            ? `${siteName}, ${screen.title.toLowerCase()}`
-            : `${list.length} ${list.length === 1 ? "state" : "states"} captured`}
-        </figcaption>
-        <div className="flex shrink-0 items-center gap-2">
-          {hasDark && current !== SCREEN && (
-            <button
-              type="button"
-              className={toggle(dark, "sm")}
-              aria-pressed={dark}
-              onClick={() => setDarkPick(!dark)}
-              data-tip={dark ? "Show the light capture" : "Show the dark capture"}
-            >
-              <Icon name="moon" size={13} />
-              Dark
-            </button>
-          )}
-          {hasPhone && current !== SCREEN && (
-            <button
-              type="button"
-              className={toggle(phone, "sm", "tip-end")}
-              aria-pressed={phone}
-              onClick={() => setPhone(!phone)}
-              data-tip={phone ? "Show the desktop capture" : "Show the 390px phone capture"}
-            >
-              <Icon name="phone" size={13} />
-              Phone
-            </button>
-          )}
-        </div>
-      </div>
-
       {current === SCREEN ? (
         <SpotlightViewer
           siteName={siteName}
@@ -140,7 +105,7 @@ export function StateStage({
         />
       ) : (
         <div
-          className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-stage bg-stage p-6 shadow-tile sm:aspect-[16/10] sm:p-10"
+          className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile sm:aspect-[16/10] sm:p-8"
           aria-live="polite"
         >
           {shown ? (
@@ -152,109 +117,52 @@ export function StateStage({
               }`}
             />
           ) : (
-            <p className="text-meta text-fg-subtle">No capture for this state.</p>
+            <p className="text-ui text-fg-muted">No capture for this state.</p>
           )}
         </div>
       )}
 
-      <div
-        ref={ref}
-        role="toolbar"
-        aria-label="States"
-        onKeyDown={onKeyDown}
-        onScroll={measure}
-        className="mt-3 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]"
-        style={{ maskImage: railMask }}
-      >
-        <button
-          type="button"
-          data-key={SCREEN}
-          aria-pressed={current === SCREEN}
-          tabIndex={current === SCREEN ? 0 : -1}
-          onClick={() => setCurrent(SCREEN)}
-          className="group flex w-36 shrink-0 flex-col gap-1.5 self-start rounded-item text-left -outline-offset-2"
-          data-tip="Where it sits on the screen"
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+        <div
+          ref={ref}
+          role="toolbar"
+          aria-label="States"
+          onKeyDown={onKeyDown}
+          className="flex min-w-0 flex-wrap gap-2"
         >
-          <span
-            className={cn(
-              "block h-24 w-full overflow-hidden rounded-item bg-stage transition-shadow duration-150",
-              current === SCREEN
-                ? "shadow-[inset_0_0_0_2px_var(--fg)]"
-                : "shadow-tile group-hover:shadow-[0_0_0_1px_var(--line-strong)]",
-            )}
-          >
-            <img
-              src={dark && screen.imageDark ? screen.imageDark : screen.thumb || screen.imageLight}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover object-left-top"
-            />
-          </span>
-          <span
-            className={cn(
-              "truncate px-0.5 text-meta",
-              current === SCREEN ? "font-medium text-fg" : "text-fg-muted group-hover:text-fg",
-            )}
-          >
-            On screen
-          </span>
-        </button>
-        {list.map((s) => {
-          const v = want(s);
-          const on = s.state === current;
-          return (
-            <div key={s.state} className="flex w-36 shrink-0 flex-col gap-1.5">
+          {list.map((s) => tab(s.state, stateLabel(s.state)))}
+          {tab(SCREEN, "On screen")}
+        </div>
+        {current !== SCREEN && (hasDark || hasPhone) && (
+          <div className="flex shrink-0 gap-2">
+            {hasDark && (
               <button
                 type="button"
-                data-key={s.state}
-                aria-pressed={on}
-                aria-describedby={s.note ? `state-note-${s.state}` : undefined}
-                tabIndex={on ? 0 : -1}
-                onClick={() => setCurrent(s.state)}
-                className="group flex flex-col gap-1.5 rounded-item text-left -outline-offset-2"
+                className={toggle(dark, "sm")}
+                aria-pressed={dark}
+                onClick={() => setDarkPick(!dark)}
+                data-tip={dark ? "Show the light capture" : "Show the dark capture"}
               >
-                <span
-                  className={cn(
-                    "relative block h-24 w-full overflow-hidden rounded-item bg-stage transition-shadow duration-150",
-                    on
-                      ? "shadow-[inset_0_0_0_2px_var(--fg)]"
-                      : "shadow-tile group-hover:shadow-[0_0_0_1px_var(--line-strong)]",
-                  )}
-                >
-                  {v && (
-                    <img
-                      src={v.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute top-2 left-2 max-w-none"
-                      style={{ width: Math.round((v.width / CAPTURE_SCALE) * THUMB_ZOOM) }}
-                    />
-                  )}
-                </span>
-                <span
-                  className={cn(
-                    "truncate px-0.5 text-meta",
-                    on ? "font-medium text-fg" : "text-fg-muted group-hover:text-fg",
-                  )}
-                >
-                  {stateLabel(s.state)}
-                </span>
+                <Icon name="moon" size={13} />
+                Dark
               </button>
-              {s.note && (
-                <p
-                  id={`state-note-${s.state}`}
-                  className="line-clamp-2 px-0.5 text-meta text-fg-subtle"
-                  title={s.note}
-                >
-                  {s.note}
-                </p>
-              )}
-            </div>
-          );
-        })}
+            )}
+            {hasPhone && (
+              <button
+                type="button"
+                className={toggle(phone, "sm", "tip-end")}
+                aria-pressed={phone}
+                onClick={() => setPhone(!phone)}
+                data-tip={phone ? "Show the desktop capture" : "Show the 390px phone capture"}
+              >
+                <Icon name="phone" size={13} />
+                Phone
+              </button>
+            )}
+          </div>
+        )}
       </div>
+      {caption && <figcaption className="mt-3 text-ui text-fg-muted">{caption}</figcaption>}
     </figure>
   );
 }

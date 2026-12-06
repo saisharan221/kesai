@@ -6,12 +6,12 @@ import { useMemo } from "react";
 import { CropStage } from "../../components/sites/Crop.tsx";
 import { PairCard } from "../../components/sites/PairCard.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
-import { GradeBadge, LicenceNote } from "../../components/sites/Teardown.tsx";
+import { GradeBadge } from "../../components/sites/Teardown.tsx";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
 import type { GalleryPart, SiteSummary } from "../../lib/sites.server.ts";
-import { isVerified } from "../../lib/teardown.ts";
+import { isVerified, licenceShort } from "../../lib/teardown.ts";
 
 interface SitesSearch {
   /** A component type: browse real parts of that type instead of products. */
@@ -93,20 +93,20 @@ function PartTile({ part, eager }: { part: GalleryPart; eager: boolean }) {
       to="/sites/$slug"
       params={{ slug: part.site }}
       search={{ part: part.key }}
-      className="group flex min-w-0 flex-col gap-2.5 rounded-card outline-offset-4"
+      className="group flex min-w-0 flex-col gap-3 rounded-card outline-offset-4"
     >
       <CropStage
         crop={part.crop}
         alt={`${part.siteName}: ${part.label}`}
         eager={eager}
-        pad="p-5"
+        pad="p-6"
         className="aspect-[4/3] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
       />
       <span className="flex min-w-0 items-start justify-between gap-3 px-1">
         <span className="min-w-0">
-          <span className="block truncate text-sm font-medium text-fg">{part.label}</span>
+          <span className="block truncate text-ui font-medium text-fg">{part.label}</span>
           <span
-            className="block truncate text-meta text-fg-subtle"
+            className="mt-0.5 block truncate text-meta text-fg-muted"
             title={part.match ? `Closest: ${part.match.library} ${part.match.title}` : undefined}
           >
             {part.match
@@ -126,9 +126,9 @@ function Teardown({ site: s, first }: { site: SiteSummary; first: boolean }) {
   if (!t) return null;
   return (
     <article aria-labelledby={`site-${s.slug}`} className="min-w-0">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <div>
         <div className="min-w-0 max-w-2xl">
-          <h2 id={`site-${s.slug}`} className="flex items-center gap-2.5">
+          <h2 id={`site-${s.slug}`} className="flex items-center gap-3">
             <SiteLogo name={s.name} logo={s.logo} size={24} />
             <Link
               to="/sites/$slug"
@@ -139,30 +139,17 @@ function Teardown({ site: s, first }: { site: SiteSummary; first: boolean }) {
               {s.name}
             </Link>
           </h2>
-          <p className="mt-2 text-sm text-fg-muted">{s.summary}</p>
+          <p className="mt-3 text-ui leading-relaxed text-fg">
+            {s.summary}{" "}
+            <span className="text-fg-muted" title={t.copy.reason}>
+              {t.captureMethod === "self-hosted" ? "Self-hosted" : "Public pages"} at{" "}
+              {t.version.tag}, {s.partCount} parts, {s.stateCount} states, {licenceShort(t.licence)}
+              .
+            </span>
+          </p>
         </div>
-        <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
-          <div>
-            <dt className="text-meta text-fg-subtle">Captured</dt>
-            <dd className="text-fg tabular-nums">
-              {t.version.tag}, {t.captureMethod === "self-hosted" ? "self-hosted" : "public"}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-meta text-fg-subtle">Depth</dt>
-            <dd className="text-fg tabular-nums">
-              {s.partCount} parts, {s.stateCount} states
-            </dd>
-          </div>
-          <div>
-            <dt className="text-meta text-fg-subtle">Licence</dt>
-            <dd>
-              <LicenceNote licence={t.licence} copy={t.copy} />
-            </dd>
-          </div>
-        </dl>
       </div>
-      <ul className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {s.showcase.map((p, i) => (
           <li key={p.key} className="min-w-0">
             <PartTile part={p} eager={first && i < 3} />
@@ -181,7 +168,7 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
       to="/sites/$slug"
       params={{ slug: s.slug }}
       search={{ part: s.hero.key }}
-      className="group flex min-w-0 flex-col gap-2.5 rounded-card outline-offset-4"
+      className="group flex min-w-0 flex-col gap-3 rounded-card outline-offset-4"
     >
       <CropStage
         crop={s.hero.crop}
@@ -194,7 +181,7 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
           <SiteLogo name={s.name} logo={s.logo} size={16} />
           <span className="truncate text-sm font-medium text-fg">{s.name}</span>
         </span>
-        <span className="block truncate text-meta text-fg-subtle">
+        <span className="block truncate text-meta text-fg-muted">
           {s.partCount} {s.partCount === 1 ? "part" : "parts"},{" "}
           {s.teardown ? "in review" : "public pages"}
         </span>
@@ -308,7 +295,7 @@ function SitesIndex() {
             </>
           )}
 
-          <p className="mt-20 max-w-2xl text-meta text-fg-subtle">
+          <p className="mt-20 max-w-2xl text-meta text-fg-muted">
             Teardowns are captured from a self-hosted build of each product's own source at a pinned
             commit; earlier captures from public pages. Every product is credited and linked, with
             personal details blurred. Every Confirmed or Likely claim links to its source. Products

@@ -1,12 +1,12 @@
-// The selected part, read top to bottom in the order people ask: what it is, where it lives in the
-// source (and whether they may copy it), how it behaves, then the closest installable match with
-// its grade, a same-scale side-by-side and what differs. "Build it like this" is the one primary
-// action. v1 parts (no teardown) keep the same order and skip what they don't have.
+// The selected part's sections, each one job, each fact said once: what it is and the primary
+// action (PartIntro), where it lives in the source as label/value rows (SourceRows), how it behaves
+// (Behaviour), and the closest installable match (MatchSection). The page lays them out under one
+// heading each; nothing here carries its own section heading.
 import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@cc/core";
 import { BUILT_WITH_LABELS, type BuiltWithClaim, buildPartPrompt } from "@cc/core/sites";
-import { button, cn, Icon, iconButton } from "@cc/ui";
+import { button, chip, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { PREVIEW_SANDBOX } from "../../lib/preview-sandbox.ts";
 import { canonicalUrl } from "../../lib/seo.ts";
 import { site as siteConfig } from "../../lib/site.ts";
@@ -16,173 +16,70 @@ import { copyText } from "../../lib/store.ts";
 import {
   type GradedMatch,
   gradeOf,
+  licenceShort,
+  licenceUrl,
   type PartA11y,
   pickVariant,
   shortCommit,
   stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
-import { LibMark, previewSrc } from "../CompareGrid.tsx";
+import { previewSrc } from "../CompareGrid.tsx";
 import { CAPTURE_SCALE } from "./Crop.tsx";
-import { GradeBadge, LicenceNote, PassMark, SourceLink } from "./Teardown.tsx";
+import { GradeBadge, PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 
 const EVIDENCE_TIP: Record<BuiltWithClaim["tag"], string> = {
-  confirmed: "From a primary source: the product's own code, design system or blog",
-  likely: "From indirect evidence, such as class names in the page or older open code",
+  confirmed: "Confirmed from a primary source: the product's own code, design system or blog",
+  likely: "Likely, from indirect evidence such as class names in the page or older open code",
   own: "Designed in house, with no public code",
 };
 
-const EVIDENCE_TONE: Record<BuiltWithClaim["tag"], string> = {
-  confirmed: "text-accent-ink",
-  likely: "text-fg-muted",
-  own: "text-fg-subtle",
-};
-
-/** "@grafana/ui  Confirmed": the name links to the evidence; the word says how sure we are. */
-export function Claim({ claim, size = "sm" }: { claim: BuiltWithClaim; size?: "sm" | "meta" }) {
-  const name = (
-    <span className={cn("font-medium text-fg", size === "sm" ? "text-sm" : "text-meta")}>
-      {claim.name}
-    </span>
-  );
+/**
+ * "@grafana/ui": the name links to its evidence. Confirmed is the expected case and stays in the
+ * tooltip; Likely and In house are said, because they change how far to trust it.
+ */
+export function Claim({ claim }: { claim: BuiltWithClaim }) {
+  const name = <span className="font-medium text-fg">{claim.name}</span>;
   return (
-    <span className="inline-flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+    <span className="inline-flex min-w-0 items-baseline gap-1.5" title={EVIDENCE_TIP[claim.tag]}>
       {claim.url ? (
         <a
           href={claim.url}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex min-h-6 min-w-0 items-center gap-1 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-line-strong"
-          title={`Source: ${claim.url}`}
+          className="inline-flex min-h-6 min-w-0 items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
         >
           {name}
-          <Icon name="arrowUpRight" size={12} className="shrink-0 self-center text-fg-subtle" />
+          <Icon name="arrowUpRight" size={12} className="shrink-0 self-center text-fg-muted" />
         </a>
       ) : (
         name
       )}
-      <span className={cn("text-meta", EVIDENCE_TONE[claim.tag])} title={EVIDENCE_TIP[claim.tag]}>
-        {BUILT_WITH_LABELS[claim.tag]}
-      </span>
+      {claim.tag !== "confirmed" && (
+        <span className="text-fg-muted">({BUILT_WITH_LABELS[claim.tag].toLowerCase()})</span>
+      )}
     </span>
   );
 }
 
-function CopyInstall({ entry: e }: { entry: CompareEntry }) {
-  if (!e.install) return null;
+/** One aligned label/value row; labels are readable, not a grey whisper. */
+export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex h-10 w-full min-w-0 items-center gap-2 rounded-full bg-surface-2 pr-1 pl-4">
-      <code className="min-w-0 flex-1 truncate font-mono text-meta text-fg-muted" title={e.install}>
-        {e.install}
-      </code>
-      <button
-        type="button"
-        onClick={() => copyText(e.install, "Install command copied")}
-        className={button("ghost", "sm", "shrink-0 text-fg")}
-        data-tip="Copy the install command"
-      >
-        <Icon name="copy" size={14} />
-        Copy
-      </button>
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+      <dt className="text-ui text-fg-muted">{label}</dt>
+      <dd className="min-w-0 text-ui text-fg">{children}</dd>
     </div>
   );
 }
 
-/** Section heading inside the part: one size, sentence case, never above another heading. */
-function H3({ id, children }: { id?: string; children: string }) {
-  return (
-    <h3 id={id} className="text-meta font-medium text-fg-subtle">
-      {children}
-    </h3>
-  );
-}
+const linkClass =
+  "inline-flex min-h-6 max-w-full items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg";
 
-// ---------------------------------------------------------------------------------------------
-// Details column: what it is, where it lives, how it behaves.
-
-/** axe-core's result for the part: the count, and (collapsed) each violated rule with its impact. */
-function AxeSummary({ a11y }: { a11y: PartA11y }) {
-  const axe = a11y.axe;
-  const count = axe?.violations ?? null;
-  const rules = axe?.rules ?? [];
-  const headline =
-    count === null
-      ? "Axe not run yet"
-      : count === 0
-        ? "No axe violations"
-        : `${count} axe ${count === 1 ? "violation" : "violations"}`;
-  const meta = (
-    <span className="text-fg-subtle">
-      Role <code className="font-mono text-meta text-fg-muted">{a11y.role}</code>
-      {axe && <>, checked {captureDate(axe.checkedAt)}</>}
-    </span>
-  );
-  if (!rules.length)
-    return (
-      <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-item bg-surface p-3 text-meta">
-        <span className="font-medium text-fg">{headline}</span>
-        {meta}
-      </p>
-    );
-  return (
-    <details className="group/axe rounded-item bg-surface text-meta">
-      <summary className="flex min-h-6 cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-item p-3 outline-offset-2 [&::-webkit-details-marker]:hidden">
-        <span className="inline-flex items-center gap-1.5 font-medium text-fg">
-          <Icon
-            name="chevronRight"
-            size={13}
-            className="shrink-0 self-center text-fg-subtle transition-transform duration-150 group-open/axe:rotate-90"
-          />
-          {headline}
-        </span>
-        {meta}
-      </summary>
-      <ul className="flex flex-col gap-2.5 px-3 pb-3 pl-8">
-        {rules.map((r) => (
-          <li key={r.id}>
-            <span className="text-fg">{r.help ?? r.id}</span>
-            <span className="block text-fg-subtle">
-              {stateLabel(r.impact)}, {r.nodes} {r.nodes === 1 ? "element" : "elements"},{" "}
-              <a
-                href={`https://dequeuniversity.com/rules/axe/latest/${r.id}`}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="font-mono underline decoration-line-strong underline-offset-4 hover:text-fg"
-              >
-                {r.id}
-              </a>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
-
-function Behaviour({ a11y }: { a11y: PartA11y }) {
-  const passed = a11y.keyboard.filter((k) => k.pass).length;
-  return (
-    <section aria-labelledby="part-behaviour" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <H3 id="part-behaviour">Keyboard and screen readers</H3>
-        <span className="text-meta text-fg-subtle tabular-nums">
-          {passed} of {a11y.keyboard.length} pass
-        </span>
-      </div>
-      <ul className="flex flex-col gap-2 text-sm">
-        {a11y.keyboard.map((k) => (
-          <li key={k.check}>
-            <PassMark pass={k.pass}>
-              {k.check}
-              {k.note && <span className="block text-meta text-fg-muted">{k.note}</span>}
-            </PassMark>
-          </li>
-        ))}
-      </ul>
-      <AxeSummary a11y={a11y} />
-    </section>
-  );
+/** The first sentence: the one line that says what the part is. The rest goes into the prompt. */
+function firstSentence(text: string): string {
+  const m = text.match(/^.*?[.!?](?=\s|$)/);
+  return (m?.[0] ?? text).trim();
 }
 
 /** Appends what a teardown knows (states, what to change, the licence) to the base prompt. */
@@ -209,7 +106,10 @@ function teardownPrompt(base: string, part: PartView, site: TeardownSite | null,
   return lines.join("\n");
 }
 
-export interface PartDetailsProps {
+// ---------------------------------------------------------------------------------------------
+// Part: what it is, and the one primary action.
+
+export interface PartIntroProps {
   siteSlug: string;
   siteName: string;
   siteUrl: string;
@@ -217,7 +117,7 @@ export interface PartDetailsProps {
   part: PartView;
 }
 
-export function PartDetails({ siteSlug, siteName, siteUrl, site, part }: PartDetailsProps) {
+export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntroProps) {
   const t = part.teardown;
   const prompt = () =>
     teardownPrompt(
@@ -240,92 +140,186 @@ export function PartDetails({ siteSlug, siteName, siteUrl, site, part }: PartDet
       site,
       siteName,
     );
-
   return (
-    <section aria-labelledby="part-title" className="flex min-w-0 flex-col gap-7">
-      <header className="flex flex-col items-start gap-3">
-        <h2
-          id="part-title"
-          className="text-2xl leading-tight font-medium tracking-[-0.03em] text-fg"
+    <div className="flex flex-col items-start gap-4">
+      <p className="text-ui text-fg-muted">
+        <Link
+          to="/compare/$type"
+          params={{ type: part.type }}
+          className="inline-flex min-h-6 items-center text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+          data-tip={`Every ${part.typeLabel.toLowerCase()} compared`}
         >
-          {part.label}
-        </h2>
-        <p className="-mt-1.5 text-meta text-fg-subtle">
-          <Link
-            to="/compare/$type"
-            params={{ type: part.type }}
-            className="inline-flex min-h-6 items-center text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
-            title={`Compare every ${part.typeLabel.toLowerCase()}`}
-          >
-            {part.typeLabel}
-          </Link>
-          {t?.gate?.pass && <>, reviewed {captureDate(t.review?.at ?? t.gate.checkedAt)}</>}
-        </p>
-        {part.notes && <p className="text-sm leading-relaxed text-fg-muted">{part.notes}</p>}
-        <button
-          type="button"
-          className={button("accent", "md", "mt-1")}
-          data-tip="Copies a prompt for Claude or Cursor: this part, the match to install, what to change and the states to cover"
-          onClick={() => copyText(prompt(), "Prompt copied")}
-        >
-          <Icon name="copy" size={15} />
-          Build it like this
-        </button>
-      </header>
-
-      <section aria-labelledby="part-source" className="flex flex-col gap-3">
-        <H3 id="part-source">{`Where it lives in ${siteName}`}</H3>
-        {t ? (
-          <dl className="flex flex-col gap-3 text-sm">
-            <div className="min-w-0">
-              <dt className="sr-only">Source</dt>
-              <dd>
-                <SourceLink source={t.source} />
-              </dd>
-            </div>
-            {site && (
-              <div className="min-w-0">
-                <dt className="sr-only">Licence</dt>
-                <dd className="flex flex-col">
-                  <LicenceNote licence={site.licence} copy={site.copy} />
-                  <a
-                    href={`${site.repo}/tree/${site.version.commit}`}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="truncate py-0.5 pl-5 text-meta text-fg-subtle hover:text-fg"
-                    title="The commit this teardown was captured from"
-                  >
-                    {site.version.tag} at {shortCommit(site.version.commit)}
-                  </a>
-                </dd>
-              </div>
-            )}
-          </dl>
-        ) : part.builtWith ? (
-          <div>
-            <Claim claim={part.builtWith} />
-            {part.builtWith.note && (
-              <p className="mt-1 text-meta text-fg-muted">{part.builtWith.note}</p>
-            )}
-          </div>
-        ) : (
-          <p className="text-sm text-fg-muted">Not traced to its source yet.</p>
-        )}
-      </section>
-
-      {t?.a11y && <Behaviour a11y={t.a11y} />}
-    </section>
+          {part.typeLabel}
+        </Link>
+        {t?.gate?.pass && <>, reviewed {captureDate(t.review?.at ?? t.gate.checkedAt)}</>}
+        {t && !t.gate?.pass && ", in review"}
+      </p>
+      {part.notes && (
+        <p className="max-w-2xl text-ui leading-relaxed text-fg">{firstSentence(part.notes)}</p>
+      )}
+      <button
+        type="button"
+        className={button("accent", "md", "mt-2")}
+        data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
+        onClick={() => copyText(prompt(), "Prompt copied")}
+      >
+        <Icon name="copy" size={15} />
+        Build it like this
+      </button>
+    </div>
   );
 }
 
 // ---------------------------------------------------------------------------------------------
-// Match section: grade, same-scale side-by-side, diff, other candidates.
+// Source: label/value rows, each fact once.
 
-/**
- * The real part and the match at one shared scale: the part fits its pane at no more than its
- * real size, and the preview is drawn at that same scale, centred, so sizes compare honestly.
- * Thumbnail first; the live preview loads only when asked, inside the live-frame budget.
- */
+export function SourceRows({ site, part }: { site: TeardownSite | null; part: PartView }) {
+  const t = part.teardown;
+  if (!t) {
+    return part.builtWith ? (
+      <dl className="flex flex-col gap-3">
+        <Row label="Built with">
+          <Claim claim={part.builtWith} />
+        </Row>
+        <Row label="Source">
+          <span className="text-fg-muted">Not traced to its source yet</span>
+        </Row>
+      </dl>
+    ) : (
+      <p className="text-ui text-fg-muted">Not traced to its source yet.</p>
+    );
+  }
+  const file = t.source.path.split("/").pop() ?? t.source.path;
+  return (
+    <dl className="flex flex-col gap-3">
+      <Row label="Component">
+        <a
+          href={t.source.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          className={linkClass}
+          title={`${t.source.path}:${t.source.line}`}
+        >
+          <span className="truncate font-medium">{t.source.component}</span>
+          <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-muted" />
+        </a>
+      </Row>
+      <Row label="File">
+        <code className="block truncate font-mono text-meta text-fg" title={t.source.path}>
+          {file}:{t.source.line}
+        </code>
+      </Row>
+      {site && (
+        <>
+          <Row label="Version">
+            <a
+              href={`${site.repo}/tree/${site.version.commit}`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={linkClass}
+            >
+              {site.version.tag}, commit {shortCommit(site.version.commit)}
+            </a>
+          </Row>
+          <Row label="Licence">
+            <a
+              href={licenceUrl(site.licence)}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={linkClass}
+              title={site.copy.reason}
+            >
+              {licenceShort(site.licence)}
+            </a>
+            <span className="block text-fg-muted">
+              {site.copy.canCopyIntoClosedSource
+                ? "Can be copied with its notice"
+                : site.copy.policy === "unknown"
+                  ? "No licence stated: don't copy it"
+                  : "Can't be copied into closed source: rebuild it"}
+            </span>
+          </Row>
+        </>
+      )}
+    </dl>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Behaviour: keyboard checks, then axe collapsed underneath.
+
+export function Behaviour({ a11y }: { a11y: PartA11y }) {
+  const axe = a11y.axe;
+  const count = axe?.violations ?? null;
+  const rules = axe?.rules ?? [];
+  const headline =
+    count === null
+      ? "Axe not run yet"
+      : count === 0
+        ? "No axe violations"
+        : `${count} axe ${count === 1 ? "violation" : "violations"}`;
+  return (
+    <div className="flex flex-col gap-6">
+      <p className="text-ui text-fg-muted">
+        Role <code className="font-mono text-meta text-fg">{a11y.role}</code>
+      </p>
+      <ul className="flex flex-col gap-3 text-ui">
+        {a11y.keyboard.map((k) => (
+          <li key={k.check}>
+            <PassMark pass={k.pass}>
+              {k.check}
+              {k.note && <span className="mt-1 block text-fg-muted">{k.note}</span>}
+            </PassMark>
+          </li>
+        ))}
+      </ul>
+      {rules.length ? (
+        <details className="group/axe">
+          <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini text-ui font-medium text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
+            <Icon
+              name="chevronRight"
+              size={14}
+              className="shrink-0 text-fg-muted transition-transform duration-150 group-open/axe:rotate-90"
+            />
+            <span>
+              {headline}
+              {axe && (
+                <span className="font-normal text-fg-muted">, {captureDate(axe.checkedAt)}</span>
+              )}
+            </span>
+          </summary>
+          <ul className="mt-3 flex flex-col gap-3 pl-6 text-ui">
+            {rules.map((r) => (
+              <li key={r.id}>
+                <span className="text-fg">{r.help ?? r.id}</span>
+                <span className="mt-1 block text-fg-muted">
+                  {stateLabel(r.impact)}, {r.nodes} {r.nodes === 1 ? "element" : "elements"},{" "}
+                  <a
+                    href={`https://dequeuniversity.com/rules/axe/latest/${r.id}`}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="font-mono text-meta underline decoration-line-strong underline-offset-4 hover:text-fg"
+                  >
+                    {r.id}
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <p className="text-ui text-fg">
+          {headline}
+          {axe && <span className="text-fg-muted">, {captureDate(axe.checkedAt)}</span>}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Closest match: which candidate, the same-scale side-by-side, the diff, then how to install it.
+
 /** The match capture is wider than the pane at shared scale: fade what the pane cuts off (a
  * full-width trigger, say) into the stage instead of ending it in hard bands at the edges. */
 const EDGE_FADE: CSSProperties = {
@@ -334,17 +328,24 @@ const EDGE_FADE: CSSProperties = {
   maskComposite: "intersect",
 };
 
+/**
+ * The real part and the match at one shared scale: the part fits its pane at no more than its
+ * real size, and the preview is drawn at that same scale, centred, so sizes compare honestly.
+ * Thumbnail first; the live preview loads only when asked, inside the live-frame budget.
+ */
 function SameScale({
   part,
   entry: e,
   siteName,
+  grade,
   right,
 }: {
   part: PartView;
   entry: MatchEntry | null;
   siteName: string;
+  grade?: GradedMatch | null;
   /** Replaces the match pane (the "no match" state). */
-  right?: React.ReactNode;
+  right?: ReactNode;
 }) {
   const paneRef = useRef<HTMLDivElement>(null);
   const matchRef = useRef<HTMLDivElement>(null);
@@ -413,14 +414,16 @@ function SameScale({
     transform: `translate(-50%, -50%) scale(${k})`,
   });
 
-  const caption = "mb-2 flex min-w-0 items-baseline justify-between gap-3 text-meta";
+  const caption = "mb-3 flex min-w-0 items-baseline justify-between gap-3 text-ui";
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2">
       <figure className="min-w-0">
         <figcaption className={caption}>
           <span className="truncate font-medium text-fg">{siteName}</span>
           {pct > 0 && (
-            <span className="shrink-0 text-fg-subtle tabular-nums">{pct}% of real size</span>
+            <span className="shrink-0 text-meta text-fg-muted tabular-nums">
+              {pct}% of real size
+            </span>
           )}
         </figcaption>
         <div
@@ -436,7 +439,7 @@ function SameScale({
               src={v.image}
               alt={`${siteName} ${part.label}`}
               decoding="async"
-              className="absolute max-w-none origin-center rounded-[6px]"
+              className="absolute max-w-none origin-center rounded-item"
               style={centred(realW, realH)}
             />
           )}
@@ -447,7 +450,10 @@ function SameScale({
           <>
             <figcaption className={caption}>
               <span className="truncate font-medium text-fg">{e?.library}</span>
-              <span className="shrink-0 text-fg-subtle">{live ? "Live" : "Same scale"}</span>
+              <span className="flex shrink-0 items-baseline gap-3">
+                {grade && <GradeBadge grade={grade.grade} />}
+                <span className="text-meta text-fg-muted">{live ? "Live" : "Same scale"}</span>
+              </span>
             </figcaption>
             <div
               ref={matchRef}
@@ -516,31 +522,25 @@ const DIFF_COLUMNS = [
 
 function Diff({ graded }: { graded: GradedMatch }) {
   return (
-    <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
+    <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-3">
       {DIFF_COLUMNS.map((c) => {
         const items = graded.diff[c.key];
         return (
           <div key={c.key} className="min-w-0">
-            <dt className="flex items-baseline gap-2 text-meta font-medium text-fg">
-              {c.label}
-              <span className="text-fg-subtle tabular-nums">{items.length}</span>
-            </dt>
+            <dt className="text-ui font-semibold text-fg">{c.label}</dt>
             {items.length ? (
               items.map((item) => (
-                <dd key={item} className="mt-2 flex gap-2 text-sm text-fg-muted">
+                <dd key={item} className="mt-3 flex gap-2 text-ui text-fg">
                   <Icon
                     name={c.icon}
-                    size={13}
-                    className={cn(
-                      "mt-[3px] shrink-0",
-                      c.key === "same" ? "text-ok" : "text-fg-subtle",
-                    )}
+                    size={14}
+                    className={cn("mt-1 shrink-0", c.key === "same" ? "text-ok" : "text-fg-muted")}
                   />
                   {item}
                 </dd>
               ))
             ) : (
-              <dd className="mt-2 text-sm text-fg-subtle">Nothing</dd>
+              <dd className="mt-3 text-ui text-fg-muted">Nothing</dd>
             )}
           </div>
         );
@@ -549,89 +549,43 @@ function Diff({ graded }: { graded: GradedMatch }) {
   );
 }
 
-function CandidateBody({ entry: e, graded }: { entry: MatchEntry; graded: GradedMatch | null }) {
+/** Install command for the chosen match, with its page one click away. */
+function Install({ entry: e }: { entry: CompareEntry }) {
   return (
-    <>
-      <LibMark name={e.library} logo={e.logo} size="sm" />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium text-fg">{e.library}</span>
-        <span
-          className="block truncate text-meta text-fg-subtle"
-          title={`${e.title}, ${e.licence}`}
+    <div className="flex flex-col gap-3">
+      <p className="text-ui text-fg-muted">
+        <Link
+          to="/c/$lib/$"
+          params={{ lib: e.lib, _splat: e.item }}
+          className="inline-flex min-h-6 items-center font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
         >
-          {e.title}, {e.licence}
-        </span>
-      </span>
-      {graded && <GradeBadge grade={graded.grade} />}
-    </>
+          {e.library} {e.title.toLowerCase()}
+        </Link>
+        , {e.licence}
+      </p>
+      {e.install && (
+        <div className="flex h-10 w-full max-w-2xl min-w-0 items-center gap-2 rounded-full bg-surface-2 pr-1 pl-4">
+          <code className="min-w-0 flex-1 truncate font-mono text-meta text-fg" title={e.install}>
+            {e.install}
+          </code>
+          <button
+            type="button"
+            onClick={() => copyText(e.install, "Install command copied")}
+            className={button("ghost", "sm", "shrink-0 text-fg")}
+            data-tip="Copy the install command"
+          >
+            <Icon name="copy" size={14} />
+            Copy
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
-/**
- * The installable candidates, best first (the order `get_site` ranks them). With more than one,
- * they're a radio group: picking one swaps the side-by-side and the diff to it.
- */
-function Candidates({
-  part,
-  picked,
-  onPick,
-}: {
-  part: PartView;
-  picked: string;
-  onPick: (id: string) => void;
-}) {
-  const t = part.teardown;
-  const open = (e: MatchEntry) => (
-    <Link
-      to="/c/$lib/$"
-      params={{ lib: e.lib, _splat: e.item }}
-      className={iconButton("ghost", "sm")}
-      aria-label={`Open ${e.library} ${e.title}`}
-      data-tip="Open its page"
-    >
-      <Icon name="arrowRight" size={14} />
-    </Link>
-  );
-  if (part.matches.length === 1) {
-    const e = part.matches[0] as MatchEntry;
-    return (
-      <div className="-mx-2 flex min-w-0 items-center gap-1">
-        <div className="flex min-w-0 flex-1 items-center gap-3 px-2 py-2">
-          <CandidateBody entry={e} graded={gradeOf(t, e.id)} />
-        </div>
-        {open(e)}
-      </div>
-    );
-  }
-  return (
-    <fieldset className="-mx-2 flex min-w-0 flex-col gap-0.5">
-      <legend className="sr-only">Compare with</legend>
-      {part.matches.map((e) => {
-        const on = e.id === picked;
-        return (
-          <div key={e.id} className="flex min-w-0 items-center gap-1">
-            <label
-              className={cn(
-                "flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-item px-2 py-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
-                on ? "bg-surface-2" : "hover:bg-surface",
-              )}
-            >
-              <input
-                type="radio"
-                name={`candidate-${part.key}`}
-                value={e.id}
-                checked={on}
-                onChange={() => onPick(e.id)}
-                className="sr-only"
-              />
-              <CandidateBody entry={e} graded={gradeOf(t, e.id)} />
-            </label>
-            {open(e)}
-          </div>
-        );
-      })}
-    </fieldset>
-  );
+/** "Closest match" or "No open-source match": the section's one heading, decided by the data. */
+export function matchHeading(part: PartView): string {
+  return part.matches.length ? "Closest match" : "No open-source match";
 }
 
 export function MatchSection({ siteName, part }: { siteName: string; part: PartView }) {
@@ -640,74 +594,68 @@ export function MatchSection({ siteName, part }: { siteName: string; part: PartV
   const picked = part.matches.find((m) => m.id === pickedId) ?? part.matches[0] ?? null;
   const graded = picked ? gradeOf(t, picked.id) : null;
   const typeLower = part.typeLabel.toLowerCase();
-  const every = (
-    <Link
-      to="/compare/$type"
-      params={{ type: part.type }}
-      className="inline-flex min-h-6 shrink-0 items-center gap-1.5 text-meta font-medium text-fg-muted hover:text-fg"
-    >
-      Every {typeLower} compared
-      <Icon name="arrowRight" size={13} />
-    </Link>
-  );
+
+  if (!picked) {
+    return (
+      <SameScale
+        part={part}
+        entry={null}
+        siteName={siteName}
+        right={
+          <>
+            <figcaption className="mb-3 text-ui font-medium text-fg">Installable</figcaption>
+            <div className="flex aspect-[4/3] flex-col justify-end gap-3 rounded-card p-6 hairline sm:p-8">
+              <p className="max-w-sm text-ui font-medium text-fg">
+                {t?.noMatch
+                  ? `Nothing in the catalogue builds this ${typeLower} yet.`
+                  : `No live ${typeLower} previews yet.`}
+              </p>
+              {t?.noMatch && (
+                <p className="max-w-md text-ui leading-relaxed text-fg-muted">{t.noMatch.reason}</p>
+              )}
+            </div>
+          </>
+        }
+      />
+    );
+  }
 
   return (
-    <section aria-labelledby="part-match" className="min-w-0">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 id="part-match" className="text-xl font-semibold tracking-[-0.025em]">
-          {picked ? "Closest installable match" : "No open-source match"}
-        </h2>
-        {every}
-      </div>
-
-      {picked ? (
-        <div className="mt-5 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
-          <div className="min-w-0">
-            <SameScale key={picked.id} part={part} entry={picked} siteName={siteName} />
-            {graded ? (
-              <div className="mt-8">
-                <Diff graded={graded} />
-              </div>
-            ) : (
-              <p className="mt-6 text-meta text-fg-subtle">
-                Not graded yet: compare the two side by side.
-              </p>
-            )}
-          </div>
-          <div className="flex min-w-0 flex-col gap-4">
-            <Candidates part={part} picked={picked.id} onPick={setPickedId} />
-            <CopyInstall entry={picked} />
-          </div>
-        </div>
-      ) : (
-        <div className="mt-5">
-          <SameScale
-            part={part}
-            entry={null}
-            siteName={siteName}
-            right={
-              <>
-                <figcaption className="mb-2 text-meta font-medium text-fg">Installable</figcaption>
-                <div className="flex aspect-[4/3] flex-col justify-end gap-3 rounded-card p-6 hairline sm:p-8">
-                  <p className="max-w-sm text-ui font-medium text-fg">
-                    {t?.noMatch
-                      ? `Nothing in the catalogue builds this ${typeLower} yet.`
-                      : `No live ${typeLower} previews yet.`}
-                  </p>
-                  {t?.noMatch && (
-                    <p className="max-w-md text-sm leading-relaxed text-fg-muted">
-                      {t.noMatch.reason}
-                    </p>
-                  )}
-                  <p className="text-meta text-fg-subtle">
-                    Build it from the source above; the prompt covers its states.
-                  </p>
-                </div>
-              </>
-            }
-          />
-        </div>
+    <div className="flex flex-col gap-8">
+      {part.matches.length > 1 && (
+        <fieldset className="flex flex-wrap gap-2">
+          <legend className="sr-only">Compare with</legend>
+          {part.matches.map((e) => {
+            const on = e.id === picked.id;
+            return (
+              <label
+                key={e.id}
+                className={cn(
+                  chip(on),
+                  "cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg",
+                )}
+              >
+                <input
+                  type="radio"
+                  name={`candidate-${part.key}`}
+                  value={e.id}
+                  checked={on}
+                  onChange={() => setPickedId(e.id)}
+                  className="sr-only"
+                />
+                {e.library}
+              </label>
+            );
+          })}
+        </fieldset>
       )}
-    </section>
+      <SameScale key={picked.id} part={part} entry={picked} siteName={siteName} grade={graded} />
+      {graded ? (
+        <Diff graded={graded} />
+      ) : (
+        <p className="text-ui text-fg-muted">Not graded yet: compare the two side by side.</p>
+      )}
+      <Install entry={picked} />
+    </div>
   );
 }
