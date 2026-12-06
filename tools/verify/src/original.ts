@@ -10,6 +10,10 @@
  * (`original.visual`): the ceiling a perfect kit could reach, so a reader can tell a kit's gap
  * from the scorer's limit, and a check that the state recipes reproduce what the capture saw.
  * `--no-visual` skips it.
+ *
+ * Nothing leaves this machine: every request to a host other than this one is sent to a proxy
+ * that isn't there. Excalidraw, for one, asks its vendor's CDN for fonts and loads an analytics
+ * script.
  */
 import { chromium } from "playwright";
 import { selfHostedSession } from "../../sites/src/selfhost.ts";
@@ -17,10 +21,23 @@ import { loadPart, parseTarget } from "./data.ts";
 import { formatRun } from "./format.ts";
 import { recordedOriginal, writeResults } from "./results.ts";
 import { run } from "./run.ts";
-import type { Adapter } from "./suite.ts";
+import { recordTranscript, withRecordedTranscript } from "./screenreader.ts";
+import { type Adapter, KIT_ADAPTER } from "./suite.ts";
+
+interface Original {
+  url: string;
+  adapter: Adapter;
+  /** A standing part: the state recipes open a part from its trigger, so there is no score yet. */
+  visual?: false;
+}
+
+/** Loopback goes direct; every other host goes to a proxy on port 9, where nothing listens. */
+const LOOPBACK_ONLY = {
+  proxy: { server: "http://127.0.0.1:9", bypass: "localhost,127.0.0.1,[::1]" },
+};
 
 /** How to find each original part. Selectors only; the checks are the suite's. */
-export const ORIGINALS: Record<string, { url: string; adapter: Adapter }> = {
+export const ORIGINALS: Record<string, Original> = {
   "twenty/command-menu": {
     url: "http://localhost:3020/objects/companies",
     adapter: {
@@ -41,6 +58,18 @@ export const ORIGINALS: Record<string, { url: string; adapter: Adapter }> = {
         '[data-kesai-el="StyledCommandMenu"][data-kesai-component="CommandMenuOpenContainer"]',
     },
   },
+  "excalidraw/toolbar": {
+    url: "http://localhost:3030/",
+    adapter: {
+      // Nothing opens the toolbar, so the kit's trigger hook matches nothing here, as it should.
+      ...KIT_ADAPTER,
+      part: ".App-toolbar",
+      // The tools are native radios, visually hidden beside their icons.
+      item: 'input[name="editor-current-shape"]',
+      ready: ".App-toolbar",
+    },
+    visual: false,
+  },
 };
 
 async function main() {
@@ -52,7 +81,7 @@ async function main() {
 
   let r: Awaited<ReturnType<typeof run>>;
   if (process.argv.includes("--recorded")) {
-    r = recordedOriginal(part);
+    r = withRecordedTranscript(part, recordedOriginal(part));
   } else {
     const up = await fetch(new URL(original.url).origin)
       .then((x) => x.ok)
@@ -60,13 +89,17 @@ async function main() {
     if (!up) throw new Error(`${original.url} is not up; start it or pass --recorded`);
     const browser = await chromium.launch();
     const storageState = await selfHostedSession(browser, site).finally(() => browser.close());
+    const context = { storageState, ...LOOPBACK_ONLY };
     r = await run(part, {
       url: original.url,
       adapter: original.adapter,
       against: "original",
-      context: { storageState },
-      visual: !process.argv.includes("--no-visual"),
+      context,
+      visual: !process.argv.includes("--no-visual") && original.visual !== false,
     });
+    // The same recorder the kit gets, on the original: it should repeat the capture's transcript.
+    const transcript = await recordTranscript(part, { ...original, context });
+    if (transcript) r.screenReader = transcript;
   }
   console.log(formatRun(part, r));
   console.log(`\nwrote ${writeResults(part, { original: r })}`);

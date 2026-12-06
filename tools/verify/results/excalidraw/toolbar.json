@@ -1,0 +1,190 @@
+{
+  "runs": [
+    {
+      "against": "original",
+      "url": "http://localhost:3030/",
+      "checkedAt": "2026-12-06T21:56:41.029Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 8,
+        "checks": [
+          {
+            "id": "number-key-selects",
+            "pass": true,
+            "observed": {
+              "key": "2",
+              "tool": "Rectangle",
+              "active": [
+                "Rectangle"
+              ]
+            }
+          },
+          {
+            "id": "tab-reaches-active-tool",
+            "pass": true,
+            "observed": {
+              "presses": 3,
+              "focused": "Selection",
+              "active": "Selection"
+            }
+          },
+          {
+            "id": "one-tab-stop",
+            "pass": true,
+            "observed": {
+              "from": "Selection",
+              "to": "button \"\""
+            }
+          },
+          {
+            "id": "arrow-moves",
+            "pass": false,
+            "note": "Arrow Right made Rectangle the active tool, but focus left the tools for div \"Selected shape actionsStrokeBackgroundStroke widthStroke sty\", so a second arrow does nothing",
+            "observed": {
+              "from": "Selection",
+              "focused": "div \"Selected shape actionsStrokeBackgroundStroke widthStroke sty\"",
+              "active": "Rectangle"
+            }
+          },
+          {
+            "id": "group-named",
+            "pass": false,
+            "note": "The tools sit in no toolbar, radiogroup, group or fieldset, so nothing exposes them as one group",
+            "observed": {
+              "tools": 11,
+              "role": null,
+              "name": "",
+              "inside": 0
+            }
+          },
+          {
+            "id": "tools-named",
+            "pass": true,
+            "observed": [
+              "Hand (panning tool) — H",
+              "Selection",
+              "Rectangle",
+              "Diamond",
+              "Ellipse",
+              "Arrow",
+              "Line",
+              "Draw",
+              "Text",
+              "Insert image",
+              "Eraser"
+            ]
+          },
+          {
+            "id": "shortcuts-exposed",
+            "pass": true,
+            "observed": [
+              {
+                "name": "Hand (panning tool) — H",
+                "keys": "h"
+              },
+              {
+                "name": "Selection",
+                "keys": "V or 1"
+              },
+              {
+                "name": "Rectangle",
+                "keys": "R or 2"
+              },
+              {
+                "name": "Diamond",
+                "keys": "D or 3"
+              },
+              {
+                "name": "Ellipse",
+                "keys": "O or 4"
+              },
+              {
+                "name": "Arrow",
+                "keys": "A or 5"
+              },
+              {
+                "name": "Line",
+                "keys": "L or 6"
+              },
+              {
+                "name": "Draw",
+                "keys": "P or 7"
+              },
+              {
+                "name": "Text",
+                "keys": "T or 8"
+              },
+              {
+                "name": "Insert image",
+                "keys": "9"
+              },
+              {
+                "name": "Eraser",
+                "keys": "E or 0"
+              }
+            ]
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "input \"Keep selected tool active after drawing\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Selection\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              }
+            ]
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-arrow-number",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Keep selected tool active after drawing, not checked"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "radio, Selection, checked, key shortcuts V or 1, position 2, set size 11"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "radio, Rectangle, not checked, key shortcuts R or 2, position 3, set size 11"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-06T21:56:47.215Z"
+      }
+    }
+  ]
+}

@@ -68,6 +68,8 @@ export interface Run {
   behaviour: { passed: number; total: number; checks: CheckResult[] };
   /** Null: the visual score was not run (`--no-visual`). */
   visual?: Visual | null;
+  /** What a virtual screen reader said after each key of the part's flow (screenreader.ts). */
+  screenReader?: import("./screenreader.ts").Transcript;
 }
 
 const PHONE = { width: 390, height: 844 };
