@@ -229,12 +229,52 @@
           "notes": "Large modal with a title, link buttons and two columns of shortcut rows with keycap chips.",
           "status": "draft",
           "matches": [
-            { "id": "shadcn/dialog", "score": 0.802 },
-            { "id": "radix-themes/dialog", "score": 0.708 },
-            { "id": "headless-ui/dialog", "score": 0.671 },
-            { "id": "heroui/dialog", "score": 0.597 },
-            { "id": "mui/dialog", "score": 0.596 },
-            { "id": "chakra-ui/dialog", "score": 0.595 }
+            {
+              "id": "radix-themes/dialog",
+              "score": 0.708,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal over a dimmed backdrop, centred, with a heading",
+                  "Tab and Shift+Tab stay inside and wrap; Escape closes and focus returns to the opener",
+                  "Title wired as the accessible name (Excalidraw's labelledby points at a missing id)"
+                ],
+                "missing": [
+                  "A scrolling body of shortcut groups: section titles, rows, and key chips",
+                  "A row of help links (Documentation, Blog, GitHub) under the heading",
+                  "Opening from a \"?\" key on the canvas and from a Help menu item",
+                  "A full-screen layout on phones"
+                ],
+                "differs": [
+                  "The demo is a short edit form with Cancel and Save; Excalidraw's dialog has no form or actions",
+                  "Opening focuses the first control; Excalidraw focuses the second link",
+                  "Closed by Cancel or Save; Excalidraw shows a close button only full screen on phones"
+                ]
+              }
+            },
+            {
+              "id": "headless-ui/dialog",
+              "score": 0.671,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal over a dimmed backdrop, centred, with a heading",
+                  "Tab and Shift+Tab stay inside and wrap; Escape closes and focus returns to the opener",
+                  "DialogTitle gives the dialog its name"
+                ],
+                "missing": [
+                  "A scrolling body of shortcut groups: section titles, rows, and key chips",
+                  "A row of help links (Documentation, Blog, GitHub) under the heading",
+                  "Opening from a \"?\" key on the canvas and from a Help menu item",
+                  "Any styling: Headless UI ships behaviour only"
+                ],
+                "differs": [
+                  "Opening focuses the first control (or initialFocus); Excalidraw focuses the second link",
+                  "Clicking outside closes the panel; you style the backdrop yourself",
+                  "You add any close button; Excalidraw shows one only full screen on phones"
+                ]
+              }
+            }
           ],
           "source": {
             "path": "packages/excalidraw/components/HelpDialog.tsx",
@@ -488,7 +528,49 @@
           "builtWith": null,
           "notes": null,
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "glassyui/glass-segmented-control",
+              "score": 0.577,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "One choice among a row of options, with the chosen one highlighted",
+                  "Native-feeling radio behaviour: one option checked at a time"
+                ],
+                "missing": [
+                  "A number key per tool, with the key shown on the icon",
+                  "Icon-only items with a title tooltip",
+                  "A divider and the lock and extra-tools buttons beside the tools"
+                ],
+                "differs": [
+                  "Built on Radix RadioGroup: a named radiogroup where arrows move focus and select; Excalidraw's radios sit in a plain div",
+                  "Arrow keys keep focus in the group; in Excalidraw focus jumps to the shape-properties panel",
+                  "Two to six text options with a draggable glass indicator; Excalidraw has ten-plus icon tools"
+                ]
+              }
+            },
+            {
+              "id": "keyline-ui/segmented",
+              "score": 0.567,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "One choice among a row of options, with the chosen one highlighted",
+                  "Each option is a radio, so only one is checked"
+                ],
+                "missing": [
+                  "A number key per tool, with the key shown on the icon",
+                  "Icon-only items with a title tooltip",
+                  "A divider and the lock and extra-tools buttons beside the tools"
+                ],
+                "differs": [
+                  "Base UI RadioGroup: arrows move focus and select inside one Tab stop; Excalidraw's focus leaves the group",
+                  "Text cells with a stretching ink band; Excalidraw uses icons and a filled active tile"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/excalidraw/components/Actions.tsx",
             "line": 269,
