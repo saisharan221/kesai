@@ -241,44 +241,15 @@
           "a11y": {
             "role": "complementary",
             "keyboard": [
-              {
-                "check": "With focus on the Filter button, ⌘K opens the menu and moves focus to the search field",
-                "pass": true
-              },
-              {
-                "check": "Arrow Down moves the highlight to the next item",
-                "pass": true
-              },
-              {
-                "check": "Arrow Up moves the highlight back",
-                "pass": true
-              },
-              {
-                "check": "The highlighted item is exposed to screen readers as it moves",
-                "pass": false,
-                "note": "Focus stays in the input with no aria-activedescendant, role=option or aria-selected; the highlight is visual only"
-              },
-              {
-                "check": "Enter runs the highlighted item (See deleted Companies)",
-                "pass": true
-              },
-              {
-                "check": "Escape closes the menu",
-                "pass": true
-              },
-              {
-                "check": "Escape returns focus to the Filter button, where it was before ⌘K",
-                "pass": false,
-                "note": "Focus was on the Filter button before ⌘K; after Escape it went to the document body"
-              },
-              {
-                "check": "Tab reaches every control in the panel before moving on to the page",
-                "pass": true
-              },
-              {
-                "check": "Every Tab stop shows a visible focus indicator",
-                "pass": true
-              }
+              { "id": "open-focuses-input", "check": "With focus on the Filter button, ⌘K opens the menu and moves focus to the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next item", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted item is exposed to screen readers as it moves", "pass": false, "note": "Focus stays in the input with no aria-activedescendant, role=option or aria-selected; the highlight is visual only" },
+              { "id": "enter-runs", "check": "Enter runs the highlighted item (See deleted Companies)", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Filter button, where it was before ⌘K", "pass": false, "note": "Focus was on the Filter button before ⌘K; after Escape it went to the document body" },
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the panel before moving on to the page", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a visible focus indicator", "pass": true }
             ],
             "axe": {
               "violations": 0,
