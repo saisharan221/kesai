@@ -2,6 +2,9 @@
 // building one screen, kept around ~1.5k tokens; everything else is one `section` away.
 
 import {
+  AGGRESSIVENESS_GUIDE,
+  AGGRESSIVENESS_LEVELS,
+  type Aggressiveness,
   CALIBRATION,
   CONTEXT_RULES,
   DIALS,
@@ -38,6 +41,8 @@ export interface PlaybookArgs {
   auditUrl: string;
   /** The user's style direction ("soft, very rounded, calm"), when they gave one. */
   direction?: string;
+  /** How aggressively to refactor/de-slop the UI (`subtle` | `bold` [default] | `overhaul`). */
+  aggressiveness?: Aggressiveness;
 }
 
 const tellLine = (t: Tell) =>
@@ -142,6 +147,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
 
   const full = section === "full";
   const direction = args.direction?.replace(/\s+/g, " ").trim().slice(0, 120);
+  const aggressiveness: Aggressiveness = args.aggressiveness ?? "bold";
   const relevant = args.pattern
     ? PATTERN_GUIDES[args.pattern].avoid
         .map((id) => TELLS.find((t) => t.id === id))
@@ -151,6 +157,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
   return [
     head,
     "Follow every step in order; don't skip references, states or the check. Steps 1–3 come before any UI code.",
+    aggressivenessBlock(aggressiveness),
     direction ? directionBlock(direction) : null,
     block(
       "Principles",
@@ -185,6 +192,20 @@ export function renderPlaybook(args: PlaybookArgs): string {
     .filter(Boolean)
     .join("\n\n");
 }
+
+/** Refactor aggressiveness rules (`subtle` | `bold` | `overhaul`). */
+const aggressivenessBlock = (level: Aggressiveness) => {
+  const g = AGGRESSIVENESS_GUIDE[level];
+  const others = AGGRESSIVENESS_LEVELS.filter((l) => l !== level)
+    .map((l) => `\`${l}\``)
+    .join(", ");
+  return [
+    `## Refactor aggressiveness: ${g.label}`,
+    g.structuralBar,
+    ...g.rules.map((r) => `- ${r}`),
+    `Other levels via \`aggressiveness\`: ${others}.`,
+  ].join("\n");
+};
 
 /** The user's direction decides the style; references and the rules still apply. */
 const directionBlock = (d: string) =>

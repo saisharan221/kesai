@@ -8,6 +8,7 @@ import { cors } from "hono/cors";
 import {
   anonymousDistinctId,
   captureEdgeEvent,
+  captureFeedbackEvent,
   createPostHogClient,
   flushAndCloseAnalytics,
   instrumentMcpServer,
@@ -38,6 +39,7 @@ import {
   posthogConfig,
   siteConfig,
 } from "./env.ts";
+import { createDbFeedback, type FeedbackProvider } from "./feedback.ts";
 import {
   createMcpServer,
   PROMPT_NAMES,
@@ -52,6 +54,8 @@ export interface AppOptions {
   catalog?: (env: Env) => CatalogProvider;
   /** Site teardown factory (defaults to Postgres, like the catalog). */
   sites?: (env: Env) => SitesProvider;
+  /** Feedback sink factory (defaults to Postgres `app.mcp_feedback`). */
+  feedback?: (env: Env) => FeedbackProvider;
   /** `fetch` used for source bundles on the preview origin (tests). */
   fetch?: typeof fetch;
   /** `fetch` used for Clerk JWKS / OAuth verification calls (tests). */
@@ -156,6 +160,7 @@ function scheduleBackground(
 export function createApp(options: AppOptions = {}) {
   const makeCatalog = options.catalog ?? createDbCatalog;
   const makeSites = options.sites ?? createDbSites;
+  const makeFeedback = options.feedback ?? createDbFeedback;
   const makeAgentTokenLookup = options.agentTokenLookup ?? createDbAgentTokenLookup;
   const analyticsFetch = options.analyticsFetch;
   const app = new Hono<{ Bindings: Env; Variables: { principal?: AuthenticatedPrincipal } }>();
@@ -493,19 +498,28 @@ export function createApp(options: AppOptions = {}) {
         );
       }
 
+      const principal = c.get("principal");
+      const meta = readRequestMeta((name) => c.req.header(name));
+      const ph = posthogConfig(c.env);
+      const posthog = ph ? createPostHogClient(ph, analyticsFetch) : null;
       const server = createMcpServer({
         catalog: makeCatalog(c.env),
         sites: makeSites(c.env),
+        feedback: makeFeedback(c.env),
+        principalId: principal?.userId,
+        clientId: principal?.clientId,
+        userAgent: meta.userAgent,
+        onFeedback: posthog
+          ? (entry) => captureFeedbackEvent(posthog, entry, principal, meta, c.env?.SERVER_BUILD)
+          : undefined,
         site: siteConfig(c.env),
         auditUrl: new URL(AUDIT_PATH, publicEndpoint(c.req.url)).toString(),
         fetch: options.fetch,
       });
-      const ph = posthogConfig(c.env);
-      const posthog = ph ? createPostHogClient(ph, analyticsFetch) : null;
       const analytics = posthog
         ? instrumentMcpServer(server, posthog, {
-            principal: c.get("principal"),
-            meta: readRequestMeta((name) => c.req.header(name)),
+            principal,
+            meta,
             serverBuild: c.env?.SERVER_BUILD,
           })
         : null;

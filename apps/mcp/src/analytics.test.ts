@@ -277,7 +277,7 @@ describe("Full @posthog/mcp integration", () => {
     );
     expect(errCallRes.status).toBe(200);
 
-    // 5. send_feedback virtual tool -> $mcp_feedback
+    // 5. first-class send_feedback tool -> persists + emits $mcp_feedback
     const feedbackRes = await send(
       {
         jsonrpc: "2.0",
@@ -286,8 +286,10 @@ describe("Full @posthog/mcp integration", () => {
         params: {
           name: "send_feedback",
           arguments: {
-            feedback_type: "missing_capability",
+            feedbackType: "missing_capability",
             summary: "Need a tool to compare CSS-only animation libraries",
+            toolName: "compare_components",
+            frictionPoints: ["missing animation category"],
           },
         },
       },
@@ -326,7 +328,7 @@ describe("Full @posthog/mcp integration", () => {
     });
 
     const toolCalls = recorder.events.filter((e) => e.event === PostHogMCPAnalyticsEvent.ToolCall);
-    expect(toolCalls).toHaveLength(2);
+    expect(toolCalls).toHaveLength(3);
     expect(toolCalls[0]?.properties).toMatchObject({
       $mcp_source: "posthog_mcp_analytics",
       $mcp_tool_name: "compare_components",

@@ -123,8 +123,19 @@ describe("design tools on MCP", () => {
       version: PLAYBOOK_VERSION,
       pattern: "dashboard",
       mode: "platform",
+      aggressiveness: "bold",
       auditVersion: AUDIT_VERSION,
     });
+    // Clients like Claude Code prefer structuredContent over content[0].text; playbook must be in both.
+    expect(r.structuredContent.playbook).toBe(text);
+    expect(r.structuredContent.playbook).toContain("## Workflow");
+    const overhaul = await call("get_design_playbook", {
+      pattern: "dashboard",
+      aggressiveness: "overhaul",
+    });
+    expect(overhaul.structuredContent.aggressiveness).toBe("overhaul");
+    expect(overhaul.content[0]?.text).toContain("## Refactor aggressiveness: Overhaul");
+    expect(overhaul.structuredContent.playbook).toContain("## Refactor aggressiveness: Overhaul");
     const audit = await call("get_design_playbook", { section: "audit" });
     expect(audit.content[0]?.text).toContain(AUDIT_SCRIPT.slice(0, 40));
   });

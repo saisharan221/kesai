@@ -119,8 +119,9 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "- `get_shortlist`: Load a user-shared Kesai shortlist by share code.",
     "- `get_site`: List real product UI teardowns on `/sites` (omit `slug`) or inspect one site's screens, outlined parts, evidence links, and closest installable components.",
     "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu).",
-    "- `get_design_playbook`: The anti-slop UI workflow (brief → real references → committed specs → real components → states → check). Call it before building or changing UI.",
+    "- `get_design_playbook`: The anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`). Call before building or redesigning UI.",
     "- `check_design`: Score a rendered page (audit script JSON from your browser) for AI-slop tells, task priority, accessibility basics and drift from your specs.",
+    "- `send_feedback`: Report bottlenecks, missing capabilities, weak UI refactoring results, or tool friction directly to the Kesai team.",
     "",
     "## Workflow",
     "",
@@ -398,12 +399,22 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
           "Find open-source UI components matching a real product UI reference or component type across teardowns.",
       },
       {
+        name: "find_references",
+        description:
+          "Find curated real-product reference screens by pattern, mode, theme and density, with measured specs.",
+      },
+      {
         name: "get_design_playbook",
-        description: "Anti-slop UI workflow: references, specs, components, states, checks.",
+        description:
+          "Anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states and checks.",
       },
       {
         name: "check_design",
         description: "Score a rendered page for AI-slop tells, task priority and spec drift.",
+      },
+      {
+        name: "send_feedback",
+        description: "Report bottlenecks, missing capabilities, or weak UI outputs to Kesai.",
       },
     ],
     resources: [
@@ -667,8 +678,10 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
           `MCP clients with browser OAuth support (Claude Code, Cursor, VS Code, Codex) automatically discover \`${mcpOrigin}/.well-known/oauth-protected-resource\`, open Clerk sign-in/sign-up with PKCE (\`S256\`), and attach the resulting Bearer token:`,
           "",
           "```bash",
-          `claude mcp add --transport http kesai ${site.mcpUrl}`,
+          `claude mcp add --transport http -s user kesai ${site.mcpUrl}`,
           "```",
+          "",
+          "Restart Claude Code after adding the server so newly registered tools appear in your session.",
           "",
         ]
       : []),
@@ -798,7 +811,7 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
     `claude mcp add --transport http kesai ${site.mcpUrl}`,
     "```",
     "",
-    "Tools: `compare_components`, `search_components`, `get_component_source`, `list_libraries`, `get_library`, `get_shortlist`, `get_site`, `find_components_like`, `get_design_playbook`, `check_design`.",
+    "Tools: `compare_components`, `search_components`, `get_component_source`, `list_libraries`, `get_library`, `get_shortlist`, `get_site`, `find_components_like`, `find_references`, `get_design_playbook`, `check_design`, `send_feedback`.",
     "",
     "## Agent Discovery",
     "",
