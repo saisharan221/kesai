@@ -539,6 +539,58 @@
             "render": "kit-filled-phone.webp"
           }
         ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-enter-escape",
+        "steps": [
+          {
+            "key": "⌘K",
+            "spoken": [
+              "combobox, Search, has popup listbox, expanded, active descendant Export View, autocomplete in list, 1 control"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, See deleted Companies, selected, not disabled"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Create Company, selected, not disabled"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": [
+              "option, See deleted Companies, selected, not disabled"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "Enter",
+            "spoken": [
+              "button, Command Menu, Command menu (⌘K), not expanded, key shortcuts Meta+K"
+            ]
+          },
+          {
+            "key": "⌘K",
+            "spoken": [
+              "combobox, Search, has popup listbox, expanded, active descendant Export View, autocomplete in list, 1 control"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Command Menu, Command menu (⌘K), not expanded, key shortcuts Meta+K"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-06T22:06:07.590Z"
       }
     },
     {
@@ -813,6 +865,45 @@
             "colour": 0.999
           }
         ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-enter-escape",
+        "steps": [
+          {
+            "key": "⌘K",
+            "spoken": [
+              "textbox, Search, placeholder Type anything..."
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": []
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "⌘K",
+            "spoken": [
+              "textbox, Search, placeholder Type anything..."
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-06T21:07:20.892Z"
       }
     }
   ]

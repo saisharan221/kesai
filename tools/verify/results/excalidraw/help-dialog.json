@@ -299,6 +299,46 @@
             "render": "kit-hover-dark.webp"
           }
         ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-scroll-close",
+        "steps": [
+          {
+            "key": "?",
+            "spoken": [
+              "dialog, Help, modal",
+              "link, Documentation"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Read our blog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Found an issue? Submit"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "link, Read our blog"
+            ]
+          },
+          {
+            "key": "PageDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-06T22:06:15.284Z"
       }
     },
     {
@@ -352,6 +392,46 @@
             "pass": true
           }
         ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-scroll-close",
+        "steps": [
+          {
+            "key": "?",
+            "spoken": [
+              "dialog, modal",
+              "link, Read our blog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Found an issue? Submit"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, YouTube"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "link, Found an issue? Submit"
+            ]
+          },
+          {
+            "key": "PageDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-06T21:31:11.002Z"
       }
     }
   ]

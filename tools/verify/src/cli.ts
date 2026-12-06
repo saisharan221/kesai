@@ -15,9 +15,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { loadPart, parseTarget } from "./data.ts";
-import { formatRun, summaryLine } from "./format.ts";
+import { formatRun, formatTranscript, summaryLine } from "./format.ts";
 import { recordedOriginal, resultsPath, verificationFile, writeResults } from "./results.ts";
 import { type Run, run } from "./run.ts";
+import { addTranscript, recordTranscript, withRecordedTranscript } from "./screenreader.ts";
 import { KIT_ADAPTER } from "./suite.ts";
 
 const USAGE = `Usage: kesai-verify <site>/<part> --url <page with the kit>
@@ -26,6 +27,9 @@ Options
   --url <url>           The page in your app that renders the part (required)
   --out <file>          Where to write the JSON (default ./kesai-verify/<site>/<part>.json)
   --no-visual           Behaviour only
+  --no-screen-reader    Skip the screen-reader transcript of the part's keyboard flow
+  --screen-reader-only  Record only the transcript and add it to the stored results, leaving
+                        their checks, scores and renders as they are (repo only)
   --renders <dir>       Save each state's render (kit-<state>-<variant>.webp)
   --storage-state <f>   Playwright storage state, for a page behind a login
   --write-results       Also write tools/verify/results/<site>/<part>.json and the renders
@@ -39,6 +43,8 @@ async function main(): Promise<number> {
       url: { type: "string" },
       out: { type: "string" },
       "no-visual": { type: "boolean", default: false },
+      "no-screen-reader": { type: "boolean", default: false },
+      "screen-reader-only": { type: "boolean", default: false },
       renders: { type: "string" },
       "storage-state": { type: "string" },
       "write-results": { type: "boolean", default: false },
@@ -59,14 +65,38 @@ async function main(): Promise<number> {
       ? path.join(path.dirname(resultsPath(part)), slug)
       : undefined;
 
+  const context = values["storage-state"] ? { storageState: values["storage-state"] } : undefined;
+
+  if (values["screen-reader-only"]) {
+    const transcript = await recordTranscript(part, {
+      url,
+      adapter: KIT_ADAPTER,
+      ...(context ? { context } : {}),
+    });
+    if (!transcript) throw new Error(`${site}/${slug} has no keyboard flow to record`);
+    const added = addTranscript(part, transcript);
+    if (!added) throw new Error(`No stored kit run for ${site}/${slug}; run --write-results first`);
+    console.log(formatTranscript(part, { ...added.kit, url }));
+    console.log(`\nadded to ${added.file}`);
+    return 0;
+  }
+
   const kit = await run(part, {
     url,
     adapter: KIT_ADAPTER,
     against: "kit",
     visual: !values["no-visual"],
     ...(renders ? { rendersDir: renders } : {}),
-    ...(values["storage-state"] ? { context: { storageState: values["storage-state"] } } : {}),
+    ...(context ? { context } : {}),
   });
+  if (!values["no-screen-reader"]) {
+    const transcript = await recordTranscript(part, {
+      url,
+      adapter: KIT_ADAPTER,
+      ...(context ? { context } : {}),
+    });
+    if (transcript) kit.screenReader = transcript;
+  }
 
   // The original's run on the same checks: live from a repo results file when there is one,
   // otherwise what the capture recorded.
@@ -76,6 +106,8 @@ async function main(): Promise<number> {
     const prev = JSON.parse(fs.readFileSync(stored, "utf8")) as { runs?: Run[] };
     original = prev.runs?.find((r) => r.against === "original") ?? original;
   }
+  // The capture's transcript of the original, beside the kit's.
+  original = withRecordedTranscript(part, original);
 
   const file = kit.visual
     ? verificationFile(kit, original)

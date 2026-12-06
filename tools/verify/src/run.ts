@@ -38,6 +38,8 @@ export interface Run {
   checkedAt: string;
   behaviour: { passed: number; total: number; checks: CheckResult[] };
   visual?: { score: number; perState: StateScore[] };
+  /** What a virtual screen reader said after each key of the part's flow (screenreader.ts). */
+  screenReader?: import("./screenreader.ts").Transcript;
 }
 
 const PHONE = { width: 390, height: 844 };
