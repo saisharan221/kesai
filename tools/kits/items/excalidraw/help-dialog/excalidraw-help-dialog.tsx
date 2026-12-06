@@ -289,6 +289,7 @@ export const HelpButton = (props: { onClick?(): void }) => (
     title="Help — ?"
     aria-label="Help"
     data-kesai-trigger=""
+    data-kesai-open-key="Shift+?"
   >
     {HelpIcon}
   </button>
