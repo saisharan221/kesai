@@ -494,6 +494,8 @@ const PARTS: FixturePart[] = [
         "A typed date field that opens a month grid under it. Monday-first weeks, today outlined, the chosen day filled in the accent, and Clear in the footer. 32px field, 4px radius.",
       matches: [COSS, INTENT, BALLMAC],
       teardown: {
+        kit: null,
+        verification: null,
         source: {
           path: DATE_PATH,
           line: 287,
@@ -628,6 +630,8 @@ const PARTS: FixturePart[] = [
         "Picks one company for a record. Search sits in the menu, each result has a colour square, the current one is ticked, and an empty search offers Add new.",
       matches: [DICE, HEXTA],
       teardown: {
+        kit: null,
+        verification: null,
         source: {
           path: RELATION_PATH,
           line: 41,
@@ -726,6 +730,8 @@ const PARTS: FixturePart[] = [
         "Opportunities grouped by stage. Each column is a value of the record's Stage field with its own tint and count; cards show the record's key fields and drag between columns.",
       matches: [],
       teardown: {
+        kit: null,
+        verification: null,
         source: { path: BOARD_PATH, line: 64, component: "RecordBoard", url: blob(BOARD_PATH, 64) },
         states: states(
           [
@@ -841,6 +847,7 @@ function galleryPart(p: PartView): GalleryPart {
           }
         : null,
       graded: p.teardown?.grades.length ?? 0,
+      kit: null,
     },
   };
 }

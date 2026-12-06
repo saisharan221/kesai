@@ -11,6 +11,8 @@
 // - Matches resolve against the database catalogue when one is configured (DATABASE_URL), as in
 //   production; only without a database do they fall back to LOCAL_PREVIEWS, a small copy of
 //   live catalogue entries.
+// - Parts with no kit yet get KIT_FIXTURES (placeholder kit and verification, until D and E land).
+import { KIT_FIXTURES } from "./sites.kits.fixture.ts";
 import { LOCAL_PREVIEWS } from "./sites.local-previews.ts";
 import {
   type AssetUrl,
@@ -90,7 +92,10 @@ async function load() {
         const row = s as ScreenRow;
         return { ...row, capturedAt: date(row.capturedAt) };
       }),
-      parts: ((raw?.parts ?? []) as PartRow[]).filter((p) => SHOWN.has(p.status)),
+      // Kits and verification come from D and E; until a row carries them, use the fixture.
+      parts: ((raw?.parts ?? []) as PartRow[])
+        .filter((p) => SHOWN.has(p.status))
+        .map((p) => (p.kit || !KIT_FIXTURES[p.id] ? p : { ...p, ...KIT_FIXTURES[p.id] })),
     };
     const asset: AssetUrl = (key) => (key ? (urls.get(key) ?? "") : "");
     const ids = [...new Set(bundle.parts.flatMap((p) => (p.matches ?? []).map((m) => m.id)))];

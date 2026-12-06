@@ -11,10 +11,12 @@ import {
   type MatchGrade,
   type NoMatch,
   type PartA11y,
+  type PartKit,
   type PartMatch,
   type PartReview,
   type PartSource,
   type PartState,
+  type PartVerification,
   type PublishedPartState,
   type ScreenVariant,
   type SiteSeed,
@@ -26,9 +28,11 @@ export type {
   MatchDiff,
   MatchGrade,
   PartA11y,
+  PartKit,
   PartReview,
   PartSource,
   PartState,
+  PartVerification,
   SiteVersion,
 };
 
@@ -103,6 +107,8 @@ export interface GradedMatch {
 
 export interface TeardownPart {
   source: PartSource;
+  kit: PartKit | null;
+  verification: PartVerification | null;
   states: StateView[];
   a11y: PartA11y | null;
   /** Grades for `PartView.matches`, by preview id, in the order the matches are ranked. */
@@ -128,6 +134,8 @@ export interface TeardownSummary {
   keyboard: { pass: number; total: number } | null;
   /** Live matches with a reviewer's grade. */
   graded: number;
+  /** The kit, when there is one: what it is and its licence. */
+  kit: Pick<PartKit, "kind" | "licence"> | null;
 }
 
 /** A product's teardown counts, summed over its parts. */

@@ -36,6 +36,7 @@ import { LOCAL_ON, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
   gradesOf,
+  type PartKit,
   shownGrade,
   stateViews,
   type TeardownPart,
@@ -330,6 +331,8 @@ function teardownOf(
   const review = part.review as PartReview | string | null;
   return {
     source: part.source,
+    kit: part.kit ?? null,
+    verification: part.verification ?? null,
     states: stateViews(part.states ?? [], asset, cropOf(part.crop, asset)),
     a11y: part.a11y ?? null,
     grades: gradesOf(liveMatches(part.matches ?? [], live)),
@@ -337,6 +340,11 @@ function teardownOf(
     review: typeof review === "string" ? { note: review } : review,
     gate: part.gate ?? null,
   };
+}
+
+function kitOf(part: PartRow): Pick<PartKit, "kind" | "licence"> | null {
+  const kit = part.kit;
+  return kit ? { kind: kit.kind, licence: kit.licence } : null;
 }
 
 function summaryOf(
@@ -359,6 +367,7 @@ function summaryOf(
       ? { pass: checks.filter((c) => c.pass).length, total: checks.length }
       : null,
     graded: kept.filter((m) => m.grade && m.diff).length,
+    kit: kitOf(part),
   };
 }
 

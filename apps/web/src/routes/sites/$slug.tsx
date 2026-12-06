@@ -4,7 +4,6 @@ import { createFileRoute, Link, notFound, type SearchSchemaInput } from "@tansta
 import { type ReactNode, useCallback } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import {
-  Behaviour,
   Claim,
   MatchSection,
   matchHeading,
@@ -13,6 +12,7 @@ import {
 } from "../../components/sites/Inspector.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
 import { StateStage } from "../../components/sites/StateStage.tsx";
+import { CheckIt, GetIt } from "../../components/sites/Steps.tsx";
 import { useRovingRow } from "../../components/sites/useRovingRow.ts";
 import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
@@ -297,20 +297,20 @@ function SitePageView() {
         <p className="mt-16 text-ui text-fg-muted">No reviewed parts yet.</p>
       ) : (
         <div className="mt-16 flex flex-col gap-16">
-          <Section id="part" title="Part">
-            <div className="flex flex-col gap-6">
-              <PartTabs parts={parts} selected={selected} onSelect={select} />
-              <PartIntro
-                key={selected.key}
-                siteSlug={s.slug}
-                siteName={s.name}
-                siteUrl={s.url}
-                site={s.teardown}
-                part={selected}
-              />
-            </div>
-          </Section>
-          <Section id="states" title="States">
+          {/* The part's name and one line, then its story in four steps: see it, how it's
+              built, get it, check it. A part without a kit keeps its closest match instead. */}
+          <div className="flex flex-col gap-6">
+            <PartTabs parts={parts} selected={selected} onSelect={select} />
+            <PartIntro
+              key={selected.key}
+              siteSlug={s.slug}
+              siteName={s.name}
+              siteUrl={s.url}
+              site={s.teardown}
+              part={selected}
+            />
+          </div>
+          <Section id="see-it" title="See it">
             <StateStage
               key={selected.key}
               siteName={s.name}
@@ -320,17 +320,23 @@ function SitePageView() {
               onSelectPart={select}
             />
           </Section>
-          <Section id="source" title="Source">
+          <Section id="how-its-built" title="How it's built">
             <SourceRows site={s.teardown} part={selected} screen={screen} />
           </Section>
-          {selected.teardown?.a11y && (
-            <Section id="behaviour" title="Behaviour">
-              <Behaviour a11y={selected.teardown.a11y} />
+          {selected.teardown?.kit ? (
+            <Section id="get-it" title="Get it">
+              <GetIt key={selected.key} siteName={s.name} site={s.teardown} part={selected} />
+            </Section>
+          ) : (
+            <Section id="match" title={matchHeading(selected)}>
+              <MatchSection key={selected.key} siteName={s.name} part={selected} />
             </Section>
           )}
-          <Section id="match" title={matchHeading(selected)}>
-            <MatchSection key={selected.key} siteName={s.name} part={selected} />
-          </Section>
+          {selected.teardown?.kit && selected.teardown.verification && (
+            <Section id="check-it" title="Check it">
+              <CheckIt part={selected} />
+            </Section>
+          )}
         </div>
       )}
     </div>
