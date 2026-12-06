@@ -23,6 +23,8 @@
     }
   ],
   "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <HelpDialog onClose> when open; <HelpButton onClick> and useHelpDialogShortcut(toggle) give the button and the ? key.",
+  "theme": "Excalidraw's own colours as --excalidraw-* CSS variables (light, and .dark) merged into your stylesheet; the host's shadcn tokens are not used.",
   "sourceFiles": [
     "packages/excalidraw/components/HelpDialog.tsx",
     "packages/excalidraw/components/HelpDialog.scss",
