@@ -1,0 +1,144 @@
+// Dev only: /sites from a local bundle when there's no database. The bundle is what Session A's
+// `bun run build-sites` writes to tools/sites/dist (rows.json and content-hashed images), read
+// through the same row → view mapping the database path uses, so the page shows real captures
+// exactly as they would publish. Vite resolves the lazy globs below at dev time; in a production
+// build `import.meta.env.DEV` is false, the branches fold to `{}` and nothing here ships.
+//
+// Two differences from production, both visible on the page:
+// - Draft parts are shown (production serves approved parts only). Their stored gate fails until
+//   a reviewer signs them off, so the page says "in review" and /sites lists them under
+//   "Earlier captures".
+// - Matches resolve against LOCAL_PREVIEWS (a copy of the live catalog entries), not the database.
+import { LOCAL_PREVIEWS } from "./sites.local-previews.ts";
+import {
+  type AssetUrl,
+  type GalleryPartRow,
+  galleryOf,
+  galleryPartsOf,
+  type MatchEntry,
+  type PartRow,
+  type ScreenRow,
+  type SitePage,
+  type SiteRow,
+  type SitesGallery,
+  sitePageOf,
+} from "./sites.server.ts";
+
+export const LOCAL_ON: boolean = Boolean(import.meta.env?.DEV);
+
+interface Bundle {
+  sites: SiteRow[];
+  screens: ScreenRow[];
+  parts: PartRow[];
+}
+
+const ROWS: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
+  ? import.meta.glob("../../../../tools/sites/dist/rows.json", { import: "default" })
+  : {};
+const IMAGES: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
+  ? import.meta.glob("../../../../tools/sites/dist/sites/**/*.{webp,png}", {
+      query: "?url",
+      import: "default",
+    })
+  : {};
+/** The reviewed site JSON, for what the rows don't carry yet (a self-hosted screen's route). */
+const CONTENT: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
+  ? import.meta.glob("../../../../tools/sites/content/*/site.json", { import: "default" })
+  : {};
+
+const DIST = "../../../../tools/sites/dist/";
+const SHOWN = new Set(["approved", "draft"]);
+const BY_ID: ReadonlyMap<string, MatchEntry> = new Map(LOCAL_PREVIEWS.map((e) => [e.id, e]));
+
+let loaded: Promise<{ bundle: Bundle; asset: AssetUrl; routes: Map<string, string> }> | null = null;
+
+async function load() {
+  loaded ??= (async () => {
+    const read = Object.values(ROWS)[0];
+    const raw = (read ? await read() : null) as Record<string, unknown[]> | null;
+    const urls = new Map<string, string>();
+    await Promise.all(
+      Object.entries(IMAGES).map(async ([file, url]) => {
+        urls.set(file.slice(DIST.length), String(await url()));
+      }),
+    );
+    const routes = new Map<string, string>();
+    for (const read of Object.values(CONTENT)) {
+      const site = (await read()) as {
+        slug: string;
+        screens?: { slug: string; route?: string }[];
+      };
+      for (const s of site.screens ?? []) {
+        if (s.route) routes.set(`${site.slug}/${s.slug}`, s.route);
+      }
+    }
+    const date = (v: unknown) => new Date(typeof v === "string" ? v : 0);
+    const bundle: Bundle = {
+      sites: (raw?.sites ?? []).map((s) => {
+        const row = s as SiteRow;
+        return { ...row, updatedAt: date(row.updatedAt) };
+      }),
+      screens: (raw?.screens ?? []).map((s) => {
+        const row = s as ScreenRow;
+        return { ...row, capturedAt: date(row.capturedAt) };
+      }),
+      parts: ((raw?.parts ?? []) as PartRow[]).filter((p) => SHOWN.has(p.status)),
+    };
+    const asset: AssetUrl = (key) => (key ? (urls.get(key) ?? "") : "");
+    return { bundle, asset, routes };
+  })();
+  return loaded;
+}
+
+function partRows(bundle: Bundle, slug?: string): { part: PartRow; screen: ScreenRow }[] {
+  const screens = new Map(bundle.screens.map((s) => [s.id, s]));
+  return bundle.parts.flatMap((part) => {
+    const screen = screens.get(part.screenId);
+    return screen && (!slug || part.siteSlug === slug) ? [{ part, screen }] : [];
+  });
+}
+
+export async function localGallery(): Promise<SitesGallery> {
+  const { bundle, asset } = await load();
+  const live = bundle.sites.filter((s) => !s.archived);
+  const bySlug = new Map(live.map((s) => [s.slug, s]));
+  const rows: GalleryPartRow[] = partRows(bundle).flatMap(({ part, screen }) => {
+    const site = bySlug.get(part.siteSlug);
+    return site
+      ? [
+          {
+            part,
+            screen: screen.slug,
+            siteName: site.name,
+            siteLogo: site.logo,
+            captureMethod: site.captureMethod,
+            licence: site.licence,
+            repo: site.repo,
+            version: site.version,
+            seed: site.seed,
+            gate: site.gate,
+          },
+        ]
+      : [];
+  });
+  const counts = new Map<string, number>();
+  for (const { part } of rows) {
+    counts.set(part.siteSlug, (counts.get(part.siteSlug) ?? 0) + (part.states?.length ?? 0));
+  }
+  return galleryOf(live, galleryPartsOf(rows, BY_ID, asset), bundle.screens, counts, asset);
+}
+
+export async function localSitePage(slug: string): Promise<SitePage | null> {
+  const { bundle, asset, routes } = await load();
+  const site = bundle.sites.find((s) => s.slug === slug && !s.archived);
+  if (!site) return null;
+  const screens = bundle.screens
+    .filter((s) => s.siteSlug === slug)
+    .sort((a, b) => a.position - b.position)
+    .map((s) => ({ ...s, route: routes.get(`${slug}/${s.slug}`) ?? null }));
+  const parts = partRows(bundle, slug)
+    .sort((a, b) => a.screen.position - b.screen.position || a.part.position - b.part.position)
+    .map(({ part, screen }) => ({ part, screen: screen.slug }));
+  const more = (await localGallery()).sites.filter((s) => s.slug !== slug);
+  return sitePageOf(site, screens, parts, BY_ID, more, asset);
+}

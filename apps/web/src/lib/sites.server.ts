@@ -32,7 +32,7 @@ import {
 } from "@cc/db";
 import { openThumbPath, previewAsset, toEntry } from "./catalog.server.ts";
 import { isDbConfigured, withDb } from "./db.server.ts";
-import { FIXTURES_ON, fixtureGallery, fixtureSeenIn, fixtureSitePage } from "./sites.fixture.ts";
+import { LOCAL_ON, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
   gradesOf,
@@ -147,7 +147,10 @@ export interface ScreenView {
   phoneWidth: number | null;
   phoneHeight: number | null;
   capturedAt: string;
+  /** Public sites: the page. Self-hosted: the repo tree at the captured commit. */
   sourceUrl: string;
+  /** Self-hosted only: the app route captured (`/objects/companies`). */
+  route: string | null;
   patterns: string[];
   mode: string | null;
   density: string | null;
@@ -210,7 +213,28 @@ async function safe<T>(label: string, fallback: T, fn: (db: Database) => Promise
   }
 }
 
-function claimOf(p: typeof siteParts.$inferSelect): BuiltWithClaim | null {
+/** Resolves a stored image key to an absolute URL ("" when it can't be served). */
+export type AssetUrl = (key: string | null | undefined) => string;
+
+export type SiteRow = typeof sites.$inferSelect;
+export type ScreenRow = typeof siteScreens.$inferSelect;
+export type PartRow = typeof siteParts.$inferSelect;
+
+/** An approved part with the screen and site facts the gallery shows next to it. */
+export interface GalleryPartRow {
+  part: PartRow;
+  screen: string;
+  siteName: string;
+  siteLogo: SiteRow["logo"];
+  captureMethod: string;
+  licence: string | null;
+  repo: string | null;
+  version: SiteRow["version"];
+  seed: SiteRow["seed"];
+  gate: SiteRow["gate"];
+}
+
+function claimOf(p: PartRow): BuiltWithClaim | null {
   if (!p.builtWith || !p.builtWithName) return null;
   return {
     name: p.builtWithName,
@@ -220,18 +244,18 @@ function claimOf(p: typeof siteParts.$inferSelect): BuiltWithClaim | null {
   };
 }
 
-function logoOf(logo: SiteLogo | null | undefined): LogoView | null {
-  const url = logo ? previewAsset(logo.key) : "";
+function logoOf(logo: SiteLogo | null | undefined, asset: AssetUrl): LogoView | null {
+  const url = logo ? asset(logo.key) : "";
   return logo && url ? { url, tone: logo.tone } : null;
 }
 
-function cropOf(crop: PartCrop | null | undefined): CropView | null {
+function cropOf(crop: PartCrop | null | undefined, asset: AssetUrl): CropView | null {
   if (!crop) return null;
-  const light = previewAsset(crop.light);
+  const light = asset(crop.light);
   if (!light) return null;
   return {
     light,
-    dark: previewAsset(crop.dark) || null,
+    dark: asset(crop.dark) || null,
     width: crop.width,
     height: crop.height,
     tone: crop.tone,
@@ -265,16 +289,22 @@ async function entries(db: Database, ids: readonly string[]): Promise<Map<string
   );
 }
 
+/** Every match id the rows mention, to load their previews in one query. */
+export function matchIds(parts: readonly PartRow[]): string[] {
+  return [...new Set(parts.flatMap((p) => (p.matches ?? []).map((m) => m.id)))];
+}
+
 /** A part's teardown, when it was traced to source; matches keep the live (graded-first) order. */
 function teardownOf(
-  part: typeof siteParts.$inferSelect,
+  part: PartRow,
   live: (id: string) => boolean,
+  asset: AssetUrl,
 ): TeardownPart | null {
   if (!part.source) return null;
   const review = part.review as PartReview | string | null;
   return {
     source: part.source,
-    states: stateViews(part.states ?? [], previewAsset, cropOf(part.crop)),
+    states: stateViews(part.states ?? [], asset, cropOf(part.crop, asset)),
     a11y: part.a11y ?? null,
     grades: gradesOf(liveMatches(part.matches ?? [], live)),
     noMatch: part.noMatch ?? null,
@@ -284,7 +314,7 @@ function teardownOf(
 }
 
 function summaryOf(
-  part: typeof siteParts.$inferSelect,
+  part: PartRow,
   site: TeardownSite | null,
   live: (id: string) => boolean,
 ): TeardownSummary | null {
@@ -305,6 +335,34 @@ function bestMatch(
 ): MatchEntry | null {
   const [top] = liveMatches(matches ?? [], (id) => byId.has(id), 1);
   return top ? (byId.get(top.id) ?? null) : null;
+}
+
+/** Gallery parts (with crops) from their rows, each with its best match. */
+export function galleryPartsOf(
+  rows: readonly GalleryPartRow[],
+  byId: ReadonlyMap<string, MatchEntry>,
+  asset: AssetUrl,
+): GalleryPart[] {
+  const live = (id: string) => byId.has(id);
+  return rows.flatMap(({ part, screen, siteName, siteLogo, ...site }) => {
+    const crop = cropOf(part.crop, asset);
+    if (!crop) return [];
+    return [
+      {
+        site: part.siteSlug,
+        siteName,
+        siteLogo: logoOf(siteLogo, asset),
+        key: `${screen}/${part.slug}`,
+        label: part.label,
+        type: part.componentType,
+        typeLabel: typeLabel(part.componentType),
+        crop,
+        match: bestMatch(part.matches, byId),
+        builtWith: claimOf(part),
+        teardown: summaryOf(part, teardownSite(site), live),
+      },
+    ];
+  });
 }
 
 /** Approved parts (with crops) of live sites, optionally of one type, each with its best match. */
@@ -334,29 +392,50 @@ async function galleryParts(db: Database, type?: string, limit = 200): Promise<G
     )
     .orderBy(asc(sites.position), asc(siteScreens.position), asc(siteParts.position))
     .limit(limit);
-  const byId = await entries(db, [
-    ...new Set(rows.flatMap((r) => (r.part.matches ?? []).map((m) => m.id))),
-  ]);
-  const live = (id: string) => byId.has(id);
-  return rows.flatMap(({ part, screen, siteName, siteLogo, ...site }) => {
-    const crop = cropOf(part.crop);
-    if (!crop) return [];
+  const byId = await entries(db, matchIds(rows.map((r) => r.part)));
+  return galleryPartsOf(rows, byId, previewAsset);
+}
+
+/** Site summaries for the index, from the site rows and their gallery parts. */
+export function galleryOf(
+  siteRows: readonly SiteRow[],
+  parts: GalleryPart[],
+  screenRows: readonly Pick<ScreenRow, "siteSlug" | "patterns" | "referenceStatus">[],
+  stateCounts: ReadonlyMap<string, number>,
+  asset: AssetUrl,
+): SitesGallery {
+  const patternsOf = (slug: string) => [
+    ...new Set(
+      screenRows
+        .filter((r) => r.siteSlug === slug && r.referenceStatus === "approved")
+        .flatMap((r) => r.patterns ?? []),
+    ),
+  ];
+  const summaries = siteRows.flatMap((s): SiteSummary[] => {
+    const own = parts.filter((p) => p.site === s.slug);
+    if (!own.length) return [];
+    const hero = own.find((p) => `${s.slug}/${p.key}` === s.hero) ?? own[0] ?? null;
+    const teardown = teardownSite(s);
     return [
       {
-        site: part.siteSlug,
-        siteName,
-        siteLogo: logoOf(siteLogo),
-        key: `${screen}/${part.slug}`,
-        label: part.label,
-        type: part.componentType,
-        typeLabel: typeLabel(part.componentType),
-        crop,
-        match: bestMatch(part.matches, byId),
-        builtWith: claimOf(part),
-        teardown: summaryOf(part, teardownSite(site), live),
+        slug: s.slug,
+        name: s.name,
+        url: s.url,
+        category: s.category,
+        categoryLabel: siteCategoryLabel(s.category),
+        summary: s.summary,
+        ossAlternativeTo: s.ossAlternativeTo,
+        partCount: own.length,
+        logo: logoOf(s.logo, asset),
+        hero,
+        patterns: patternsOf(s.slug),
+        teardown,
+        showcase: teardown ? own.filter((p) => p.teardown).slice(0, 6) : hero ? [hero] : [],
+        stateCount: stateCounts.get(s.slug) ?? 0,
       },
     ];
   });
+  return { sites: summaries, parts };
 }
 
 async function gallery(db: Database): Promise<SitesGallery> {
@@ -368,7 +447,11 @@ async function gallery(db: Database): Promise<SitesGallery> {
       .orderBy(asc(sites.position), asc(sites.name)),
     galleryParts(db),
     db
-      .select({ site: siteScreens.siteSlug, patterns: siteScreens.patterns })
+      .select({
+        siteSlug: siteScreens.siteSlug,
+        patterns: siteScreens.patterns,
+        referenceStatus: siteScreens.referenceStatus,
+      })
       .from(siteScreens)
       .where(eq(siteScreens.referenceStatus, "approved")),
     db
@@ -380,35 +463,8 @@ async function gallery(db: Database): Promise<SitesGallery> {
       .where(eq(siteParts.status, "approved"))
       .groupBy(siteParts.siteSlug),
   ]);
-  const stateCounts = new Map<string, number>();
-  for (const r of states) stateCounts.set(r.site, (stateCounts.get(r.site) ?? 0) + r.n);
-  const patternsOf = (slug: string) => [
-    ...new Set(refs.filter((r) => r.site === slug).flatMap((r) => r.patterns ?? [])),
-  ];
-  const summaries = siteRows.flatMap((s): SiteSummary[] => {
-    const own = parts.filter((p) => p.site === s.slug);
-    if (!own.length) return [];
-    const hero = own.find((p) => `${s.slug}/${p.key}` === s.hero) ?? own[0] ?? null;
-    return [
-      {
-        slug: s.slug,
-        name: s.name,
-        url: s.url,
-        category: s.category,
-        categoryLabel: siteCategoryLabel(s.category),
-        summary: s.summary,
-        ossAlternativeTo: s.ossAlternativeTo,
-        partCount: own.length,
-        logo: logoOf(s.logo),
-        hero,
-        patterns: patternsOf(s.slug),
-        teardown: teardownSite(s),
-        showcase: teardownSite(s) ? own.filter((p) => p.teardown).slice(0, 6) : hero ? [hero] : [],
-        stateCount: stateCounts.get(s.slug) ?? 0,
-      },
-    ];
-  });
-  return { sites: summaries, parts };
+  const stateCounts = new Map(states.map((r) => [r.site, r.n] as const));
+  return galleryOf(siteRows, parts, refs, stateCounts, previewAsset);
 }
 
 export async function listSites(): Promise<SitesGallery> {
@@ -417,17 +473,91 @@ export async function listSites(): Promise<SitesGallery> {
         safe("listSites", { sites: [], parts: [] }, (db) => gallery(db)),
       )
     : { sites: [], parts: [] };
-  return FIXTURES_ON ? fixtureGallery(live) : live;
+  if (!LOCAL_ON) return live;
+  // Dev: add the local bundle's sites the database doesn't have (or all of them, without one).
+  const local = await localGallery();
+  const have = new Set(live.sites.map((s) => s.slug));
+  return {
+    sites: [...live.sites, ...local.sites.filter((s) => !have.has(s.slug))],
+    parts: [...live.parts, ...local.parts.filter((p) => !have.has(p.site))],
+  };
 }
 
 export async function getSitePage(slug: string): Promise<SitePage | null> {
-  const page = await getLiveSitePage(slug);
-  if (!FIXTURES_ON) return page;
-  return page ?? fixtureSitePage(slug, (await listSites()).sites);
+  const page = isDbConfigured() ? await getLiveSitePage(slug) : null;
+  return page ?? (LOCAL_ON ? localSitePage(slug) : null);
+}
+
+/** One site's page from its rows: screens in order, parts with their matches and teardowns. */
+export function sitePageOf(
+  site: SiteRow,
+  screenRows: readonly (ScreenRow & { route?: string | null })[],
+  partRows: readonly { part: PartRow; screen: string }[],
+  byId: ReadonlyMap<string, MatchEntry>,
+  more: SiteSummary[],
+  asset: AssetUrl,
+): SitePage | null {
+  if (!screenRows.length) return null;
+  const live = (id: string) => byId.has(id);
+  const parts: PartView[] = partRows.map(({ part, screen }) => ({
+    key: `${screen}/${part.slug}`,
+    screen,
+    slug: part.slug,
+    label: part.label,
+    type: part.componentType,
+    typeLabel: typeLabel(part.componentType),
+    box: part.box,
+    boxPhone: part.boxPhone ?? null,
+    crop: cropOf(part.crop, asset),
+    builtWith: claimOf(part),
+    notes: part.notes,
+    matches: liveMatches(part.matches ?? [], live).flatMap((m) => {
+      const e = byId.get(m.id);
+      return e ? [e] : [];
+    }),
+    teardown: teardownOf(part, live, asset),
+  }));
+  return {
+    site: {
+      slug: site.slug,
+      name: site.name,
+      url: site.url,
+      category: site.category,
+      categoryLabel: siteCategoryLabel(site.category),
+      summary: site.summary,
+      ossAlternativeTo: site.ossAlternativeTo,
+      builtWith: site.builtWith ?? [],
+      captureMethod: site.captureMethod,
+      hero: site.hero,
+      logo: logoOf(site.logo, asset),
+      teardown: teardownSite(site),
+    },
+    screens: screenRows.map((s) => ({
+      slug: s.slug,
+      title: s.title,
+      imageLight: asset(s.imageLight),
+      imageDark: asset(s.imageDark) || null,
+      imagePhone: asset(s.imagePhone) || null,
+      thumb: asset(s.thumb),
+      width: s.width,
+      height: s.height,
+      phoneWidth: s.phoneWidth,
+      phoneHeight: s.phoneHeight,
+      capturedAt: s.capturedAt.toISOString(),
+      sourceUrl: s.sourceUrl,
+      route: s.route ?? null,
+      patterns: s.patterns ?? [],
+      mode: s.mode ?? null,
+      density: s.density ?? null,
+      why: s.referenceStatus === "approved" ? (s.why ?? []) : [],
+      specs: s.referenceStatus === "approved" ? (s.specs ?? null) : null,
+    })),
+    parts,
+    more,
+  };
 }
 
 function getLiveSitePage(slug: string): Promise<SitePage | null> {
-  if (!isDbConfigured()) return Promise.resolve(null);
   return sitePageCache.getOrLoad(slug, () =>
     safe("getSitePage", null, async (db) => {
       const [site] = await db
@@ -443,73 +573,15 @@ function getLiveSitePage(slug: string): Promise<SitePage | null> {
           .where(eq(siteScreens.siteSlug, slug))
           .orderBy(asc(siteScreens.position)),
         db
-          .select({ part: siteParts, screen: siteScreens.slug, screenPos: siteScreens.position })
+          .select({ part: siteParts, screen: siteScreens.slug })
           .from(siteParts)
           .innerJoin(siteScreens, eq(siteParts.screenId, siteScreens.id))
           .where(and(eq(siteParts.siteSlug, slug), eq(siteParts.status, "approved")))
           .orderBy(asc(siteScreens.position), asc(siteParts.position)),
       ]);
-      if (!screenRows.length) return null;
-      const byId = await entries(db, [
-        ...new Set(partRows.flatMap((r) => (r.part.matches ?? []).map((m) => m.id))),
-      ]);
-      const live = (id: string) => byId.has(id);
-      const parts: PartView[] = partRows.map(({ part, screen }) => ({
-        key: `${screen}/${part.slug}`,
-        screen,
-        slug: part.slug,
-        label: part.label,
-        type: part.componentType,
-        typeLabel: typeLabel(part.componentType),
-        box: part.box,
-        boxPhone: part.boxPhone ?? null,
-        crop: cropOf(part.crop),
-        builtWith: claimOf(part),
-        notes: part.notes,
-        matches: liveMatches(part.matches ?? [], live).flatMap((m) => {
-          const e = byId.get(m.id);
-          return e ? [e] : [];
-        }),
-        teardown: teardownOf(part, live),
-      }));
-      const others = (await gallery(db)).sites;
-      return {
-        site: {
-          slug: site.slug,
-          name: site.name,
-          url: site.url,
-          category: site.category,
-          categoryLabel: siteCategoryLabel(site.category),
-          summary: site.summary,
-          ossAlternativeTo: site.ossAlternativeTo,
-          builtWith: site.builtWith ?? [],
-          captureMethod: site.captureMethod,
-          hero: site.hero,
-          logo: logoOf(site.logo),
-          teardown: teardownSite(site),
-        },
-        screens: screenRows.map((s) => ({
-          slug: s.slug,
-          title: s.title,
-          imageLight: previewAsset(s.imageLight),
-          imageDark: previewAsset(s.imageDark) || null,
-          imagePhone: previewAsset(s.imagePhone) || null,
-          thumb: previewAsset(s.thumb),
-          width: s.width,
-          height: s.height,
-          phoneWidth: s.phoneWidth,
-          phoneHeight: s.phoneHeight,
-          capturedAt: s.capturedAt.toISOString(),
-          sourceUrl: s.sourceUrl,
-          patterns: s.patterns ?? [],
-          mode: s.mode ?? null,
-          density: s.density ?? null,
-          why: s.referenceStatus === "approved" ? (s.why ?? []) : [],
-          specs: s.referenceStatus === "approved" ? (s.specs ?? null) : null,
-        })),
-        parts,
-        more: others.filter((o) => o.slug !== slug),
-      };
+      const byId = await entries(db, matchIds(partRows.map((r) => r.part)));
+      const others = (await gallery(db)).sites.filter((o) => o.slug !== slug);
+      return sitePageOf(site, screenRows, partRows, byId, others, previewAsset);
     }),
   );
 }
@@ -568,7 +640,7 @@ export function getDesignReferences(
         .slice(0, perPattern)
         .map(({ screen: s, site }) => ({
           id: `${site.slug}/${s.slug}`,
-          site: { slug: site.slug, name: site.name, logo: logoOf(site.logo) },
+          site: { slug: site.slug, name: site.name, logo: logoOf(site.logo, previewAsset) },
           title: s.title,
           image: previewAsset(s.imageLight),
           imageDark: previewAsset(s.imageDark) || null,
@@ -598,7 +670,12 @@ export async function getSeenIn(type: string, limit = 8): Promise<SeenInPart[]> 
         ),
       )
     : [];
-  return FIXTURES_ON ? fixtureSeenIn(type, live).slice(0, limit) : live;
+  if (!LOCAL_ON) return live;
+  const have = new Set(live.map((p) => p.site));
+  const local = (await localGallery()).parts
+    .filter((p) => p.type === type && !have.has(p.site))
+    .map((p) => ({ ...p, url: sitePath(p.site, p.key) }));
+  return [...live, ...local].slice(0, limit);
 }
 
 export interface SiteSearchHit {
@@ -667,14 +744,14 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
           ? `UI teardown, open-source alternative to ${s.ossAlternativeTo}`
           : `UI teardown, ${siteCategoryLabel(s.category).toLowerCase()}`,
         url: sitePath(s.slug),
-        logo: logoOf(s.logo),
+        logo: logoOf(s.logo, previewAsset),
       })),
       ...partRows.map(({ part, screen, siteName, siteLogo }) => ({
         id: `site:${part.id}`,
         title: `${siteName}: ${part.label}`,
         sub: `${typeLabel(part.componentType)} in a real product`,
         url: sitePath(part.siteSlug, `${screen}/${part.slug}`),
-        logo: logoOf(siteLogo),
+        logo: logoOf(siteLogo, previewAsset),
       })),
     ].slice(0, limit);
   });

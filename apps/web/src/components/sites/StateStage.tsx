@@ -1,13 +1,14 @@
 // The real part, state by state: the largest thing on the page. One stage shows the selected
-// state at real size (never past 1.25×, so it stays crisp); plain tabs directly under it switch
-// the state, and the selected state's caption is said once below them. "On screen" swaps the
-// stage for the whole screenshot zoomed to the part. Dark and Phone pick the capture variant.
-// v1 parts (no teardown) get "On screen" plus their one crop.
+// state at real size (small parts up to 1.25× so they stay crisp, tall ones at exactly 1×) and
+// grows to fit it, so a docked side panel reads as the tall panel it is. Plain tabs directly
+// under it switch the state, and the selected state's caption is said once below them. "On
+// screen" swaps the stage for the whole screenshot zoomed to the part. Dark and Phone pick the
+// capture variant. v1 parts (no teardown) get "On screen" plus their one crop.
 import { chip, Icon, toggle } from "@cc/ui";
 import { useEffect, useMemo, useState } from "react";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import { pickVariant, type StateImage, type StateView, stateLabel } from "../../lib/teardown.ts";
-import { CAPTURE_SCALE, MAX_REAL_SCALE } from "./Crop.tsx";
+import { CAPTURE_SCALE, MAX_REAL_SCALE, PHONE_CAPTURE_SCALE } from "./Crop.tsx";
 import { SpotlightViewer } from "./SpotlightViewer.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
@@ -27,7 +28,9 @@ function statesOf(part: PartView): StateView[] {
 }
 
 function StageImage({ v, alt }: { v: StateImage; alt: string }) {
-  const real = v.width / CAPTURE_SCALE;
+  const real = v.width / (v.variant === "phone" ? PHONE_CAPTURE_SCALE : CAPTURE_SCALE);
+  // A tall part (a docked panel, a phone screen) already fills the stage at real size.
+  const tall = v.height > v.width * 1.3;
   return (
     <img
       src={v.image}
@@ -35,8 +38,8 @@ function StageImage({ v, alt }: { v: StateImage; alt: string }) {
       width={v.width}
       height={v.height}
       decoding="async"
-      className="max-h-full w-auto min-w-0 rounded-item object-contain shadow-tile"
-      style={{ maxWidth: `min(100%, ${Math.round(real * MAX_REAL_SCALE)}px)` }}
+      className="h-auto min-w-0 rounded-item shadow-tile"
+      style={{ width: `min(100%, ${Math.round(real * (tall ? 1 : MAX_REAL_SCALE))}px)` }}
     />
   );
 }
@@ -70,7 +73,13 @@ export function StateStage({
   const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(keys, current, setCurrent);
 
   const state = list.find((s) => s.state === current) ?? null;
-  const shown = state ? pickVariant(state, { dark, phone }) : null;
+  // The toggles say what's on the stage: Phone only where this state has a phone capture, and
+  // Dark not on a phone capture (those are taken light only).
+  const statePhone = Boolean(state?.variants.some((v) => v.variant === "phone"));
+  const stateDark = Boolean(state?.variants.some((v) => v.variant === "dark"));
+  const phoneOn = phone && statePhone;
+  const darkOn = dark && stateDark && !phoneOn;
+  const shown = state ? pickVariant(state, { dark: darkOn, phone: phoneOn }) : null;
   const caption =
     current === SCREEN
       ? `Where it sits on the ${screen.title.toLowerCase()} screen.`
@@ -105,7 +114,7 @@ export function StateStage({
         />
       ) : (
         <div
-          className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile sm:aspect-[16/10] sm:p-8"
+          className="flex min-h-80 items-center justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile sm:p-8"
           aria-live="polite"
         >
           {shown ? (
@@ -138,10 +147,19 @@ export function StateStage({
             {hasDark && (
               <button
                 type="button"
-                className={toggle(dark, "sm")}
-                aria-pressed={dark}
+                className={toggle(darkOn, "sm")}
+                aria-pressed={darkOn}
+                disabled={!stateDark || phoneOn}
                 onClick={() => setDarkPick(!dark)}
-                data-tip={dark ? "Show the light capture" : "Show the dark capture"}
+                data-tip={
+                  phoneOn
+                    ? "Phone captures are light only"
+                    : !stateDark
+                      ? "No dark capture of this state"
+                      : darkOn
+                        ? "Show the light capture"
+                        : "Show the dark capture"
+                }
               >
                 <Icon name="moon" size={13} />
                 Dark
@@ -150,10 +168,17 @@ export function StateStage({
             {hasPhone && (
               <button
                 type="button"
-                className={toggle(phone, "sm", "tip-end")}
-                aria-pressed={phone}
+                className={toggle(phoneOn, "sm", "tip-end")}
+                aria-pressed={phoneOn}
+                disabled={!statePhone}
                 onClick={() => setPhone(!phone)}
-                data-tip={phone ? "Show the desktop capture" : "Show the 390px phone capture"}
+                data-tip={
+                  !statePhone
+                    ? "No phone capture of this state"
+                    : phoneOn
+                      ? "Show the desktop capture"
+                      : "Show the 390px phone capture"
+                }
               >
                 <Icon name="phone" size={13} />
                 Phone

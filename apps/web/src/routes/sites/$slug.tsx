@@ -335,7 +335,7 @@ function SitePageView() {
             />
           </Section>
           <Section id="source" title="Source">
-            <SourceRows site={s.teardown} part={selected} />
+            <SourceRows site={s.teardown} part={selected} screen={screen} />
           </Section>
           {selected.teardown?.a11y && (
             <Section id="behaviour" title="Behaviour">

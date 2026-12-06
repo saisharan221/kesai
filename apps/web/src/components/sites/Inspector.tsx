@@ -10,12 +10,13 @@ import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 
 import { PREVIEW_SANDBOX } from "../../lib/preview-sandbox.ts";
 import { canonicalUrl } from "../../lib/seo.ts";
 import { site as siteConfig } from "../../lib/site.ts";
-import type { MatchEntry, PartView } from "../../lib/sites.server.ts";
+import type { MatchEntry, PartView, ScreenView } from "../../lib/sites.server.ts";
 import { captureDate, sitePath } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
 import {
   type GradedMatch,
   gradeOf,
+  isVerified,
   licenceShort,
   licenceUrl,
   type PartA11y,
@@ -140,20 +141,33 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntro
       site,
       siteName,
     );
+  // Each fact once: the type only when it isn't the part's own name ("Command menu" twice), and
+  // "in review" only when the header hasn't already said it for the whole site.
+  const showType = part.typeLabel.toLowerCase() !== part.label.toLowerCase();
+  const status = t?.gate?.pass
+    ? `reviewed ${captureDate(t.review?.at ?? t.gate.checkedAt)}`
+    : t && isVerified(site?.gate)
+      ? "in review"
+      : "";
   return (
     <div className="flex flex-col items-start gap-4">
-      <p className="text-ui text-fg-muted">
-        <Link
-          to="/compare/$type"
-          params={{ type: part.type }}
-          className="inline-flex min-h-6 items-center text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
-          data-tip={`Every ${part.typeLabel.toLowerCase()} compared`}
-        >
-          {part.typeLabel}
-        </Link>
-        {t?.gate?.pass && <>, reviewed {captureDate(t.review?.at ?? t.gate.checkedAt)}</>}
-        {t && !t.gate?.pass && ", in review"}
-      </p>
+      {(showType || status) && (
+        <p className="text-ui text-fg-muted">
+          {showType && (
+            <Link
+              to="/compare/$type"
+              params={{ type: part.type }}
+              className="inline-flex min-h-6 items-center text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+              data-tip={`Every ${part.typeLabel.toLowerCase()} compared`}
+            >
+              {part.typeLabel}
+            </Link>
+          )}
+          {showType && status
+            ? `, ${status}`
+            : status && status[0]?.toUpperCase() + status.slice(1)}
+        </p>
+      )}
       {part.notes && (
         <p className="max-w-2xl text-ui leading-relaxed text-fg">{firstSentence(part.notes)}</p>
       )}
@@ -173,7 +187,15 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntro
 // ---------------------------------------------------------------------------------------------
 // Source: label/value rows, each fact once.
 
-export function SourceRows({ site, part }: { site: TeardownSite | null; part: PartView }) {
+export function SourceRows({
+  site,
+  part,
+  screen,
+}: {
+  site: TeardownSite | null;
+  part: PartView;
+  screen: ScreenView;
+}) {
   const t = part.teardown;
   if (!t) {
     return part.builtWith ? (
@@ -200,12 +222,15 @@ export function SourceRows({ site, part }: { site: TeardownSite | null; part: Pa
           className={linkClass}
           title={`${t.source.path}:${t.source.line}`}
         >
-          <span className="truncate font-medium">{t.source.component}</span>
+          <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{t.source.component}</span>
           <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-muted" />
         </a>
       </Row>
       <Row label="File">
-        <code className="block truncate font-mono text-meta text-fg" title={t.source.path}>
+        <code
+          className="block font-mono text-meta text-fg [overflow-wrap:anywhere]"
+          title={t.source.path}
+        >
           {file}:{t.source.line}
         </code>
       </Row>
@@ -220,6 +245,23 @@ export function SourceRows({ site, part }: { site: TeardownSite | null; part: Pa
             >
               {site.version.tag}, commit {shortCommit(site.version.commit)}
             </a>
+          </Row>
+          <Row label="Captured">
+            {screen.route ? (
+              <>
+                {screen.title} at <code className="font-mono text-meta">{screen.route}</code>
+              </>
+            ) : (
+              <a
+                href={screen.sourceUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={linkClass}
+              >
+                {screen.title}
+              </a>
+            )}
+            {captureDate(screen.capturedAt) && `, ${captureDate(screen.capturedAt)}`}
           </Row>
           <Row label="Licence">
             <a
@@ -328,6 +370,11 @@ const EDGE_FADE: CSSProperties = {
   maskComposite: "intersect",
 };
 
+/** A tall part cut off by its pane: fade the bottom instead of ending in a hard edge. */
+const BOTTOM_FADE: CSSProperties = {
+  maskImage: "linear-gradient(to bottom, #000 82%, transparent)",
+};
+
 /**
  * The real part and the match at one shared scale: the part fits its pane at no more than its
  * real size, and the preview is drawn at that same scale, centred, so sizes compare honestly.
@@ -386,8 +433,15 @@ function SameScale({
       : null;
   const realW = v ? v.width / CAPTURE_SCALE : 0;
   const realH = v ? v.height / CAPTURE_SCALE : 0;
+  // A tall part (a docked side panel, say) fitted whole would be a sliver. Fit its width instead
+  // and show its top, where it compares with the match; the cut-off bottom fades out.
+  const tall = realH > realW * 1.3;
   const k =
-    pane.w && realW ? Math.min(1, (pane.w - 48) / realW, (pane.h - 48) / Math.max(realH, 1)) : 0;
+    !pane.w || !realW
+      ? 0
+      : tall
+        ? Math.min(1, (pane.w - 48) / realW)
+        : Math.min(1, (pane.w - 48) / realW, (pane.h - 48) / Math.max(realH, 1));
   const pct = Math.round(k * 100);
 
   const src = e ? previewSrc(e.path, { mode: theme }) : "";
@@ -429,19 +483,33 @@ function SameScale({
         <div
           ref={paneRef}
           className={cn(
-            "relative aspect-[4/3] overflow-hidden rounded-card bg-stage shadow-tile",
+            "relative overflow-hidden rounded-card bg-stage shadow-tile",
+            tall ? "aspect-[3/4]" : "aspect-[4/3]",
             tone && "tone-stage",
           )}
           style={tone}
         >
           {v && k > 0 && (
-            <img
-              src={v.image}
-              alt={`${siteName} ${part.label}`}
-              decoding="async"
-              className="absolute max-w-none origin-center rounded-item"
-              style={centred(realW, realH)}
-            />
+            <div className="absolute inset-0" style={tall ? BOTTOM_FADE : undefined}>
+              <img
+                src={v.image}
+                alt={`${siteName} ${part.label}`}
+                decoding="async"
+                className="absolute max-w-none rounded-item"
+                style={
+                  tall
+                    ? {
+                        width: realW,
+                        height: realH,
+                        left: "50%",
+                        top: 24,
+                        transformOrigin: "top center",
+                        transform: `translateX(-50%) scale(${k})`,
+                      }
+                    : { ...centred(realW, realH), transformOrigin: "center" }
+                }
+              />
+            </div>
           )}
         </div>
       </figure>
@@ -457,7 +525,10 @@ function SameScale({
             </figcaption>
             <div
               ref={matchRef}
-              className="tone-stage relative aspect-[4/3] overflow-hidden rounded-card bg-stage shadow-tile"
+              className={cn(
+                "tone-stage relative overflow-hidden rounded-card bg-stage shadow-tile",
+                tall ? "aspect-[3/4]" : "aspect-[4/3]",
+              )}
               style={tone}
             >
               {e && thumb && k > 0 && (

@@ -2,11 +2,13 @@
 // closest live component. Both are theme-aware (light page shows the light capture, dark page the
 // dark one when the product has one).
 import { cn } from "@cc/ui";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { CropView, MatchEntry } from "../../lib/sites.server.ts";
 
 /** Captures are taken at 1.5× device pixels: CSS size = image pixels / 1.5. */
 export const CAPTURE_SCALE = 1.5;
+/** Phone captures (390px viewport) are taken at 2× device pixels. */
+export const PHONE_CAPTURE_SCALE = 2;
 /** The soft edge of a framed picture: a light shadow on light pages, a hairline + depth on dark. */
 const WINDOW_SHADOW =
   "shadow-[0_1px_2px_oklch(0_0_0/0.12),0_10px_28px_-14px_oklch(0_0_0/0.4)] dark:shadow-[0_0_0_1px_oklch(1_0_0/0.06),0_14px_36px_-16px_oklch(0_0_0/0.9)]";
@@ -32,6 +34,9 @@ export function CropStage({
   pad?: string;
 }) {
   const maxWidth = Math.round((crop.width / CAPTURE_SCALE) * MAX_REAL_SCALE);
+  // A tall part (a docked side panel) fitted whole is an unreadable sliver: fill the width
+  // instead, show its top and fade the cut-off bottom into the stage.
+  const tall = crop.height > crop.width * 1.3;
   const img = (src: string, cls: string) => (
     <img
       src={src}
@@ -41,12 +46,25 @@ export function CropStage({
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       className={cn(
-        `max-h-full w-auto min-w-0 rounded-[10px] object-contain ${WINDOW_SHADOW}`,
+        tall
+          ? "h-auto w-full min-w-0 rounded-[10px]"
+          : `max-h-full w-auto min-w-0 rounded-[10px] object-contain ${WINDOW_SHADOW}`,
         cls,
       )}
       style={{ maxWidth: `min(100%, ${maxWidth}px)` }}
     />
   );
+  const frame = (children: ReactNode) =>
+    tall ? (
+      <div
+        className="flex w-full max-w-full justify-center self-start"
+        style={{ maskImage: "linear-gradient(to bottom, #000 70%, transparent)" }}
+      >
+        {children}
+      </div>
+    ) : (
+      children
+    );
   return (
     <div
       className={cn(
@@ -55,13 +73,15 @@ export function CropStage({
         className,
       )}
     >
-      {crop.dark ? (
-        <>
-          {img(crop.light, "dark:hidden")}
-          {img(crop.dark, "hidden dark:block")}
-        </>
-      ) : (
-        img(crop.light, "")
+      {frame(
+        crop.dark ? (
+          <>
+            {img(crop.light, "dark:hidden")}
+            {img(crop.dark, "hidden dark:block")}
+          </>
+        ) : (
+          img(crop.light, "")
+        ),
       )}
     </div>
   );

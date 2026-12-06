@@ -1,9 +1,8 @@
-// Dev-only fixture for the Sites v2 pilot: one deep teardown of Twenty (the open-source CRM) and a
-// trimmed copy of the live Grafana v1 record, so the teardown UI and the v1 fallback can both be
-// built and checked before Session B's schema and Session A's capture land. FICTIONAL DATA: the
+// Test-only fixture for the Sites v2 UI: a fictional Twenty teardown and a trimmed copy of the
+// live Grafana v1 record, used by the unit tests (shape, REAL_BRANDS). The dev server no longer
+// serves it: /sites in dev reads Session A's real bundle (see sites.local.ts). FICTIONAL DATA: the
 // source paths, commit, keyboard and axe results and every state image (drawn as SVG below) are
-// made up to look realistic; the matched previews are real Kesai entries. Never served in
-// production: `FIXTURES_ON` is false outside `vite dev`, and the bundler drops this module there.
+// made up; the matched previews are real Kesai entries.
 import type { CompareEntry } from "@cc/core";
 import { copyVerdict, type PartState, REVIEW_CHECKLIST_KEYS } from "@cc/core/sites";
 import type {
@@ -16,8 +15,6 @@ import type {
   SitesGallery,
 } from "./sites.server.ts";
 import type { StateImage, StateView, TeardownPart, TeardownSite } from "./teardown.ts";
-
-export const FIXTURES_ON: boolean = Boolean(import.meta.env?.DEV);
 
 const P = "https://previews.kesai.dev";
 const SCALE = 1.5;
@@ -969,7 +966,8 @@ function twentyPage(more: SiteSummary[]): SitePage {
         phoneWidth: null,
         phoneHeight: null,
         capturedAt: "2026-12-05T15:40:00.000Z",
-        sourceUrl: "http://localhost:3001/objects/opportunities",
+        sourceUrl: `${REPO}/tree/${COMMIT}`,
+        route: "/objects/opportunities",
         patterns: ["table"],
         mode: "platform",
         density: "dense",
@@ -1026,6 +1024,7 @@ function grafanaPage(more: SiteSummary[]): SitePage {
         phoneHeight: null,
         capturedAt: "2026-12-03T13:04:13.978Z",
         sourceUrl: "https://play.grafana.org/d/000000110/business-metrics?orgId=1&theme=light",
+        route: null,
         patterns: ["dashboard"],
         mode: "platform",
         density: "dense",

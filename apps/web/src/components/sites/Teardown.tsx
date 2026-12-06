@@ -51,13 +51,13 @@ export function SourceLink({
     >
       <span className="inline-flex min-w-0 items-center gap-1.5 text-sm font-medium text-fg">
         <Icon name="code" size={14} className="shrink-0 text-fg-subtle" />
-        <span className="truncate underline decoration-transparent underline-offset-4 transition-colors group-hover/src:decoration-line-strong">
+        <span className="min-w-0 [overflow-wrap:anywhere] underline decoration-transparent underline-offset-4 transition-colors group-hover/src:decoration-line-strong">
           {source.component}
         </span>
         <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-subtle" />
       </span>
       {showPath && (
-        <span className="mt-0.5 truncate pl-5 font-mono text-meta text-fg-muted">
+        <span className="mt-0.5 pl-5 [overflow-wrap:anywhere] font-mono text-meta text-fg-muted">
           {file}:{source.line}
         </span>
       )}
