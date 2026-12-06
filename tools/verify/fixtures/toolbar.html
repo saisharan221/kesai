@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  Test fixture: a tool picker with the Kesai hooks. It is always on the page, so it has no trigger.
+  One Tab stop, arrows move and select, number keys select, a named radio group.
+  ?broken=<flags> turns behaviours off, comma separated:
+    keys       number keys do nothing          roving  every tool is its own Tab stop
+    arrows     Arrow selects, then focus drops group   no group role and no label
+    names      the first tool has no name      shortcuts  no aria-keyshortcuts
+    ring       no focus indicator
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture toolbar</title>
+<style>
+  body { margin: 0; padding: 24px; font: 14px system-ui, sans-serif; }
+  [data-kesai-part] { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #ccc; border-radius: 8px; }
+  [data-kesai-item] { position: relative; width: 36px; height: 36px; border: 0; border-radius: 6px; background: none; }
+  [data-kesai-item][aria-checked="true"] { background: #e0dfff; }
+  [data-kesai-item] kbd { position: absolute; right: 3px; bottom: 2px; font-size: 10px; }
+  button:focus-visible { outline: 2px solid #6965db; }
+  .no-ring [data-kesai-item]:focus-visible { outline: none; }
+</style></head>
+<body>
+<button type="button" id="menu">Menu</button>
+<div data-kesai-part="toolbar" role="radiogroup" aria-label="Tools"></div>
+<button type="button" id="library">Library</button>
+<div id="panel" tabindex="-1">Shape properties</div>
+<script>
+  const flags = new Set((new URLSearchParams(location.search).get("broken") ?? "").split(",").filter(Boolean));
+  const TOOLS = [["Hand", "H", ""], ["Selection", "V 1", "1"], ["Rectangle", "R 2", "2"], ["Diamond", "D 3", "3"], ["Ellipse", "O 4", "4"]];
+  const bar = document.querySelector("[data-kesai-part]");
+  for (const [name, keys, digit] of TOOLS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.kesaiItem = "";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-label", name);
+    if (!flags.has("shortcuts")) b.setAttribute("aria-keyshortcuts", keys);
+    if (digit) b.innerHTML = `<kbd aria-hidden="true">${digit}</kbd>`;
+    bar.append(b);
+  }
+  const tools = [...bar.children];
+  if (flags.has("names")) tools[0].removeAttribute("aria-label");
+  if (flags.has("group")) { bar.removeAttribute("role"); bar.removeAttribute("aria-label"); }
+  if (flags.has("ring")) document.body.classList.add("no-ring");
+  const select = (i) => {
+    tools.forEach((t, n) => {
+      t.setAttribute("aria-checked", String(n === i));
+      t.tabIndex = flags.has("roving") || n === i ? 0 : -1;
+    });
+  };
+  select(1);
+  tools.forEach((t, i) => { t.onclick = () => select(i); });
+  bar.addEventListener("keydown", (e) => {
+    const i = tools.indexOf(document.activeElement);
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (i < 0 || !step) return;
+    e.preventDefault();
+    const next = (i + step + tools.length) % tools.length;
+    select(next);
+    // Broken: the selection moves, then focus drops out of the tools (what Excalidraw does).
+    (flags.has("arrows") ? document.querySelector("#panel") : tools[next]).focus();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (flags.has("keys") || e.ctrlKey || e.metaKey || e.altKey) return;
+    const i = TOOLS.findIndex(([, , digit]) => digit && digit === e.key);
+    if (i >= 0) select(i);
+  });
+</script>
+</body></html>

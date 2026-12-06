@@ -15,15 +15,29 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
+import { TOOLBAR_CHECKS } from "./toolbar.ts";
 
 const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
+const TOOLBAR = path.join(VERIFY_DIR, "src", "toolbar.ts");
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 
 export const generatedPath = (site: string, part: string) =>
   path.join(GENERATED_DIR, site, `${part}.kesai.spec.ts`);
 
+/**
+ * The toolbar's checks, for a part that has one of them: `toolbar.ts` without its header and its
+ * imports, so it follows the suite in the same module. Other parts' specs don't carry it.
+ */
+function toolbarSource(part: PartData): string {
+  if (!part.checks.some((c) => c.id in TOOLBAR_CHECKS)) return "";
+  return fs
+    .readFileSync(TOOLBAR, "utf8")
+    .replace(/^\/\*\*[\s\S]*?\*\/\n/, "")
+    .replace(/^import [\s\S]*?;\n/gm, "");
+}
+
 export function generateSpec(part: PartData): string {
-  const suite = fs.readFileSync(SUITE, "utf8");
+  const suite = fs.readFileSync(SUITE, "utf8") + toolbarSource(part);
   const importLine = 'import type { Page } from "playwright";';
   if (!suite.includes(importLine))
     throw new Error("suite.ts must import only Playwright's Page type");
