@@ -7,7 +7,7 @@
 import { copyVerdict } from "@cc/core/sites";
 import { button, chip, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { PartView } from "../../lib/sites.server.ts";
 import { copyText } from "../../lib/store.ts";
 import {
@@ -197,29 +197,52 @@ function pct(score: number): string {
   return `${Math.round(score * 100)}%`;
 }
 
-/** One side of the proof pair: a label, then the image at real size on the stage colour. */
+/**
+ * The pair's images are capped at this height side by side (≈520px panes with their 24px
+ * padding), so a tall part isn't shown full height a second time after "See it".
+ */
+const PAIR_IMAGE_MAX_H = 472;
+
+/**
+ * One side of the proof pair: a label, then the image on the stage colour. Stacked on phones,
+ * each image fills the column; side by side, both shrink by the same `fit` to the height cap.
+ */
 function ProofPane({
   label,
   note,
+  aside,
   image,
   alt,
   scale,
+  fit,
   children,
 }: {
   label: string;
   /** Said beside the label, muted (a placeholder image says so here). */
   note?: string;
+  /** Right of the label, muted ("Scaled to fit"). */
+  aside?: string;
   image: StateImage | null;
   alt: string;
   /** Real-size scale shared by both panes, so they compare at the same scale. */
   scale: number;
+  /** Shared shrink factor (≤ 1) applied side by side, so both stay at one scale. */
+  fit: number;
   children?: ReactNode;
 }) {
+  const real = image ? (image.width / CAPTURE_SCALE) * scale : 0;
+  const width = {
+    "--real": `${Math.round(real)}px`,
+    "--fit": `${Math.round(real * fit)}px`,
+  } as CSSProperties;
   return (
     <figure className="flex min-w-0 flex-col gap-3">
-      <figcaption className="truncate text-ui text-fg" title={note ? `${label}, ${note}` : label}>
-        {label}
-        {note && <span className="text-fg-muted">, {note}</span>}
+      <figcaption className="flex min-w-0 items-baseline justify-between gap-4 text-ui">
+        <span className="min-w-0 truncate text-fg" title={note ? `${label}, ${note}` : label}>
+          {label}
+          {note && <span className="text-fg-muted">, {note}</span>}
+        </span>
+        {aside && <span className="hidden shrink-0 text-fg-muted md:inline">{aside}</span>}
       </figcaption>
       <div className="flex min-h-80 flex-1 items-start justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile">
         {image ? (
@@ -230,8 +253,8 @@ function ProofPane({
             width={image.width}
             height={image.height}
             decoding="async"
-            className="h-auto min-w-0 rounded-item shadow-tile"
-            style={{ width: `min(100%, ${Math.round((image.width / CAPTURE_SCALE) * scale)}px)` }}
+            className="h-auto w-[min(100%,var(--real))] min-w-0 rounded-item shadow-tile md:w-[min(100%,var(--fit))]"
+            style={width}
           />
         ) : null}
         {children}
@@ -287,6 +310,9 @@ export function CheckIt({
   const scale =
     originalImage && originalImage.height > originalImage.width * 1.3 ? 1 : MAX_REAL_SCALE;
   const stateName = pick ? stateLabel(pick.state).toLowerCase() : "";
+  // Side by side, shrink both by one factor so the taller image fits the cap.
+  const realH = originalImage ? (originalImage.height / CAPTURE_SCALE) * scale : 0;
+  const fit = realH > PAIR_IMAGE_MAX_H ? PAIR_IMAGE_MAX_H / realH : 1;
 
   return (
     <div className="flex flex-col gap-8">
@@ -298,6 +324,8 @@ export function CheckIt({
               image={originalImage}
               alt={`${siteName} ${part.label}, ${stateName}`}
               scale={scale}
+              fit={fit}
+              aside={fit < 1 ? "Scaled to fit" : undefined}
             />
             <ProofPane
               label="Kit"
@@ -309,6 +337,7 @@ export function CheckIt({
               image={render}
               alt={`The kit's ${part.label.toLowerCase()}, ${stateName}`}
               scale={scale}
+              fit={fit}
             >
               {!render && (
                 <p className="max-w-xs self-center text-center text-ui text-fg-muted">
