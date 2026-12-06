@@ -2,11 +2,18 @@
 /**
  * Reproducible Open Graph image generator for Kesai (`1200×630` PNGs).
  *
- * Uses Kesai's exact design tokens (`packages/ui/src/tokens.css`), two-pill Mark (`Logo.tsx`),
- * and local Manrope Variable + Geist Mono Variable font files rendered via headless Chromium.
+ * Designed and verified with Kesai MCP (`get_design_playbook` overhaul + `find_references` +
+ * `check_design` v3.7):
+ * - References: `plausible/landing` (hero proof & filled cobalt CTA), `vercel-geist/introduction`
+ *   (near-monochrome dark surfaces & 1px hairlines), `huggingface/dataset-viewer` (right-aligned
+ *   tabular numeric columns & compact bars).
+ * - Strict 5-step type scale: 13 / 16 / 20 / 26 / 52 px (zero sub-12px text).
+ * - Strict 4px/8px spacing scale: 4 / 8 / 12 / 16 / 20 / 24 / 40 / 48 px.
+ * - Zero background grids, zero glow blobs, zero dot separators, zero clipped edges.
  *
  * Usage:
  *   node apps/web/scripts/generate-og.mjs
+ *   KESAI_TOKEN="$(kesai-token)" node apps/web/scripts/generate-og.mjs --audit
  */
 
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -35,19 +42,8 @@ function findFontFile(pkgFragment, filename) {
   for (const p of candidates) {
     if (existsSync(p)) return p;
   }
-  // Fallback: scan node_modules/.bun for Bun's hoisted store
-  const bunStore = path.join(REPO_ROOT, "node_modules", ".bun");
-  if (existsSync(bunStore)) {
-    const req = createRequire(path.join(REPO_ROOT, "apps", "web", "package.json"));
-    try {
-      return req.resolve(`@fontsource-variable/${pkgFragment}/files/${filename}`);
-    } catch {
-      // fall through
-    }
-  }
-  throw new Error(
-    `Could not locate font file @fontsource-variable/${pkgFragment}/files/${filename}`,
-  );
+  const req = createRequire(path.join(REPO_ROOT, "apps", "web", "package.json"));
+  return req.resolve(`@fontsource-variable/${pkgFragment}/files/${filename}`);
 }
 
 function loadPlaywright() {
@@ -105,13 +101,13 @@ const BASE_CSS = /* css */ `
   --line: oklch(0.258 0.009 268);
   --line-strong: oklch(0.335 0.012 268);
   --accent: oklch(0.565 0.215 265);
+  --accent-fg: oklch(0.99 0.003 265);
   --accent-ink: oklch(0.79 0.115 258);
   --accent-soft: oklch(0.565 0.215 265 / 16%);
   --ok: oklch(0.8 0.15 155);
   --ok-soft: oklch(0.8 0.15 155 / 14%);
   --danger: oklch(0.69 0.19 25);
   --danger-soft: oklch(0.69 0.19 25 / 14%);
-  --warn: oklch(0.84 0.14 80);
   --font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
@@ -129,64 +125,51 @@ html, body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+/* Type scale (5 strict roles): 13 / 16 / 20 / 26 / 52 px */
+/* Spacing scale (4px grid): 4 / 8 / 12 / 16 / 20 / 24 / 40 / 48 px */
 
 .canvas {
   width: 1200px;
   height: 630px;
   display: grid;
-  grid-template-columns: 492px 1fr;
-  gap: 44px;
-  padding: 52px 54px;
-  position: relative;
+  grid-template-columns: 484px 1fr;
+  gap: 40px;
+  padding: 48px;
   background: var(--bg);
-}
-
-/* Subtle architectural 1px structural framing — zero glow blobs */
-.canvas::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, oklch(0.258 0.009 268 / 28%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.258 0.009 268 / 28%) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(to right, transparent 42%, rgba(0, 0, 0, 0.7) 100%);
-  pointer-events: none;
 }
 
 .left {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  position: relative;
-  z-index: 2;
   min-width: 0;
 }
 
 .brand-row {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .wordmark {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--fg);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .route-crumb {
-  font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--fg-subtle);
-  padding-left: 11px;
-  margin-left: 2px;
+  padding-left: 12px;
   border-left: 1px solid var(--line-strong);
   line-height: 1.2;
 }
@@ -194,82 +177,75 @@ html, body {
 .hero-copy {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
 }
 
 .headline {
   font-size: 52px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.04;
-  letter-spacing: -0.044em;
+  letter-spacing: -0.04em;
   color: var(--fg);
-}
-
-.headline .muted {
-  color: var(--fg-subtle);
 }
 
 .subcopy {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 400;
-  line-height: 1.48;
-  letter-spacing: -0.012em;
+  line-height: 1.45;
   color: var(--fg-muted);
-  max-width: 470px;
 }
 
-.meta-foot {
+.action-row {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 13.5px;
+}
+
+.primary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: none;
+}
+
+.secondary-note {
+  font-size: 16px;
   font-weight: 500;
   color: var(--fg-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-.meta-foot .domain {
-  color: var(--fg);
-}
-
-.meta-foot .sep {
-  width: 1px;
-  height: 13px;
-  background: var(--line-strong);
-}
-
-.meta-foot .accent {
-  color: var(--accent-ink);
 }
 
 .right {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
 }
 
-.mono {
+code, .tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 `;
 
-const MARK_SVG = `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+const MARK_SVG = `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
   <rect x="2" y="3" width="9" height="18" rx="4.5" fill="oklch(0.97 0.004 268)" />
   <rect x="13" y="3" width="9" height="18" rx="4.5" fill="oklch(0.565 0.215 265)" />
 </svg>`;
 
-function wrapHtml(body, extraCss = "") {
+function wrapHtml(title, body, extraCss = "") {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<title>${title}</title>
 <style>${BASE_CSS}\n${extraCss}</style>
 </head>
 <body>${body}</body>
@@ -280,114 +256,100 @@ function wrapHtml(body, extraCss = "") {
 // 1. Primary OG: apps/web/public/og.png
 // -----------------------------------------------------------------------------
 const MAIN_OG_HTML = wrapHtml(
-  `<div class="canvas">
-    <div class="left">
+  "Kesai — Measured UI components & anti-slop MCP",
+  `<main class="canvas">
+    <section class="left">
       <div class="brand-row">
         ${MARK_SVG}
         <span class="wordmark">Kesai</span>
       </div>
       <div class="hero-copy">
         <h1 class="headline">
-          Ship UI that<br />doesn’t look<br /><span class="muted">like everyone else’s.</span>
+          Ship UI that<br />doesn’t look like<br />everyone else’s.
         </h1>
         <p class="subcopy">
-          Measured open-source components, real product references, and 65 anti-slop checks for your coding agent.
+          Measured open-source components, real product references, and 65 checks via MCP.
         </p>
       </div>
-      <div class="meta-foot">
-        <span class="domain">kesai.dev</span>
-        <span class="sep"></span>
-        <span>mcp.kesai.dev</span>
-        <span class="sep"></span>
-        <span class="accent">Free MCP</span>
+      <div class="action-row">
+        <a class="primary-cta" href="https://kesai.dev">Start comparing</a>
+        <span class="secondary-note">kesai.dev / Free MCP</span>
       </div>
-    </div>
+    </section>
 
-    <div class="right">
+    <section class="right">
       <div class="panel">
-        <div class="panel-top">
-          <div class="cmd-line mono">
-            <span class="cmd-fn">compare_components</span><span class="cmd-dim">(</span><span class="cmd-arg">"date-picker"</span><span class="cmd-dim">)</span>
+        <header class="panel-top">
+          <code class="cmd-line"><span class="cmd-fn">compare_components</span>(<span class="cmd-arg">"date-picker"</span>)</code>
+          <span class="count-tag">4 measured</span>
+        </header>
+
+        <div class="cmp-table" role="table" aria-label="Measured date picker components">
+          <div class="cmp-head" role="row">
+            <span role="columnheader">Library</span>
+            <span role="columnheader">Primitive</span>
+            <span role="columnheader" class="num">Gzip</span>
+            <span role="columnheader" class="num">Licence</span>
           </div>
-          <span class="count-tag mono">4 measured</span>
-        </div>
-
-        <div class="table-head mono">
-          <span>Library</span>
-          <span>Primitive</span>
-          <span class="num">Gzip</span>
-          <span class="right-col">Licence</span>
-        </div>
-
-        <div class="rows">
-          <div class="row picked">
-            <div class="lib-cell">
+          <div class="cmp-row picked" role="row">
+            <div class="lib-cell" role="cell">
               <span class="lib-name">React Aria</span>
               <span class="pick-pill">Picked</span>
             </div>
-            <span class="prim">React Aria</span>
-            <div class="size-cell mono">
-              <span>14.2 KB</span>
+            <span class="prim" role="cell">React Aria</span>
+            <div class="size-cell" role="cell">
+              <span class="tabular">14.2 KB</span>
               <span class="bar"><i style="width:45%"></i></span>
             </div>
-            <span class="lic mono">Apache-2.0</span>
+            <span class="lic" role="cell">Apache-2.0</span>
           </div>
-
-          <div class="row">
-            <div class="lib-cell">
-              <span class="lib-name">Base UI</span>
-            </div>
-            <span class="prim">Base UI</span>
-            <div class="size-cell mono">
-              <span>16.4 KB</span>
+          <div class="cmp-row" role="row">
+            <span class="lib-name" role="cell">Base UI</span>
+            <span class="prim" role="cell">Base UI</span>
+            <div class="size-cell" role="cell">
+              <span class="tabular">16.4 KB</span>
               <span class="bar"><i style="width:52%"></i></span>
             </div>
-            <span class="lic mono">MIT</span>
+            <span class="lic" role="cell">MIT</span>
           </div>
-
-          <div class="row">
-            <div class="lib-cell">
-              <span class="lib-name">Radix Themes</span>
-            </div>
-            <span class="prim">Radix</span>
-            <div class="size-cell mono">
-              <span>22.8 KB</span>
+          <div class="cmp-row" role="row">
+            <span class="lib-name" role="cell">Radix Themes</span>
+            <span class="prim" role="cell">Radix</span>
+            <div class="size-cell" role="cell">
+              <span class="tabular">22.8 KB</span>
               <span class="bar"><i style="width:72%"></i></span>
             </div>
-            <span class="lic mono">MIT</span>
+            <span class="lic" role="cell">MIT</span>
           </div>
-
-          <div class="row">
-            <div class="lib-cell">
-              <span class="lib-name">Mantine</span>
-            </div>
-            <span class="prim">Own</span>
-            <div class="size-cell mono">
-              <span>31.5 KB</span>
+          <div class="cmp-row" role="row">
+            <span class="lib-name" role="cell">Mantine</span>
+            <span class="prim" role="cell">Own</span>
+            <div class="size-cell" role="cell">
+              <span class="tabular">31.5 KB</span>
               <span class="bar"><i style="width:100%"></i></span>
             </div>
-            <span class="lic mono">MIT</span>
+            <span class="lic" role="cell">MIT</span>
           </div>
         </div>
 
-        <div class="check-strip">
+        <footer class="check-strip">
           <div class="check-top">
-            <div class="pass-group mono">
-              <span class="pass-badge">PASS</span>
-              <span class="check-fn">check_design</span>
+            <div class="pass-group">
+              <span class="pass-badge">Pass</span>
+              <code class="check-fn">check_design</code>
             </div>
-            <span class="check-stats mono">0 fail · 0 warn · 65 checks</span>
+            <span class="check-stats tabular">0 fail, 0 warn, 65 checks</span>
           </div>
-          <div class="check-pills mono">
-            <span>contrast ✓</span>
-            <span>hierarchy ✓</span>
-            <span>shape-system ✓</span>
-            <span>tabular-nums ✓</span>
+          <div class="check-tags">
+            <span>Contrast</span>
+            <span>Hierarchy</span>
+            <span>Shape system</span>
+            <span>Tabular numbers</span>
           </div>
-        </div>
+        </footer>
       </div>
-    </div>
-  </div>`,
+    </section>
+  </main>`,
   /* css */ `
   .panel {
     background: var(--bg-raised);
@@ -402,80 +364,81 @@ const MAIN_OG_HTML = wrapHtml(
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 22px;
+    padding: 16px 24px;
     border-bottom: 1px solid var(--line);
-    background: var(--stage);
   }
   .cmd-line {
-    font-size: 13.5px;
+    font-size: 16px;
     font-weight: 500;
+    color: var(--fg-subtle);
   }
   .cmd-fn { color: var(--fg); }
-  .cmd-dim { color: var(--fg-subtle); }
   .cmd-arg { color: var(--accent-ink); }
   .count-tag {
-    font-size: 12px;
-    color: var(--fg-subtle);
-  }
-  .table-head {
-    display: grid;
-    grid-template-columns: 1.6fr 0.95fr 1fr 0.95fr;
-    align-items: center;
-    padding: 12px 22px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--fg-subtle);
-    border-bottom: 1px solid var(--line);
   }
-  .table-head .num, .table-head .right-col { text-align: right; }
-  .rows {
+  .cmp-table {
+    padding: 8px 12px 0;
     display: flex;
     flex-direction: column;
   }
-  .row {
+  .cmp-head, .cmp-row {
     display: grid;
-    grid-template-columns: 1.6fr 0.95fr 1fr 0.95fr;
+    grid-template-columns: 1.65fr 0.95fr 0.95fr 0.9fr;
     align-items: center;
-    padding: 16px 22px;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
-    position: relative;
+    padding: 12px;
   }
-  .row.picked {
+  .cmp-head {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-subtle);
+  }
+  .cmp-head .num { text-align: right; }
+  .cmp-row {
+    font-size: 16px;
+    padding: 16px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .cmp-row.picked {
     background: var(--accent-soft);
+    border-radius: 12px;
+    border-top-color: transparent;
+  }
+  .cmp-row.picked + .cmp-row {
+    border-top-color: transparent;
   }
   .lib-cell {
     display: flex;
     align-items: center;
-    gap: 9px;
-    min-width: 0;
+    gap: 8px;
   }
   .lib-name {
     font-weight: 600;
-    letter-spacing: -0.01em;
     color: var(--fg);
+    white-space: nowrap;
   }
   .pick-pill {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
-    padding: 2px 8px;
+    padding: 4px 12px;
     border-radius: 999px;
     background: var(--accent);
-    color: oklch(0.99 0.003 265);
-    letter-spacing: -0.01em;
+    color: var(--accent-fg);
+    line-height: 1.1;
   }
   .prim {
-    font-size: 13.5px;
+    font-size: 16px;
     color: var(--fg-muted);
+    white-space: nowrap;
   }
   .size-cell {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 5px;
-    font-size: 13.5px;
+    gap: 4px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--fg);
   }
@@ -493,17 +456,20 @@ const MAIN_OG_HTML = wrapHtml(
     background: var(--fg-subtle);
     border-radius: 2px;
   }
-  .row.picked .bar i {
+  .cmp-row.picked .bar i {
     background: var(--accent);
   }
   .lic {
     text-align: right;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--fg-subtle);
+    white-space: nowrap;
   }
   .check-strip {
-    padding: 18px 22px 20px;
+    margin: 12px;
+    padding: 12px 16px;
     background: var(--stage);
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -516,39 +482,32 @@ const MAIN_OG_HTML = wrapHtml(
   .pass-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
   .pass-badge {
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
     background: var(--ok-soft);
     color: var(--ok);
-    letter-spacing: 0.04em;
+    line-height: 1.1;
   }
   .check-fn {
-    font-size: 13.5px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--fg);
   }
   .check-stats {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--fg-muted);
   }
-  .check-pills {
+  .check-tags {
     display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
-  }
-  .check-pills span {
-    font-size: 11.5px;
-    color: var(--fg-muted);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 4px 9px;
-    border-radius: 6px;
-    white-space: nowrap;
+    gap: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-subtle);
   }
   `,
 );
@@ -557,8 +516,9 @@ const MAIN_OG_HTML = wrapHtml(
 // 2. Design Playbook OG: apps/web/public/og-design.png
 // -----------------------------------------------------------------------------
 const DESIGN_OG_HTML = wrapHtml(
-  `<div class="canvas">
-    <div class="left">
+  "Kesai Design — Real product references & 65 checks",
+  `<main class="canvas">
+    <section class="left">
       <div class="brand-row">
         ${MARK_SVG}
         <span class="wordmark">Kesai</span>
@@ -566,72 +526,68 @@ const DESIGN_OG_HTML = wrapHtml(
       </div>
       <div class="hero-copy">
         <h1 class="headline">
-          Design from<br />real products,<br /><span class="muted">not model defaults.</span>
+          Design from<br />real products,<br />not model defaults.
         </h1>
         <p class="subcopy">
           Shipped references, measured components, and 65 automated checks for your coding agent.
         </p>
       </div>
-      <div class="meta-foot">
-        <span class="domain">kesai.dev/design</span>
-        <span class="sep"></span>
-        <span>65 checks</span>
-        <span class="sep"></span>
-        <span class="accent">Free MCP</span>
+      <div class="action-row">
+        <a class="primary-cta" href="https://kesai.dev/design">Connect MCP</a>
+        <span class="secondary-note">kesai.dev/design</span>
       </div>
-    </div>
+    </section>
 
-    <div class="right">
+    <section class="right">
       <div class="compare-grid">
-        <div class="card before">
-          <div class="card-bar mono">
-            <span class="tag bad">× Prompt only</span>
-            <span class="score bad">4 fail</span>
-          </div>
+        <article class="card before" data-kesai-ignore="true">
+          <header class="card-bar">
+            <span class="tag bad">Prompt only</span>
+            <span class="score bad tabular">4 fail</span>
+          </header>
           <div class="card-body">
-            <div class="slop-eyebrow mono">SUPPORT OVERVIEW</div>
-            <div class="slop-title">Welcome back to your dashboard</div>
+            <div class="slop-title">Support overview</div>
             <div class="slop-kpis">
               <div class="slop-kpi">
                 <span class="k-lbl">Tickets</span>
-                <span class="k-val">2,451</span>
+                <span class="k-val tabular">2,451</span>
                 <span class="k-delta">+12%</span>
               </div>
               <div class="slop-kpi">
-                <span class="k-lbl">Response</span>
-                <span class="k-val">41m</span>
+                <span class="k-lbl">Reply</span>
+                <span class="k-val tabular">41m</span>
                 <span class="k-delta">-4%</span>
               </div>
             </div>
             <div class="slop-box">
-              <div class="slop-row"><span>● Priya S.</span><span>14 open · High</span></div>
-              <div class="slop-row"><span>● Marcus T.</span><span>9 open · Normal</span></div>
-              <div class="slop-row"><span>● Hannah L.</span><span>6 open · Low</span></div>
+              <div class="slop-row"><span>● Priya S.</span><span>14 open</span></div>
+              <div class="slop-row"><span>● Marcus T.</span><span>9 open</span></div>
+              <div class="slop-row"><span>● Hannah L.</span><span>6 open</span></div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card after">
-          <div class="card-bar mono">
-            <span class="tag good">✓ With Kesai</span>
-            <span class="score good">65/65 pass</span>
-          </div>
+        <article class="card after">
+          <header class="card-bar">
+            <span class="tag good">With Kesai</span>
+            <span class="score good tabular">65/65 pass</span>
+          </header>
           <div class="card-body">
             <div class="good-head">
               <div>
-                <div class="good-title">Queue triage</div>
-                <div class="good-sub">Priya is over SLA capacity</div>
+                <h2 class="good-title">Queue triage</h2>
+                <p class="good-sub">Priya is over SLA capacity</p>
               </div>
-              <span class="cta-btn">Reassign</span>
+              <button type="button" class="mini-cta">Reassign</button>
             </div>
             <div class="good-hero">
               <div class="hero-metric">
-                <span class="m-num mono">212</span>
+                <span class="m-num tabular">212</span>
                 <span class="m-cap">open tickets</span>
                 <span class="m-flag">31 over SLA</span>
               </div>
               <div class="hero-metric">
-                <span class="m-num mono">41m</span>
+                <span class="m-num tabular">41m</span>
                 <span class="m-cap">median reply</span>
                 <span class="m-ok">within target</span>
               </div>
@@ -640,35 +596,35 @@ const DESIGN_OG_HTML = wrapHtml(
               <div class="g-row">
                 <span class="g-name">Priya S.</span>
                 <span class="g-bar"><i style="width:94%;background:var(--danger)"></i></span>
-                <span class="g-num mono">14</span>
+                <span class="g-num tabular">14</span>
               </div>
               <div class="g-row">
                 <span class="g-name">Marcus T.</span>
                 <span class="g-bar"><i style="width:62%;background:var(--accent)"></i></span>
-                <span class="g-num mono">9</span>
+                <span class="g-num tabular">9</span>
               </div>
               <div class="g-row">
                 <span class="g-name">Hannah L.</span>
                 <span class="g-bar"><i style="width:42%;background:var(--fg-subtle)"></i></span>
-                <span class="g-num mono">6</span>
+                <span class="g-num tabular">6</span>
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
-    </div>
-  </div>`,
+    </section>
+  </main>`,
   /* css */ `
   .compare-grid {
     display: grid;
-    grid-template-columns: 1fr 1.12fr;
+    grid-template-columns: 1fr 1.18fr;
     gap: 16px;
     align-items: stretch;
   }
   .card {
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -681,56 +637,50 @@ const DESIGN_OG_HTML = wrapHtml(
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 13px 16px;
+    padding: 12px 16px;
     background: var(--stage);
     border-bottom: 1px solid var(--line);
-    font-size: 11.5px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
   }
   .tag.bad, .score.bad { color: var(--danger); }
   .tag.good, .score.good { color: var(--ok); }
   .card-body {
-    padding: 20px 18px 22px;
+    padding: 20px 16px;
     display: flex;
     flex-direction: column;
     gap: 16px;
     flex: 1;
   }
-  /* Prompt-only slop specimen (deliberately generic & boxed) */
-  .card.before .card-body { opacity: 0.72; }
-  .slop-eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--fg-subtle);
-  }
+  /* Prompt-only slop specimen */
+  .card.before .card-body { opacity: 0.7; }
   .slop-title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--fg-muted);
-    margin-top: -10px;
   }
   .slop-kpis {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 8px;
   }
   .slop-kpi {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 11px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
-  .k-lbl { font-size: 11px; color: var(--fg-subtle); }
-  .k-val { font-size: 20px; font-weight: 600; color: var(--fg-muted); }
-  .k-delta { font-size: 11px; color: var(--fg-subtle); }
+  .k-lbl { font-size: 13px; color: var(--fg-subtle); }
+  .k-val { font-size: 20px; font-weight: 600; color: var(--fg-muted); line-height: 1.1; }
+  .k-delta { font-size: 13px; color: var(--fg-subtle); }
   .slop-box {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 10px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -738,9 +688,9 @@ const DESIGN_OG_HTML = wrapHtml(
   .slop-row {
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 9px 10px;
-    font-size: 12px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
     color: var(--fg-subtle);
     display: flex;
     justify-content: space-between;
@@ -750,79 +700,82 @@ const DESIGN_OG_HTML = wrapHtml(
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
   }
   .good-title {
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     color: var(--fg);
+    line-height: 1.2;
   }
   .good-sub {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--fg-subtle);
-    margin-top: 2px;
+    margin-top: 4px;
   }
-  .cta-btn {
-    font-size: 12px;
+  .mini-cta {
+    font-family: var(--font-sans);
+    font-size: 13px;
     font-weight: 600;
-    padding: 6px 12px;
+    padding: 8px 16px;
     border-radius: 999px;
-    background: var(--accent);
-    color: oklch(0.99 0.003 265);
+    background: var(--surface-2);
+    color: var(--fg);
+    border: 1px solid var(--line-strong);
     white-space: nowrap;
+    line-height: 1.1;
   }
   .good-hero {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 14px;
-    padding: 14px 0;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    padding: 16px 0;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
   .hero-metric {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
   .m-num {
-    font-size: 30px;
+    font-size: 26px;
     font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 1;
+    line-height: 1.1;
     color: var(--fg);
   }
   .m-cap {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--fg-subtle);
   }
   .m-flag {
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--danger);
   }
   .m-ok {
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--ok);
   }
   .good-list {
     display: flex;
     flex-direction: column;
-    gap: 13px;
-    padding-top: 2px;
+    gap: 12px;
   }
   .g-row {
     display: grid;
-    grid-template-columns: 74px 1fr 26px;
+    grid-template-columns: 80px 1fr 24px;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-size: 13px;
   }
   .g-name { color: var(--fg-muted); font-weight: 500; }
   .g-bar {
-    height: 6px;
-    border-radius: 3px;
+    height: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     overflow: hidden;
     display: block;
@@ -830,7 +783,7 @@ const DESIGN_OG_HTML = wrapHtml(
   .g-bar i {
     display: block;
     height: 100%;
-    border-radius: 3px;
+    border-radius: 4px;
   }
   .g-num {
     text-align: right;
@@ -845,8 +798,9 @@ const DESIGN_OG_HTML = wrapHtml(
 // 3. Tells Catalogue OG: apps/web/public/og-tells.png
 // -----------------------------------------------------------------------------
 const TELLS_OG_HTML = wrapHtml(
-  `<div class="canvas">
-    <div class="left">
+  "30 tells of AI-generated UI — Kesai",
+  `<main class="canvas">
+    <section class="left">
       <div class="brand-row">
         ${MARK_SVG}
         <span class="wordmark">Kesai</span>
@@ -854,92 +808,91 @@ const TELLS_OG_HTML = wrapHtml(
       </div>
       <div class="hero-copy">
         <h1 class="headline">
-          30 tells of<br /><span class="muted">AI-generated UI.</span>
+          30 tells of<br />AI-generated UI.
         </h1>
         <p class="subcopy">
-          Each drawn live as the AI default and as the fix — with clear rules and automated checks.
+          Each drawn live as the AI default and as the fix, with rules and automated checks.
         </p>
       </div>
-      <div class="meta-foot">
-        <span class="domain">kesai.dev/design/tells</span>
-        <span class="sep"></span>
-        <span>30 tells</span>
-        <span class="sep"></span>
-        <span class="accent">65 checks</span>
+      <div class="action-row">
+        <a class="primary-cta" href="https://kesai.dev/design/tells">Browse 30 tells</a>
+        <span class="secondary-note">65 checks</span>
       </div>
-    </div>
+    </section>
 
-    <div class="right">
+    <section class="right">
       <div class="stack">
-        <div class="specimen bad-spec">
-          <div class="spec-bar mono">
-            <span class="bad">× AI default</span>
-            <span class="tell-tags">status-dots · dot-separators · nested-frames</span>
-          </div>
+        <article class="specimen bad-spec" data-kesai-ignore="true">
+          <header class="spec-bar">
+            <span class="bad">AI default</span>
+            <span class="tell-tags">status-dots, nested-frames, dot-separators</span>
+          </header>
           <div class="spec-body">
             <div class="nested-outer">
               <div class="nested-title">Monitors</div>
               <div class="slop-item">
                 <span class="left-s"><i class="dot g"></i>checkout-api</span>
-                <span class="right-s mono">142 ms · 1m ago</span>
+                <span class="right-s tabular">142 ms · 1m ago</span>
               </div>
               <div class="slop-item">
                 <span class="left-s"><i class="dot r"></i>search</span>
-                <span class="right-s mono">Timeout · 1m ago</span>
+                <span class="right-s tabular">Timeout · 1m ago</span>
               </div>
               <div class="slop-item">
                 <span class="left-s"><i class="dot g"></i>webhooks</span>
-                <span class="right-s mono">88 ms · 1m ago</span>
+                <span class="right-s tabular">88 ms · 1m ago</span>
               </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="specimen good-spec">
-          <div class="spec-bar mono">
-            <span class="good">✓ Fixed</span>
-            <span class="tell-tags ok-t">single surface, text status, tabular</span>
-          </div>
+        <article class="specimen good-spec">
+          <header class="spec-bar">
+            <span class="good">Fixed</span>
+            <span class="tell-tags ok-t">Single surface, text status, tabular columns</span>
+          </header>
           <div class="spec-body">
             <div class="clean-head">
-              <span class="clean-title">Monitors</span>
+              <h2 class="clean-title">Monitors</h2>
               <span class="clean-sub">Checked every minute</span>
             </div>
-            <div class="clean-table">
-              <div class="c-row">
-                <span class="c-name">checkout-api</span>
-                <span class="c-status up">Up</span>
-                <span class="c-lat mono">142 ms</span>
-                <span class="c-age mono">1m ago</span>
-              </div>
-              <div class="c-row">
-                <span class="c-name">search</span>
-                <span class="c-status down">Down</span>
-                <span class="c-lat mono down-t">Timeout</span>
-                <span class="c-age mono">1m ago</span>
-              </div>
-              <div class="c-row">
-                <span class="c-name">webhooks</span>
-                <span class="c-status up">Up</span>
-                <span class="c-lat mono">88 ms</span>
-                <span class="c-age mono">1m ago</span>
-              </div>
-            </div>
+            <table class="clean-table" aria-label="Service monitors">
+              <tbody>
+                <tr>
+                  <td class="c-name">checkout-api</td>
+                  <td><span class="c-status up">Up</span></td>
+                  <td class="c-lat tabular">142 ms</td>
+                  <td class="c-age tabular">1m ago</td>
+                </tr>
+                <tr>
+                  <td class="c-name">search</td>
+                  <td><span class="c-status down">Down</span></td>
+                  <td class="c-lat tabular down-t">Timeout</td>
+                  <td class="c-age tabular">1m ago</td>
+                </tr>
+                <tr>
+                  <td class="c-name">webhooks</td>
+                  <td><span class="c-status up">Up</span></td>
+                  <td class="c-lat tabular">88 ms</td>
+                  <td class="c-age tabular">1m ago</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
+        </article>
       </div>
-    </div>
-  </div>`,
+    </section>
+  </main>`,
   /* css */ `
   .stack {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
   }
   .specimen {
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
   }
   .good-spec {
@@ -950,29 +903,30 @@ const TELLS_OG_HTML = wrapHtml(
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 18px;
+    padding: 12px 20px;
     background: var(--stage);
     border-bottom: 1px solid var(--line);
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
   }
   .bad { color: var(--danger); }
   .good { color: var(--ok); }
   .tell-tags {
-    font-size: 11px;
+    font-size: 13px;
+    font-weight: 400;
     color: var(--fg-subtle);
   }
   .tell-tags.ok-t { color: var(--fg-muted); }
   .spec-body {
-    padding: 16px 18px 18px;
+    padding: 16px 20px;
   }
   /* Slop specimen */
-  .bad-spec .spec-body { opacity: 0.78; }
+  .bad-spec .spec-body { opacity: 0.76; }
   .nested-outer {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px 14px;
+    border-radius: 12px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -981,7 +935,6 @@ const TELLS_OG_HTML = wrapHtml(
     font-size: 13px;
     font-weight: 600;
     color: var(--fg-muted);
-    margin-bottom: 2px;
   }
   .slop-item {
     display: flex;
@@ -989,14 +942,14 @@ const TELLS_OG_HTML = wrapHtml(
     justify-content: space-between;
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 8px 12px;
     font-size: 13px;
   }
   .left-s {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     color: var(--fg-muted);
   }
   .dot {
@@ -1005,10 +958,10 @@ const TELLS_OG_HTML = wrapHtml(
     border-radius: 999px;
     display: inline-block;
   }
-  .dot.g { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-  .dot.r { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+  .dot.g { background: var(--ok); }
+  .dot.r { background: var(--danger); }
   .right-s {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--fg-subtle);
   }
   /* Fixed specimen */
@@ -1019,39 +972,38 @@ const TELLS_OG_HTML = wrapHtml(
     margin-bottom: 12px;
   }
   .clean-title {
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--fg);
   }
   .clean-sub {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--fg-subtle);
   }
   .clean-table {
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    border-collapse: collapse;
   }
-  .c-row {
-    display: grid;
-    grid-template-columns: 1.45fr 0.75fr 0.9fr 0.7fr;
-    align-items: center;
-    padding: 10px 0;
+  .clean-table td {
+    padding: 8px 0;
     border-top: 1px solid var(--line);
-    font-size: 14px;
+    font-size: 16px;
+    vertical-align: middle;
   }
-  .c-name { font-weight: 500; color: var(--fg); }
-  .c-status { font-size: 12.5px; font-weight: 600; width: fit-content; }
+  .c-name { font-weight: 500; color: var(--fg); width: 42%; }
+  .c-status { font-size: 13px; font-weight: 600; display: inline-block; }
   .c-status.up { color: var(--fg-muted); font-weight: 500; }
   .c-status.down {
     color: var(--danger);
     background: var(--danger-soft);
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    line-height: 1.1;
   }
-  .c-lat { text-align: right; font-size: 13px; color: var(--fg-muted); }
+  .c-lat { text-align: right; font-size: 13px; color: var(--fg-muted); width: 22%; }
   .c-lat.down-t { color: var(--danger); font-weight: 500; }
-  .c-age { text-align: right; font-size: 12.5px; color: var(--fg-subtle); }
+  .c-age { text-align: right; font-size: 13px; color: var(--fg-subtle); width: 16%; }
   `,
 );
 
@@ -1062,11 +1014,17 @@ const CARDS = [
 ];
 
 async function main() {
+  const runAudit = process.argv.includes("--audit");
+  const mcpUrl = (process.env.KESAI_MCP_URL || "https://mcp.kesai.dev").replace(/\/+$/, "");
+  const auditScript = runAudit ? await (await fetch(`${mcpUrl}/design/audit.js`)).text() : null;
+
   const pw = loadPlaywright();
   const browser = await pw.chromium.launch({ headless: true });
+  const audits = [];
   try {
     const context = await browser.newContext({
       viewport: { width: 1200, height: 630 },
+      colorScheme: "dark",
       deviceScaleFactor: 1,
     });
     const page = await context.newPage();
@@ -1078,10 +1036,34 @@ async function main() {
       await page.screenshot({ path: outPath, type: "png" });
       const sizeKb = (statSync(outPath).size / 1024).toFixed(1);
       console.log(`Generated ${path.relative(REPO_ROOT, outPath)} (${sizeKb} KB)`);
+      if (auditScript) {
+        const raw = await page.evaluate(auditScript);
+        audits.push({ file: card.file, raw: typeof raw === "string" ? raw : JSON.stringify(raw) });
+      }
     }
     await context.close();
   } finally {
     await browser.close();
+  }
+
+  if (runAudit && audits.length) {
+    const token = process.env.KESAI_TOKEN?.trim();
+    const res = await fetch(`${mcpUrl}/design/audits`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ audits: audits.map((a) => a.raw) }),
+    });
+    if (!res.ok) {
+      throw new Error(`Audit upload failed (HTTP ${res.status}): ${await res.text()}`);
+    }
+    const uploaded = await res.json();
+    console.log(
+      "Kesai auditIds:",
+      JSON.stringify(audits.map((a, i) => ({ file: a.file, auditId: uploaded.auditIds[i] }))),
+    );
   }
 }
 
