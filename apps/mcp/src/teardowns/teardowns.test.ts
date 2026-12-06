@@ -2,7 +2,7 @@
 // in-memory Twenty (AGPL, rebuild kit, verified), an MIT product with no kit yet and a legacy
 // public capture that stays hidden unless asked for.
 import { describe, expect, test } from "bun:test";
-import type { PartKit, PartVerification } from "@cc/core/sites";
+import type { PartDeep, PartKit, PartVerification } from "@cc/core/sites";
 import { createApp } from "../app.ts";
 import { createMemorySites, type MemorySitesData, type PartRecord } from "../sites.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "../testing.ts";
@@ -37,6 +37,26 @@ const part = (id: string, extra: Partial<PartRecord>): Part => {
   };
 };
 
+const A11Y: NonNullable<PartRecord["a11y"]> = {
+  role: "complementary",
+  keyboard: [
+    { id: "arrow-down-moves", check: "Arrow Down moves the highlight", pass: true },
+    {
+      id: "highlight-announced",
+      check: "The highlighted item is exposed to screen readers",
+      pass: false,
+      note: "No aria-activedescendant; the highlight is visual only",
+    },
+    {
+      id: "escape-returns-focus",
+      check: "Escape returns focus to the trigger",
+      pass: false,
+      note: "Focus went to the body",
+    },
+  ],
+  axe: { violations: 0, checkedAt: "2026-12-06T18:52:29.035Z" },
+};
+
 const teardownFields = (component: string): Partial<PartRecord> => ({
   source: {
     path: FILE,
@@ -55,25 +75,7 @@ const teardownFields = (component: string): Partial<PartRecord> => ({
     },
     { state: "filled", variants: ["light"], note: "Typed “compan”" },
   ],
-  a11y: {
-    role: "complementary",
-    keyboard: [
-      { id: "arrow-down-moves", check: "Arrow Down moves the highlight", pass: true },
-      {
-        id: "highlight-announced",
-        check: "The highlighted item is exposed to screen readers",
-        pass: false,
-        note: "No aria-activedescendant; the highlight is visual only",
-      },
-      {
-        id: "escape-returns-focus",
-        check: "Escape returns focus to the trigger",
-        pass: false,
-        note: "Focus went to the body",
-      },
-    ],
-    axe: { violations: 0, checkedAt: "2026-12-06T18:52:29.035Z" },
-  },
+  a11y: A11Y,
 });
 
 const KIT: PartKit = {
@@ -89,6 +91,60 @@ const KIT: PartKit = {
   ],
   credit: "Behaviour modelled on Twenty (AGPL-3.0); clean-room code, MIT.",
   cleanRoom: { specPath: "tools/kits/specs/twenty/command-menu.md", builderSawSource: false },
+};
+
+// Fictional deep capture: values, motion and a recording, plus a screen-reader run with silent keys.
+const DEEP: PartDeep = {
+  capturedAt: "2026-12-06T20:00:00.000Z",
+  measured: {
+    values: [
+      { element: "panel", property: "width", value: "400px" },
+      {
+        element: "panel",
+        property: "background",
+        value: "#fcfcfd",
+        token: "--tw-background-primary",
+        source: { path: "packages/twenty-front/src/theme/background.ts", line: 12 },
+      },
+      {
+        element: "row",
+        property: "height",
+        value: "32px",
+        source: { path: "packages/twenty-front/src/menu/MenuItem.tsx", line: 41 },
+      },
+      { element: "row", property: "background", value: "#f1f1f3", state: "hover" },
+    ],
+    motion: [
+      {
+        element: "panel",
+        property: "transform",
+        durationMs: 200,
+        easing: "ease-out",
+        delayMs: 50,
+        trigger: "open",
+      },
+    ],
+    checkedAt: "2026-12-06T20:00:00.000Z",
+  },
+  recordings: [
+    {
+      flow: "open-move-close",
+      file: "sites/twenty/rec/cm.open-move-close.webm",
+      frames: ["sites/twenty/rec/cm.01.webp", "sites/twenty/rec/cm.02.webp"],
+      steps: [{ key: "ControlOrMeta+k" }, { key: "ArrowDown" }, { key: "Escape" }],
+      variant: "light",
+    },
+  ],
+};
+const SCREEN_READER = {
+  tool: "@guidepup/virtual-screen-reader@0.33.0",
+  flow: "open-move-close",
+  steps: [
+    { key: "ControlOrMeta+k", spoken: ["complementary", "Search, edit text"] },
+    { key: "ArrowDown", spoken: [] },
+    { key: "Escape", spoken: [] },
+  ],
+  checkedAt: "2026-12-06T20:00:00.000Z",
 };
 
 const VERIFICATION: PartVerification = {
@@ -196,6 +252,8 @@ function fixture(designMd: string | null = "# Twenty DESIGN.md\n\n## Colour\n- a
         kit: KIT,
         verification: VERIFICATION,
         ...teardownFields("SidePanelForDesktop"),
+        deep: DEEP,
+        a11y: { ...A11Y, screenReader: SCREEN_READER },
       }),
       part("sketchpad/canvas/help-dialog", {
         label: "Keyboard shortcuts dialog",
@@ -323,6 +381,54 @@ describe("get_part_dossier", () => {
     expect(text).toContain(
       "**Verification**\nOriginal 1/3 · Kit 3/3 · visual 0.93 (0.91–0.95; lowest filled (light) 0.91) (checked 2026-12-06).\nThe kit passes what the original fails: highlight-announced, escape-returns-focus.",
     );
+  });
+
+  test("reports measured values by element with source and token, motion, recordings and the screen reader", async () => {
+    const { call } = setup();
+    const res = await call("get_part_dossier", { site: "twenty", part: "command menu" });
+    const d = res.structuredContent;
+    const text = res.content[0]?.text ?? "";
+    expect(d.deep.measured).toEqual([
+      {
+        element: "panel",
+        values: [
+          { property: "width", value: "400px" },
+          {
+            property: "background",
+            value: "#fcfcfd",
+            token: "--tw-background-primary",
+            source: "packages/twenty-front/src/theme/background.ts:12",
+          },
+        ],
+      },
+      {
+        element: "row",
+        values: [
+          {
+            property: "height",
+            value: "32px",
+            source: "packages/twenty-front/src/menu/MenuItem.tsx:41",
+          },
+          { property: "background", value: "#f1f1f3", state: "hover" },
+        ],
+      },
+    ]);
+    expect(d.deep.recordings[0].url).toBe(
+      "https://previews.test/sites/twenty/rec/cm.open-move-close.webm",
+    );
+    expect(text).toContain("build with these, not estimates from the screenshots");
+    expect(text).toContain(
+      "- panel: width 400px; background #fcfcfd (--tw-background-primary, background.ts:12)",
+    );
+    expect(text).toContain("- row: height 32px (MenuItem.tsx:41); background #f1f1f3 [hover]");
+    expect(text).toContain("**Motion**\n- panel transform 200ms ease-out, 50ms delay on open");
+    expect(text).toContain(
+      "- open-move-close (light): ControlOrMeta+k → ArrowDown → Escape [video](",
+    );
+    expect(d.screenReader.silent).toEqual(["ArrowDown", "Escape"]);
+    expect(text).toContain("- `ControlOrMeta+k` → “complementary”, “Search, edit text”");
+    expect(text).toContain("- `ArrowDown` → (silent)");
+    expect(text).toContain("Silent after: ArrowDown, Escape.");
   });
 
   test("unknown part lists the real ones", async () => {
@@ -692,6 +798,11 @@ describe("rebuild_like skill", () => {
     const text = prompt.messages[0].content.text as string;
     for (const step of ["find_teardown", "get_part_dossier", "get_build_kit", "verify_build"])
       expect(text).toContain(step);
+    // Agents build from the measured values, not from estimates off the screenshots.
+    expect(text).toContain("Use the dossier's measured values for every size");
+    expect(text).toContain("Don't estimate values from the screenshots.");
+    expect(text).toContain("which keys are silent");
+    expect(text).toContain("it is not a full match");
     const res = await rpc("resources/read", { uri: "kesai://skills/rebuild-like" });
     expect(res.contents[0].text).toContain("# Skill: rebuild-like");
   });

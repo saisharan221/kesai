@@ -23,6 +23,7 @@ import {
   siteSlugSchema,
   sourceView,
 } from "../sites.ts";
+import { deepLines, measuredByElement, screenReaderView } from "./deep.ts";
 import { type Candidate, parseQuery, rank } from "./rank.ts";
 import { REBUILD_LIKE_SKILL } from "./skills.ts";
 import {
@@ -304,7 +305,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
     {
       title: "Get part dossier",
       description:
-        "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette), closest installable components with what each lacks, and the licence verdict. Call after find_teardown and before get_build_kit.",
+        "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette; per element with the source line and token they come from), motion timings, keyboard recordings, the screen-reader transcript (what is spoken after each key, silent keys called out), closest installable components with what each lacks, and the licence verdict. Call after find_teardown and before get_build_kit.",
       inputSchema: { site: siteSlugSchema.describe("Site slug, e.g. `twenty`."), part: partSchema },
       annotations: { title: "Get part dossier", ...READ_ONLY, openWorldHint: false },
     },
@@ -338,6 +339,20 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           : null,
         verification: part.verification ?? null,
         verificationSummary: verificationSummary(part.verification),
+        deep: part.deep
+          ? {
+              capturedAt: part.deep.capturedAt ?? null,
+              checkedAt: part.deep.measured?.checkedAt ?? null,
+              measured: measuredByElement(part.deep),
+              motion: part.deep.measured?.motion ?? [],
+              recordings: (part.deep.recordings ?? []).map((r) => ({
+                ...r,
+                url: previewAssetUrl(site.previewOrigin, r.file),
+                frames: r.frames.map((f) => previewAssetUrl(site.previewOrigin, f)),
+              })),
+            }
+          : null,
+        screenReader: screenReaderView(part.a11y),
       };
       const kb = v.a11y?.keyboard ?? [];
       const failsKb = kb.filter((k) => !k.pass);
@@ -382,6 +397,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
               .filter(Boolean)
               .join(" · ")
           : "No measurements.",
+        ...deepLines(part.deep, part.a11y, (key) => previewAssetUrl(site.previewOrigin, key)),
         "",
         "**Closest components**",
         ...(data.noMatch
