@@ -87,11 +87,10 @@ export function buildProtectedResourceMetadata(
   siteUrl: string,
 ) {
   const base = siteUrl.replace(/\/+$/, "");
-  const servers = issuer === base ? [issuer] : [issuer, base];
   return {
     resource: resourceUrl,
-    authorization_servers: servers,
-    scopes_supported: ["openid", "profile", "email", "mcp:read"],
+    authorization_servers: [issuer],
+    scopes_supported: ["openid", "profile", "email"],
     bearer_methods_supported: ["header"],
     resource_documentation: `${base}/auth.md`,
   };
@@ -157,20 +156,27 @@ function decodeBase64UrlJson(segment: string): Record<string, unknown> | null {
   }
 }
 
-function allowedAudiences(resourceUrl: string, siteUrl: string): Set<string> {
+function allowedAudiences(
+  resourceUrl: string,
+  siteUrl: string,
+  issuer: string,
+  clientId?: string,
+): Set<string> {
   const set = new Set<string>();
-  const add = (raw: string) => {
-    const trimmed = raw.replace(/\/+$/, "");
+  const add = (raw: string | undefined) => {
+    const trimmed = raw?.trim().replace(/\/+$/, "");
     if (!trimmed) return;
     set.add(trimmed);
     try {
       set.add(new URL(trimmed).origin);
     } catch {
-      // Ignore malformed URLs.
+      // Non-URL audience values (e.g. OAuth client_id) stay verbatim.
     }
   };
   add(resourceUrl);
   add(siteUrl);
+  add(issuer);
+  add(clientId);
   return set;
 }
 
@@ -281,7 +287,13 @@ async function verifyJwtToken(
   if (typeof payload.nbf === "number" && nowSec + CLOCK_SKEW_SECONDS < payload.nbf) {
     return { ok: false, error: "invalid_token", description: "Token not yet valid." };
   }
-  if (!audienceMatches(payload.aud, allowedAudiences(resourceUrl, siteUrl))) {
+  const jwtClientId = typeof payload.azp === "string" ? payload.azp : undefined;
+  if (
+    !audienceMatches(
+      payload.aud,
+      allowedAudiences(resourceUrl, siteUrl, config.issuer, jwtClientId),
+    )
+  ) {
     return { ok: false, error: "invalid_token", description: "Token audience mismatch." };
   }
 
@@ -383,7 +395,13 @@ async function verifyOpaqueOAuthToken(
         return { ok: false, error: "invalid_token", description: "OAuth access token expired." };
       }
     }
-    if (!audienceMatches(data.aud ?? data.audience, allowedAudiences(resourceUrl, siteUrl))) {
+    const oauthClientId = typeof data.client_id === "string" ? data.client_id : undefined;
+    if (
+      !audienceMatches(
+        data.aud ?? data.audience,
+        allowedAudiences(resourceUrl, siteUrl, config.issuer, oauthClientId),
+      )
+    ) {
       return { ok: false, error: "invalid_token", description: "OAuth token audience mismatch." };
     }
     return {

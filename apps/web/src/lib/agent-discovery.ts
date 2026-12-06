@@ -348,9 +348,9 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
       ? {
           required: true,
           type: "oauth2",
-          authorizationServers: [issuer, base],
+          authorizationServers: [issuer],
           protectedResourceMetadata: `${mcpOrigin}/.well-known/oauth-protected-resource`,
-          scopes: ["openid", "profile", "email", "mcp:read"],
+          scopes: ["openid", "profile", "email"],
           documentationUrl: `${base}/auth.md`,
         }
       : { required: false },
@@ -520,6 +520,19 @@ export function buildOAuthProtectedResource(site: AgentDiscoverySite) {
     resource_name: site.siteName,
     authorization_servers: [base],
     scopes_supported: scopes,
+    bearer_methods_supported: ["header"],
+    resource_documentation: `${base}/auth.md`,
+  };
+}
+
+export function buildMcpOAuthProtectedResource(site: AgentDiscoverySite) {
+  const base = normalizeSiteUrl(site.siteUrl);
+  const clerk = site.clerkIssuer?.replace(/\/+$/, "") || null;
+  return {
+    resource: site.mcpUrl,
+    resource_name: `${site.siteName} MCP`,
+    authorization_servers: clerk ? [clerk] : [base],
+    scopes_supported: clerk ? ["openid", "profile", "email"] : ["mcp:read"],
     bearer_methods_supported: ["header"],
     resource_documentation: `${base}/auth.md`,
   };
@@ -942,6 +955,7 @@ export async function handleAgentDiscovery(
     path === "/.well-known/ai-catalog.json" ||
     path === "/.well-known/poppy.json" ||
     path === "/.well-known/oauth-protected-resource" ||
+    path === "/.well-known/oauth-protected-resource/mcp" ||
     path === "/.well-known/oauth-authorization-server" ||
     path === "/.well-known/openid-configuration" ||
     path === "/auth.md" ||
@@ -997,6 +1011,10 @@ export async function handleAgentDiscovery(
     }
     if (path === "/.well-known/oauth-protected-resource") {
       const prm = buildOAuthProtectedResource(site);
+      return respondBody(method, JSON.stringify(prm, null, 2), "application/json; charset=utf-8");
+    }
+    if (path === "/.well-known/oauth-protected-resource/mcp") {
+      const prm = buildMcpOAuthProtectedResource(site);
       return respondBody(method, JSON.stringify(prm, null, 2), "application/json; charset=utf-8");
     }
     if (
