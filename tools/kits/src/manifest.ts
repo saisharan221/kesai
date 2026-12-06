@@ -23,9 +23,25 @@ export const kitFileSchema = z
   .object({
     /** Path inside the kit folder, and the file name it installs as. */
     path: z.string().regex(/^[a-z0-9][a-z0-9./-]*\.(tsx|ts|css)$/, "kebab-case .tsx/.ts/.css"),
-    type: z.enum(["registry:component", "registry:ui", "registry:lib", "registry:hook"]),
+    type: z.enum([
+      "registry:component",
+      "registry:ui",
+      "registry:lib",
+      "registry:hook",
+      "registry:file",
+    ]),
+    /** registry:file only: where it lands, relative to the project root (e.g. a test file). */
+    target: z
+      .string()
+      .regex(/^[a-z0-9][a-z0-9./-]*$/)
+      .refine((t) => !t.split("/").includes(".."), "Stay inside the project")
+      .optional(),
   })
-  .strict();
+  .strict()
+  .refine((f) => (f.type === "registry:file") === !!f.target, {
+    message: "registry:file needs a target; other types must not set one",
+    path: ["target"],
+  });
 
 export const kitManifestSchema = z
   .object({
@@ -57,6 +73,8 @@ export const kitManifestSchema = z
     sourceFiles: z.array(z.string().min(1)).max(60).optional(),
     /** npm packages the kit imports. */
     dependencies: z.array(z.string().min(1)).default([]),
+    /** npm packages only its dev files import (e.g. @playwright/test for the shipped spec). */
+    devDependencies: z.array(z.string().min(1)).default([]),
     /** shadcn registry items it needs (e.g. `command`). */
     registryDependencies: z.array(z.string().min(1)).default([]),
     /** CSS variables per theme, merged into the app's stylesheet by shadcn. */

@@ -24,6 +24,7 @@ const INSTALL_DIR: Record<KitManifest["files"][number]["type"], string> = {
   "registry:ui": "components/ui",
   "registry:lib": "lib",
   "registry:hook": "hooks",
+  "registry:file": "",
 };
 
 export const itemName = (m: KitManifest) => `${m.site}-${m.part}`;
@@ -48,7 +49,8 @@ export function lintKit(kit: LoadedKit): string[] {
       if (!spec || spec.startsWith("@/") || spec.startsWith("./")) continue;
       const pkg = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
       if (pkg === "react" || pkg === "react-dom") continue;
-      if (!m.dependencies.some((d) => d.replace(/@[^@/]*$/, "") === pkg || d === pkg)) {
+      const declared = [...m.dependencies, ...m.devDependencies];
+      if (!declared.some((d) => d.replace(/@[^@/]*$/, "") === pkg || d === pkg)) {
         problems.push(`${file}: imports ${spec} but ${pkg} is not in dependencies`);
       }
     }
@@ -72,9 +74,11 @@ export function registryItem(kit: LoadedKit) {
     description: m.description,
     author: "Kesai Teardowns",
     dependencies: m.dependencies,
+    ...(m.devDependencies.length ? { devDependencies: m.devDependencies } : {}),
     registryDependencies: m.registryDependencies,
     files: m.files.map((f) => ({
       path: `registry/kesai/${itemName(m)}/${f.path}`,
+      ...(f.target ? { target: f.target } : {}),
       type: f.type,
       content: kit.contents.get(f.path) ?? "",
     })),
@@ -103,7 +107,7 @@ export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): PartKit {
     ...(m.basis ? { basis: m.basis } : {}),
     registryUrl: url,
     installCmd: `npx shadcn@latest add ${url}`,
-    files: m.files.map((f) => `${INSTALL_DIR[f.type]}/${path.basename(f.path)}`),
+    files: m.files.map((f) => f.target ?? `${INSTALL_DIR[f.type]}/${path.basename(f.path)}`),
     fixes: m.fixes,
     credit: m.credit,
     ...(m.cleanRoom ? { cleanRoom: m.cleanRoom } : {}),
