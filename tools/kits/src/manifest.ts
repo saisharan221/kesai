@@ -30,10 +30,10 @@ export const kitFileSchema = z
       "registry:hook",
       "registry:file",
     ]),
-    /** registry:file only: where it lands, relative to the project root (e.g. a test file). */
+    /** registry:file only: where it lands; `~/` is the project root (shadcn's convention). */
     target: z
       .string()
-      .regex(/^[a-z0-9][a-z0-9./-]*$/)
+      .regex(/^(~\/)?[a-z0-9][a-z0-9./-]*$/)
       .refine((t) => !t.split("/").includes(".."), "Stay inside the project")
       .optional(),
   })

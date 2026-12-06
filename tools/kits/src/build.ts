@@ -107,7 +107,9 @@ export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): PartKit {
     ...(m.basis ? { basis: m.basis } : {}),
     registryUrl: url,
     installCmd: `npx shadcn@latest add ${url}`,
-    files: m.files.map((f) => f.target ?? `${INSTALL_DIR[f.type]}/${path.basename(f.path)}`),
+    files: m.files.map(
+      (f) => f.target?.replace(/^~\//, "") ?? `${INSTALL_DIR[f.type]}/${path.basename(f.path)}`,
+    ),
     fixes: m.fixes,
     credit: m.credit,
     ...(m.cleanRoom ? { cleanRoom: m.cleanRoom } : {}),
