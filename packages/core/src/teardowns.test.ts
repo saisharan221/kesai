@@ -148,6 +148,52 @@ describe("verification", () => {
     );
   });
 
+  it("takes unreached states with a reason, missing originals, a size score and check kinds", () => {
+    const visual = (extra: Record<string, unknown>, state: Record<string, unknown> = {}) => ({
+      ...kit,
+      visual: {
+        score: 0.5,
+        perState: [{ state: "open", variant: "light", score: 0, ...state }],
+        ...extra,
+      },
+    });
+    const note = "Hover needs a pointer the runner lacks";
+    expect(ok(partVerificationSchema, visual({}, { reached: false, note }))).toBe(true);
+    expect(ok(partVerificationSchema, visual({}, { reached: false }))).toBe(false);
+    expect(ok(partVerificationSchema, visual({}, { reached: false, note, score: 0.4 }))).toBe(
+      false,
+    );
+    expect(ok(partVerificationSchema, visual({}, { reached: true, note }))).toBe(false);
+    const missing = [{ state: "hover", variant: "dark", why: "No dark hover capture" }];
+    expect(ok(partVerificationSchema, visual({ missing }))).toBe(true);
+    expect(
+      ok(partVerificationSchema, visual({ missing: [{ state: "hover", variant: "dark" }] })),
+    ).toBe(false);
+    const per = {
+      state: "open",
+      variant: "light",
+      kit: { w: 1296, h: 1107 },
+      original: { w: 1400, h: 1196 },
+    };
+    expect(ok(partVerificationSchema, visual({ size: { score: 0.93, perState: [per] } }))).toBe(
+      true,
+    );
+    expect(ok(partVerificationSchema, visual({ size: { score: 1.2, perState: [] } }))).toBe(false);
+    expect(
+      ok(
+        partVerificationSchema,
+        visual({ size: { score: 1, perState: [{ ...per, kit: { w: 0, h: 1 } }] } }),
+      ),
+    ).toBe(false);
+    const checks = (kind: string) => ({
+      ...kit,
+      behaviour: { passed: 1, total: 1, checks: [{ id: "escape-closes", pass: true, kind }] },
+    });
+    expect(ok(partVerificationSchema, checks("axe"))).toBe(true);
+    expect(ok(partVerificationSchema, checks("keyboard"))).toBe(true);
+    expect(ok(partVerificationSchema, checks("mouse"))).toBe(false);
+  });
+
   it("reads the results file and drops its raw runs", () => {
     const parsed = verificationFileSchema.parse({ ...kit, original, runs: [{ any: "thing" }] });
     expect("runs" in parsed).toBe(false);
