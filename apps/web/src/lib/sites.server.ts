@@ -9,6 +9,7 @@ import {
   type PartBox,
   type PartCrop,
   type PartMatch,
+  type PartReview,
   type ScreenPattern,
   type ScreenSpecs,
   type SiteLogo,
@@ -27,12 +28,20 @@ import {
   siteParts,
   siteScreens,
   sites,
+  sql,
 } from "@cc/db";
 import { openThumbPath, previewAsset, toEntry } from "./catalog.server.ts";
 import { isDbConfigured, withDb } from "./db.server.ts";
 import { FIXTURES_ON, fixtureGallery, fixtureSeenIn, fixtureSitePage } from "./sites.fixture.ts";
 import { sitePath } from "./sites.ts";
-import type { TeardownPart, TeardownSite, TeardownSummary } from "./teardown.ts";
+import {
+  gradesOf,
+  stateViews,
+  type TeardownPart,
+  type TeardownSite,
+  type TeardownSummary,
+  teardownSite,
+} from "./teardown.ts";
 import { TtlCache } from "./ttl-cache.ts";
 
 const SITES_TTL_MS = 60 * 60_000;
@@ -255,6 +264,39 @@ async function entries(db: Database, ids: readonly string[]): Promise<Map<string
   );
 }
 
+/** A part's teardown, when it was traced to source; matches keep the live (graded-first) order. */
+function teardownOf(
+  part: typeof siteParts.$inferSelect,
+  live: (id: string) => boolean,
+): TeardownPart | null {
+  if (!part.source) return null;
+  const review = part.review as PartReview | string | null;
+  return {
+    source: part.source,
+    states: stateViews(part.states ?? [], cropOf(part.crop)),
+    a11y: part.a11y ?? null,
+    grades: gradesOf(liveMatches(part.matches ?? [], live)),
+    noMatch: part.noMatch ?? null,
+    review: typeof review === "string" ? { note: review } : review,
+  };
+}
+
+function summaryOf(
+  part: typeof siteParts.$inferSelect,
+  site: TeardownSite | null,
+  live: (id: string) => boolean,
+): TeardownSummary | null {
+  if (!site || !part.source) return null;
+  const [top] = liveMatches(part.matches ?? [], live, 1);
+  return {
+    grade: top?.grade ?? null,
+    source: part.source,
+    licence: site.licence,
+    copy: site.copy,
+    version: site.version.tag,
+  };
+}
+
 function bestMatch(
   matches: readonly PartMatch[] | null,
   byId: ReadonlyMap<string, MatchEntry>,
@@ -271,6 +313,10 @@ async function galleryParts(db: Database, type?: string, limit = 200): Promise<G
       screen: siteScreens.slug,
       siteName: sites.name,
       siteLogo: sites.logo,
+      captureMethod: sites.captureMethod,
+      licence: sites.licence,
+      repo: sites.repo,
+      version: sites.version,
     })
     .from(siteParts)
     .innerJoin(siteScreens, eq(siteParts.screenId, siteScreens.id))
@@ -287,7 +333,8 @@ async function galleryParts(db: Database, type?: string, limit = 200): Promise<G
   const byId = await entries(db, [
     ...new Set(rows.flatMap((r) => (r.part.matches ?? []).map((m) => m.id))),
   ]);
-  return rows.flatMap(({ part, screen, siteName, siteLogo }) => {
+  const live = (id: string) => byId.has(id);
+  return rows.flatMap(({ part, screen, siteName, siteLogo, ...site }) => {
     const crop = cropOf(part.crop);
     if (!crop) return [];
     return [
@@ -302,14 +349,14 @@ async function galleryParts(db: Database, type?: string, limit = 200): Promise<G
         crop,
         match: bestMatch(part.matches, byId),
         builtWith: claimOf(part),
-        teardown: null,
+        teardown: summaryOf(part, teardownSite(site), live),
       },
     ];
   });
 }
 
 async function gallery(db: Database): Promise<SitesGallery> {
-  const [siteRows, parts, refs] = await Promise.all([
+  const [siteRows, parts, refs, states] = await Promise.all([
     db
       .select()
       .from(sites)
@@ -320,7 +367,17 @@ async function gallery(db: Database): Promise<SitesGallery> {
       .select({ site: siteScreens.siteSlug, patterns: siteScreens.patterns })
       .from(siteScreens)
       .where(eq(siteScreens.referenceStatus, "approved")),
+    db
+      .select({
+        site: siteParts.siteSlug,
+        n: sql<number>`coalesce(sum(jsonb_array_length(${siteParts.states})), 0)::int`,
+      })
+      .from(siteParts)
+      .where(eq(siteParts.status, "approved"))
+      .groupBy(siteParts.siteSlug),
   ]);
+  const stateCounts = new Map<string, number>();
+  for (const r of states) stateCounts.set(r.site, (stateCounts.get(r.site) ?? 0) + r.n);
   const patternsOf = (slug: string) => [
     ...new Set(refs.filter((r) => r.site === slug).flatMap((r) => r.patterns ?? [])),
   ];
@@ -341,9 +398,9 @@ async function gallery(db: Database): Promise<SitesGallery> {
         logo: logoOf(s.logo),
         hero,
         patterns: patternsOf(s.slug),
-        teardown: null,
-        showcase: hero ? [hero] : [],
-        stateCount: 0,
+        teardown: teardownSite(s),
+        showcase: teardownSite(s) ? own.filter((p) => p.teardown).slice(0, 6) : hero ? [hero] : [],
+        stateCount: stateCounts.get(s.slug) ?? 0,
       },
     ];
   });
@@ -392,6 +449,7 @@ function getLiveSitePage(slug: string): Promise<SitePage | null> {
       const byId = await entries(db, [
         ...new Set(partRows.flatMap((r) => (r.part.matches ?? []).map((m) => m.id))),
       ]);
+      const live = (id: string) => byId.has(id);
       const parts: PartView[] = partRows.map(({ part, screen }) => ({
         key: `${screen}/${part.slug}`,
         screen,
@@ -404,11 +462,11 @@ function getLiveSitePage(slug: string): Promise<SitePage | null> {
         crop: cropOf(part.crop),
         builtWith: claimOf(part),
         notes: part.notes,
-        matches: liveMatches(part.matches ?? [], (id) => byId.has(id)).flatMap((m) => {
+        matches: liveMatches(part.matches ?? [], live).flatMap((m) => {
           const e = byId.get(m.id);
           return e ? [e] : [];
         }),
-        teardown: null,
+        teardown: teardownOf(part, live),
       }));
       const others = (await gallery(db)).sites;
       return {
@@ -424,7 +482,7 @@ function getLiveSitePage(slug: string): Promise<SitePage | null> {
           captureMethod: site.captureMethod,
           hero: site.hero,
           logo: logoOf(site.logo),
-          teardown: null,
+          teardown: teardownSite(site),
         },
         screens: screenRows.map((s) => ({
           slug: s.slug,

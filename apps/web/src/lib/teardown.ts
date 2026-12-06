@@ -1,104 +1,92 @@
-// Sites v2 teardown shapes, as the page reads them. Mirrors the contract Session B is landing in
-// the schema (site: captureMethod, licence, version, repo; part: source, states, a11y, graded
-// matches, noMatch, review). Until those columns exist, the server fills these from the dev
-// fixture only; real rows carry `teardown: null` and the page falls back to what v1 data has.
-// When B's types land, these interfaces become re-exports of theirs and this file keeps only the
-// presentation helpers below. Client-safe: no server imports.
+// Sites v2 teardowns as the page reads them. The contract (source, states, a11y, graded matches,
+// review, licence verdict) is Session B's, from `@cc/core/sites`; this file only adds the
+// presentation shapes the schema doesn't carry yet (an image per captured state) and small
+// formatting helpers. Client-safe: no server imports.
+import {
+  type CaptureMethod,
+  type CopyVerdict,
+  copyVerdict,
+  type MatchDiff,
+  type MatchGrade,
+  type NoMatch,
+  type PartA11y,
+  type PartMatch,
+  type PartReview,
+  type PartSource,
+  type PartState,
+  type PartStateCapture,
+  type ScreenVariant,
+  type SiteVersion,
+} from "@cc/core/sites";
 
-export type TeardownCaptureMethod = "public" | "self-hosted";
+export type { MatchDiff, MatchGrade, PartA11y, PartReview, PartSource, PartState, SiteVersion };
 
 /** Product-level facts for a teardown: what was captured, from which code, under which licence. */
 export interface TeardownSite {
-  captureMethod: TeardownCaptureMethod;
+  captureMethod: CaptureMethod;
   /** SPDX id of the product's own licence, e.g. `AGPL-3.0-only`. */
   licence: string;
-  version: { tag: string; commit: string };
+  version: SiteVersion;
   /** Repository URL, e.g. `https://github.com/twentyhq/twenty`. */
   repo: string;
-  /** Derived by the schema from `licence`: false for AGPL/GPL/SSPL and other copyleft. */
-  canCopyIntoClosedSource: boolean;
+  /** From `copyVerdict(licence)`: whether its code may go into closed-source work, and why. */
+  copy: CopyVerdict;
 }
 
-export type StateVariantName = "light" | "dark" | "phone";
+export function teardownSite(row: {
+  captureMethod: string;
+  licence: string | null;
+  repo: string | null;
+  version: SiteVersion | null;
+}): TeardownSite | null {
+  if (!row.licence || !row.repo || !row.version) return null;
+  return {
+    captureMethod: row.captureMethod as CaptureMethod,
+    licence: row.licence,
+    version: row.version,
+    repo: row.repo,
+    copy: copyVerdict(row.licence),
+  };
+}
 
 /** One captured image of a state. */
-export interface StateVariant {
-  variant: StateVariantName;
-  /** Absolute image URL (or data URI in the dev fixture). */
+export interface StateImage {
+  variant: ScreenVariant;
+  /** Absolute image URL. */
   image: string;
   /** Image pixels at the capture scale (1.5×), like `PartCrop`. */
   width: number;
   height: number;
 }
 
-export interface PartState {
-  /** `default`, `hover`, `focus`, `open`, `empty`, `error`… in the order they should scrub. */
-  state: string;
-  variants: StateVariant[];
+/**
+ * A captured state with the images to show for it. The schema records which variants a state was
+ * captured in; until it also records their image keys, only `default` has pictures (the part's
+ * crop) and other states show as listed, without an image.
+ */
+export interface StateView {
+  state: PartState;
+  variants: StateImage[];
+  /** Variants the capture lists, even where there's no image to show yet. */
+  captured: ScreenVariant[];
   note?: string;
 }
 
-export interface KeyboardCheck {
-  check: string;
-  pass: boolean;
-  note?: string;
-}
-
-export interface AxeViolation {
-  /** axe rule id, e.g. `aria-dialog-name`. */
-  id: string;
-  impact: "minor" | "moderate" | "serious" | "critical";
-  help: string;
-  nodes: number;
-}
-
-export interface PartA11y {
-  /** The ARIA role the part exposes, e.g. `dialog`, `combobox`. */
-  role: string;
-  keyboard: KeyboardCheck[];
-  axe: { violations: AxeViolation[]; checkedAt: string };
-}
-
-export const MATCH_GRADES = ["exact", "close", "adapt"] as const;
-export type MatchGrade = (typeof MATCH_GRADES)[number];
-
-export interface MatchDiff {
-  same: string[];
-  missing: string[];
-  differs: string[];
-}
-
-/** A graded match, keyed to a live preview id in `PartView.matches`. */
+/** A reviewer's grade and diff for one live preview in `PartView.matches`. */
 export interface GradedMatch {
   id: string;
   grade: MatchGrade;
   diff: MatchDiff;
 }
 
-export interface PartSource {
-  /** Repo-relative path. */
-  path: string;
-  line: number;
-  /** The component's name in the source, e.g. `InternalDatePicker`. */
-  component: string;
-  /** Pinned blob URL (at the captured commit), with the line anchor. */
-  url: string;
-}
-
-export interface PartReview {
-  status: "draft" | "approved";
-  reviewedAt: string;
-  reviewer: string | null;
-}
-
 export interface TeardownPart {
   source: PartSource;
-  states: PartState[];
+  states: StateView[];
   a11y: PartA11y | null;
-  /** Grades for `PartView.matches`, by preview id. */
+  /** Grades for `PartView.matches`, by preview id, in the order the matches are ranked. */
   grades: GradedMatch[];
-  noMatch: { reason: string } | null;
-  review: PartReview;
+  noMatch: NoMatch | null;
+  review: PartReview | null;
 }
 
 /** What /compare/$type needs about one real part to list it under "How real products build it". */
@@ -106,8 +94,45 @@ export interface TeardownSummary {
   grade: MatchGrade | null;
   source: PartSource | null;
   licence: string;
-  canCopyIntoClosedSource: boolean;
+  copy: CopyVerdict;
   version: string;
+}
+
+export function gradesOf(matches: readonly PartMatch[] | null | undefined): GradedMatch[] {
+  return (matches ?? []).flatMap((m) =>
+    m.grade && m.diff ? [{ id: m.id, grade: m.grade, diff: m.diff }] : [],
+  );
+}
+
+/** Capture records → views, giving `default` the part's crop until states carry images. */
+export function stateViews(
+  states: readonly PartStateCapture[],
+  crop: { light: string; dark: string | null; width: number; height: number } | null,
+): StateView[] {
+  return states.map((s) => {
+    const variants: StateImage[] = [];
+    if (s.state === "default" && crop) {
+      variants.push({
+        variant: "light",
+        image: crop.light,
+        width: crop.width,
+        height: crop.height,
+      });
+      if (crop.dark)
+        variants.push({
+          variant: "dark",
+          image: crop.dark,
+          width: crop.width,
+          height: crop.height,
+        });
+    }
+    return {
+      state: s.state,
+      variants,
+      captured: [...s.variants],
+      ...(s.note ? { note: s.note } : {}),
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -129,7 +154,7 @@ export function gradeOf(part: TeardownPart | null | undefined, id: string): Grad
   return part?.grades.find((g) => g.id === id) ?? null;
 }
 
-/** "Self-hosted from source at v1.4.0, commit 8c1f2e9" / "Public pages". */
+/** "Self-hosted from source at v1.4.0, commit 8c1f2e9" / "Public pages at v1.4.0". */
 export function captureLine(site: TeardownSite): string {
   return site.captureMethod === "self-hosted"
     ? `Self-hosted from source at ${site.version.tag}, commit ${shortCommit(site.version.commit)}`
@@ -160,29 +185,16 @@ export function repoLabel(url: string): string {
   }
 }
 
-const STATE_LABELS: Record<string, string> = {
-  default: "Default",
-  hover: "Hover",
-  focus: "Focus",
-  open: "Open",
-  empty: "Empty",
-  error: "Error",
-  loading: "Loading",
-  disabled: "Disabled",
-  filled: "Filled",
-  selected: "Selected",
-};
-
 export function stateLabel(state: string): string {
-  return STATE_LABELS[state] ?? state.charAt(0).toUpperCase() + state.slice(1).replace(/-/g, " ");
+  return state.charAt(0).toUpperCase() + state.slice(1).replace(/-/g, " ");
 }
 
-/** The variant to show: the one asked for, else the closest the capture has. */
+/** The image to show: the variant asked for, else the closest the capture has. */
 export function pickVariant(
-  state: PartState,
+  state: StateView,
   want: { dark: boolean; phone: boolean },
-): StateVariant | null {
-  const order: StateVariantName[] = want.phone
+): StateImage | null {
+  const order: ScreenVariant[] = want.phone
     ? ["phone", want.dark ? "dark" : "light"]
     : want.dark
       ? ["dark", "light"]

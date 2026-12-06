@@ -156,7 +156,7 @@ function Teardown({ site: s, first }: { site: SiteSummary; first: boolean }) {
           <div>
             <dt className="text-meta text-fg-subtle">Licence</dt>
             <dd>
-              <LicenceNote licence={t.licence} canCopy={t.canCopyIntoClosedSource} />
+              <LicenceNote licence={t.licence} copy={t.copy} />
             </dd>
           </div>
         </dl>
@@ -194,7 +194,7 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
           <span className="truncate text-sm font-medium text-fg">{s.name}</span>
         </span>
         <span className="block truncate text-meta text-fg-subtle">
-          {s.partCount} {s.partCount === 1 ? "part" : "parts"}, {s.categoryLabel.toLowerCase()}
+          {s.partCount} {s.partCount === 1 ? "part" : "parts"}, public pages
         </span>
       </span>
     </Link>
@@ -286,8 +286,12 @@ function SitesIndex() {
               {earlier.length > 0 && (
                 <section aria-labelledby="earlier" className={deep.length ? "mt-24" : "mt-12"}>
                   <h2 id="earlier" className="text-xl font-semibold tracking-[-0.025em]">
-                    {deep.length ? "From public pages" : "Products"}
+                    Earlier captures
                   </h2>
+                  <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+                    Screenshots of public pages, taken before teardowns. They have no source links,
+                    states or graded matches yet, so none meet the teardown standard.
+                  </p>
                   <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
                     {earlier.map((s) => (
                       <li key={s.slug} className="min-w-0">
@@ -302,9 +306,10 @@ function SitesIndex() {
           )}
 
           <p className="mt-20 max-w-2xl text-meta text-fg-subtle">
-            Screenshots are of public pages only, credited and linked to each product, with personal
-            details blurred. Every Confirmed or Likely claim links to its source. Products can ask
-            for removal through{" "}
+            Teardowns are captured from a self-hosted build of each product's own source at a pinned
+            commit; earlier captures from public pages. Every product is credited and linked, with
+            personal details blurred. Every Confirmed or Likely claim links to its source. Products
+            can ask for removal through{" "}
             <Link to="/submit" className="underline decoration-line-strong underline-offset-4">
               Submit
             </Link>

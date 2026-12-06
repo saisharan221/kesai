@@ -199,12 +199,12 @@ function ProductHeader({ page }: { page: SitePage }) {
           )}
           <span className="block text-meta text-fg-subtle">
             {parts.length} {parts.length === 1 ? "part" : "parts"}
-            {states > 0 ? `, ${states} states` : ""}
+            {t ? `, ${states} states` : ", not traced to source yet"}
           </span>
         </Fact>
         {t && (
           <Fact label="Licence">
-            <LicenceNote licence={t.licence} canCopy={t.canCopyIntoClosedSource} />
+            <LicenceNote licence={t.licence} copy={t.copy} />
           </Fact>
         )}
         {s.builtWith.length > 0 && (

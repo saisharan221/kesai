@@ -119,7 +119,7 @@ export function SeenIn({ parts, typeLabel }: { parts: readonly SeenInPart[]; typ
               <div className="col-span-2 min-w-0 sm:col-span-1 lg:col-span-1">
                 <CellLabel>Their code</CellLabel>
                 {t ? (
-                  <LicenceNote licence={t.licence} canCopy={t.canCopyIntoClosedSource} />
+                  <LicenceNote licence={t.licence} copy={t.copy} />
                 ) : (
                   <span className="text-sm text-fg-subtle">Licence not checked</span>
                 )}

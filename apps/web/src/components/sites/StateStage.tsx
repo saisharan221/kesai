@@ -5,7 +5,7 @@
 import { cn, Icon, toggle } from "@cc/ui";
 import { useEffect, useMemo, useState } from "react";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
-import { type PartState, pickVariant, type StateVariant, stateLabel } from "../../lib/teardown.ts";
+import { pickVariant, type StateImage, type StateView, stateLabel } from "../../lib/teardown.ts";
 import { CAPTURE_SCALE, MAX_REAL_SCALE } from "./Crop.tsx";
 import { SpotlightViewer } from "./SpotlightViewer.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
@@ -14,18 +14,18 @@ import { useRovingRow } from "./useRovingRow.ts";
 const SCREEN = "on-screen";
 
 /** v1 crop as a one-state list, so both kinds of part scrub the same way. */
-function statesOf(part: PartView): PartState[] {
+function statesOf(part: PartView): StateView[] {
   if (part.teardown?.states.length) return part.teardown.states;
   const c = part.crop;
   if (!c) return [];
-  const variants: StateVariant[] = [
+  const variants: StateImage[] = [
     { variant: "light", image: c.light, width: c.width, height: c.height },
   ];
   if (c.dark) variants.push({ variant: "dark", image: c.dark, width: c.width, height: c.height });
-  return [{ state: "default", variants }];
+  return [{ state: "default", variants, captured: variants.map((v) => v.variant) }];
 }
 
-function StageImage({ v, alt }: { v: StateVariant; alt: string }) {
+function StageImage({ v, alt }: { v: StateImage; alt: string }) {
   const real = v.width / CAPTURE_SCALE;
   return (
     <img
@@ -70,7 +70,7 @@ export function StateStage({
 
   const state = list.find((s) => s.state === current) ?? null;
   const shown = state ? pickVariant(state, { dark, phone }) : null;
-  const want = (s: PartState) => pickVariant(s, { dark, phone });
+  const want = (s: StateView) => pickVariant(s, { dark, phone });
 
   return (
     <figure className="min-w-0">

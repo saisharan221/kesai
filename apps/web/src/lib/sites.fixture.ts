@@ -5,6 +5,7 @@
 // made up to look realistic; the matched previews are real Kesai entries. Never served in
 // production: `FIXTURES_ON` is false outside `vite dev`, and the bundler drops this module there.
 import type { CompareEntry } from "@cc/core";
+import { copyVerdict, type PartState, REVIEW_CHECKLIST_KEYS } from "@cc/core/sites";
 import type {
   GalleryPart,
   MatchEntry,
@@ -14,7 +15,7 @@ import type {
   SiteSummary,
   SitesGallery,
 } from "./sites.server.ts";
-import type { PartState, StateVariant, TeardownPart, TeardownSite } from "./teardown.ts";
+import type { StateImage, StateView, TeardownPart, TeardownSite } from "./teardown.ts";
 
 export const FIXTURES_ON: boolean = Boolean(import.meta.env?.DEV);
 
@@ -92,18 +93,18 @@ function svg(w: number, h: number, body: string, t: Theme): string {
 }
 
 function variant(
-  v: StateVariant["variant"],
+  v: StateImage["variant"],
   w: number,
   h: number,
   draw: (t: Theme, w: number) => string,
-): StateVariant {
+): StateImage {
   const t = v === "dark" ? DARK : LIGHT;
   return { variant: v, image: svg(w, h, draw(t, w), t), width: w * SCALE, height: h * SCALE };
 }
 
 function states(
   list: {
-    state: string;
+    state: PartState;
     h: number;
     phoneH?: number;
     note?: string;
@@ -111,9 +112,10 @@ function states(
   }[],
   width: number,
   phoneWidth: number,
-): PartState[] {
+): StateView[] {
   return list.map((s) => ({
     state: s.state,
+    captured: ["light", "dark", "phone"],
     ...(s.note ? { note: s.note } : {}),
     variants: [
       variant("light", width, s.h, (t, w) => s.draw(t, w, s.state)),
@@ -264,12 +266,12 @@ function board(t: Theme, w: number, state: string): string {
     list.forEach(([co, amount], i) => {
       const y = 40 + i * 92;
       const lifted = state === "hover" && c === 0 && i === 0;
-      const dragging = state === "dragging" && c === 2 && i === 0;
-      const tx = dragging
+      const moving = state === "selected" && c === 2 && i === 0;
+      const tx = moving
         ? `transform="rotate(-3 ${x + colW / 2} ${y + 40}) translate(${colW * 0.35} 14)"`
         : "";
       out += `<g ${tx}>`;
-      if (lifted || dragging)
+      if (lifted || moving)
         out += `<rect x="${x + 1}" y="${y + 3}" width="${colW}" height="82" rx="6" fill="${t.shadow}"/>`;
       out += rect(x, y, colW, 82, t.panel, 6, lifted ? t.muted : t.line);
       const color = COMPANIES.find(([n]) => n === co)?.[1] ?? t.muted;
@@ -281,7 +283,7 @@ function board(t: Theme, w: number, state: string): string {
       out += text(x + colW - 10, y + 68, "Mar 14, 2026", t.text, 12, 400, "end");
       out += "</g>";
     });
-    if (state === "dragging" && c === 2) out += rect(x, 40, colW, 82, "none", 6, t.accent, 1.5);
+    if (state === "selected" && c === 2) out += rect(x, 40, colW, 82, "none", 6, t.accent, 1.5);
     if (!list.length) out += text(x + colW / 2, 70, "+ New", t.muted, 12, 400, "middle");
   });
   return out;
@@ -348,7 +350,7 @@ const TWENTY: TeardownSite = {
   licence: "AGPL-3.0-only",
   version: { tag: "v1.4.0", commit: COMMIT },
   repo: REPO,
-  canCopyIntoClosedSource: false,
+  copy: copyVerdict("AGPL-3.0-only"),
 };
 
 function entry(
@@ -437,9 +439,9 @@ const HEXTA = entry(
 );
 
 const REVIEW = {
-  status: "approved" as const,
-  reviewedAt: "2026-12-05T16:20:00.000Z",
-  reviewer: "Kesai",
+  by: "Kesai",
+  at: "2026-12-05T16:20:00.000Z",
+  checklist: Object.fromEntries(REVIEW_CHECKLIST_KEYS.map((k) => [k, true])),
 };
 const CHECKED = "2026-12-05T15:58:00.000Z";
 
@@ -535,20 +537,7 @@ const PARTS: FixturePart[] = [
             },
           ],
           axe: {
-            violations: [
-              {
-                id: "aria-dialog-name",
-                impact: "serious",
-                help: "The calendar dialog has no accessible name",
-                nodes: 1,
-              },
-              {
-                id: "color-contrast",
-                impact: "moderate",
-                help: "Days outside the month are below 4.5:1",
-                nodes: 11,
-              },
-            ],
+            violations: 2,
             checkedAt: CHECKED,
           },
         },
@@ -650,7 +639,7 @@ const PARTS: FixturePart[] = [
               note: "Ignored; focus stays put.",
             },
           ],
-          axe: { violations: [], checkedAt: CHECKED },
+          axe: { violations: 0, checkedAt: CHECKED },
         },
         grades: [
           {
@@ -709,7 +698,7 @@ const PARTS: FixturePart[] = [
             { state: "default", h: 236, phoneH: 236, draw: board },
             { state: "hover", h: 236, phoneH: 236, draw: board },
             {
-              state: "dragging",
+              state: "selected",
               h: 236,
               phoneH: 236,
               draw: board,
@@ -737,14 +726,7 @@ const PARTS: FixturePart[] = [
             },
           ],
           axe: {
-            violations: [
-              {
-                id: "aria-required-children",
-                impact: "critical",
-                help: "The grid has no row elements",
-                nodes: 1,
-              },
-            ],
+            violations: 1,
             checkedAt: CHECKED,
           },
         },
@@ -794,7 +776,7 @@ function galleryPart(p: PartView): GalleryPart {
       grade: best ? (p.teardown?.grades.find((g) => g.id === best.id)?.grade ?? null) : null,
       source: p.teardown?.source ?? null,
       licence: TWENTY.licence,
-      canCopyIntoClosedSource: TWENTY.canCopyIntoClosedSource,
+      copy: TWENTY.copy,
       version: TWENTY.version.tag,
     },
   };

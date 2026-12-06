@@ -1,5 +1,7 @@
 // The small marks every teardown surface shares (part view, product header, /sites, /compare):
 // one import each, so a grade, a source link or a licence warning reads the same everywhere.
+
+import type { CopyVerdict } from "@cc/core/sites";
 import { badge, cn, Icon } from "@cc/ui";
 import {
   GRADE_LABEL,
@@ -78,32 +80,34 @@ export function SourceLink({
  */
 export function LicenceNote({
   licence,
-  canCopy,
+  copy,
   className,
 }: {
   licence: string;
-  canCopy: boolean;
+  /** `copyVerdict(licence)` from `@cc/core/sites`: the reason is the tooltip. */
+  copy: CopyVerdict;
   className?: string;
 }) {
   const short = licenceShort(licence);
+  const canCopy = copy.canCopyIntoClosedSource;
   return (
     <a
       href={licenceUrl(licence)}
       target="_blank"
       rel="noreferrer noopener"
       className={cn(
-        "group/lic inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-mini text-sm outline-offset-2",
+        "group/lic inline-flex min-h-6 min-w-0 max-w-full items-start gap-1.5 py-0.5 rounded-mini text-sm outline-offset-2",
         className,
       )}
-      title={
-        canCopy
-          ? `${short}: permissive. You can reuse this code in closed-source products with attribution.`
-          : `${short}: copyleft. Copying this code into a closed-source product would require releasing that product's source. Study it, then build with the installable match.`
-      }
+      title={copy.reason}
     >
-      <Icon name="lock" size={14} className="shrink-0 text-fg-subtle" />
-      <span className="truncate text-fg underline decoration-transparent underline-offset-4 transition-colors group-hover/lic:decoration-line-strong">
-        {canCopy ? `Can copy with credit: ${short}` : `Can't copy into closed source: ${short}`}
+      <Icon name="lock" size={14} className="mt-[3px] shrink-0 text-fg-subtle" />
+      <span className="min-w-0 text-fg underline decoration-transparent underline-offset-4 transition-colors group-hover/lic:decoration-line-strong">
+        {canCopy
+          ? `Can copy with credit: ${short}`
+          : copy.policy === "unknown"
+            ? "No licence: don't copy"
+            : `Can't copy into closed source: ${short}`}
       </span>
     </a>
   );

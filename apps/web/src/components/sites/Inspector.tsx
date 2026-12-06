@@ -3,7 +3,12 @@
 // its grade, a same-scale side-by-side and what differs. "Build it like this" is the one primary
 // action. v1 parts (no teardown) keep the same order and skip what they don't have.
 import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@cc/core";
-import { BUILT_WITH_LABELS, type BuiltWithClaim, buildPartPrompt } from "@cc/core/sites";
+import {
+  BUILT_WITH_LABELS,
+  type BuiltWithClaim,
+  buildPartPrompt,
+  checklistGaps,
+} from "@cc/core/sites";
 import { button, cn, Icon, iconButton } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
@@ -102,7 +107,7 @@ function H3({ id, children }: { id?: string; children: string }) {
 
 function Behaviour({ a11y }: { a11y: PartA11y }) {
   const passed = a11y.keyboard.filter((k) => k.pass).length;
-  const issues = a11y.axe.violations;
+  const axe = a11y.axe?.violations ?? null;
   return (
     <section aria-labelledby="part-behaviour" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -121,39 +126,19 @@ function Behaviour({ a11y }: { a11y: PartA11y }) {
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-2 rounded-item bg-surface p-3">
-        <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-meta">
-          <span className="font-medium text-fg">
-            {issues.length === 0
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-item bg-surface p-3 text-meta">
+        <span className="font-medium text-fg">
+          {axe === null
+            ? "Axe not run yet"
+            : axe === 0
               ? "No axe violations"
-              : `${issues.length} axe ${issues.length === 1 ? "violation" : "violations"}`}
-          </span>
-          <span className="text-fg-subtle">
-            Role <code className="font-mono text-meta text-fg-muted">{a11y.role}</code>, checked{" "}
-            {captureDate(a11y.axe.checkedAt)}
-          </span>
-        </p>
-        {issues.length > 0 && (
-          <ul className="flex flex-col gap-1.5">
-            {issues.map((v) => (
-              <li key={v.id} className="text-meta">
-                <span className="text-fg">{v.help}</span>
-                <span className="block text-fg-subtle">
-                  {v.impact}, {v.nodes} {v.nodes === 1 ? "element" : "elements"},{" "}
-                  <a
-                    href={`https://dequeuniversity.com/rules/axe/latest/${v.id}`}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="font-mono underline decoration-line-strong underline-offset-4 hover:text-fg"
-                  >
-                    {v.id}
-                  </a>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+              : `${axe} axe ${axe === 1 ? "violation" : "violations"}`}
+        </span>
+        <span className="text-fg-subtle">
+          Role <code className="font-mono text-meta text-fg-muted">{a11y.role}</code>
+          {a11y.axe && <>, checked {captureDate(a11y.axe.checkedAt)}</>}
+        </span>
+      </p>
     </section>
   );
 }
@@ -172,7 +157,7 @@ function teardownPrompt(base: string, part: PartView, site: TeardownSite | null,
   const failing = t.a11y?.keyboard.filter((k) => !k.pass) ?? [];
   if (failing.length)
     lines.push(`Do better than the original here: ${failing.map((k) => k.check).join("; ")}.`);
-  if (site && !site.canCopyIntoClosedSource)
+  if (site && !site.copy.canCopyIntoClosedSource)
     lines.push(
       `${siteName} is ${site.licence}: read its source for behaviour, but don't copy its code into this project.`,
     );
@@ -229,7 +214,9 @@ export function PartDetails({ siteSlug, siteName, siteUrl, site, part }: PartDet
           >
             {part.typeLabel}
           </Link>
-          {t?.review.status === "approved" && <>, reviewed {captureDate(t.review.reviewedAt)}</>}
+          {t?.review?.at && checklistGaps(t.review).length === 0 && (
+            <>, reviewed {captureDate(t.review.at)}</>
+          )}
         </p>
         {part.notes && <p className="text-sm leading-relaxed text-fg-muted">{part.notes}</p>}
         <button
@@ -257,7 +244,7 @@ export function PartDetails({ siteSlug, siteName, siteUrl, site, part }: PartDet
               <div className="min-w-0">
                 <dt className="sr-only">Licence</dt>
                 <dd className="flex flex-col">
-                  <LicenceNote licence={site.licence} canCopy={site.canCopyIntoClosedSource} />
+                  <LicenceNote licence={site.licence} copy={site.copy} />
                   <a
                     href={`${site.repo}/tree/${site.version.commit}`}
                     target="_blank"
