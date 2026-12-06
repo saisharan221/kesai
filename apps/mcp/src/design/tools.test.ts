@@ -474,6 +474,143 @@ describe("design tools on MCP", () => {
     expect(bodyB.result.structuredContent.missing.join(" ")).toContain("auditIds not found");
   });
 
+  test("redacts DB write failures from logs, validates combined audit limit, and advertises non-readonly annotations", async () => {
+    const sentinel = "SENTINEL_PRIVATE_PAYLOAD_999";
+    const failingState = {
+      configured: true,
+      putAudits: async () => {
+        const err = Object.assign(
+          new Error(`Failed query: insert into app.mcp_design_audits params: ["${sentinel}"]`),
+          { code: "23505" },
+        );
+        throw err;
+      },
+      getAudits: async () => {
+        throw Object.assign(new Error(`DB error echoing ${sentinel}`), { code: "08006" });
+      },
+      getSession: async () => null,
+      upsertSession: async () => {
+        throw Object.assign(new Error(`Failed query with decision ${sentinel}`), { code: "57014" });
+      },
+    };
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites(SITES),
+      designState: () => failingState,
+      fetch: fakeFetch().fetch,
+    });
+
+    const logged: string[] = [];
+    const origError = console.error;
+    console.error = (...args: unknown[]) => {
+      logged.push(args.map((a) => String(a)).join(" "));
+    };
+    try {
+      // 1. Forced DB write failure on POST /design/audits returns 500 and never logs sentinel
+      const res500 = await app.request(
+        `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ audits: [fixture("strong-table.desktop")] }),
+        },
+        TEST_ENV,
+      );
+      expect(res500.status).toBe(500);
+
+      // 2. Forced DB write failure on check_design session/audit lookup never logs sentinel
+      const checkFailRes = await app.request(
+        "https://mcp.kesai.dev/mcp",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: ACCEPT },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: {
+              name: "check_design",
+              arguments: {
+                auditIds: ["aud_0123456789abcdef01234567"],
+                pattern: "dashboard",
+                decisions: [`${sentinel} → mechanism → outcome`],
+              },
+            },
+          }),
+        },
+        TEST_ENV,
+      );
+      expect(checkFailRes.status).toBe(200);
+    } finally {
+      console.error = origError;
+    }
+
+    expect(logged.length).toBeGreaterThanOrEqual(2);
+    expect(logged.join("\n")).not.toContain(sentinel);
+    expect(logged.join("\n")).toContain("pg:23505");
+    expect(logged.join("\n")).toContain("pg:57014");
+
+    // 3. Combined auditIds + audits > 6 returns explicit tool error (never silently drops viewports)
+    const tooManyRes = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 2,
+          method: "tools/call",
+          params: {
+            name: "check_design",
+            arguments: {
+              auditIds: [
+                "aud_000000000000000000000001",
+                "aud_000000000000000000000002",
+                "aud_000000000000000000000003",
+                "aud_000000000000000000000004",
+              ],
+              audits: [
+                fixture("strong-table.desktop"),
+                fixture("strong-table.desktop"),
+                fixture("strong-table.desktop"),
+              ],
+            },
+          },
+        }),
+      },
+      TEST_ENV,
+    );
+    expect(tooManyRes.status).toBe(200);
+    const tooManyBody = (await tooManyRes.json()) as {
+      result: { isError?: boolean; content: { text: string }[] };
+    };
+    expect(tooManyBody.result.isError).toBe(true);
+    expect(tooManyBody.result.content[0]?.text).toContain("exceeding the limit of 6");
+
+    // 4. check_design advertises non-read-only, non-idempotent annotations because it mutates sessions
+    const listRes = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/list" }),
+      },
+      TEST_ENV,
+    );
+    const listBody = (await listRes.json()) as {
+      result: {
+        tools: {
+          name: string;
+          annotations?: { readOnlyHint?: boolean; idempotentHint?: boolean };
+        }[];
+      };
+    };
+    const checkTool = listBody.result.tools.find((t) => t.name === "check_design");
+    expect(checkTool?.annotations?.readOnlyHint).toBe(false);
+    expect(checkTool?.annotations?.idempotentHint).toBe(false);
+  });
+
   test("design_ui prompt and resources", async () => {
     const { rpc } = setup();
     const p = await rpc("prompts/get", {

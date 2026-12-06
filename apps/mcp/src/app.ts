@@ -35,6 +35,7 @@ import {
   DesignStateError,
   type DesignStateProvider,
   MAX_AUDITS_PER_UPLOAD,
+  safeErrorTag,
 } from "./design/state.ts";
 import { auditScriptResponse } from "./design/tools.ts";
 import {
@@ -532,7 +533,9 @@ export function createApp(options: AppOptions = {}) {
             "Cache-Control": "no-store",
           });
         }
-        throw err;
+        // Log only a sanitized error tag (never raw Drizzle errors with bound parameters).
+        console.error("[mcp] design audit upload failed", safeErrorTag(err));
+        return c.json({ error: "Internal server error." }, 500, { "Cache-Control": "no-store" });
       }
     },
   );
@@ -656,7 +659,7 @@ export function createApp(options: AppOptions = {}) {
 
   app.notFound((c) => c.json({ error: "Not found", endpoint: MCP_PATH }, 404));
   app.onError((error, c) => {
-    console.error("[mcp] unhandled error", error);
+    console.error("[mcp] unhandled error", safeErrorTag(error));
     return c.json(jsonRpcError(-32603, "Internal server error."), 500);
   });
 

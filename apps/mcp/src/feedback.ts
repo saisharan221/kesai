@@ -10,6 +10,7 @@
 import { mcpFeedback, withDbClient } from "@cc/db";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { safeErrorTag } from "./design/state.ts";
 import { connectionString, type Env } from "./env.ts";
 
 export const FEEDBACK_TOOL_NAMES = ["send_feedback"] as const;
@@ -179,7 +180,7 @@ export function registerFeedbackTools(server: McpServer, deps: RegisterFeedbackD
       try {
         saved = await provider.record(entry);
       } catch (err) {
-        console.error("[mcp] failed to persist feedback", err);
+        console.error("[mcp] feedback persistence failed", safeErrorTag(err));
       }
 
       if (deps.onFeedback) {

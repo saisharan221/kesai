@@ -354,6 +354,24 @@ export async function uploadAudits({
     throw new Error("No fetch implementation available.");
   }
 
+  function sanitizeAuditUrlForUpload(rawAudit) {
+    try {
+      const parsed = JSON.parse(rawAudit);
+      if (!parsed || typeof parsed !== "object" || typeof parsed.url !== "string") return rawAudit;
+      let cleaned = parsed.url.trim();
+      try {
+        const u = new URL(cleaned);
+        cleaned = `${u.origin && u.origin !== "null" ? u.origin : ""}${u.pathname}`;
+      } catch {
+        cleaned = cleaned.replace(/[?#][\s\S]*$/, "");
+      }
+      return cleaned === parsed.url ? rawAudit : JSON.stringify({ ...parsed, url: cleaned });
+    } catch {
+      return rawAudit;
+    }
+  }
+
+  const sanitizedAudits = audits.map(sanitizeAuditUrlForUpload);
   const endpoint = `${mcpUrl.replace(/\/+$/, "")}/design/audits`;
   const headers = {
     "content-type": "application/json",
@@ -366,7 +384,7 @@ export async function uploadAudits({
   const response = await fetchFn(endpoint, {
     method: "POST",
     headers,
-    body: JSON.stringify({ audits }),
+    body: JSON.stringify({ audits: sanitizedAudits }),
   });
 
   if (!response.ok) {

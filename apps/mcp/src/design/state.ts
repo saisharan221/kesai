@@ -105,10 +105,52 @@ export interface DesignStateProvider {
 }
 
 export type ValidateRawAuditResult =
-  | { ok: true; viewport: string | null; theme: string | null; url: string | null }
+  | {
+      ok: true;
+      sanitizedRaw: string;
+      viewport: string | null;
+      theme: string | null;
+      url: string | null;
+    }
   | { ok: false; error: string };
 
-/** Validate a raw JSON string produced by `audit.js` and extract lightweight index metadata. */
+/**
+ * Extract only a non-sensitive error tag (Postgres SQLSTATE code or Error name) for Worker logs.
+ * Never returns `err.message`, `err.query`, or bound parameter arrays (which Drizzle attaches to
+ * Postgres errors and could otherwise leak audit payloads, URLs, or session decisions).
+ */
+export function safeErrorTag(err: unknown): string {
+  if (!err || typeof err !== "object") return "unknown_error";
+  const rec = err as { code?: unknown; name?: unknown; cause?: unknown };
+  if (typeof rec.code === "string" && /^[A-Z0-9_]{2,20}$/i.test(rec.code)) {
+    return `pg:${rec.code}`;
+  }
+  if (rec.cause && typeof rec.cause === "object") {
+    const cause = rec.cause as { code?: unknown; name?: unknown };
+    if (typeof cause.code === "string" && /^[A-Z0-9_]{2,20}$/i.test(cause.code)) {
+      return `pg:${cause.code}`;
+    }
+  }
+  if (typeof rec.name === "string" && /^[A-Za-z0-9_]{1,40}$/.test(rec.name)) {
+    return rec.name;
+  }
+  return "Error";
+}
+
+/** Strip query string and fragment from a URL so tokens/PII in query params never persist. */
+export function stripUrlQueryAndFragment(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  try {
+    const parsed = new URL(trimmed);
+    const origin = parsed.origin && parsed.origin !== "null" ? parsed.origin : "";
+    return `${origin}${parsed.pathname}`.slice(0, MAX_URL_LENGTH);
+  } catch {
+    return trimmed.replace(/[?#][\s\S]*$/, "").slice(0, MAX_URL_LENGTH);
+  }
+}
+
+/** Validate a raw JSON string produced by `audit.js`, strip URL query/fragment, and extract lightweight index metadata. */
 export function validateRawAudit(raw: string): ValidateRawAuditResult {
   if (typeof raw !== "string") {
     return { ok: false, error: "Audit payload must be a JSON string." };
@@ -160,14 +202,18 @@ export function validateRawAudit(raw: string): ValidateRawAuditResult {
   const theme = record.theme === "light" || record.theme === "dark" ? record.theme : null;
 
   let url: string | null = null;
+  let sanitizedRaw = raw;
   if (typeof record.url === "string") {
-    const trimmed = record.url.trim();
-    if (trimmed.length > 0) {
-      url = trimmed.slice(0, MAX_URL_LENGTH);
+    const cleaned = stripUrlQueryAndFragment(record.url);
+    if (cleaned.length > 0) {
+      url = cleaned;
+    }
+    if (cleaned !== record.url) {
+      sanitizedRaw = JSON.stringify({ ...record, url: cleaned });
     }
   }
 
-  return { ok: true, viewport, theme, url };
+  return { ok: true, sanitizedRaw, viewport, theme, url };
 }
 
 function mergeDefinedObject<T extends object>(
@@ -327,7 +373,7 @@ function validateAuditBatch(rawAudits: readonly string[]): {
     if (!res.ok) {
       throw new DesignStateError("INVALID_AUDIT", `Audit #${i + 1}: ${res.error}`);
     }
-    return { raw, viewport: res.viewport, theme: res.theme, url: res.url };
+    return { raw: res.sanitizedRaw, viewport: res.viewport, theme: res.theme, url: res.url };
   });
 }
 
@@ -657,74 +703,49 @@ export function createDbDesignState(
       return withDbClient(
         conn,
         async (db) => {
-          let result: UpsertSessionResult;
-
-          if (requestedId && SESSION_ID_RE.test(requestedId)) {
-            const existingRows = await db
-              .select({
-                principalId: mcpDesignSessions.principalId,
-                state: mcpDesignSessions.state,
-              })
-              .from(mcpDesignSessions)
-              .where(
-                and(
-                  eq(mcpDesignSessions.id, requestedId),
-                  // Volatile `now()` prevents Cloudflare Hyperdrive from caching this SELECT.
-                  gt(mcpDesignSessions.expiresAt, sql`now()`),
-                  ownerCondition(mcpDesignSessions.principalId, owner),
-                ),
-              )
-              .limit(1);
-
-            const existing = existingRows[0];
-            if (existing) {
-              const merged = mergeSessionState(hydrateSessionState(existing.state), patch);
-              const updated = await db
-                .update(mcpDesignSessions)
-                .set({
-                  state: merged as Record<string, unknown>,
-                  principalId: existing.principalId ?? owner,
-                  updatedAt: nowDate,
-                  expiresAt,
+          const result: UpsertSessionResult = await db.transaction(async (tx) => {
+            if (requestedId && SESSION_ID_RE.test(requestedId)) {
+              const existingRows = await tx
+                .select({
+                  principalId: mcpDesignSessions.principalId,
+                  state: mcpDesignSessions.state,
                 })
+                .from(mcpDesignSessions)
                 .where(
                   and(
                     eq(mcpDesignSessions.id, requestedId),
+                    // Volatile `now()` prevents Cloudflare Hyperdrive from caching this SELECT.
                     gt(mcpDesignSessions.expiresAt, sql`now()`),
                     ownerCondition(mcpDesignSessions.principalId, owner),
                   ),
                 )
-                .returning({ id: mcpDesignSessions.id });
+                .for("update")
+                .limit(1);
 
-              if (updated.length > 0) {
-                result = {
+              const existing = existingRows[0];
+              if (existing) {
+                const merged = mergeSessionState(hydrateSessionState(existing.state), patch);
+                await tx
+                  .update(mcpDesignSessions)
+                  .set({
+                    state: merged as Record<string, unknown>,
+                    principalId: existing.principalId ?? owner,
+                    updatedAt: nowDate,
+                    expiresAt,
+                  })
+                  .where(eq(mcpDesignSessions.id, requestedId));
+
+                return {
                   sessionId: requestedId,
                   state: merged,
                   expiresAt: expiresAt.toISOString(),
                 };
-              } else {
-                const freshId = mintId("ds");
-                const freshState = mergeSessionState(null, patch);
-                await db.insert(mcpDesignSessions).values({
-                  id: freshId,
-                  principalId: owner,
-                  state: freshState as Record<string, unknown>,
-                  createdAt: nowDate,
-                  updatedAt: nowDate,
-                  expiresAt,
-                });
-                result = {
-                  sessionId: freshId,
-                  state: freshState,
-                  expiresAt: expiresAt.toISOString(),
-                  sessionReset: true,
-                };
               }
-            } else {
+
               // Unknown, expired, or owned by another principal: mint a fresh session without touching existing rows.
               const freshId = mintId("ds");
               const freshState = mergeSessionState(null, patch);
-              await db.insert(mcpDesignSessions).values({
+              await tx.insert(mcpDesignSessions).values({
                 id: freshId,
                 principalId: owner,
                 state: freshState as Record<string, unknown>,
@@ -732,17 +753,17 @@ export function createDbDesignState(
                 updatedAt: nowDate,
                 expiresAt,
               });
-              result = {
+              return {
                 sessionId: freshId,
                 state: freshState,
                 expiresAt: expiresAt.toISOString(),
                 sessionReset: true,
               };
             }
-          } else {
+
             const freshId = mintId("ds");
             const freshState = mergeSessionState(null, patch);
-            await db.insert(mcpDesignSessions).values({
+            await tx.insert(mcpDesignSessions).values({
               id: freshId,
               principalId: owner,
               state: freshState as Record<string, unknown>,
@@ -750,13 +771,13 @@ export function createDbDesignState(
               updatedAt: nowDate,
               expiresAt,
             });
-            result = {
+            return {
               sessionId: freshId,
               state: freshState,
               expiresAt: expiresAt.toISOString(),
               ...(requestedId ? { sessionReset: true } : {}),
             };
-          }
+          });
 
           if (Math.random() < cleanupChance) {
             try {

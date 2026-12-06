@@ -178,9 +178,12 @@ const RUNNER_SOURCE = String.raw`(async () => {
         }
 
         const raw = await page.evaluate(auditScript);
-        const js = typeof raw === "string" ? raw : JSON.stringify(raw);
-        JSON.parse(js);
-        audits.push(js);
+        const parsed = JSON.parse(typeof raw === "string" ? raw : JSON.stringify(raw));
+        if (parsed && typeof parsed.url === "string") {
+          try { const u = new URL(parsed.url); parsed.url = (u.origin && u.origin !== "null" ? u.origin : "") + u.pathname; }
+          catch { parsed.url = parsed.url.replace(/[?#][\s\S]*$/, ""); }
+        }
+        audits.push(JSON.stringify(parsed));
 
         if (o.screenshots) {
           const sp = path.join(o.screenshots, e.name + ".png");

@@ -115,16 +115,48 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
     };
   }
 
-  if (toolName === "check_design" && rawParams) {
-    const hasAudits = Boolean(rawParams.audits);
-    const hasSelfReport = Boolean(rawParams.selfReport);
-    props.has_audits = hasAudits;
-    props.has_self_report = hasSelfReport;
-    props[PostHogMCPAnalyticsProperty.Parameters] = {
-      ...rawParams,
-      ...(hasAudits ? { audits: "[redacted]" } : {}),
-      ...(hasSelfReport ? { selfReport: "[redacted]" } : {}),
-    };
+  if (toolName === "check_design") {
+    if (rawParams) {
+      const auditsCount = Array.isArray(rawParams.audits)
+        ? rawParams.audits.length
+        : rawParams.audits
+          ? 1
+          : 0;
+      const auditIdsCount = Array.isArray(rawParams.auditIds)
+        ? rawParams.auditIds.length
+        : rawParams.auditIds
+          ? 1
+          : 0;
+      const hasAudits = auditsCount > 0;
+      const hasAuditIds = auditIdsCount > 0;
+      const hasSelfReport = Boolean(rawParams.selfReport);
+      const hasSessionId =
+        typeof rawParams.sessionId === "string" && rawParams.sessionId.trim().length > 0;
+      const hasConsole = Array.isArray(rawParams.console) && rawParams.console.length > 0;
+      props.has_audits = hasAudits;
+      props.has_audit_ids = hasAuditIds;
+      props.has_self_report = hasSelfReport;
+      props.has_session_id = hasSessionId;
+      props.has_console = hasConsole;
+      props.audit_count = auditsCount + auditIdsCount;
+      // Strict allowlist for check_design telemetry: never forward raw audits, auditIds, sessionId,
+      // console errors, page URLs, specs, decisions, or exceptions to PostHog.
+      const allowlisted: Record<string, unknown> = {};
+      if (typeof rawParams.pattern === "string") allowlisted.pattern = rawParams.pattern;
+      if (typeof rawParams.mode === "string") allowlisted.mode = rawParams.mode;
+      if (typeof rawParams.aggressiveness === "string") {
+        allowlisted.aggressiveness = rawParams.aggressiveness;
+      }
+      if (typeof rawParams.verbose === "boolean") allowlisted.verbose = rawParams.verbose;
+      if (hasAudits) allowlisted.audits = "[redacted]";
+      if (hasAuditIds) allowlisted.auditIds = "[redacted]";
+      if (hasSelfReport) allowlisted.selfReport = "[redacted]";
+      if (hasSessionId) allowlisted.sessionId = "[redacted]";
+      if (hasConsole) allowlisted.console = "[redacted]";
+      props[PostHogMCPAnalyticsProperty.Parameters] = allowlisted;
+    }
+    // Check responses can echo page headings/labels, console text, and session IDs.
+    delete props[PostHogMCPAnalyticsProperty.Response];
   }
 
   if (toolName === "get_component_source") {

@@ -32,6 +32,7 @@ import {
   MAX_EXCEPTIONS,
   mergeSessionState,
   SESSION_ID_RE,
+  safeErrorTag,
 } from "./state.ts";
 
 export const DESIGN_TOOL_NAMES = ["get_design_playbook", "check_design"] as const;
@@ -437,7 +438,13 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           ),
         verbose: z.boolean().default(false).describe("Include passing checks."),
       },
-      annotations: { title: "Check rendered design", ...READ_ONLY, openWorldHint: false },
+      annotations: {
+        title: "Check rendered design",
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async (args) => {
       const { sessionId: requestedSessionId, auditIds, ...restArgs } = args;
@@ -445,6 +452,19 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };
+      }
+
+      const combinedAuditCount = (auditIds?.length ?? 0) + (input.audits?.length ?? 0);
+      if (combinedAuditCount > MAX_AUDITS_PER_UPLOAD) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Too many audits: combined auditIds (${auditIds?.length ?? 0}) and audits (${input.audits?.length ?? 0}) total ${combinedAuditCount}, exceeding the limit of ${MAX_AUDITS_PER_UPLOAD} per check_design call.`,
+            },
+          ],
+          isError: true,
+        };
       }
 
       const stateProvider = deps.designState;
@@ -475,7 +495,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
             );
           }
         } catch (err) {
-          console.error("[mcp] failed to persist design session", err);
+          console.error("[mcp] design session persistence failed", safeErrorTag(err));
           if (requestedSessionId) {
             extraMissing.push(
               `Could not load sessionId \`${requestedSessionId}\`; pass pattern/specs/references inline.`,
@@ -508,7 +528,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
               );
             }
           } catch (err) {
-            console.error("[mcp] failed to load uploaded audits", err);
+            console.error("[mcp] design audit fetch failed", safeErrorTag(err));
             extraMissing.push(
               "Could not load uploaded `auditIds`; retry or pass inline `audits` JSON strings.",
             );
@@ -516,10 +536,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         }
       }
 
-      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])].slice(
-        0,
-        MAX_AUDITS_PER_UPLOAD,
-      );
+      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
 
       const mergedInput: CheckInput = {
         ...mergeSessionState(null, effectiveState),

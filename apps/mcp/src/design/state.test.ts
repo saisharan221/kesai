@@ -32,12 +32,14 @@ describe("validateRawAudit", () => {
       vp: { w: 390, h: 844 },
       theme: "dark",
     });
-    expect(validateRawAudit(raw)).toEqual({
+    const res = validateRawAudit(raw);
+    expect(res).toMatchObject({
       ok: true,
       viewport: "390x844",
       theme: "dark",
-      url: "https://app.example.com/billing?tab=invoices",
+      url: "https://app.example.com/billing",
     });
+    expect(res.ok && res.sanitizedRaw).not.toContain("tab=invoices");
   });
 
   it("handles missing or malformed optional metadata gracefully", () => {
@@ -47,7 +49,7 @@ describe("validateRawAudit", () => {
       theme: "sepia",
       url: "   ",
     });
-    expect(validateRawAudit(raw)).toEqual({
+    expect(validateRawAudit(raw)).toMatchObject({
       ok: true,
       viewport: null,
       theme: null,
@@ -370,6 +372,21 @@ describe("createMemoryDesignState", () => {
     const expired = await store.getAudits([id], "user_1");
     expect(expired.audits.size).toBe(0);
     expect(expired.missing).toEqual([id]);
+  });
+
+  it("strips URL query strings and fragments before storing audit metadata and payload", async () => {
+    const store = createMemoryDesignState();
+    const sensitive = makeAudit({
+      url: "https://app.customer.test/settings/billing?token=secret_123&email=a@b.com#section",
+    });
+    const uploaded = await store.putAudits([sensitive], "user_1");
+    expect(uploaded.audits[0]?.url).toBe("https://app.customer.test/settings/billing");
+    const loaded = await store.getAudits(uploaded.auditIds, "user_1");
+    const storedRaw = loaded.audits.get(uploaded.auditIds[0] ?? "") ?? "";
+    expect(storedRaw).toContain("https://app.customer.test/settings/billing");
+    expect(storedRaw).not.toContain("secret_123");
+    expect(storedRaw).not.toContain("a@b.com");
+    expect(storedRaw).not.toContain("#section");
   });
 });
 

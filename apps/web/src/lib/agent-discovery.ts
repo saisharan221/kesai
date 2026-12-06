@@ -720,9 +720,9 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     "",
     "## Data & Privacy",
     "",
-    "- **Stays on your machine:** Source code, screenshots, assets, and raw local DOM content never leave your machine. Both `npx @kesai/audit` and the streamed `run.mjs` runner execute locally against your browser or dev server.",
-    `- **Reaches \`${mcpOrigin}\`:** Only compact structural DOM metrics JSON (type scale, spacing, contrast ratios, layout geometry — no source code or screenshots) sent via \`check_design\` or \`POST ${mcpOrigin}/design/audits\`, plus any optional text submitted via \`send_feedback\`.`,
-    "- **24-hour automatic expiry:** Uploaded audit metrics (`auditId`) and multi-round `check_design` sessions (`sessionId`) are ephemeral and expire automatically after 24 hours.",
+    "- **Stays on your machine:** Source code, screenshots, assets, and full local DOM/HTML never leave your machine. Both `npx @kesai/audit` and the streamed `run.mjs` runner execute locally against your browser or dev server.",
+    `- **Reaches \`${mcpOrigin}\`:** Compact audit JSON from \`audit.js\` sent via \`check_design\` or \`POST ${mcpOrigin}/design/audits\` — layout/style metrics, sanitized page origin + pathname (URL query strings and fragments are stripped before upload), document title, visible headings, button labels, and short text excerpts flagged by checks — plus any console error strings or design brief/specs/decisions you submit to \`check_design\` (or \`--check\`), and any optional text sent via \`send_feedback\`.`,
+    "- **24-hour automatic expiry & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, console text, URLs, or IDs.",
     "",
   ].join("\n");
 }

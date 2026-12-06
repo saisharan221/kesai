@@ -389,9 +389,10 @@ describe("MCP protocol over Streamable HTTP", () => {
     const tools = result.tools as any[];
     expect(tools.map((t) => t.name).sort()).toEqual([...TOOL_NAMES].sort());
     for (const tool of tools) {
-      if (tool.name === "send_feedback") {
+      if (tool.name === "send_feedback" || tool.name === "check_design") {
         expect(tool.annotations.readOnlyHint).toBe(false);
         expect(tool.annotations.destructiveHint).toBe(false);
+        expect(tool.annotations.idempotentHint).toBe(false);
       } else {
         expect(tool.annotations.readOnlyHint).toBe(true);
       }
