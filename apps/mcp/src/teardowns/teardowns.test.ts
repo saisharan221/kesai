@@ -7,6 +7,7 @@ import { createApp } from "../app.ts";
 import { createMemorySites, type MemorySitesData, type PartRecord } from "../sites.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "../testing.ts";
 import { parseQuery, rank } from "./rank.ts";
+import { kitUsage } from "./tools.ts";
 import { readVerifyResult, verifyCommand } from "./verify.ts";
 
 const SHA = "39f1800726f42361ac719098c9e96965cf490047";
@@ -326,6 +327,24 @@ describe("get_build_kit", () => {
       "bunx @kesai/verify twenty/command-menu --url http://localhost:5173 --json",
     );
     expect(res.content[0]?.text).toContain("highlight-announced: role=option");
+  });
+
+  test("states the wiring step and whose theme it carries, one line each", async () => {
+    const { call } = setup();
+    const res = await call("get_build_kit", { site: "twenty", part: "companies/command-menu" });
+    const text = res.content[0]?.text ?? "";
+    expect(text.match(/^Wire: .*$/m)?.[0]).toContain("doesn't say");
+    expect(text.match(/^Theme: .*$/m)?.[0]).toContain("get_design_md");
+    // When the record says, that line is used verbatim.
+    const stated = kitUsage({
+      ...KIT,
+      wiring: "Give each item a run handler.",
+      theme: "Twenty's look, scoped to [data-kesai-part]; set data-theme=host to use yours.",
+    } as PartKit);
+    expect(stated).toEqual({
+      wiring: "Give each item a run handler.",
+      theme: "Twenty's look, scoped to [data-kesai-part]; set data-theme=host to use yours.",
+    });
   });
 
   test("no kit: says so, gives the licence route and the closest match to start from", async () => {
