@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { kitRecord, lintKit, registryItem, siteKits } from "./build.ts";
+import { kitRecord, lintKit, registryItem } from "./build.ts";
 import { ITEMS_DIR, kitManifestSchema, type LoadedKit, loadKits } from "./manifest.ts";
 import { resolveDistPath } from "./serve.ts";
 
@@ -90,7 +90,15 @@ describe("outputs", () => {
     expect(rec.registryUrl).toBe("https://kits.example/r/acme/menu.json");
     expect(rec.installCmd).toBe("npx shadcn@latest add https://kits.example/r/acme/menu.json");
     expect(rec.files).toEqual(["components/acme-menu.tsx", "lib/acme-menu-data.ts"]);
-    expect(siteKits([kit()])[0]?.parts["home/menu"]?.kind).toBe("rebuild");
+  });
+  test("records follow the sites contract", () => {
+    const extracted = kit({ kind: "extracted", cleanRoom: undefined, basis: undefined }).manifest;
+    expect(() => kitRecord(extracted)).toThrow("sourceFiles");
+    const ok = kitRecord({ ...extracted, sourceFiles: ["src/menu.tsx"] });
+    expect(ok.sourceFiles).toEqual(["src/menu.tsx"]);
+    expect(() => kitRecord({ ...kit().manifest, licence: "AGPL-3.0-only" })).toThrow(
+      "closed-source",
+    );
   });
   test("loadKits checks folder names", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kits-"));

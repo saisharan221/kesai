@@ -10,6 +10,7 @@
     "test": "bun test src"
   },
   "dependencies": {
+    "@cc/core": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

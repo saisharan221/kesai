@@ -42,13 +42,19 @@ export const kitManifestSchema = z
     basis: z.object({ library: slug, item: slug }).strict().optional(),
     credit: text(200),
     fixes: z
-      .array(z.object({ check: text(200), note: text(300) }).strict())
+      .array(
+        z
+          .object({ check: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), note: text(200) })
+          .strict(),
+      )
       .max(12)
       .default([]),
     cleanRoom: z
       .object({ specPath: z.string().min(3), builderSawSource: z.literal(false) })
       .strict()
       .optional(),
+    /** Extracted kits: the product files it came from, repo-relative at the site's pinned commit. */
+    sourceFiles: z.array(z.string().min(1)).max(60).optional(),
     /** npm packages the kit imports. */
     dependencies: z.array(z.string().min(1)).default([]),
     /** shadcn registry items it needs (e.g. `command`). */

@@ -3,39 +3,21 @@
  *
  *   dist/r/<site>/<part>.json   registry item: `npx shadcn@latest add <origin>/r/<site>/<part>.json`
  *   dist/r/registry.json        index of every item
- *   out/<site>.json             kit records per part (`<screen>/<part>` → kit), merged by the sites build
+ *   records/<site>/<part>.json  the part's kit record (`partKitSchema`), merged by the sites build
  *
  *   bun run build-kits                         origin http://localhost:3421
  *   KITS_ORIGIN=https://… bun run build-kits   another origin (the records carry absolute URLs)
- *   bun run build-kits --check                 fail if out/ is not what the build would write
+ *   bun run build-kits --check                 fail if records/ is not what the build would write
  */
 import fs from "node:fs";
 import path from "node:path";
+import { type PartKit, partKitSchema } from "@cc/core/sites";
 import { ITEMS_DIR, type KitManifest, type LoadedKit, loadKits } from "./manifest.ts";
 
 export const DEFAULT_ORIGIN = "http://localhost:3421";
 const ROOT = path.resolve(import.meta.dir, "..");
 export const DIST_DIR = path.join(ROOT, "dist");
-export const OUT_DIR = path.join(ROOT, "out");
-
-/** The kit fields of a part, as the sites contract (`kit` in `@cc/core/sites`) defines them. */
-export interface KitRecord {
-  kind: KitManifest["kind"];
-  licence: string;
-  basis?: { library: string; item: string };
-  registryUrl: string;
-  installCmd: string;
-  files: string[];
-  fixes: { check: string; note: string }[];
-  credit: string;
-  cleanRoom?: { specPath: string; builderSawSource: false };
-}
-
-export interface SiteKits {
-  site: string;
-  /** Keyed by `<screen>/<part>`, like `site.hero`. */
-  parts: Record<string, KitRecord>;
-}
+export const RECORDS_DIR = path.join(ROOT, "records");
 
 const INSTALL_DIR: Record<KitManifest["files"][number]["type"], string> = {
   "registry:component": "components",
@@ -111,9 +93,10 @@ export function registryItem(kit: LoadedKit) {
   };
 }
 
-export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): KitRecord {
+/** The part's `kit` record, validated against the sites contract. */
+export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): PartKit {
   const url = registryUrl(m, origin);
-  return {
+  return partKitSchema.parse({
     kind: m.kind,
     licence: m.licence,
     ...(m.basis ? { basis: m.basis } : {}),
@@ -123,18 +106,11 @@ export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): KitRecord {
     fixes: m.fixes,
     credit: m.credit,
     ...(m.cleanRoom ? { cleanRoom: m.cleanRoom } : {}),
-  };
+    ...(m.sourceFiles ? { sourceFiles: m.sourceFiles } : {}),
+  });
 }
 
-export function siteKits(kits: readonly LoadedKit[], origin = DEFAULT_ORIGIN): SiteKits[] {
-  const bySite = new Map<string, SiteKits>();
-  for (const { manifest: m } of kits) {
-    const entry = bySite.get(m.site) ?? { site: m.site, parts: {} };
-    entry.parts[`${m.screen}/${m.part}`] = kitRecord(m, origin);
-    bySite.set(m.site, entry);
-  }
-  return [...bySite.values()];
-}
+export const recordPath = (m: KitManifest) => path.join(RECORDS_DIR, m.site, `${m.part}.json`);
 
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 
@@ -149,13 +125,12 @@ export function build(origin = DEFAULT_ORIGIN, { check = false } = {}): number {
   }
   if (problems) return problems;
 
-  const records = siteKits(kits, origin);
   if (check) {
-    for (const r of records) {
-      const file = path.join(OUT_DIR, `${r.site}.json`);
-      if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== json(r)) {
+    for (const { manifest: m } of kits) {
+      const file = recordPath(m);
+      if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== json(kitRecord(m, origin))) {
         problems++;
-        console.error(`out/${r.site}.json is stale (run \`bun run build-kits\`)`);
+        console.error(`records/${m.site}/${m.part}.json is stale (run \`bun run build-kits\`)`);
       }
     }
     return problems;
@@ -181,10 +156,11 @@ export function build(origin = DEFAULT_ORIGIN, { check = false } = {}): number {
     path.join(DIST_DIR, "r", "registry.json"),
     json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "kesai", items: index }),
   );
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  for (const r of records) {
-    fs.writeFileSync(path.join(OUT_DIR, `${r.site}.json`), json(r));
-    console.log(`out/${r.site}.json`);
+  for (const { manifest: m } of kits) {
+    const file = recordPath(m);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, json(kitRecord(m, origin)));
+    console.log(`records/${m.site}/${m.part}.json`);
   }
   return 0;
 }
