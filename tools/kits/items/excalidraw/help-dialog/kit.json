@@ -107,8 +107,14 @@
     {
       "path": "excalidraw-icons.tsx",
       "type": "registry:component"
+    },
+    {
+      "path": "help-dialog.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/help-dialog.kesai.spec.ts"
     }
   ],
   "wiring": "Render <HelpDialog onClose> when open; <HelpButton onClick> and useHelpDialogShortcut(toggle) give the button and the ? key.",
-  "theme": "Excalidraw's own colours as --excalidraw-* CSS variables (light, and .dark) merged into your stylesheet; the host's shadcn tokens are not used."
+  "theme": "Excalidraw's own colours as --excalidraw-* CSS variables (light, and .dark) merged into your stylesheet; the host's shadcn tokens are not used.",
+  "devDependencies": ["@playwright/test"]
 }
