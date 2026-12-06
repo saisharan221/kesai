@@ -16,6 +16,7 @@
     "description": "Fictional seed from selfhost/excalidraw/seed: a five-step flow of neutral labelled shapes and arrows, no names, images or logos.",
     "fictional": true
   },
+  "designMd": "DESIGN.md",
   "position": 50,
   "logo": {
     "source": "https://excalidraw.com/apple-touch-icon.png"
@@ -228,12 +229,52 @@
           "notes": "Large modal with a title, link buttons and two columns of shortcut rows with keycap chips.",
           "status": "draft",
           "matches": [
-            { "id": "shadcn/dialog", "score": 0.802 },
-            { "id": "radix-themes/dialog", "score": 0.708 },
-            { "id": "headless-ui/dialog", "score": 0.671 },
-            { "id": "heroui/dialog", "score": 0.597 },
-            { "id": "mui/dialog", "score": 0.596 },
-            { "id": "chakra-ui/dialog", "score": 0.595 }
+            {
+              "id": "radix-themes/dialog",
+              "score": 0.708,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal over a dimmed backdrop, centred, with a heading",
+                  "Tab and Shift+Tab stay inside and wrap; Escape closes and focus returns to the opener",
+                  "Title wired as the accessible name (Excalidraw's labelledby points at a missing id)"
+                ],
+                "missing": [
+                  "A scrolling body of shortcut groups: section titles, rows, and key chips",
+                  "A row of help links (Documentation, Blog, GitHub) under the heading",
+                  "Opening from a \"?\" key on the canvas and from a Help menu item",
+                  "A full-screen layout on phones"
+                ],
+                "differs": [
+                  "The demo is a short edit form with Cancel and Save; Excalidraw's dialog has no form or actions",
+                  "Opening focuses the first control; Excalidraw focuses the second link",
+                  "Closed by Cancel or Save; Excalidraw shows a close button only full screen on phones"
+                ]
+              }
+            },
+            {
+              "id": "headless-ui/dialog",
+              "score": 0.671,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal over a dimmed backdrop, centred, with a heading",
+                  "Tab and Shift+Tab stay inside and wrap; Escape closes and focus returns to the opener",
+                  "DialogTitle gives the dialog its name"
+                ],
+                "missing": [
+                  "A scrolling body of shortcut groups: section titles, rows, and key chips",
+                  "A row of help links (Documentation, Blog, GitHub) under the heading",
+                  "Opening from a \"?\" key on the canvas and from a Help menu item",
+                  "Any styling: Headless UI ships behaviour only"
+                ],
+                "differs": [
+                  "Opening focuses the first control (or initialFocus); Excalidraw focuses the second link",
+                  "Clicking outside closes the panel; you style the backdrop yourself",
+                  "You add any close button; Excalidraw shows one only full screen on phones"
+                ]
+              }
+            }
           ],
           "source": {
             "path": "packages/excalidraw/components/HelpDialog.tsx",
@@ -279,7 +320,7 @@
                 "pass": false,
                 "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
               },
-              { "id": "dialog-named", "check": "The dialog has an accessible name (\"Help\")", "pass": false, "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name" },
+              { "id": "dialog-named", "check": "The dialog has an accessible name (\"Help\")", "pass": false, "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"hPpo91VVyTKhoNjkC3yoD-dialog-title\", so the dialog has no name" },
               { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog, wrapping at each end", "pass": true },
               { "id": "shift-tab-wraps", "check": "Shift+Tab from the first control wraps to the last", "pass": true },
               { "id": "page-down-scrolls", "check": "Page Down scrolls the shortcut list while a link has focus", "pass": true },
@@ -292,7 +333,7 @@
               "rules": [
                 { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
               ],
-              "checkedAt": "2026-12-06T19:47:41.160Z"
+              "checkedAt": "2026-12-06T21:17:12.727Z"
             }
           }
         }
@@ -487,7 +528,49 @@
           "builtWith": null,
           "notes": null,
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "glassyui/glass-segmented-control",
+              "score": 0.577,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "One choice among a row of options, with the chosen one highlighted",
+                  "Native-feeling radio behaviour: one option checked at a time"
+                ],
+                "missing": [
+                  "A number key per tool, with the key shown on the icon",
+                  "Icon-only items with a title tooltip",
+                  "A divider and the lock and extra-tools buttons beside the tools"
+                ],
+                "differs": [
+                  "Built on Radix RadioGroup: a named radiogroup where arrows move focus and select; Excalidraw's radios sit in a plain div",
+                  "Arrow keys keep focus in the group; in Excalidraw focus jumps to the shape-properties panel",
+                  "Two to six text options with a draggable glass indicator; Excalidraw has ten-plus icon tools"
+                ]
+              }
+            },
+            {
+              "id": "keyline-ui/segmented",
+              "score": 0.567,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "One choice among a row of options, with the chosen one highlighted",
+                  "Each option is a radio, so only one is checked"
+                ],
+                "missing": [
+                  "A number key per tool, with the key shown on the icon",
+                  "Icon-only items with a title tooltip",
+                  "A divider and the lock and extra-tools buttons beside the tools"
+                ],
+                "differs": [
+                  "Base UI RadioGroup: arrows move focus and select inside one Tab stop; Excalidraw's focus leaves the group",
+                  "Text cells with a stretching ink band; Excalidraw uses icons and a filled active tile"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/excalidraw/components/Actions.tsx",
             "line": 269,
@@ -544,7 +627,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-06T19:46:36.202Z"
+              "checkedAt": "2026-12-06T21:17:55.755Z"
             }
           }
         }
@@ -632,6 +715,9 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "spacing": "10px is the zoom reset button's side padding (0 0.625rem, Actions.scss:30): a one-off on this screen, not a spacing step."
         }
       },
       "parts": [
@@ -646,7 +732,112 @@
           "builtWith": null,
           "notes": null,
           "status": "draft",
-          "matches": []
+          "matches": [
+            {
+              "id": "pastaui/color-picker",
+              "score": 0.661,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Popover of colour swatches opened from a swatch trigger, with a hex field",
+                  "Picking a swatch applies the colour straight away"
+                ],
+                "missing": [
+                  "A letter key per swatch, shown on it",
+                  "Arrow keys between swatches: each swatch is its own Tab stop",
+                  "A shade row for the picked colour, and an eyedropper"
+                ],
+                "differs": [
+                  "Swatches expose aria-pressed; Excalidraw marks the current colour only with a class",
+                  "A full Tailwind palette with search, opacity and gradients; Excalidraw has 15 colours",
+                  "Base UI Popover returns focus to the trigger on close; Excalidraw does not"
+                ]
+              }
+            },
+            {
+              "id": "colorshot/color-picker",
+              "score": 0.605,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Swatches plus a hex value and an eyedropper",
+                  "ColorField: a swatch that opens the picker in a popover"
+                ],
+                "missing": [
+                  "A letter key per swatch, shown on it",
+                  "Arrow-key moves between swatches that apply the colour at once",
+                  "A fixed shade row for the picked colour"
+                ],
+                "differs": [
+                  "A full colour model (OKLCH, gradients) and swatch groups; Excalidraw is a fixed palette",
+                  "Takes and returns CSS strings; Excalidraw writes the shapes' stroke directly"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/excalidraw/components/ColorPicker/Picker.tsx",
+            "line": 40,
+            "component": "Picker",
+            "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/ColorPicker/Picker.tsx#L40"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Opened from the Stroke swatch with the seed's shapes selected; the current colour is ringed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second colour swatch"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Right once: the next colour is applied straight away and ringed"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Hex field focused with Tab and \"4c6ef5\" typed"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-with-keyboard", "check": "Enter on the focused Stroke swatch opens the picker", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the picker, onto the current colour", "pass": true },
+              { "id": "dialog-named", "check": "The picker is a named dialog", "pass": true },
+              { "id": "arrow-moves", "check": "Arrow Right moves to the next colour", "pass": true },
+              { "id": "hotkey-picks", "check": "The letter shown on a swatch picks that colour", "pass": true },
+              { "id": "current-exposed", "check": "The current colour is exposed to assistive tech (aria-pressed, -checked or -current)", "pass": false, "note": "the active swatch (\"Black — r\") is marked only by a class; nothing tells a screen reader which colour is current" },
+              { "id": "tab-cycles-sections", "check": "Tab moves between colours, shades and the hex field, and wraps", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the picker", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the picker", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Stroke swatch that opened it", "pass": false, "note": "after Escape focus is on div \"Selected shape actionsStrokeBackgroundFi\", not the Stroke swatch" },
+              { "id": "focus-visible", "check": "The focused swatch and the hex field show a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-06T21:14:08.644Z"
+            }
+          }
         }
       ]
     }

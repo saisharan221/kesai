@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T19:47:53.206Z",
+  "capturedAt": "2026-12-06T21:17:24.652Z",
   "instance": {
     "tag": "v0.18.1",
     "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
@@ -245,11 +245,11 @@
       "id": "dialog-named",
       "check": "The dialog has an accessible name (\"Help\")",
       "pass": false,
-      "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name",
+      "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"hPpo91VVyTKhoNjkC3yoD-dialog-title\", so the dialog has no name",
       "observed": {
         "labelledBy": "dialog-title",
         "targetExists": false,
-        "titleId": "beLB_QKZkxAbL4spY9ECX-dialog-title",
+        "titleId": "hPpo91VVyTKhoNjkC3yoD-dialog-title",
         "ariaLabel": null
       }
     },
@@ -368,9 +368,9 @@
         ]
       }
     ],
-    "passes": 14,
+    "passes": 16,
     "incomplete": 1,
-    "checkedAt": "2026-12-06T19:47:41.160Z"
+    "checkedAt": "2026-12-06T21:17:12.727Z"
   },
   "measured": {
     "values": [
@@ -466,12 +466,12 @@
       {
         "element": "dialog",
         "property": "height",
-        "value": "738px"
+        "value": "820px"
       },
       {
         "element": "dialog",
         "property": "width",
-        "value": "864px"
+        "value": "960px"
       },
       {
         "element": "title",
@@ -509,12 +509,12 @@
       {
         "element": "title",
         "property": "height",
-        "value": "32.4px"
+        "value": "36px"
       },
       {
         "element": "title",
         "property": "width",
-        "value": "790.2px"
+        "value": "878px"
       },
       {
         "element": "link",
@@ -600,12 +600,12 @@
       {
         "element": "link",
         "property": "height",
-        "value": "34.2px"
+        "value": "38px"
       },
       {
         "element": "link",
         "property": "width",
-        "value": "138.1px"
+        "value": "153.5px"
       },
       {
         "element": "section-title",
@@ -630,12 +630,12 @@
       {
         "element": "section-title",
         "property": "height",
-        "value": "16.2px"
+        "value": "18px"
       },
       {
         "element": "section-title",
         "property": "width",
-        "value": "384.3px"
+        "value": "427px"
       },
       {
         "element": "group",
@@ -660,12 +660,12 @@
       {
         "element": "group",
         "property": "height",
-        "value": "903.6px"
+        "value": "1004px"
       },
       {
         "element": "group",
         "property": "width",
-        "value": "384.3px"
+        "value": "427px"
       },
       {
         "element": "row",
@@ -712,12 +712,12 @@
       {
         "element": "row",
         "property": "height",
-        "value": "35.1px"
+        "value": "39px"
       },
       {
         "element": "row",
         "property": "width",
-        "value": "382.5px"
+        "value": "425px"
       },
       {
         "element": "key",
@@ -779,12 +779,12 @@
       {
         "element": "key",
         "property": "height",
-        "value": "23.4px"
+        "value": "26px"
       },
       {
         "element": "key",
         "property": "width",
-        "value": "21.2px"
+        "value": "23.5px"
       },
       {
         "element": "backdrop",
@@ -919,7 +919,7 @@
         }
       }
     ],
-    "checkedAt": "2026-12-06T19:47:41.583Z"
+    "checkedAt": "2026-12-06T21:17:13.021Z"
   },
   "recordings": [
     {
@@ -960,7 +960,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8881
+      "durationMs": 8915
     }
   ],
   "screenReader": {
@@ -1001,7 +1001,7 @@
         "spoken": []
       }
     ],
-    "checkedAt": "2026-12-06T19:47:53.205Z"
+    "checkedAt": "2026-12-06T21:17:24.652Z"
   },
   "refusedHosts": [
     "excalidraw.nyc3.cdn.digitaloceanspaces.com",

@@ -1131,5 +1131,914 @@
       "boxShadow": "none",
       "gap": "normal"
     }
-  }
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "panel-wrapper",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "panel-wrapper",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "panel-wrapper",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "panel-wrapper",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "panel-wrapper",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "panel-wrapper",
+        "property": "width",
+        "value": "400px"
+      },
+      {
+        "element": "panel",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "panel",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "panel",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelForDesktop.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "panel",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "panel",
+        "property": "width",
+        "value": "400px"
+      },
+      {
+        "element": "top-bar",
+        "property": "padding",
+        "value": "0px 8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx",
+          "line": 53
+        }
+      },
+      {
+        "element": "top-bar",
+        "property": "gap",
+        "value": "16px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx",
+          "line": 45
+        }
+      },
+      {
+        "element": "top-bar",
+        "property": "fontSize",
+        "value": "15.99px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx",
+          "line": 44
+        }
+      },
+      {
+        "element": "top-bar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "top-bar",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "top-bar",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "top-bar",
+        "property": "background",
+        "value": "#fcfcfc",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx",
+          "line": 36
+        }
+      },
+      {
+        "element": "top-bar",
+        "property": "height",
+        "value": "48px"
+      },
+      {
+        "element": "top-bar",
+        "property": "width",
+        "value": "399px"
+      },
+      {
+        "element": "search-input",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/input/Input/Input.module.scss",
+          "line": 12
+        },
+        "token": "--t-font-size-md"
+      },
+      {
+        "element": "search-input",
+        "property": "fontWeight",
+        "value": "400",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/input/Input/Input.module.scss",
+          "line": 13
+        },
+        "token": "--t-font-weight-regular"
+      },
+      {
+        "element": "search-input",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#333333",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/input/Input/Input.module.scss",
+          "line": 10
+        },
+        "token": "--t-font-color-primary"
+      },
+      {
+        "element": "search-input",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "search-input",
+        "property": "width",
+        "value": "339px"
+      },
+      {
+        "element": "list",
+        "property": "padding",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelList.tsx",
+          "line": 30
+        }
+      },
+      {
+        "element": "list",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "list",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "list",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "list",
+        "property": "height",
+        "value": "848px"
+      },
+      {
+        "element": "list",
+        "property": "width",
+        "value": "399px"
+      },
+      {
+        "element": "section",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx",
+          "line": 16
+        }
+      },
+      {
+        "element": "section",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "section",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "section",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "section",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "section",
+        "property": "height",
+        "value": "106px"
+      },
+      {
+        "element": "section",
+        "property": "width",
+        "value": "383px"
+      },
+      {
+        "element": "section-heading",
+        "property": "padding",
+        "value": "0px 0px 0px 4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionHeading.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "section-heading",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionHeading.tsx",
+          "line": 9
+        }
+      },
+      {
+        "element": "section-heading",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "section-heading",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "section-heading",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "section-heading",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "section-heading",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "section-heading",
+        "property": "width",
+        "value": "383px"
+      },
+      {
+        "element": "section-heading-text",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx",
+          "line": 35
+        }
+      },
+      {
+        "element": "section-heading-text",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx",
+          "line": 36
+        }
+      },
+      {
+        "element": "section-heading-text",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "section-heading-text",
+        "property": "color",
+        "value": "#333333",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx",
+          "line": 34
+        }
+      },
+      {
+        "element": "section-heading-text",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "section-heading-text",
+        "property": "width",
+        "value": "127.5px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "0px 4px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 21
+        }
+      },
+      {
+        "element": "row",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 18
+        },
+        "token": "--t-spacing-2"
+      },
+      {
+        "element": "row",
+        "property": "radius",
+        "value": "12px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 10
+        },
+        "token": "--t-border-radius-md"
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 16
+        },
+        "token": "--t-font-size-md"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 17
+        },
+        "token": "--t-font-weight-regular"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#666666",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 12
+        },
+        "token": "--tw-list-item-color"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "383px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "padding",
+        "value": "0px 4px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 21
+        }
+      },
+      {
+        "element": "row-highlighted",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 18
+        },
+        "token": "--t-spacing-2"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "radius",
+        "value": "12px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 10
+        },
+        "token": "--t-border-radius-md"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 16
+        },
+        "token": "--t-font-size-md"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "fontWeight",
+        "value": "400",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 17
+        },
+        "token": "--t-font-weight-regular"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "color",
+        "value": "#666666",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 12
+        },
+        "token": "--tw-list-item-color"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "background",
+        "value": "color(display-p3 0 0 0 / 0.039)",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 8
+        },
+        "token": "--tw-list-item-background"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "width",
+        "value": "383px"
+      },
+      {
+        "element": "row-icon",
+        "property": "padding",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/list-item/components/ListItemIconContainer.tsx",
+          "line": 8
+        }
+      },
+      {
+        "element": "row-icon",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/list-item/components/ListItemIconContainer.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "row-icon",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "row-icon",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row-icon",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "row-icon",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "row-icon",
+        "property": "background",
+        "value": "color(display-p3 0 0 0 / 0.039)",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/list-item/components/ListItemIconContainer.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "row-icon",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "row-icon",
+        "property": "width",
+        "value": "24px"
+      },
+      {
+        "element": "row-label",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 89
+        },
+        "token": "--t-spacing-1"
+      },
+      {
+        "element": "row-label",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "row-label",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row-label",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "row-label",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "row-label",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "row-label",
+        "property": "width",
+        "value": "343px"
+      },
+      {
+        "element": "row-hotkeys",
+        "property": "fontSize",
+        "value": "11.96px"
+      },
+      {
+        "element": "row-hotkeys",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row-hotkeys",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "row-hotkeys",
+        "property": "color",
+        "value": "#b3b3b3",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 12
+        },
+        "token": "--tw-list-item-color"
+      },
+      {
+        "element": "row-hotkeys",
+        "property": "height",
+        "value": "15px"
+      },
+      {
+        "element": "row-hotkeys",
+        "property": "width",
+        "value": "11.6px"
+      },
+      {
+        "element": "panel-wrapper",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelForDesktop.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "top-bar",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "top-bar",
+        "property": "background",
+        "value": "#1b1b1b",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx",
+          "line": 36
+        }
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/input/Input/Input.module.scss",
+          "line": 10
+        },
+        "token": "--t-font-color-primary"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "section",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "section-heading",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "section-heading-text",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx",
+          "line": 34
+        }
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 12
+        },
+        "token": "--tw-list-item-color"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 12
+        },
+        "token": "--tw-list-item-color"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "background",
+        "value": "color(display-p3 1 1 1 / 0.059)",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 8
+        },
+        "token": "--tw-list-item-background"
+      },
+      {
+        "element": "row-icon",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "row-icon",
+        "property": "background",
+        "value": "color(display-p3 1 1 1 / 0.059)",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/list-item/components/ListItemIconContainer.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "row-label",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "row-hotkeys",
+        "property": "color",
+        "value": "#666666",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 12
+        },
+        "token": "--tw-list-item-color"
+      }
+    ],
+    "motion": [
+      {
+        "element": "panel-wrapper",
+        "property": "width",
+        "durationMs": 300,
+        "easing": "ease",
+        "trigger": "open",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelForDesktop.tsx",
+          "line": 36
+        }
+      },
+      {
+        "element": "row",
+        "property": "background",
+        "durationMs": 75,
+        "easing": "ease",
+        "trigger": "highlight",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 26
+        }
+      },
+      {
+        "element": "row-highlighted",
+        "property": "background",
+        "durationMs": 75,
+        "easing": "ease",
+        "trigger": "highlight",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.module.scss",
+          "line": 26
+        }
+      }
+    ],
+    "checkedAt": "2026-12-06T21:06:33.580Z"
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-enter-escape",
+      "file": "recordings/companies.command-menu.open-arrow-enter-escape.light.webm",
+      "frames": [
+        "recordings/companies.command-menu.open-arrow-enter-escape.01.light.webp",
+        "recordings/companies.command-menu.open-arrow-enter-escape.02.light.webp",
+        "recordings/companies.command-menu.open-arrow-enter-escape.03.light.webp",
+        "recordings/companies.command-menu.open-arrow-enter-escape.04.light.webp",
+        "recordings/companies.command-menu.open-arrow-enter-escape.05.light.webp",
+        "recordings/companies.command-menu.open-arrow-enter-escape.06.light.webp",
+        "recordings/companies.command-menu.open-arrow-enter-escape.07.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "⌘K",
+          "note": "Open from the record table"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Highlight moves to the next row"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "And the next"
+        },
+        {
+          "key": "ArrowUp",
+          "note": "Back to \"See deleted Companies\""
+        },
+        {
+          "key": "Enter",
+          "note": "Runs it; the panel closes"
+        },
+        {
+          "key": "⌘K",
+          "note": "Open again"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 24001
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-enter-escape",
+    "steps": [
+      {
+        "key": "⌘K",
+        "spoken": [
+          "textbox, Search, placeholder Type anything..."
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowUp",
+        "spoken": []
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "⌘K",
+        "spoken": [
+          "textbox, Search, placeholder Type anything..."
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-06T21:07:20.892Z"
+  },
+  "deepCapturedAt": "2026-12-06T21:07:20.893Z",
+  "deepInstance": {
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
 }
