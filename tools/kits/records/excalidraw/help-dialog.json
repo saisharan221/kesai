@@ -2,6 +2,7 @@
   "kind": "extracted",
   "licence": "MIT",
   "registryUrl": "http://localhost:3421/r/excalidraw/help-dialog.json",
+  "registryPath": "r/excalidraw/help-dialog.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/help-dialog.json",
   "files": [
     "components/excalidraw-help-dialog.tsx",

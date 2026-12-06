@@ -6,6 +6,7 @@
     "item": "command"
   },
   "registryUrl": "http://localhost:3421/r/twenty/command-menu.json",
+  "registryPath": "r/twenty/command-menu.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/command-menu.json",
   "files": [
     "components/twenty-command-menu.tsx",
