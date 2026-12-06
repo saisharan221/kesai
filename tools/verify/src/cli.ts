@@ -108,7 +108,13 @@ async function main(): Promise<number> {
   const stored = resultsPath(part);
   if (fs.existsSync(stored)) {
     const prev = JSON.parse(fs.readFileSync(stored, "utf8")) as { runs?: Run[] };
-    original = prev.runs?.find((r) => r.against === "original") ?? original;
+    // Only a live run is reused; a recorded one is re-read from the current capture above.
+    const live = prev.runs?.find(
+      (r) =>
+        r.against === "original" &&
+        (r.origin ?? (/^recorded/.test(r.url) ? "recorded" : "live")) === "live",
+    );
+    if (live) original = { ...live, origin: "live" };
   }
 
   // Without the visual score this is not a verification build-sites can attach: `visual: null`.

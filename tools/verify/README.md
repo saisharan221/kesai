@@ -76,16 +76,16 @@ A state the kit can't reach scores 0 and is written with `reached: false` and a 
 
 `src/visual.test.ts` calibrates the score on Twenty's crops:
 
-| Comparison               | Score |
-| ------------------------ | ----- |
-| Identical                | 100   |
-| JPEG q50, or 0.67× scale | ≥ 95  |
-| Shifted 2 px             | ≥ 85  |
-| Moved 4% of its width    | ≥ 90  |
-| A 4:1 strip moved 25% of its height | ≤ 35 |
-| Default vs filled state  | < 40  |
-| Light vs dark            | ≤ 10  |
-| A plain `<ul>` list      | ≤ 25  |
+| Comparison                          | Score |
+| ----------------------------------- | ----- |
+| Identical                           | 100   |
+| JPEG q50, or 0.67× scale            | ≥ 95  |
+| Shifted 2 px                        | ≥ 85  |
+| Moved 4% of its width               | ≥ 90  |
+| A 4:1 strip moved 25% of its height | ≤ 35  |
+| Default vs filled state             | < 40  |
+| Light vs dark                       | ≤ 10  |
+| A plain `<ul>` list                 | ≤ 25  |
 
 Twenty re-rendered live against its own capture scores 93–100 per state (`bun run src/original.ts twenty/command-menu`). That's the ceiling, and it's written as `original.visual` so a reader can tell a kit's gap from the scorer's limit.
 
@@ -141,13 +141,26 @@ The JSON goes to `./kesai-verify/<site>/<part>.json` (change it with `--out`, or
     "missing": [{ "state": "hover", "variant": "dark", "why": "no screenshot (…)" }],
     "size": {
       "score": 0.97,
-      "perState": [{ "state": "default", "variant": "light", "kit": { "w": 400, "h": 860 }, "original": { "w": 410, "h": 860 } }]
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": { "w": 400, "h": 860 },
+          "original": { "w": 410, "h": 860 }
+        }
+      ]
     }
   },
   "against": "kit",
   "origin": "live",
   "kitHash": "kh1:sha256:…", // the kit measured: @cc/core/kit-hash
-  "renders": [{ "state": "default", "variant": "light", "key": "tools/verify/results/…/kit-default-light.webp" }],
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/…/kit-default-light.webp"
+    }
+  ],
   "checkedAt": "2026-12-06T20:00:00.000Z",
   "original": {
     "behaviour": { "passed": 7, "total": 9, "checks": [] },
