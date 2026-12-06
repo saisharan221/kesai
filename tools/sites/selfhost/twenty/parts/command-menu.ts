@@ -162,23 +162,31 @@ async function captureVariant(browser: Browser, variant: Variant, out: Captured)
         'Pointer over "Import Companies" (the highlight stays on the first row)',
       );
 
-      // focus: Tab out of the input; only listed when the focused control shows a ring.
+      // focus: keyboard focus on a row. The search field holds focus from the moment the menu
+      // opens (that is `default`); Tab moves real focus onto the rows, past the Close button.
       await fresh();
-      await page.keyboard.press("Tab");
-      await settle(page, 300);
+      const fieldRing = await focusRing(page);
+      let who = await focused(page);
+      let tabs = 0;
+      while (tabs < 4 && !(who.src ?? "").includes("SelectableListItem")) {
+        await page.keyboard.press("Tab");
+        tabs++;
+        who = await focused(page);
+      }
+      await page.mouse.move(5, 5); // keep the pointer off the panel: no tooltips
+      await settle(page, 600);
       const ring = await focusRing(page);
-      const inside = await page.evaluate(
-        (sel) => !!document.querySelector(sel)?.contains(document.activeElement),
-        selector,
-      );
-      const who = await focused(page);
-      if (ring?.visible && inside) {
-        await shoot("focus", `Tab from the search field focuses "${who.name}" with a visible ring`);
+      const tooltip = await page.locator('[role="tooltip"]:visible').count();
+      if ((who.src ?? "").includes("SelectableListItem") && ring?.visible && !tooltip) {
+        await shoot(
+          "focus",
+          `Tab ×${tabs} from the search field (past Close) puts keyboard focus on the "${who.name}" row: ${ring.outline.split(" ").slice(0, 2).join(" ")} outline. The search field, focused on open, shows ${fieldRing?.visible ? "a ring" : "no ring, only the caret"}`,
+        );
       } else {
         out.skipped.push({
           state: "focus",
           variant,
-          why: `Tab from the search field went to ${who.tag} "${who.name}" (${inside ? "inside" : "outside"} the menu) with ${ring?.visible ? "a" : "no"} visible focus ring`,
+          why: `after ${tabs} Tab(s) focus was on ${who.tag} "${who.name}" (${who.src}); ring ${ring?.visible ? "visible" : "none"}; ${tooltip} tooltip(s) open`,
         });
       }
     } else {
@@ -267,6 +275,8 @@ async function keyboardWalk(browser: Browser): Promise<KeyboardStep[]> {
 
   const page = await openPage(browser, "light", false);
   try {
+    // One opener for the whole walk: focus on the table's Filter button, then ⌘K.
+    await page.locator("button:visible", { hasText: "Filter" }).first().focus();
     await page.keyboard.press("ControlOrMeta+k");
     await page.locator(INPUT).waitFor({ state: "visible" });
     await settle(page, 700);
@@ -276,7 +286,7 @@ async function keyboardWalk(browser: Browser): Promise<KeyboardStep[]> {
       INPUT,
     );
     step(
-      "⌘K opens the menu and puts focus in the search field",
+      "With focus on the Filter button, ⌘K opens the menu and moves focus to the search field",
       inInput,
       `focus went to ${afterOpen.tag} "${afterOpen.name}"`,
       afterOpen,
@@ -374,9 +384,9 @@ async function keyboardWalk(browser: Browser): Promise<KeyboardStep[]> {
     step("Escape closes the menu", closed, "the menu stayed open after Escape", { closed });
     const after = await focused(page2);
     step(
-      "Focus returns to the control that had it before the menu opened",
+      "Escape returns focus to the Filter button, where it was before ⌘K",
       after.name === before.name && after.tag === before.tag,
-      `focus went to ${after.tag === "body" ? "the document body" : `${after.tag} "${after.name}"`}, not back to the ${before.tag} "${before.name}" that opened it`,
+      `Focus was on the ${before.name} ${before.tag} before ⌘K; after Escape it went to ${after.tag === "body" ? "the document body" : `the ${after.name} ${after.tag}`}`,
       { before, after },
     );
 

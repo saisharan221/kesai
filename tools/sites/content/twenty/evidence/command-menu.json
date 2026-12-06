@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T18:39:01.428Z",
+  "capturedAt": "2026-12-06T18:52:29.964Z",
   "instance": {
     "origin": "http://localhost:3020",
     "tag": "twenty/v2.68.1",
@@ -332,7 +332,7 @@
         "pass": true,
         "measured": "#171717",
         "observed": "#171717",
-        "share": 0.909,
+        "share": 0.907,
         "distance": 0
       }
     },
@@ -428,7 +428,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefefe",
-        "share": 0.948,
+        "share": 0.947,
         "distance": 2
       }
     },
@@ -483,7 +483,7 @@
   },
   "keyboard": [
     {
-      "check": "⌘K opens the menu and puts focus in the search field",
+      "check": "With focus on the Filter button, ⌘K opens the menu and moves focus to the search field",
       "pass": true,
       "observed": {
         "tag": "input",
@@ -539,9 +539,9 @@
       }
     },
     {
-      "check": "Focus returns to the control that had it before the menu opened",
+      "check": "Escape returns focus to the Filter button, where it was before ⌘K",
       "pass": false,
-      "note": "focus went to the document body, not back to the button \"Filter\" that opened it",
+      "note": "Focus was on the Filter button before ⌘K; after Escape it went to the document body",
       "observed": {
         "before": {
           "tag": "button",
@@ -1046,13 +1046,13 @@
       "violations": [],
       "passes": 21,
       "incomplete": 1,
-      "checkedAt": "2026-12-06T18:39:00.540Z"
+      "checkedAt": "2026-12-06T18:52:29.035Z"
     },
     "filled": {
       "violations": [],
       "passes": 20,
       "incomplete": 1,
-      "checkedAt": "2026-12-06T18:39:01.423Z"
+      "checkedAt": "2026-12-06T18:52:29.950Z"
     }
   },
   "specs": {
