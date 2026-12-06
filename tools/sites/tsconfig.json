@@ -1,21 +1,9 @@
 {
   "extends": "@cc/tsconfig/base.json",
   "compilerOptions": {
-    "types": [
-      "bun",
-      "node"
-    ],
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ]
+    "types": ["bun", "node"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": [
-    "src",
-    "selfhost/**/*.ts"
-  ],
-  "exclude": [
-    "selfhost/*/overlay"
-  ]
+  "include": ["src", "selfhost/**/*.ts"],
+  "exclude": ["selfhost/*/overlay"]
 }

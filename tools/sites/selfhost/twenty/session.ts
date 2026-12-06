@@ -7,10 +7,13 @@ export const origin = ORIGIN;
 
 export async function login(page: Page): Promise<void> {
   const a = account();
-  await page.goto(`${ORIGIN}/welcome`, { waitUntil: "networkidle" });
+  // The app keeps a live connection open, so `networkidle` may never arrive: wait for the form.
+  await page.goto(`${ORIGIN}/welcome`, { waitUntil: "load" });
   const continueWithEmail = page.getByRole("button", { name: /continue with email/i });
+  const email = page.getByPlaceholder(/email/i);
+  await continueWithEmail.or(email).first().waitFor({ timeout: 30_000 });
   if (await continueWithEmail.isVisible().catch(() => false)) await continueWithEmail.click();
-  await page.getByPlaceholder(/email/i).fill(a.email);
+  await email.fill(a.email);
   await page.getByRole("button", { name: /^continue$/i }).click();
   await page.getByPlaceholder(/password/i).fill(a.password);
   await page.getByRole("button", { name: /sign in/i }).click();

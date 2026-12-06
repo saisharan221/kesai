@@ -29,6 +29,7 @@ import { iconLinks, LOGO_SIZE, normaliseIcon, pngFromIco } from "./logo.ts";
 import { diversify, rankCandidates } from "./match.ts";
 import { CONTENT_DIR } from "./paths.ts";
 import { planPublish } from "./publish.ts";
+import { assertLoopback, isSelfHosted } from "./selfhost.ts";
 
 const solid = (r: number, g: number, b: number, width = 200, height = 120) =>
   sharp({ create: { width, height, channels: 3, background: { r, g, b } } });
@@ -200,7 +201,9 @@ describe("committed content", () => {
         formatSite(s),
       );
       for (const screen of s.screens) {
-        expect(new URL(screen.url).protocol).toBe("https:");
+        // Self-hosted screens are captured from the local instance; public ones over https.
+        if (isSelfHosted(s)) expect(() => assertLoopback(screen.url)).not.toThrow();
+        else expect(new URL(screen.url).protocol).toBe("https:");
       }
     });
   }
