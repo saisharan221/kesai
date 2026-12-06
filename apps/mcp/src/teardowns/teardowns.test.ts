@@ -174,6 +174,7 @@ function fixture(designMd: string | null = "# Twenty DESIGN.md\n\n## Colour\n- a
     parts: [
       part("twenty/companies/command-menu", {
         label: "Command menu",
+        summary: "A search-and-run panel docked to the right edge",
         componentType: "command-menu",
         notes: "Docked 400px non-modal side panel; rows are buttons; typing filters.",
         crop: "sites/twenty/command-menu.webp",
@@ -252,6 +253,10 @@ describe("find_teardown", () => {
     expect(top.licence.defaultRoute).toBe("rebuild");
     expect(top.kit).toEqual({ kind: "rebuild", licence: "MIT" });
     expect(top.verification.line).toBe("Original 1/3 · Kit 3/3 · visual 0.93");
+    expect(top.summary).toBe("A search-and-run panel docked to the right edge");
+    expect(res.content[0]?.text).toContain(
+      "\n   A search-and-run panel docked to the right edge\n",
+    );
     expect(top.why.join(" ")).toContain("Twenty, which the query names");
     expect(res.structuredContent.intent).toMatchObject({
       namedProducts: ["twenty"],

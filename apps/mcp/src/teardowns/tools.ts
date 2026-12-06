@@ -190,6 +190,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         part: ref(r.part),
         product: r.site.name,
         label: r.part.label,
+        summary: r.part.summary ?? null,
         componentType: r.part.componentType,
         image: r.part.crop ? previewAssetUrl(site.previewOrigin, r.part.crop) : null,
         licence: licenceRoute(r.site),
@@ -217,7 +218,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         `Teardown parts for "${args.query}":`,
         ...results.map(
           (r, i) =>
-            `${i + 1}. **${r.product}: ${r.label}** (\`site: "${r.site}", part: "${r.part}"\`) · ${r.licence.original ?? "no licence"} → ${r.licence.defaultRoute}${r.kit ? ` · kit: ${r.kit.kind}` : " · no kit yet"}${r.verification ? ` · ${r.verification.line}` : ""}\n   Why: ${r.why.join("; ")}`,
+            `${i + 1}. **${r.product}: ${r.label}** (\`site: "${r.site}", part: "${r.part}"\`) · ${r.licence.original ?? "no licence"} → ${r.licence.defaultRoute}${r.kit ? ` · kit: ${r.kit.kind}` : " · no kit yet"}${r.verification ? ` · ${r.verification.line}` : ""}${r.summary ? `\n   ${r.summary}` : ""}\n   Why: ${r.why.join("; ")}`,
         ),
         "",
         "Next: get_part_dossier with the chosen `site` and `part`.",
@@ -251,6 +252,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         componentType: v.componentType,
         kesaiUrl: v.kesaiUrl,
         image: v.image,
+        summary: part.summary ?? null,
         description: v.style,
         source: v.source,
         version: detail.site.version ?? null,
@@ -270,7 +272,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       const m = data.measured;
       const md = [
         `**${data.product}: ${data.label}** · ${typeLabel(data.componentType)} (${data.kesaiUrl})`,
-        data.description ?? "",
+        [data.summary, data.description].filter(Boolean).join(" "),
         "",
         "**Source**",
         data.source
