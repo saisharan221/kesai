@@ -16,6 +16,18 @@ const WINDOW_SHADOW =
 export const MAX_REAL_SCALE = 1.25;
 
 /**
+ * The same breathing room round every part, whatever its crop's margin: a 12px mat in the crop's
+ * own edge colour, on the image itself (padding + background), so a crop cut tight to its content
+ * (Excalidraw's dialog) sits like one with a margin (Twenty's panel).
+ */
+export const MAT = "box-border bg-surface p-3";
+/** The mat's two sides, added to a real-size width so the part itself stays at real size. */
+export const MAT_PX = 24;
+export function matStyle(tone: string | null | undefined): CSSProperties {
+  return tone ? { backgroundColor: tone } : {};
+}
+
+/**
  * A real part as a framed window on a neutral stage: its own pixels with rounded corners and a
  * soft shadow, never wider than 1.25× its real size, so a tiny toggle and a whole dialog read at
  * a consistent scale and a light product's crop sits as a card on a dark page (not a white slab).
@@ -26,18 +38,21 @@ export function CropStage({
   className,
   eager = false,
   pad = "p-5",
+  fit = false,
 }: {
   crop: CropView;
   alt: string;
   className?: string;
   eager?: boolean;
   pad?: string;
+  /** Always the whole part, matted, fitted inside the stage (index cards: one treatment). */
+  fit?: boolean;
 }) {
-  const maxWidth = Math.round((crop.width / CAPTURE_SCALE) * MAX_REAL_SCALE);
+  const maxWidth = Math.round((crop.width / CAPTURE_SCALE) * MAX_REAL_SCALE) + (fit ? MAT_PX : 0);
   // A tall part (a docked side panel) fitted whole is an unreadable sliver: fill the width
-  // instead, show its top and fade the cut-off bottom into the stage.
-  const tall = crop.height > crop.width * 1.3;
-  const img = (src: string, cls: string) => (
+  // instead, show its top and fade the cut-off bottom into the stage. Not when asked to fit.
+  const tall = !fit && crop.height > crop.width * 1.3;
+  const img = (src: string, cls: string, tone?: string | null) => (
     <img
       src={src}
       alt={alt}
@@ -51,7 +66,7 @@ export function CropStage({
           : `max-h-full w-auto min-w-0 rounded-[10px] object-contain ${WINDOW_SHADOW}`,
         cls,
       )}
-      style={{ maxWidth: `min(100%, ${maxWidth}px)` }}
+      style={{ maxWidth: `min(100%, ${maxWidth}px)`, ...(fit ? matStyle(tone) : {}) }}
     />
   );
   const frame = (children: ReactNode) =>
@@ -76,11 +91,11 @@ export function CropStage({
       {frame(
         crop.dark ? (
           <>
-            {img(crop.light, "dark:hidden")}
-            {img(crop.dark, "hidden dark:block")}
+            {img(crop.light, cn("dark:hidden", fit && MAT), crop.tone.light)}
+            {img(crop.dark, cn("hidden dark:block", fit && MAT), crop.tone.dark)}
           </>
         ) : (
-          img(crop.light, "")
+          img(crop.light, fit ? MAT : "", crop.tone.light)
         ),
       )}
     </div>

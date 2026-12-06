@@ -15,13 +15,15 @@ import {
   type KitRender,
   licenceShort,
   type PartKit,
+  type PartState,
   type StateImage,
   stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
-import { CAPTURE_SCALE, MAX_REAL_SCALE } from "./Crop.tsx";
-import { behaviourLine, Diff, Row, SameScale } from "./Inspector.tsx";
+import { CAPTURE_SCALE, MAT, MAT_PX, MAX_REAL_SCALE, matStyle } from "./Crop.tsx";
+import { behaviourLine, Diff, Row, Rows, SameScale } from "./Inspector.tsx";
 import { PassMark } from "./Teardown.tsx";
+import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
 
 /** A command in a pill with a Copy button: the thing to paste into a terminal. */
@@ -56,7 +58,7 @@ function More({
 }) {
   return (
     <details className="group/more">
-      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini text-ui text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
         <span>{summary}</span>
         <Icon
           name="chevronDown"
@@ -76,7 +78,10 @@ function More({
 function kindLine(kit: PartKit, siteName: string, site: TeardownSite | null) {
   if (kit.kind === "extracted") {
     const v = site?.version.tag ? ` ${site.version.tag}` : "";
-    return `Extracted: ${siteName}'s own code${v}, made standalone (${licenceShort(kit.licence)})`;
+    const n = kit.fixes.length;
+    // With fixes it's no longer exactly the original's code: say so in the same line.
+    const fixed = n ? `, with ${n} ${n === 1 ? "fix" : "fixes"}` : "";
+    return `Extracted: ${siteName}'s own code${v}, made standalone${fixed} (${licenceShort(kit.licence)})`;
   }
   return kit.cleanRoom
     ? `Clean-room rebuild: written from a spec, no ${siteName} code (${licenceShort(kit.licence)})`
@@ -124,7 +129,7 @@ export function GetIt({
   return (
     <div className="flex flex-col gap-4">
       <CopyCommand cmd={kit.installCmd} what="Install command" />
-      <dl className="flex max-w-2xl flex-col gap-3">
+      <Rows>
         <Row label="What it is">
           {kindLine(kit, siteName, site)}
           <span className="block text-fg-muted">{licenceMeaning(kit.licence)}</span>
@@ -187,7 +192,7 @@ export function GetIt({
             </More>
           </Row>
         )}
-      </dl>
+      </Rows>
       {basis && (
         // For someone weighing the plain component instead of the kit: worth a screen, so asked for.
         <div className="mt-4">
@@ -202,6 +207,8 @@ export function GetIt({
     </div>
   );
 }
+
+const VARIANT_WORD: Record<string, string> = { light: "light", dark: "dark", phone: "phone" };
 
 function pct(score: number): string {
   return `${Math.round(score * 100)}%`;
@@ -242,8 +249,9 @@ function ProofPane({
 }) {
   const real = image ? (image.width / CAPTURE_SCALE) * scale : 0;
   const width = {
-    "--real": `${Math.round(real)}px`,
-    "--fit": `${Math.round(real * fit)}px`,
+    "--real": `${Math.round(real) + MAT_PX}px`,
+    "--fit": `${Math.round(real * fit) + MAT_PX}px`,
+    ...matStyle(image?.tone),
   } as CSSProperties;
   return (
     <figure className="flex min-w-0 flex-col gap-3">
@@ -263,7 +271,7 @@ function ProofPane({
             width={image.width}
             height={image.height}
             decoding="async"
-            className="h-auto w-[min(100%,var(--real))] min-w-0 rounded-item shadow-tile md:w-[min(100%,var(--fit))]"
+            className={`h-auto w-[min(100%,var(--real))] min-w-0 rounded-item shadow-tile md:w-[min(100%,var(--fit))] ${MAT}`}
             style={width}
           />
         ) : null}
@@ -289,10 +297,12 @@ export function CheckIt({
 }) {
   const t = part.teardown;
   const v = t?.verification;
+  const pageTheme = useDocumentTheme();
+  // Scores per state and variant (light, dark, phone); one chip per state.
   const scored = (v?.visual?.perState ?? []).filter((s) =>
     t?.states.some((x) => x.state === s.state),
   );
-  const keys: string[] = scored.map((s) => s.state);
+  const keys: string[] = [...new Set(scored.map((s) => s.state))];
   const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(
     keys,
     keys.includes(current) ? current : (keys[0] ?? ""),
@@ -306,8 +316,14 @@ export function CheckIt({
     total: keyboard.length,
   };
   // The pair follows "See it"; on "On screen" (or a state the check didn't score) it shows the
-  // first scored state.
-  const pick = scored.find((s) => s.state === current) ?? scored[0] ?? null;
+  // first scored state, in the page's theme when that variant was scored, else light.
+  const state = keys.includes(current) ? current : keys[0];
+  const variants = scored.filter((s) => s.state === state);
+  const pick =
+    variants.find((s) => s.variant === (pageTheme === "dark" ? "dark" : "light")) ??
+    variants.find((s) => s.variant === "light") ??
+    variants[0] ??
+    null;
   const originalImage = pick
     ? (t.states
         .find((s) => s.state === pick.state)
@@ -364,36 +380,56 @@ export function CheckIt({
               onKeyDown={onKeyDown}
               className="flex min-w-0 flex-wrap gap-2"
             >
-              {scored.map((s) => {
-                const on = s.state === pick.state;
+              {keys.map((k) => {
+                const on = k === pick.state;
                 return (
                   <button
-                    key={s.state}
+                    key={k}
                     type="button"
-                    data-key={s.state}
+                    data-key={k}
                     aria-pressed={on}
                     tabIndex={on ? 0 : -1}
-                    onClick={() => onCurrent(s.state)}
+                    onClick={() => onCurrent(k)}
                     className={chip(on)}
                   >
-                    {stateLabel(s.state)}
+                    {stateLabel(k as PartState)}
                   </button>
                 );
               })}
             </div>
             <p className="text-ui text-fg" aria-live="polite">
-              {render ? `${pct(pick.score)} like the original` : "Not reached, scored 0%"}
+              {/* Every scored variant of this state, as measured: phone scores are low and
+                  shown as they are. */}
+              Like the original:{" "}
+              {variants
+                .map((s) => {
+                  const reached = t.kitRenders.some(
+                    (r) => r.state === s.state && r.variant === s.variant,
+                  );
+                  return `${VARIANT_WORD[s.variant]} ${reached ? pct(s.score) : "not reached"}`;
+                })
+                .join(", ")}
             </p>
           </div>
         </div>
       )}
-      <dl className="flex max-w-2xl flex-col gap-3">
+      <Rows>
         <Row label="Behaviour">
           {original.total > 0 && `Original ${original.passed} of ${original.total}, `}
           kit {v.behaviour.passed} of {v.behaviour.total} checks pass
         </Row>
-        {v.visual && <Row label="Looks">{pct(v.visual.score)} like the original overall</Row>}
-      </dl>
+        {v.visual && (
+          <Row label="Looks">
+            {pct(v.visual.score)} like the original overall
+            {v.original?.visual && (
+              <span className="text-fg-muted">
+                {" "}
+                (the original against its own capture: {pct(v.original.visual.score)})
+              </span>
+            )}
+          </Row>
+        )}
+      </Rows>
       <CopyCommand
         cmd={`bunx @kesai/verify ${siteSlug}/${part.slug} --url http://localhost:5173/<your-page>`}
         what="Verify command"

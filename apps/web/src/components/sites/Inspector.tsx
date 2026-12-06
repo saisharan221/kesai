@@ -64,9 +64,22 @@ export function Claim({ claim }: { claim: BuiltWithClaim }) {
 }
 
 /** One aligned label/value row; labels are readable, not a grey whisper. */
+/**
+ * Label/value rows as one grid: the label column is as wide as the longest label, then a 20px
+ * gap, so short labels sit next to their values instead of across a fixed-width gutter.
+ */
+export function Rows({ children }: { children: ReactNode }) {
+  return (
+    <dl className="grid max-w-2xl grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-5 gap-y-3">
+      {children}
+    </dl>
+  );
+}
+
+/** One row of `Rows`; its cells join the parent grid. */
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+    <div className="contents">
       <dt className="text-ui text-fg-muted">{label}</dt>
       <dd className="min-w-0 text-ui text-fg">{children}</dd>
     </div>
@@ -215,11 +228,11 @@ export function SourceRows({
   if (!t) {
     // The header already says an earlier capture isn't traced to source; don't say it twice.
     return part.builtWith ? (
-      <dl className="flex max-w-2xl flex-col gap-3">
+      <Rows>
         <Row label="Built with">
           <Claim claim={part.builtWith} />
         </Row>
-      </dl>
+      </Rows>
     ) : null;
   }
   const file = t.source.path.split("/").pop() ?? t.source.path;
@@ -227,7 +240,7 @@ export function SourceRows({
   // disclosure there, so it isn't one click away here.
   const gated = Boolean(t.kit && site && !site.copy.canCopyIntoClosedSource);
   return (
-    <dl className="flex max-w-2xl flex-col gap-3">
+    <Rows>
       {part.notes && <Row label="Structure">{firstSentence(part.notes)}</Row>}
       <Row label="Component">
         {gated ? (
@@ -311,7 +324,7 @@ export function SourceRows({
           <Behaviour a11y={t.a11y} />
         </Row>
       )}
-    </dl>
+    </Rows>
   );
 }
 

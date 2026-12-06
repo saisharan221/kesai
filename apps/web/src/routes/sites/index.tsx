@@ -133,6 +133,7 @@ function TeardownCard({
         alt={`${s.name}: ${s.hero.label}`}
         eager={eager}
         pad="p-6"
+        fit
         className="aspect-[16/10] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
       />
       <span className="min-w-0 px-1">
@@ -304,14 +305,13 @@ function SitesIndex() {
           )}
 
           <p className="mt-20 max-w-xl text-meta text-fg-muted">
-            Teardowns are captured from a self-hosted build of each product's own source at a pinned
-            commit; earlier captures from public pages. Every product is credited and linked, with
-            personal details blurred. Every Confirmed or Likely claim links to its source. Products
-            can ask for removal through{" "}
-            <Link to="/submit" className="underline decoration-line-strong underline-offset-4">
-              Submit
+            Each teardown is captured from the product's own source at a pinned commit.{" "}
+            <Link
+              to="/about/methodology"
+              className="inline-flex min-h-6 items-center underline decoration-line-strong underline-offset-4 hover:text-fg"
+            >
+              How we capture and credit
             </Link>
-            .
           </p>
         </>
       )}

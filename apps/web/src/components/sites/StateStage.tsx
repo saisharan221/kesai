@@ -8,7 +8,14 @@ import { chip, Icon, toggle } from "@cc/ui";
 import { useMemo, useState } from "react";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import { pickVariant, type StateImage, type StateView, stateLabel } from "../../lib/teardown.ts";
-import { CAPTURE_SCALE, MAX_REAL_SCALE, PHONE_CAPTURE_SCALE } from "./Crop.tsx";
+import {
+  CAPTURE_SCALE,
+  MAT,
+  MAT_PX,
+  MAX_REAL_SCALE,
+  matStyle,
+  PHONE_CAPTURE_SCALE,
+} from "./Crop.tsx";
 import { SpotlightViewer } from "./SpotlightViewer.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
@@ -44,8 +51,11 @@ function StageImage({ v, alt }: { v: StateImage; alt: string }) {
       width={v.width}
       height={v.height}
       decoding="async"
-      className="h-auto min-w-0 rounded-item shadow-tile"
-      style={{ width: `min(100%, ${Math.round(real * (tall ? 1 : MAX_REAL_SCALE))}px)` }}
+      className={`h-auto min-w-0 rounded-item shadow-tile ${MAT}`}
+      style={{
+        width: `min(100%, ${Math.round(real * (tall ? 1 : MAX_REAL_SCALE)) + MAT_PX}px)`,
+        ...matStyle(v.tone),
+      }}
     />
   );
 }
