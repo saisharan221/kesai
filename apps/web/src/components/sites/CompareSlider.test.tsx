@@ -9,13 +9,19 @@ import {
   DIFF_GAIN,
   differenceMap,
   fallbackNote,
+  isWindowed,
   MIN_SLIDE_WIDTH,
+  paneWidth,
   positionForKey,
+  ROW_GAP,
+  ROW_MIN,
   resolveMode,
   STEP,
   sameSize,
+  shownHeight,
   shownWidth,
   sliderAria,
+  WINDOW_H,
 } from "./CompareSlider.tsx";
 
 const original: CompareImage = {
@@ -243,7 +249,76 @@ describe("fallbacks", () => {
     expect(html).not.toContain('role="radiogroup"');
     expect(html).not.toContain('role="slider"');
     expect(html.match(/<img/g)?.length).toBe(1);
-    expect(html).toContain("Not reached");
+    expect(html).toContain("Not reached.");
+    expect(html).toContain("The check couldn&#x27;t get the kit to this state.");
+  });
+
+  it("says why the kit wasn't reached, in the check's words", () => {
+    const html = renderToStaticMarkup(
+      <CompareSlider original={original} kit={null} notReached="The kit has no hover style." />,
+    );
+    expect(html).toContain("Not reached.");
+    expect(html).toContain("The kit has no hover style.");
+    expect(html).not.toContain("The check couldn");
+  });
+});
+
+describe("window", () => {
+  it("gives the original the room there is, up to its real size", () => {
+    expect(paneWidth(null, 424)).toBe(424);
+    expect(paneWidth(960, 424)).toBe(424);
+    expect(paneWidth(294, 424)).toBe(294);
+    // No size yet: the room is all there is to go on.
+    expect(paneWidth(294, null)).toBe(294);
+    expect(paneWidth(null, null)).toBeNull();
+  });
+
+  it("shares a row between the two, side by side, once the row is wide enough", () => {
+    // Both fit whole.
+    expect(paneWidth(960, 424, 424)).toBe(424);
+    // Too tight: each gives way in proportion.
+    expect(paneWidth(700, 424, 424)).toBe((700 - ROW_GAP) / 2);
+    // Stacked below the row's width: each has the column.
+    expect(paneWidth(ROW_MIN - 1, 424, 424)).toBe(424);
+    expect(paneWidth(294, 424, 424)).toBe(294);
+  });
+
+  it("measures both at the original's scale, mat included", () => {
+    const size = { width: 600, height: 1350 };
+    expect(shownHeight(1350, size, 424)).toBe(924);
+    // A kit 30 image pixels shorter is 20 CSS px shorter at 1.5×.
+    expect(shownHeight(1320, size, 424)).toBe(904);
+    // On a phone the same part is narrower, so shorter.
+    expect(shownHeight(1350, size, 294)).toBe(632);
+  });
+
+  it("opens a tall part in the window, and leaves alone one the window would barely cut", () => {
+    expect(isWindowed(924)).toBe(true);
+    expect(isWindowed(WINDOW_H)).toBe(false);
+    expect(isWindowed(WINDOW_H + 60)).toBe(false);
+    expect(isWindowed(null)).toBe(false);
+  });
+
+  it("cuts a tall pair to the window and offers the full height", () => {
+    const html = renderToStaticMarkup(<CompareSlider original={original} kit={sized} />);
+    expect(html).toContain(`--window:${WINDOW_H}px`);
+    expect(html).toContain("max-h-(--window)");
+    expect(html).toMatch(/<button[^>]*aria-expanded="false"[^>]*>.*Show full height<\/button>/);
+  });
+
+  it("shows a short pair whole, with nothing to expand", () => {
+    const wide = { width: 1200, height: 600 };
+    const html = renderToStaticMarkup(
+      <CompareSlider original={{ ...original, ...wide }} kit={{ ...kit, ...wide }} />,
+    );
+    expect(html).not.toContain("max-h-(--window)");
+    expect(html).not.toContain("Show full height");
+  });
+
+  it("cuts the original alone the same way when there is no kit", () => {
+    const html = renderToStaticMarkup(<CompareSlider original={original} kit={null} />);
+    expect(html).toContain("max-h-(--window)");
+    expect(html).toContain("Show full height");
   });
 });
 

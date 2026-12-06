@@ -2,9 +2,10 @@
 // a divider to drag between them. Three ways to look: Slide (the divider), Difference (where the
 // pixels differ, amplified) and Side by side (each one whole). Difference has to read pixels, so
 // it falls back to Slide when the two images differ in size or their host won't allow it; Slide
-// falls back to Side by side in a box too narrow to drag across. Nothing here animates (the
-// divider follows the pointer), so reduced motion needs no fallback of its own.
-import { cn, segment, segmented } from "@cc/ui";
+// falls back to Side by side in a box too narrow to drag across. A tall part opens in a window,
+// top-aligned, so the whole comparison fits a screen; "Show full height" lifts it. Nothing here
+// animates (the divider follows the pointer), so reduced motion needs no fallback of its own.
+import { button, cn, Icon, segment, segmented } from "@cc/ui";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -39,6 +40,8 @@ export interface CompareSliderProps {
   original: CompareImage;
   /** Null when the check couldn't get the kit to this state: the original shows alone. */
   kit: CompareImage | null;
+  /** Why it couldn't, in the check's words: said after "Not reached." when `kit` is null. */
+  notReached?: string | null;
   /** The original's label. */
   productName?: string;
   /** Image pixels per CSS pixel: 1.5 for desktop captures (the default), 2 for phone captures. */
@@ -58,6 +61,11 @@ export const STEP = 2;
 export const BIG_STEP = 10;
 /** A box narrower than this (CSS px) is too small to drag a 44px handle across. */
 export const MIN_SLIDE_WIDTH = 200;
+/** A tall part opens in a window this tall (CSS px), as the pair this replaces did. */
+export const WINDOW_H = 472;
+/** Side by side, the two share a row from this container width (Tailwind's @2xl), this far apart. */
+export const ROW_MIN = 672;
+export const ROW_GAP = 32;
 /** How much the difference is amplified: a 64-level gap is drawn at full strength. */
 export const DIFF_GAIN = 4;
 /** Differences this small are lossy-compression noise, not a difference in the part. */
@@ -155,6 +163,31 @@ export function shownWidth(size: Size, captureScale: number): number {
 }
 
 /**
+ * The original's width on screen (CSS px, mat included) in the room it has: never wider than
+ * `shown`, and its share of the row when the kit (`beside` wide) sits next to it. Null until
+ * either is known.
+ */
+export function paneWidth(
+  room: number | null,
+  shown: number | null,
+  beside: number | null = null,
+): number | null {
+  if (room === null || shown === null) return shown ?? room;
+  if (beside === null || room < ROW_MIN) return Math.min(room, shown);
+  return Math.min(shown, (shown * (room - ROW_GAP)) / (shown + beside));
+}
+
+/** How tall an image `pixels` high is on screen, mat included, when the original is `width` wide. */
+export function shownHeight(pixels: number, original: Size, width: number): number {
+  return Math.round((pixels * (width - MAT_PX)) / original.width) + MAT_PX;
+}
+
+/** A box this tall opens in the window, unless the window would hide under a quarter of itself. */
+export function isWindowed(height: number | null): boolean {
+  return height !== null && height > WINDOW_H * 1.25;
+}
+
+/**
  * One byte per pixel: the largest channel's absolute difference between two RGBA buffers of the
  * same length, less the noise floor, amplified, capped at 255.
  */
@@ -243,6 +276,8 @@ function inkOf(el: Element): [number, number, number] {
 
 const LABEL = "min-w-0 truncate text-meta font-medium text-fg-muted";
 const BOX = "relative overflow-hidden rounded-item shadow-tile";
+/** A box cut to the window: both images keep their scale and their top edge. */
+const WINDOW = "max-h-(--window)";
 /** A picture on its mat, filling the box: it takes the box's corners. */
 const LAYER = "rounded-[inherit]";
 /** The divider and its handle: the page's strongest neutral, edged so it shows on any capture. */
@@ -282,12 +317,15 @@ function Whole({
   label,
   image,
   tone,
+  clip,
   className,
   onSize,
 }: {
   label: string;
   image: CompareImage;
   tone: string | null | undefined;
+  /** Cut to the window, top-aligned. */
+  clip: boolean;
   className?: string;
   onSize?: (src: string, size: Size) => void;
 }) {
@@ -296,7 +334,7 @@ function Whole({
       <figcaption className={LABEL} title={label}>
         {label}
       </figcaption>
-      <div className={BOX}>
+      <div className={cn(BOX, clip && WINDOW)}>
         <div className={cn(LAYER, MAT)} style={matStyle(tone)}>
           <Picture key={image.src} image={image} onSize={onSize} />
         </div>
@@ -308,6 +346,7 @@ function Whole({
 export function CompareSlider({
   original,
   kit,
+  notReached,
   productName = "Original",
   captureScale = CAPTURE_SCALE,
   defaultMode = "slide",
@@ -318,11 +357,13 @@ export function CompareSlider({
   // A fallback explains itself only once the reader has asked for a mode.
   const [asked, setAsked] = useState(false);
   const [position, setPosition] = useState(50);
+  const [fullHeight, setFullHeight] = useState(false);
   const [room, setRoom] = useState<number | null>(null);
   const [natural, setNatural] = useState<Record<string, Size>>({});
   const [read, setRead] = useState<{ pair: string; result: DiffRead } | null>(null);
   const theme = useDocumentTheme();
 
+  const rootRef = useRef<HTMLElement>(null);
   const roomRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLDivElement>(null);
@@ -342,6 +383,7 @@ export function CompareSlider({
   // Both at the same scale: the kit keeps its own pixel size beside the original's.
   const ratio = size && kitSize ? kitSize.width / size.width : 1;
   const shown = size ? shownWidth(size, captureScale) : null;
+  const kitShown = shown === null ? null : Math.round((shown - MAT_PX) * ratio) + MAT_PX;
   const tone = original.tone;
   const kitTone = kit?.tone ?? tone;
 
@@ -353,8 +395,16 @@ export function CompareSlider({
       : result?.status === "blocked"
         ? result.reason
         : null;
-  const width = room === null ? shown : Math.min(room, shown ?? room);
+  const width = paneWidth(room, shown);
   const mode = resolveMode(wanted, { diffBlock, width });
+  // The taller of the two, at the size it's shown: past the window, both are cut to it.
+  const onScreen = paneWidth(room, shown, kit && mode === "side" ? kitShown : null);
+  const windowed = isWindowed(
+    size && onScreen
+      ? shownHeight(Math.max(size.height, kitSize?.height ?? 0), size, onScreen)
+      : null,
+  );
+  const clip = windowed && !fullHeight;
   const difference = mode === "difference" && result?.status === "ready" ? result : null;
   const note = asked ? fallbackNote(wanted, mode, diffBlock) : null;
   const aria = sliderAria(position);
@@ -483,15 +533,24 @@ export function CompareSlider({
 
   const vars = {
     "--w": shown ? `${shown}px` : "100%",
-    "--kit-w": shown ? `${Math.round((shown - MAT_PX) * ratio) + MAT_PX}px` : "100%",
+    "--kit-w": kitShown ? `${kitShown}px` : "100%",
     // Stacked, both still share one scale: the wider of the two fills the column.
     "--w-stacked": `${(100 / Math.max(1, ratio)).toFixed(3)}%`,
     "--kit-w-stacked": `${(100 * Math.min(1, ratio)).toFixed(3)}%`,
     "--pos": `${position}%`,
+    "--window": `${WINDOW_H}px`,
   } as CSSProperties;
+
+  const toggleHeight = () => {
+    setFullHeight((full) => !full);
+    // Folding a tall part away under the reader: bring what's left back into view.
+    if (fullHeight)
+      requestAnimationFrame(() => rootRef.current?.scrollIntoView({ block: "nearest" }));
+  };
 
   return (
     <figure
+      ref={rootRef}
       className={cn("flex min-w-0 max-w-5xl flex-col gap-4", className)}
       aria-label={`${productName} and its kit`}
     >
@@ -519,12 +578,7 @@ export function CompareSlider({
                     aria-disabled={off || undefined}
                     tabIndex={on ? 0 : -1}
                     onClick={() => pick(m.value)}
-                    className={cn(
-                      segment(on),
-                      // The pill stays 32px; its tap area is 44px.
-                      "relative after:absolute after:inset-x-0 after:-inset-y-1.5",
-                      off && "opacity-45",
-                    )}
+                    className={cn(segment(on), off && "opacity-45")}
                   >
                     {m.label}
                   </button>
@@ -537,8 +591,9 @@ export function CompareSlider({
             </p>
           </div>
         ) : (
-          <p className="self-center text-ui text-fg-muted">
-            Not reached: the check couldn't get the kit to this state.
+          <p className="max-w-md self-center text-ui text-fg-muted">
+            <span className="font-medium text-fg">Not reached.</span>{" "}
+            {notReached || "The check couldn't get the kit to this state."}
           </p>
         )}
       </div>
@@ -549,6 +604,7 @@ export function CompareSlider({
               label={productName}
               image={original}
               tone={tone}
+              clip={clip}
               onSize={onSize}
               className="w-full max-w-(--w)"
             />
@@ -558,6 +614,7 @@ export function CompareSlider({
                 label={productName}
                 image={original}
                 tone={tone}
+                clip={clip}
                 onSize={onSize}
                 className="w-[min(var(--w),var(--w-stacked))] @2xl:w-auto @2xl:flex-[0_1_var(--w)]"
               />
@@ -565,6 +622,7 @@ export function CompareSlider({
                 label="Kit"
                 image={kit}
                 tone={kitTone}
+                clip={clip}
                 onSize={onSize}
                 className="w-[min(var(--kit-w),var(--kit-w-stacked))] @2xl:w-auto @2xl:flex-[0_1_var(--kit-w)]"
               />
@@ -594,7 +652,7 @@ export function CompareSlider({
                 onPointerUp={onPointerEnd}
                 onPointerCancel={onPointerEnd}
               >
-                <div className={BOX}>
+                <div className={cn(BOX, clip && WINDOW)}>
                   <div className={cn(LAYER, MAT)} style={matStyle(tone)}>
                     <Picture key={original.src} image={original} onSize={onSize} />
                   </div>
@@ -687,6 +745,17 @@ export function CompareSlider({
           )}
         </div>
       </div>
+      {windowed && (
+        <button
+          type="button"
+          aria-expanded={fullHeight}
+          onClick={toggleHeight}
+          className={button("ghost", "sm", "self-start text-fg")}
+        >
+          <Icon name="chevronDown" size={14} className={fullHeight ? "rotate-180" : ""} />
+          {fullHeight ? "Show less" : "Show full height"}
+        </button>
+      )}
     </figure>
   );
 }
