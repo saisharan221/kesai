@@ -7,10 +7,10 @@
 // template literals, no `${`. Bump AUDIT_VERSION whenever the output shape changes; checks.ts
 // reads the same shape (AuditReport).
 
-export const AUDIT_VERSION = "kesai-audit/9";
+export const AUDIT_VERSION = "kesai-audit/11";
 
 const SOURCE = String.raw`(() => {
-  const VERSION = "kesai-audit/9";
+  const VERSION = "kesai-audit/11";
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
   const pageW = Math.max(root.scrollWidth, W), pageH = Math.max(root.scrollHeight, H);
@@ -105,6 +105,18 @@ const SOURCE = String.raw`(() => {
   }
   const absTop = (el) => rects.get(el).top + scrollY;
   const inFold = (el) => { const r = rects.get(el); return r && r.top + scrollY < H && r.bottom + scrollY > 0; };
+  // An element's own content width: an absolutely/fixed positioned ::before/::after (a tooltip)
+  // is out of flow, so it can't overflow the element; page-level widening is measured separately.
+  const PSEUDO_OFF = "data-kesai-measure";
+  const pseudoOff = document.createElement("style");
+  pseudoOff.textContent = "[" + PSEUDO_OFF + "]::before,[" + PSEUDO_OFF + "]::after{display:none!important}";
+  const floatsPseudo = (el) => ["::before", "::after"].some((p) => { const ps = getComputedStyle(el, p); return ps.content !== "none" && ps.display !== "none" && /absolute|fixed/.test(ps.position); });
+  const ownScrollW = (el) => {
+    if (!floatsPseudo(el)) return el.scrollWidth;
+    if (!pseudoOff.isConnected) (document.head || root).appendChild(pseudoOff);
+    el.setAttribute(PSEUDO_OFF, ""); const w = el.scrollWidth; el.removeAttribute(PSEUDO_OFF);
+    return w;
+  };
   const directText = (el) => { let t = ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.nodeValue; return t.replace(/\s+/g, " ").trim(); };
   const isHeading = (el) => el && (/^H[1-3]$/.test(el.tagName) || (rects.has(el) && px(st(el).fontSize) >= 24 && px(st(el).fontWeight) >= 500));
   const inTabs = (el) => !!el.closest("[role=tab],[role=tablist],[aria-selected=true],[aria-current],progress,meter,[role=progressbar],[role=slider],nav");
@@ -843,9 +855,16 @@ const SOURCE = String.raw`(() => {
       if (inScroller) continue;
       ex2(overXEx, at(el) + " ends at x=" + Math.round(r.right) + " (viewport " + W + ")");
     }
+    // A shown tooltip (positioned ::before/::after) can widen the page too: name its owner.
+    if (!overXEx.length) for (const el of visible.filter(floatsPseudo).slice(0, 200)) {
+      const before = root.scrollWidth;
+      if (!pseudoOff.isConnected) (document.head || root).appendChild(pseudoOff);
+      el.setAttribute(PSEUDO_OFF, ""); const after = root.scrollWidth; el.removeAttribute(PSEUDO_OFF);
+      if (after < before) ex2(overXEx, at(el) + "::after/::before (tooltip) widens the page by " + (before - after) + "px");
+    }
   }
   const overTextEx = [];
-  for (const el of visible) { const s = st(el); if (directText(el) && s.overflow === "visible" && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) ex2(overTextEx, at(el) + " content " + el.scrollWidth + "px in " + el.clientWidth + "px"); }
+  for (const el of visible) { const s = st(el); if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) ex2(overTextEx, at(el) + " content " + ownScrollW(el) + "px in " + el.clientWidth + "px"); }
   const tail = (u) => (u || "").split(/[?#]/)[0].split("/").slice(-2).join("/").slice(-60);
   const brokenEx = [], distortEx = [], cropEx = [];
   let distorted = 0, cropped = 0;
@@ -907,7 +926,7 @@ const SOURCE = String.raw`(() => {
     if (/^(BUTTON|A)$/.test(el.tagName) && rgba(s.backgroundColor) && (px(s.paddingLeft) < 8 || r.height < 26) && clip(el.innerText, 2) && !(el.querySelector("svg,img") && /^\d{1,3}\+?$/.test(clip(el.innerText, 8)))) cramped++; // icon buttons with a count badge aren't cramped text
     if (/cubic-bezier\([^)]*,\s*(1\.[1-9]|[2-9])/.test(s.transitionTimingFunction + s.animationTimingFunction)) bounce++;
     if (s.textTransform !== "uppercase" && px(s.letterSpacing) > 0.1 * px(s.fontSize) && directText(el).length > 12) wideTrack++;
-    if (directText(el) && s.overflow === "visible" && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) overflowText++;
+    if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) overflowText++;
     if (/radial-gradient/.test(s.backgroundImage) && r.width * r.height >= 40000 && (s.backgroundImage.match(colorRe) || []).some((m) => family(rgba(m)))) halos++;
     if (/path\(|polygon\(.{40,}/.test(s.clipPath) || /%.*%.*\/.*%/.test(s.borderRadius)) blobShapes++;
     if (frames.has(el) && (r.left < 2 || r.right > W - 2) && r.width < W - 4) flushCards++;
@@ -952,6 +971,8 @@ const SOURCE = String.raw`(() => {
   }
   for (const m of Array.from(mine("img,video")).slice(0, 300)) {
     const r = m.getBoundingClientRect(); if (r.width < 80 || r.height < 60) continue;
+    // A specimen (a whole part shown on a mat) is fitted uncropped on purpose.
+    if (m.closest("[data-kesai-specimen]")) continue;
     const s = st(m), nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight, bl = /blur\(([\d.]+)px/.exec(s.filter);
     if (nw && nh && /contain|scale-down/.test(s.objectFit) && Math.abs(nw / nh - r.width / r.height) / (r.width / r.height) > 0.06) { bands++; ex(mediaEx, "letterboxed " + desc(m)); }
     if (bl && px(bl[1]) >= 6) { blurFill++; ex(mediaEx, "blurred " + desc(m)); }
@@ -979,6 +1000,7 @@ const SOURCE = String.raw`(() => {
   const h1 = document.querySelector("h1");
   const h1Share = h1 && rects.has(h1) ? per(rects.get(h1).height, H) : 0;
   const pillText = pillEl ? clip(pillEl.innerText, 40) : null;
+  pseudoOff.remove();
   return JSON.stringify({
     v: VERSION, url: location.href.slice(0, 160), title: document.title.slice(0, 80),
     vp: { w: W, h: H }, page: { h: pageH }, theme: lum(bodyBg) < 0.18 ? "dark" : "light",
@@ -991,7 +1013,7 @@ const SOURCE = String.raw`(() => {
     effects: { borderShadow, hardShadows, loops, shadows, distinctShadows: shadowSet.size, glows, glass, textGlow, blobs, patternBg, infinite, entrance, revealHidden, slowTransitions: slowT },
     shape: { surfaces, pills, radius: radiusTop, topRadiusShare: surfaces ? per(radiusTop.length ? radiusTop[0][1] : 0, surfaces - pills) : 0,
       roles: { controls: top(roleR.control, 5), containers: top(roleR.container, 5), ctl: roleN.control, box: roleN.container }, offCorner, cornerEx },
-    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp) },
+    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp), off: Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).sort((a, b) => b[1] - a[1]).slice(0, 5), total: sumSp },
     frames: { n: frames.size, nested, nestedData, examples: nestedEx, cardedShare: per(cardedArea, Math.max(mr.width * Math.max(mr.height, H), 1)), fieldCards },
     marks: { sepDots, statusDots, bareDots, dotExamples: dotEx, stripes, stripeExamples: stripeEx, hairlines, iconTiles, tileExamples: tileEx, bulletIcons, steppers, bareDeltas, deltaExamples: deltaEx, emoji, emojiExamples: emojiEx, sparkles },
     badges: { n: badges, hues: badgeFams.size, inRows: rowBadges, hype: hypePills, examples: badgeEx },

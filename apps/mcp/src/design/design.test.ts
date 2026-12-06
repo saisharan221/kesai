@@ -173,7 +173,9 @@ describe("check_design rules", () => {
     });
     const m = r.missing.join("\n");
     expect(m).toContain("Phone audit");
-    expect(m).toContain("Tablet audit");
+    // A tablet audit is suggested, not required for a pass.
+    expect(m).not.toContain("Tablet audit");
+    expect(r.suggested?.join(" ")).toContain("Tablet audit");
     expect(m).toContain("dark theme");
     expect(m).toContain("no-results, error, long, selected");
     expect(m).toContain("/invoices, /customers");
@@ -492,6 +494,64 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     expect(renderCheckResult(marked)).toContain("Scope: 1 reproduction region");
   });
 
+  test("a specimen on a mat is shown whole without counting as letterboxed (audit/10)", () => {
+    const marked = checkDesign({ audits: [audit("specimen-marked", "desktop")], verbose: true });
+    const unmarked = checkDesign({
+      audits: [audit("specimen-unmarked", "desktop")],
+      verbose: true,
+    });
+    expect(find(unmarked, "media-crop")?.measured).toBe("1 letterboxed, 0 blurred fills");
+    expect(find(marked, "media-crop")?.status ?? "pass").toBe("pass");
+    expect(find(unmarked, "media-crop")?.fix).toContain("data-kesai-specimen");
+  });
+
+  test("spacing names its top off-grid values; a declared scale exempts them", () => {
+    const a = audit("specimen-marked", "desktop");
+    const plain = find(checkDesign({ audits: [a], verbose: true }), "spacing-scale");
+    expect(plain?.measured).toContain("top off-grid: 6px ×4, 10px ×4, 15px ×2, 18px ×2");
+    const declared = find(
+      checkDesign({ audits: [a], specs: { spacing: [6, 10] }, verbose: true }),
+      "spacing-scale",
+    );
+    expect(declared?.measured).toContain("top off-grid: 15px ×2, 18px ×2");
+    expect(declared?.measured).toContain("18.2% off the 4px grid");
+  });
+
+  test("a page review is decided by measurements; a design review names what's missing in one line", () => {
+    const a = audit("readability-good", "desktop");
+    const design = checkDesign({ audits: [a] });
+    const process = ["References", "Character", "Shape", "Composition", "Decisions"];
+    for (const p of process) expect(design.missing.join("\n")).toContain(`${p}:`);
+    const page = checkDesign({ audits: [a], review: "page" });
+    for (const p of process) expect(page.missing.join("\n")).not.toContain(`${p}:`);
+    expect(page.suggested?.join(" ")).toContain(
+      `Design inputs (not needed for a page review): ${process.join(", ")}`,
+    );
+    // With no failures, only uncovered viewports can hold the verdict back.
+    const clean = { ...page, findings: [] };
+    expect(clean.missing).toEqual(["Phone audit (390×844)."]);
+    // The INCOMPLETE line itself names what's missing.
+    const zero = checkDesign({ audits: [a], review: "page", exceptions: [] });
+    if (zero.verdict === "incomplete")
+      expect(renderCheckResult(zero).split("\n")[0]).toContain("but missing: Phone audit");
+  });
+
+  test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
+    // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
+    // 247px of text, and a right-edge tooltip that pushes the page 60px wide.
+    const f = find(
+      checkDesign({ audits: [audit("tooltip-overflow", "desktop")], verbose: true }),
+      "overflow",
+    );
+    const ev = f?.evidence?.join("\n") ?? "";
+    expect(f?.status).toBe("fail");
+    expect(ev).toContain("span.tight");
+    expect(ev).not.toContain("p:nth-of-type(1) > a");
+    expect(ev).toContain(
+      "a.edge [1320,8 120×24]::after/::before (tooltip) widens the page by 60px",
+    );
+  });
+
   test("the clean twin passes every readability check", () => {
     const r = checkDesign({ audits: [good], verbose: true });
     for (const id of [
@@ -627,6 +687,7 @@ describe("playbook content", () => {
     // Served from auditUrl; the inline copy is only a fallback. Overlap/clipping sampling grew it.
     // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks,
     // v3.6 (audit/8) readability: measure, label gap, repeats, empty truth, media, panels, commands.
-    expect(AUDIT_SCRIPT.length).toBeLessThan(73_000);
+    // audit/11 measures elements without their positioned tooltips (+~1K).
+    expect(AUDIT_SCRIPT.length).toBeLessThan(74_000);
   });
 });
