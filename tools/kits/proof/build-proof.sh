@@ -21,10 +21,11 @@ for d in "$kits_dir"/items/*/*/; do d=${d%/}; kits+=("${d#"$kits_dir/items/"}");
 (cd "$kits_dir" && bun proof/check-notices.ts "$dir")
 
 cd "$dir"
-cp "$kits_dir/proof/app/App.tsx" src/App.tsx
+cp "$kits_dir/proof/app/App.tsx" "$kits_dir/proof/app/states.ts" src/
 rm -rf src/demos && cp -R "$kits_dir/proof/app/demos" src/demos
 rm -f src/App.css
 perl -0pi -e 's/defineConfig\(\{/defineConfig({\n  base: "\/demo\/",/' vite.config.ts
+perl -pi -e "s|<title>.*</title>|<title>Kesai kit demo</title>|" index.html
 npx tsc -b
 npx vite build
 echo "proof app built: $dir/dist"

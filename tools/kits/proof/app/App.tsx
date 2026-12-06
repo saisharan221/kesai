@@ -1,10 +1,22 @@
 // Proof app entry: one page per installed kit, chosen with ?part=<site>/<part>.
 // Theme: ?theme=dark|light, else the system preference; it sets `.dark` on <html>.
+// ?state=<state>: the captured state to show (states.ts). ?embed: no demo chrome, for the web
+// page's live "See it" frame. The page is marked data-kesai-reproduction: everything on it is the
+// kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
+import { applyState } from "./states";
+
+const TITLES: Record<string, string> = {
+  "twenty/command-menu": "Twenty command menu",
+  "excalidraw/help-dialog": "Excalidraw help dialog",
+  "excalidraw/toolbar": "Excalidraw toolbar",
+  "umami/date-range": "Umami custom date range",
+  "twenty/command-menu/bare": "Twenty command menu, bare host",
+};
 
 const DEMOS: Record<string, () => JSX.Element> = {
   "twenty/command-menu": TwentyCommandMenuDemo,
@@ -28,9 +40,27 @@ function useTheme() {
 
 export default function App() {
   useTheme();
-  const [part] = useState(() => new URLSearchParams(location.search).get("part") ?? "");
+  const [params] = useState(() => new URLSearchParams(location.search));
+  const part = params.get("part") ?? "";
   const Demo = DEMOS[part];
-  if (Demo) return <Demo />;
+  const known = part in DEMOS;
+  useEffect(() => {
+    const state = params.get("state");
+    document.title = known
+      ? `${TITLES[part] ?? part}${state && state !== "default" ? ` (${state})` : ""}: Kesai kit demo`
+      : "Kesai kits: proof app";
+    if (!known) return;
+    const root = document.documentElement;
+    root.setAttribute("data-kesai-reproduction", part);
+    if (params.has("embed")) root.setAttribute("data-kesai-embed", "");
+    void applyState(part, state);
+  }, [known, part, params]);
+  if (Demo && known)
+    return (
+      <div data-kesai-reproduction={part} className="contents">
+        <Demo />
+      </div>
+    );
   return (
     <main className="mx-auto max-w-xl p-12 text-[15px]">
       <h1 className="mb-6 text-xl font-semibold">Kesai kits: proof app</h1>
