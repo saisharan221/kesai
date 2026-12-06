@@ -16,6 +16,7 @@
     "description": "Fictional seed from selfhost/excalidraw/seed: a five-step flow of neutral labelled shapes and arrows, no names, images or logos.",
     "fictional": true
   },
+  "designMd": "DESIGN.md",
   "position": 50,
   "logo": {
     "source": "https://excalidraw.com/apple-touch-icon.png"
