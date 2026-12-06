@@ -1,13 +1,26 @@
 {
   "site": "excalidraw",
-  "screen": "canvas",
+  "screen": "help",
   "part": "help-dialog",
   "title": "Excalidraw help dialog",
   "description": "Excalidraw's Help dialog: links, then keyboard shortcuts in three bordered groups (Tools, View, Editor), with its Help button and the ? shortcut. Standalone: no editor state, English inlined, Tailwind over CSS variables.",
   "kind": "extracted",
   "licence": "MIT",
   "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its \"Help\" title (useId), so it has an accessible name."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "open-focuses-first",
+      "note": "Opening focuses the first control (Documentation), skipping only the full-screen close button."
+    }
+  ],
   "sourceFiles": [
     "packages/excalidraw/components/HelpDialog.tsx",
     "packages/excalidraw/components/HelpDialog.scss",
