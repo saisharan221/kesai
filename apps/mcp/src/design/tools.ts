@@ -161,7 +161,7 @@ const specsSchema = z
     shape: shapeSchema.optional(),
     composition: compositionSchema.optional(),
     typeSizes: z.array(z.number().positive().max(200)).max(16).optional(),
-    spacing: z.array(z.number().nonnegative().max(400)).max(8).optional(),
+    spacing: z.array(z.number().nonnegative().max(400)).max(24).optional(),
     radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
     accentCount: z.number().int().min(0).max(6).optional(),
     fontFamilies: z.array(z.string().min(1).max(60)).max(3).optional(),

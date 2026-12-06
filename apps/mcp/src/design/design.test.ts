@@ -536,6 +536,22 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
       expect(renderCheckResult(zero).split("\n")[0]).toContain("but missing: Phone audit");
   });
 
+  test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
+    // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
+    // 247px of text, and a right-edge tooltip that pushes the page 60px wide.
+    const f = find(
+      checkDesign({ audits: [audit("tooltip-overflow", "desktop")], verbose: true }),
+      "overflow",
+    );
+    const ev = f?.evidence?.join("\n") ?? "";
+    expect(f?.status).toBe("fail");
+    expect(ev).toContain("span.tight");
+    expect(ev).not.toContain("p:nth-of-type(1) > a");
+    expect(ev).toContain(
+      "a.edge [1320,8 120×24]::after/::before (tooltip) widens the page by 60px",
+    );
+  });
+
   test("the clean twin passes every readability check", () => {
     const r = checkDesign({ audits: [good], verbose: true });
     for (const id of [
@@ -671,6 +687,7 @@ describe("playbook content", () => {
     // Served from auditUrl; the inline copy is only a fallback. Overlap/clipping sampling grew it.
     // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks,
     // v3.6 (audit/8) readability: measure, label gap, repeats, empty truth, media, panels, commands.
-    expect(AUDIT_SCRIPT.length).toBeLessThan(73_000);
+    // audit/11 measures elements without their positioned tooltips (+~1K).
+    expect(AUDIT_SCRIPT.length).toBeLessThan(74_000);
   });
 });
