@@ -5,7 +5,17 @@
   "category": "design",
   "summary": "A hand-drawn style whiteboard in the browser. Floating toolbars and menus over an endless canvas.",
   "ossAlternativeTo": "Miro",
-  "captureMethod": "public",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/excalidraw/excalidraw",
+  "version": {
+    "tag": "v0.18.1",
+    "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/excalidraw/seed: a five-step flow of neutral labelled shapes and arrows, no names, images or logos.",
+    "fictional": true
+  },
   "position": 50,
   "logo": {
     "source": "https://excalidraw.com/apple-touch-icon.png"
@@ -30,7 +40,7 @@
     {
       "slug": "main-menu",
       "title": "Main menu",
-      "url": "https://excalidraw.com/",
+      "route": "/",
       "patterns": [
         "editor",
         "navigation"
@@ -66,17 +76,16 @@
         "dark": false,
         "phone": false
       },
-      "capturedAt": "2026-12-03T13:14:12.113Z",
+      "capturedAt": "2026-12-06T19:38:42.092Z",
       "width": 1440,
       "height": 900,
       "variants": [
         "light"
       ],
       "specs": {
-        "typeSizes": [14, 18, 12, 16, 10],
+        "typeSizes": [14, 12, 10],
         "fonts": [
-          "Assistant",
-          "Excalifont"
+          "Assistant"
         ],
         "spacing": [4, 8, 10, 12],
         "radius": [8, 6, 4],
@@ -84,7 +93,7 @@
         "accents": [
           "#6965db"
         ],
-        "controlHeight": 36,
+        "controlHeight": 32,
         "palette": {
           "background": "#ffffff",
           "surface": "#ececf4",
@@ -98,9 +107,9 @@
           "spacing": "dom",
           "radius": "dom",
           "accentCount": "dom",
+          "accents": "dom",
           "palette": "dom",
-          "controlHeight": "dom",
-          "accents": "dom"
+          "controlHeight": "dom"
         }
       },
       "parts": [
@@ -110,7 +119,7 @@
           "type": "dropdown-menu",
           "selector": ".dropdown-menu-container, .dropdown-menu",
           "pad": 4,
-          "box": { "x": 0.0083, "y": 0.0622, "w": 0.1651, "h": 0.7289 },
+          "box": { "x": 0.0083, "y": 0.0622, "w": 0.1825, "h": 0.6922 },
           "builtWith": {
             "name": "Excalidraw DropdownMenu",
             "tag": "confirmed",
@@ -129,7 +138,7 @@
     {
       "slug": "help",
       "title": "Help dialog",
-      "url": "https://excalidraw.com/",
+      "route": "/",
       "patterns": [
         "editor"
       ],
@@ -161,22 +170,21 @@
           "width": 1440,
           "height": 900
         },
-        "dark": false,
+        "dark": true,
         "phone": false
       },
-      "capturedAt": "2026-12-03T13:15:25.198Z",
+      "capturedAt": "2026-12-06T19:38:45.053Z",
       "width": 1440,
       "height": 900,
       "variants": [
         "light"
       ],
       "specs": {
-        "typeSizes": [14, 10, 18, 12, 16],
+        "typeSizes": [14, 10, 12],
         "fonts": [
-          "Assistant",
-          "Excalifont"
+          "Assistant"
         ],
-        "spacing": [4, 6, 8, 10, 12],
+        "spacing": [4, 6, 8, 12],
         "radius": [6, 8],
         "accentCount": 1,
         "accents": [
@@ -196,9 +204,9 @@
           "spacing": "dom",
           "radius": "dom",
           "accentCount": "dom",
+          "accents": "dom",
           "palette": "dom",
-          "controlHeight": "dom",
-          "accents": "dom"
+          "controlHeight": "dom"
         }
       },
       "parts": [
@@ -208,7 +216,8 @@
           "type": "dialog",
           "selector": ".Modal__content",
           "pad": 4,
-          "box": { "x": 0.1639, "y": 0.04, "w": 0.6722, "h": 0.92 },
+          "box": { "x": 0.2, "y": 0.09, "w": 0.6, "h": 0.82 },
+          "boxPhone": { "x": 0.05, "y": 0.05, "w": 0.9, "h": 0.9 },
           "builtWith": {
             "name": "Excalidraw Dialog",
             "tag": "confirmed",
@@ -216,7 +225,7 @@
             "note": null
           },
           "notes": "Large modal with a title, link buttons and two columns of shortcut rows with keycap chips.",
-          "status": "approved",
+          "status": "draft",
           "matches": [
             { "id": "shadcn/dialog", "score": 0.802 },
             { "id": "radix-themes/dialog", "score": 0.708 },
@@ -224,14 +233,74 @@
             { "id": "heroui/dialog", "score": 0.597 },
             { "id": "mui/dialog", "score": 0.596 },
             { "id": "chakra-ui/dialog", "score": 0.595 }
-          ]
+          ],
+          "source": {
+            "path": "packages/excalidraw/components/HelpDialog.tsx",
+            "line": 120,
+            "component": "HelpDialog",
+            "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/HelpDialog.tsx#L120"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with \"?\" (phone: main menu, Help); focus lands on the second link"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab once after opening: focus ring on \"Found an issue? Submit\""
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the \"Documentation\" link"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-with-shortcut", "check": "\"?\" on the canvas opens the dialog", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              {
+                "id": "open-focuses-first",
+                "check": "Opening moves focus to the dialog's first control",
+                "pass": false,
+                "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
+              },
+              { "id": "dialog-named", "check": "The dialog has an accessible name (\"Help\")", "pass": false, "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog, wrapping at each end", "pass": true },
+              { "id": "shift-tab-wraps", "check": "Shift+Tab from the first control wraps to the last", "pass": true },
+              { "id": "page-down-scrolls", "check": "Page Down scrolls the shortcut list while a link has focus", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Help button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "Every control shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-06T19:47:41.160Z"
+            }
+          }
         }
       ]
     },
     {
       "slug": "library",
       "title": "Library sidebar",
-      "url": "https://excalidraw.com/",
+      "route": "/",
       "patterns": [
         "empty-state",
         "editor"
@@ -245,12 +314,12 @@
         "The side panel slides over the canvas edge instead of shrinking the drawing area."
       ],
       "capture": {
-        "waitFor": "button[aria-label=\"Library\"]",
+        "waitFor": "label.sidebar-trigger__label-element[title=\"Library\"]",
         "settleMs": 1500,
         "steps": [
           {
             "do": "click",
-            "selector": "button[aria-label=\"Library\"]"
+            "selector": "label.sidebar-trigger__label-element[title=\"Library\"]"
           },
           {
             "do": "wait",
@@ -266,19 +335,18 @@
         "dark": false,
         "phone": false
       },
-      "capturedAt": "2026-12-03T13:14:35.984Z",
+      "capturedAt": "2026-12-06T19:38:48.306Z",
       "width": 1440,
       "height": 900,
       "variants": [
         "light"
       ],
       "specs": {
-        "typeSizes": [18, 14, 12, 16, 10],
+        "typeSizes": [14, 12, 18, 13, 10],
         "fonts": [
-          "Assistant",
-          "Excalifont"
+          "Assistant"
         ],
-        "spacing": [4, 8, 10, 12, 16],
+        "spacing": [4, 8, 10, 12, 16, 24],
         "radius": [8],
         "accentCount": 1,
         "accents": [
@@ -289,7 +357,7 @@
           "background": "#ffffff",
           "surface": "#ececf4",
           "text": "#1b1b1f",
-          "mutedText": "#767680",
+          "mutedText": "#5c5c5c",
           "border": "#f1f0ff",
           "accent": "#6965db"
         },
@@ -299,9 +367,9 @@
           "spacing": "dom",
           "radius": "dom",
           "accentCount": "dom",
+          "accents": "dom",
           "palette": "dom",
-          "controlHeight": "dom",
-          "accents": "dom"
+          "controlHeight": "dom"
         }
       },
       "parts": [
@@ -331,7 +399,7 @@
           "type": "button",
           "selector": ".layer-ui__wrapper__footer-left, footer .Stack:has([data-testid=\"zoom-menu-trigger\"])",
           "pad": 4,
-          "box": { "x": 0.0083, "y": 0.9378, "w": 0.1289, "h": 0.0489 },
+          "box": { "x": 0.0083, "y": 0.9378, "w": 0.1539, "h": 0.0489 },
           "builtWith": null,
           "notes": "Grouped zoom and undo buttons on a soft tinted pill.",
           "status": "hidden",
@@ -342,6 +410,240 @@
             { "id": "magicui/shiny-button-demo", "score": 0.515 },
             { "id": "shadcn/button", "score": 0.311 }
           ]
+        }
+      ]
+    },
+    {
+      "slug": "canvas",
+      "title": "Canvas",
+      "route": "/",
+      "patterns": [
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": ".App-toolbar",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-06T19:38:52.446Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 10, 13.5, 14],
+        "fonts": [
+          "Assistant"
+        ],
+        "spacing": [4, 8, 10, 12, 16, 24, 32],
+        "radius": [8],
+        "accentCount": 1,
+        "accents": [
+          "#6965db"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#ececf4",
+          "text": "#1b1b1f",
+          "accent": "#6965db"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "toolbar",
+          "label": "Shape toolbar",
+          "type": "button",
+          "selector": ".App-toolbar",
+          "pad": 0,
+          "box": { "x": 0.309, "y": 0.0178, "w": 0.3819, "h": 0.0489 },
+          "boxPhone": { "x": 0.0218, "y": 0.019, "w": 0.9563, "h": 0.0474 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/excalidraw/components/Actions.tsx",
+            "line": 269,
+            "component": "ShapesSwitcher",
+            "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/Actions.tsx#L269"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Selection is the active tool on load; each tool shows its number key"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Rectangle made the active tool (\"2\" on desktop, a tap on phone)"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Ellipse tool"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start to the active tool: the ring is on its icon"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "number-key-selects", "check": "\"2\" on the canvas makes Rectangle the active tool", "pass": true },
+              { "id": "tab-reaches-active-tool", "check": "Tab from the page start reaches the active tool", "pass": true },
+              { "id": "one-tab-stop", "check": "The tools are one Tab stop: Tab from the active tool leaves the tool group", "pass": true },
+              { "id": "arrow-moves", "check": "Arrow Right from the active tool moves to and selects the next tool", "pass": false, "note": "Arrow Right makes Rectangle the active tool, then focus leaves the toolbar for the shape-properties panel, so a second arrow does nothing" },
+              { "id": "group-named", "check": "The tool set is exposed as one named group (toolbar or radio group)", "pass": false, "note": "the radios share a name attribute but sit in a plain div: no toolbar or radiogroup role and no group label" },
+              { "id": "tools-named", "check": "Every tool has an accessible name", "pass": true },
+              { "id": "shortcuts-exposed", "check": "Each tool's shortcut is exposed (aria-keyshortcuts)", "pass": true },
+              { "id": "focus-visible", "check": "The focused tool shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-06T19:46:36.202Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "properties",
+      "title": "Shape properties",
+      "route": "/",
+      "patterns": [
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": ".App-toolbar",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "press",
+            "key": "ControlOrMeta+a"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "click",
+            "selector": ".color-picker__button[aria-label=\"Stroke\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-06T19:38:58.953Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 11, 10],
+        "fonts": [
+          "Assistant"
+        ],
+        "spacing": [4, 8, 10, 12],
+        "grid": 4,
+        "radius": [8, 4],
+        "accentCount": 6,
+        "accents": [
+          "#6965db",
+          "#1971c2",
+          "#f08c00",
+          "#e03131"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f2f2f7",
+          "text": "#000000",
+          "mutedText": "#1b1b1f",
+          "border": "#d6d6d6",
+          "accent": "#6965db"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "colour-picker",
+          "label": "Colour picker",
+          "type": "popover",
+          "selector": ".color-picker-content",
+          "pad": 0,
+          "box": { "x": 0.1708, "y": 0.1193, "w": 0.1278, "h": 0.31 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": []
         }
       ]
     }

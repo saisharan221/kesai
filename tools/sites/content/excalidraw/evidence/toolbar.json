@@ -1,0 +1,875 @@
+{
+  "capturedAt": "2026-12-06T19:46:45.802Z",
+  "instance": {
+    "tag": "v0.18.1",
+    "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/excalidraw/components/Actions.tsx",
+      "line": 269,
+      "component": "ShapesSwitcher",
+      "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/Actions.tsx#L269",
+      "text": "export const ShapesSwitcher = ({"
+    },
+    "tagged": {
+      "path": "packages/excalidraw/components/Actions.tsx",
+      "line": 339,
+      "component": "ShapesSwitcher",
+      "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/Actions.tsx#L339",
+      "element": "div",
+      "text": "<div className=\"App-toolbar__divider\" />",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "canvas.toolbar.default.light.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.914,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "canvas.toolbar.default.dark.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.911,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "canvas.toolbar.default.phone.webp",
+      "box": {
+        "x": 0.0218,
+        "y": 0.019,
+        "w": 0.9563,
+        "h": 0.0474
+      },
+      "rect": {
+        "x": 8.515625,
+        "y": 16,
+        "width": 372.96875,
+        "height": 40
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.916,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "canvas.toolbar.selected.light.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.912,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "canvas.toolbar.selected.dark.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.909,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "phone",
+      "file": "canvas.toolbar.selected.phone.webp",
+      "box": {
+        "x": 0.0218,
+        "y": 0.019,
+        "w": 0.9563,
+        "h": 0.0474
+      },
+      "rect": {
+        "x": 8.515625,
+        "y": 16,
+        "width": 372.96875,
+        "height": 40
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.915,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "canvas.toolbar.hover.light.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.913,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "canvas.toolbar.hover.dark.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.86,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "canvas.toolbar.focus.light.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.914,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "canvas.toolbar.focus.dark.webp",
+      "box": {
+        "x": 0.309,
+        "y": 0.0178,
+        "w": 0.3819,
+        "h": 0.0489
+      },
+      "rect": {
+        "x": 445,
+        "y": 16,
+        "width": 550,
+        "height": 44
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.911,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "loading": "not applicable: the tools are static",
+    "error": "not applicable: nothing is fetched",
+    "empty": "not applicable: the tool set is fixed",
+    "open": "the extra-tools dropdown is a separate part (not captured here)",
+    "disabled": "not applicable: no tool was rendered disabled",
+    "filled": "not applicable: there is no input"
+  },
+  "keyboard": [
+    {
+      "id": "number-key-selects",
+      "check": "\"2\" on the canvas makes Rectangle the active tool",
+      "pass": true,
+      "observed": {
+        "tool": "Rectangle"
+      }
+    },
+    {
+      "id": "tab-reaches-active-tool",
+      "check": "Tab from the page start reaches the active tool",
+      "pass": true,
+      "observed": {
+        "presses": 3,
+        "focused": {
+          "tag": "input",
+          "name": "Selection",
+          "src": "packages/excalidraw/components/ToolButton.tsx:179"
+        },
+        "checked": true
+      }
+    },
+    {
+      "id": "one-tab-stop",
+      "check": "The tools are one Tab stop: Tab from the active tool leaves the tool group",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "",
+        "src": "packages/excalidraw/components/dropdownMenu/DropdownMenuTrigger.tsx:25"
+      }
+    },
+    {
+      "id": "arrow-moves",
+      "check": "Arrow Right from the active tool moves to and selects the next tool",
+      "pass": false,
+      "note": "Arrow Right makes Rectangle the active tool, then focus leaves the toolbar for the shape-properties panel, so a second arrow does nothing",
+      "observed": {
+        "from": "Selection",
+        "to": "Rectangle",
+        "focused": {
+          "tag": "div",
+          "name": "Selected shape actionsStrokeBackgroundStroke widthStroke sty",
+          "src": "packages/excalidraw/components/App.tsx:1542"
+        }
+      }
+    },
+    {
+      "id": "group-named",
+      "check": "The tool set is exposed as one named group (toolbar or radio group)",
+      "pass": false,
+      "note": "the radios share a name attribute but sit in a plain div: no toolbar or radiogroup role and no group label",
+      "observed": {
+        "role": null,
+        "label": null
+      }
+    },
+    {
+      "id": "tools-named",
+      "check": "Every tool has an accessible name",
+      "pass": true,
+      "observed": [
+        "Hand (panning tool) — H",
+        "Selection",
+        "Rectangle",
+        "Diamond",
+        "Ellipse",
+        "Arrow",
+        "Line",
+        "Draw",
+        "Text",
+        "Insert image",
+        "Eraser"
+      ]
+    },
+    {
+      "id": "shortcuts-exposed",
+      "check": "Each tool's shortcut is exposed (aria-keyshortcuts)",
+      "pass": true,
+      "observed": [
+        {
+          "name": "Hand (panning tool) — H",
+          "keys": "h"
+        },
+        {
+          "name": "Selection",
+          "keys": "V or 1"
+        },
+        {
+          "name": "Rectangle",
+          "keys": "R or 2"
+        },
+        {
+          "name": "Diamond",
+          "keys": "D or 3"
+        },
+        {
+          "name": "Ellipse",
+          "keys": "O or 4"
+        },
+        {
+          "name": "Arrow",
+          "keys": "A or 5"
+        },
+        {
+          "name": "Line",
+          "keys": "L or 6"
+        },
+        {
+          "name": "Draw",
+          "keys": "P or 7"
+        },
+        {
+          "name": "Text",
+          "keys": "T or 8"
+        },
+        {
+          "name": "Insert image",
+          "keys": "9"
+        },
+        {
+          "name": "Eraser",
+          "keys": "E or 0"
+        }
+      ]
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused tool shows a visible focus indicator",
+      "pass": true,
+      "observed": {
+        "input": true,
+        "icon": false
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 16,
+    "incomplete": 1,
+    "checkedAt": "2026-12-06T19:46:36.202Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "toolbar",
+        "property": "padding",
+        "value": "4px",
+        "source": {
+          "path": "packages/excalidraw/components/Island.scss",
+          "line": 8
+        },
+        "token": "--padding"
+      },
+      {
+        "element": "toolbar",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/Island.scss",
+          "line": 7
+        },
+        "token": "--border-radius-lg"
+      },
+      {
+        "element": "toolbar",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "toolbar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "toolbar",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "toolbar",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "toolbar",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/excalidraw/components/Island.scss",
+          "line": 5
+        },
+        "token": "--island-bg-color"
+      },
+      {
+        "element": "toolbar",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.17) 0px 0px 0.931014px 0px, rgba(0, 0, 0, 0.08) 0px 0px 3.12708px 0px, rgba(0, 0, 0, 0.05) 0px 7px 14px 0px",
+        "source": {
+          "path": "packages/excalidraw/components/Island.scss",
+          "line": 6
+        },
+        "token": "--shadow-island"
+      },
+      {
+        "element": "toolbar",
+        "property": "height",
+        "value": "44px"
+      },
+      {
+        "element": "toolbar",
+        "property": "width",
+        "value": "550px"
+      },
+      {
+        "element": "tool",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 6
+        },
+        "token": "--border-radius-lg"
+      },
+      {
+        "element": "tool",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "tool",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "tool",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "tool",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "tool",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "tool",
+        "property": "width",
+        "value": "36px"
+      },
+      {
+        "element": "icon",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 46
+        },
+        "token": "--border-radius-lg"
+      },
+      {
+        "element": "icon",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "icon",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "icon",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "icon",
+        "property": "color",
+        "value": "#1b1b1f",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 40
+        },
+        "token": "--icon-fill-color"
+      },
+      {
+        "element": "icon",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "icon",
+        "property": "width",
+        "value": "36px"
+      },
+      {
+        "element": "icon-active",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 46
+        },
+        "token": "--border-radius-lg"
+      },
+      {
+        "element": "icon-active",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "icon-active",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "icon-active",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "icon-active",
+        "property": "color",
+        "value": "#030064",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 40
+        },
+        "token": "--icon-fill-color"
+      },
+      {
+        "element": "icon-active",
+        "property": "background",
+        "value": "#e0dfff"
+      },
+      {
+        "element": "icon-active",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "icon-active",
+        "property": "width",
+        "value": "36px"
+      },
+      {
+        "element": "key-hint",
+        "property": "fontSize",
+        "value": "10px",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 157
+        }
+      },
+      {
+        "element": "key-hint",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "key-hint",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "key-hint",
+        "property": "color",
+        "value": "#030064",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 158
+        },
+        "token": "--keybinding-color"
+      },
+      {
+        "element": "key-hint",
+        "property": "height",
+        "value": "12px"
+      },
+      {
+        "element": "key-hint",
+        "property": "width",
+        "value": "4.8px"
+      },
+      {
+        "element": "divider",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "divider",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "divider",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "divider",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "divider",
+        "property": "background",
+        "value": "#f1f0ff",
+        "source": {
+          "path": "packages/excalidraw/components/Toolbar.scss",
+          "line": 17
+        },
+        "token": "--default-border-color"
+      },
+      {
+        "element": "divider",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "divider",
+        "property": "width",
+        "value": "1px"
+      },
+      {
+        "element": "toolbar",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "toolbar",
+        "property": "background",
+        "value": "#232329",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/Island.scss",
+          "line": 5
+        },
+        "token": "--island-bg-color"
+      },
+      {
+        "element": "tool",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "icon",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 40
+        },
+        "token": "--icon-fill-color"
+      },
+      {
+        "element": "icon-active",
+        "property": "color",
+        "value": "#e0dfff",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 40
+        },
+        "token": "--icon-fill-color"
+      },
+      {
+        "element": "icon-active",
+        "property": "background",
+        "value": "#403e6a",
+        "variant": "dark"
+      },
+      {
+        "element": "key-hint",
+        "property": "color",
+        "value": "#e0dfff",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/ToolIcon.scss",
+          "line": 158
+        },
+        "token": "--keybinding-color"
+      },
+      {
+        "element": "divider",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "divider",
+        "property": "background",
+        "value": "#31303b",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/Toolbar.scss",
+          "line": 17
+        },
+        "token": "--default-border-color"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-06T19:46:36.519Z"
+  },
+  "recordings": [
+    {
+      "flow": "tab-arrow-number",
+      "file": "recordings/canvas.toolbar.tab-arrow-number.light.webm",
+      "frames": [
+        "recordings/canvas.toolbar.tab-arrow-number.01.light.webp",
+        "recordings/canvas.toolbar.tab-arrow-number.02.light.webp",
+        "recordings/canvas.toolbar.tab-arrow-number.03.light.webp",
+        "recordings/canvas.toolbar.tab-arrow-number.04.light.webp",
+        "recordings/canvas.toolbar.tab-arrow-number.05.light.webp",
+        "recordings/canvas.toolbar.tab-arrow-number.06.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Page start: first stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Lock toggle"
+        },
+        {
+          "key": "Tab",
+          "note": "The active tool (Selection)"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Next tool"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Next tool"
+        },
+        {
+          "key": "Tab",
+          "note": "Leave the tool group"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7183
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-arrow-number",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "checkbox, Keep selected tool active after drawing, not checked"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "radio, Selection, checked, key shortcuts V or 1, position 2, set size 11"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": [
+          "radio, Rectangle, not checked, key shortcuts R or 2, position 3, set size 11"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-06T19:46:45.802Z"
+  },
+  "refusedHosts": [
+    "excalidraw.nyc3.cdn.digitaloceanspaces.com",
+    "scripts.simpleanalyticscdn.com"
+  ]
+}
