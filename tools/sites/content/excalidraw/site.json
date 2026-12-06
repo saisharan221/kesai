@@ -213,6 +213,7 @@
         {
           "slug": "help-dialog",
           "label": "Help dialog",
+          "summary": "A keyboard-shortcut list that opens over the canvas, with help links.",
           "type": "dialog",
           "selector": ".Modal__content",
           "pad": 4,
@@ -477,6 +478,7 @@
         {
           "slug": "toolbar",
           "label": "Shape toolbar",
+          "summary": "A row of drawing tools floating at the top of the canvas, one per number key.",
           "type": "button",
           "selector": ".App-toolbar",
           "pad": 0,
@@ -636,6 +638,7 @@
         {
           "slug": "colour-picker",
           "label": "Colour picker",
+          "summary": "A colour swatch popover that opens from the shape-properties panel.",
           "type": "popover",
           "selector": ".color-picker-content",
           "pad": 0,

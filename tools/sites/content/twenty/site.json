@@ -108,6 +108,7 @@
         {
           "slug": "command-menu",
           "label": "Command menu",
+          "summary": "A search-and-run panel docked to the right edge.",
           "type": "command-menu",
           "selector": "aside[data-kesai-el=\"StyledSidePanel\"]",
           "pad": 0,
