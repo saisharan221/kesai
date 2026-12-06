@@ -197,7 +197,7 @@ export interface PartView {
   builtWith: BuiltWithClaim | null;
   /** Technical notes from the capture (role, structure); How it's built shows them. */
   notes: string | null;
-  /** One plain sentence on what the part is, for the part line. Not in the contract yet. */
+  /** One plain sentence on what the part is, for the part line (B's `partSummarySchema`). */
   summary: string | null;
   /** A public capture without source, states or a11y: the page says so and claims no match. */
   legacy: boolean;
@@ -294,11 +294,15 @@ function cropOf(crop: PartCrop | null | undefined, asset: AssetUrl): CropView | 
  * Catalogue entries for these preview ids from the database, or null when no database is
  * configured. Local dev uses this so a local bundle matches against the real catalogue.
  */
+/**
+ * Previews by id from the database catalogue: null when there's no database or it can't be read
+ * (callers fall back), an empty map when it's reachable and has none of these ids.
+ */
 export async function catalogEntries(
   ids: readonly string[],
 ): Promise<Map<string, MatchEntry> | null> {
   if (!isDbConfigured()) return null;
-  return safe("catalogEntries", new Map<string, MatchEntry>(), (db) => entries(db, ids));
+  return safe<Map<string, MatchEntry> | null>("catalogEntries", null, (db) => entries(db, ids));
 }
 
 /** Previews by id as compare entries with card images (gone or archived ones dropped). */
@@ -577,7 +581,7 @@ export function sitePageOf(
     crop: cropOf(part.crop, asset),
     builtWith: claimOf(part),
     notes: part.notes,
-    summary: (part as PartRow & { summary?: string | null }).summary ?? null,
+    summary: part.summary ?? null,
     legacy: legacyOf(part),
     matches: liveMatches(part.matches ?? [], live).flatMap((m) => {
       const e = byId.get(m.id);

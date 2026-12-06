@@ -124,7 +124,12 @@ async function load() {
       // E's renders attach whenever they exist on disk.
       parts: ((raw?.parts ?? []) as PartRow[])
         .filter((p) => SHOWN.has(p.status))
-        .map((p) => (p.kit || !KIT_FIXTURES[p.id] ? p : { ...p, ...KIT_FIXTURES[p.id] }))
+        .map((p) => {
+          const f = KIT_FIXTURES[p.id];
+          if (p.kit || !f) return p;
+          // The row's own summary wins; the fixture's only fills a gap until A writes one.
+          return { ...p, ...f, summary: p.summary ?? f.summary ?? null };
+        })
         .map((p) => {
           const real = renders.get(`${p.siteSlug}/${p.slug}`);
           return real ? { ...p, kitRenders: real } : p;
@@ -132,10 +137,13 @@ async function load() {
     };
     const asset: AssetUrl = (key) => (key ? (urls.get(key) ?? "") : "");
     const ids = [...new Set(bundle.parts.flatMap((p) => (p.matches ?? []).map((m) => m.id)))];
-    // A configured but unreachable database reads as empty: fall back to the local copies then
-    // too, or every match on the page would vanish.
+    // Only a missing or unreadable database falls back to the local copies. A reachable one with
+    // none of these ids is a real gap (an un-ingested catalogue), so say so instead of hiding it.
     const fromDb = await catalogEntries(ids);
-    const byId = fromDb?.size ? fromDb : BY_ID;
+    if (fromDb && fromDb.size === 0 && ids.length) {
+      console.warn("[sites.local] the database catalogue has none of these match ids:", ids);
+    }
+    const byId = fromDb ?? BY_ID;
     return { bundle, asset, routes, byId };
   })();
   return loaded;
