@@ -23,6 +23,8 @@
     }
   ],
   "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "wiring": "Works unwired: <CommandMenuTrigger/> plus <CommandMenu open onOpenChange/>; every row dispatches kesai:run and calls onRun(value, item); pass groups/items/run to customise.",
+  "theme": "Twenty's measured look ships as --kcm-* variables in a scoped style (light, dark via .dark or system); theme=\"host\" maps it onto your shadcn tokens.",
   "cleanRoom": {
     "specPath": "tools/kits/specs/twenty/command-menu.md",
     "builderSawSource": false

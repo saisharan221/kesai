@@ -59,3 +59,21 @@ Thread D made lint-only changes to the builder's files (no behaviour change). Th
 ## Result
 
 E's generated spec (`command-menu.kesai.spec.ts`, shipped in the kit) passes 9/9 against the kit installed in a fresh app. That includes `highlight-announced` and `escape-restores-focus`, which Twenty fails.
+
+## Round 2 (same builder, same rules)
+
+A fresh-install test found three gaps, and D sent them back to the builder rather than fixing them itself:
+
+- rows needed wiring to run
+- the host app's shadcn tokens restyled the menu
+- phone sizes were off
+
+The builder:
+
+- made every row run unwired (`kesai:run` plus `onRun`) and added a usage comment
+- moved all styling into a scoped style with `--kcm-*` variables, with a `theme="host"` opt-out
+- measured phone metrics from the phone captures
+
+It again read only `builder-in/` (the spec, catalogue and captures) and `builder-app/`. Outside those, it only listed the Playwright browser cache and wrote a preview log to the scratchpad. D copied the files in unchanged.
+
+In the proof demo, D removed "Collapse sidebar" and the Developer group on phone to match the phone capture, which the spec also notes.

@@ -42,5 +42,7 @@
       "type": "registry:file",
       "target": "~/tests/command-menu.kesai.spec.ts"
     }
-  ]
+  ],
+  "wiring": "Works unwired: <CommandMenuTrigger/> plus <CommandMenu open onOpenChange/>; every row dispatches kesai:run and calls onRun(value, item); pass groups/items/run to customise.",
+  "theme": "Twenty's measured look ships as --kcm-* variables in a scoped style (light, dark via .dark or system); theme=\"host\" maps it onto your shadcn tokens."
 }

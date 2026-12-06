@@ -3,10 +3,13 @@
 import { type JSX, useEffect, useState } from "react";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
+import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 
 const DEMOS: Record<string, () => JSX.Element> = {
   "twenty/command-menu": TwentyCommandMenuDemo,
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
+  // The same kit in a bare host with no wiring (what a fresh install gets).
+  "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
 
 function useTheme() {
