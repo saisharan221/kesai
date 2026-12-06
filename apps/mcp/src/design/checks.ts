@@ -3,10 +3,12 @@
 // cheap enough to run on every call inside the Worker.
 
 import {
+  type Aggressiveness,
   type Mode,
   PATTERN_GUIDES,
   type Pattern,
   PLAYBOOK_VERSION,
+  SELF_CHECK,
 } from "@cc/core/design-playbook";
 import { AUDIT_VERSION } from "./audit.ts";
 
@@ -303,6 +305,7 @@ export interface CheckInput {
   selfReport?: SelfReport;
   pattern?: Pattern;
   mode?: Mode;
+  aggressiveness?: Aggressiveness;
   dials?: Dials;
   specs?: Specs;
   primaryAction?: string;
@@ -372,12 +375,15 @@ export interface Finding {
 export interface CheckResult {
   playbook: string;
   audit: string;
+  aggressiveness?: Aggressiveness;
   verdict: "fix" | "incomplete" | "pass";
   confidence: "measured" | "self-reported";
   summary: { fail: number; warn: number; pass: number; skipped: number; exitCode: 0 | 1 };
   findings: Finding[];
   missing: string[];
   next: string[];
+  aggressivenessGuidance?: string;
+  selfCheck?: string[];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1140,7 +1146,7 @@ export const CHECKS: CheckDef[] = [
       const timidN = sum(rounded.filter(([r]) => r >= 3 && r <= 8));
       if (roundedN >= 8 && timidN >= 0.85 * roundedN && !deliberate("middle")) {
         issues.push(
-          `${timidN} of ${roundedN} rounded surfaces at a timid 3–8px with no product-specific reason`,
+          `${timidN} of ${roundedN} rounded surfaces at a timid 3–8px with no product-specific reason (middle band is 3–11px; use 9–11px, sharp 0–2px, round ≥12px, or record specs.shape.{style:"middle",from,reason})`,
         );
         evidence.push(roles);
       }
@@ -1149,20 +1155,25 @@ export const CHECKS: CheckDef[] = [
       const squareN = sum(roleRadii.filter(([r]) => r <= 3));
       if (roleN >= 8 && squareN >= 0.85 * roleN && !deliberate("sharp")) {
         issues.push(
-          `${squareN} of ${roleN} controls/containers square (≤3px) with no product-specific reason`,
+          `${squareN} of ${roleN} controls/containers square (≤3px) with no product-specific reason (sharp band is 0–2px; record specs.shape.{style:"sharp",from,reason} if intentional)`,
         );
         evidence.push(roles);
       }
       if (sharp >= 2 && round >= 2 && Math.min(sharp, round) >= 0.15 * total) {
-        issues.push(`mixed shape families: ${sharp} sharp and ${round} round controls/containers`);
+        issues.push(
+          `mixed shape families: ${sharp} sharp (0–2px) and ${round} round (≥12px/pill) controls/containers`,
+        );
         evidence.push(roles);
       }
       if (declared && total >= 4) {
         const fam = { sharp, middle, round }[declared];
-        if (fam < 0.6 * total)
+        const band = { sharp: "0–2px", middle: "3–11px", round: "≥12px or pill" }[declared];
+        if (fam < 0.6 * total) {
           issues.push(
-            `declared ${declared} style, but only ${fam} of ${total} controls/containers are ${declared}`,
+            `declared ${declared} style (${band}), but only ${fam} of ${total} controls/containers are ${declared}`,
           );
+          evidence.push(roles);
+        }
       }
       const offCorner = a.shape?.offCorner ?? 0;
       if (offCorner >= 2) {
@@ -1845,7 +1856,7 @@ export const CHECKS: CheckDef[] = [
     title: "Details",
     measures:
       "Justified text, cramped filled buttons, bounce easing, wide tracking on lowercase text, organic blob shapes, many distinct shadows, all-caps body.",
-    fix: "Left-align text; ≥8px horizontal button padding; ease-out without overshoot; normal tracking; one or two shadow styles; sentence case.",
+    fix: "Left-align text; ≥8px horizontal button padding (if a cramped element has >4 words like an announcement link, remove its frame/background instead of adding padding so it doesn't trip button-label); ease-out without overshoot; normal tracking; one or two shadow styles; sentence case.",
     run(a) {
       const p = a.polish;
       if (!p || !isNum(p.justified)) return null;
@@ -1960,9 +1971,9 @@ export const CHECKS: CheckDef[] = [
       const d = c.specs?.density ?? c.dials.density;
       const body = a.type?.bodyPx;
       if (!d || !isNum(body)) return null;
-      if (d === "dense" && body > 15)
+      if (d === "dense" && body > 15.5)
         return { status: "warn", measured: `dense brief but body ${body}px` };
-      if (d === "airy" && body < 15)
+      if (d === "airy" && body < 14.5)
         return { status: "warn", measured: `airy brief but body ${body}px` };
       return pass(`${d}: body ${body}px`);
     },
@@ -2157,7 +2168,7 @@ export function checkDesign(input: CheckInput): CheckResult {
     };
     if (worst.where.length && parsed.length > 1) finding.where = worst.where;
     if (worst.status !== "pass" && worst.ev.length)
-      finding.evidence = [...new Set(worst.ev)].slice(0, 6);
+      finding.evidence = [...new Set(worst.ev)].slice(0, 12);
     if (worst.status !== "pass") {
       const detail = REF_DETAIL[def.id];
       const measuredThere = resolved
@@ -2211,7 +2222,16 @@ export function checkDesign(input: CheckInput): CheckResult {
   }
   if (input.pattern) {
     const want = PATTERN_GUIDES[input.pattern].states;
-    const have = new Set((input.states ?? []).map((s) => s.toLowerCase()));
+    const have = new Set(
+      (input.states ?? []).map((s) => s.split(":", 1)[0]?.trim().toLowerCase() ?? ""),
+    );
+    // If every rendered audit is already dark or light (or dials.theme fixes it), satisfy that state.
+    if (
+      dials.theme === "dark" ||
+      (parsed.length > 0 && parsed.every((p) => p.audit.theme === "dark"))
+    ) {
+      have.add("dark");
+    }
     const absent = want.filter((s) => !have.has(s));
     if (absent.length) missing.push(`States not reported as checked: ${absent.join(", ")}.`);
   }
@@ -2261,15 +2281,25 @@ export function checkDesign(input: CheckInput): CheckResult {
         : [
             "Run the self-check questions on your screenshot, then report references, decisions and what you couldn't verify.",
           ];
+  const aggressivenessGuidance =
+    fail === 0 && warn > 0
+      ? (input.aggressiveness ?? "bold") === "subtle"
+        ? `Note (\`subtle\`): ${warn} warning${warn === 1 ? "" : "s"} remain; fix any that improve clarity without disturbing the layout.`
+        : `Action required (\`${input.aggressiveness ?? "bold"}\`): ${warn} warning${warn === 1 ? "" : "s"} remain. Do NOT stop on \`0 fail, ${warn} warn\` — warnings flag the exact slop tells (card rows, uniform radii, explainers, default kits, missing character) that make refactors look too subtle. Fix them (or pass explicit reasoned exceptions) and verify Before vs After is unmistakable at 50% zoom.`
+      : undefined;
+
   return {
     playbook: PLAYBOOK_VERSION,
     audit: AUDIT_VERSION,
+    ...(input.aggressiveness ? { aggressiveness: input.aggressiveness } : {}),
     verdict,
     confidence: selfReported ? "self-reported" : "measured",
     summary: { fail, warn, pass: passN, skipped, exitCode: fail ? 1 : 0 },
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
+    ...(aggressivenessGuidance ? { aggressivenessGuidance } : {}),
+    ...(verdict === "pass" ? { selfCheck: SELF_CHECK } : {}),
   };
 }
 
@@ -2293,6 +2323,10 @@ export function renderCheckResult(r: CheckResult): string {
     }
   }
   if (r.missing.length) lines.push("", "Missing:", ...r.missing.map((m) => `- ${m}`));
+  if (r.aggressivenessGuidance) lines.push("", r.aggressivenessGuidance);
+  if (r.selfCheck?.length) {
+    lines.push("", "Self-check on your screenshots:", ...r.selfCheck.map((q) => `- ${q}`));
+  }
   return lines.join("\n");
 }
 

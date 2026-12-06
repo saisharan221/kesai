@@ -480,6 +480,63 @@ describe("playbook content", () => {
     expect(none).not.toContain("## Direction");
   });
 
+  test("aggressiveness defaults to bold and renders subtle, bold, and overhaul rules", () => {
+    const def = renderPlaybook({ pattern: "dashboard", auditUrl: "https://mcp.test/audit.js" });
+    expect(def).toContain("## Refactor aggressiveness: Bold");
+    expect(def).toContain("2-second Before/After squint test");
+
+    const subtle = renderPlaybook({
+      pattern: "dashboard",
+      aggressiveness: "subtle",
+      auditUrl: "https://mcp.test/audit.js",
+    });
+    expect(subtle).toContain("## Refactor aggressiveness: Subtle");
+    expect(subtle).toContain("Keep the existing layout skeleton");
+
+    const overhaul = renderPlaybook({
+      pattern: "dashboard",
+      aggressiveness: "overhaul",
+      auditUrl: "https://mcp.test/audit.js",
+    });
+    expect(overhaul).toContain("## Refactor aggressiveness: Overhaul");
+    expect(overhaul).toContain("disposable");
+
+    const warnResult = run("strong-ops-kpi", { exceptions: [], aggressiveness: "bold" });
+    const rendered = renderCheckResult(warnResult);
+    expect(rendered).toContain("Action required (`bold`)");
+    expect(rendered).toContain("Do NOT stop");
+    expect(warnResult.aggressivenessGuidance).toContain("Do NOT stop");
+
+    // Inapplicable pattern states (`state: n/a ...`) satisfy coverage and pass includes inline selfCheck.
+    const pricingPass = checkDesign({
+      audits: [
+        base({ vp: { w: 1440, h: 900 } }),
+        base({ vp: { w: 820, h: 1180 } }),
+        base({ vp: { w: 390, h: 844 } }),
+      ],
+      pattern: "pricing",
+      references: ["linear/pricing"],
+      states: ["monthly", "yearly: n/a - no yearly billing", "phone"],
+      specs: {
+        character: { decision: "Annual savings sit right beside the toggle" },
+        shape: { style: "middle", from: "linear/pricing", reason: "Matches crisp 8px cards" },
+        composition: [
+          { decision: "Three plans side by side", from: "linear/pricing" },
+          { decision: "Full matrix below fold", from: "linear/pricing" },
+        ],
+      },
+      decisions: [
+        "Plan columns → side by side → easy scan",
+        "Flat cards → no glow → clear hierarchy",
+        "Single accent → primary CTA → clear choice",
+      ],
+    });
+    expect(pricingPass.missing).toEqual([]);
+    expect(pricingPass.verdict).toBe("pass");
+    expect(pricingPass.selfCheck?.length).toBeGreaterThan(5);
+    expect(renderCheckResult(pricingPass)).toContain("Self-check on your screenshots:");
+  });
+
   test("default view stays compact and points at find_references with a fallback", () => {
     for (const p of PATTERNS) {
       const text = renderPlaybook({ pattern: p, auditUrl: "https://mcp.test/design/audit.js" });
@@ -510,7 +567,8 @@ describe("playbook content", () => {
     expect(AUDIT_SCRIPT).toContain(`"${AUDIT_VERSION}"`);
     expect(AUDIT_SCRIPT).not.toContain("__name");
     // Served from auditUrl; the inline copy is only a fallback. Overlap/clipping sampling grew it.
-    // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks.
-    expect(AUDIT_SCRIPT.length).toBeLessThan(65_000);
+    // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks,
+    // v3.6 added region scoping, data-kesai-ignore, wider scroll cues and false-positive guards.
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
   });
 });

@@ -13,9 +13,12 @@ const SOURCE = String.raw`(() => {
   const VERSION = "kesai-audit/7";
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
+  const scopeSel = typeof globalThis.__kesaiAuditRoot === "string" && globalThis.__kesaiAuditRoot.trim() ? globalThis.__kesaiAuditRoot.trim() : null;
+  const scopeEl = (scopeSel && document.querySelector(scopeSel)) || document.body;
+  const MAX_EX = Math.min(20, Math.max(3, Number(globalThis.__kesaiAuditMaxExamples) || 8));
   const pageW = Math.max(root.scrollWidth, W), pageH = Math.max(root.scrollHeight, H);
   const pageArea = pageW * pageH;
-  const all = Array.from(document.body ? document.body.getElementsByTagName("*") : []);
+  const all = Array.from(scopeEl ? scopeEl.getElementsByTagName("*") : []);
   const MAX = 8000;
   const styles = new Map();
   const st = (el) => { let s = styles.get(el); if (!s) { s = getComputedStyle(el); styles.set(el, s); } return s; };
@@ -31,7 +34,7 @@ const SOURCE = String.raw`(() => {
     const cls = typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/)[0].slice(0, 24) : "";
     return el.tagName.toLowerCase() + (el.id ? "#" + el.id : cls) + (t ? " " + JSON.stringify(t) : "");
   };
-  const ex = (arr, el) => { if (arr.length < 3) arr.push(typeof el === "string" ? el : desc(el)); };
+  const ex = (arr, el) => { if (arr.length < MAX_EX) arr.push(typeof el === "string" ? el : desc(el)); };
 
   // Colour: normalise any CSS colour syntax (oklch, color-mix, hsl...) through a 1px canvas.
   const cv = document.createElement("canvas"); cv.width = cv.height = 1;
@@ -85,6 +88,7 @@ const SOURCE = String.raw`(() => {
   let revealHidden = 0;
   for (const el of all.slice(0, MAX)) {
     if (skipTag.test(el.tagName) || el instanceof SVGElement) continue;
+    if (el.closest("[data-kesai-ignore]")) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     // Visually hidden (sr-only: a skip link, a table caption): read by assistive tech, not seen.
@@ -150,7 +154,7 @@ const SOURCE = String.raw`(() => {
     }
     if (isHeading(el) && /^[A-Z][\w' ]{2,24}\.\s+[A-Z][\w' ]{2,24}\.?$/.test(t)) slogans++;
     if (el.closest("a,button") && /(→|›|»|->)\s*$/.test(t)) arrowLinks++;
-    if ((el.tagName === "P" || el.tagName === "LI") && n >= 120 && rects.get(el).width / (px(s.fontSize) * 0.5) > 90) longLines++;
+    if ((el.tagName === "P" || el.tagName === "LI") && !/flex|grid/.test(s.display) && n >= 120 && rects.get(el).width / (px(s.fontSize) * 0.5) > 90) longLines++;
     if (fg && !el.closest("[disabled],[aria-disabled=true]")) {
       const bg = effBg(el);
       if (bg) {
@@ -383,8 +387,8 @@ const SOURCE = String.raw`(() => {
   // Copy ----------------------------------------------------------------------------------------
   // The page's own voice: quoted or literal text (q, code, samp, kbd, pre) is left out, so a page
   // that quotes examples of generated copy isn't scored as writing it.
-  let text = (document.body ? document.body.innerText : "").slice(0, 200000);
-  for (const q of document.querySelectorAll(QUOTED)) {
+  let text = (scopeEl ? scopeEl.innerText : "").slice(0, 200000);
+  for (const q of (scopeEl || document).querySelectorAll(QUOTED)) {
     if (q.parentElement && q.parentElement.closest(QUOTED)) continue;
     const qt = q.innerText;
     if (qt) text = text.replace(qt, " ");
@@ -393,10 +397,18 @@ const SOURCE = String.raw`(() => {
   const HYPEW = ["unlock", "supercharge", "seamless", "effortless", "elevate", "revolutioniz", "game-changer", "game changer", "all-in-one", "next-level", "streamline", "empower", "cutting-edge", "harness the power", "to the next level", "blazing fast", "lightning fast", "transform your", "robust", "delve", "world-class", "reimagin", "in today's", "fast-paced", "not just", "look no further", "say goodbye to"];
   const FAKE = ["lorem ipsum", "john doe", "jane doe", "acme", "your company", "company name", "$xx", "xx%", "welcome back", "trusted by", "loved by", "join thousands", "10,000+", "10k+", "99.9%"];
   const wordCount = Math.max(1, (low.match(/[a-z]+/g) || []).length);
+  // Ignore decorative aria-hidden em-dashes and lone table-cell placeholder dashes ("—").
+  let ignoredDashes = 0;
+  for (const d of (scopeEl || document).querySelectorAll("[aria-hidden=true],td,th,[role=cell],[role=gridcell]")) {
+    const dt = (d.innerText || "").trim();
+    if (dt === "—") ignoredDashes++;
+    else if (d.getAttribute("aria-hidden") === "true" && dt.indexOf("—") >= 0) ignoredDashes += (dt.match(/—/g) || []).length;
+  }
+  const emDashCount = Math.max(0, (text.match(/—/g) || []).length - ignoredDashes);
   const copy = {
     hype: HYPEW.filter((p) => low.indexOf(p) >= 0),
     fake: FAKE.filter((p) => low.indexOf(p) >= 0),
-    emDash: per((text.match(/—/g) || []).length, wordCount),
+    emDash: per(emDashCount, wordCount),
     words: wordCount,
   };
 
@@ -415,8 +427,9 @@ const SOURCE = String.raw`(() => {
   const pillEl = firstFold.find((el) => { const r = rects.get(el), s = st(el); return r.height <= 34 && px(s.borderTopLeftRadius) >= r.height / 2 - 1 && (rgba(s.backgroundColor) || px(s.borderTopWidth) >= 1) && clip(el.innerText, 80).length > 6 && !el.matches("button,a,[role=button],input"); }), heroPill = !!pillEl;
   const landing = [
     heroPill, btns.filter(inFold).length >= 2, logoStrip, grids.some((g) => g.kind === "feature"),
-    has(/most popular|per month|\/mo\b/), !!document.querySelector("details,summary") || heads.some((h) => /faq|frequently asked/.test(h)),
-    has(/testimonial|what (our )?(customers|users) say|“/), gradText > 0 || gradPurple,
+    has(/most popular|best value/) || (has(/per month|\/mo\b/) && grids.some((g) => g.n >= 3)),
+    heads.some((h) => /\bfaq\b|frequently asked/.test(h)),
+    has(/testimonial|what (our )?(customers|users) say|trusted by \d/), gradText > 0 || gradPurple,
   ].filter(Boolean).length;
   const dashboard = [
     has(/welcome back/), grids.some((g) => g.kind === "kpi" && g.n === 4), iconTiles >= 3 && grids.some((g) => g.kind === "kpi"),
@@ -428,7 +441,16 @@ const SOURCE = String.raw`(() => {
   const filled = foldBtns.filter((b) => { const c = rgba(st(b).backgroundColor); return c && c.a > 0.5 && !!(family(c) || lum(c) < 0.06 || lum(c) > 0.9); });
   let summaryH = 0, gradFold = 0;
   for (const g of grids) if (g.fold && g.kind !== "card") { const r = rects.get(g.el); summaryH = Math.max(summaryH, Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)); }
-  for (const el of firstFold) { if (st(el).backgroundImage.indexOf("gradient(") >= 0) { const r = rects.get(el); gradFold = Math.max(gradFold, (Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)) * Math.min(r.width, W)); } }
+  const foldMedia = Array.from((scopeEl || document).querySelectorAll("video,img,picture")).map((m) => m.getBoundingClientRect()).filter((r) => r.width >= W * 0.35 && r.height >= H * 0.25 && r.top + scrollY < H && r.bottom + scrollY > 0);
+  for (const el of firstFold) {
+    if (st(el).backgroundImage.indexOf("gradient(") >= 0) {
+      const r = rects.get(el);
+      // Discount contrast scrims that sit directly over fold video/hero media.
+      const isMediaScrim = foldMedia.some((m) => Math.min(r.right, m.right) - Math.max(r.left, m.left) > r.width * 0.5 && Math.min(r.bottom, m.bottom) - Math.max(r.top, m.top) > r.height * 0.5);
+      if (isMediaScrim) continue;
+      gradFold = Math.max(gradFold, (Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)) * Math.min(r.width, W));
+    }
+  }
   const work = interactive.filter((el) => !el.closest("nav,header,footer,aside,[role=navigation],[role=banner],[role=complementary]"));
   const firstControlY = Math.round(Math.min(pageH, ...work.map(absTop)));
 
@@ -518,8 +540,10 @@ const SOURCE = String.raw`(() => {
   let sampled = 0;
   const shown = (el) => !el.checkVisibility || el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   const textEls = visible.filter((el) => directText(el).length >= 2 && shown(el) && visRect(el) && !pinned(el) && !layered(el)).slice(0, 1500);
-  const maxY = Math.max(0, Math.min(pageH - H, H * 8));
+  const trueEndY = Math.max(0, pageH - H);
+  const maxY = Math.max(0, Math.min(trueEndY, H * 8));
   const steps = []; for (let y = 0; y < maxY; y += Math.round(H / 2)) steps.push(y); steps.push(maxY);
+  if (trueEndY > maxY) steps.push(trueEndY);
   const stepOf = (el) => { const y = absTop(el); let best = 0, d = Infinity; steps.forEach((s, i) => { const k = y - s; if (k >= 0 && k < H) { const dd = Math.abs(k - H * 0.4); if (dd < d) { d = dd; best = i; } } }); return d === Infinity ? -1 : best; };
   const byStep = steps.map(() => []);
   for (const el of textEls) { const i = stepOf(el); if (i >= 0) byStep[i].push(el); }
@@ -562,7 +586,8 @@ const SOURCE = String.raw`(() => {
               // A bar anchored to a viewport edge only hides what can never scroll out from under it
               // (first or last screen); a bar floating mid-screen covers whatever passes under it.
               const anchored = pr.top <= 8 || pr.bottom >= H - 8 || pr.height >= H * 0.6;
-              if (anchored && !((i === 0 && mid < H / 2) || (i === steps.length - 1 && mid >= H / 2))) continue;
+              const atTrueBottom = y >= trueEndY - 2;
+              if (anchored && !((i === 0 && mid < H / 2) || (atTrueBottom && mid >= H / 2))) continue;
               if (!anchored) floatingBars.add(pin);
             }
             let host = el; while (host && !paints(host)) host = host.parentElement;
@@ -707,8 +732,13 @@ const SOURCE = String.raw`(() => {
     const par = el.parentElement;
     const sibs = par ? Array.from(par.children).filter((k) => k !== el) : [];
     const overlay = sibs.some((k) => /absolute|sticky/.test(st(k).position) && (/gradient/.test(st(k).backgroundImage) || st(k).boxShadow !== "none"));
-    const hint = [...sibs, ...(par && par.parentElement ? Array.from(par.parentElement.children).filter((k) => k !== par) : [])].some((k) => { const t = clip(k.innerText || k.getAttribute("aria-label"), 90); return t && t.length <= 80 && HINT.test(t); }) || !!el.querySelector("[aria-label*=scroll i]") || HINT.test(el.getAttribute("aria-label") || "");
-    if (bar || fade(el) || fade(par) || overlay || hint) { scrollCued++; continue; }
+    const stickyCol = Array.from(el.querySelectorAll("th,td,[role=rowheader],[role=cell]")).some((c) => st(c).position === "sticky");
+    const nearby = [...sibs];
+    for (let anc = par, depth = 0; anc && anc.parentElement && depth < 3; anc = anc.parentElement, depth++) {
+      for (const k of Array.from(anc.parentElement.children)) if (k !== anc) nearby.push(k);
+    }
+    const hint = nearby.some((k) => { const t = clip(k.innerText || k.getAttribute("aria-label"), 90); return t && t.length <= 80 && HINT.test(t); }) || !!el.querySelector("[aria-label*=scroll i]") || HINT.test(el.getAttribute("aria-label") || "");
+    if (bar || fade(el) || fade(par) || overlay || stickyCol || hint) { scrollCued++; continue; }
     scrollNoCue++;
     const r = rects.get(el), edge = r.right - px(s.borderRightWidth);
     const cell = Array.from(el.querySelectorAll("th,td,[role=cell],[role=gridcell],[role=columnheader]")).find((c) => { const q = c.getBoundingClientRect(); return q.left < edge - 4 && q.right > edge + 2 && clip(c.innerText, 2); });
@@ -793,9 +823,11 @@ const SOURCE = String.raw`(() => {
   const allBadges = visible.filter(isBadge), badgeCols = new Set(allBadges.map((k) => st(k).backgroundColor));
   const sameMarks = allBadges.length >= 6 && badgeCols.size <= 2 ? allBadges.length : 0;
   let unmarked = 0; const unmarkedEx = [];
-  for (const box of visible.filter((el) => el.matches("table,ul,ol,[role=list],[role=table],[role=grid]"))) {
+  for (const box of visible.filter((el) => el.matches("table,ul,ol,[role=list],[role=table],[role=grid]") && !el.closest("footer,nav,[role=navigation],[role=contentinfo]"))) {
     const rows = Array.from(box.querySelectorAll("tbody > tr, :scope > li, [role=row], [role=listitem]")).filter((r) => rects.has(r) && !r.querySelector("th"));
     if (rows.length < 4) continue;
+    // Skip plain navigation/link lists where every item is just an anchor.
+    if (box.matches("ul,ol,[role=list]") && rows.every((r) => { const a = r.querySelector("a[href]"); return a && clip(r.innerText, 80) === clip(a.innerText, 80); })) continue;
     let h = box, head = "";
     for (let i = 0; i < 4 && h && !head; i++, h = h.parentElement) { const x = h.querySelector("h1,h2,h3,h4,caption,thead"); head = x ? x.innerText : ""; }
     if (!ENT.test((box.getAttribute("aria-label") || "") + " " + head)) continue;

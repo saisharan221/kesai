@@ -382,14 +382,19 @@ describe("MCP protocol over Streamable HTTP", () => {
     expect(res.status).toBe(202);
   });
 
-  test("tools/list exposes every read-only tool with capped limits", async () => {
+  test("tools/list exposes every tool with capped limits and accurate annotations", async () => {
     const { rpc } = setup();
     const { result } = await rpc("tools/list");
     // biome-ignore lint/suspicious/noExplicitAny: JSON schema shapes.
     const tools = result.tools as any[];
     expect(tools.map((t) => t.name).sort()).toEqual([...TOOL_NAMES].sort());
     for (const tool of tools) {
-      expect(tool.annotations.readOnlyHint).toBe(true);
+      if (tool.name === "send_feedback") {
+        expect(tool.annotations.readOnlyHint).toBe(false);
+        expect(tool.annotations.destructiveHint).toBe(false);
+      } else {
+        expect(tool.annotations.readOnlyHint).toBe(true);
+      }
       expect(tool.description.length).toBeGreaterThan(20);
     }
     const byName = Object.fromEntries(tools.map((t) => [t.name, t.inputSchema]));

@@ -15,11 +15,14 @@ import {
   type BeforeSendFn,
   instrument,
   type McpAnalytics,
+  POSTHOG_MCP_ANALYTICS_SOURCE,
   PostHog,
+  PostHogMCPAnalyticsEvent,
   PostHogMCPAnalyticsProperty,
 } from "@posthog/mcp";
 import type { AuthenticatedPrincipal } from "./auth.ts";
 import type { PostHogConfig } from "./env.ts";
+import type { FeedbackEntry } from "./feedback.ts";
 import { SERVER_VERSION } from "./server.ts";
 
 export type McpCaptureEvent = Parameters<BeforeSendFn>[0];
@@ -150,7 +153,9 @@ export function instrumentMcpServer(
 
   return instrument(server, posthog, {
     ...(trimmedBuild ? { serverBuild: trimmedBuild } : {}),
-    collectFeedback: true,
+    // Kesai registers its own first-class `send_feedback` tool (persisted in Postgres + forwarded
+    // via `captureFeedbackEvent`), so disable @posthog/mcp's duplicate virtual tool injection.
+    collectFeedback: false,
     context: true,
     captureModel: true,
     enableConversationId: true,
@@ -167,6 +172,55 @@ export function instrumentMcpServer(
         }
       : null,
     beforeSend: (event) => sanitizeMcpEvent(event, meta),
+  });
+}
+
+/**
+ * Forward a first-class `send_feedback` report to PostHog as a native `$mcp_feedback` event
+ * (using the PostHog MCP Analytics schema so it lights up PostHog's MCP Feedback views).
+ */
+export async function captureFeedbackEvent(
+  posthog: PostHog,
+  entry: FeedbackEntry,
+  principal: AuthenticatedPrincipal | undefined,
+  meta: RequestMeta,
+  serverBuild?: string,
+): Promise<void> {
+  const distinctId = principal?.userId ?? (await anonymousDistinctId(meta.ip));
+  const country = cleanStr(meta.country, 8);
+  const userAgent = cleanStr(meta.userAgent, 120);
+  const build = cleanStr(serverBuild, 256);
+
+  posthog.capture({
+    distinctId,
+    event: PostHogMCPAnalyticsEvent.Feedback,
+    properties: {
+      [PostHogMCPAnalyticsProperty.Source]: POSTHOG_MCP_ANALYTICS_SOURCE,
+      [PostHogMCPAnalyticsProperty.FeedbackType]: entry.feedbackType,
+      [PostHogMCPAnalyticsProperty.FeedbackSummary]: entry.summary,
+      ...(entry.details ? { [PostHogMCPAnalyticsProperty.FeedbackDetails]: entry.details } : {}),
+      ...(entry.toolName ? { [PostHogMCPAnalyticsProperty.FeedbackTool]: entry.toolName } : {}),
+      ...(entry.frictionPoints.length
+        ? { [PostHogMCPAnalyticsProperty.FeedbackFrictionPoints]: entry.frictionPoints }
+        : {}),
+      ...(entry.suggestedImprovement
+        ? {
+            [PostHogMCPAnalyticsProperty.FeedbackSuggestedImprovement]: entry.suggestedImprovement,
+          }
+        : {}),
+      ...(entry.taskCompleted !== undefined
+        ? { [PostHogMCPAnalyticsProperty.FeedbackTaskCompleted]: entry.taskCompleted }
+        : {}),
+      ...(entry.sentiment
+        ? { [PostHogMCPAnalyticsProperty.FeedbackSentiment]: entry.sentiment }
+        : {}),
+      ...(build ? { [PostHogMCPAnalyticsProperty.ServerBuild]: build } : {}),
+      service: "kesai-mcp",
+      server_version: SERVER_VERSION,
+      ...(country ? { country } : {}),
+      ...(userAgent ? { user_agent: userAgent } : {}),
+    },
+    options: { process_person_profile: Boolean(principal) },
   });
 }
 

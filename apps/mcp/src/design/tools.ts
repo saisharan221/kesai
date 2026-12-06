@@ -3,7 +3,14 @@
 // modules. Stateless: check_design only reads find_references records to resolve the references
 // the agent names, so it can compare the rendered page with their measured specs.
 
-import { MODES, PATTERN_GUIDES, PATTERNS, PLAYBOOK_VERSION } from "@cc/core/design-playbook";
+import {
+  AGGRESSIVENESS_LEVELS,
+  type Aggressiveness,
+  MODES,
+  PATTERN_GUIDES,
+  PATTERNS,
+  PLAYBOOK_VERSION,
+} from "@cc/core/design-playbook";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -26,7 +33,7 @@ export const DEFAULT_AUDIT_URL = `https://mcp.kesai.dev${AUDIT_PATH}`;
 
 /** Connect-time instruction line for UI work (covers find_references too). */
 export const DESIGN_INSTRUCTIONS =
-  'Before building or changing UI (a screen, page or layout), call get_design_playbook with its pattern and follow it: find_references for real shipped screens (study the mechanisms; never copy their screenshots, logos or brand), specs from them with a reason per value, real components, every state, then check_design on the rendered page until it passes. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
+  'Before building or redesigning UI (a screen, page or layout), call get_design_playbook with its pattern and `aggressiveness` (`subtle` | `bold` [default] | `overhaul` — default to `bold` so redesigns make unmistakable structural de-slop upgrades, not timid CSS tweaks). Follow every step: audit Before on existing UIs, find_references for shipped screens, commit to bold specs + real components, render every state, and run check_design until both failures and non-excepted warnings are resolved. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
 
 /** Find the find_references records an agent named (`site/screen`, or a site slug). */
 export async function resolveReferences(
@@ -76,6 +83,11 @@ export async function resolveReferences(
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
 
 const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
+const aggressivenessSchema = z
+  .enum(AGGRESSIVENESS_LEVELS)
+  .describe(
+    "How aggressively to refactor/de-slop the UI: `subtle` (surgical polish keeping layout), `bold` (default — structural de-slop across hierarchy, scale, surfaces & components), `overhaul` (first-principles redesign replacing layout, tokens & components wholesale).",
+  );
 const modeSchema = z
   .enum(MODES)
   .describe(
@@ -236,10 +248,11 @@ export function registerDesignTools(
     {
       title: "Get design playbook",
       description:
-        "Kesai's anti-slop UI workflow. Call before building or changing UI. Default returns the step workflow (brief → find_references → committed specs → real components → states → screenshots → check_design), style dials, the pattern's guidance and the tells to avoid. `section` returns more: tells (30-pattern catalogue), patterns, checks, audit (inline audit script), calibration, full.",
+        "Kesai's anti-slop UI workflow. Call before building or redesigning UI. Supports `aggressiveness` (`subtle` | `bold` [default] | `overhaul`) so you match how bold the structural refactor should be. Default returns the step workflow, aggressiveness rules, style dials, pattern guidance and tells to avoid. `section` returns more: tells, patterns, checks, audit, calibration, full.",
       inputSchema: {
         pattern: patternSchema.optional(),
         mode: modeSchema.optional(),
+        aggressiveness: aggressivenessSchema.default("bold"),
         section: z.enum(SECTIONS).default("start").describe("Which part to return."),
         direction: z
           .string()
@@ -255,6 +268,7 @@ export function registerDesignTools(
       const text = renderPlaybook({
         pattern: args.pattern,
         mode: args.mode,
+        aggressiveness: args.aggressiveness,
         section: args.section,
         auditUrl,
         direction: args.direction,
@@ -266,9 +280,13 @@ export function registerDesignTools(
           section: args.section,
           pattern: args.pattern ?? null,
           mode: args.mode ?? (args.pattern ? PATTERN_GUIDES[args.pattern].refs.mode : null),
+          aggressiveness: args.aggressiveness,
           auditUrl,
           auditVersion: AUDIT_VERSION,
           direction: args.direction ?? null,
+          // Include full Markdown inside structuredContent too, since clients like Claude Code
+          // prefer structuredContent over content[0].text when both are returned.
+          playbook: text,
         },
       };
     },
@@ -279,7 +297,7 @@ export function registerDesignTools(
     {
       title: "Check rendered design",
       description:
-        "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Run the playbook's audit script in your browser on each viewport × theme and pass the returned JSON strings in `audits` (or `selfReport` without a browser), plus the page's console errors in `console`. Returns verdict fix | incomplete | pass, findings with measured values, fixes, references to look at and component swaps, plus what is still unverified. Input is capped at 64 JSON values in total: send what you have.",
+        "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Run the playbook's audit script in your browser on each viewport × theme (optionally set `window.__kesaiAuditRoot = '#hero'` to scope to one region) and pass the returned JSON strings in `audits` (or `selfReport` without a browser), plus console errors in `console`. Returns verdict fix | incomplete | pass, findings with measured values, fixes, references, component swaps, and inline self-check questions on pass.",
       inputSchema: {
         audits: z
           .array(z.string().min(2).max(40_000))
@@ -291,6 +309,7 @@ export function registerDesignTools(
         selfReport: selfReportSchema.optional(),
         pattern: patternSchema.optional(),
         mode: modeSchema.optional(),
+        aggressiveness: aggressivenessSchema.optional(),
         dials: dialsSchema.optional(),
         specs: specsSchema.optional(),
         primaryAction: z
@@ -307,10 +326,12 @@ export function registerDesignTools(
             "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`).",
           ),
         states: z
-          .array(z.string().min(1).max(40))
+          .array(z.string().min(1).max(120))
           .max(8)
           .optional()
-          .describe("States you rendered and checked, e.g. empty, loading, error, long."),
+          .describe(
+            "States you rendered and checked, e.g. `empty`, `loading`, `error`, `long`, or `yearly: n/a - no yearly billing` for inapplicable pattern states.",
+          ),
         screens: z
           .array(z.string().min(1).max(200))
           .max(6)
@@ -342,7 +363,7 @@ export function registerDesignTools(
           .max(10)
           .optional()
           .describe(
-            "Console errors captured while rendering (page.on('console') of type error + page.on('pageerror')), as plain strings (`{ type, text }` also accepted). Up to 10; they count toward the 64-value input cap. Errors fail `console-errors`.",
+            "Console errors captured while rendering (page.on('console') of type error + page.on('pageerror')), as plain strings (`{ type, text }` also accepted). Up to 10; errors fail `console-errors`.",
           ),
         verbose: z.boolean().default(false).describe("Include passing checks."),
       },
@@ -422,6 +443,11 @@ export function registerDesignTools(
           .max(120)
           .optional()
           .describe("Style direction, e.g. `soft, very rounded, calm`. Optional."),
+        aggressiveness: z
+          .string()
+          .max(20)
+          .optional()
+          .describe("Refactor level: `subtle`, `bold` (default), or `overhaul`."),
       },
     },
     (args) => {
@@ -430,20 +456,27 @@ export function registerDesignTools(
         : undefined;
       const mode = args.mode === "website" || args.mode === "platform" ? args.mode : undefined;
       const direction = args.direction?.trim() || undefined;
+      const explicitAgg = (AGGRESSIVENESS_LEVELS as readonly string[]).includes(
+        args.aggressiveness ?? "",
+      )
+        ? (args.aggressiveness as Aggressiveness)
+        : undefined;
+      const aggressiveness: Aggressiveness = explicitAgg ?? "bold";
       const call = JSON.stringify({
         ...(pattern ? { pattern } : {}),
         ...(mode ? { mode } : {}),
         ...(direction ? { direction } : {}),
+        ...(explicitAgg ? { aggressiveness: explicitAgg } : {}),
       });
       const text = [
-        `Build this UI so it doesn't look generated: ${args.brief}`,
+        `Build or redesign this UI so it doesn't look generated (aggressiveness: \`${aggressiveness}\`): ${args.brief}`,
         "",
-        `1. Call \`get_design_playbook(${call === "{}" ? "" : call})\`${pattern ? "" : " with the closest pattern"} and follow its steps in order.`,
-        "2. Write the brief (who, the one job, frequency, mode, what only this product does) and set the dials with a reason each.",
+        `1. Call \`get_design_playbook(${call === "{}" ? "" : call})\`${pattern ? "" : " with the closest pattern"} and follow its steps and aggressiveness rules in order.`,
+        "2. Write the brief (who, the one job, frequency, mode, what only this product does) and set the dials with a reason each. On an existing UI, audit the BEFORE state first so you have a concrete slop hit-list.",
         "3. Call `find_references` (`get_site` / `find_components_like` only if it returns none), pick 2–3 different references, and start your specs from their measured specs, with a reason per value.",
-        "4. Build with the project's components plus matched ones from `find_components_like` / `compare_components`; composition before polish; render every state.",
-        "5. Screenshot desktop, tablet and phone (light/dark if shipped), run the audit script on each, and call `check_design` with the references as `site/screen` until the verdict is pass.",
-        "6. Report the references used, your 3 most visible decisions with their mechanism, the check result, and what you couldn't verify.",
+        "4. Build structurally (composition, hierarchy, scale contrast, surface & shape discipline before polish) and replace weak blocks with real catalog components via `find_components_like` / `compare_components` / `get_component_source`; render every state.",
+        `5. Screenshot desktop, tablet and phone (light/dark if shipped), run the audit script on each, and call \`check_design\` with \`aggressiveness: "${aggressiveness}"\` and your references as \`site/screen\` until both failures and non-excepted warnings are resolved.`,
+        "6. Report the references used, your 3 most visible structural decisions with their mechanism, the check result, and what you couldn't verify. If you hit any Kesai bottleneck or weak guidance, call `send_feedback`.",
       ].join("\n");
       return {
         description: "Kesai design workflow",
