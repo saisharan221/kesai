@@ -31,6 +31,8 @@ export interface Probe {
   focusOrder: { stops: number; backward: number; examples: string[] };
   focal: { candidates: number; top: { desc: string; share: number }[]; ratio: number | null };
   blowout: { n: number; examples: string[] };
+  /** Stills (images ≥200×120) that are almost one flat colour: an off-frame or failed capture. */
+  stills: { checked: number; blank: number; examples: string[] };
   motion: { n: number; examples: string[] } | null;
 }
 
@@ -44,6 +46,30 @@ const DIFF_FN = `async ([a, b]) => {
   g.clearRect(0, 0, w, h); g.drawImage(y, 0, 0); const q = g.getImageData(0, 0, w, h).data;
   let n = 0; for (let i = 0; i < p.length; i += 4) if (Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])) > 6) n++;
   return n / (w * h);
+}`;
+
+/** Share of an image's pixels within 0.04 luminance of its median, on a 64-wide downsample. */
+const FLAT_FN = `async (png) => {
+  const bmp = await createImageBitmap(await (await fetch(png)).blob());
+  const w = 64, h = Math.max(1, Math.round((bmp.height / bmp.width) * 64));
+  const c = new OffscreenCanvas(w, h), g = c.getContext("2d"); g.drawImage(bmp, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, L = [];
+  for (let i = 0; i < d.length; i += 4) L.push((0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255);
+  const m = [...L].sort((a, b) => a - b)[Math.floor(L.length / 2)];
+  return L.filter((v) => Math.abs(v - m) < 0.04).length / L.length;
+}`;
+
+/** Images worth checking for a blank capture, tagged for screenshots. */
+const STILLS_FN = `(max) => {
+  const out = [];
+  for (const im of document.querySelectorAll("img")) {
+    const r = im.getBoundingClientRect();
+    if (out.length >= max || r.width < 200 || r.height < 120 || !im.complete || !im.naturalWidth) continue;
+    if (im.checkVisibility && !im.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    im.setAttribute("data-kesai-still", String(out.length));
+    out.push((im.alt || im.currentSrc.split("/").pop() || "img").slice(0, 48));
+  }
+  return out;
 }`;
 
 /** Salience and blowout from one viewport screenshot. */
@@ -209,6 +235,24 @@ export async function runProbe(
       });
     }
 
+    // Blank stills: a capture that is ≥98.5% one flat colour (a panel with one stray line).
+    const stillNames = (await page.evaluate(fn(STILLS_FN), 10)) as string[];
+    const blank: string[] = [];
+    for (const [i, name] of stillNames.entries()) {
+      const loc = page.locator(`[data-kesai-still="${i}"]`);
+      try {
+        await loc.scrollIntoViewIfNeeded({ timeout: 2000 });
+        const flat = (await lab.evaluate(
+          fn(FLAT_FN),
+          dataUrl(await loc.screenshot({ timeout: 4000 })),
+        )) as number;
+        if (flat >= 0.985)
+          blank.push(`img "${name}" is ${Math.round(flat * 1000) / 10}% one colour`);
+      } catch {
+        // An image that can't be shot (detached, zero-size after layout) isn't judged.
+      }
+    }
+
     // Focus order: Tab from the top, compare each step with the visual order.
     await page.goto(page.url(), { waitUntil: "networkidle" });
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -241,6 +285,7 @@ export async function runProbe(
       focusOrder: { stops: stops.length, backward: back.length, examples: back.slice(0, 3) },
       focal: { candidates: px.candidates, top: px.top, ratio: px.ratio },
       blowout: { n: px.blow.length, examples: px.blow.slice(0, 3) },
+      stills: { checked: stillNames.length, blank: blank.length, examples: blank.slice(0, 3) },
       motion: motion
         ? { n: new Set(motion).size, examples: [...new Set(motion)].slice(0, 3) }
         : null,
