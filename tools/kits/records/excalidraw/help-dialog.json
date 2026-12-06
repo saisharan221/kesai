@@ -1,0 +1,33 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/excalidraw/help-dialog.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/help-dialog.json",
+  "files": [
+    "components/excalidraw-help-dialog.tsx",
+    "components/excalidraw-dialog.tsx",
+    "components/excalidraw-icons.tsx"
+  ],
+  "fixes": [],
+  "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
+  "sourceFiles": [
+    "packages/excalidraw/components/HelpDialog.tsx",
+    "packages/excalidraw/components/HelpDialog.scss",
+    "packages/excalidraw/components/HelpButton.tsx",
+    "packages/excalidraw/components/Dialog.tsx",
+    "packages/excalidraw/components/Dialog.scss",
+    "packages/excalidraw/components/Modal.tsx",
+    "packages/excalidraw/components/Modal.scss",
+    "packages/excalidraw/components/Island.tsx",
+    "packages/excalidraw/components/Island.scss",
+    "packages/excalidraw/components/icons.tsx",
+    "packages/excalidraw/utils.ts",
+    "packages/excalidraw/actions/shortcuts.ts",
+    "packages/excalidraw/constants.ts",
+    "packages/excalidraw/clipboard.ts",
+    "packages/excalidraw/css/theme.scss",
+    "packages/excalidraw/css/variables.module.scss",
+    "packages/excalidraw/css/styles.scss",
+    "packages/excalidraw/locales/en.json"
+  ]
+}

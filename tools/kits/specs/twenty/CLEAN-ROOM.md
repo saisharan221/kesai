@@ -1,0 +1,46 @@
+# Clean-room log: Twenty command menu
+
+Twenty is AGPL-3.0. The kit is MIT and must not contain Twenty code, so it was written by an
+agent that never saw Twenty's source, from a spec written by one that did.
+
+| Who                               | Saw                                                                                                                                                                                                                                | Wrote                                                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Spec agent (subagent of thread D) | Twenty at `39f1800726f42361ac719098c9e96965cf490047` (`twenty/v2.68.1`), read-only from a checkout outside the repo (`~/.cache/kesai-sites/twenty`); the capture's `site.json`, `evidence/command-menu.json` and state screenshots | `specs/twenty/command-menu.md` only: prose and tables, no code, no Twenty identifiers            |
+| Thread D (orchestrator)           | Twenty source only to check the spec for leaked identifiers                                                                                                                                                                        | The kit manifest, this log; copied the builder's files into `items/` without editing their logic |
+| Builder agent (separate subagent) | The spec, the state screenshots, the catalogue (shadcn `command` registry item and Kesai's graded matches). Nothing else from Twenty: not its source, not `evidence/`, not `selfhost/`                                             | `items/twenty/command-menu/*` (via a scratch sandbox app)                                        |
+
+## Files the spec agent opened in Twenty's source
+
+All paths relative to the Twenty repo at the pinned commit.
+
+- packages/twenty-front/src/modules/side-panel/components/: SidePanelForDesktop, SidePanelTopBar, SidePanelList, SidePanelCloseButton, SidePanelTopBarEscapeHotkeyEffect, SidePanelTopBarInputFocusEffect, SidePanelTopBarRightCornerIcon, SidePanelExpandButton, SidePanelDefaultSelectionEffect, SidePanelToggleButton (.tsx)
+- packages/twenty-front/src/modules/side-panel/constants/: SidePanelConstraints, SidePanelTopBarHeight, SidePanelTopBarHeightMobile, SidePanelListPadding, SidePanelAnimationVariants (.ts)
+- packages/twenty-front/src/modules/side-panel/states/sidePanelWidthState.ts
+- packages/twenty-front/src/modules/side-panel/hooks/: useHandleSidePanelEscape, useHandleSidePanelBackspace, useSidePanelHistory (excerpt), useSidePanelMenu (excerpt), useSidePanelListItemFocus (.ts)
+- packages/twenty-front/src/modules/side-panel/pages/root/hooks/useFilterCommandMenuItemsWithSidePanelSearch.ts
+- packages/twenty-front/src/modules/command-menu-item/display/components/: SidePanelCommandMenuItemDisplayPage, CommandMenuItemSectionGroup, CommandMenuItemCollapsibleSectionHeading, CommandMenuItemSectionHeading, CommandMenuAskAiFallbackItem (.tsx)
+- packages/twenty-front/src/modules/command-menu-item/display/utils/getCommandMenuDefaultSelectedItemId.ts
+- packages/twenty-front/src/modules/command-menu-item/utils/getCommandMenuItemSectionPreview.ts
+- packages/twenty-front/src/modules/command-menu-item/constants/: CollapsibleCommandMenuItemSections, CommandMenuItemSectionsInDisplayOrder, CommandMenuSectionPreviewItemCount (.ts)
+- packages/twenty-front/src/modules/command-menu/components/: CommandMenuItem, CommandMenuForMobile, CommandMenuOpenContainer (.tsx)
+- packages/twenty-front/src/modules/command-menu/utils/getCommandMenuItemStartIcon.tsx
+- packages/twenty-front/src/modules/command-menu/hooks/useCommandMenuHotKeys.ts
+- packages/twenty-front/src/modules/ui/layout/selectable-list/: components/SelectableList, SelectableListItem, SelectableListItemHotkeyEffect (.tsx); hooks/internal/useSelectableListHotKeys, useSyncSelectableListItems (first 80 lines); hooks/useSelectableListListenToEnterHotkeyOnItem (.ts)
+- packages/twenty-front/src/modules/ui/layout/constants/AppHeaderHeight.ts
+- packages/twenty-front/src/modules/ui/navigation/list-item/components/: ListItemIconContainer, ListItemSubmenuIndicator (first 40 lines) (.tsx)
+- packages/twenty-front/src/modules/app/components/MainAppLayoutWithSidePanel.tsx
+- packages/twenty-front/src/index.css (root font size only)
+- packages/twenty-ui/src/primitives/: navigation/ListItem/ListItem.tsx + .module.scss, typography/Shortcut/Shortcut.tsx + .module.scss, input/Input/Input.module.scss (excerpts), input/Button/Button.module.scss (lines 1–140)
+- packages/twenty-ui/src/components/input/IconButton/IconButton.module.scss
+- packages/twenty-ui/src/styles/abstracts/_mixins.scss, _functions.scss (excerpt)
+- packages/twenty-ui/src/utilities/utils/normalizeSearchText.ts (excerpt)
+- packages/twenty-ui/src/theme/theme-light.css, theme-dark.css (token values)
+- packages/twenty-ui/src/theme/constants/MobileViewport.ts
+
+## What the builder was given
+
+- `spec-command-menu.md`: a copy of `specs/twenty/command-menu.md`
+- `screenshots/`: `tools/sites/content/twenty/companies*.webp` (the captured states)
+- `catalogue-shadcn-command.json`: the shadcn `command` registry item (MIT), as `shadcn view command` prints it
+- `catalogue-matches.json`: Kesai's graded matches for the part (our own words, no Twenty code)
+- A fresh Vite + Tailwind + shadcn app with `command` installed, to type-check and run in

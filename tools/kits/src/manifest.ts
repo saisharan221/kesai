@@ -68,6 +68,8 @@ export const kitManifestSchema = z
       })
       .strict()
       .optional(),
+    /** Plain CSS rules (selectors, at-rules) shadcn merges into the app's stylesheet. */
+    css: z.record(z.string(), z.unknown()).optional(),
     files: z.array(kitFileSchema).min(1),
   })
   .strict()

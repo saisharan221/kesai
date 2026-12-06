@@ -1,0 +1,99 @@
+{
+  "site": "excalidraw",
+  "screen": "canvas",
+  "part": "help-dialog",
+  "title": "Excalidraw help dialog",
+  "description": "Excalidraw's Help dialog: links, then keyboard shortcuts in three bordered groups (Tools, View, Editor), with its Help button and the ? shortcut. Standalone: no editor state, English inlined, Tailwind over CSS variables.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [],
+  "sourceFiles": [
+    "packages/excalidraw/components/HelpDialog.tsx",
+    "packages/excalidraw/components/HelpDialog.scss",
+    "packages/excalidraw/components/HelpButton.tsx",
+    "packages/excalidraw/components/Dialog.tsx",
+    "packages/excalidraw/components/Dialog.scss",
+    "packages/excalidraw/components/Modal.tsx",
+    "packages/excalidraw/components/Modal.scss",
+    "packages/excalidraw/components/Island.tsx",
+    "packages/excalidraw/components/Island.scss",
+    "packages/excalidraw/components/icons.tsx",
+    "packages/excalidraw/utils.ts",
+    "packages/excalidraw/actions/shortcuts.ts",
+    "packages/excalidraw/constants.ts",
+    "packages/excalidraw/clipboard.ts",
+    "packages/excalidraw/css/theme.scss",
+    "packages/excalidraw/css/variables.module.scss",
+    "packages/excalidraw/css/styles.scss",
+    "packages/excalidraw/locales/en.json"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "css": {
+    ":root": {
+      "--excalidraw-island-bg": "#ffffff",
+      "--excalidraw-dialog-border": "#ebebeb",
+      "--excalidraw-text": "#1b1b1f",
+      "--excalidraw-surface-high": "#f1f0ff",
+      "--excalidraw-surface-mid": "#f2f2f7",
+      "--excalidraw-surface-low": "#ececf4",
+      "--excalidraw-surface-lowest": "#ffffff",
+      "--excalidraw-primary": "#6965db",
+      "--excalidraw-primary-light": "#e3e2fe",
+      "--excalidraw-brand-active": "#4440bf",
+      "--excalidraw-gray-40": "#b8b8b8",
+      "--excalidraw-gray-60": "#7a7a7a",
+      "--excalidraw-link-bg": "#f2f2f7",
+      "--excalidraw-link-hover-bg": "#f1f0ff",
+      "--excalidraw-modal-shadow": "0px 100px 80px rgba(0, 0, 0, 0.07), 0px 41.7776px 33.4221px rgba(0, 0, 0, 0.0503198), 0px 22.3363px 17.869px rgba(0, 0, 0, 0.0417275), 0px 12.5216px 10.0172px rgba(0, 0, 0, 0.035), 0px 6.6501px 5.32008px rgba(0, 0, 0, 0.0282725), 0px 2.76726px 2.21381px rgba(0, 0, 0, 0.0196802)",
+      "--excalidraw-ui-font": "Assistant, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+    },
+    ".dark": {
+      "--excalidraw-island-bg": "#232329",
+      "--excalidraw-dialog-border": "#3d3d3d",
+      "--excalidraw-text": "#e3e3e8",
+      "--excalidraw-surface-high": "hsl(245, 10%, 21%)",
+      "--excalidraw-surface-mid": "hsl(240 6% 10%)",
+      "--excalidraw-surface-low": "hsl(240, 8%, 15%)",
+      "--excalidraw-surface-lowest": "hsl(0, 0%, 7%)",
+      "--excalidraw-primary": "#a8a5ff",
+      "--excalidraw-primary-light": "#4f4d6f",
+      "--excalidraw-brand-active": "#d0ccff",
+      "--excalidraw-link-bg": "hsl(245, 10%, 21%)",
+      "--excalidraw-link-hover-bg": "#363541"
+    },
+    "@keyframes excalidraw-fade-in": {
+      "from": {
+        "opacity": "0"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes excalidraw-content-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "scale(0.9)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "excalidraw-help-dialog.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "excalidraw-dialog.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "excalidraw-icons.tsx",
+      "type": "registry:component"
+    }
+  ]
+}
