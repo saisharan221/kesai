@@ -75,6 +75,27 @@ export const kitManifestSchema = z
       .optional(),
     /** Extracted kits: the product files it came from, repo-relative at the site's pinned commit. */
     sourceFiles: z.array(z.string().min(1)).max(60).optional(),
+    /**
+     * Code from outside the product's repo that the kit copies or adapts (a design-system
+     * package's styles, say), with its own licence; the site's licence scan cannot see it.
+     */
+    thirdParty: z
+      .array(
+        z
+          .object({
+            /** npm package name, e.g. `@umami/react-zen`. */
+            package: z.string().trim().min(1).max(214),
+            /** The exact version copied from. */
+            version: z.string().trim().min(1).max(60),
+            /** SPDX id. */
+            licence: z.string().regex(/^[A-Za-z0-9.+-]+$/),
+            /** What was taken. */
+            note: z.string().trim().min(6).max(200).optional(),
+          })
+          .strict(),
+      )
+      .max(20)
+      .optional(),
     /** npm packages the kit imports. */
     dependencies: z.array(z.string().min(1)).default([]),
     /** npm packages only its dev files import (e.g. @playwright/test for the shipped spec). */
