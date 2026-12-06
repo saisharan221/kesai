@@ -7,8 +7,10 @@ import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import {
   anonymousDistinctId,
-  buildRpcAnalyticsEvent,
-  capturePostHogEvent,
+  captureEdgeEvent,
+  createPostHogClient,
+  flushAndCloseAnalytics,
+  instrumentMcpServer,
   type RequestMeta,
 } from "./analytics.ts";
 import {
@@ -155,7 +157,7 @@ export function createApp(options: AppOptions = {}) {
   const makeCatalog = options.catalog ?? createDbCatalog;
   const makeSites = options.sites ?? createDbSites;
   const makeAgentTokenLookup = options.agentTokenLookup ?? createDbAgentTokenLookup;
-  const analyticsFetch = options.analyticsFetch ?? globalThis.fetch;
+  const analyticsFetch = options.analyticsFetch;
   const app = new Hono<{ Bindings: Env; Variables: { principal?: AuthenticatedPrincipal } }>();
 
   // Security headers on every response, including errors. HSTS only on the public HTTPS host
@@ -341,15 +343,11 @@ export function createApp(options: AppOptions = {}) {
             scheduleBackground(
               c,
               anonymousDistinctId(meta.ip).then((distinctId) =>
-                capturePostHogEvent(
+                captureEdgeEvent(
                   ph,
                   "mcp_rate_limited",
                   distinctId,
                   {
-                    $lib: "kesai-mcp-worker",
-                    $process_person_profile: false,
-                    service: "kesai-mcp",
-                    server_version: SERVER_VERSION,
                     http_status: 429,
                     country: meta.country,
                     user_agent: meta.userAgent?.slice(0, 120),
@@ -378,15 +376,11 @@ export function createApp(options: AppOptions = {}) {
           scheduleBackground(
             c,
             anonymousDistinctId(meta.ip).then((distinctId) =>
-              capturePostHogEvent(
+              captureEdgeEvent(
                 ph,
                 "mcp_auth_failed",
                 distinctId,
                 {
-                  $lib: "kesai-mcp-worker",
-                  $process_person_profile: false,
-                  service: "kesai-mcp",
-                  server_version: SERVER_VERSION,
                   http_status: 401,
                   reason: "missing_token",
                   token_kind: "none",
@@ -431,15 +425,11 @@ export function createApp(options: AppOptions = {}) {
           scheduleBackground(
             c,
             anonymousDistinctId(meta.ip).then((distinctId) =>
-              capturePostHogEvent(
+              captureEdgeEvent(
                 ph,
                 "mcp_auth_failed",
                 distinctId,
                 {
-                  $lib: "kesai-mcp-worker",
-                  $process_person_profile: false,
-                  service: "kesai-mcp",
-                  server_version: SERVER_VERSION,
                   http_status: 401,
                   reason: verified.error,
                   token_kind: tokenKind,
@@ -503,7 +493,6 @@ export function createApp(options: AppOptions = {}) {
         );
       }
 
-      const startedAt = Date.now();
       const server = createMcpServer({
         catalog: makeCatalog(c.env),
         sites: makeSites(c.env),
@@ -511,6 +500,15 @@ export function createApp(options: AppOptions = {}) {
         auditUrl: new URL(AUDIT_PATH, publicEndpoint(c.req.url)).toString(),
         fetch: options.fetch,
       });
+      const ph = posthogConfig(c.env);
+      const posthog = ph ? createPostHogClient(ph, analyticsFetch) : null;
+      const analytics = posthog
+        ? instrumentMcpServer(server, posthog, {
+            principal: c.get("principal"),
+            meta: readRequestMeta((name) => c.req.header(name)),
+            serverBuild: c.env?.SERVER_BUILD,
+          })
+        : null;
       const transport = new WebStandardStreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
@@ -518,46 +516,15 @@ export function createApp(options: AppOptions = {}) {
       try {
         await server.connect(transport);
         const response = await transport.handleRequest(c.req.raw, { parsedBody });
-        const ph = posthogConfig(c.env);
-        if (ph) {
-          const durationMs = Date.now() - startedAt;
-          const principal = c.get("principal");
-          const meta = readRequestMeta((name) => c.req.header(name));
-          const cloned = isJsonContentType(response.headers.get("content-type") ?? undefined)
-            ? response.clone()
-            : null;
-          scheduleBackground(
-            c,
-            (async () => {
-              let responseBody: unknown;
-              if (cloned) {
-                try {
-                  responseBody = await cloned.json();
-                } catch {
-                  // Empty or malformed JSON response body.
-                }
-              }
-              const evt = await buildRpcAnalyticsEvent({
-                requestBody: parsedBody,
-                responseBody,
-                httpStatus: response.status,
-                durationMs,
-                principal,
-                meta,
-              });
-              if (evt) {
-                await capturePostHogEvent(
-                  ph,
-                  evt.event,
-                  evt.distinctId,
-                  evt.properties,
-                  analyticsFetch,
-                );
-              }
-            })(),
-          );
+        if (analytics && posthog) {
+          scheduleBackground(c, flushAndCloseAnalytics(analytics, posthog));
         }
         return response;
+      } catch (err) {
+        if (analytics && posthog) {
+          scheduleBackground(c, flushAndCloseAnalytics(analytics, posthog));
+        }
+        throw err;
       } finally {
         // JSON mode resolves only once every response is ready, so closing here is safe.
         await server.close();

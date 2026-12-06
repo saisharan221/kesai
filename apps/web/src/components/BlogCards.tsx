@@ -1,6 +1,6 @@
 // Cards and metadata for the `/blog` pages: the featured lead, grid cards (with a typographic
 // header when a post has no image), category pills and the author · date · reading-time line.
-import { cn } from "@cc/ui";
+import { button, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { blogImageSrcSet, blogImageUrl, formatBlogDate } from "../lib/blog.ts";
 import type { BlogAuthor, BlogPostSummary, BlogTerm } from "../lib/wordpress.server.ts";
@@ -231,5 +231,44 @@ export function FeaturedPost({ post }: { post: BlogPostSummary }) {
         <PostMeta post={post} className="mt-6" avatar={24} />
       </div>
     </article>
+  );
+}
+
+export const VIDENTIC_CTA_URL = "https://videntic.com";
+
+/**
+ * Editorial "Powered by Videntic" CTA shown on every blog page with a clean dofollow link
+ * (intentionally omits `nofollow`, `ugc`, and `sponsored`).
+ */
+export function PoweredByVidenticCta({ className }: { className?: string }) {
+  return (
+    <aside aria-label="Powered by Videntic" className={className}>
+      <div className="flex flex-col gap-4 rounded-stage border border-line/70 bg-surface p-6 shadow-tile sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-6">
+        <div className="min-w-0">
+          <p className="text-base font-semibold tracking-[-0.02em] text-fg">
+            <a
+              href={VIDENTIC_CTA_URL}
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
+            >
+              Powered by Videntic
+            </a>
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-fg-muted">
+            AI search visibility and organic growth for modern product teams.
+          </p>
+        </div>
+        <a
+          href={VIDENTIC_CTA_URL}
+          target="_blank"
+          rel="noopener"
+          className={button("secondary", "md", "shrink-0 self-start sm:self-center")}
+        >
+          Visit Videntic
+          <Icon name="arrowUpRight" size={14} />
+        </a>
+      </div>
+    </aside>
   );
 }

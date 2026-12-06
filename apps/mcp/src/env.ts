@@ -25,6 +25,8 @@ export interface Env {
   POSTHOG_API_KEY?: string;
   /** Optional PostHog ingestion host (defaults to `https://eu.i.posthog.com`). */
   POSTHOG_HOST?: string;
+  /** Optional immutable deployment identifier (e.g. Git commit SHA) tagged as `$mcp_server_build`. */
+  SERVER_BUILD?: string;
 }
 
 export interface PostHogConfig {

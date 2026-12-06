@@ -16,7 +16,9 @@
     "@cc/db": "workspace:*",
     "@cfworker/json-schema": "catalog:",
     "@modelcontextprotocol/sdk": "catalog:",
+    "@posthog/mcp": "catalog:",
     "hono": "catalog:",
+    "posthog-node": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

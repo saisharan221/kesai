@@ -158,8 +158,9 @@ Secret scanning on a private repository needs GitHub Advanced Security. If the l
 
 ## MCP Analytics (PostHog)
 
-`apps/mcp` captures server-side MCP usage events (`mcp_initialize`, `mcp_tool_called`, `mcp_resource_read`, `mcp_prompt_used`, `mcp_discovery_called`, `mcp_auth_failed`, `mcp_rate_limited`) to PostHog's HTTP `/capture/` API via `executionCtx.waitUntil()`, adding zero latency to tool responses and failing silently if PostHog is unconfigured or unreachable.
+`apps/mcp` is instrumented with PostHog's official `@posthog/mcp` + `posthog-node` SDK (`instrument(server, posthog, ...)`), flushing via `executionCtx.waitUntil(...)` so instrumentation adds zero latency to MCP tool responses and fails silently if PostHog is unconfigured or unreachable.
 
-- Set GitHub Actions secret `POSTHOG_API_KEY` (PostHog project API key `phc_...`) and optional variable `POSTHOG_HOST` (defaults to `https://eu.i.posthog.com`; use `https://us.i.posthog.com` for US Cloud).
-- Run **Deploy MCP** (`.github/workflows/deploy-mcp.yml`), then verify `curl -s https://mcp.kesai.dev/health` returns `"analyticsConfigured": true`.
-- Privacy: raw bearer tokens, raw IPs (hashed as `anon:<sha256-16>`), private shortlist slugs, and `check_design` DOM payloads are never sent to PostHog.
+- **Native MCP events:** `$mcp_initialize`, `$mcp_tools_list`, `$mcp_tool_call` (with `$mcp_intent`, `$mcp_llm_model`, `$mcp_duration_ms`, `$mcp_parameters`, `$mcp_response`, and stateless session correlation), `$mcp_resources_list`, `$mcp_resource_read`, `$mcp_prompt_get`, `$mcp_feedback` (via the `send_feedback` virtual tool), `$mcp_unknown_tool`, and `$exception` on tool failures, plus HTTP-edge `mcp_auth_failed` (401) and `mcp_rate_limited` (429).
+- **Configuration:** Set GitHub Actions secret `POSTHOG_API_KEY` (PostHog project API key `phc_...`) and optional variable `POSTHOG_HOST` (defaults to `https://eu.i.posthog.com`; use `https://us.i.posthog.com` for US Cloud). `SERVER_BUILD` is automatically set from `${{ github.sha }}` on deploy (`$mcp_server_build`).
+- **Verify:** Run **Deploy MCP** (`.github/workflows/deploy-mcp.yml`), then confirm `curl -s https://mcp.kesai.dev/health` returns `"analyticsConfigured": true`.
+- **Privacy:** `@posthog/mcp` automatically scrubs credentials and structured PII from `$mcp_intent` and feedback; Kesai's `beforeSend` additionally redacts `get_shortlist` slugs, `check_design` DOM/self-report payloads, and bulky `get_component_source` responses. Unauthenticated sessions are personless (`process_person_profile: false`).

@@ -3,7 +3,12 @@
 // when no CMS is configured, nothing is published, or WordPress is briefly unreachable.
 import { button, buttonRow, chip, chipCount, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
-import { BlogCard, FeaturedPost, RssIcon } from "../../components/BlogCards.tsx";
+import {
+  BlogCard,
+  FeaturedPost,
+  PoweredByVidenticCta,
+  RssIcon,
+} from "../../components/BlogCards.tsx";
 import { fetchBlogIndex } from "../../lib/blog.functions.ts";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
@@ -131,6 +136,8 @@ function BlogIndexPage() {
           </>
         )}
       </div>
+
+      <PoweredByVidenticCta className="mt-14" />
     </div>
   );
 }

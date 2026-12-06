@@ -46,16 +46,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          SERVER_BUILD: ${{ github.sha }}
         run: |
           if [ -n "$POSTHOG_API_KEY" ]; then
             printf '%s' "$POSTHOG_API_KEY" | bunx wrangler secret put POSTHOG_API_KEY
           fi
-          VAR_ARGS=()
+          VAR_ARGS=(--var "SERVER_BUILD:$SERVER_BUILD")
           if [ -n "$POSTHOG_HOST" ]; then
             VAR_ARGS+=(--var "POSTHOG_HOST:$POSTHOG_HOST")
           fi
-          if [ ${#VAR_ARGS[@]} -gt 0 ]; then
-            bun run deploy -- "${VAR_ARGS[@]}"
-          else
-            bun run deploy
-          fi
+          bun run deploy -- "${VAR_ARGS[@]}"
