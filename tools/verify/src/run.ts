@@ -72,8 +72,13 @@ async function visual(browser: Browser, part: PartData, o: RunOptions) {
   }
   for (const st of part.states) {
     const phone = st.variant === "phone";
+    const viewport = phone ? PHONE : part.viewport;
+    // Render at the original's pixel density (desktop 1.5×, phone 2×), so the kit's render and
+    // the original crop are the same size for the same CSS box.
+    const shotWidth = (await sharp(st.file).metadata()).width ?? viewport.width;
     const ctx = await browser.newContext({
-      viewport: phone ? PHONE : part.viewport,
+      viewport,
+      deviceScaleFactor: Math.round((shotWidth / viewport.width) * 100) / 100,
       isMobile: phone,
       hasTouch: phone,
       colorScheme: st.variant === "dark" ? "dark" : "light",
