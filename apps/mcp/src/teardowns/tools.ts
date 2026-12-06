@@ -520,7 +520,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         reading.verdict === "unreadable"
           ? `Couldn't read the result: ${reading.error}\nRun \`${command}\` and pass its JSON unchanged.`
           : [
-              `**${reading.verdict === "pass" ? "Pass" : "Fix"}** · behaviour ${reading.behaviour.passed}/${reading.behaviour.total}${reading.visual.yours !== null ? ` · visual ${reading.visual.yours.toFixed(2)}${reading.visual.published !== null ? ` (published ${reading.visual.published.toFixed(2)})` : ""}` : ""}`,
+              `**${reading.verdict === "pass" ? "Pass" : "Fix"}** · behaviour ${reading.behaviour.passed}/${reading.behaviour.total}${reading.unchecked.length ? ` (${reading.unchecked.length} not automated)` : ""}${reading.visual.yours !== null ? ` · visual ${reading.visual.yours.toFixed(2)}${reading.visual.published !== null ? ` (published ${reading.visual.published.toFixed(2)})` : ""}` : ""}`,
               ...reading.fixes.map((f) => `- ${f}`),
               reading.verdict === "pass"
                 ? "Matches the published kit. Report the result."
