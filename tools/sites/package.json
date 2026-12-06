@@ -12,6 +12,7 @@
     "match": "bun run src/match.ts",
     "build-sites": "bun run src/build.ts",
     "publish-sites": "bun run src/publish.ts",
+    "design-md": "bun run src/design-md.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test src"
   },
