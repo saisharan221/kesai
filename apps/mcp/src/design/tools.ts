@@ -160,7 +160,7 @@ const specsSchema = z
     character: characterSchema.optional(),
     shape: shapeSchema.optional(),
     composition: compositionSchema.optional(),
-    typeSizes: z.array(z.number().positive().max(200)).max(8).optional(),
+    typeSizes: z.array(z.number().positive().max(200)).max(16).optional(),
     spacing: z.array(z.number().nonnegative().max(400)).max(8).optional(),
     radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
     accentCount: z.number().int().min(0).max(6).optional(),
@@ -281,6 +281,12 @@ export function registerDesignTools(
       description:
         "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Run the playbook's audit script in your browser on each viewport × theme and pass the returned JSON strings in `audits` (or `selfReport` without a browser), plus the page's console errors in `console`. Returns verdict fix | incomplete | pass, findings with measured values, fixes, references to look at and component swaps, plus what is still unverified. Input is capped at 64 JSON values in total: send what you have.",
       inputSchema: {
+        review: z
+          .enum(["design", "page"])
+          .optional()
+          .describe(
+            "`design` (default) while you design a screen: references, character, shape, composition and decisions are required for a pass. `page` to audit an existing page: only the measurements decide.",
+          ),
         audits: z
           .array(z.string().min(2).max(40_000))
           .max(6)

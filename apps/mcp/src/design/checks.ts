@@ -98,7 +98,8 @@ export interface AuditReport {
     offCorner?: number;
     cornerEx?: string[];
   };
-  spacing: { values: Pair[]; distinct: number; off4: number };
+  /** `off`: the most-used values off the 4px grid, [px, uses]; `total`: all uses (audit/10). */
+  spacing: { values: Pair[]; distinct: number; off4: number; off?: Pair[]; total?: number };
   frames: {
     n: number;
     nested: number;
@@ -314,6 +315,12 @@ export interface Dials {
 }
 
 export interface CheckInput {
+  /**
+   * `design` (default): an agent designing a screen, so the process inputs (references,
+   * character, shape, composition, decisions) are required. `page`: auditing an existing page
+   * (CI, a route sweep), where only the measurements decide the verdict.
+   */
+  review?: "design" | "page";
   audits?: string[];
   selfReport?: SelfReport;
   pattern?: Pattern;
@@ -390,6 +397,8 @@ export interface CheckResult {
   verdict: "fix" | "incomplete" | "pass";
   confidence: "measured" | "self-reported";
   summary: { fail: number; warn: number; pass: number; skipped: number; exitCode: 0 | 1 };
+  /** Worth adding, but not withholding a pass (tablet audit; design inputs in a page review). */
+  suggested?: string[];
   /** What the checks didn't judge, and why (reproduction surfaces). */
   scope?: string;
   findings: Finding[];
@@ -1203,23 +1212,36 @@ export const CHECKS: CheckDef[] = [
   {
     id: "spacing-scale",
     title: "Spacing has a scale and a rhythm",
-    measures: "Distinct padding/margin/gap values; share not on a 4px grid.",
+    measures:
+      "Distinct padding/margin/gap values (borders, sizes and sub-pixel values aren't spacing); share off a 4px grid, values on your declared `specs.spacing` exempt; the top 5 offenders.",
     fix: "Use a 4px-based scale with 5–8 steps: tight inside groups, looser between groups, headings closer to their section.",
-    run(a) {
+    run(a, c) {
       const d = a.spacing?.distinct;
       if (!isNum(d)) return null;
-      const off = a.spacing?.off4 ?? 0;
+      const declared = c.specs?.spacing ?? [];
+      const offPairs = (a.spacing?.off ?? []).filter(
+        (p): p is Pair => !!p && isNum(p[0]) && isNum(p[1]) && !declared.includes(p[0]),
+      );
+      const total = a.spacing?.total;
+      // audit/10 lists the offenders; older audits only have the share.
+      const off =
+        a.spacing?.off && isNum(total) && total > 0
+          ? Math.round((offPairs.reduce((n, p) => n + p[1], 0) / total) * 1000)
+          : (a.spacing?.off4 ?? 0);
+      const top = offPairs.length
+        ? `; top off-grid: ${offPairs.map(([v, n]) => `${v}px ×${n}`).join(", ")}`
+        : "";
       if (d > 16 || off > 600)
         return {
           status: "warn",
-          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid`,
+          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid${top}`,
         };
       if (d <= 3 && (a.textChars ?? 0) > 400)
         return {
           status: "warn",
           measured: `only ${d} spacing values: no rhythm between and within groups`,
         };
-      return pass(`${d} spacing values`);
+      return pass(`${d} spacing values, ${fmt(off / 10)}% off the 4px grid${top}`);
     },
   },
   // Templates --------------------------------------------------------------------------------
@@ -1974,8 +1996,8 @@ export const CHECKS: CheckDef[] = [
     id: "media-crop",
     title: "Media cropped to the subject",
     measures:
-      "Images/video letterboxed (object-fit: contain with a different aspect ratio) or filled with a blurred copy / blurred backdrop.",
-    fix: "Crop the asset to its subject and size the pane to its aspect ratio; no blurred bands or backdrop slivers around it.",
+      "Images/video letterboxed (object-fit: contain with a different aspect ratio) or filled with a blurred copy / blurred backdrop. Specimens ([data-kesai-specimen]: a whole part on a mat) are exempt.",
+    fix: "Crop the asset to its subject and size the pane to its aspect ratio; no blurred bands or backdrop slivers around it. If showing it whole is the point (a specimen on a mat), mark it data-kesai-specimen.",
     run(a) {
       const m = a.read?.media;
       if (!m || !isNum(m.bands)) return null;
@@ -2370,6 +2392,8 @@ export function checkDesign(input: CheckInput): CheckResult {
 
   // Coverage: what the agent hasn't shown yet.
   const missing: string[] = [...errors];
+  // Worth doing, but not a reason to withhold a pass.
+  const suggested: string[] = [];
   if (!parsed.length)
     missing.push(
       "No audit: run the audit script on the rendered page (or send `selfReport` if no browser is available).",
@@ -2379,8 +2403,7 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (!widths.some((w) => w >= 1100))
       missing.push("Desktop audit (≥1280px wide, e.g. 1440×900).");
     if (!widths.some((w) => w <= 480)) missing.push("Phone audit (390×844).");
-    if (!widths.some((w) => w > 480 && w < 1100))
-      missing.push("Tablet audit (820×1180) recommended.");
+    if (!widths.some((w) => w > 480 && w < 1100)) suggested.push("Tablet audit (820×1180).");
     const themes = new Set(parsed.map((p) => p.audit.theme));
     if (dials.theme === "both" && themes.size < 2)
       missing.push(
@@ -2399,8 +2422,10 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (unaudited.length)
       missing.push(`Changed screens without an audit: ${unaudited.join(", ")}.`);
   }
+  // Process inputs: required while designing, noted (not blocking) when auditing a page.
+  const process: string[] = [];
   if (!refs.length)
-    missing.push(
+    process.push(
       "References: pass the find_references results you used as `site/screen` (or site teardowns when a pattern has none).",
     );
   if (input.unknownRefs?.length)
@@ -2408,23 +2433,30 @@ export function checkDesign(input: CheckInput): CheckResult {
       `Not find_references results: ${input.unknownRefs.join(", ")}. Pass \`site/screen\` exactly as returned so their measured specs can be compared.`,
     );
   if (!input.specs?.character?.decision)
-    missing.push(
+    process.push(
       "Character: one distinctive decision for this screen in specs.character ({ decision, reason, hero?, accent? }); see the playbook's Character step.",
     );
   if (!input.specs?.shape?.style)
-    missing.push(
+    process.push(
       "Shape: the design's one shape style in specs.shape ({ style: sharp | middle | round, radii?, from, reason }); see the playbook's Shape step.",
     );
   if ((input.specs?.composition ?? []).filter((d) => d?.decision).length < 2)
-    missing.push(
+    process.push(
       "Composition: 2–3 placement decisions with their references in specs.composition ([{ decision, from }]); see the playbook's Composition step.",
     );
   if ((input.decisions ?? []).length < 3)
-    missing.push(
+    process.push(
       "Decisions: your 3 most visible decisions as 'decision → mechanism → what the user gets'.",
     );
 
   const scope = reproductionScope(parsed.map((p) => p.audit));
+  const pageReview = input.review === "page";
+  if (!pageReview) missing.push(...process);
+  else if (process.length)
+    suggested.push(
+      `Design inputs (not needed for a page review): ${process.map((m) => m.split(":")[0]).join(", ")}.`,
+    );
+
   const fail = findings.filter((f) => f.status === "fail").length;
   const warn = findings.filter((f) => f.status === "warn").length;
   const passN = findings.filter((f) => f.status === "pass").length;
@@ -2446,6 +2478,7 @@ export function checkDesign(input: CheckInput): CheckResult {
     verdict,
     confidence: selfReported ? "self-reported" : "measured",
     summary: { fail, warn, pass: passN, skipped, exitCode: fail ? 1 : 0 },
+    ...(suggested.length ? { suggested } : {}),
     ...(scope ? { scope } : {}),
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
@@ -2477,7 +2510,7 @@ export function renderCheckResult(r: CheckResult): string {
   const icon: Record<Status, string> = { fail: "✗", warn: "!", pass: "✓" };
   const head =
     r.verdict === "incomplete"
-      ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass); ${r.missing.length} input${r.missing.length === 1 ? "" : "s"} still missing, see Missing (${r.confidence}; playbook ${r.playbook})`
+      ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass) but missing: ${r.missing.map((m) => m.split(/[:(.]/)[0]?.trim()).join(", ")} (${r.confidence}; playbook ${r.playbook})`
       : `**${r.verdict.toUpperCase()}** — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
   if (r.scope) lines.push(`Scope: ${r.scope}`);
@@ -2493,6 +2526,7 @@ export function renderCheckResult(r: CheckResult): string {
     }
   }
   if (r.missing.length) lines.push("", "Missing:", ...r.missing.map((m) => `- ${m}`));
+  if (r.suggested?.length) lines.push("", "Suggested:", ...r.suggested.map((m) => `- ${m}`));
   return lines.join("\n");
 }
 
