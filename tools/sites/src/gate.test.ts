@@ -520,6 +520,30 @@ describe("teardowns gate", () => {
     ]);
   });
 
+  it("fails a kit whose size does not match the original", () => {
+    const sized = (score: number) =>
+      withKit((p) => {
+        const v = p.verification as Record<string, unknown>;
+        v.visual = {
+          score: 0.9,
+          perState: [],
+          size: {
+            score,
+            perState: [
+              {
+                state: "open",
+                variant: "light",
+                kit: { w: 1296, h: 1107 },
+                original: { w: 1400, h: 1196 },
+              },
+            ],
+          },
+        };
+      });
+    expect(failuresOf(sized(0.96))).toEqual([]);
+    expect(failuresOf(sized(0.92))).toEqual(["verification"]);
+  });
+
   it("refuses a fix claimed without a run on the original", () => {
     const site = withKit((p) => {
       p.verification = { ...run("kit", true), kitHash: KIT_HASH };
