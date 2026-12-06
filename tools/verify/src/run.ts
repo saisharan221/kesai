@@ -132,8 +132,7 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
       const root = phone ? (o.adapter.phonePart ?? o.adapter.part) : o.adapter.part;
       const { shot, box } = await renderPart(page, root, st, dpr);
       const vp = page.viewportSize() ?? viewport;
-      const ow = st.box.w * vp.width;
-      const oh = st.box.h * vp.height;
+      const { w: ow, h: oh } = originalElementSize(st, vp);
       const ratio = (a: number, b: number) => (a && b ? Math.min(a, b) / Math.max(a, b) : 0);
       const size = Math.round(ratio(box.w, ow) * ratio(box.h, oh) * 1000) / 1000;
       const px = (w: number, h: number) => ({ w: Math.round(w), h: Math.round(h) });
@@ -171,6 +170,21 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
 }
 
 /**
+ * The original element's CSS size: the measured box less the capture's `pad` on each side that
+ * wasn't clamped at the viewport edge (capture measures `rect ± pad`, clamped).
+ */
+export function originalElementSize(st: OriginalState, vp: { width: number; height: number }) {
+  const eps = 0.5;
+  const x0 = st.box.x * vp.width;
+  const y0 = st.box.y * vp.height;
+  const x1 = (st.box.x + st.box.w) * vp.width;
+  const y1 = (st.box.y + st.box.h) * vp.height;
+  const w = x1 - x0 - (x0 > eps ? st.pad : 0) - (x1 < vp.width - eps ? st.pad : 0);
+  const h = y1 - y0 - (y0 > eps ? st.pad : 0) - (y1 < vp.height - eps ? st.pad : 0);
+  return { w: Math.max(1, w), h: Math.max(1, h) };
+}
+
+/**
  * The part's render. Normally its element; but a part whose root is a full-screen overlay (a
  * modal's backdrop) would compare the whole viewport with a crop of the dialog, so then the page
  * is cut to the original's measured box instead, the same crop the original got. Either way it
@@ -185,7 +199,10 @@ async function renderPart(
   const bb = await page.locator(root).first().boundingBox();
   const vp = page.viewportSize();
   if (!bb || !vp) throw new Error("the part has no box on screen");
-  const overlay = bb.width * bb.height >= 0.9 * vp.width * vp.height;
+  const full = 0.9 * vp.width * vp.height;
+  // An overlay: the kit's root fills the screen but the original part doesn't (a phone sheet
+  // that fills the screen in both is just the part).
+  const overlay = bb.width * bb.height >= full && st.box.w * st.box.h < 0.9;
   // The size check needs the part's own box: inside an overlay, the first visible descendant
   // that isn't viewport-sized (the dialog), not the backdrop.
   const box = overlay
@@ -198,7 +215,8 @@ async function renderPart(
             while (queue.length) {
               const n = queue.shift() as Element;
               const r = n.getBoundingClientRect();
-              if (r.width > 0 && r.height > 0 && r.width * r.height < area) {
+              // Skip visually hidden bits (1×1 live regions); the dialog is the first real box.
+              if (r.width >= 16 && r.height >= 16 && r.width * r.height < area) {
                 return { w: r.width, h: r.height };
               }
               queue.push(...n.children);
@@ -216,7 +234,7 @@ async function renderPart(
         w: st.box.w * vp.width,
         h: st.box.h * vp.height,
       }
-    : { x: bb.x, y: bb.y, w: bb.width, h: bb.height };
+    : padded(bb, st.pad, vp);
   // The same margin build-sites gives the original crop, in CSS px at this density.
   const m = st.margin / dpr;
   const x = Math.max(0, r.x - m);
@@ -231,6 +249,22 @@ async function renderPart(
     },
   });
   return { shot, box };
+}
+
+/** `bb` grown by `pad` CSS px on each side, clamped to the viewport: the capture's box recipe. */
+function padded(
+  bb: { x: number; y: number; width: number; height: number },
+  pad: number,
+  vp: { width: number; height: number },
+) {
+  const x = Math.max(0, bb.x - pad);
+  const y = Math.max(0, bb.y - pad);
+  return {
+    x,
+    y,
+    w: Math.min(vp.width, bb.x + bb.width + pad) - x,
+    h: Math.min(vp.height, bb.y + bb.height + pad) - y,
+  };
 }
 
 /** axe on the opened part, for a run that renders no states. */

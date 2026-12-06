@@ -39,6 +39,11 @@ export interface OriginalState {
    * (`pad: 0`), else 10. The kit's render gets the same margin.
    */
   margin: number;
+  /**
+   * CSS px the capture added around the element on each side (`pad`, default 4), clamped at the
+   * viewport edge: the box is the element plus this.
+   */
+  pad: number;
   note?: string;
 }
 
@@ -130,6 +135,7 @@ export function loadPart(site: string, part: string, contentDir = CONTENT_DIR): 
           file: shot,
           box,
           margin: (p.pad ?? 4) === 0 ? 0 : 10,
+          pad: p.pad ?? 4,
           ...(s.note ? { note: s.note } : {}),
         });
       }

@@ -72,7 +72,7 @@ A state the kit can't reach scores 0 and is written with `reached: false` and a 
 
 **Alignment.** Before scoring, the render may slide by up to ±5% of each of the original's own dimensions (min 1 px), per axis, so a short part (a toolbar) can't be rescued by a shift of a quarter of its height.
 
-**Size.** Scoring crops the kit to the original's box, so a kit of the wrong size could still look right. The size check is its own number: per state, the kit part's CSS box against the original's (width ratio × height ratio, smaller over larger), in `visual.size` with both boxes. For a full-screen overlay root, the kit's box is its first visible child smaller than the viewport (the dialog). The gate fails a size score under `KIT_SIZE_MIN` (0.95).
+**Size.** Scoring crops the kit to the original's box, so a kit of the wrong size could still look right. The size check is its own number: per state, the kit part's CSS box against the original's (width ratio × height ratio, smaller over larger), in `visual.size` with both boxes. The original's size is its measured box less the capture's `pad` on each side not clamped at the viewport edge, and a kit render is cut with the same pad, so both crops are made the same way. For a full-screen overlay root, the kit's box is its first visible child smaller than the viewport (the dialog). The gate fails a size score under `KIT_SIZE_MIN` (0.95).
 
 `src/visual.test.ts` calibrates the score on Twenty's crops:
 

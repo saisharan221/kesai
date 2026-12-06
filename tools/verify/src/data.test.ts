@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { CONTENT_DIR, fetchContent, loadPart } from "./data.ts";
+import { originalElementSize } from "./run.ts";
 
 describe("part data", () => {
   test("loads from a URL serving the content layout, the same as from the repo", async () => {
@@ -41,5 +42,22 @@ describe("part data", () => {
     } finally {
       server.stop(true);
     }
+  });
+
+  test("the original's element size is its box less the capture pad, except at a clamped edge", () => {
+    const vp = { width: 1440, height: 900 };
+    const base = { state: "default", variant: "light" as const, file: "", margin: 10 };
+    // Excalidraw's help dialog: x 224–1216, y 24–876 at 1440×900, pad 16 → a 960×820 dialog.
+    const dialog = {
+      ...base,
+      pad: 16,
+      box: { x: 224 / 1440, y: 24 / 900, w: 992 / 1440, h: 852 / 900 },
+    };
+    expect(originalElementSize(dialog, vp)).toEqual({ w: 960, h: 820 });
+    // A panel flush to the right and top edges: only the unclamped sides lose the pad.
+    const panel = { ...base, pad: 4, box: { x: 1036 / 1440, y: 0, w: 404 / 1440, h: 1 } };
+    const size = originalElementSize(panel, vp);
+    expect(Math.round(size.w)).toBe(400);
+    expect(size.h).toBe(900);
   });
 });
