@@ -44,6 +44,8 @@ export const TYPES = [
   "kanban",
   "chat",
   "loader",
+  "toolbar",
+  "color-picker",
 ] as const;
 
 export type ComponentType = (typeof TYPES)[number];
@@ -77,6 +79,10 @@ export const TYPE_RULES: ReadonlyArray<readonly [ComponentType, readonly string[
   ["data-table", ["data table", "datatable", "data grid", "datagrid", "table"]],
   ["command-menu", ["command menu", "command palette", "command", "cmdk", "spotlight", "cmd k"]],
   ["otp-input", ["otp", "input otp", "pin input", "one time password"]],
+  [
+    "color-picker",
+    ["color picker", "colour picker", "colorpicker", "color input", "color swatches", "swatches"],
+  ],
   ["file-upload", ["file upload", "file uploader", "dropzone", "file input", "upload", "uploader"]],
   ["dropdown-menu", ["dropdown menu", "dropdown", "context menu", "menubar"]],
   [
@@ -100,6 +106,8 @@ export const TYPE_RULES: ReadonlyArray<readonly [ComponentType, readonly string[
   ["accordion", ["accordion", "collapsible", "disclosure", "faq"]],
   ["textarea", ["textarea", "text area", "prompt input", "ai input"]],
   ["checkbox", ["checkbox", "check box"]],
+  // Before switch, so "toggle group" is a toolbar, not a toggle.
+  ["toolbar", ["toolbar", "tool bar", "toggle group", "button group"]],
   ["switch", ["switch", "toggle"]],
   ["slider", ["slider", "range slider", "range"]],
   ["calendar", ["calendar", "scheduler", "event calendar"]],
