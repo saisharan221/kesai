@@ -11,7 +11,8 @@
 // - Matches resolve against the database catalogue when one is configured (DATABASE_URL), as in
 //   production; only without a database do they fall back to LOCAL_PREVIEWS, a small copy of
 //   live catalogue entries.
-// - Parts with no kit yet get KIT_FIXTURES (placeholder kit and verification, until D and E land).
+// - KIT_FIXTURES fills what a row lacks (kit, verification, placeholder renders, summary), field
+//   by field, until D, E and A's records land.
 import { KIT_FIXTURES } from "./sites.kits.fixture.ts";
 import { LOCAL_PREVIEWS } from "./sites.local-previews.ts";
 import {
@@ -125,10 +126,17 @@ async function load() {
       parts: ((raw?.parts ?? []) as PartRow[])
         .filter((p) => SHOWN.has(p.status))
         .map((p) => {
+          // The fixture fills only what the row lacks: real kits (D), verification (E) and
+          // summaries (A) win field by field as they land.
           const f = KIT_FIXTURES[p.id];
-          if (p.kit || !f) return p;
-          // The row's own summary wins; the fixture's only fills a gap until A writes one.
-          return { ...p, ...f, summary: p.summary ?? f.summary ?? null };
+          if (!f) return p;
+          return {
+            ...p,
+            kit: p.kit ?? f.kit,
+            verification: p.verification ?? f.verification,
+            kitRenders: p.verification ? undefined : f.kitRenders,
+            summary: p.summary ?? f.summary ?? null,
+          };
         })
         .map((p) => {
           const real = renders.get(`${p.siteSlug}/${p.slug}`);

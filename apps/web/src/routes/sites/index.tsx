@@ -23,7 +23,7 @@ interface SitesSearch {
 }
 
 const DESCRIPTION =
-  "Real product UI, part by part: Grafana's time range picker, Plausible's range calendar and more, each next to the closest open-source component you can install, with what the product builds it with.";
+  "Open-source product UI taken apart, part by part: Twenty's command menu, Excalidraw's help dialog and more, each with its source, states and behaviour checks, and a licence-safe kit you can install.";
 
 export const Route = createFileRoute("/sites/")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SitesSearch =>
@@ -87,15 +87,21 @@ function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
   );
 }
 
-/** "Command menu: source traced, 6 states, keyboard checks 7 of 9, 3 graded matches." */
+/**
+ * "Command menu: 1 kit, source traced, 6 states, keyboard checks 7 of 9, 3 graded matches."
+ * Counted over teardowns only (legacy parts are hidden); zero counts are left out.
+ */
 function totalsLine(s: SiteSummary, parts: readonly GalleryPart[]): string {
-  const t = teardownTotals(parts);
+  const shown = parts.filter((p) => !p.legacy);
+  const t = teardownTotals(shown);
+  const kits = shown.filter((p) => p.teardown?.kit).length;
   const lead = t.parts === 1 && s.hero ? s.hero.label : `${t.parts} parts`;
   const facts = [
+    kits ? `${kits} ${kits === 1 ? "kit" : "kits"}` : null,
     t.traced === t.parts ? "source traced" : `source traced for ${t.traced} of ${t.parts}`,
-    `${t.states} ${t.states === 1 ? "state" : "states"}`,
+    t.states ? `${t.states} ${t.states === 1 ? "state" : "states"}` : null,
     t.keyboard ? `keyboard checks ${t.keyboard.pass} of ${t.keyboard.total}` : null,
-    `${t.graded} graded ${t.graded === 1 ? "match" : "matches"}`,
+    t.graded ? `${t.graded} graded ${t.graded === 1 ? "match" : "matches"}` : null,
   ].filter(Boolean);
   return `${lead}: ${facts.join(", ")}.`;
 }

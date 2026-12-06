@@ -20,7 +20,7 @@ import {
   type TeardownSite,
 } from "../../lib/teardown.ts";
 import { CAPTURE_SCALE, MAX_REAL_SCALE } from "./Crop.tsx";
-import { Diff, Row, SameScale } from "./Inspector.tsx";
+import { behaviourLine, Diff, Row, SameScale } from "./Inspector.tsx";
 import { PassMark } from "./Teardown.tsx";
 import { useRovingRow } from "./useRovingRow.ts";
 
@@ -69,12 +69,18 @@ function More({
   );
 }
 
-/** "Clean-room rebuild, MIT" / "Extracted from Excalidraw (MIT)". */
+/**
+ * What the kit is, said so the two kinds can't be confused: the product's own code, or new code
+ * written from a spec by someone who never saw it.
+ */
 function kindLine(kit: PartKit, siteName: string, site: TeardownSite | null) {
   if (kit.kind === "extracted") {
-    return `Extracted from ${siteName} (${licenceShort(site?.licence ?? kit.licence)})`;
+    const v = site?.version.tag ? ` ${site.version.tag}` : "";
+    return `Extracted: ${siteName}'s own code${v}, made standalone (${licenceShort(kit.licence)})`;
   }
-  return `${kit.cleanRoom ? "Clean-room rebuild" : "Rebuild"}, ${licenceShort(kit.licence)}`;
+  return kit.cleanRoom
+    ? `Clean-room rebuild: written from a spec, no ${siteName} code (${licenceShort(kit.licence)})`
+    : `Rebuild (${licenceShort(kit.licence)})`;
 }
 
 /** What the kit's licence means for the reader's own app, in one line. */
@@ -134,6 +140,10 @@ export function GetIt({
               {basisName}
             </Link>
           </Row>
+        )}
+        {kit.fixes.length === 0 && kit.kind === "extracted" && t.a11y && (
+          // The original's code, so the original's behaviour, gaps included.
+          <Row label="Behaviour">Same as the original: {behaviourLine(t.a11y)}</Row>
         )}
         {kit.fixes.length > 0 && (
           <Row label="Fixes">

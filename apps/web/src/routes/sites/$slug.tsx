@@ -250,7 +250,11 @@ function SitePageView() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
 
-  const parts = page?.parts ?? [];
+  const all = page?.parts ?? [];
+  // On a site with teardowns, legacy parts stay out of the tabs (a direct ?part= link still
+  // opens one, and then it's listed so the tab row shows what's on screen).
+  const linked = all.find((p) => p.key === search.part);
+  const parts = all.some((p) => !p.legacy) ? all.filter((p) => !p.legacy || p === linked) : all;
   const hero = parts.find((p) => `${slug}/${p.key}` === page?.site.hero);
   // Something is always selected, so the answer is on screen before any click.
   const selected = parts.find((p) => p.key === search.part) ?? hero ?? parts[0] ?? null;
@@ -338,8 +342,10 @@ function SitePageView() {
               <GetIt key={selected.key} siteName={s.name} site={s.teardown} part={selected} />
             </Section>
           ) : (
-            // A legacy capture makes no match claim at all: that's where a false "no match" lived.
-            !selected.legacy && (
+            // No unreviewed claims: a legacy capture makes none, and a teardown shows this only
+            // with a match or a reviewed no-match (an empty search isn't "no match").
+            !selected.legacy &&
+            (selected.matches.length > 0 || selected.teardown?.noMatch) && (
               <Section id="match" title={matchHeading(selected)}>
                 <MatchSection key={selected.key} siteName={s.name} part={selected} />
               </Section>
