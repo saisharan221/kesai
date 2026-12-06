@@ -7,7 +7,7 @@
 import { copyVerdict } from "@cc/core/sites";
 import { button, chip, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import type { PartView } from "../../lib/sites.server.ts";
 import { copyText } from "../../lib/store.ts";
 import {
@@ -20,7 +20,7 @@ import {
   stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
-import { CAPTURE_SCALE, MAT, MAT_PX, MAX_REAL_SCALE, matStyle } from "./Crop.tsx";
+import { CAPTURE_SCALE, MAT, MAT_PX, MAX_REAL_SCALE, matStyle, SPECIMEN } from "./Crop.tsx";
 import { behaviourLine, Diff, Row, Rows, SameScale } from "./Inspector.tsx";
 import { PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
@@ -215,43 +215,40 @@ function pct(score: number): string {
 }
 
 /**
- * The pair's images are capped at this height side by side (≈520px panes with their 24px
- * padding), so a tall part isn't shown full height a second time after "See it".
+ * Side by side, both images sit at 100% scale, top-aligned, in the same window this tall
+ * (≈520px panes with their 24px padding), so the same rows line up; "Show full height"
+ * lifts the window on both at once.
  */
-const PAIR_IMAGE_MAX_H = 472;
+const PAIR_WINDOW_H = 472;
 
 /**
  * One side of the proof pair: a label, then the image on the stage colour. Stacked on phones,
- * each image fills the column; side by side, both shrink by the same `fit` to the height cap.
+ * each image scales to the column; side by side, both are at real size in a shared window.
  */
 function ProofPane({
   label,
   note,
-  aside,
   image,
   alt,
   scale,
-  fit,
+  clip,
   children,
 }: {
   label: string;
   /** Said beside the label, muted (a placeholder image says so here). */
   note?: string;
-  /** Right of the label, muted ("Scaled to fit"). */
-  aside?: string;
   image: StateImage | null;
   alt: string;
   /** Real-size scale shared by both panes, so they compare at the same scale. */
   scale: number;
-  /** Shared shrink factor (≤ 1) applied side by side, so both stay at one scale. */
-  fit: number;
+  /** Side by side, clip both to the shared window (top-aligned) instead of full height. */
+  clip: boolean;
   children?: ReactNode;
 }) {
   const real = image ? (image.width / CAPTURE_SCALE) * scale : 0;
   const width = {
     "--real": `${Math.round(real) + MAT_PX}px`,
-    "--fit": `${Math.round(real * fit) + MAT_PX}px`,
-    ...matStyle(image?.tone),
+    "--window": `${PAIR_WINDOW_H}px`,
   } as CSSProperties;
   return (
     <figure className="flex min-w-0 flex-col gap-3">
@@ -260,22 +257,27 @@ function ProofPane({
           {label}
           {note && <span className="text-fg-muted">, {note}</span>}
         </span>
-        {aside && <span className="hidden shrink-0 text-fg-muted md:inline">{aside}</span>}
       </figcaption>
-      <div className="flex min-h-80 flex-1 items-start justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile">
-        {image ? (
-          <img
-            key={image.image}
-            src={image.image}
-            alt={alt}
-            width={image.width}
-            height={image.height}
-            decoding="async"
-            className={`h-auto w-[min(100%,var(--real))] min-w-0 rounded-item shadow-tile md:w-[min(100%,var(--fit))] ${MAT}`}
-            style={width}
-          />
-        ) : null}
-        {children}
+      <div className="flex min-h-80 flex-1 justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile">
+        <div
+          className={`flex min-w-0 flex-1 items-start justify-center overflow-hidden ${clip ? "md:max-h-(--window)" : ""}`}
+          style={width}
+        >
+          {image ? (
+            <img
+              key={image.image}
+              src={image.image}
+              alt={alt}
+              width={image.width}
+              height={image.height}
+              decoding="async"
+              {...SPECIMEN}
+              className={`h-auto w-[min(100%,var(--real))] min-w-0 rounded-item shadow-tile ${MAT}`}
+              style={matStyle(image.tone)}
+            />
+          ) : null}
+          {children}
+        </div>
       </div>
     </figure>
   );
@@ -298,6 +300,7 @@ export function CheckIt({
   const t = part.teardown;
   const v = t?.verification;
   const pageTheme = useDocumentTheme();
+  const [fullHeight, setFullHeight] = useState(false);
   // Scores per state and variant (light, dark, phone); one chip per state.
   const scored = (v?.visual?.perState ?? []).filter((s) =>
     t?.states.some((x) => x.state === s.state),
@@ -336,9 +339,11 @@ export function CheckIt({
   const scale =
     originalImage && originalImage.height > originalImage.width * 1.3 ? 1 : MAX_REAL_SCALE;
   const stateName = pick ? stateLabel(pick.state).toLowerCase() : "";
-  // Side by side, shrink both by one factor so the taller image fits the cap.
-  const realH = originalImage ? (originalImage.height / CAPTURE_SCALE) * scale : 0;
-  const fit = realH > PAIR_IMAGE_MAX_H ? PAIR_IMAGE_MAX_H / realH : 1;
+  // Side by side, both at real size; a part taller than the window is clipped until expanded.
+  const realH = (img: StateImage | null) =>
+    img ? (img.height / CAPTURE_SCALE) * scale + MAT_PX : 0;
+  const tall = Math.max(realH(originalImage), realH(render)) > PAIR_WINDOW_H;
+  const clip = tall && !fullHeight;
 
   return (
     <div className="flex flex-col gap-8">
@@ -350,8 +355,7 @@ export function CheckIt({
               image={originalImage}
               alt={`${siteName} ${part.label}, ${stateName}`}
               scale={scale}
-              fit={fit}
-              aside={fit < 1 ? "Scaled to fit" : undefined}
+              clip={clip}
             />
             <ProofPane
               label="Kit"
@@ -363,7 +367,7 @@ export function CheckIt({
               image={render}
               alt={`The kit's ${part.label.toLowerCase()}, ${stateName}`}
               scale={scale}
-              fit={fit}
+              clip={clip}
             >
               {!render && (
                 <p className="max-w-xs self-center text-center text-ui text-fg-muted">
@@ -372,6 +376,19 @@ export function CheckIt({
               )}
             </ProofPane>
           </div>
+          {tall && (
+            <div className="hidden md:block">
+              <button
+                type="button"
+                aria-expanded={fullHeight}
+                onClick={() => setFullHeight((x) => !x)}
+                className={button("ghost", "sm", "text-fg")}
+              >
+                <Icon name="chevronDown" size={14} className={fullHeight ? "rotate-180" : ""} />
+                {fullHeight ? "Show less" : "Show full height"}
+              </button>
+            </div>
+          )}
           <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
             <div
               ref={ref}

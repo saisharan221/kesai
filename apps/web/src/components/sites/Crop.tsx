@@ -23,6 +23,13 @@ export const MAX_REAL_SCALE = 1.25;
 export const MAT = "box-border bg-surface p-3";
 /** The mat's two sides, added to a real-size width so the part itself stays at real size. */
 export const MAT_PX = 24;
+/**
+ * A fitted part is never shown below this share of its real size: a tall part (a docked panel)
+ * fitted whole would be unreadable, so it stays at this scale, top-anchored, clipped by the mat.
+ */
+export const MIN_FIT_SCALE = 0.45;
+/** Marks a matted part shown as a specimen (whole or top-clipped on purpose), for the audit. */
+export const SPECIMEN = { "data-kesai-specimen": "" } as const;
 export function matStyle(tone: string | null | undefined): CSSProperties {
   return tone ? { backgroundColor: tone } : {};
 }
@@ -52,6 +59,13 @@ export function CropStage({
   // A tall part (a docked side panel) fitted whole is an unreadable sliver: fill the width
   // instead, show its top and fade the cut-off bottom into the stage. Not when asked to fit.
   const tall = !fit && crop.height > crop.width * 1.3;
+  // Fitted: the whole part when that keeps it at ≥ MIN_FIT_SCALE of real size; otherwise that
+  // scale, top-anchored, its bottom clipped at the stage's padding (container units = the box
+  // inside the padding). Only a portrait part gets the floor: a wide one (a dialog) fitted whole
+  // keeps its text a readable size, a narrow one (a docked panel) becomes a sliver.
+  const realW = crop.width / CAPTURE_SCALE;
+  const floor = crop.height > crop.width ? Math.round(realW * MIN_FIT_SCALE) + MAT_PX : 0;
+  const fitWidth = `min(100cqw, ${maxWidth}px, max(calc((100cqh - ${MAT_PX}px) * ${(crop.width / crop.height).toFixed(4)} + ${MAT_PX}px), ${floor}px))`;
   const img = (src: string, cls: string, tone?: string | null) => (
     <img
       src={src}
@@ -60,17 +74,29 @@ export function CropStage({
       height={crop.height}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
+      {...(fit ? SPECIMEN : {})}
       className={cn(
         tall
           ? "h-auto w-full min-w-0 rounded-[10px]"
-          : `max-h-full w-auto min-w-0 rounded-[10px] object-contain ${WINDOW_SHADOW}`,
+          : fit
+            ? `h-auto max-w-none shrink-0 rounded-[10px] ${WINDOW_SHADOW}`
+            : `max-h-full w-auto min-w-0 rounded-[10px] object-contain ${WINDOW_SHADOW}`,
         cls,
       )}
-      style={{ maxWidth: `min(100%, ${maxWidth}px)`, ...(fit ? matStyle(tone) : {}) }}
+      style={
+        fit ? { width: fitWidth, ...matStyle(tone) } : { maxWidth: `min(100%, ${maxWidth}px)` }
+      }
     />
   );
   const frame = (children: ReactNode) =>
-    tall ? (
+    fit ? (
+      <div
+        className="flex size-full min-h-0 min-w-0 items-center-safe justify-center overflow-hidden"
+        style={{ containerType: "size" }}
+      >
+        {children}
+      </div>
+    ) : tall ? (
       <div
         className="flex w-full max-w-full justify-center self-start"
         style={{ maskImage: "linear-gradient(to bottom, #000 70%, transparent)" }}
