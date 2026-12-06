@@ -4,6 +4,7 @@ import { describe, expect, it } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { kitHashFromDir } from "@cc/core/kit-hash";
 import { parseSite, type Site } from "./content.ts";
 import {
   classifyLicenceFile,
@@ -160,6 +161,25 @@ describe("kit and verification records", () => {
     );
     const once = attachRecords(site(), dirs({ sort: KIT }));
     expect(() => attachRecords(once, dirs({ sort: KIT }))).toThrow(/also has one inline/);
+  });
+
+  it("recomputes the kit hash from the item files and refuses a stale declared one", () => {
+    const items = fs.mkdtempSync(path.join(os.tmpdir(), "items-"));
+    fs.mkdirSync(path.join(items, "twenty", "sort"), { recursive: true });
+    fs.writeFileSync(path.join(items, "twenty", "sort", "sort.tsx"), "export const Sort = 1;\n");
+    const hash = kitHashFromDir(KIT.files, path.join(items, "twenty", "sort"));
+    const fresh = dirs({ sort: { ...KIT, hash, registryPath: "r/twenty/sort.json" } });
+    const kit = parts(attachRecords(site(), { ...fresh, items }))[0]?.kit;
+    expect(kit?.hash).toBe(hash ?? "-");
+    expect(kit?.registryPath).toBe("r/twenty/sort.json");
+    const stale = dirs({ sort: { ...KIT, hash: `kh1:sha256:${"0".repeat(64)}` } });
+    expect(() => attachRecords(site(), { ...stale, items })).toThrow(/is not the kit files'/);
+    expect(parts(attachRecords(site(), { ...dirs({ sort: KIT }), items }))[0]?.kit?.hash).toBe(
+      hash ?? "-",
+    );
+    expect(() =>
+      attachRecords(site(), { ...dirs({ sort: { ...KIT, registryPath: "/r/x.json" } }), items }),
+    ).toThrow(/invalid/);
   });
 });
 

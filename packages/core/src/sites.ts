@@ -1139,6 +1139,14 @@ export const partKitSchema = z
       .optional(),
     /** The shadcn registry item JSON. */
     registryUrl,
+    /**
+     * The item's path on any registry host, `r/<site>/<part>.json`: compose it with another
+     * origin (a mirror, a local registry) instead of parsing `registryUrl`.
+     */
+    registryPath: z
+      .string()
+      .regex(/^r\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.json$/, "Use r/<site>/<part>.json")
+      .optional(),
     /** e.g. `npx shadcn@latest add https://kits.kesai.dev/twenty/command-menu.json` */
     installCmd: z.string().trim().min(8).max(300),
     /** Files the item installs, relative to the consuming project. */

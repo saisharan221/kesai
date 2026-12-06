@@ -101,7 +101,7 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
   const kits = readRecords(dirs.kits ?? KITS_DIR, site.slug);
   const results = readRecords(dirs.verify ?? VERIFY_DIR, site.slug);
   const evidence = readRecords(path.join(dirs.content ?? CONTENT_DIR, site.slug, "evidence"), "");
-  const inlineKits = site.screens.some((sc) => sc.parts.some((p) => p.kit && !p.kit.hash));
+  const inlineKits = site.screens.some((sc) => sc.parts.some((p) => p.kit));
   if (!kits.size && !results.size && !evidence.size && !inlineKits) return site;
   const bySlug = new Map<string, number>();
   for (const screen of site.screens) {
@@ -179,9 +179,15 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
             next.a11y = { ...part.a11y, screenReader: found.screenReader };
           }
         }
-        if (next.kit && !next.kit.hash) {
+        if (next.kit) {
+          // Recompute from the shipped files: a declared hash that differs is a stale record.
           const itemDir = path.join(dirs.items ?? KIT_ITEMS_DIR, site.slug, part.slug);
           const hash = kitHashFromDir(next.kit.files, itemDir);
+          if (hash && next.kit.hash && next.kit.hash !== hash) {
+            throw new Error(
+              `${where("kit", part.slug)}: hash ${next.kit.hash} is not the kit files' ${hash}; rebuild the kits`,
+            );
+          }
           if (hash) next.kit = { ...next.kit, hash };
         }
         return next;
