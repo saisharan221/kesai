@@ -17,6 +17,8 @@ fi
 kits=()
 for d in "$kits_dir"/items/*/*/; do d=${d%/}; kits+=("${d#"$kits_dir/items/"}"); done
 "$kits_dir/proof/create-demo.sh" "$dir" "$origin" "${kits[@]}"
+# Every installed file still carries its notice and credit (shadcn drops a leading comment).
+(cd "$kits_dir" && bun proof/check-notices.ts "$dir")
 
 cd "$dir"
 cp "$kits_dir/proof/app/App.tsx" src/App.tsx

@@ -34,8 +34,8 @@ function kit(overrides: Record<string, unknown> = {}, files?: Record<string, str
   const contents = new Map(
     Object.entries(
       files ?? {
-        "acme-menu.tsx": `${header}import { Command } from "@/components/ui/command";\nimport { items } from "./acme-menu-data";\nimport { useState } from "react";\n`,
-        "acme-menu-data.ts": `${header}export const items = [];\n`,
+        "acme-menu.tsx": `import { Command } from "@/components/ui/command";\n${header}import { items } from "./acme-menu-data";\nimport { useState } from "react";\n`,
+        "acme-menu-data.ts": `export const items = [];\n${header}`,
       },
     ),
   );
@@ -70,7 +70,7 @@ describe("lint", () => {
         {},
         {
           "acme-menu.tsx": `import { motion } from "motion/react";\nimport { x } from "./nope";\n`,
-          "acme-menu-data.ts": `${header}`,
+          "acme-menu-data.ts": `export const items = [];\n${header}`,
         },
       ),
     );
@@ -81,10 +81,19 @@ describe("lint", () => {
   });
   test("from inside a string or template is not an import", () => {
     const files = {
-      "acme-menu.tsx": `${header}import { items } from "./acme-menu-data";\nconst s = \`from "\${x}"\`;\n`,
-      "acme-menu-data.ts": header,
+      "acme-menu.tsx": `import { items } from "./acme-menu-data";\n${header}const s = \`from "\${x}"\`;\n`,
+      "acme-menu-data.ts": `export const items = [];\n${header}`,
     };
     expect(lintKit(kit({}, files))).toEqual([]);
+  });
+  test("a component file must not open with a comment (shadcn drops it); a registry:file may", () => {
+    const files = {
+      "acme-menu.tsx": `${header}import { items } from "./acme-menu-data";\n`,
+      "acme-menu-data.ts": `"use client";\n${header}export const items = [];\n`,
+    };
+    const problems = lintKit(kit({}, files));
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("acme-menu.tsx: starts with a comment");
   });
   test("extracted files keep the copyright notice", () => {
     const k = kit({ kind: "extracted", cleanRoom: undefined, basis: undefined });
@@ -138,8 +147,8 @@ describe("outputs", () => {
     const k = kit(
       { files, devDependencies: ["@playwright/test"] },
       {
-        "acme-menu.tsx": `${header}import { items } from "./acme-menu-data";\n`,
-        "acme-menu-data.ts": header,
+        "acme-menu.tsx": `import { items } from "./acme-menu-data";\n${header}`,
+        "acme-menu-data.ts": `export const items = [];\n${header}`,
         "menu.kesai.spec.ts": `${header}import { test } from "@playwright/test";\n`,
       },
     );
