@@ -33,6 +33,8 @@ export const ORIGINALS: Record<string, { url: string; adapter: Adapter }> = {
       highlighted: "button[data-highlighted]",
       expand: '[data-kesai-el="StyledSection"] button[aria-expanded="false"]',
       ready: "text=Lumen Harbor Bank",
+      // The side panel stays mounted when closed.
+      mountedWhenClosed: true,
       // Phones have no ⌘K: the top bar's Command Menu button opens it full screen.
       phoneTrigger: 'button:has-text("Command Menu"), [aria-label="Command Menu"]',
       phonePart:

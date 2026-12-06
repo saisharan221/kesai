@@ -36,31 +36,35 @@ describe("behaviour suite on the fixture", () => {
     expect(failed.every((c) => (c.note ?? "").length > 10)).toBe(true);
   }, 120_000);
 
-  test("a dialog without a search field: focus moves in, stays in, and comes back", async () => {
+  test("a dialog without a search field: every dialog check, and each broken flag fails its own", async () => {
     const dialog = { ...part, checks: suiteFor(DIALOG_CHECKS), states: [] };
-    const ok = await run(dialog, {
-      url: DIALOG,
-      adapter: KIT_ADAPTER,
-      against: "kit",
-      visual: false,
-    });
-    expect(ok.behaviour.checks.filter((c) => !c.pass)).toEqual([]);
-    const broken = await run(dialog, {
-      url: `${DIALOG}?broken`,
-      adapter: KIT_ADAPTER,
-      against: "kit",
-      visual: false,
-    });
-    expect(broken.behaviour.checks.filter((c) => !c.pass).map((c) => c.id)).toEqual([
-      "focus-trapped",
-    ]);
-  }, 120_000);
+    const failed = async (flags: string) => {
+      const r = await run(dialog, {
+        url: flags ? `${DIALOG}?broken=${flags}` : DIALOG,
+        adapter: KIT_ADAPTER,
+        against: "kit",
+        visual: false,
+      });
+      return r.behaviour.checks.filter((c) => !c.pass).map((c) => c.id);
+    };
+    expect(await failed("")).toEqual([]);
+    // Open on load: the suite closes it first, so nothing fails.
+    expect(await failed("open")).toEqual([]);
+    expect(await failed("trap")).toEqual(["focus-trapped", "shift-tab-wraps"]);
+    expect(await failed("first,name")).toEqual(["open-focuses-first", "dialog-named"]);
+  }, 240_000);
 });
 
+// Excalidraw's help-dialog sentences, as A recorded them (ids derived, not stored).
 const DIALOG_CHECKS = [
-  { check: "? opens the dialog and moves focus into the dialog", pass: true },
-  { check: "Focus is trapped while the dialog is open", pass: true },
+  { check: '"?" on the canvas opens the dialog', pass: true },
+  { check: "Opening moves focus into the dialog", pass: true },
+  { check: "Opening moves focus to the dialog's first control", pass: true },
+  { check: 'The dialog has an accessible name ("Help")', pass: true },
+  { check: "Tab and Shift+Tab keep focus inside the dialog, wrapping at each end", pass: true },
+  { check: "Shift+Tab from the first control wraps to the last", pass: true },
+  { check: "Page Down scrolls the shortcut list while a link has focus", pass: true },
   { check: "Escape closes the dialog", pass: true },
-  { check: "Escape returns focus to the Help button", pass: true },
-  { check: "Every Tab stop shows a visible focus indicator", pass: true },
+  { check: "Escape returns focus to the Help button that opened it", pass: true },
+  { check: "Every control shows a visible focus indicator", pass: true },
 ];

@@ -14,7 +14,7 @@ node tools/verify/src/cli.ts twenty/command-menu --url http://localhost:5173/com
 
 Node needs version 23.6 or later, because the CLI is TypeScript run directly.
 
-The page must load with the part closed (D's demo app: add `&closed`). If the part is already open, every check fails, saying so.
+If the page loads with the part already open, the suite closes it first: Escape, then the trigger. It fails only if neither works.
 
 ## Hooks the kit emits
 
@@ -59,7 +59,7 @@ KESAI_URL=http://localhost:5173/command-menu npx playwright test command-menu.ke
 
 ## Visual score
 
-Each state is put in place with the capture's own recipe. Its render (the `[data-kesai-part]` element) is then compared with the original's crop (the screenshot cut to the measured box).
+Each state is put in place with the capture's own recipe. If the part's root is a full-screen overlay (a modal backdrop), the page is cut to the original's measured box instead of using the element. Its render (the `[data-kesai-part]` element) is then compared with the original's crop (the screenshot cut to the measured box).
 
 **Normalising.** Both images are scaled to 128 px wide and blurred with σ = 1 px. The shorter one is padded with its own edge colour.
 
@@ -137,6 +137,8 @@ The JSON goes to `./kesai-verify/<site>/<part>.json` (change it with `--out`, or
 Scores in the JSON are 0–1. The printed result shows them out of 100.
 
 ## Results for the site
+
+`KESAI_CONTENT_DIR` points the tool at another checkout's `tools/sites/content`, for a part whose capture isn't on this branch yet.
 
 ```sh
 bun run src/original.ts twenty/command-menu            # live original (needs Twenty on :3020); --recorded to use site.json
