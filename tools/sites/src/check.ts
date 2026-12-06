@@ -1,6 +1,7 @@
 /**
  * Validate every site in `content/`: schema, screenshots present, boxes measured, approved parts
- * with matches, sourced claims, and the canonical JSON format. CI runs the same checks as tests.
+ * with matches, sourced claims, measured background vs screenshot pixels, and the canonical JSON
+ * format. CI runs the same checks as tests.
  * On source-traced sites (repo/licence/version, or self-hosted) every approved part must also
  * pass the quality gate (src/gate.ts, CHECKLIST.md); other sites only report how many would.
  *
@@ -9,7 +10,8 @@
  */
 import fs from "node:fs";
 import { siteThemes } from "./build.ts";
-import { checkSite, formatSite, listSiteSlugs, loadSite, siteFile } from "./content.ts";
+import { checkSite, formatSite, imageFile, listSiteSlugs, loadSite, siteFile } from "./content.ts";
+import { crossCheckBackground } from "./crosscheck.ts";
 import { gateEnforced, gateSite } from "./gate.ts";
 import { hasFlag } from "./paths.ts";
 
@@ -29,6 +31,20 @@ for (const slug of listSiteSlugs()) {
   for (const p of checkSite(site)) {
     problems++;
     console.error(`${p.site}: ${p.message}`);
+  }
+  // Measured colours must match the pixels: specs are read on the light run, so compare them with
+  // the light screenshot (catches a white background recorded for a page that renders dark).
+  for (const screen of site.screens) {
+    const measured = screen.specs?.palette?.background;
+    const image = imageFile(slug, screen.slug, "light");
+    if (!measured || screen.specs?.method.palette === "manual" || !fs.existsSync(image)) continue;
+    const result = await crossCheckBackground({ measured, image, variant: "light" });
+    if (!result.pass) {
+      problems++;
+      console.error(
+        `${slug}: ${screen.slug}: specs.palette.background ${result.measured} but the screenshot is ${result.observed} (${result.note})`,
+      );
+    }
   }
   const approved = gateSite(site, await siteThemes(site)).filter(
     (r) => r.part.status === "approved",
