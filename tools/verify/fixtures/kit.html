@@ -3,6 +3,10 @@
   Test fixture: a minimal command menu that emits the Kesai kit hooks (data-kesai-*). Not a kit.
   ?broken reproduces the two failures recorded on Twenty's original: the highlight is visual only
   (no aria-activedescendant) and Escape drops focus to the body.
+  ?bad=<flags> breaks one more thing each, for checks that must not pass on a broken kit:
+    ring   no outline on focus; rows carry a resting card shadow instead
+    tab    Tab from the search field skips the Close button
+    enter  Enter only closes the menu: no kesai:run, nothing outside changes
 -->
 <html lang="en">
 <head>
@@ -38,6 +42,13 @@
 </div>
 <script>
   const broken = new URLSearchParams(location.search).has("broken");
+  const bad = new Set((new URLSearchParams(location.search).get("bad") ?? "").split(",").filter(Boolean));
+  if (bad.has("ring")) {
+    document.head.insertAdjacentHTML(
+      "beforeend",
+      "<style>button:focus-visible, #list > div:focus-visible { outline: none; } #list > div:not(.head) { box-shadow: 0 1px 2px rgba(0,0,0,.2); }</style>",
+    );
+  }
   const ROWS = ["Create Company", "Export View", "See deleted Companies", "Import Companies", "Hide Deleted", "Go to People", "Go to Opportunities", "Go to Tasks", "Go to Notes", "Go to Settings"];
   const MORE = ["Go to Workflows", "Go to Dashboards", "Go to Calendar", "Go to Inbox"];
   const part = document.querySelector("[data-kesai-part]");
@@ -101,7 +112,11 @@
     if (document.activeElement !== input) return;
     if (e.key === "ArrowDown") { e.preventDefault(); hl = Math.min(hl + 1, rows.length - 1); paint(); }
     if (e.key === "ArrowUp") { e.preventDefault(); hl = Math.max(hl - 1, 0); paint(); }
-    if (e.key === "Enter" && rows[hl]) { e.preventDefault(); runItem(rows[hl].textContent); }
+    if (e.key === "Enter" && rows[hl]) {
+      e.preventDefault();
+      if (bad.has("enter")) close(); else runItem(rows[hl].textContent);
+    }
+    if (e.key === "Tab" && !e.shiftKey && bad.has("tab")) { e.preventDefault(); rows[0]?.focus(); }
   });
   input.addEventListener("input", () => { hl = 0; render(); });
 </script>
