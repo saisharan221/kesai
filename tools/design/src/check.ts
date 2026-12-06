@@ -13,7 +13,7 @@ import {
   renderCheckResult,
 } from "../../../apps/mcp/src/design/checks.ts";
 import { SPACING_SCALE_PX, TYPE_SCALE_PX } from "../../../packages/ui/src/tokens.ts";
-import { capture, type Theme, type ViewportName } from "./render.ts";
+import { capture, SWEEP, type Theme, type ViewportName } from "./render.ts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -34,6 +34,9 @@ const { values, positionals } = parseArgs({
     "full-page": { type: "boolean", default: false },
     /** Audit an existing page: the design-process inputs don't withhold a pass. */
     page: { type: "boolean", default: false },
+    /** The quality matrix: 1440/1024/768/390 × light/dark, the screenshot probe, reduced motion. */
+    matrix: { type: "boolean", default: false },
+    probe: { type: "boolean", default: false },
     /** Read the declared type and spacing scales from @cc/ui's tokens (Kesai's own pages). */
     "ui-tokens": { type: "boolean", default: false },
   },
@@ -55,12 +58,14 @@ if (!target) {
   process.exit(2);
 }
 const caps = await capture(target, {
-  viewports: values.viewports?.split(",") as ViewportName[],
-  themes: values.themes?.split(",") as Theme[],
+  viewports: values.matrix ? SWEEP : (values.viewports?.split(",") as ViewportName[]),
+  themes: values.matrix ? ["light", "dark"] : (values.themes?.split(",") as Theme[]),
   screenshotDir: values.shots,
   name: "check",
   themeKey: values["theme-key"],
   fullPage: values["full-page"],
+  probe: values.matrix || values.probe,
+  reducedMotion: values.matrix,
 });
 const input: CheckInput = {
   audits: caps.map((c) => c.audit),
@@ -74,7 +79,7 @@ const input: CheckInput = {
   states: values.state,
   references: values.ref,
   decisions: values.decision,
-  dials: values.themes?.includes("dark") ? { theme: "both" } : undefined,
+  dials: values.matrix || values.themes?.includes("dark") ? { theme: "both" } : undefined,
 };
 const result = checkDesign(input);
 console.log(values.json ? JSON.stringify(result, null, 2) : renderCheckResult(result));

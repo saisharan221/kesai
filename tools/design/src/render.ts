@@ -4,12 +4,15 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { AUDIT_SCRIPT } from "../../../apps/mcp/src/design/audit.ts";
+import { runProbe } from "./probe.ts";
 
 export const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   tablet: { width: 820, height: 1180 },
   phone: { width: 390, height: 844 },
 } as const;
+/** The breakpoint sweep: wide desktop, laptop, tablet portrait, phone. */
+export const SWEEP: ViewportName[] = ["1440x900", "1024x768", "768x1024", "390x844"];
 /** A preset name, or any `<width>x<height>` (e.g. `768x1024`). */
 export type ViewportName = keyof typeof VIEWPORTS | `${number}x${number}`;
 
@@ -24,6 +27,8 @@ export type Theme = "light" | "dark";
 export interface Capture {
   viewport: ViewportName;
   theme: Theme;
+  /** Rendered with prefers-reduced-motion: reduce. */
+  reducedMotion?: boolean;
   audit: string;
   /** Console errors and uncaught exceptions seen while loading this viewport. */
   console: string[];
@@ -46,6 +51,10 @@ export async function capture(
     themeKey?: string;
     /** Full-page screenshots (default: the viewport only). */
     fullPage?: boolean;
+    /** Run the screenshot probe (states, Tab order, focal point, blowout) on each capture. */
+    probe?: boolean;
+    /** Add one capture at the first viewport and theme with prefers-reduced-motion: reduce. */
+    reducedMotion?: boolean;
   } = {},
 ): Promise<Capture[]> {
   const viewports = opts.viewports ?? ["desktop", "tablet", "phone"];
@@ -53,39 +62,47 @@ export async function capture(
   const browser = await chromium.launch();
   const out: Capture[] = [];
   try {
-    for (const viewport of viewports) {
-      for (const theme of themes) {
-        const page = await browser.newPage({
-          viewport: viewportSize(viewport),
-          colorScheme: theme,
-        });
-        if (opts.themeKey)
-          await page.addInitScript(
-            ([key, value]) => {
-              try {
-                localStorage.setItem(key, value);
-              } catch {}
-            },
-            [opts.themeKey, theme] as const,
-          );
-        const errors: string[] = [];
-        page.on("console", (m) => {
-          if (m.type() === "error") errors.push(m.text());
-        });
-        page.on("pageerror", (e) => errors.push(String(e)));
-        await page.goto(toUrl(target), { waitUntil: "networkidle" });
-        const audit = (await page.evaluate(AUDIT_SCRIPT)) as string;
-        let screenshot: string | undefined;
-        if (opts.screenshotDir) {
-          screenshot = resolve(
-            opts.screenshotDir,
-            `${opts.name ?? "page"}.${viewport}.${theme}.png`,
-          );
-          await page.screenshot({ path: screenshot, fullPage: opts.fullPage ?? false });
-        }
-        out.push({ viewport, theme, audit, console: errors, screenshot });
-        await page.close();
+    const runs: { viewport: ViewportName; theme: Theme; reducedMotion: boolean }[] = [];
+    for (const viewport of viewports)
+      for (const theme of themes) runs.push({ viewport, theme, reducedMotion: false });
+    const first = runs[0];
+    if (opts.reducedMotion && first) runs.push({ ...first, reducedMotion: true });
+    for (const { viewport, theme, reducedMotion } of runs) {
+      const page = await browser.newPage({
+        viewport: viewportSize(viewport),
+        colorScheme: theme,
+        reducedMotion: reducedMotion ? "reduce" : "no-preference",
+      });
+      if (opts.themeKey)
+        await page.addInitScript(
+          ([key, value]) => {
+            try {
+              localStorage.setItem(key, value);
+            } catch {}
+          },
+          [opts.themeKey, theme] as const,
+        );
+      const errors: string[] = [];
+      page.on("console", (m) => {
+        if (m.type() === "error") errors.push(m.text());
+      });
+      page.on("pageerror", (e) => errors.push(String(e)));
+      await page.goto(toUrl(target), { waitUntil: "networkidle" });
+      let audit = (await page.evaluate(AUDIT_SCRIPT)) as string;
+      let screenshot: string | undefined;
+      if (opts.screenshotDir) {
+        screenshot = resolve(
+          opts.screenshotDir,
+          `${opts.name ?? "page"}.${viewport}.${theme}${reducedMotion ? ".reduced" : ""}.png`,
+        );
+        await page.screenshot({ path: screenshot, fullPage: opts.fullPage ?? false });
       }
+      if (opts.probe || reducedMotion) {
+        const probe = await runProbe(page, browser, { reducedMotion });
+        audit = JSON.stringify({ ...JSON.parse(audit), probe });
+      }
+      out.push({ viewport, theme, reducedMotion, audit, console: errors, screenshot });
+      await page.close();
     }
   } finally {
     await browser.close();
