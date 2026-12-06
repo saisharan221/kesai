@@ -186,6 +186,9 @@ export function readLicenceRecord(site: string, dir = LICENCES_DIR): LicenceReco
 
 /** Read from GitHub's raw host at the commit (read-only, cached per path). */
 export function githubReader(repo: string, commit: string): ReadAt {
+  if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(repo)) {
+    throw new Error(`githubReader: ${repo} is not a github.com repository URL`);
+  }
   const base = repo.replace("https://github.com/", "https://raw.githubusercontent.com/");
   const cache = new Map<string, Promise<string | null>>();
   return (p) => {

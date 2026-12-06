@@ -140,13 +140,18 @@ export function copyVerdict(licence: string | null | undefined): CopyVerdict {
       reason: "No licence stated: all rights reserved. Study it, do not copy its code.",
     };
   }
-  const expr = id.replace(/^\((.*)\)$/, "$1");
-  if (/\s+OR\s+/i.test(expr)) {
-    const options = expr.split(/\s+OR\s+/i).map(copyVerdict);
+  // Collapse whitespace first so the operator patterns below have no repeated quantifier to
+  // backtrack over (polynomial ReDoS on long runs of spaces).
+  const expr = (id.startsWith("(") && id.endsWith(")") ? id.slice(1, -1) : id)
+    .split(/\s/)
+    .filter(Boolean)
+    .join(" ");
+  if (/ OR /i.test(expr)) {
+    const options = expr.split(/ OR /i).map(copyVerdict);
     return options.find((o) => o.canCopyIntoClosedSource) ?? options[0] ?? copyVerdict("");
   }
-  if (/\s+(AND|WITH)\s+/i.test(expr)) {
-    const parts = expr.split(/\s+(?:AND|WITH)\s+/i);
+  if (/ (AND|WITH) /i.test(expr)) {
+    const parts = expr.split(/ (?:AND|WITH) /i);
     const verdicts = parts.map((p, i) => (i > 0 && /exception/i.test(p) ? null : copyVerdict(p)));
     const blocking = verdicts.find((v) => v && !v.canCopyIntoClosedSource);
     return blocking ?? verdicts.find((v) => v) ?? copyVerdict("");
