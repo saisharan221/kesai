@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "strong-table.html",
   "title": "Invoices — strong table",
   "vp": { "w": 390, "h": 844 },
@@ -59,7 +59,7 @@
     "families": [
       { "f": "red", "uses": 2, "area": 0, "text": 26.5 },
       { "f": "orange", "uses": 2, "area": 0, "text": 41.6 },
-      { "f": "green", "uses": 1, "area": 10, "text": 0 }
+      { "f": "green", "uses": 1, "area": 13.8, "text": 0 }
     ]
   },
   "gradients": { "n": 0, "area": 0, "text": 0, "purple": false, "families": [] },
@@ -88,7 +88,14 @@
     "offCorner": 0,
     "cornerEx": []
   },
-  "spacing": { "values": [[12, 114], [16, 5], [8, 4], [10, 2]], "distinct": 4, "off4": 16 },
+  "spacing": {
+    "values": [[12, 114], [16, 5], [8, 4], [10, 2]],
+    "distinct": 4,
+    "off4": 16,
+    "off": [[10, 2]],
+    "total": 125,
+    "all": [[12, 114], [16, 5], [8, 4], [10, 2]]
+  },
   "frames": {
     "n": 1,
     "nested": 0,
@@ -120,14 +127,32 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 7, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 14, "tabular": 14, "mixedCols": 0 },
-  "contrast": { "checked": 65, "fails": 0, "greyOnTint": 2, "worst": [] },
-  "targets": { "n": 8, "under24": 0, "under44": 8, "examples": [] },
+  "contrast": {
+    "checked": 65,
+    "fails": 0,
+    "greyOnTint": 2,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": {
+    "n": 8,
+    "under24": 0,
+    "under44": 4,
+    "examples": [],
+    "examples44": [
+      "358×32 input \"Search invoices\"",
+      "81×32 button.chip \"Overdue\"",
+      "117×32 button.chip \"Due this week\"",
+      "53×32 button.chip \"EUR\""
+    ]
+  },
   "focus": { "tested": 8, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["Export", "New invoice", "Overdue", "Due this week", "EUR", "Previous", "Next"],
+    "anchors": [],
     "filled": 6,
     "headings": ["Invoices"],
-    "firstControlY": 64,
+    "firstControlY": 76,
     "summaryCardsH": 0,
     "gradientShare": 0
   },
@@ -190,5 +215,53 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 0, "body": 14, "examples": [] },
+    "sub13": {
+      "chars": 14,
+      "examples": [
+        "12px tbody > tr:nth-of-type(1) > td:nth-of-type(2) > span.mk [116,209 24×24] \"HL\"",
+        "12px tbody > tr:nth-of-type(2) > td:nth-of-type(2) > span.mk [116,249 24×24] \"ND\"",
+        "12px tbody > tr:nth-of-type(3) > td:nth-of-type(2) > span.mk [116,289 24×24] \"OP\"",
+        "12px tbody > tr:nth-of-type(4) > td:nth-of-type(2) > span.mk [116,329 24×24] \"SL\"",
+        "12px tbody > tr:nth-of-type(5) > td:nth-of-type(2) > span.mk [116,369 24×24] \"MC\"",
+        "12px tbody > tr:nth-of-type(6) > td:nth-of-type(2) > span.mk [116,409 24×24] \"BK\"",
+        "12px tbody > tr:nth-of-type(7) > td:nth-of-type(2) > span.mk [116,449 24×24] \"TP\""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 0, "examples": [] },
+    "claims": { "empty": [], "counts": [], "items": 7 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [16], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

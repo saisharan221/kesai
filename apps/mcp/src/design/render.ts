@@ -100,7 +100,7 @@ function elementPatterns(): string {
     "## Element patterns",
     ...ELEMENT_PATTERNS.map(
       (e) =>
-        `- **${e.name}** (\`${e.id}\`): ${e.use} ${e.rules.join(" ")} Checked by ${e.checks.map((c) => `\`${c}\``).join(", ")}.`,
+        `- **${e.name}** (\`${e.id}\`): ${e.use} ${e.rules.join(" ")} Checked by ${e.checks.map((c) => `\`${c}\``).join(", ")}.${e.example ? `\n  - Do: ${e.example.do}\n  - Don't: ${e.example.dont}` : ""}`,
     ),
   ].join("\n");
 }
@@ -207,7 +207,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
       : `## Patterns\nCall again with \`pattern\` for one of: ${PATTERNS.join(", ")}.`,
     full
       ? elementPatterns()
-      : `Element patterns (${ELEMENT_PATTERNS.map((e) => e.id).join(", ")}): \`section: "patterns"\`.`,
+      : `Element patterns (${ELEMENT_PATTERNS.length}, from disclosures to evidence tables): \`section: "patterns"\`.`,
     full
       ? block("Tells", [
           ...TELLS.map(tellLine),

@@ -522,6 +522,17 @@ describe("teardowns gate", () => {
     ]);
   });
 
+  it("checks the licence of third-party code a kit copies", () => {
+    const dep = (licence: string) =>
+      withKit((p) => {
+        (p.kit as Record<string, unknown>).thirdParty = [
+          { package: "@acme/ui", version: "1.2.3", licence, note: "Calendar styles" },
+        ];
+      });
+    expect(failuresOf(dep("MIT"))).toEqual([]);
+    expect(failuresOf(dep("GPL-3.0-only"))).toEqual(["kit"]);
+  });
+
   it("fails a kit whose size does not match the original", () => {
     const sized = (score: number) =>
       withKit((p) => {

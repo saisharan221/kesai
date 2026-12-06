@@ -307,6 +307,23 @@ describe("deep capture", () => {
     expect(deep?.measured?.motion[0]?.delayMs).toBe(50);
   });
 
+  it("keeps element boxes when the capture has them, and stays valid without", () => {
+    expect(evidenceOf(evidence).deep?.measured).not.toHaveProperty("elements");
+    const rect = { x: 0, y: 0.0533, w: 0.9975, h: 0.9422 };
+    const withElements = (elements: unknown[]) =>
+      evidenceOf({ ...evidence, measured: { ...evidence.measured, elements } });
+    expect(
+      withElements([{ element: "list", rect, variant: "dark", extra: 1 }]).deep?.measured?.elements,
+    ).toEqual([{ element: "list", rect, variant: "dark" }]);
+    // A box that leaves the crop, or has no area, is not a box on it.
+    expect(() =>
+      withElements([{ element: "list", rect: { ...rect, w: 1.2 }, variant: "light" }]),
+    ).toThrow();
+    expect(() =>
+      withElements([{ element: "list", rect: { ...rect, h: 0 }, variant: "light" }]),
+    ).toThrow();
+  });
+
   it("rejects a malformed capture and finds unnamed screen-reader steps", () => {
     expect(() =>
       evidenceOf({ ...evidence, recordings: [{ ...evidence.recordings[0], variant: "x" }] }),

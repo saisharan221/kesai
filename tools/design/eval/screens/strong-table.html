@@ -42,6 +42,7 @@
   footer { display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--muted); }
   @media (max-width: 720px) { .app { grid-template-columns: 1fr; } nav { display:none; } main { padding:16px; } input[type=search]{ width:100%; } header { flex-wrap:wrap; } }
   .mk { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; background:#e9edf3; color:#25303d; font-size:12px; font-weight:600; margin-right:8px; vertical-align:middle; }
+  @media (max-width: 768px) { button, input, select, [role=tab], [role=switch] { min-height: 44px; } }
 </style>
 </head>
 <body>

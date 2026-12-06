@@ -1,0 +1,45 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/umami/date-range.json",
+  "registryPath": "r/umami/date-range.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/date-range.json",
+  "files": [
+    "components/umami-date-range.tsx",
+    "components/umami-calendar.tsx",
+    "tests/date-range.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog is named \"Custom range\" by a visually hidden title; Umami's has no name and is announced only as \"dialog\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "Same fix as dialog-named: the dialog's aria-labelledby points at its title."
+    },
+    {
+      "check": "escape-closes",
+      "note": "The open state is wired both ways, so Escape and a backdrop click close it; Umami renders the modal always open with no onOpenChange."
+    },
+    {
+      "check": "cancel-restores-focus",
+      "note": "Closing returns focus to whatever had it before opening (the trigger); Umami's trigger is a hidden button, so focus fell to the page body."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: Apply and the picked days are #155dfc, not Umami's #2b7fff, so their white text reaches 5.0:1 (was 3.6:1). Expect the look score to dip on those."
+    }
+  ],
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <DateRangePicker startDate endDate onChange />: a button that opens the dialog. Or open <DateRangeDialog open onOpenChange … /> from your own control; focus returns there on close.",
+  "theme": "Umami's own colours as --umami-* variables set on the dialog itself (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens instead. Inter if the host has it.",
+  "sourceFiles": [
+    "src/components/metrics/DatePickerForm.tsx",
+    "src/components/input/DateFilter.tsx",
+    "src/lib/date.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "hash": "kh1:sha256:6d862134a358f4f486966f67d96f7ccdc92ea2244bcbf1a29078531982ae28af"
+}

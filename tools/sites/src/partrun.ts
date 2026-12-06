@@ -6,11 +6,15 @@
  *   axe               → scoped to the part, rules recorded
  *   source            → the defining line, read in the checkout and tied to a tagged DOM element
  *   measured, motion  → computed styles with source lines (deep.ts)
+ *   element boxes     → where each anatomy element sits on the default-state crop (deep.ts)
  *   keyboard flow     → webm + frames + virtual screen reader output (deep.ts)
  *
  * Writes `content/<site>/evidence/<part>.json` (everything, raw) and the contract fields on the
  * part in `site.json` (source, states, box, boxPhone, a11y). Nothing is inferred: a state that
  * could not be reached is not listed, and says why in the evidence.
+ *
+ * `--elements` re-measures only the element boxes against the screenshots already on disk and
+ * adds them to the evidence file; nothing else is re-captured or rewritten.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -25,16 +29,27 @@ import {
 } from "@cc/core/sites";
 import { type Browser, chromium, type Page } from "playwright";
 import { FREEZE_CSS, newCaptureContext, PHONE } from "./capture.ts";
-import { loadSite, saveSite } from "./content.ts";
+import { loadSite, saveSite, stateImageFile } from "./content.ts";
 import {
   type AnatomyEntry,
+  ELEMENT_VARIANTS,
   type FlowStep,
   type Measured,
+  type MeasuredElement,
   measurePart,
+  partElements,
   recordFlow,
 } from "./deep.ts";
+import { CONTENT_DIR } from "./paths.ts";
 import { loadSession, refusedHosts, selfHostedGoto } from "./selfhost.ts";
-import { runAxe, type StateShot, shootState, sourceOf, writeEvidence } from "./teardown.ts";
+import {
+  finishAnimations,
+  runAxe,
+  type StateShot,
+  shootState,
+  sourceOf,
+  writeEvidence,
+} from "./teardown.ts";
 
 export interface Lock {
   repo: string;
@@ -146,9 +161,61 @@ const boxesDiffer = (a: PartBox, b: PartBox) =>
   Math.abs(a.w - b.w) > 0.005 ||
   Math.abs(a.h - b.h) > 0.005;
 
+/** Element boxes on the default-state screenshot of one variant; the page shows that state. */
+function elementsOn(page: Page, spec: PartSpec, variant: ScreenVariant, box: PartBox) {
+  return partElements(page, {
+    anatomy: spec.anatomy,
+    selector: spec.selector(variant),
+    screenshot: stateImageFile(spec.site, spec.screen, spec.part, "default", variant),
+    box,
+    pad: spec.pad ?? 0,
+    variant,
+  });
+}
+
+/**
+ * Only the element boxes: opens the default state as the screenshots were taken (frozen, open
+ * animations finished) and writes `measured.elements` into the evidence already on disk.
+ */
+export async function runElements(spec: PartSpec): Promise<void> {
+  const part = loadSite(spec.site)
+    .screens.find((s) => s.slug === spec.screen)
+    ?.parts.find((p) => p.slug === spec.part);
+  const def = part?.states?.find((s) => s.state === "default");
+  const box = def?.box ?? part?.box;
+  const file = path.join(CONTENT_DIR, spec.site, "evidence", `${spec.part}.json`);
+  if (!def || !box || !fs.existsSync(file)) {
+    throw new Error(`${spec.site}/${spec.part}: run the full capture first`);
+  }
+  const browser = await chromium.launch();
+  const elements: MeasuredElement[] = [];
+  try {
+    for (const variant of ELEMENT_VARIANTS.filter((v) => def.variants.includes(v))) {
+      const page = await openPage(browser, spec, variant);
+      try {
+        await spec.open(page, variant);
+        await settle(page, 500);
+        await finishAnimations(page);
+        elements.push(...(await elementsOn(page, spec, variant, box)));
+      } finally {
+        await page.context().close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  const evidence = JSON.parse(fs.readFileSync(file, "utf8")) as { measured?: Measured };
+  if (!evidence.measured) throw new Error(`${spec.site}/${spec.part}: no measured values yet`);
+  evidence.measured.elements = elements;
+  fs.writeFileSync(file, `${JSON.stringify(evidence, null, 2)}\n`);
+  console.log(`[${spec.part}] ${elements.length} element boxes → ${path.relative(".", file)}`);
+}
+
 export async function runPart(spec: PartSpec): Promise<void> {
+  if (process.argv.includes("--elements")) return runElements(spec);
   const browser = await chromium.launch();
   const shots: StateShot[] = [];
+  const elements: MeasuredElement[] = [];
   const skipped: { state: PartState; variant: ScreenVariant; why: string }[] = [];
   const refused = new Set<string>();
   const track = (page: Page) => {
@@ -163,17 +230,26 @@ export async function runPart(spec: PartSpec): Promise<void> {
           await spec.open(page, variant);
           await st.drive?.(page, variant);
           await settle(page, 500);
-          shots.push(
-            await shootState(page, {
-              site: spec.site,
-              screen: spec.screen,
-              part: spec.part,
-              selector: spec.selector(variant),
-              state: st.state,
-              variant,
-              pad: spec.pad ?? 0,
-            }),
-          );
+          const shot = await shootState(page, {
+            site: spec.site,
+            screen: spec.screen,
+            part: spec.part,
+            selector: spec.selector(variant),
+            state: st.state,
+            variant,
+            pad: spec.pad ?? 0,
+          });
+          shots.push(shot);
+          // Element boxes on the very page the default screenshot was taken from.
+          // A failure here costs the boxes, never the state that was just captured.
+          if (st.state === "default" && ELEMENT_VARIANTS.includes(variant)) {
+            elements.push(
+              ...(await elementsOn(page, spec, variant, shot.box).catch((error) => {
+                console.warn(`[${spec.part}] no element boxes for ${variant}: ${String(error)}`);
+                return [];
+              })),
+            );
+          }
         } catch (error) {
           skipped.push({ state: st.state, variant, why: String(error).slice(0, 300) });
         } finally {
@@ -270,6 +346,7 @@ export async function runPart(spec: PartSpec): Promise<void> {
       track(dark);
       await dark.context().close();
     }
+    if (elements.length) measured.elements = elements;
 
     // 4. Keyboard flow: recording, frames, screen reader.
     const { recording, screenReader } = await recordFlow(browser, {

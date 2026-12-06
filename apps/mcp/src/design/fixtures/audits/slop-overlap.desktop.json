@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "slop-overlap.html",
   "title": "Release notes — overlap and clipping",
   "vp": { "w": 1440, "h": 900 },
@@ -50,7 +50,8 @@
     "explainerExamples": [
       "h2 \"Offline map tiles\"",
       "h2 \"Faster photo upload\"",
-      "h2 \"Shared checklists\""
+      "h2 \"Shared checklists\"",
+      "h2 \"Export to council format\""
     ],
     "paragraphs": 2,
     "longLines": 0,
@@ -89,7 +90,10 @@
   "spacing": {
     "values": [[20, 24], [24, 5], [6, 5], [16, 3], [8, 3], [2, 2], [14, 2], [48, 1]],
     "distinct": 8,
-    "off4": 155.6
+    "off4": 155.6,
+    "off": [[6, 5], [14, 2]],
+    "total": 45,
+    "all": [[20, 24], [24, 5], [6, 5], [16, 3], [8, 3], [2, 2], [14, 2], [48, 1]]
   },
   "frames": {
     "n": 6,
@@ -122,11 +126,24 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 1, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 17, "fails": 0, "greyOnTint": 2, "worst": [] },
-  "targets": { "n": 1, "under24": 0, "under44": 1, "examples": [] },
+  "contrast": {
+    "checked": 17,
+    "fails": 0,
+    "greyOnTint": 2,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": {
+    "n": 1,
+    "under24": 0,
+    "under44": 1,
+    "examples": [],
+    "examples44": ["131×36 button \"Read the guide\""]
+  },
   "focus": { "tested": 1, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["Read the guide"],
+    "anchors": [],
     "filled": 1,
     "headings": ["Release notes", "Offline map tiles", "Faster photo upload", "Shared checklists"],
     "firstControlY": 448,
@@ -202,5 +219,42 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 44, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 5, "body": 15, "examples": [] },
+    "sub13": { "chars": 0, "examples": [] },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 1, "examples": ["131×36 button \"Read the guide\""] },
+    "claims": { "empty": [], "counts": [], "items": 0 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [45], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

@@ -29,7 +29,7 @@ Generated from Umami's source at [`v3.5.1`](https://github.com/umami-software/um
 | `--status-warning-fg` | `oklch(0.421 0.095 57.708)` [L76](https://unpkg.com/@umami/react-zen@0.255.0/styles.css#L76) | `oklch(0.973 0.071 103.193)` [L209](https://unpkg.com/@umami/react-zen@0.255.0/styles.css#L209) |
 | `--status-error-bg` | `oklch(0.971 0.013 17.38)` [L79](https://unpkg.com/@umami/react-zen@0.255.0/styles.css#L79) | `oklch(0.637 0.237 25.331 / 0.2)` [L211](https://unpkg.com/@umami/react-zen@0.255.0/styles.css#L211) |
 
-Base values come from [@umami/react-zen 0.255.0](https://www.npmjs.com/package/@umami/react-zen/v/0.255.0) (MIT), `styles.css`; Umami overrides only the primary pair.
+Base values come from [@umami/react-zen 0.255.0](https://www.npmjs.com/package/@umami/react-zen/v/0.255.0) (MIT), `styles.css`; Umami overrides only the primary pair and the font family.
 
 ## Type
 

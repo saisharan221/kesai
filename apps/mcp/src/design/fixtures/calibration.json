@@ -85,15 +85,8 @@
   "slop-table": {
     "pattern": "table",
     "mode": "platform",
-    "mustFail": [
-      "nested-frames",
-      "tabular-nums",
-      "dots",
-      "contrast",
-      "fake-specificity",
-      "names",
-      "targets"
-    ]
+    "mustFail": ["nested-frames", "tabular-nums", "dots", "contrast", "fake-specificity", "names"],
+    "mustWarn": ["targets"]
   },
   "strong-layered": {
     "pattern": "table",

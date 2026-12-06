@@ -1,0 +1,53 @@
+{
+  "site": "umami",
+  "screen": "date-range",
+  "part": "date-range",
+  "title": "Umami custom date range",
+  "description": "Umami's custom range dialog: a Single day / Date range toggle, two months side by side, Cancel and Apply. Standalone: Base UI and react-day-picker directly, no react-zen, English inlined, Umami's look scoped to the dialog.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog is named \"Custom range\" by a visually hidden title; Umami's has no name and is announced only as \"dialog\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "Same fix as dialog-named: the dialog's aria-labelledby points at its title."
+    },
+    {
+      "check": "escape-closes",
+      "note": "The open state is wired both ways, so Escape and a backdrop click close it; Umami renders the modal always open with no onOpenChange."
+    },
+    {
+      "check": "cancel-restores-focus",
+      "note": "Closing returns focus to whatever had it before opening (the trigger); Umami's trigger is a hidden button, so focus fell to the page body."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: Apply and the picked days are #155dfc, not Umami's #2b7fff, so their white text reaches 5.0:1 (was 3.6:1). Expect the look score to dip on those."
+    }
+  ],
+  "sourceFiles": [
+    "src/components/metrics/DatePickerForm.tsx",
+    "src/components/input/DateFilter.tsx",
+    "src/lib/date.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "dependencies": ["@base-ui/react@^1.8.0", "react-day-picker@^9.14.0", "date-fns@^4.1.0"],
+  "devDependencies": ["@playwright/test"],
+  "registryDependencies": [],
+  "files": [
+    { "path": "umami-date-range.tsx", "type": "registry:component" },
+    { "path": "umami-calendar.tsx", "type": "registry:component" },
+    {
+      "path": "date-range.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/date-range.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <DateRangePicker startDate endDate onChange />: a button that opens the dialog. Or open <DateRangeDialog open onOpenChange … /> from your own control; focus returns there on close.",
+  "theme": "Umami's own colours as --umami-* variables set on the dialog itself (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens instead. Inter if the host has it."
+}

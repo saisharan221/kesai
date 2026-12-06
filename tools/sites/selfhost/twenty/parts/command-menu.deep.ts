@@ -8,14 +8,27 @@
  *
  * Needs the local instance (../up.sh). The flow's Enter runs "See deleted Companies", a
  * read-only view toggle, so the seed is never changed.
+ *
+ * `--elements` re-measures only the element boxes (`measured.elements`) against the default-state
+ * screenshots already on disk; values, recording and transcript are left as they are.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { type Browser, chromium, type Page } from "playwright";
-import { newCaptureContext } from "../../../src/capture.ts";
-import { type AnatomyEntry, type Measured, measurePart, recordFlow } from "../../../src/deep.ts";
+import { FREEZE_CSS, newCaptureContext } from "../../../src/capture.ts";
+import { loadSite, stateImageFile } from "../../../src/content.ts";
+import {
+  type AnatomyEntry,
+  ELEMENT_VARIANTS,
+  type Measured,
+  type MeasuredElement,
+  measurePart,
+  partElements,
+  recordFlow,
+} from "../../../src/deep.ts";
 import { CONTENT_DIR } from "../../../src/paths.ts";
 import { refusedHosts, selfHostedGoto } from "../../../src/selfhost.ts";
+import { finishAnimations } from "../../../src/teardown.ts";
 import { ORIGIN } from "../seed/seed.ts";
 
 const LOCK = JSON.parse(
@@ -84,12 +97,61 @@ async function openMenu(browser: Browser, variant: "light" | "dark"): Promise<Pa
   return page;
 }
 
+/**
+ * Element boxes on the default-state crops. The menu is opened the way command-menu.ts shoots
+ * `default` (frozen, then ⌘K), so the boxes sit on the same pixels as those screenshots.
+ */
+async function measureElementBoxes(browser: Browser): Promise<MeasuredElement[]> {
+  const part = loadSite(SITE.slug)
+    .screens.find((s) => s.slug === "companies")
+    ?.parts.find((p) => p.slug === "command-menu");
+  const def = part?.states?.find((s) => s.state === "default");
+  const box = def?.box ?? part?.box;
+  if (!def || !box) throw new Error("command-menu has no default state: run command-menu.ts first");
+  const out: MeasuredElement[] = [];
+  for (const variant of ELEMENT_VARIANTS.filter((v) => def.variants.includes(v))) {
+    const ctx = await newCaptureContext(browser, SITE, variant, { width: 1440, height: 900 });
+    const page = await ctx.newPage();
+    try {
+      await selfHostedGoto(page, `${ORIGIN}/objects/companies`);
+      await page.getByText("Lumen Harbor Bank").first().waitFor({ timeout: 30_000 });
+      await page.addStyleTag({ content: FREEZE_CSS });
+      await page.keyboard.press("ControlOrMeta+k");
+      await page.locator(INPUT).waitFor({ state: "visible" });
+      await page.waitForTimeout(700);
+      await finishAnimations(page);
+      out.push(
+        ...(await partElements(page, {
+          anatomy,
+          selector: PANEL,
+          screenshot: stateImageFile(SITE.slug, "companies", "command-menu", "default", variant),
+          box,
+          pad: part?.pad ?? 0,
+          variant,
+        })),
+      );
+    } finally {
+      await ctx.close();
+    }
+  }
+  return out;
+}
+
 const browser = await chromium.launch();
 const refused = new Set<string>();
 const track = (page: Page) => {
   for (const h of refusedHosts.get(page.context()) ?? []) refused.add(h);
 };
 try {
+  if (process.argv.includes("--elements")) {
+    const evidence = JSON.parse(fs.readFileSync(EVIDENCE, "utf8")) as { measured?: Measured };
+    if (!evidence.measured) throw new Error("no measured values yet: run without --elements first");
+    evidence.measured.elements = await measureElementBoxes(browser);
+    fs.writeFileSync(EVIDENCE, `${JSON.stringify(evidence, null, 2)}\n`);
+    console.log(`[command-menu] ${evidence.measured.elements.length} element boxes`);
+    await browser.close();
+    process.exit(0);
+  }
   let measured: Measured;
   const light = await openMenu(browser, "light");
   try {
@@ -115,6 +177,7 @@ try {
     track(dark);
     await dark.context().close();
   }
+  measured.elements = await measureElementBoxes(browser);
 
   const openKey = async (page: Page) => {
     await page.keyboard.press("ControlOrMeta+k");

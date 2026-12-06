@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "slop-dashboard.html",
   "title": "Dashboard — slop",
   "vp": { "w": 1440, "h": 900 },
@@ -25,7 +25,12 @@
     "bodyPx": 13,
     "h1Px": 30,
     "small": 48.3,
-    "smallExamples": ["11px \"Revenue\"", "11px \"Users\"", "11px \"Orders\""],
+    "smallExamples": [
+      "11px \"Revenue\"",
+      "11px \"Users\"",
+      "11px \"Orders\"",
+      "11px \"Conversion\""
+    ],
     "upper": 48.3,
     "mono": 0,
     "serifHeadings": 0,
@@ -54,7 +59,8 @@
     "eyebrowExamples": [
       "div.eyebrow \"REVENUE\"",
       "div.eyebrow \"USERS\"",
-      "div.eyebrow \"ORDERS\""
+      "div.eyebrow \"ORDERS\"",
+      "div.eyebrow \"CONVERSION\""
     ],
     "indices": 0,
     "subStacks": 0,
@@ -129,7 +135,22 @@
       [18, 2]
     ],
     "distinct": 11,
-    "off4": 394.2
+    "off4": 394.2,
+    "off": [[10, 50], [6, 2], [18, 2]],
+    "total": 137,
+    "all": [
+      [10, 50],
+      [20, 28],
+      [12, 18],
+      [8, 10],
+      [4, 9],
+      [16, 7],
+      [40, 5],
+      [32, 4],
+      [6, 2],
+      [24, 2],
+      [18, 2]
+    ]
   },
   "frames": {
     "n": 6,
@@ -145,7 +166,7 @@
     "sepDots": 2,
     "statusDots": 4,
     "bareDots": 0,
-    "dotExamples": ["td \"Acme Inc\"", "td \"Jane Doe\"", "td \"Globex\""],
+    "dotExamples": ["td \"Acme Inc\"", "td \"Jane Doe\"", "td \"Globex\"", "td \"Initech\""],
     "stripes": 1,
     "stripeExamples": ["div.tip \"💡 Tip: AI insights are generated ev\""],
     "hairlines": 0,
@@ -153,14 +174,26 @@
     "tileExamples": [
       "div.card \"REVENUE $48,294 ↑ 12.5%\"",
       "div.card \"USERS 2,847 ↑ 8.2%\"",
-      "div.card \"ORDERS 1,429 ↓ 3.1%\""
+      "div.card \"ORDERS 1,429 ↓ 3.1%\"",
+      "div.card \"CONVERSION 3.24% ↑ 0.4%\""
     ],
     "bulletIcons": 0,
     "steppers": 0,
     "bareDeltas": 4,
-    "deltaExamples": ["span.up \"↑ 12.5%\"", "span.up \"↑ 8.2%\"", "span.down \"↓ 3.1%\""],
+    "deltaExamples": [
+      "span.up \"↑ 12.5%\"",
+      "span.up \"↑ 8.2%\"",
+      "span.down \"↓ 3.1%\"",
+      "span.up \"↑ 0.4%\""
+    ],
     "emoji": 5,
-    "emojiExamples": ["a \"🏠 Dashboard\"", "a \"📊 Analytics\"", "a \"👥 Customers\""],
+    "emojiExamples": [
+      "a \"🏠 Dashboard\"",
+      "a \"📊 Analytics\"",
+      "a \"👥 Customers\"",
+      "a \"⚙️ Settings\"",
+      "h1 \"Welcome back, John Doe 👋\""
+    ],
     "sparkles": 1
   },
   "badges": { "n": 0, "hues": 0, "inRows": 0, "hype": 0, "examples": [] },
@@ -183,12 +216,23 @@
       { "t": "Acme Inc", "r": 2.6, "px": 13 },
       { "t": "Purchased Pro plan", "r": 2.6, "px": 13 },
       { "t": "$299", "r": 2.6, "px": 13 }
+    ],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": {
+    "n": 6,
+    "under24": 0,
+    "under44": 2,
+    "examples": [],
+    "examples44": [
+      "95×26 button \"Upgrade now\"",
+      "287×35 button \"Click here to view all of your recen\""
     ]
   },
-  "targets": { "n": 6, "under24": 0, "under44": 6, "examples": [] },
   "focus": { "tested": 6, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["Upgrade now", "Click here to view all of your recent activity"],
+    "anchors": [],
     "filled": 2,
     "headings": ["Welcome back, John Doe 👋", "Recent activity"],
     "firstControlY": 719,
@@ -254,5 +298,56 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 1, "body": 13, "examples": [] },
+    "sub13": {
+      "chars": 75,
+      "examples": [
+        "12px div.layout > aside > div.upgrade > button [36,334 95×26] \"Upgrade now\"",
+        "11px main > div.kpis > div.card > div.eyebrow [293,278 227×13] \"Revenue\"",
+        "11px main > div.kpis > div.card > div.eyebrow [582,278 227×13] \"Users\"",
+        "11px main > div.kpis > div.card > div.eyebrow [871,278 227×13] \"Orders\"",
+        "11px main > div.kpis > div.card > div.eyebrow [1160,278 227×13] \"Conversion\"",
+        "12px div.layout > main > div.panel > p.meta [293,449 1094×15] \"Updated 2m ago · Live · \""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 1, "examples": ["287×35 button \"Click here to view all of your recen\""] },
+    "claims": { "empty": [], "counts": [], "items": 4 }
+  },
+  "quality": {
+    "ghostBorders": 12,
+    "ghostFields": 0,
+    "ghostExamples": [
+      "td \"Acme Inc\" border 1.1:1",
+      "td \"Purchased Pro plan\" border 1.1:1",
+      "td \"$299\" border 1.1:1"
+    ],
+    "rhythm": { "gaps": [141, 66], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

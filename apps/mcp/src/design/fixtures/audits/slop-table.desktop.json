@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "slop-table.html",
   "title": "Customers — slop table",
   "vp": { "w": 1440, "h": 900 },
@@ -15,7 +15,16 @@
     "bodyPx": 11,
     "h1Px": null,
     "small": 468.7,
-    "smallExamples": ["10px \"Name\"", "10px \"Plan\"", "10px \"Status\""],
+    "smallExamples": [
+      "10px \"Name\"",
+      "10px \"Plan\"",
+      "10px \"Status\"",
+      "10px \"MRR\"",
+      "10px \"Seats\"",
+      "11px \"acme.com · Enterprise · \"",
+      "11px \"Enterprise\"",
+      "11px \"globex.io · Startup · DE\""
+    ],
     "upper": 59.9,
     "mono": 0,
     "serifHeadings": 0,
@@ -94,7 +103,10 @@
   "spacing": {
     "values": [[12, 144], [2, 11], [10, 10], [24, 4], [4, 1], [16, 1]],
     "distinct": 6,
-    "off4": 58.5
+    "off4": 58.5,
+    "off": [[10, 10]],
+    "total": 171,
+    "all": [[12, 144], [2, 11], [10, 10], [24, 4], [4, 1], [16, 1]]
   },
   "frames": {
     "n": 2,
@@ -110,7 +122,7 @@
     "sepDots": 10,
     "statusDots": 5,
     "bareDots": 5,
-    "dotExamples": ["td", "td", "td"],
+    "dotExamples": ["td", "td", "td", "td", "td"],
     "stripes": 0,
     "stripeExamples": [],
     "hairlines": 0,
@@ -129,7 +141,13 @@
     "hues": 5,
     "inRows": 5,
     "hype": 1,
-    "examples": ["span.b \"Enterprise\"", "span.b \"Startup\"", "span.b \"Growth\""]
+    "examples": [
+      "span.b \"Enterprise\"",
+      "span.b \"Startup\"",
+      "span.b \"Growth\"",
+      "span.b \"Pro\"",
+      "span.b \"Trial\""
+    ]
   },
   "grids": [],
   "deadBand": { "share": 0, "px": 0 },
@@ -144,17 +162,35 @@
       { "t": "acme.com · Enterprise · US", "r": 1.5, "px": 11 },
       { "t": "globex.io · Startup · DE", "r": 1.5, "px": 11 },
       { "t": "initech.com · Growth · UK", "r": 1.5, "px": 11 }
-    ]
+    ],
+    "apca": {
+      "low": 6,
+      "share": 520.4,
+      "examples": [
+        "\"A list of all customers in y\" Lc 23 at 12px",
+        "\"acme.com · Enterprise · US\" Lc 22 at 11px",
+        "\"globex.io · Startup · DE\" Lc 22 at 11px",
+        "\"initech.com · Growth · UK\" Lc 22 at 11px"
+      ]
+    }
   },
   "targets": {
     "n": 5,
-    "under24": 5,
-    "under44": 0,
-    "examples": ["20×20 button.icon-btn", "20×20 button.icon-btn", "20×20 button.icon-btn"]
+    "under24": 0,
+    "under44": 5,
+    "examples": [],
+    "examples44": [
+      "20×20 button.icon-btn",
+      "20×20 button.icon-btn",
+      "20×20 button.icon-btn",
+      "20×20 button.icon-btn",
+      "20×20 button.icon-btn"
+    ]
   },
   "focus": { "tested": 5, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": [],
+    "anchors": [],
     "filled": 0,
     "headings": ["Customers"],
     "firstControlY": 188,
@@ -220,5 +256,58 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 1, "body": 11, "examples": [] },
+    "sub13": {
+      "chars": 244,
+      "examples": [
+        "12px div.card > p.desc2 [57,102 1326×15] \"A list of all customers \"",
+        "10px table > thead > tr > th:nth-of-type(1) [58,134 429×37] \"Name\"",
+        "10px table > thead > tr > th:nth-of-type(2) [487,134 253×37] \"Plan\"",
+        "10px table > thead > tr > th:nth-of-type(3) [740,134 180×37] \"Status\"",
+        "10px table > thead > tr > th:nth-of-type(4) [920,134 190×37] \"MRR\"",
+        "10px table > thead > tr > th:nth-of-type(5) [1110,134 159×37] \"Seats\"",
+        "11px tbody > tr:nth-of-type(1) > td:nth-of-type(1) > div.meta [70,199 405×13] \"acme.com · Enterprise · \"",
+        "11px tbody > tr:nth-of-type(1) > td:nth-of-type(2) > span.b [499,189 74×17] \"Enterprise\""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 0,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 0, "examples": [] },
+    "claims": { "empty": [], "counts": [], "items": 5 }
+  },
+  "quality": {
+    "ghostBorders": 36,
+    "ghostFields": 0,
+    "ghostExamples": [
+      "th \"NAME\" border 1.1:1",
+      "th \"PLAN\" border 1.1:1",
+      "th \"STATUS\" border 1.1:1"
+    ],
+    "rhythm": { "gaps": [], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

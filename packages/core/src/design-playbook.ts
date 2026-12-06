@@ -8,10 +8,10 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.9";
+export const PLAYBOOK_VERSION = "2026-12-06.v3.11";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 73;
+export const CHECK_COUNT = 91;
 
 export const AGGRESSIVENESS_LEVELS = ["subtle", "bold", "overhaul"] as const;
 export type Aggressiveness = (typeof AGGRESSIVENESS_LEVELS)[number];
@@ -84,7 +84,7 @@ export const PRINCIPLES = [
   "Lead with the flagship; legacy or secondary items go below it or behind a link.",
   "Readable first: headed sections (heading above content, no wide label column), text ≤ ~65ch, side panels with a few facts.",
   "Never contradict the data: no empty state beside items, counts match rows. Crop photos and screens to the subject; show a specimen whole on a mat (data-kesai-specimen).",
-  "Scope: these rules are for Kesai's own UI. A reproduction (a demo or proof that clones an original to be scored against it) copies the original's density and type, even under 13px: mark its root data-kesai-reproduction and check_design leaves it out; @kesai/verify scores it.",
+  "Scope: these rules are for Kesai's own UI. A reproduction (a demo or proof that clones an original to be scored against it) copies the original's density and type, even under 13px: mark its root data-kesai-reproduction and check_design leaves it out; its behaviour spec and visual score judge it.",
   "Composition before polish: width budget, grouping and hierarchy with realistic content, then borders, colour and motion.",
   "Done is not '0 fail, 6 warn': every state works on desktop and phone, fails and non-excepted warnings are resolved, and the upgrade is obvious.",
 ];
@@ -610,7 +610,7 @@ export const TELLS: Tell[] = [
       "Grey two-tone headings as decoration, tight tracking on body text, random monospace labels, too many sizes or weights, grey-on-grey low contrast, text shrunk to fit.",
     why: "Sizes and weights chosen per element instead of per role.",
     instead:
-      "4–6 sizes with named roles, 2–3 weights, body ≥14px in apps (≥16px on websites), contrast ≥4.5:1.",
+      "4–6 sizes with named roles, 2–3 weights, body 14–15px, nothing under 13px (the house floor; a token scale doesn't lower it), h2 ≥1.25× body, contrast ≥4.5:1.",
     scope: "universal",
     checks: ["type-scale", "min-text-size", "contrast", "gradient-text", "type-details"],
   },
@@ -693,6 +693,8 @@ export interface ElementPattern {
   use: string;
   rules: string[];
   checks: string[];
+  /** Drawn from Kesai's own pages: what right looks like, and the version to avoid. */
+  example?: { do: string; dont: string };
 }
 
 export const ELEMENT_PATTERNS: ElementPattern[] = [
@@ -712,8 +714,8 @@ export const ELEMENT_PATTERNS: ElementPattern[] = [
     name: "Copy-command pill",
     use: "Any shell command the reader runs: install, init, verify.",
     rules: [
-      "One monospace line with a Copy button beside it; it never wraps.",
-      "On phone, truncate in the middle so the start (`npx shadcn add`) and the end (the item) stay visible; Copy always copies the full command.",
+      "One monospace line with a Copy button beside it; when it doesn't fit, it wraps (overflow-wrap: anywhere) or scrolls with a cue.",
+      "Never truncated, not even with a title: people read it before they run it. Copy copies the full command.",
       "Copy confirms in place (“Copied”) for ~1.5s; no toast.",
     ],
     checks: ["copy-command"],
@@ -723,8 +725,8 @@ export const ELEMENT_PATTERNS: ElementPattern[] = [
     name: "Anchor to the action",
     use: "A step-ordered page (read, install, verify) whose primary action lives in a later step.",
     rules: [
-      "Keep the steps in order; put one anchor button in the first viewport, labelled with the action (“Install”), that jumps to its section.",
-      "The section it lands on carries the real button; the anchor is not a second copy of it.",
+      "Keep the steps in order, but put the action itself (the command with Copy, the install button) in the first viewport; an anchor alone is not the primary action.",
+      "An anchor to a later step is fine as a secondary link when its target is within a screen; one that jumps further fails primary-action.",
     ],
     checks: ["primary-action"],
   },
@@ -737,6 +739,67 @@ export const ELEMENT_PATTERNS: ElementPattern[] = [
       "It counts as one fact: don't restate either number elsewhere on the page.",
     ],
     checks: ["repeated-text"],
+  },
+  {
+    id: "before-after-slider",
+    name: "Before/after comparison slider",
+    use: "The original and a rebuild of the same state, compared in one frame (a part's /compare view).",
+    rules: [
+      "Both renders at the same size, state and crop, aligned pixel for pixel, so only the differences move.",
+      "The handle is a real control: role slider, arrow keys move it 10%, Home and End go to either side, and both ends stay labelled.",
+      "Starts at 50% and never animates on its own; at phone width, switch to a two-way toggle.",
+    ],
+    checks: ["image-scale", "state-delta", "focus-order"],
+    example: {
+      do: "For the command-menu compare: Twenty's menu and the kit's at the same width in the same open state, the handle labelled Original and Kit, arrow keys moving it.",
+      dont: "Two screenshots of different sizes side by side with Before and After captions under them, so the eye compares crops instead of the component.",
+    },
+  },
+  {
+    id: "playground-frame",
+    name: "Live component playground frame",
+    use: "A running copy of a part the reader can try on the page.",
+    rules: [
+      "Mark it `data-kesai-reproduction`: it keeps the original's density and type, and is scored against the original by its behaviour spec and visual score, not the page rules.",
+      "One frame on the original's own surface colour, never a card inside a card.",
+      "The keys it answers to sit beside it as text (⌘K opens, arrows move, Enter runs); it takes focus only when the reader clicks or Tabs in, never on load.",
+      "A Reset control returns it to its first state.",
+    ],
+    checks: ["nested-frames", "focus-order", "reduced-motion"],
+    example: {
+      do: "On the command-menu part page: the live menu in one bordered frame on Twenty's surface, its keys listed beside it and Reset under it.",
+      dont: "An iframe in a card in a section card that grabs focus on load, so Tab skips the page's own links.",
+    },
+  },
+  {
+    id: "keyboard-flow-replay",
+    name: "Keyboard-flow replay",
+    use: "Showing a part's keyboard and screen-reader behaviour step by step.",
+    rules: [
+      "One row per step: the key pressed, what changed on screen, what the screen reader said.",
+      "A key that says nothing reads “(silent)”; it is a finding, not a gap to hide.",
+      "It plays only when asked; previous and next are buttons, and with reduced motion it jumps between steps.",
+    ],
+    checks: ["reduced-motion", "state-delta"],
+    example: {
+      do: "The Excalidraw help-dialog transcript: “?” opens it and is spoken as “dialog, modal” then “link, Read our blog”; each Tab names the next link; PageDown and Escape say nothing and show as (silent).",
+      dont: "An autoplaying GIF of keys being pressed with no transcript, which a screen-reader user can't follow and a reader can't pause.",
+    },
+  },
+  {
+    id: "evidence-table",
+    name: "Evidence table",
+    use: "Measured values with where they came from: padding, radius, timing, each with its source line and token.",
+    rules: [
+      "Columns: element, property, value, source. Group rows by element and name each element once.",
+      "Values tabular and aligned; the token sits beside the raw value (#ffffff, --island-bg-color); the source links to file and line.",
+      "No card around it and no KPI tiles: it is a table.",
+    ],
+    checks: ["tabular-nums", "carded", "label-gap"],
+    example: {
+      do: "The Excalidraw help-dialog evidence: dialog radius 12px from Modal.scss:74, background #ffffff (--island-bg-color) from Modal.scss:70, then the title's 20px from Dialog.scss:12 under its own element.",
+      dont: "A grid of cards that each show one big number without its source, so nobody can check it or rebuild from it.",
+    },
   },
 ];
 
@@ -799,7 +862,7 @@ export const PATTERN_GUIDES: Record<Pattern, PatternGuide> = {
     job: "Understand one object fully and act on it.",
     keep: "The object's name and status at the top, its fields grouped below, actions next to the object.",
     structure: [
-      "Title with the key value (amount, status) in the header; primary action top-right (step-ordered page: an anchor-to-action button instead); a clear way back.",
+      "Title with the key value (amount, status) in the header; primary action top-right (step-ordered page: the action itself in the first viewport, not an anchor to it); a clear way back.",
       "Properties as headed sections or tight label/value pairs (no wide label column); activity as a true timeline (order is real).",
       "Detail most readers skip goes in a disclosure whose summary states the conclusion.",
       "Related objects linked, not duplicated.",

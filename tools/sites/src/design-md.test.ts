@@ -50,6 +50,29 @@ describe("design-md", () => {
     expect(by("--after-dark")?.theme).toBe("light");
   });
 
+  test("a block comment after a value ends the declaration (react-zen's `0.375rem; /* 6px */`)", () => {
+    const css = {
+      path: "styles.css",
+      url: "https://x.test/styles.css",
+      text: [
+        ":root {",
+        "  --radius: 0.375rem; /* 6px - matches rounded-md */",
+        "  --shadow: 0 4px 6px rgb(0 0 0 / 0.1); /* shadow-md */",
+        "  --pad: 0.75rem; /* 12px",
+        "     spans two lines */",
+        "  --gap: 1rem;",
+        "}",
+      ].join("\n"),
+    };
+    const tokens = parseCustomProperties(css);
+    expect(tokens.map((t) => [t.name, t.value, t.line])).toEqual([
+      ["--radius", "0.375rem", 2],
+      ["--shadow", "0 4px 6px rgb(0 0 0 / 0.1)", 3],
+      ["--pad", "0.75rem", 4],
+      ["--gap", "1rem", 6],
+    ]);
+  });
+
   test("resolves open-color map-gets and var() per theme", () => {
     const palette = parseScssVariables(PALETTE);
     expect(palette.get("oc-red-1")?.value).toBe("#ffe3e3");

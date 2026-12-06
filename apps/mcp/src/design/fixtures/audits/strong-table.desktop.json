@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "strong-table.html",
   "title": "Invoices — strong table",
   "vp": { "w": 1440, "h": 900 },
@@ -91,7 +91,10 @@
   "spacing": {
     "values": [[12, 116], [8, 16], [16, 4], [24, 2], [32, 2], [10, 2], [4, 1]],
     "distinct": 7,
-    "off4": 14
+    "off4": 14,
+    "off": [[10, 2]],
+    "total": 143,
+    "all": [[12, 116], [8, 16], [16, 4], [24, 2], [32, 2], [10, 2], [4, 1]]
   },
   "frames": {
     "n": 1,
@@ -124,8 +127,29 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 8, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 14, "tabular": 14, "mixedCols": 0 },
-  "contrast": { "checked": 71, "fails": 0, "greyOnTint": 2, "worst": [] },
-  "targets": { "n": 13, "under24": 0, "under44": 13, "examples": [] },
+  "contrast": {
+    "checked": 71,
+    "fails": 0,
+    "greyOnTint": 2,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": {
+    "n": 13,
+    "under24": 0,
+    "under44": 8,
+    "examples": [],
+    "examples44": [
+      "68×32 button.secondary \"Export\"",
+      "103×32 button.primary \"New invoice\"",
+      "240×32 input \"Search invoices\"",
+      "81×32 button.chip \"Overdue\"",
+      "117×32 button.chip \"Due this week\"",
+      "53×32 button.chip \"EUR\"",
+      "82×32 button.secondary \"Previous\"",
+      "56×32 button.secondary \"Next\""
+    ]
+  },
   "focus": { "tested": 13, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": [
@@ -138,6 +162,7 @@
       "Previous",
       "Next"
     ],
+    "anchors": [],
     "filled": 6,
     "headings": ["Invoices"],
     "firstControlY": 72,
@@ -203,5 +228,53 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 0, "body": 14, "examples": [] },
+    "sub13": {
+      "chars": 14,
+      "examples": [
+        "12px tbody > tr:nth-of-type(1) > td:nth-of-type(2) > span.mk [399,165 24×24] \"HL\"",
+        "12px tbody > tr:nth-of-type(2) > td:nth-of-type(2) > span.mk [399,205 24×24] \"ND\"",
+        "12px tbody > tr:nth-of-type(3) > td:nth-of-type(2) > span.mk [399,245 24×24] \"OP\"",
+        "12px tbody > tr:nth-of-type(4) > td:nth-of-type(2) > span.mk [399,285 24×24] \"SL\"",
+        "12px tbody > tr:nth-of-type(5) > td:nth-of-type(2) > span.mk [399,325 24×24] \"MC\"",
+        "12px tbody > tr:nth-of-type(6) > td:nth-of-type(2) > span.mk [399,365 24×24] \"BK\"",
+        "12px tbody > tr:nth-of-type(7) > td:nth-of-type(2) > span.mk [399,405 24×24] \"TP\""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 1, "examples": ["103×32 button.primary \"New invoice\""] },
+    "claims": { "empty": [], "counts": [], "items": 7 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [16], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }
