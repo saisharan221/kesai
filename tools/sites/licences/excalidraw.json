@@ -2,7 +2,7 @@
   "site": "excalidraw",
   "repo": "https://github.com/excalidraw/excalidraw",
   "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-  "generatedAt": "2026-12-06T21:24:05.906Z",
+  "generatedAt": "2026-12-06T21:28:38.434Z",
   "files": {
     "packages/excalidraw/actions/shortcuts.ts": {
       "licence": "MIT",
