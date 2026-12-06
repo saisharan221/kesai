@@ -29,7 +29,6 @@ import {
   type SitesGallery,
   sitePageOf,
 } from "./sites.server.ts";
-import type { KitRenderRow } from "./teardown.ts";
 
 export const LOCAL_ON: boolean = Boolean(import.meta.env?.DEV);
 
@@ -48,15 +47,6 @@ const IMAGES: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
       import: "default",
     })
   : {};
-/** E's kit renders, one per state and variant, cropped to the part's box. */
-const RENDERS: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
-  ? import.meta.glob("../../../../tools/verify/results/*/*/kit-*.webp", {
-      query: "?url",
-      import: "default",
-    })
-  : {};
-const RESULTS = "../../../../tools/verify/results/";
-const RENDER_FILE = /^([a-z0-9-]+)\/([a-z0-9-]+)\/kit-([a-z]+)-([a-z]+)\.webp$/;
 /** The reviewed site JSON, for what the rows don't carry yet (a self-hosted screen's route). */
 const CONTENT: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
   ? import.meta.glob("../../../../tools/sites/content/*/site.json", { import: "default" })
@@ -83,24 +73,6 @@ async function load() {
         urls.set(file.slice(DIST.length), String(await url()));
       }),
     );
-    // `<site>/<part>` → its renders, keyed `verify:<path>` so they resolve through `asset`.
-    const renders = new Map<string, KitRenderRow[]>();
-    await Promise.all(
-      Object.entries(RENDERS).map(async ([file, url]) => {
-        const rel = file.slice(RESULTS.length);
-        const m = RENDER_FILE.exec(rel);
-        if (!m) return;
-        const [, site, part, state, variant] = m;
-        urls.set(`verify:${rel}`, String(await url()));
-        const list = renders.get(`${site}/${part}`) ?? [];
-        list.push({
-          state: state as KitRenderRow["state"],
-          variant: variant as KitRenderRow["variant"],
-          key: `verify:${rel}`,
-        });
-        renders.set(`${site}/${part}`, list);
-      }),
-    );
     const routes = new Map<string, string>();
     for (const read of Object.values(CONTENT)) {
       const site = (await read()) as {
@@ -122,7 +94,6 @@ async function load() {
         return { ...row, capturedAt: date(row.capturedAt) };
       }),
       // Kits and verification come from D and E; until a row carries them, use the fixture.
-      // E's renders attach whenever they exist on disk.
       parts: ((raw?.parts ?? []) as PartRow[])
         .filter((p) => SHOWN.has(p.status))
         .map((p) => {
@@ -134,13 +105,8 @@ async function load() {
             ...p,
             kit: p.kit ?? f.kit,
             verification: p.verification ?? f.verification,
-            kitRenders: p.verification ? undefined : f.kitRenders,
             summary: p.summary ?? f.summary ?? null,
           };
-        })
-        .map((p) => {
-          const real = renders.get(`${p.siteSlug}/${p.slug}`);
-          return real ? { ...p, kitRenders: real } : p;
         }),
     };
     const asset: AssetUrl = (key) => (key ? (urls.get(key) ?? "") : "");

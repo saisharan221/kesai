@@ -9,6 +9,7 @@ import { button, chip, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import type { PartView } from "../../lib/sites.server.ts";
+import { captureDate } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
 import {
   gradeOf,
@@ -303,6 +304,9 @@ export function CheckIt({
   // The portable behaviour spec the kit installs: the same checks, runnable on your page.
   const spec = t.kit.files.find((f) => f.endsWith(".kesai.spec.ts")) ?? null;
   const keyboard = t.a11y?.keyboard ?? [];
+  // Transcribed from the capture rather than run now (Excalidraw's keyboard checks).
+  const recorded = v.original?.origin === "recorded";
+  const checked = captureDate(v.checkedAt);
   const original = v.original?.behaviour ?? {
     passed: keyboard.filter((k) => k.pass).length,
     total: keyboard.length,
@@ -348,11 +352,6 @@ export function CheckIt({
             />
             <ProofPane
               label="Kit"
-              note={
-                render?.placeholder
-                  ? `placeholder: ${siteName}'s capture until it's rendered`
-                  : undefined
-              }
               image={render}
               alt={`The kit's ${part.label.toLowerCase()}, ${stateName}`}
               scale={scale}
@@ -408,7 +407,8 @@ export function CheckIt({
       )}
       <Rows>
         <Row label="Behaviour">
-          {original.total > 0 && `Original ${original.passed} of ${original.total}, `}
+          {original.total > 0 &&
+            `Original ${original.passed} of ${original.total}${recorded ? " (recorded, not re-run)" : ""}, `}
           kit {v.behaviour.passed} of {v.behaviour.total} checks pass
         </Row>
         {v.visual && (
@@ -422,6 +422,7 @@ export function CheckIt({
             )}
           </Row>
         )}
+        {checked && <Row label="Checked">{checked}</Row>}
       </Rows>
       {spec && (
         <CopyCommand
