@@ -1,0 +1,295 @@
+{
+  "slug": "twenty",
+  "name": "Twenty",
+  "url": "https://twenty.com",
+  "category": "productivity",
+  "summary": "An open-source CRM: record tables, kanban pipelines and record pages, with a docked side panel for search and commands.",
+  "ossAlternativeTo": "Salesforce",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0-only",
+  "repo": "https://github.com/twentyhq/twenty",
+  "version": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/twenty/seed: 12 companies, 16 people, 14 opportunities, notes, tasks and two views. Twenty's own sample records were deleted.",
+    "fictional": true
+  },
+  "position": 100,
+  "logo": {
+    "source": "https://twenty.com/favicon.ico?favicon.32uhsgd5leeaf.ico?dpl=dpl-a54da4eb-47129880394-1"
+  },
+  "archived": false,
+  "builtWith": [],
+  "screens": [
+    {
+      "slug": "companies",
+      "title": "Companies table",
+      "url": "http://localhost:3020/objects/companies",
+      "patterns": [
+        "table",
+        "search"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Lumen Harbor Bank",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "press",
+            "key": "ControlOrMeta+k"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[data-testid=\"side-panel-focus\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 700
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-06T18:40:31.297Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8],
+        "grid": 4,
+        "radius": [4, 8, 12],
+        "accentCount": 5,
+        "accents": [
+          "#3e63dd",
+          "#5c271f",
+          "#0d3c48",
+          "#651249"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#f9f9f9",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#d6d6d6",
+          "accent": "#3e63dd"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "command-menu",
+          "label": "Command menu",
+          "type": "command-menu",
+          "selector": "aside[data-kesai-el=\"StyledSidePanel\"]",
+          "pad": 0,
+          "box": { "x": 0.7222, "y": 0, "w": 0.2778, "h": 1 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
+          "builtWith": null,
+          "notes": "Docked 400px non-modal side panel (role complementary). Rows are buttons; one carries data-highlighted while focus stays in the search field. Go to and Create record collapse to a preview of their items; a chevron with aria-expanded toggles them. Typing filters in the browser; no match still offers Ask AI and Search. Phones open it full screen.",
+          "status": "draft",
+          "review": {
+            "note": "Awaiting human review against CHECKLIST.md (checklist deliberately unticked)."
+          },
+          "matches": [
+            {
+              "id": "shadcn/command",
+              "score": 0.72,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Search field above a filtered list of grouped commands, filtered in the browser",
+                  "Arrow keys move one highlighted row while focus stays in the field; Enter runs it",
+                  "Group headings and right-aligned shortcut hints on rows"
+                ],
+                "missing": [
+                  "Collapsible groups whose collapsed heading previews their first items",
+                  "Fallback rows (Ask AI, Search) in place of an empty message",
+                  "Groups that change with the current page (View, Object)"
+                ],
+                "differs": [
+                  "Usually mounted in a centred modal dialog; Twenty docks it as a 400px non-modal side panel",
+                  "cmdk exposes the highlight (combobox, aria-activedescendant, option); Twenty's is visual only"
+                ]
+              }
+            },
+            {
+              "id": "react-aria-components/command-menu",
+              "score": 0.66,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Search field driving a sectioned list with a virtual highlight; focus stays in the field",
+                  "Enter runs the highlighted item; Escape closes"
+                ],
+                "missing": [
+                  "Collapsible sections with a preview of their contents",
+                  "Fallback rows (Ask AI, Search) in place of an empty state",
+                  "Shortcut hints such as G then C on navigation rows"
+                ],
+                "differs": [
+                  "Opens in a modal with a focus trap and returns focus to the trigger; Twenty's panel does neither",
+                  "Highlight announced via aria-activedescendant; Twenty sets only data-highlighted"
+                ]
+              }
+            },
+            {
+              "id": "mantine/command-menu",
+              "score": 0.55,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Grouped actions filtered as you type, opened with mod+K",
+                  "Arrow keys move a highlight while focus stays in the search field"
+                ],
+                "missing": [
+                  "Collapsible groups with previews",
+                  "A docked, non-modal placement next to the page",
+                  "Section headings tied to the current page's context"
+                ],
+                "differs": [
+                  "Spotlight is built on Modal: overlay, centred, closes on outside click",
+                  "Shows a nothingFound message where Twenty offers Ask AI and Search"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx",
+            "line": 101,
+            "component": "SidePanelCommandMenuItemDisplayPage",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx#L101"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with ⌘K (phone: the Command Menu button); the first action is pre-highlighted"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down ×3 from the input moves the highlight to \"Import Companies\""
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over \"Import Companies\" (the highlight stays on the first row)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the search field focuses \"Close side panel\" with a visible ring"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The \"Go to\" section's chevron (aria-expanded) expands its destinations: 21 → 62 rows"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Typed \"compan\": the actions are filtered to the matching ones"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              {
+                "check": "⌘K opens the menu and puts focus in the search field",
+                "pass": true
+              },
+              {
+                "check": "Arrow Down moves the highlight to the next item",
+                "pass": true
+              },
+              {
+                "check": "Arrow Up moves the highlight back",
+                "pass": true
+              },
+              {
+                "check": "The highlighted item is exposed to screen readers as it moves",
+                "pass": false,
+                "note": "Focus stays in the input with no aria-activedescendant, role=option or aria-selected; the highlight is visual only"
+              },
+              {
+                "check": "Enter runs the highlighted item (See deleted Companies)",
+                "pass": true
+              },
+              {
+                "check": "Escape closes the menu",
+                "pass": true
+              },
+              {
+                "check": "Focus returns to the control that had it before the menu opened",
+                "pass": false,
+                "note": "focus went to the document body, not back to the button \"Filter\" that opened it"
+              },
+              {
+                "check": "Tab reaches every control in the panel before moving on to the page",
+                "pass": true
+              },
+              {
+                "check": "Every Tab stop shows a visible focus indicator",
+                "pass": true
+              }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-06T18:39:00.540Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

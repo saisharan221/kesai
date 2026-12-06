@@ -1,0 +1,1135 @@
+{
+  "capturedAt": "2026-12-06T18:39:01.428Z",
+  "instance": {
+    "origin": "http://localhost:3020",
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx",
+      "line": 101,
+      "component": "SidePanelCommandMenuItemDisplayPage",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx#L101",
+      "text": "export const SidePanelCommandMenuItemDisplayPage = () => {",
+      "via": "rows tagged packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx:107 (CommandMenuItemSectionGroup); rendered at packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx:538"
+    },
+    "anatomy": [
+      {
+        "label": "panel",
+        "selector": "aside[data-kesai-el=\"StyledSidePanel\"]",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelForDesktop.tsx",
+          "line": 204,
+          "component": "SidePanelForDesktop",
+          "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/side-panel/components/SidePanelForDesktop.tsx#L204",
+          "element": "StyledSidePanel",
+          "text": "<StyledSidePanel isShrinkingFromFullWidth={isShrinkingFromFullWidth}>",
+          "verified": true
+        }
+      },
+      {
+        "label": "search bar",
+        "selector": "[data-kesai-el=\"StyledInputContainer\"][data-kesai-component=\"SidePanelTopBar\"]",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx",
+          "line": 204,
+          "component": "SidePanelTopBar",
+          "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx#L204",
+          "element": "StyledInputContainer",
+          "text": "<StyledInputContainer isMobile={isMobile}>",
+          "verified": true
+        }
+      },
+      {
+        "label": "list",
+        "selector": "[data-kesai-el=\"StyledInnerList\"]",
+        "source": {
+          "path": "packages/twenty-front/src/modules/side-panel/components/SidePanelList.tsx",
+          "line": 74,
+          "component": "SidePanelList",
+          "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/side-panel/components/SidePanelList.tsx#L74",
+          "element": "StyledInnerList",
+          "text": "<StyledInnerList>",
+          "verified": true
+        }
+      },
+      {
+        "label": "section",
+        "selector": "[data-kesai-el=\"StyledSection\"][data-kesai-component=\"CommandMenuItemSectionGroup\"]",
+        "source": {
+          "path": "packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx",
+          "line": 107,
+          "component": "CommandMenuItemSectionGroup",
+          "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/command-menu-item/display/components/CommandMenuItemSectionGroup.tsx#L107",
+          "element": "StyledSection",
+          "text": "<StyledSection>",
+          "verified": true
+        }
+      },
+      {
+        "label": "row",
+        "selector": "[data-kesai-el=\"StyledListItemContainer\"]",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx",
+          "line": 53,
+          "component": "SelectableListItem",
+          "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx#L53",
+          "element": "StyledListItemContainer",
+          "text": "<StyledListItemContainer ref={listItemRef} className={className}>",
+          "verified": true
+        }
+      },
+      {
+        "label": "row label (twenty-ui ListItem)",
+        "selector": "button[data-highlighted] [data-kesai-component=\"ListItem\"]",
+        "source": {
+          "path": "packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.tsx",
+          "line": 70,
+          "component": "ListItem",
+          "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-ui/src/primitives/navigation/ListItem/ListItem.tsx#L70",
+          "element": "span",
+          "text": "<span className={styles.startIcon}>{startIcon}</span>",
+          "verified": true
+        }
+      }
+    ]
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "companies.command-menu.default.light.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.973,
+        "distance": 2
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "companies.command-menu.selected.light.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.973,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "companies.command-menu.hover.light.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.971,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "companies.command-menu.focus.light.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.966,
+        "distance": 2
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "companies.command-menu.open.light.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.967,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "companies.command-menu.filled.light.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.982,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "companies.command-menu.default.dark.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.914,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "companies.command-menu.selected.dark.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.914,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "companies.command-menu.hover.dark.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.881,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "companies.command-menu.focus.dark.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.909,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "companies.command-menu.open.dark.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.901,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "companies.command-menu.filled.dark.webp",
+      "box": {
+        "x": 0.7222,
+        "y": 0,
+        "w": 0.2778,
+        "h": 1
+      },
+      "rect": {
+        "x": 1040,
+        "y": 0,
+        "width": 400,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.94,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "companies.command-menu.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.951,
+        "distance": 2
+      }
+    },
+    {
+      "state": "open",
+      "variant": "phone",
+      "file": "companies.command-menu.open.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.948,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "phone",
+      "file": "companies.command-menu.filled.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.969,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "state": "selected",
+      "variant": "phone",
+      "why": "arrow-key highlight needs a keyboard"
+    },
+    {
+      "state": "hover",
+      "variant": "phone",
+      "why": "no hover on a touch screen"
+    }
+  ],
+  "notApplicable": {
+    "query": "qzxv",
+    "requestsWhileTyping": [],
+    "rowsShown": [
+      "Ask AI “qzxv” ⌘⏎",
+      "Search /"
+    ],
+    "loading": "not applicable: typing sends no request, the list filters in the browser",
+    "error": "not applicable: there is no request that can fail",
+    "empty": "not applicable: a query that matches no command still shows 2 rows (Ask AI “qzxv” ⌘⏎ | Search /)",
+    "disabled": "not applicable: the menu has no disabled state; no row was rendered disabled"
+  },
+  "keyboard": [
+    {
+      "check": "⌘K opens the menu and puts focus in the search field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "role": null,
+        "name": "Search",
+        "src": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx:209",
+        "inside": false
+      }
+    },
+    {
+      "check": "Arrow Down moves the highlight to the next item",
+      "pass": true,
+      "observed": {
+        "from": "Export View",
+        "to": "See deleted Companies"
+      }
+    },
+    {
+      "check": "Arrow Up moves the highlight back",
+      "pass": true,
+      "observed": {
+        "now": "Export View"
+      }
+    },
+    {
+      "check": "The highlighted item is exposed to screen readers as it moves",
+      "pass": false,
+      "note": "Focus stays in the input with no aria-activedescendant, role=option or aria-selected; the highlight is visual only",
+      "observed": {
+        "inputRole": null,
+        "activeDescendant": null,
+        "highlightedId": null,
+        "highlightedRole": null,
+        "highlightedAriaSelected": null,
+        "focusOnHighlighted": false
+      }
+    },
+    {
+      "check": "Enter runs the highlighted item (See deleted Companies)",
+      "pass": true,
+      "observed": {
+        "highlighted": "See deleted Companies",
+        "urlBefore": "http://localhost:3020/objects/companies",
+        "urlAfter": "http://localhost:3020/objects/companies",
+        "deletedView": true
+      }
+    },
+    {
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "closed": true
+      }
+    },
+    {
+      "check": "Focus returns to the control that had it before the menu opened",
+      "pass": false,
+      "note": "focus went to the document body, not back to the button \"Filter\" that opened it",
+      "observed": {
+        "before": {
+          "tag": "button",
+          "role": null,
+          "name": "Filter",
+          "src": "packages/twenty-front/src/modules/ui/layout/dropdown/components/Dropdown.tsx:220",
+          "inside": false
+        },
+        "after": {
+          "tag": "body",
+          "role": null,
+          "name": "",
+          "src": null,
+          "inside": false
+        }
+      }
+    },
+    {
+      "check": "Tab reaches every control in the panel before moving on to the page",
+      "pass": true,
+      "observed": {
+        "tabbable": 20,
+        "reachedInside": 19,
+        "nonModal": true,
+        "stops": [
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Close side panel",
+            "src": "packages/twenty-front/src/modules/side-panel/components/SidePanelTopBar.tsx:257",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Export View",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "See deleted Companies",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Create Company",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Import Companies",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Create View",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Edit Layout",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Compose Email",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Compose Campaign",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Quick Lead",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Collapse sidebar",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Copy link to page",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Change theme to dark",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Change theme to light",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Show logs",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Ask AI@",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "New chat",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Open chat",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Search/",
+            "src": "packages/twenty-front/src/modules/ui/layout/selectable-list/components/SelectableListItem.tsx:53",
+            "inside": true,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "body",
+            "role": null,
+            "name": "",
+            "src": null,
+            "inside": false,
+            "ring": null
+          },
+          {
+            "tag": "div",
+            "role": "button",
+            "name": "NNorthstar Demo",
+            "src": "packages/twenty-front/src/modules/navigation/components/MultiWorkspaceDropdown/MultiWorkspaceDropdownButton.tsx:56",
+            "inside": false,
+            "ring": {
+              "outline": "auto 1px rgb(0, 95, 204)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Search",
+            "src": "packages/twenty-front/src/modules/navigation/components/NavigationDrawerHeader.tsx:100",
+            "inside": false,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Collapse sidebar",
+            "src": "packages/twenty-front/src/modules/navigation/components/NavigationDrawerHeader.tsx:100",
+            "inside": false,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "Home",
+            "src": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx:163",
+            "inside": false,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          },
+          {
+            "tag": "button",
+            "role": null,
+            "name": "AI",
+            "src": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx:163",
+            "inside": false,
+            "ring": {
+              "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+              "boxShadow": "none",
+              "focusVisible": true,
+              "visible": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "check": "Every Tab stop shows a visible focus indicator",
+      "pass": true,
+      "observed": [
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "auto 1px rgb(0, 95, 204)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        },
+        {
+          "outline": "solid 2px color(display-p3 0.276 0.384 0.837)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "default": {
+      "violations": [],
+      "passes": 21,
+      "incomplete": 1,
+      "checkedAt": "2026-12-06T18:39:00.540Z"
+    },
+    "filled": {
+      "violations": [],
+      "passes": 20,
+      "incomplete": 1,
+      "checkedAt": "2026-12-06T18:39:01.423Z"
+    }
+  },
+  "specs": {
+    "panel": {
+      "width": 400,
+      "height": 900,
+      "background": "color(display-p3 1 1 1)",
+      "color": "color(display-p3 0.2 0.2 0.2)",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none color(display-p3 0.2 0.2 0.2)",
+      "boxShadow": "none",
+      "gap": "normal"
+    },
+    "searchBar": {
+      "width": 399,
+      "height": 48,
+      "background": "color(display-p3 0.988 0.988 0.988)",
+      "color": "color(display-p3 0.2 0.2 0.2)",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "15.99px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "padding": "0px 8px",
+      "borderRadius": "0px",
+      "border": "0px none color(display-p3 0.2 0.2 0.2)",
+      "boxShadow": "none",
+      "gap": "16px"
+    },
+    "input": {
+      "width": 339,
+      "height": 16,
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "color(display-p3 0.2 0.2 0.2)",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none color(display-p3 0.2 0.2 0.2)",
+      "boxShadow": "none",
+      "gap": "normal"
+    },
+    "rowHighlighted": {
+      "width": 383,
+      "height": 32,
+      "background": "color(display-p3 0 0 0 / 0.039)",
+      "color": "color(display-p3 0.4 0.4 0.4)",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "padding": "0px 4px",
+      "borderRadius": "12px",
+      "border": "0px none color(display-p3 0.4 0.4 0.4)",
+      "boxShadow": "none",
+      "gap": "8px"
+    },
+    "row": {
+      "width": 24,
+      "height": 24,
+      "background": "color(display-p3 0 0 0 / 0.02)",
+      "color": "color(display-p3 0.4 0.4 0.4)",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "padding": "0px",
+      "borderRadius": "16px",
+      "border": "1px solid color(display-p3 0 0 0 / 0.039)",
+      "boxShadow": "none",
+      "gap": "normal"
+    }
+  }
+}
