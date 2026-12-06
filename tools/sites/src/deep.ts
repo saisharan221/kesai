@@ -103,6 +103,12 @@ export interface AnatomyEntry {
   selector: string;
   /** What starts this element's motion, if it has any ("open", "hover", "highlight"). */
   trigger?: string;
+  /**
+   * Repo-relative stylesheet a CSS-module class comes from. Hashed module classes
+   * (`_root_1bj9c_2`) do not name their file; without this a value is only sourced when exactly
+   * one module file has the rule.
+   */
+  styleFile?: string;
 }
 
 export interface MeasureOptions {
@@ -182,6 +188,10 @@ async function computed(page: Page, selector: string): Promise<Computed | null> 
   if (raw.radius && raw.radius !== "0px") values.radius = raw.radius;
   const bg = parseColor(raw.background);
   if (bg) values.background = toHex(bg);
+  // Wide-gamut colours (`color(display-p3 …)`) do not parse: keep them as computed.
+  else if (/^color\(/.test(raw.background) && !/\/\s*0\)$/.test(raw.background)) {
+    values.background = raw.background;
+  }
   if (px(raw.borderTopWidth) > 0 && raw.borderTopStyle !== "none") {
     values.border = `${raw.borderTopWidth} ${raw.borderTopStyle} ${hexOr(raw.borderTopColor)}`;
   }
@@ -274,7 +284,8 @@ function styledSource(
       new RegExp(`\\b(const|let)\\s+${styled.el}\\s*=\\s*styled`).test(l),
     );
     if (decl < 0) continue;
-    const open = lines.slice(decl, decl + 3).findIndex((l) => l.includes("`"));
+    // A typed `styled.div<{ … }>` puts the opening backtick a few lines down.
+    const open = lines.slice(decl, decl + 12).findIndex((l) => l.includes("`"));
     if (open < 0) continue;
     const found = findDeclaration(lines, blockLines(lines, decl + open, "`"), property);
     if (found >= 0) return { path: rel, line: found + 1, token: tokenOf(lines[found] ?? "") };
@@ -319,6 +330,7 @@ async function ruleSource(
   checkout: string,
   roots: string[],
   computedValue?: string,
+  styleFile?: string,
 ): Promise<Found | undefined> {
   const doc = (await cdp.send("DOM.getDocument", { depth: 0 })) as { root: { nodeId: number } };
   // Resolve the same element Playwright measured (first match).
@@ -351,7 +363,13 @@ async function ruleSource(
       );
       if (!sets) continue;
       const sel = r.rule.selectorList.selectors[r.matchingSelectors[0] ?? 0]?.text ?? "";
-      const found = locateRule(sel, property, styleFiles(checkout, roots), computedValue);
+      const found = locateRule(
+        sel,
+        property,
+        styleFiles(checkout, roots),
+        computedValue,
+        styleFile,
+      );
       if (found) return found;
       return undefined; // the winning rule was not found in source: do not fall back to a loser
     }
@@ -379,12 +397,23 @@ function enclosingClasses(lines: string[], i: number): string[] {
   return out;
 }
 
-function locateRule(
-  selector: string,
+/** `_root_1bj9c_2` → `root`: Vite's CSS-module class names (`_[local]_[hash]_[n]`). */
+const MODULE_CLASS = /\._([A-Za-z][A-Za-z0-9-]*?)_[A-Za-z0-9-]{5}_\d+(?![\w-])/g;
+
+export function locateRule(
+  rawSelector: string,
   property: Declared,
-  files: { rel: string; lines: string[] }[],
+  allFiles: { rel: string; lines: string[] }[],
   computedValue?: string,
+  styleFile?: string,
 ): Found | undefined {
+  const isModule = new RegExp(MODULE_CLASS.source).test(rawSelector);
+  const selector = rawSelector.replace(MODULE_CLASS, ".$1");
+  const files = isModule
+    ? allFiles.filter((f) => (styleFile ? f.rel === styleFile : /\.module\.s?css$/.test(f.rel)))
+    : allFiles;
+  // Module class names are local (`.root` is in many files): only a single hit is trusted.
+  const hits: Found[] = [];
   const allClasses = new Set([...selector.matchAll(/\.([A-Za-z0-9_-]+)/g)].map((m) => m[1] ?? ""));
   const last =
     selector
@@ -393,7 +422,10 @@ function locateRule(
       .filter(Boolean)
       .pop() ?? "";
   const classes = [...last.matchAll(/\.([A-Za-z0-9_-]+)/g)].map((m) => m[1] ?? "");
-  const pseudo = /(:[a-z-]+(\([^)]*\))?)+$/.exec(last.replace(/\.[A-Za-z0-9_-]+/g, ""))?.[0];
+  const bare = last.replace(/\.[A-Za-z0-9_-]+/g, "");
+  const pseudo = /(:[a-z-]+(\([^)]*\))?)+$/.exec(bare.replace(/\[[^\]]*\]/g, ""))?.[0];
+  // `[data-highlighted]` on the element: a nested `&[data-highlighted]` block in SCSS.
+  const attr = /\[([A-Za-z0-9_-]+)/.exec(bare)?.[1];
   for (const cls of [...classes].reverse()) {
     const bem = /^(.+?)((?:__|--)[A-Za-z0-9-]+)$/.exec(cls);
     for (const f of files) {
@@ -415,9 +447,16 @@ function locateRule(
         ];
         if (outer.some((c) => c && !allClasses.has(c) && !bemPrefixOf(c, allClasses))) continue;
         let at = s;
-        // A pseudo state lives in a nested `&:hover {` block (or on the selector line itself).
-        if (pseudo && !(f.lines[s] ?? "").includes(pseudo)) {
+        if (attr && !(f.lines[s] ?? "").includes(`[${attr}`)) {
           const inner = blockLinesAll(f.lines, s).find((i) =>
+            (f.lines[i] ?? "").includes(`&[${attr}`),
+          );
+          if (inner === undefined) continue;
+          at = inner;
+        }
+        // A pseudo state lives in a nested `&:hover {` block (or on the selector line itself).
+        if (pseudo && !(f.lines[at] ?? "").includes(pseudo)) {
+          const inner = blockLinesAll(f.lines, at).find((i) =>
             (f.lines[i] ?? "").includes(`&${pseudo}`),
           );
           if (inner === undefined) continue;
@@ -427,11 +466,15 @@ function locateRule(
         if (found < 0) continue;
         const declared = (f.lines[found] ?? "").split(":").slice(1).join(":").trim();
         if (/^none\b/.test(declared) && computedValue && !/^none\b/.test(computedValue)) continue;
-        return { path: f.rel, line: found + 1, token: tokenOf(f.lines[found] ?? "") };
+        const hit = { path: f.rel, line: found + 1, token: tokenOf(f.lines[found] ?? "") };
+        if (!isModule) return hit;
+        if (!hits.some((h) => h.path === hit.path)) hits.push(hit);
+        break;
       }
     }
+    if (isModule && hits.length) break;
   }
-  return undefined;
+  return isModule && hits.length === 1 ? hits[0] : undefined;
 }
 
 /** `.HelpDialog` encloses `&__key` for `.HelpDialog__key`: a BEM block of a selector class. */
@@ -473,7 +516,16 @@ export async function measurePart(
       const sourceFor = async (property: Declared, value?: string) =>
         styledSource(options.checkout, c.styled, property) ??
         (roots.length
-          ? await ruleSource(cdp, page, a.selector, property, options.checkout, roots, value)
+          ? await ruleSource(
+              cdp,
+              page,
+              a.selector,
+              property,
+              options.checkout,
+              roots,
+              value,
+              a.styleFile,
+            )
           : undefined);
       const motionSrc = async (kind: "transition" | "animation", value: string) => {
         const f = await sourceFor(kind, value);
@@ -628,7 +680,7 @@ export async function recordFlow(
         .boundingBox({ timeout: 1_000 })
         .catch(() => null);
       const pad = opts.framePad ?? 16;
-      const clip = box
+      const crop = box
         ? {
             x: Math.max(0, box.x - pad),
             y: Math.max(0, box.y - pad),
@@ -636,6 +688,8 @@ export async function recordFlow(
             height: Math.min(viewport.height - Math.max(0, box.y - pad), box.height + pad * 2),
           }
         : undefined;
+      // A closed panel can stay in the DOM, empty or moved off-screen: frame the viewport then.
+      const clip = crop && crop.width >= 1 && crop.height >= 1 ? crop : undefined;
       const png = await page.screenshot({
         type: "png",
         caret: "initial",

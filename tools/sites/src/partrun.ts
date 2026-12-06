@@ -210,8 +210,10 @@ export async function runPart(spec: PartSpec): Promise<void> {
     }
 
     // 3. Source, role, axe and measured values on the open part (light, then dark values).
+    // Unfrozen: FREEZE_CSS sets `transition: none`, which would hide every transition. The
+    // settle lets open animations finish first.
     const source = definitionSource(spec);
-    const page = await openPage(browser, spec, "light");
+    const page = await openPage(browser, spec, "light", false);
     let measured: Measured;
     let role = "unknown";
     let tagged: Awaited<ReturnType<typeof sourceOf>>;
@@ -244,7 +246,7 @@ export async function runPart(spec: PartSpec): Promise<void> {
       track(page);
       await page.context().close();
     }
-    const dark = await openPage(browser, spec, "dark");
+    const dark = await openPage(browser, spec, "dark", false);
     try {
       await spec.open(dark, "dark");
       await settle(dark, 600);
