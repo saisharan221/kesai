@@ -13,3 +13,10 @@ export const OG = {
   ice: "#dfeaff",
   line: "#232528",
 } as const;
+
+/**
+ * Every text size the tokens declare, in px: Tailwind's xs–5xl plus the UI roles in tokens.css
+ * (2xs 11, meta 13, caption 14, ui 15). Design checks read it as the declared type scale, so steps
+ * like 14 / 15 / 16 count as roles, not near-duplicates. Keep in sync with tokens.css.
+ */
+export const TYPE_SCALE_PX = [11, 12, 13, 14, 15, 16, 18, 20, 24, 30, 36, 48] as const;
