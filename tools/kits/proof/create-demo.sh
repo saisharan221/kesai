@@ -26,8 +26,8 @@ const fs = require("fs");
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/,(\s*[}\]])/g, "$1");
 for (const f of ["tsconfig.json", "tsconfig.app.json"]) {
   const j = JSON.parse(strip(fs.readFileSync(f, "utf8")));
-  j.compilerOptions = { ...(j.compilerOptions || {}), baseUrl: ".", paths: { "@/*": ["./src/*"] } };
-  if (f === "tsconfig.app.json") j.compilerOptions.ignoreDeprecations = "6.0";
+  // No baseUrl: TypeScript 7 removed it, and paths resolve from the tsconfig without it.
+  j.compilerOptions = { ...(j.compilerOptions || {}), paths: { "@/*": ["./src/*"] } };
   fs.writeFileSync(f, JSON.stringify(j, null, 2));
 }'
 cat > vite.config.ts <<'TS'
@@ -42,7 +42,7 @@ export default defineConfig({
 });
 TS
 
-npx --yes shadcn@latest init --yes --defaults --base-color neutral >/dev/null 2>&1 || npx --yes shadcn@latest init --yes --defaults
+npx --yes shadcn@latest init --yes --defaults
 for kit in ${kits[@]+"${kits[@]}"}; do
   npx --yes shadcn@latest add --yes --overwrite "$origin/r/$kit.json"
 done
