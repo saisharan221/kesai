@@ -8,10 +8,13 @@
 // - Draft parts are shown (production serves approved parts only). Their stored gate fails until
 //   a reviewer signs them off, so the page says "in review" and /sites lists them under
 //   "Earlier captures".
-// - Matches resolve against LOCAL_PREVIEWS (a copy of the live catalog entries), not the database.
+// - Matches resolve against the database catalogue when one is configured (DATABASE_URL), as in
+//   production; only without a database do they fall back to LOCAL_PREVIEWS, a small copy of
+//   live catalogue entries.
 import { LOCAL_PREVIEWS } from "./sites.local-previews.ts";
 import {
   type AssetUrl,
+  catalogEntries,
   type GalleryPartRow,
   galleryOf,
   galleryPartsOf,
@@ -50,7 +53,12 @@ const DIST = "../../../../tools/sites/dist/";
 const SHOWN = new Set(["approved", "draft"]);
 const BY_ID: ReadonlyMap<string, MatchEntry> = new Map(LOCAL_PREVIEWS.map((e) => [e.id, e]));
 
-let loaded: Promise<{ bundle: Bundle; asset: AssetUrl; routes: Map<string, string> }> | null = null;
+let loaded: Promise<{
+  bundle: Bundle;
+  asset: AssetUrl;
+  routes: Map<string, string>;
+  byId: ReadonlyMap<string, MatchEntry>;
+}> | null = null;
 
 async function load() {
   loaded ??= (async () => {
@@ -85,7 +93,9 @@ async function load() {
       parts: ((raw?.parts ?? []) as PartRow[]).filter((p) => SHOWN.has(p.status)),
     };
     const asset: AssetUrl = (key) => (key ? (urls.get(key) ?? "") : "");
-    return { bundle, asset, routes };
+    const ids = [...new Set(bundle.parts.flatMap((p) => (p.matches ?? []).map((m) => m.id)))];
+    const byId = (await catalogEntries(ids)) ?? BY_ID;
+    return { bundle, asset, routes, byId };
   })();
   return loaded;
 }
@@ -99,7 +109,7 @@ function partRows(bundle: Bundle, slug?: string): { part: PartRow; screen: Scree
 }
 
 export async function localGallery(): Promise<SitesGallery> {
-  const { bundle, asset } = await load();
+  const { bundle, asset, byId } = await load();
   const live = bundle.sites.filter((s) => !s.archived);
   const bySlug = new Map(live.map((s) => [s.slug, s]));
   const rows: GalleryPartRow[] = partRows(bundle).flatMap(({ part, screen }) => {
@@ -125,11 +135,11 @@ export async function localGallery(): Promise<SitesGallery> {
   for (const { part } of rows) {
     counts.set(part.siteSlug, (counts.get(part.siteSlug) ?? 0) + (part.states?.length ?? 0));
   }
-  return galleryOf(live, galleryPartsOf(rows, BY_ID, asset), bundle.screens, counts, asset);
+  return galleryOf(live, galleryPartsOf(rows, byId, asset), bundle.screens, counts, asset);
 }
 
 export async function localSitePage(slug: string): Promise<SitePage | null> {
-  const { bundle, asset, routes } = await load();
+  const { bundle, asset, routes, byId } = await load();
   const site = bundle.sites.find((s) => s.slug === slug && !s.archived);
   if (!site) return null;
   const screens = bundle.screens
@@ -140,5 +150,5 @@ export async function localSitePage(slug: string): Promise<SitePage | null> {
     .sort((a, b) => a.screen.position - b.screen.position || a.part.position - b.part.position)
     .map(({ part, screen }) => ({ part, screen: screen.slug }));
   const more = (await localGallery()).sites.filter((s) => s.slug !== slug);
-  return sitePageOf(site, screens, parts, BY_ID, more, asset);
+  return sitePageOf(site, screens, parts, byId, more, asset);
 }

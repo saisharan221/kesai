@@ -277,6 +277,17 @@ function cropOf(crop: PartCrop | null | undefined, asset: AssetUrl): CropView | 
   };
 }
 
+/**
+ * Catalogue entries for these preview ids from the database, or null when no database is
+ * configured. Local dev uses this so a local bundle matches against the real catalogue.
+ */
+export async function catalogEntries(
+  ids: readonly string[],
+): Promise<Map<string, MatchEntry> | null> {
+  if (!isDbConfigured()) return null;
+  return safe("catalogEntries", new Map<string, MatchEntry>(), (db) => entries(db, ids));
+}
+
 /** Previews by id as compare entries with card images (gone or archived ones dropped). */
 async function entries(db: Database, ids: readonly string[]): Promise<Map<string, MatchEntry>> {
   if (!ids.length) return new Map();
