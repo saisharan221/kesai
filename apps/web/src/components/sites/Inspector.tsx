@@ -3,12 +3,7 @@
 // its grade, a same-scale side-by-side and what differs. "Build it like this" is the one primary
 // action. v1 parts (no teardown) keep the same order and skip what they don't have.
 import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@cc/core";
-import {
-  BUILT_WITH_LABELS,
-  type BuiltWithClaim,
-  buildPartPrompt,
-  checklistGaps,
-} from "@cc/core/sites";
+import { BUILT_WITH_LABELS, type BuiltWithClaim, buildPartPrompt } from "@cc/core/sites";
 import { button, cn, Icon, iconButton } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
@@ -24,6 +19,7 @@ import {
   type PartA11y,
   pickVariant,
   shortCommit,
+  stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
 import { LibMark, previewSrc } from "../CompareGrid.tsx";
@@ -105,9 +101,67 @@ function H3({ id, children }: { id?: string; children: string }) {
 // ---------------------------------------------------------------------------------------------
 // Details column: what it is, where it lives, how it behaves.
 
+/** axe-core's result for the part: the count, and (collapsed) each violated rule with its impact. */
+function AxeSummary({ a11y }: { a11y: PartA11y }) {
+  const axe = a11y.axe;
+  const count = axe?.violations ?? null;
+  const rules = axe?.rules ?? [];
+  const headline =
+    count === null
+      ? "Axe not run yet"
+      : count === 0
+        ? "No axe violations"
+        : `${count} axe ${count === 1 ? "violation" : "violations"}`;
+  const meta = (
+    <span className="text-fg-subtle">
+      Role <code className="font-mono text-meta text-fg-muted">{a11y.role}</code>
+      {axe && <>, checked {captureDate(axe.checkedAt)}</>}
+    </span>
+  );
+  if (!rules.length)
+    return (
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-item bg-surface p-3 text-meta">
+        <span className="font-medium text-fg">{headline}</span>
+        {meta}
+      </p>
+    );
+  return (
+    <details className="group/axe rounded-item bg-surface text-meta">
+      <summary className="flex min-h-6 cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-item p-3 outline-offset-2 [&::-webkit-details-marker]:hidden">
+        <span className="inline-flex items-center gap-1.5 font-medium text-fg">
+          <Icon
+            name="chevronRight"
+            size={13}
+            className="shrink-0 self-center text-fg-subtle transition-transform duration-150 group-open/axe:rotate-90"
+          />
+          {headline}
+        </span>
+        {meta}
+      </summary>
+      <ul className="flex flex-col gap-2.5 px-3 pb-3 pl-8">
+        {rules.map((r) => (
+          <li key={r.id}>
+            <span className="text-fg">{r.help ?? r.id}</span>
+            <span className="block text-fg-subtle">
+              {stateLabel(r.impact)}, {r.nodes} {r.nodes === 1 ? "element" : "elements"},{" "}
+              <a
+                href={`https://dequeuniversity.com/rules/axe/latest/${r.id}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="font-mono underline decoration-line-strong underline-offset-4 hover:text-fg"
+              >
+                {r.id}
+              </a>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function Behaviour({ a11y }: { a11y: PartA11y }) {
   const passed = a11y.keyboard.filter((k) => k.pass).length;
-  const axe = a11y.axe?.violations ?? null;
   return (
     <section aria-labelledby="part-behaviour" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -126,19 +180,7 @@ function Behaviour({ a11y }: { a11y: PartA11y }) {
           </li>
         ))}
       </ul>
-      <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-item bg-surface p-3 text-meta">
-        <span className="font-medium text-fg">
-          {axe === null
-            ? "Axe not run yet"
-            : axe === 0
-              ? "No axe violations"
-              : `${axe} axe ${axe === 1 ? "violation" : "violations"}`}
-        </span>
-        <span className="text-fg-subtle">
-          Role <code className="font-mono text-meta text-fg-muted">{a11y.role}</code>
-          {a11y.axe && <>, checked {captureDate(a11y.axe.checkedAt)}</>}
-        </span>
-      </p>
+      <AxeSummary a11y={a11y} />
     </section>
   );
 }
@@ -155,6 +197,9 @@ function teardownPrompt(base: string, part: PartView, site: TeardownSite | null,
   if (t.noMatch) lines.push(`No installable component fits: ${t.noMatch.reason}`);
   lines.push(`Cover these states: ${t.states.map((s) => s.state).join(", ")}.`);
   const failing = t.a11y?.keyboard.filter((k) => !k.pass) ?? [];
+  const rules = t.a11y?.axe?.rules ?? [];
+  if (rules.length)
+    lines.push(`Avoid the original's axe violations: ${rules.map((r) => r.id).join(", ")}.`);
   if (failing.length)
     lines.push(`Do better than the original here: ${failing.map((k) => k.check).join("; ")}.`);
   if (site && !site.copy.canCopyIntoClosedSource)
@@ -214,9 +259,7 @@ export function PartDetails({ siteSlug, siteName, siteUrl, site, part }: PartDet
           >
             {part.typeLabel}
           </Link>
-          {t?.review?.at && checklistGaps(t.review).length === 0 && (
-            <>, reviewed {captureDate(t.review.at)}</>
-          )}
+          {t?.gate?.pass && <>, reviewed {captureDate(t.review?.at ?? t.gate.checkedAt)}</>}
         </p>
         {part.notes && <p className="text-sm leading-relaxed text-fg-muted">{part.notes}</p>}
         <button

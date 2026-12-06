@@ -32,3 +32,22 @@ describe("gradesOf", () => {
     ]);
   });
 });
+
+describe("Twenty fixture", () => {
+  test("uses fictional records only (no real brands as data)", async () => {
+    const { REAL_BRANDS } = await import("@cc/core/sites");
+    const { fixtureSitePage } = await import("./sites.fixture.ts");
+    const page = fixtureSitePage("twenty", []);
+    expect(page).not.toBeNull();
+    const text = page?.parts.flatMap((p) => [
+      p.label,
+      p.notes ?? "",
+      ...(p.teardown?.states ?? []).flatMap((s) => [
+        s.note ?? "",
+        ...s.variants.map((v) => decodeURIComponent(v.image)),
+      ]),
+    ]);
+    expect(text?.join("\n")).not.toMatch(REAL_BRANDS);
+    expect(page?.site.teardown?.seed?.fictional).toBe(true);
+  });
+});

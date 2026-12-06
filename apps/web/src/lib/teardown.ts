@@ -6,6 +6,7 @@ import {
   type CaptureMethod,
   type CopyVerdict,
   copyVerdict,
+  type GateOutcome,
   type MatchDiff,
   type MatchGrade,
   type NoMatch,
@@ -14,12 +15,22 @@ import {
   type PartReview,
   type PartSource,
   type PartState,
-  type PartStateCapture,
+  type PublishedPartState,
   type ScreenVariant,
+  type SiteSeed,
   type SiteVersion,
 } from "@cc/core/sites";
 
-export type { MatchDiff, MatchGrade, PartA11y, PartReview, PartSource, PartState, SiteVersion };
+export type {
+  GateOutcome,
+  MatchDiff,
+  MatchGrade,
+  PartA11y,
+  PartReview,
+  PartSource,
+  PartState,
+  SiteVersion,
+};
 
 /** Product-level facts for a teardown: what was captured, from which code, under which licence. */
 export interface TeardownSite {
@@ -31,6 +42,10 @@ export interface TeardownSite {
   repo: string;
   /** From `copyVerdict(licence)`: whether its code may go into closed-source work, and why. */
   copy: CopyVerdict;
+  /** What a self-hosted capture ran on (always fictional records). */
+  seed: SiteSeed | null;
+  /** The quality gate over the site's approved parts; only a pass makes it a verified teardown. */
+  gate: GateOutcome | null;
 }
 
 export function teardownSite(row: {
@@ -38,6 +53,8 @@ export function teardownSite(row: {
   licence: string | null;
   repo: string | null;
   version: SiteVersion | null;
+  seed?: SiteSeed | null;
+  gate?: GateOutcome | null;
 }): TeardownSite | null {
   if (!row.licence || !row.repo || !row.version) return null;
   return {
@@ -46,7 +63,14 @@ export function teardownSite(row: {
     version: row.version,
     repo: row.repo,
     copy: copyVerdict(row.licence),
+    seed: row.seed ?? null,
+    gate: row.gate ?? null,
   };
+}
+
+/** A teardown that passed the stored quality gate (never inferred from which fields are set). */
+export function isVerified(gate: GateOutcome | null | undefined): boolean {
+  return gate?.pass === true;
 }
 
 /** One captured image of a state. */
@@ -57,13 +81,11 @@ export interface StateImage {
   /** Image pixels at the capture scale (1.5×), like `PartCrop`. */
   width: number;
   height: number;
+  /** Colour at the crop's edges, for a matching stage. */
+  tone?: string;
 }
 
-/**
- * A captured state with the images to show for it. The schema records which variants a state was
- * captured in; until it also records their image keys, only `default` has pictures (the part's
- * crop) and other states show as listed, without an image.
- */
+/** A captured state with an image per captured variant (`default` falls back to the part crop). */
 export interface StateView {
   state: PartState;
   variants: StateImage[];
@@ -87,6 +109,8 @@ export interface TeardownPart {
   grades: GradedMatch[];
   noMatch: NoMatch | null;
   review: PartReview | null;
+  /** The stored quality gate result for this part. */
+  gate: GateOutcome | null;
 }
 
 /** What /compare/$type needs about one real part to list it under "How real products build it". */
@@ -112,14 +136,21 @@ export function gradesOf(matches: readonly PartMatch[] | null | undefined): Grad
   );
 }
 
-/** Capture records → views, giving `default` the part's crop until states carry images. */
+/** Published states → views: one image per captured variant, URLs resolved by `url`. */
 export function stateViews(
-  states: readonly PartStateCapture[],
+  states: readonly PublishedPartState[],
+  url: (key: string) => string,
   crop: { light: string; dark: string | null; width: number; height: number } | null,
 ): StateView[] {
   return states.map((s) => {
     const variants: StateImage[] = [];
-    if (s.state === "default" && crop) {
+    for (const v of s.variants) {
+      const c = s.crops?.[v];
+      const image = c ? url(c.key) : "";
+      if (c && image)
+        variants.push({ variant: v, image, width: c.width, height: c.height, tone: c.tone });
+    }
+    if (!variants.length && s.state === "default" && crop) {
       variants.push({
         variant: "light",
         image: crop.light,

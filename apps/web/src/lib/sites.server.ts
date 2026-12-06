@@ -274,11 +274,12 @@ function teardownOf(
   const review = part.review as PartReview | string | null;
   return {
     source: part.source,
-    states: stateViews(part.states ?? [], cropOf(part.crop)),
+    states: stateViews(part.states ?? [], previewAsset, cropOf(part.crop)),
     a11y: part.a11y ?? null,
     grades: gradesOf(liveMatches(part.matches ?? [], live)),
     noMatch: part.noMatch ?? null,
     review: typeof review === "string" ? { note: review } : review,
+    gate: part.gate ?? null,
   };
 }
 
@@ -318,6 +319,8 @@ async function galleryParts(db: Database, type?: string, limit = 200): Promise<G
       licence: sites.licence,
       repo: sites.repo,
       version: sites.version,
+      seed: sites.seed,
+      gate: sites.gate,
     })
     .from(siteParts)
     .innerJoin(siteScreens, eq(siteParts.screenId, siteScreens.id))

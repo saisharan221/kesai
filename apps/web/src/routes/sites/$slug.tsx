@@ -14,7 +14,7 @@ import { site } from "../../lib/site.ts";
 import { fetchSitePage } from "../../lib/sites.functions.ts";
 import type { PartView, SitePage, SiteSummary } from "../../lib/sites.server.ts";
 import { captureDate, shortUrl, sitePath } from "../../lib/sites.ts";
-import { captureLine, repoLabel } from "../../lib/teardown.ts";
+import { captureLine, isVerified, repoLabel } from "../../lib/teardown.ts";
 
 interface SiteSearch {
   /** `<screen>/<part>`: the selected part, shareable. */
@@ -200,6 +200,12 @@ function ProductHeader({ page }: { page: SitePage }) {
           <span className="block text-meta text-fg-subtle">
             {parts.length} {parts.length === 1 ? "part" : "parts"}
             {t ? `, ${states} states` : ", not traced to source yet"}
+            {t && !isVerified(t.gate) && ", in review"}
+            {t?.seed && (
+              <span title={t.seed.description} className="cursor-help">
+                , fictional data
+              </span>
+            )}
           </span>
         </Fact>
         {t && (

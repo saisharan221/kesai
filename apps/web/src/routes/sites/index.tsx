@@ -11,6 +11,7 @@ import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/s
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
 import type { GalleryPart, SiteSummary } from "../../lib/sites.server.ts";
+import { isVerified } from "../../lib/teardown.ts";
 
 interface SitesSearch {
   /** A component type: browse real parts of that type instead of products. */
@@ -194,7 +195,8 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
           <span className="truncate text-sm font-medium text-fg">{s.name}</span>
         </span>
         <span className="block truncate text-meta text-fg-subtle">
-          {s.partCount} {s.partCount === 1 ? "part" : "parts"}, public pages
+          {s.partCount} {s.partCount === 1 ? "part" : "parts"},{" "}
+          {s.teardown ? "in review" : "public pages"}
         </span>
       </span>
     </Link>
@@ -212,9 +214,9 @@ function SitesIndex() {
       .filter((t) => t.count >= MIN_TYPE_PARTS)
       .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
   }, [parts]);
-  // Teardowns lead; earlier (v1) captures follow, compact.
-  const deep = sites.filter((s) => s.teardown);
-  const earlier = sites.filter((s) => !s.teardown);
+  // Verified teardowns (stored gate passed) lead; everything else follows, compact.
+  const deep = sites.filter((s) => isVerified(s.teardown?.gate));
+  const earlier = sites.filter((s) => !isVerified(s.teardown?.gate));
   // ?type= and ?pattern= still work as links (search, screen notes): a flat list of real parts.
   const filter = type
     ? { label: `${typeLabel(type)} in real products`, parts: parts.filter((p) => p.type === type) }
@@ -289,8 +291,9 @@ function SitesIndex() {
                     Earlier captures
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm text-fg-muted">
-                    Screenshots of public pages, taken before teardowns. They have no source links,
-                    states or graded matches yet, so none meet the teardown standard.
+                    Public-page captures from before teardowns, and teardowns still in review. None
+                    pass the teardown gate yet, so source links, states or graded matches may be
+                    missing.
                   </p>
                   <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
                     {earlier.map((s) => (

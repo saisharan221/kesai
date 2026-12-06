@@ -348,12 +348,20 @@ const REPO = "https://github.com/twentyhq/twenty";
 const COMMIT = "8c1f2e9b4a7d3c6e5f0a1b2c3d4e5f6a7b8c9d0e";
 const blob = (path: string, line: number) => `${REPO}/blob/${COMMIT}/${path}#L${line}`;
 
+const GATE = { pass: true, failures: [], checkedAt: "2026-12-05T16:30:00.000Z" };
+
 const TWENTY: TeardownSite = {
   captureMethod: "self-hosted",
   licence: "AGPL-3.0-only",
   version: { tag: "v1.4.0", commit: COMMIT },
   repo: REPO,
   copy: copyVerdict("AGPL-3.0-only"),
+  seed: {
+    description:
+      "Twenty's dev seed with every company, person and logo replaced by invented ones and plain colour squares.",
+    fictional: true,
+  },
+  gate: GATE,
 };
 
 function entry(
@@ -546,6 +554,20 @@ const PARTS: FixturePart[] = [
           ],
           axe: {
             violations: 2,
+            rules: [
+              {
+                id: "button-name",
+                impact: "critical",
+                nodes: 2,
+                help: "Buttons must have discernible text",
+              },
+              {
+                id: "aria-dialog-name",
+                impact: "serious",
+                nodes: 1,
+                help: "ARIA dialog and alertdialog nodes should have an accessible name",
+              },
+            ],
             checkedAt: CHECKED,
           },
         },
@@ -584,6 +606,7 @@ const PARTS: FixturePart[] = [
         ],
         noMatch: null,
         review: REVIEW,
+        gate: GATE,
       },
     },
   },
@@ -652,7 +675,7 @@ const PARTS: FixturePart[] = [
               note: "Ignored; focus stays put.",
             },
           ],
-          axe: { violations: 0, checkedAt: CHECKED },
+          axe: { violations: 0, rules: [], checkedAt: CHECKED },
         },
         grades: [
           {
@@ -681,6 +704,7 @@ const PARTS: FixturePart[] = [
         ],
         noMatch: null,
         review: REVIEW,
+        gate: GATE,
       },
     },
   },
@@ -752,6 +776,14 @@ const PARTS: FixturePart[] = [
           ],
           axe: {
             violations: 1,
+            rules: [
+              {
+                id: "aria-required-children",
+                impact: "critical",
+                nodes: 1,
+                help: "Certain ARIA roles must contain particular children",
+              },
+            ],
             checkedAt: CHECKED,
           },
         },
@@ -761,6 +793,7 @@ const PARTS: FixturePart[] = [
             "No installable kanban in the catalogue groups cards by a record field, shows per-column counts and moves cards by keyboard. The boards we have are drag-only demos with fixed columns.",
         },
         review: REVIEW,
+        gate: GATE,
       },
     },
   },
