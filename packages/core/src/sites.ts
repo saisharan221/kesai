@@ -1283,6 +1283,18 @@ export const designMdPathSchema = repoRelative.refine(
 );
 
 /**
+ * One plain-language sentence saying what the part is and where it sits, for cards and MCP:
+ * "A search-and-run panel docked to the right edge." No trailing period required.
+ */
+export const PART_SUMMARY_MAX = 90;
+export const partSummarySchema = z
+  .string()
+  .trim()
+  .min(10)
+  .max(PART_SUMMARY_MAX)
+  .refine((s) => !s.includes("\n"), "A summary is one line");
+
+/**
  * A part captured the old way: a public page with no source, no states or no accessibility
  * record. Pages and MCP hide legacy parts unless asked; they are not teardowns.
  */

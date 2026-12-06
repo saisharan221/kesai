@@ -402,6 +402,7 @@ export async function buildSite(
         noMatch: part.noMatch && part.review?.by && part.review.at ? part.noMatch : null,
         kit: part.kit ?? null,
         verification: part.verification ?? null,
+        summary: part.summary ?? null,
         legacy: isLegacyPart(part),
         // Only a completed review is public (who approved it and when); notes stay in git.
         review:

@@ -6,6 +6,7 @@ import {
   isLegacyPart,
   keyboardCheckSchema,
   partKitSchema,
+  partSummarySchema,
   partVerificationSchema,
   verificationFileSchema,
 } from "./sites.ts";
@@ -166,5 +167,14 @@ describe("DESIGN.md, legacy and check ids", () => {
       ok(keyboardCheckSchema, { id: "Escape Closes", check: "Escape closes it", pass: true }),
     ).toBe(false);
     expect(ok(keyboardCheckSchema, { check: "Escape closes it", pass: true })).toBe(true);
+  });
+});
+
+describe("part summary", () => {
+  it("is one plain line of at most 90 characters", () => {
+    expect(ok(partSummarySchema, "A search-and-run panel docked to the right edge.")).toBe(true);
+    expect(ok(partSummarySchema, "Short")).toBe(false);
+    expect(ok(partSummarySchema, "x".repeat(91))).toBe(false);
+    expect(ok(partSummarySchema, "A panel.\nWith a second line")).toBe(false);
   });
 });

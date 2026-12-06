@@ -571,6 +571,18 @@ describe("teardowns build", () => {
     expect(rows.sites[0]?.legacy).toBe(true);
   });
 
+  it("carries the part summary into rows, and fails praise in it", async () => {
+    const site = parsed((r) => {
+      part0(r).summary = "A sort menu under the table toolbar.";
+    });
+    const rows = await buildSite(site, { put: () => {} }, await content());
+    expect(rows.parts[0]?.summary).toBe("A sort menu under the table toolbar.");
+    const praise = parsed((r) => {
+      part0(r).summary = "A sleek sort menu under the toolbar.";
+    });
+    expect(failuresOf(praise)).toEqual(["notes"]);
+  });
+
   it("never publishes an unreviewed no-match", async () => {
     const site = parsed((r) => {
       part0(r).matches = [];

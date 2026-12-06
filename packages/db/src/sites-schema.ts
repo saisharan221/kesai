@@ -175,6 +175,8 @@ export const siteParts = appSchema.table(
     review: jsonb("review").$type<PartReview>(),
     /** The part's quality gate result, written by build-sites; the page reads it as is. */
     gate: jsonb("gate").$type<GateOutcome>(),
+    /** One plain sentence: what the part is and where it sits (0008). */
+    summary: text("summary"),
     /** The installable kit (shadcn registry item) for this part, from tools/kits (0007). */
     kit: jsonb("kit").$type<PartKit>(),
     /** Behaviour and visual results against the kit, from tools/verify (0007). */

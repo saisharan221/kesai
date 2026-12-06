@@ -139,6 +139,9 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
   if (ctx.screen.specs) {
     for (const problem of specsSanity(ctx.screen.specs, ctx.theme)) fail("specs", problem);
   }
+  if (part.summary && GENERIC_PRAISE.test(part.summary)) {
+    fail("notes", `summary says "${GENERIC_PRAISE.exec(part.summary)?.[0]}": say what it is`);
+  }
   if (part.notes && GENERIC_PRAISE.test(part.notes)) {
     fail("notes", `notes say "${GENERIC_PRAISE.exec(part.notes)?.[0]}": name the mechanism`);
   }

@@ -233,6 +233,7 @@ async function writeRows(databaseUrl: string, plan: Plan) {
                 "kit",
                 "verification",
                 "legacy",
+                "summary",
               ].map((c) => [
                 c.replace(/_([a-z])/g, (_, l: string) => l.toUpperCase()),
                 excluded(c),

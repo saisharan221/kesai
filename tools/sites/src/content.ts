@@ -20,6 +20,7 @@ import {
   partReviewSchema,
   partSourceSchema,
   partStatesSchema,
+  partSummarySchema,
   partVerificationSchema,
   repoUrlSchema,
   SCREEN_DENSITIES,
@@ -82,6 +83,8 @@ export const partSchema = z
   .object({
     slug: slugSchema,
     label: z.string().trim().min(1).max(60),
+    /** One plain sentence: what it is and where it sits (≤ 90 characters). */
+    summary: partSummarySchema.optional(),
     type: componentTypeSchema,
     /** DOM selector the capture measures for `box` (preferred: re-capturable and auditable). */
     selector: selector.optional(),

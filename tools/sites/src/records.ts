@@ -44,6 +44,17 @@ function issues(error: { issues: { path: PropertyKey[]; message: string }[] }): 
     .join("\n");
 }
 
+/** A results file that so far holds only raw `runs`, without the kit run at its top level. */
+function pendingResult(value: unknown): boolean {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !("behaviour" in value) &&
+    !("against" in value) &&
+    Array.isArray((value as { runs?: unknown }).runs)
+  );
+}
+
 /**
  * A copy of the site with each part's kit and verification attached from their record files.
  * Throws on an invalid record, a record for an unknown or ambiguous part, or a part that also
@@ -82,7 +93,12 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
           }
           next.kit = parsed.data;
         }
-        if (results.has(part.slug)) {
+        // A results file with only raw runs (E ran the original, not the kit yet) is not a
+        // verification: the part stays without one, and the gate says a kit needs one.
+        const result = results.get(part.slug);
+        if (pendingResult(result)) {
+          console.warn(`[records] ${where("verification", part.slug)}: no kit run yet, skipped`);
+        } else if (results.has(part.slug)) {
           if (part.verification) {
             throw new Error(`${where("verification", part.slug)}: the part also has one inline`);
           }

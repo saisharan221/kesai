@@ -94,6 +94,12 @@ describe("kit and verification records", () => {
     expect(filter?.kit).toBeUndefined();
   });
 
+  it("skips a results file that has only raw runs so far (no kit run yet)", () => {
+    const out = attachRecords(site(), dirs({ sort: KIT }, { sort: { runs: RESULT.runs } }));
+    expect(parts(out)[0]?.kit?.kind).toBe("rebuild");
+    expect(parts(out)[0]?.verification).toBeUndefined();
+  });
+
   it("leaves a site without records untouched", () => {
     const s = site();
     expect(attachRecords(s, dirs())).toBe(s);
