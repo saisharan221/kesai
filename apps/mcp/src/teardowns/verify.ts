@@ -33,12 +33,19 @@ export const VISUAL_FLOOR = 0.9;
 
 export const VERIFY_PACKAGE = "@kesai/verify";
 
-export function verifyCommand(site: string, part: string, url?: string): string {
-  return `npx ${VERIFY_PACKAGE} ${site}/${part} --url ${url ?? "http://localhost:5173"} --json`;
+/** `bunx @kesai/verify <site>/<part-slug> --url … --json` (tools/verify cli.ts). */
+export function verifyCommand(site: string, partSlug: string, url?: string): string {
+  return `bunx ${VERIFY_PACKAGE} ${site}/${partSlug} --url ${url ?? "http://localhost:5173"} --json`;
+}
+
+/** The zero-install path: the portable Playwright spec a kit ships (`<part>.kesai.spec.ts`). */
+export function specCommand(files: readonly string[], url?: string): string | null {
+  const spec = files.find((f) => f.endsWith(".kesai.spec.ts"));
+  return spec ? `KESAI_URL=${url ?? "http://localhost:5173"} npx playwright test ${spec}` : null;
 }
 
 export const VERIFY_OUTPUT_GUIDE = [
-  "The command prints one JSON object: `behaviour` (passed, total, checks[] of { id, pass, note? }) and `visual` (score 0–1, perState[] of { state, variant, score }).",
+  "With `--json` the command prints one JSON object: `behaviour` (passed, total, checks[] of { id, pass, note? }), `visual` (score 0–1, perState[] of { state, variant, score }) and `original` (the same checks on the original product). Exit code 0 = every behaviour check passed, 1 = one failed, 2 = usage or setup error.",
   "Behaviour checks are the keyboard and screen-reader behaviours the kit promises; every one must pass.",
   `Visual scores compare your render with the kit's published render per state; within ${VISUAL_TOLERANCE} of the published score is a match.`,
   "Pass the whole JSON back to verify_build as `result` and it tells you what to fix.",
