@@ -60,6 +60,8 @@ const spec: PartSpec = {
   open: async (page) => {
     await page.locator(BAR).first().waitFor({ state: "visible" });
   },
+  // Floats over the canvas with a shadow: keep its edge in the crop.
+  pad: 16,
   selector: () => BAR,
   states: [
     {

@@ -65,6 +65,11 @@ export interface PartSpec {
   ready: string;
   /** Bring the part into its default state on a freshly loaded page. */
   open: (page: Page, variant: ScreenVariant) => Promise<void>;
+  /**
+   * Margin around the part's box, in CSS px (default 0). Use it for parts that float over the page
+   * (a dialog with a shadow), so the crop keeps their edge. Written to site.json as `pad`.
+   */
+  pad?: number;
   /** The part's root element (what is boxed and cropped). */
   selector: (variant: ScreenVariant) => string;
   /** The element carrying the part's role (defaults to `selector`), e.g. a dialog's outer node. */
@@ -166,6 +171,7 @@ export async function runPart(spec: PartSpec): Promise<void> {
               selector: spec.selector(variant),
               state: st.state,
               variant,
+              pad: spec.pad ?? 0,
             }),
           );
         } catch (error) {
@@ -355,6 +361,7 @@ export async function runPart(spec: PartSpec): Promise<void> {
     part.states = states;
     part.a11y = a11y;
     part.box = partBox;
+    part.pad = spec.pad ?? 0;
     if (partBoxPhone) part.boxPhone = partBoxPhone;
     saveSite(site);
 

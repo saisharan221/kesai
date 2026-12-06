@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T21:18:05.240Z",
+  "capturedAt": "2026-12-06T21:31:52.375Z",
   "instance": {
     "tag": "v0.18.1",
     "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "canvas.toolbar.default.light.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "canvas.toolbar.default.dark.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "canvas.toolbar.default.phone.webp",
       "box": {
-        "x": 0.0218,
-        "y": 0.019,
-        "w": 0.9563,
-        "h": 0.0474
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.0853
       },
       "rect": {
         "x": 8.515625,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "canvas.toolbar.selected.light.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "canvas.toolbar.selected.dark.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -148,10 +148,10 @@
       "variant": "phone",
       "file": "canvas.toolbar.selected.phone.webp",
       "box": {
-        "x": 0.0218,
-        "y": 0.019,
-        "w": 0.9563,
-        "h": 0.0474
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.0853
       },
       "rect": {
         "x": 8.515625,
@@ -172,10 +172,10 @@
       "variant": "light",
       "file": "canvas.toolbar.hover.light.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -196,10 +196,10 @@
       "variant": "dark",
       "file": "canvas.toolbar.hover.dark.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -220,10 +220,10 @@
       "variant": "light",
       "file": "canvas.toolbar.focus.light.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -244,10 +244,10 @@
       "variant": "dark",
       "file": "canvas.toolbar.focus.dark.webp",
       "box": {
-        "x": 0.309,
-        "y": 0.0178,
-        "w": 0.3819,
-        "h": 0.0489
+        "x": 0.2979,
+        "y": 0,
+        "w": 0.4042,
+        "h": 0.0844
       },
       "rect": {
         "x": 445,
@@ -414,7 +414,7 @@
     "violations": [],
     "passes": 16,
     "incomplete": 1,
-    "checkedAt": "2026-12-06T21:17:55.755Z"
+    "checkedAt": "2026-12-06T21:31:42.099Z"
   },
   "measured": {
     "values": [
@@ -795,7 +795,7 @@
         }
       }
     ],
-    "checkedAt": "2026-12-06T21:17:56.011Z"
+    "checkedAt": "2026-12-06T21:31:42.491Z"
   },
   "recordings": [
     {
@@ -836,7 +836,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 7183
+      "durationMs": 7237
     }
   ],
   "screenReader": {
@@ -878,7 +878,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-06T21:18:05.240Z"
+    "checkedAt": "2026-12-06T21:31:52.375Z"
   },
   "refusedHosts": [
     "excalidraw.nyc3.cdn.digitaloceanspaces.com",

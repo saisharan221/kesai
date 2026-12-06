@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T21:17:24.652Z",
+  "capturedAt": "2026-12-06T21:31:11.002Z",
   "instance": {
     "tag": "v0.18.1",
     "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
@@ -28,22 +28,22 @@
       "variant": "light",
       "file": "help.help-dialog.default.light.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.09,
-        "w": 0.6,
-        "h": 0.82
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
       },
       "rect": {
-        "x": 288,
-        "y": 81,
-        "width": 864,
-        "height": 738
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefeff",
-        "share": 0.884,
+        "share": 0.899,
         "distance": 1
       }
     },
@@ -52,22 +52,22 @@
       "variant": "dark",
       "file": "help.help-dialog.default.dark.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.09,
-        "w": 0.6,
-        "h": 0.82
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
       },
       "rect": {
-        "x": 288,
-        "y": 81,
-        "width": 864,
-        "height": 738
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
       },
       "background": {
         "pass": true,
         "measured": "#232329",
         "observed": "#232329",
-        "share": 0.839,
+        "share": 0.853,
         "distance": 0
       }
     },
@@ -76,22 +76,22 @@
       "variant": "phone",
       "file": "help.help-dialog.default.phone.webp",
       "box": {
-        "x": 0.05,
-        "y": 0.05,
-        "w": 0.9,
-        "h": 0.9
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
       },
       "rect": {
-        "x": 19.5,
-        "y": 42.20001220703125,
-        "width": 351,
-        "height": 759.5999755859375
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefefe",
-        "share": 0.918,
+        "share": 0.924,
         "distance": 2
       }
     },
@@ -100,22 +100,22 @@
       "variant": "light",
       "file": "help.help-dialog.focus.light.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.09,
-        "w": 0.6,
-        "h": 0.82
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
       },
       "rect": {
-        "x": 288,
-        "y": 81,
-        "width": 864,
-        "height": 738
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefeff",
-        "share": 0.884,
+        "share": 0.898,
         "distance": 1
       }
     },
@@ -124,22 +124,22 @@
       "variant": "dark",
       "file": "help.help-dialog.focus.dark.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.09,
-        "w": 0.6,
-        "h": 0.82
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
       },
       "rect": {
-        "x": 288,
-        "y": 81,
-        "width": 864,
-        "height": 738
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
       },
       "background": {
         "pass": true,
         "measured": "#232329",
         "observed": "#232329",
-        "share": 0.839,
+        "share": 0.853,
         "distance": 0
       }
     },
@@ -148,22 +148,22 @@
       "variant": "light",
       "file": "help.help-dialog.hover.light.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.09,
-        "w": 0.6,
-        "h": 0.82
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
       },
       "rect": {
-        "x": 288,
-        "y": 81,
-        "width": 864,
-        "height": 738
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefeff",
-        "share": 0.884,
+        "share": 0.899,
         "distance": 1
       }
     },
@@ -172,22 +172,22 @@
       "variant": "dark",
       "file": "help.help-dialog.hover.dark.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.09,
-        "w": 0.6,
-        "h": 0.82
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
       },
       "rect": {
-        "x": 288,
-        "y": 81,
-        "width": 864,
-        "height": 738
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
       },
       "background": {
         "pass": true,
         "measured": "#232329",
         "observed": "#232329",
-        "share": 0.839,
+        "share": 0.853,
         "distance": 0
       }
     }
@@ -245,11 +245,11 @@
       "id": "dialog-named",
       "check": "The dialog has an accessible name (\"Help\")",
       "pass": false,
-      "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"hPpo91VVyTKhoNjkC3yoD-dialog-title\", so the dialog has no name",
+      "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"xP3gL6QxrdZAYrToQgy94-dialog-title\", so the dialog has no name",
       "observed": {
         "labelledBy": "dialog-title",
         "targetExists": false,
-        "titleId": "hPpo91VVyTKhoNjkC3yoD-dialog-title",
+        "titleId": "xP3gL6QxrdZAYrToQgy94-dialog-title",
         "ariaLabel": null
       }
     },
@@ -370,7 +370,7 @@
     ],
     "passes": 16,
     "incomplete": 1,
-    "checkedAt": "2026-12-06T21:17:12.727Z"
+    "checkedAt": "2026-12-06T21:30:58.423Z"
   },
   "measured": {
     "values": [
@@ -919,7 +919,7 @@
         }
       }
     ],
-    "checkedAt": "2026-12-06T21:17:13.021Z"
+    "checkedAt": "2026-12-06T21:30:59.029Z"
   },
   "recordings": [
     {
@@ -960,7 +960,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8915
+      "durationMs": 9000
     }
   ],
   "screenReader": {
@@ -1001,7 +1001,7 @@
         "spoken": []
       }
     ],
-    "checkedAt": "2026-12-06T21:17:24.652Z"
+    "checkedAt": "2026-12-06T21:31:11.002Z"
   },
   "refusedHosts": [
     "excalidraw.nyc3.cdn.digitaloceanspaces.com",

@@ -60,6 +60,8 @@ const spec: PartSpec = {
     }
     await openWithKey(page);
   },
+  // A floating panel with a shadow: keep its edge in the crop.
+  pad: 16,
   selector: () => DIALOG,
   roleSelector: '.HelpDialog[role="dialog"]',
   states: [
