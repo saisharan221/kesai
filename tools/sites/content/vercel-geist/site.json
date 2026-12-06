@@ -120,7 +120,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Top matches are docks and a placeholder card, not a docs top bar.",
+          "review": {
+            "note": "Top matches are docks and a placeholder card, not a docs top bar."
+          },
           "matches": [
             { "id": "aicanvas/glass-dock", "score": 0.592 },
             { "id": "glint-ui/drop-nav", "score": 0.578 },
@@ -204,7 +206,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Top matches are empty-state tables (no rows), which misread a filled table.",
+          "review": {
+            "note": "Top matches are empty-state tables (no rows), which misread a filled table."
+          },
           "matches": [
             { "id": "calmui/empty-06", "score": 0.792 },
             { "id": "shadcnui-blocks/empty-06", "score": 0.792 },
@@ -224,7 +228,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Same sidebar as introduction/sidebar; shown once.",
+          "review": {
+            "note": "Same sidebar as introduction/sidebar; shown once."
+          },
           "matches": [
             { "id": "esuiss/sidebar-demo", "score": 0.538 },
             { "id": "panelo/sidebars-3", "score": 0.535 },

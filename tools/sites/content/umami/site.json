@@ -115,7 +115,9 @@
           },
           "notes": "Grouped navigation: bold section labels, icon + label rows, generous spacing.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -128,7 +130,9 @@
           "builtWith": null,
           "notes": "Five metric cells in one bordered card: label, very large number, small tinted change pill.",
           "status": "hidden",
-          "review": "The card previews are decorative Magic UI cards; none is a stat or detail card.",
+          "review": {
+            "note": "The card previews are decorative Magic UI cards; none is a stat or detail card."
+          },
           "matches": [
             { "id": "magicui/dither-card-demo", "score": 0.438 },
             { "id": "magicui/bento-demo", "score": 0.428 },
@@ -145,7 +149,9 @@
           "builtWith": null,
           "notes": "Stacked bar chart in two blues, light gridlines, legend under the plot.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -402,7 +408,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Two of the three closest previews are docks, not top navigation bars.",
+          "review": {
+            "note": "Two of the three closest previews are docks, not top navigation bars."
+          },
           "matches": [
             { "id": "esuiss/navbar-demo", "score": 0.729 },
             { "id": "motion-primitives/dock", "score": 0.575 },

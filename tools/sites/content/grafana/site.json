@@ -142,7 +142,9 @@
           "builtWith": null,
           "notes": "Full-height left menu with icon + label rows, collapsible sections with chevrons, a soft tinted active row.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -155,7 +157,9 @@
           "builtWith": null,
           "notes": "Panel with a small title, one huge coloured number and a sparkline filling the bottom.",
           "status": "hidden",
-          "review": "The card previews are decorative Magic UI cards; none is a stat or detail card.",
+          "review": {
+            "note": "The card previews are decorative Magic UI cards; none is a stat or detail card."
+          },
           "matches": [
             { "id": "magicui/bento-demo", "score": 0.705 },
             { "id": "magicui/dither-card-demo", "score": 0.664 },
@@ -257,7 +261,9 @@
           "builtWith": null,
           "notes": "Wide top-anchored palette: search field, grouped results (Actions, Pages), accent bar on the active row.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         }
       ]
@@ -352,7 +358,9 @@
           },
           "notes": "Full-width 32px search field with a leading magnifier, thin border, no label.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -389,7 +397,9 @@
           "builtWith": null,
           "notes": "Two icon-only segments in a bordered group, the active one tinted.",
           "status": "hidden",
-          "review": "Icon-only radio group; the tab previews are text tabs, so the matches are a stretch.",
+          "review": {
+            "note": "Icon-only radio group; the tab previews are text tabs, so the matches are a stretch."
+          },
           "matches": [
             { "id": "ant-design/tabs", "score": 0.709 },
             { "id": "mui/tabs", "score": 0.703 },

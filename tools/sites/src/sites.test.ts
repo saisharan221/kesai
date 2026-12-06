@@ -138,7 +138,7 @@ describe("content schema", () => {
     const messages = checkSite(s, dir).map((p) => p.message);
     expect(messages).toContain("home: missing light screenshot");
     expect(messages).toContain('home/nav: no box (capture did not find "nav")');
-    expect(messages).toContain("home/tabs: approved without matches");
+    expect(messages).toContain("home/tabs: approved without matches (or a noMatch reason)");
     expect(messages).toContain("home/weak: hidden without a review note");
   });
 

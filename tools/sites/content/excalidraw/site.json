@@ -119,7 +119,9 @@
           },
           "notes": "Dense menu with icons, shortcut hints, separators and inline theme and colour controls at the bottom.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         }
       ]
@@ -318,7 +320,9 @@
           },
           "notes": "Docked right panel with icon tabs on top, an empty state and a primary button.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -331,7 +335,9 @@
           "builtWith": null,
           "notes": "Grouped zoom and undo buttons on a soft tinted pill.",
           "status": "hidden",
-          "review": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead.",
+          "review": {
+            "note": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead."
+          },
           "matches": [
             { "id": "magicui/shiny-button-demo", "score": 0.515 },
             { "id": "shadcn/button", "score": 0.311 }

@@ -112,7 +112,9 @@
           },
           "notes": "Square-cornered search field joined to a Search button, grey border.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -125,7 +127,9 @@
           "builtWith": null,
           "notes": "Plain text table of contents with nested, collapsible sections and a hide button.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -366,7 +370,9 @@
           "builtWith": null,
           "notes": "Plain dropdown panel of grouped links with small group headings and a move-to-sidebar button.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         }
       ]

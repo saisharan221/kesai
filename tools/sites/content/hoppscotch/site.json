@@ -133,7 +133,9 @@
           "builtWith": null,
           "notes": "Wide joined input on a tinted background, monospace-free, no border radius on the joined side.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -151,7 +153,9 @@
           },
           "notes": "Solid indigo split button (Send + menu) next to an outlined Save split button.",
           "status": "hidden",
-          "review": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead.",
+          "review": {
+            "note": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead."
+          },
           "matches": [
             { "id": "magicui/shiny-button-demo", "score": 0.564 },
             { "id": "shadcn/button", "score": 0.322 }
@@ -191,7 +195,9 @@
           "builtWith": null,
           "notes": "Editable key-value grid with inline icon actions per row.",
           "status": "hidden",
-          "review": "An editable key-value grid; the table previews are read-only data tables.",
+          "review": {
+            "note": "An editable key-value grid; the table previews are read-only data tables."
+          },
           "matches": [
             { "id": "ant-design/data-table", "score": 0.527 },
             { "id": "heroui/data-table", "score": 0.524 },
@@ -211,7 +217,9 @@
           "builtWith": null,
           "notes": "Narrow vertical icon tabs beside a collections panel with breadcrumbs and an empty state.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         }
       ]
@@ -413,7 +421,9 @@
           "builtWith": null,
           "notes": "Top-anchored command palette: large input, grouped results with breadcrumb paths, key hints in the footer.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         }
       ]
@@ -498,7 +508,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Top matches are a particle-effect select and a quantity stepper, not a plain select.",
+          "review": {
+            "note": "Top matches are a particle-effect select and a quantity stepper, not a plain select."
+          },
           "matches": [
             { "id": "canvas-ui/particle-select-react", "score": 0.669 },
             { "id": "uiable/button-group-qty-select", "score": 0.591 },

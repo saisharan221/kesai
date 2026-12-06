@@ -107,7 +107,9 @@
           "builtWith": null,
           "notes": "Rounded 36px text field with a soft border on a white card.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -306,7 +308,9 @@
           "builtWith": null,
           "notes": "Week grid with hour rows and day columns inside the card, Today and arrows in the toolbar.",
           "status": "hidden",
-          "review": "A week scheduler; the calendar previews are month calendars.",
+          "review": {
+            "note": "A week scheduler; the calendar previews are month calendars."
+          },
           "matches": [
             { "id": "mui/calendar", "score": 0.685 },
             { "id": "ant-design/calendar", "score": 0.672 },

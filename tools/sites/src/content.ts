@@ -8,9 +8,16 @@ import {
   builtWithClaimSchema,
   CAPTURE_METHODS,
   componentTypeSchema,
+  noMatchSchema,
   PART_STATUSES,
+  parseGithubBlob,
+  partA11ySchema,
   partBoxSchema,
   partMatchSchema,
+  partReviewSchema,
+  partSourceSchema,
+  partStatesSchema,
+  repoUrlSchema,
   SCREEN_DENSITIES,
   SCREEN_MODES,
   SCREEN_PATTERNS,
@@ -18,7 +25,9 @@ import {
   type ScreenVariant,
   SITE_CATEGORIES,
   screenSpecsSchema,
+  siteVersionSchema,
   slugSchema,
+  spdxSchema,
   whyNoteSchema,
 } from "@cc/core/sites";
 import { z } from "zod";
@@ -81,13 +90,28 @@ export const partSchema = z
     /** Visible style in words, for the "Build it like this" prompt. */
     notes: z.string().trim().min(1).max(400).nullable().default(null),
     status: z.enum(PART_STATUSES).default("draft"),
-    /** Why a part is hidden or still a draft, for whoever reviews it next. */
-    review: z.string().trim().max(300).optional(),
+    /**
+     * The reviewer's note (why hidden or still a draft) and, for approval under the quality gate,
+     * the ticked checklist with who reviewed it and when. Old string notes still parse.
+     */
+    review: partReviewSchema.optional(),
     matches: z.array(partMatchSchema).max(12).default([]),
+    // Sites v2 (all optional; the quality gate requires them where they apply).
+    /** Where the part lives in the product's own source, at the site's pinned commit. */
+    source: partSourceSchema.optional(),
+    /** Interaction states the part was captured in. */
+    states: partStatesSchema.optional(),
+    a11y: partA11ySchema.optional(),
+    /** An honest "no installable component is close enough", instead of a weak match. */
+    noMatch: noMatchSchema.optional(),
   })
   .strict()
   .refine((p) => p.selector || p.box, {
     message: "A part needs a selector (measured at capture) or a manual box",
+  })
+  .refine((p) => !p.noMatch || !p.matches.some((m) => m.grade), {
+    message: "A part with noMatch cannot also have graded matches",
+    path: ["noMatch"],
   });
 export type Part = z.infer<typeof partSchema>;
 
@@ -134,6 +158,10 @@ export const siteSchema = z
     summary: z.string().trim().min(10).max(240),
     ossAlternativeTo: z.string().trim().min(1).max(60).nullable().default(null),
     captureMethod: z.enum(CAPTURE_METHODS).default("public"),
+    /** Sites v2: the product's licence (SPDX), its repository and the exact version captured. */
+    licence: spdxSchema.optional(),
+    repo: repoUrlSchema.optional(),
+    version: siteVersionSchema.optional(),
     position: z.number().int().min(0).default(100),
     /**
      * The product's own icon, fetched by `src/logo.ts` into `logo.png` next to this file.
@@ -152,8 +180,56 @@ export const siteSchema = z
     builtWith: z.array(builtWithClaimSchema).max(12).default([]),
     screens: z.array(screenSchema).min(1).max(8),
   })
-  .strict();
+  .strict()
+  .superRefine((site, ctx) => {
+    const traced = site.captureMethod === "self-hosted" || site.repo !== undefined;
+    if (traced) {
+      for (const key of ["repo", "licence", "version"] as const) {
+        if (site[key] === undefined) {
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: `A ${site.captureMethod === "self-hosted" ? "self-hosted" : "source-traced"} site needs ${key}`,
+          });
+        }
+      }
+    }
+    for (const [i, screen] of site.screens.entries()) {
+      for (const [j, part] of screen.parts.entries()) {
+        if (!part.source) continue;
+        const path = ["screens", i, "parts", j, "source", "url"];
+        if (!site.repo || !site.version) {
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: "A part source needs the site's repo and version",
+          });
+          continue;
+        }
+        const blob = parseGithubBlob(part.source.url);
+        if (blob && blob.repo.toLowerCase() !== site.repo.toLowerCase()) {
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: `Source is in ${blob.repo}, not ${site.repo}`,
+          });
+        }
+        if (blob && blob.commit !== site.version.commit) {
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: `Source is pinned to ${blob.commit.slice(0, 7)}, not the captured ${site.version.commit.slice(0, 7)} (${site.version.tag})`,
+          });
+        }
+      }
+    }
+  });
 export type Site = z.infer<typeof siteSchema>;
+
+/** A site that declares its source (repo, licence, version): the quality gate is enforced. */
+export function isSourceTraced(site: Pick<Site, "captureMethod" | "repo">): boolean {
+  return site.captureMethod === "self-hosted" || site.repo !== undefined;
+}
 
 export { BUILT_WITH_TAGS };
 
@@ -298,7 +374,12 @@ export function checkSite(site: Site, contentDir = CONTENT_DIR): ContentProblem[
     }
     if (screen.specs) {
       for (const key of Object.keys(screen.specs) as (keyof typeof screen.specs)[]) {
-        if (key !== "method" && screen.specs[key] !== undefined && !screen.specs.method[key]) {
+        if (
+          key !== "method" &&
+          key !== "notes" &&
+          screen.specs[key] !== undefined &&
+          !screen.specs.method[key]
+        ) {
           add(`${screen.slug}: specs.${key} has no method (how it was obtained)`);
         }
       }
@@ -306,10 +387,12 @@ export function checkSite(site: Site, contentDir = CONTENT_DIR): ContentProblem[
     for (const part of screen.parts) {
       const id = `${screen.slug}/${part.slug}`;
       if (!part.box) add(`${id}: no box (capture did not find "${part.selector}")`);
-      if (part.status === "approved" && part.matches.length === 0) {
-        add(`${id}: approved without matches`);
+      if (part.status === "approved" && part.matches.length === 0 && !part.noMatch) {
+        add(`${id}: approved without matches (or a noMatch reason)`);
       }
-      if (part.status === "hidden" && !part.review) add(`${id}: hidden without a review note`);
+      if (part.status === "hidden" && !part.review?.note) {
+        add(`${id}: hidden without a review note`);
+      }
     }
   }
   return problems;

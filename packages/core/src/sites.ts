@@ -1,6 +1,7 @@
 // Sites: teardowns of real product UI. Shared by the content tools (tools/sites), the database
 // schema (@cc/db), the web app and the MCP server, so a part means the same thing everywhere.
 import { z } from "zod";
+import { copyVerdict } from "./licence.ts";
 import { isComponentType } from "./taxonomy.ts";
 import { typeLabel } from "./text.ts";
 
@@ -35,8 +36,12 @@ export function siteCategoryLabel(category: string): string {
   return CATEGORY_LABELS[category as SiteCategory] ?? typeLabel(category);
 }
 
-/** How the screenshots were taken: an automated public capture, a local run, or by hand. */
-export const CAPTURE_METHODS = ["public", "local", "manual"] as const;
+/**
+ * How the screenshots were taken: `public` pages captured as any visitor sees them, or
+ * `self-hosted`: the product's own open source, run locally at a pinned version (`version`) with
+ * seeded data, so every state can be reached and every part traced to its source.
+ */
+export const CAPTURE_METHODS = ["public", "self-hosted"] as const;
 export type CaptureMethod = (typeof CAPTURE_METHODS)[number];
 
 /**
@@ -105,12 +110,35 @@ export interface PartMatch {
   id: string;
   /** Visual similarity, 0–1 (higher is closer). Only comparable within one part. */
   score: number;
+  /** A reviewer's verdict (Sites v2). Ungraded matches are machine suggestions only. */
+  grade?: MatchGrade;
+  /** What the component has in common with the part, lacks, and does differently. */
+  diff?: MatchDiff;
 }
 
 const httpsUrl = z
   .string()
   .url()
   .refine((value) => value.startsWith("https://"), "Use an https:// URL");
+
+/**
+ * How good a reviewed match is.
+ * - exact: drop it in; nothing the part does is missing (styling aside).
+ * - close: the same component with a gap or two you will fill (listed in `diff.missing`).
+ * - adapt: a starting point that needs real work (a different structure or behaviour).
+ */
+export const MATCH_GRADES = ["exact", "close", "adapt"] as const;
+export type MatchGrade = (typeof MATCH_GRADES)[number];
+
+const diffItem = z.string().trim().min(3).max(160);
+export const matchDiffSchema = z
+  .object({
+    same: z.array(diffItem).max(12).default([]),
+    missing: z.array(diffItem).max(12).default([]),
+    differs: z.array(diffItem).max(12).default([]),
+  })
+  .strict();
+export type MatchDiff = z.output<typeof matchDiffSchema>;
 
 export const builtWithClaimSchema = z
   .object({
@@ -132,14 +160,52 @@ export const partBoxSchema = z
     message: "Box must stay inside the screenshot",
   });
 
-export const partMatchSchema = z.object({
-  id: z
-    .string()
-    .min(3)
-    .max(200)
-    .regex(/^[^/\s]+\/\S+$/),
-  score: z.number().min(0).max(1),
-});
+export const partMatchSchema = z
+  .object({
+    id: z
+      .string()
+      .min(3)
+      .max(200)
+      .regex(/^[^/\s]+\/\S+$/),
+    score: z.number().min(0).max(1),
+    grade: z.enum(MATCH_GRADES).optional(),
+    diff: matchDiffSchema.optional(),
+  })
+  .strict()
+  .superRefine((m, ctx) => {
+    if (m.grade && !m.diff) {
+      ctx.addIssue({ code: "custom", path: ["diff"], message: "A graded match needs a diff" });
+    }
+    if (m.diff && !m.grade) {
+      ctx.addIssue({ code: "custom", path: ["grade"], message: "A diff needs a grade" });
+    }
+    if (!m.grade || !m.diff) return;
+    const { same, missing, differs } = m.diff;
+    if (same.length + missing.length + differs.length === 0) {
+      ctx.addIssue({ code: "custom", path: ["diff"], message: "A diff must name something" });
+    }
+    if (m.grade === "exact" && missing.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["grade"],
+        message: "An exact match cannot be missing anything (grade it close)",
+      });
+    }
+    if (m.grade !== "exact" && !missing.length && !differs.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["diff"],
+        message: "A close or adapt match must say what is missing or differs",
+      });
+    }
+    if (!same.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["diff", "same"],
+        message: "Say what the match gets right (same), or it is not a match",
+      });
+    }
+  });
 
 export const componentTypeSchema = z
   .string()
@@ -172,15 +238,19 @@ export function boxToPixels(
   };
 }
 
-/** Matches that point at previews that still exist, best first, at most `max`. */
-export function liveMatches(
-  matches: readonly PartMatch[],
+/**
+ * Matches that point at previews that still exist, best first, at most `max`. Reviewed grades
+ * outrank similarity (exact, close, adapt, then ungraded suggestions); score breaks ties.
+ */
+export function liveMatches<M extends PartMatch>(
+  matches: readonly M[],
   exists: (id: string) => boolean,
   max = 3,
-): PartMatch[] {
+): M[] {
+  const rank = (m: PartMatch) => (m.grade ? MATCH_GRADES.indexOf(m.grade) : MATCH_GRADES.length);
   return [...matches]
     .filter((m) => exists(m.id))
-    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+    .sort((a, b) => rank(a) - rank(b) || b.score - a.score || a.id.localeCompare(b.id))
     .slice(0, max);
 }
 
@@ -190,6 +260,9 @@ export interface PromptMatch {
   install: string | null;
   licence: string | null;
   url?: string | null;
+  /** Reviewed grade and diff (Sites v2), when the match was graded. */
+  grade?: MatchGrade | null;
+  diff?: MatchDiff | null;
 }
 
 export interface PromptInput {
@@ -202,30 +275,84 @@ export interface PromptInput {
   matches: readonly PromptMatch[];
   /** Absolute link back to the part on Kesai, if known. */
   kesaiUrl?: string | null;
+  /** The product's own licence (SPDX), repo and captured version, for source-traced sites. */
+  licence?: string | null;
+  version?: SiteVersion | null;
+  /** Where the part lives in the product's source, at that version. */
+  source?: PartSource | null;
+  /** States the part was captured in. */
+  states?: readonly PartStateCapture[] | null;
+  /** Why no installable component is close enough, when a reviewer said so. */
+  noMatch?: NoMatch | null;
 }
 
+const GRADE_WORDS: Record<MatchGrade, string> = {
+  exact: "an exact match",
+  close: "a close match",
+  adapt: "a starting point that needs adapting",
+};
+
 /**
- * The "Build it like this" prompt for Claude, Cursor and friends: what the part is, the closest
- * installable component with its install command, and the style visible in the screenshot. Plain
- * text, so it pastes cleanly into any agent.
+ * The "Build it like this" prompt for Claude, Cursor and friends: what the part is, where it lives
+ * in the product's own source (and whether its licence lets you copy it), the states to support,
+ * the closest installable component with its grade, gaps and install command, and the style
+ * visible in the screenshot. Plain text, so it pastes cleanly into any agent.
  */
 export function buildPartPrompt(input: PromptInput): string {
   const type = typeLabel(input.componentType).toLowerCase();
   const article = /^[aeiou]/.test(type) ? "an" : "a";
-  const [best, ...rest] = input.matches;
+  const [best, ...rest] = input.noMatch ? [] : input.matches;
   const lines = [
     `Build ${article} ${type} component like the "${input.label}" in ${input.site} (${input.siteUrl}).`,
     "",
   ];
-  if (best) {
+  if (input.source) {
+    const at = input.version ? ` at ${input.version.tag}` : "";
     lines.push(
-      `Start from ${best.library} ${best.title}${best.licence ? ` (${best.licence})` : ""}.`,
+      `${input.site} renders it with ${input.source.component} in ${input.source.path}:${input.source.line}${at} (${input.source.url}).`,
+    );
+  }
+  if (input.licence) {
+    const verdict = copyVerdict(input.licence);
+    lines.push(
+      verdict.canCopyIntoClosedSource
+        ? `${input.site} is ${input.licence}: you may reuse its code if you keep the copyright and licence notice.`
+        : `${input.site} is ${input.licence}: read its source for behaviour, but do not copy its code into a closed-source project. ${verdict.reason}`,
+    );
+  }
+  if (input.source || input.licence) lines.push("");
+  if (input.states?.length) {
+    lines.push(
+      `States to support: ${input.states
+        .map((s) => (s.note ? `${s.state} (${s.note})` : s.state))
+        .join("; ")}.`,
+      "",
+    );
+  }
+  if (input.noMatch) {
+    lines.push(
+      `No installable component is close enough: ${input.noMatch.reason} Build it yourself from your project's primitives.`,
+      "",
+    );
+  } else if (best) {
+    const graded = best.grade ? `, ${GRADE_WORDS[best.grade]}` : "";
+    lines.push(
+      `Start from ${best.library} ${best.title}${best.licence ? ` (${best.licence}${graded})` : graded ? ` (${graded.slice(2)})` : ""}.`,
     );
     if (best.install) lines.push(`Install: ${best.install}`);
+    if (best.diff?.missing.length) {
+      lines.push(`It lacks, so add: ${best.diff.missing.join("; ")}.`);
+    }
+    if (best.diff?.differs.length) {
+      lines.push(`Change: ${best.diff.differs.join("; ")}.`);
+    }
     if (rest.length) {
       lines.push(
         `Alternatives if it does not fit: ${rest
-          .map((m) => `${m.library} ${m.title}${m.install ? ` (${m.install})` : ""}`)
+          .map(
+            (m) =>
+              `${m.library} ${m.title}${m.grade ? ` [${m.grade}]` : ""}${m.install ? ` (${m.install})` : ""}`,
+          )
           .join("; ")}.`,
       );
     }
@@ -424,8 +551,16 @@ export interface ScreenSpecs {
     accent?: string;
   };
   /** How each value was obtained. */
-  method: Partial<Record<Exclude<keyof ScreenSpecs, "method">, SpecMethod>>;
+  method: Partial<Record<SpecKey, SpecMethod>>;
+  /**
+   * Why a value that looks wrong is right ("59px is the fixed sidebar gutter"). A noted value
+   * passes the sanity check; reviewers read every note.
+   */
+  notes?: Partial<Record<SpecKey, string>>;
 }
+
+/** A measured value in `ScreenSpecs` (everything except `method` and `notes`). */
+export type SpecKey = Exclude<keyof ScreenSpecs, "method" | "notes">;
 
 const px = z.number().min(0).max(400);
 const hexColor = z.string().regex(/^#[0-9a-f]{6}$/, "Use #rrggbb (lower case)");
@@ -451,12 +586,13 @@ export const screenSpecsSchema = z
       .strict()
       .optional(),
     method: z.record(z.string(), z.enum(SPEC_METHODS)).default({}),
+    notes: z.record(z.string(), z.string().trim().min(8).max(200)).optional(),
   })
   .strict();
 
 /** Words that praise without saying how: a "why it works" note names the mechanism instead. */
 export const GENERIC_PRAISE =
-  /\b(clean|modern|sleek|beautiful|stunning|intuitive|user[- ]friendly|elegant|nice|great|polished|seamless|delightful|gorgeous|slick|best[- ]in[- ]class)\b/i;
+  /\b(clean|modern|sleek|beautiful|stunning|intuitive|user[- ]friendly|elegant|nice|great|polished|seamless|delightful|gorgeous|slick|best[- ]in[- ]class|stylish|premium|professional|aesthetic(ally)?|visually appealing|pleasing|pleasant|awesome|amazing|perfect(ly)?|fresh|crisp|minimalist(ic)?|well[- ](designed|crafted|organi[sz]ed|structured|thought[- ]out)|thoughtful(ly)?|easy to (use|read|scan|navigate|understand)|looks? (good|great|nice)|feels? (natural|right|good|light|fast|smooth|clean|modern|professional|premium|polished)|smooth(ly)?|good (ux|ui|design)|great (ux|ui)|user experience)\b/i;
 
 /** One transferable, mechanism-level observation about why a screen works. */
 export const whyNoteSchema = z
@@ -502,3 +638,341 @@ export function specsDigest(specs: ScreenSpecs | null | undefined): string | nul
   const text = bits.join(" · ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Sites v2: source-traced teardowns of open-source products. Every field is optional on old
+// content; `tools/sites` enforces them through the quality gate (CHECKLIST.md) for approved parts
+// of source-traced sites.
+
+/** A commit SHA: 40 lower-case hex characters, never a branch or a tag. */
+export const COMMIT_SHA_RE = /^[0-9a-f]{40}$/;
+
+/** `https://github.com/<owner>/<repo>`, no trailing slash, no `.git`. */
+export const GITHUB_REPO_RE = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+
+/** `https://github.com/<owner>/<repo>/blob/<40-hex sha>/<path>[#L<line>[-L<line>]]` */
+export const GITHUB_BLOB_RE =
+  /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/blob\/([0-9a-f]{40})\/([^#?\s]+)(?:#L(\d+)(?:-L(\d+))?)?$/;
+
+export interface GithubBlob {
+  repo: string;
+  commit: string;
+  path: string;
+  line: number | null;
+}
+
+/** Parse a GitHub blob link pinned to a commit; null for branches, tags or other hosts. */
+export function parseGithubBlob(url: string): GithubBlob | null {
+  const m = GITHUB_BLOB_RE.exec(url);
+  if (!m) return null;
+  const [, owner, repo, commit, path, line] = m;
+  if (!owner || !repo || !commit || !path) return null;
+  return {
+    repo: `https://github.com/${owner}/${repo}`,
+    commit,
+    path: decodeURIComponent(path),
+    line: line ? Number(line) : null,
+  };
+}
+
+/** An SPDX licence id or simple expression (`AGPL-3.0`, `MIT OR Apache-2.0`). */
+export const spdxSchema = z
+  .string()
+  .trim()
+  .min(2)
+  .max(80)
+  .regex(
+    /^\(?[A-Za-z0-9.+-]+(?:\s+(?:AND|OR|WITH)\s+[A-Za-z0-9.+-]+)*\)?$/,
+    "Use an SPDX id, e.g. AGPL-3.0 or MIT",
+  );
+
+export const repoUrlSchema = z
+  .string()
+  .regex(GITHUB_REPO_RE, "Use https://github.com/<owner>/<repo>");
+
+/** The exact build that was captured: a release tag (or `main`) and the commit it pointed at. */
+export const siteVersionSchema = z
+  .object({
+    tag: z.string().trim().min(1).max(80),
+    commit: z.string().regex(COMMIT_SHA_RE, "Use the full 40-character commit SHA"),
+  })
+  .strict();
+export type SiteVersion = z.output<typeof siteVersionSchema>;
+
+/** Where a part lives in the product's own source, at the captured commit. */
+export const partSourceSchema = z
+  .object({
+    /** Repo-relative file path, e.g. `packages/twenty-front/src/.../RecordTable.tsx`. */
+    path: z
+      .string()
+      .trim()
+      .min(1)
+      .max(300)
+      .refine((p) => !p.startsWith("/") && !p.includes(".."), "Use a repo-relative path"),
+    /** 1-based line where the component is defined (or rendered, for an inline part). */
+    line: z.number().int().positive(),
+    /** The component's own name in that file, e.g. `RecordTableHeaderCell`. */
+    component: z.string().trim().min(1).max(120),
+    /** GitHub blob link pinned to a commit SHA (never a branch), ideally with `#L<line>`. */
+    url: z.string(),
+  })
+  .strict()
+  .superRefine((s, ctx) => {
+    const blob = parseGithubBlob(s.url);
+    if (!blob) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["url"],
+        message: "Use https://github.com/<owner>/<repo>/blob/<40-char commit SHA>/<path>#L<line>",
+      });
+      return;
+    }
+    if (blob.path !== s.path) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["url"],
+        message: `URL points at ${blob.path}, not ${s.path}`,
+      });
+    }
+    if (blob.line !== null && blob.line !== s.line) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["url"],
+        message: `URL anchors line ${blob.line}, not ${s.line}`,
+      });
+    }
+  });
+export type PartSource = z.output<typeof partSourceSchema>;
+
+/** Interaction states a part can be captured in. */
+export const PART_STATES = [
+  "default",
+  "hover",
+  "focus",
+  "open",
+  "filled",
+  "empty",
+  "loading",
+  "error",
+  "disabled",
+  "selected",
+] as const;
+export type PartState = (typeof PART_STATES)[number];
+
+/** States reached by a person acting on the part (the gate wants at least one besides default). */
+export const INTERACTIVE_STATES: readonly PartState[] = [
+  "hover",
+  "focus",
+  "open",
+  "filled",
+  "selected",
+];
+
+export const partStateSchema = z
+  .object({
+    state: z.enum(PART_STATES),
+    /** Screenshot variants the state was captured in. */
+    variants: z
+      .array(z.enum(SCREEN_VARIANTS))
+      .min(1)
+      .max(3)
+      .refine((v) => new Set(v).size === v.length, "Repeated variant"),
+    /** What changes in this state, or how it was reached. */
+    note: z.string().trim().min(3).max(200).optional(),
+  })
+  .strict();
+export type PartStateCapture = z.output<typeof partStateSchema>;
+
+export const partStatesSchema = z
+  .array(partStateSchema)
+  .max(PART_STATES.length)
+  .refine((s) => new Set(s.map((x) => x.state)).size === s.length, "Each state once");
+
+export const keyboardCheckSchema = z
+  .object({
+    /** What was tried, e.g. "Tab reaches the trigger", "Escape closes and returns focus". */
+    check: z.string().trim().min(6).max(160),
+    pass: z.boolean(),
+    note: z.string().trim().min(3).max(200).optional(),
+  })
+  .strict()
+  .refine((k) => k.pass || k.note, {
+    message: "A failed keyboard check needs a note saying what happened",
+    path: ["note"],
+  });
+
+export const partA11ySchema = z
+  .object({
+    /** The ARIA role the part exposes (computed), e.g. `combobox`, `grid`, `tablist`. */
+    role: z.string().trim().min(2).max(40),
+    keyboard: z.array(keyboardCheckSchema).max(12).default([]),
+    /** axe-core run scoped to the part: how many violations, and when. */
+    axe: z
+      .object({
+        violations: z.number().int().min(0).max(500),
+        checkedAt: z.string().datetime(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict();
+export type PartA11y = z.output<typeof partA11ySchema>;
+
+/** Said honestly instead of a weak match: why no installable component is close enough. */
+export const noMatchSchema = z.object({ reason: z.string().trim().min(20).max(300) }).strict();
+export type NoMatch = z.output<typeof noMatchSchema>;
+
+/**
+ * What a human reviewer ticks before approving a part (tools/sites/CHECKLIST.md explains each).
+ * Every key must be true for the quality gate; unknown keys are rejected (typos would pass).
+ */
+export const REVIEW_CHECKLIST = {
+  "type-correct": "The component type is what the part is, not what it looks like.",
+  "box-tight": "The box hugs the part in every captured variant, with nothing of its neighbours.",
+  "no-personal-data": "No real names, avatars, emails or customer data are readable in any crop.",
+  "source-opened":
+    "The source link opens at the pinned commit on the component that renders the part.",
+  "states-seen": "Every listed state is visible in its screenshot in every listed variant.",
+  "a11y-tried": "Keyboard checks were done by hand; role is the computed role, not a guess.",
+  "grades-honest": "Each grade fits its definition; a stretch is adapt or no match, never close.",
+  "diff-concrete": "Every diff line names a prop, behaviour or measurement, not a feeling.",
+  "licence-right": "Site licence, version and repo are correct and the copy verdict reads right.",
+  "built-with-sourced": "Built-with claims open on evidence that says what they claim.",
+  "specs-sane": "Measured specs agree with the screenshot (theme, spacing, sizes).",
+  "notes-mechanism": "Style notes and why notes name mechanisms an agent can reproduce.",
+} as const;
+export type ReviewChecklistKey = keyof typeof REVIEW_CHECKLIST;
+export const REVIEW_CHECKLIST_KEYS = Object.keys(REVIEW_CHECKLIST) as ReviewChecklistKey[];
+
+const partReviewObject = z
+  .object({
+    /** Why a part is hidden or still a draft, for whoever reviews it next. */
+    note: z.string().trim().max(300).optional(),
+    checklist: z
+      .record(z.string(), z.boolean())
+      .superRefine((c, ctx) => {
+        for (const key of Object.keys(c)) {
+          if (!(key in REVIEW_CHECKLIST)) {
+            ctx.addIssue({
+              code: "custom",
+              path: [key],
+              message: `Unknown checklist item "${key}"`,
+            });
+          }
+        }
+      })
+      .optional(),
+    /** Who reviewed it: a GitHub handle or a name. */
+    by: z.string().trim().min(2).max(60).optional(),
+    at: z.string().datetime().optional(),
+  })
+  .strict()
+  .refine(
+    (r) => [r.checklist, r.by, r.at].every((v) => v === undefined) || (r.checklist && r.by && r.at),
+    {
+      message: "A review needs checklist, by and at together",
+    },
+  );
+
+/**
+ * A part's review. Old content stored only a note (`"review": "too generic"`): a string still
+ * parses, as `{ note }`, and `check --fix` writes it back in the object form.
+ */
+export const partReviewSchema = z.preprocess(
+  (v) => (typeof v === "string" ? { note: v } : v),
+  partReviewObject,
+);
+export type PartReview = z.output<typeof partReviewObject>;
+
+/** Checklist items not ticked (missing or false). Empty means the checklist passes. */
+export function checklistGaps(review: PartReview | null | undefined): ReviewChecklistKey[] {
+  return REVIEW_CHECKLIST_KEYS.filter((k) => review?.checklist?.[k] !== true);
+}
+
+// --- Spec sanity -------------------------------------------------------------------------------
+
+/** sRGB relative luminance (WCAG), 0–1. */
+export function relativeLuminance(hex: string): number {
+  const n = Number.parseInt(hex.replace("#", ""), 16);
+  const channel = (v: number) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return (
+    0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255)
+  );
+}
+
+/** WCAG contrast ratio between two #rrggbb colours (1–21). */
+export function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x) as [
+    number,
+    number,
+  ];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** Theme a background colour implies: dark below the luminance of mid grey (#777). */
+export function themeOfBackground(hex: string): ScreenTheme {
+  return relativeLuminance(hex) < 0.18 ? "dark" : "light";
+}
+
+/**
+ * Measured specs that contradict the screenshot or themselves, as reviewer-facing sentences.
+ * `theme` is the theme the specs were measured on (the light capture's measured theme). A value
+ * explained in `specs.notes[key]` is accepted as is.
+ */
+export function specsSanity(specs: ScreenSpecs, theme: ScreenTheme | null): string[] {
+  const problems: string[] = [];
+  const noted = (key: keyof ScreenSpecs) => Boolean(specs.notes?.[key as SpecKey]);
+  const palette = specs.palette;
+  if (palette && theme && !noted("palette")) {
+    const implied = themeOfBackground(palette.background);
+    if (implied !== theme) {
+      problems.push(
+        `palette.background ${palette.background} reads ${implied}, but the capture is ${theme}`,
+      );
+    }
+  }
+  if (palette && !noted("palette")) {
+    const ratio = contrastRatio(palette.text, palette.background);
+    if (ratio < 3) {
+      problems.push(
+        `palette.text ${palette.text} on ${palette.background} is ${ratio.toFixed(1)}:1; body text was probably mis-measured`,
+      );
+    }
+  }
+  if (specs.spacing?.length && !noted("spacing")) {
+    const values = [...specs.spacing].sort((a, b) => a - b);
+    for (const v of values) {
+      if (!Number.isInteger(v)) problems.push(`spacing ${v}px is fractional`);
+      else if (specs.grid && v % specs.grid !== 0 && v > specs.grid) {
+        problems.push(`spacing ${v}px is off the declared ${specs.grid}px grid`);
+      } else if (!specs.grid && v > 16 && v % 4 !== 0) {
+        problems.push(`spacing ${v}px is not a multiple of 4: a one-off offset, not a step`);
+      }
+    }
+    const [second, largest] = values.slice(-2);
+    if (largest !== undefined && second !== undefined && largest > 32 && largest > second * 2.5) {
+      problems.push(
+        `spacing ${largest}px is ${(largest / second).toFixed(1)}× the next step: a layout gutter, not a spacing step`,
+      );
+    }
+  }
+  if (specs.typeSizes?.length && !noted("typeSizes")) {
+    for (const v of specs.typeSizes) {
+      if (v < 9 || v > 72) problems.push(`type size ${v}px is outside 9–72px`);
+    }
+  }
+  if (specs.controlHeight !== undefined && !noted("controlHeight")) {
+    if (specs.controlHeight < 16 || specs.controlHeight > 64) {
+      problems.push(`control height ${specs.controlHeight}px is outside 16–64px`);
+    }
+  }
+  if (specs.radius?.length && !noted("radius")) {
+    for (const v of specs.radius) if (v > 32) problems.push(`radius ${v}px is outside 0–32px`);
+  }
+  return problems;
+}
+
+export { type CopyVerdict, canCopyIntoClosedSource, copyVerdict } from "./licence.ts";
