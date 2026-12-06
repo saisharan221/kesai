@@ -1075,6 +1075,14 @@ export {
 // the kit), DESIGN.md per site, and the legacy flag for public captures without source.
 
 /** How a kit came to be: the product's own code made standalone, or a clean-room rebuild. */
+/** A one-line kit instruction (wiring, theme): plain text, no line breaks. */
+const kitLine = z
+  .string()
+  .trim()
+  .min(10)
+  .max(200)
+  .refine((v) => !v.includes("\n"), "One line");
+
 export const KIT_KINDS = ["extracted", "rebuild"] as const;
 export type KitKind = (typeof KIT_KINDS)[number];
 
@@ -1130,6 +1138,10 @@ export const partKitSchema = z
       .default([]),
     /** Credit line shipped with the kit ("Based on Twenty (AGPL-3.0) …" / "From Excalidraw …"). */
     credit: z.string().trim().min(10).max(300),
+    /** One line on hooking it up: "Pass onRun to CommandMenu; items dispatch kesai:run by default". */
+    wiring: kitLine.optional(),
+    /** One line on theming: "Twenty's look scoped to the part; set data-kesai-theme="host" …". */
+    theme: kitLine.optional(),
     /** Clean-room evidence: the spec the builder worked from, and that they never saw the source. */
     cleanRoom: z
       .object({ specPath: repoRelative, builderSawSource: z.literal(false) })
