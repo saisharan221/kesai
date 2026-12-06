@@ -785,6 +785,7 @@ export function CommandMenuTrigger({
     <button
       type="button"
       data-kesai-trigger=""
+      data-kesai-open-key="ControlOrMeta+k"
       aria-label="Command Menu"
       aria-expanded={open}
       aria-keyshortcuts={isMacPlatform() ? "Meta+K" : "Control+K"}
