@@ -59,6 +59,15 @@ describe("kit", () => {
     expect(ok(partKitSchema, { ...extracted, basis: rebuild.basis })).toBe(false);
   });
 
+  it("takes one-line wiring and theme instructions", () => {
+    const lines = {
+      wiring: "Pass onRun to CommandMenu; items dispatch kesai:run by default",
+      theme: 'Twenty\'s look scoped to the part; set data-kesai-theme="host" to inherit your theme',
+    };
+    expect(ok(partKitSchema, { ...rebuild, ...lines })).toBe(true);
+    expect(ok(partKitSchema, { ...rebuild, wiring: "Two\nlines here, not one" })).toBe(false);
+  });
+
   it("must be usable in closed source", () => {
     expect(ok(partKitSchema, { ...rebuild, licence: "AGPL-3.0" })).toBe(false);
   });

@@ -26,7 +26,6 @@ import type { NewSite, NewSitePart, NewSiteScreen } from "@cc/db";
 import sharp, { type Sharp } from "sharp";
 import {
   imageFile,
-  loadSites,
   logoFile,
   type Site,
   screenSourceUrl,
