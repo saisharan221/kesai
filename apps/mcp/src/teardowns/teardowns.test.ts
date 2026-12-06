@@ -402,7 +402,7 @@ describe("get_build_kit", () => {
     );
     expect(text).toContain("Start from a reviewed match and adapt it:\n- ");
     expect(text).toContain("`shadcn/dialog`) · close");
-    expect(text).toContain("  Add: Search");
+    expect(text).toContain("  Add:\n    - Search");
   });
 });
 

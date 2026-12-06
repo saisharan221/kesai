@@ -407,7 +407,8 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
             grade: m.grade,
             installCmd: m.installCmd ?? null,
             licence: m.licence ?? null,
-            add: [...(m.diff?.missing ?? []), ...(m.diff?.differs ?? [])],
+            add: m.diff?.missing ?? [],
+            differs: m.diff?.differs ?? [],
           }));
         const best = startFrom[0] ?? null;
         const data = {
@@ -430,7 +431,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
             ? `Start from a reviewed match and adapt it:\n${startFrom
                 .map(
                   (m) =>
-                    `- ${m.library} ${m.title} (\`${m.id}\`) · ${m.grade}${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${m.add.length ? `\n  Add: ${m.add.join("; ")}` : ""}`,
+                    `- ${m.library} ${m.title} (\`${m.id}\`) · ${m.grade}${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${m.add.length ? `\n  Add:${m.add.map((x) => `\n    - ${x}`).join("")}` : ""}${m.differs.length ? `\n  Differs:${m.differs.map((x) => `\n    - ${x}`).join("")}` : ""}`,
                 )
                 .join("\n")}`
             : "No reviewed match to start from either: build from get_part_dossier's states, measurements and keyboard checks.",
