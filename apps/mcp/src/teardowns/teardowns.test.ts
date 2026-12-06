@@ -253,7 +253,9 @@ describe("find_teardown", () => {
     expect(top.part).toBe("companies/command-menu");
     expect(top.licence.defaultRoute).toBe("rebuild");
     expect(top.kit).toEqual({ kind: "rebuild", licence: "MIT" });
-    expect(top.verification.line).toBe("Original 1/3 · Kit 3/3 · visual 0.93");
+    expect(top.verification.line).toBe(
+      "Original 1/3 · Kit 3/3 · visual 0.93 (0.91–0.95; lowest filled (light) 0.91)",
+    );
     expect(top.summary).toBe("A search-and-run panel docked to the right edge");
     expect(res.content[0]?.text).toContain(
       "\n   A search-and-run panel docked to the right edge\n",
@@ -303,6 +305,18 @@ describe("get_part_dossier", () => {
     const text = res.content[0]?.text ?? "";
     expect(text).toContain("Fails: Escape returns focus to the trigger: Focus went to the body");
     expect(text).toContain("keyboard 1/3 pass");
+    // Published verification: original vs kit, visual with its spread and lowest state.
+    expect(d.verificationSummary).toMatchObject({
+      original: "1/3",
+      kit: "3/3",
+      visual: 0.93,
+      lowest: { state: "filled", variant: "light", score: 0.91 },
+      spread: { min: 0.91, max: 0.95 },
+      fixed: ["highlight-announced", "escape-returns-focus"],
+    });
+    expect(text).toContain(
+      "**Verification**\nOriginal 1/3 · Kit 3/3 · visual 0.93 (0.91–0.95; lowest filled (light) 0.91) (checked 2026-12-06).\nThe kit passes what the original fails: highlight-announced, escape-returns-focus.",
+    );
   });
 
   test("unknown part lists the real ones", async () => {
@@ -367,7 +381,7 @@ describe("get_build_kit", () => {
       ...KIT,
       wiring: "Give each item a run handler.",
       theme: "Twenty's look, scoped to [data-kesai-part]; set data-theme=host to use yours.",
-    } as PartKit);
+    });
     expect(stated).toEqual({
       wiring: "Give each item a run handler.",
       theme: "Twenty's look, scoped to [data-kesai-part]; set data-theme=host to use yours.",
@@ -379,11 +393,16 @@ describe("get_build_kit", () => {
     const res = await call("get_build_kit", { site: "sketchpad", part: "help-dialog" });
     expect(res.structuredContent.kit).toBeNull();
     expect(res.structuredContent.licence.defaultRoute).toBe("extract");
-    expect(res.structuredContent.fallback).toMatchObject({
-      id: "shadcn/dialog",
-      missing: ["Search"],
-    });
-    expect(res.content[0]?.text).toContain("No kit published yet");
+    expect(res.structuredContent.startFrom).toEqual([
+      expect.objectContaining({ id: "shadcn/dialog", grade: "close", add: ["Search"] }),
+    ]);
+    const text = res.content[0]?.text ?? "";
+    expect(text.split("\n")[0]).toBe(
+      "No kit for Sketchpad: Keyboard shortcuts dialog. Kesai has nothing to install for this part yet.",
+    );
+    expect(text).toContain("Start from a reviewed match and adapt it:\n- ");
+    expect(text).toContain("`shadcn/dialog`) · close");
+    expect(text).toContain("  Add:\n    - Search");
   });
 });
 
