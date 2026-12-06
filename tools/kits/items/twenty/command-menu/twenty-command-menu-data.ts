@@ -1,9 +1,3 @@
-// SPDX-License-Identifier: MIT
-// Behaviour modelled on Twenty (AGPL-3.0); no Twenty code
-//
-// Data model and pure helpers for the docked command menu: filtering,
-// collapsed-group previews, display order and the default-highlight rule.
-
 import {
   ArrowUpRight,
   Blocks,
@@ -39,6 +33,13 @@ import {
   UserRoundPlus,
   Workflow,
 } from "lucide-react";
+
+// SPDX-License-Identifier: MIT
+// Behaviour modelled on Twenty (AGPL-3.0); no Twenty code
+//
+// Data model and pure helpers for the docked command menu: filtering,
+// collapsed-group previews, display order and the default-highlight rule.
+
 import * as React from "react";
 
 /** A lucide-style icon component, or any ready-made element (e.g. an avatar). */

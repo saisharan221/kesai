@@ -57,12 +57,26 @@ export function checkOrigin(origin: string): string | null {
 /** Module specifiers of import/export statements (not `from` inside strings or templates). */
 const IMPORT_RE = /^\s*(?:import|export)\b[^"'`;]*?\bfrom\s+["']([^"']+)["']/gm;
 
+/**
+ * `shadcn add` drops the comment block that opens a component, lib, hook or ui file (it rewrites
+ * the first statement and loses its leading comments), so the notice there never reaches the
+ * user's app. Those files carry it after their first directive or import instead; `registry:file`
+ * files are copied as they are.
+ */
+const STARTS_WITH_COMMENT = /^\s*(?:\/\/|\/\*)/;
+
 /** Problems that make a kit unfit to publish, beyond the manifest schema. */
 export function lintKit(kit: LoadedKit): string[] {
   const m = kit.manifest;
   const problems: string[] = [];
   for (const [file, content] of kit.contents) {
-    const head = content.slice(0, 1500);
+    const type = m.files.find((f) => f.path === file)?.type;
+    if (type !== "registry:file" && STARTS_WITH_COMMENT.test(content)) {
+      problems.push(
+        `${file}: starts with a comment, which shadcn drops on install; put the notice after the first directive or import`,
+      );
+    }
+    const head = content.slice(0, 3000);
     if (m.kind === "extracted" && !/Copyright \(c\)/i.test(head)) {
       problems.push(`${file}: an extracted file keeps the original copyright notice at the top`);
     }
