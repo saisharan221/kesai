@@ -1,52 +1,67 @@
 {
   "behaviour": {
-    "passed": 10,
-    "total": 10,
+    "passed": 11,
+    "total": 11,
     "checks": [
       {
         "id": "open-with-shortcut",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "open-moves-focus",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "open-focuses-first",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "dialog-named",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "focus-trapped",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "shift-tab-wraps",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "page-down-scrolls",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "escape-closes",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "escape-restores-focus",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "focus-visible",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
       }
     ]
   },
   "visual": {
-    "score": 0.98,
+    "score": 0.97,
     "perState": [
       {
         "state": "default",
@@ -56,22 +71,22 @@
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.98
+        "score": 0.95
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.99
+        "score": 1
       },
       {
         "state": "focus",
         "variant": "light",
-        "score": 0.98
+        "score": 0.97
       },
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.98
+        "score": 0.95
       },
       {
         "state": "hover",
@@ -81,79 +96,227 @@
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.98
+        "score": 0.95
       }
-    ]
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 960,
+            "h": 820
+          },
+          "original": {
+            "w": 960,
+            "h": 820
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 960,
+            "h": 820
+          },
+          "original": {
+            "w": 960,
+            "h": 820
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 844
+          },
+          "original": {
+            "w": 390,
+            "h": 844
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 960,
+            "h": 820
+          },
+          "original": {
+            "w": 960,
+            "h": 820
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 960,
+            "h": 820
+          },
+          "original": {
+            "w": 960,
+            "h": 820
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 960,
+            "h": 820
+          },
+          "original": {
+            "w": 960,
+            "h": 820
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 960,
+            "h": 820
+          },
+          "original": {
+            "w": 960,
+            "h": 820
+          }
+        }
+      ]
+    }
   },
   "against": "kit",
-  "checkedAt": "2026-12-06T21:26:54.882Z",
+  "origin": "live",
+  "checkedAt": "2026-12-06T22:20:31.735Z",
+  "kitHash": "kh1:sha256:02c5df37f2a5c488fbb224812736abc84d9774066d9ee24405f94aa776ac6518",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/help-dialog/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/help-dialog/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/excalidraw/help-dialog/kit-default-phone.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/help-dialog/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/help-dialog/kit-focus-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/help-dialog/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/help-dialog/kit-hover-dark.webp"
+    }
+  ],
   "original": {
     "behaviour": {
       "passed": 8,
-      "total": 10,
+      "total": 11,
       "checks": [
         {
           "id": "open-with-shortcut",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "open-moves-focus",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "open-focuses-first",
           "pass": false,
-          "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
+          "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen",
+          "kind": "keyboard"
         },
         {
           "id": "dialog-named",
           "pass": false,
-          "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name"
+          "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"xP3gL6QxrdZAYrToQgy94-dialog-title\", so the dialog has no name",
+          "kind": "keyboard"
         },
         {
           "id": "focus-trapped",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "shift-tab-wraps",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "page-down-scrolls",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "escape-closes",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "escape-restores-focus",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "focus-visible",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
         }
       ]
     },
     "against": "original",
-    "checkedAt": "2026-12-06T20:59:17.981Z"
+    "origin": "recorded",
+    "checkedAt": "2026-12-06T22:20:31.754Z"
   },
   "runs": [
     {
       "against": "kit",
-      "url": "http://localhost:3421/demo/?part=excalidraw/help-dialog",
-      "checkedAt": "2026-12-06T21:26:54.882Z",
+      "origin": "live",
+      "url": "http://localhost:3422/demo/?part=excalidraw/help-dialog",
+      "checkedAt": "2026-12-06T22:20:31.735Z",
+      "kitHash": "kh1:sha256:02c5df37f2a5c488fbb224812736abc84d9774066d9ee24405f94aa776ac6518",
       "behaviour": {
-        "passed": 10,
-        "total": 10,
+        "passed": 11,
+        "total": 11,
         "checks": [
           {
             "id": "open-with-shortcut",
             "pass": true,
             "observed": {
               "key": "Shift+?"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "open-moves-focus",
@@ -163,14 +326,16 @@
               "name": "Documentation",
               "inPart": true,
               "isTrigger": false
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "open-focuses-first",
             "pass": true,
             "observed": {
               "first": "Documentation"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "dialog-named",
@@ -179,11 +344,13 @@
               "role": "dialog",
               "name": "Help",
               "labelledby": "_r_1_"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "focus-trapped",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "shift-tab-wraps",
@@ -191,7 +358,8 @@
             "observed": {
               "from": "Documentation",
               "to": "YouTube"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "page-down-scrolls",
@@ -199,11 +367,13 @@
             "observed": {
               "before": 0,
               "after": 778
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "escape-closes",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "escape-restores-focus",
@@ -213,7 +383,8 @@
               "name": "Help",
               "inPart": false,
               "isTrigger": true
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "focus-visible",
@@ -235,121 +406,241 @@
                 "name": "a \"Documentation\"",
                 "visible": true
               }
-            ]
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "focus.light",
+                "focus.dark",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
           }
         ]
       },
       "visual": {
-        "score": 98,
+        "score": 97,
         "perState": [
           {
             "state": "default",
             "variant": "light",
             "score": 98,
-            "structure": 0.99,
-            "colour": 0.998,
+            "structure": 0.987,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 820
+              },
+              "original": {
+                "w": 960,
+                "h": 820
+              }
+            },
             "render": "kit-default-light.webp"
           },
           {
             "state": "default",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.993,
-            "colour": 0.996,
+            "score": 95,
+            "structure": 0.975,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 820
+              },
+              "original": {
+                "w": 960,
+                "h": 820
+              }
+            },
             "render": "kit-default-dark.webp"
           },
           {
             "state": "default",
             "variant": "phone",
-            "score": 99,
-            "structure": 0.997,
+            "score": 100,
+            "structure": 0.999,
             "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 844
+              },
+              "original": {
+                "w": 390,
+                "h": 844
+              }
+            },
             "render": "kit-default-phone.webp"
           },
           {
             "state": "focus",
             "variant": "light",
-            "score": 98,
-            "structure": 0.986,
-            "colour": 0.998,
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 820
+              },
+              "original": {
+                "w": 960,
+                "h": 820
+              }
+            },
             "render": "kit-focus-light.webp"
           },
           {
             "state": "focus",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.99,
-            "colour": 0.996,
+            "score": 95,
+            "structure": 0.973,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 820
+              },
+              "original": {
+                "w": 960,
+                "h": 820
+              }
+            },
             "render": "kit-focus-dark.webp"
           },
           {
             "state": "hover",
             "variant": "light",
             "score": 98,
-            "structure": 0.99,
-            "colour": 0.998,
+            "structure": 0.987,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 820
+              },
+              "original": {
+                "w": 960,
+                "h": 820
+              }
+            },
             "render": "kit-hover-light.webp"
           },
           {
             "state": "hover",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.993,
-            "colour": 0.996,
+            "score": 95,
+            "structure": 0.975,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 820
+              },
+              "original": {
+                "w": 960,
+                "h": 820
+              }
+            },
             "render": "kit-hover-dark.webp"
           }
-        ]
+        ],
+        "missing": [],
+        "size": 1
       }
     },
     {
       "against": "original",
+      "origin": "recorded",
       "url": "recorded in tools/sites/content/excalidraw/site.json",
-      "checkedAt": "2026-12-06T20:59:17.981Z",
+      "checkedAt": "2026-12-06T22:20:31.754Z",
       "behaviour": {
         "passed": 8,
-        "total": 10,
+        "total": 11,
         "checks": [
           {
             "id": "open-with-shortcut",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "open-moves-focus",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "open-focuses-first",
             "pass": false,
-            "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
+            "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen",
+            "kind": "keyboard"
           },
           {
             "id": "dialog-named",
             "pass": false,
-            "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name"
+            "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"xP3gL6QxrdZAYrToQgy94-dialog-title\", so the dialog has no name",
+            "kind": "keyboard"
           },
           {
             "id": "focus-trapped",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "shift-tab-wraps",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "page-down-scrolls",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "escape-closes",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "escape-restores-focus",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "focus-visible",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
           }
         ]
       }
