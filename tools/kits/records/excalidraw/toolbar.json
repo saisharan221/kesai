@@ -1,0 +1,53 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/excalidraw/toolbar.json",
+  "registryPath": "r/excalidraw/toolbar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/toolbar.json",
+  "files": [
+    "components/excalidraw-toolbar.tsx",
+    "components/excalidraw-toolbar-icons.tsx",
+    "tests/toolbar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "arrow-moves",
+      "note": "An arrow key moves to the next tool, selects it and keeps focus there; the editor sent focus to the canvas after every tool change."
+    },
+    {
+      "check": "group-named",
+      "note": "The tools sit in a radiogroup named \"Shapes\"; in the editor the radios share only a name attribute inside a plain div."
+    }
+  ],
+  "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <Toolbar />: it keeps the active tool and the lock itself. Pass activeTool and onActiveToolChange to own them, and onExtraToolsToggle to open your own More tools menu.",
+  "theme": "Excalidraw's own colours as --excalidraw-* variables set on the toolbar itself (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens instead.",
+  "sourceFiles": [
+    "packages/excalidraw/components/Actions.tsx",
+    "packages/excalidraw/components/LayerUI.tsx",
+    "packages/excalidraw/components/MobileMenu.tsx",
+    "packages/excalidraw/components/ToolButton.tsx",
+    "packages/excalidraw/components/ToolIcon.scss",
+    "packages/excalidraw/components/LockButton.tsx",
+    "packages/excalidraw/components/HandButton.tsx",
+    "packages/excalidraw/components/Toolbar.scss",
+    "packages/excalidraw/components/Island.tsx",
+    "packages/excalidraw/components/Island.scss",
+    "packages/excalidraw/components/Stack.tsx",
+    "packages/excalidraw/components/Stack.scss",
+    "packages/excalidraw/components/dropdownMenu/DropdownMenuTrigger.tsx",
+    "packages/excalidraw/components/dropdownMenu/DropdownMenu.scss",
+    "packages/excalidraw/components/icons.tsx",
+    "packages/excalidraw/components/App.tsx",
+    "packages/excalidraw/actions/actionCanvas.tsx",
+    "packages/excalidraw/shapes.tsx",
+    "packages/excalidraw/keys.ts",
+    "packages/excalidraw/utils.ts",
+    "packages/excalidraw/constants.ts",
+    "packages/excalidraw/css/theme.scss",
+    "packages/excalidraw/css/variables.module.scss",
+    "packages/excalidraw/css/styles.scss",
+    "packages/excalidraw/locales/en.json"
+  ],
+  "hash": "kh1:sha256:4248fdc284ccc58216f3fcee142456aa883658f7c233c04251437a6e1f821fb8"
+}
