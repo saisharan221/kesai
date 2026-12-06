@@ -103,7 +103,7 @@ export function StateStage({
   };
 
   return (
-    <figure className="min-w-0">
+    <figure className="min-w-0 max-w-5xl">
       {current === SCREEN ? (
         <SpotlightViewer
           siteName={siteName}
@@ -187,7 +187,9 @@ export function StateStage({
           </div>
         )}
       </div>
-      {caption && <figcaption className="mt-3 text-ui text-fg-muted">{caption}</figcaption>}
+      {caption && (
+        <figcaption className="mt-3 max-w-prose text-ui text-fg-muted">{caption}</figcaption>
+      )}
     </figure>
   );
 }

@@ -86,8 +86,23 @@ export interface LogoView {
   tone: "dark" | "light" | null;
 }
 
-/** A live preview plus its 16:10 card images (framed for cards, unlike the stage thumbnails). */
-export type MatchEntry = CompareEntry & { card: { light: string; dark: string } };
+/** Where the component sits in a card image, as fractions of the card (x, y, width, height). */
+export interface CardBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * A live preview plus its 16:10 card images (framed for cards, unlike the stage thumbnails).
+ * `cardBox` (measured per theme) lets a pane align the component itself, not the page around it;
+ * the catalog doesn't store it yet, so only entries that carry it get that alignment.
+ */
+export type MatchEntry = CompareEntry & {
+  card: { light: string; dark: string };
+  cardBox?: { light: CardBox; dark: CardBox };
+};
 
 /** One real part paired with its closest live component: the unit of the gallery. */
 export interface GalleryPart {

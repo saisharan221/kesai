@@ -135,27 +135,13 @@ function PartTabs({
   );
 }
 
-/** One section of the part: a plain heading in the left column, its content on the right. */
-function Section({
-  id,
-  title,
-  top,
-  children,
-}: {
-  id: string;
-  title: string;
-  /** Content that opens with a picture, not text: align the heading to its top edge. */
-  top?: boolean;
-  children: ReactNode;
-}) {
+/**
+ * One section of the part: a plain heading directly above its content (16px), so the label is
+ * read with what it labels at any width. Sections are 64px apart, no dividers.
+ */
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section
-      aria-labelledby={id}
-      className={cn(
-        "grid gap-y-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-12",
-        top ? "items-start" : "items-baseline",
-      )}
-    >
+    <section aria-labelledby={id} className="flex flex-col gap-4">
       <h2 id={id} className="text-ui font-semibold text-fg">
         {title}
       </h2>
@@ -324,7 +310,7 @@ function SitePageView() {
               />
             </div>
           </Section>
-          <Section id="states" title="States" top>
+          <Section id="states" title="States">
             <StateStage
               key={selected.key}
               siteName={s.name}

@@ -1,7 +1,9 @@
 // Dev only: the catalog entries that local site bundles match against, copied from kesai.dev's
 // public component pages (`/c/<id>`) on 2026-12-06. A local dev server has no catalog database,
-// so without these every match would be dropped as "not live". Add an entry when a new local
-// bundle matches a preview that isn't here; ids missing from this list are dropped, as in prod.
+// so without these every match would be dropped as "not live". `cardBox` is measured from each
+// card image (the component's box, below any blurred page trigger) on the same day. Add an entry
+// when a new local bundle matches a preview that isn't here; ids missing from this list are
+// dropped, as in production.
 import type { MatchEntry } from "./sites.server.ts";
 
 export const LOCAL_PREVIEWS: readonly MatchEntry[] = [
@@ -50,6 +52,20 @@ export const LOCAL_PREVIEWS: readonly MatchEntry[] = [
     card: {
       light: "https://previews.kesai.dev/shadcn/thumbs/command-open-card-light.webp",
       dark: "https://previews.kesai.dev/shadcn/thumbs/command-open-card-dark.webp",
+    },
+    cardBox: {
+      light: {
+        x: 0.285,
+        y: 0.346,
+        w: 0.43,
+        h: 0.554,
+      },
+      dark: {
+        x: 0.287,
+        y: 0.35,
+        w: 0.427,
+        h: 0.55,
+      },
     },
   },
   {
@@ -100,6 +116,20 @@ export const LOCAL_PREVIEWS: readonly MatchEntry[] = [
         "https://previews.kesai.dev/react-aria-components/thumbs/command-menu-open-card-light.webp",
       dark: "https://previews.kesai.dev/react-aria-components/thumbs/command-menu-open-card-dark.webp",
     },
+    cardBox: {
+      light: {
+        x: 0.135,
+        y: 0.174,
+        w: 0.73,
+        h: 0.726,
+      },
+      dark: {
+        x: 0.12,
+        y: 0.178,
+        w: 0.762,
+        h: 0.723,
+      },
+    },
   },
   {
     id: "mantine/command-menu",
@@ -149,6 +179,20 @@ export const LOCAL_PREVIEWS: readonly MatchEntry[] = [
     card: {
       light: "https://previews.kesai.dev/mantine/thumbs/command-menu-open-card-light.webp",
       dark: "https://previews.kesai.dev/mantine/thumbs/command-menu-open-card-dark.webp",
+    },
+    cardBox: {
+      light: {
+        x: 0.091,
+        y: 0.111,
+        w: 0.819,
+        h: 0.789,
+      },
+      dark: {
+        x: 0.081,
+        y: 0.116,
+        w: 0.838,
+        h: 0.784,
+      },
     },
   },
 ] as MatchEntry[];

@@ -169,7 +169,7 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntro
         </p>
       )}
       {part.notes && (
-        <p className="max-w-2xl text-ui leading-relaxed text-fg">{firstSentence(part.notes)}</p>
+        <p className="max-w-prose text-ui leading-relaxed text-fg">{firstSentence(part.notes)}</p>
       )}
       <button
         type="button"
@@ -199,7 +199,7 @@ export function SourceRows({
   const t = part.teardown;
   if (!t) {
     return part.builtWith ? (
-      <dl className="flex flex-col gap-3">
+      <dl className="flex max-w-2xl flex-col gap-3">
         <Row label="Built with">
           <Claim claim={part.builtWith} />
         </Row>
@@ -213,7 +213,7 @@ export function SourceRows({
   }
   const file = t.source.path.split("/").pop() ?? t.source.path;
   return (
-    <dl className="flex flex-col gap-3">
+    <dl className="flex max-w-2xl flex-col gap-3">
       <Row label="Component">
         <a
           href={t.source.url}
@@ -301,7 +301,7 @@ export function Behaviour({ a11y }: { a11y: PartA11y }) {
         ? "No axe violations"
         : `${count} axe ${count === 1 ? "violation" : "violations"}`;
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-prose flex-col gap-6">
       <p className="text-ui text-fg-muted">
         Role <code className="font-mono text-meta text-fg">{a11y.role}</code>
       </p>
@@ -460,6 +460,35 @@ function SameScale({
     };
     if (acquire(slot, el, evict, true)) setLive(true);
   };
+  // Where the match goes. With a measured box on a tall part, the component itself starts at the
+  // top like the real part beside it, and everything above it (a blurred page trigger) is cut off.
+  const box = tall && e?.cardBox ? (dark ? e.cardBox.dark : e.cardBox.light) : null;
+  // Some cards are zoomed captures: a component wider than the pane at the shared scale is fitted
+  // to it instead, and the caption says so rather than claiming the same scale.
+  const km = box ? Math.min(k, (pane.w - 48) / (box.w * frameW)) : k;
+  const fitted = km < k - 0.005;
+  const matchStyle: CSSProperties = box
+    ? {
+        width: frameW,
+        height: frameH,
+        left: pane.w / 2 - (box.x + box.w / 2) * frameW * km,
+        top: 24 - box.y * frameH * km,
+        transformOrigin: "0 0",
+        transform: `scale(${km})`,
+      }
+    : {};
+  // Crop to the measured box: only the component shows, not the modal backdrop or page around it.
+  const boxMask: CSSProperties | undefined = box
+    ? (() => {
+        const w = box.w * frameW * km;
+        const h = box.h * frameH * km;
+        const l = pane.w / 2 - w / 2;
+        return {
+          maskImage: `linear-gradient(to right, transparent ${l}px, #000 ${l}px, #000 ${l + w}px, transparent ${l + w}px), linear-gradient(to bottom, transparent 24px, #000 24px, #000 ${24 + h}px, transparent ${24 + h}px)`,
+          maskComposite: "intersect",
+        };
+      })()
+    : undefined;
   const centred = (w: number, h: number): CSSProperties => ({
     width: w,
     height: h,
@@ -470,7 +499,7 @@ function SameScale({
 
   const caption = "mb-3 flex min-w-0 items-baseline justify-between gap-3 text-ui";
   return (
-    <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2">
+    <div className="grid max-w-5xl gap-x-4 gap-y-8 sm:grid-cols-2">
       <figure className="min-w-0">
         <figcaption className={caption}>
           <span className="truncate font-medium text-fg">{siteName}</span>
@@ -520,7 +549,9 @@ function SameScale({
               <span className="truncate font-medium text-fg">{e?.library}</span>
               <span className="flex shrink-0 items-baseline gap-3">
                 {grade && <GradeBadge grade={grade.grade} />}
-                <span className="text-meta text-fg-muted">{live ? "Live" : "Same scale"}</span>
+                <span className="text-meta text-fg-muted">
+                  {live ? "Live" : fitted ? "Scaled to fit" : "Same scale"}
+                </span>
               </span>
             </figcaption>
             <div
@@ -537,14 +568,14 @@ function SameScale({
                     "absolute inset-0 transition-opacity duration-300",
                     ready && "opacity-0",
                   )}
-                  style={EDGE_FADE}
+                  style={boxMask ?? EDGE_FADE}
                 >
                   <img
                     src={thumb}
                     alt={`${e.library} ${e.title}`}
                     decoding="async"
                     className="absolute max-w-none origin-center"
-                    style={centred(frameW, frameH)}
+                    style={box ? matchStyle : centred(frameW, frameH)}
                   />
                 </div>
               )}
@@ -558,7 +589,16 @@ function SameScale({
                     "absolute origin-center border-0 transition-opacity duration-300",
                     ready ? "opacity-100" : "opacity-0",
                   )}
-                  style={centred(frameW, frameH)}
+                  style={
+                    box
+                      ? {
+                          ...matchStyle,
+                          // In frame pixels: hide the page above the component, as the thumbnail
+                          // does; below it the live component may grow, so leave that open.
+                          maskImage: `linear-gradient(to bottom, transparent ${Math.round(box.y * frameH)}px, #000 ${Math.round(box.y * frameH)}px)`,
+                        }
+                      : centred(frameW, frameH)
+                  }
                 />
               )}
               {src && !live && (
@@ -593,7 +633,7 @@ const DIFF_COLUMNS = [
 
 function Diff({ graded }: { graded: GradedMatch }) {
   return (
-    <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-3">
+    <dl className="grid max-w-5xl gap-x-8 gap-y-8 sm:grid-cols-3">
       {DIFF_COLUMNS.map((c) => {
         const items = graded.diff[c.key];
         return (
