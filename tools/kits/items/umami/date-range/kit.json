@@ -36,6 +36,14 @@
     "src/components/messages.ts",
     "public/intl/messages/en-US.json"
   ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Calendar, CalendarDayButton, button and toggle styles"
+    }
+  ],
   "dependencies": ["@base-ui/react@^1.8.0", "react-day-picker@^9.14.0", "date-fns@^4.1.0"],
   "devDependencies": ["@playwright/test"],
   "registryDependencies": [],

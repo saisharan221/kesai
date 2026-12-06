@@ -41,5 +41,13 @@
     "src/components/messages.ts",
     "public/intl/messages/en-US.json"
   ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Calendar, CalendarDayButton, button and toggle styles"
+    }
+  ],
   "hash": "kh1:sha256:6d862134a358f4f486966f67d96f7ccdc92ea2244bcbf1a29078531982ae28af"
 }

@@ -95,6 +95,16 @@ describe("lint", () => {
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain("acme-menu.tsx: starts with a comment");
   });
+  test("thirdParty is written to the record and must be copyable", () => {
+    const thirdParty = [
+      { package: "acme-ui", version: "1.0.0", licence: "MIT", note: "button styles" },
+    ];
+    expect(kitRecord(kit({ thirdParty })).thirdParty).toEqual(thirdParty);
+    const gpl = [{ package: "acme-ui", version: "1.0.0", licence: "GPL-3.0-only" }];
+    expect(
+      provenanceProblems(kitManifestSchema.parse({ ...base, thirdParty: gpl })),
+    ).toContainEqual(expect.stringContaining("not copyable"));
+  });
   test("extracted files keep the copyright notice", () => {
     const k = kit({ kind: "extracted", cleanRoom: undefined, basis: undefined });
     expect(lintKit(k).some((p) => p.includes("copyright"))).toBe(true);
