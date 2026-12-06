@@ -12,6 +12,6 @@ for pkg in twenty-front twenty-ui; do
     mv "$dir/vite.config.ts" "$dir/vite.upstream.config.ts"
   fi
   cp "$here/vite.config.ts" "$dir/vite.config.ts"
-  cp "$here/kesai-source-tags.mjs" "$dir/kesai-source-tags.mjs"
+  cp "$here/../../shared/kesai-source-tags.mjs" "$dir/kesai-source-tags.mjs"
 done
 echo "overlay applied to $src"

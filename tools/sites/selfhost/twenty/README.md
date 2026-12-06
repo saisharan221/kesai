@@ -31,7 +31,7 @@ AGPL: we link to source at the pinned commit and never copy Twenty code into Kes
 1. `overlay/apply.sh` adds the **source-tag overlay** to the local checkout (never committed
    there, never upstreamed): Twenty's own `vite.config.ts` in `twenty-front` and `twenty-ui` is
    renamed to `vite.upstream.config.ts` and wrapped by `overlay/vite.config.ts`, which puts
-   `overlay/kesai-source-tags.mjs` first in the plugin list. Everything else is upstream, unchanged.
+   `../shared/kesai-source-tags.mjs` first in the plugin list. Everything else is upstream, unchanged.
 2. The **upstream Dockerfile** builds target `twenty-server`, then `twenty` (one after the other:
    running both at once starved `lingui extract` of its workers and failed the build).
 3. `compose.yml` runs server, worker, Postgres 16 and Redis 7, bound to `127.0.0.1` only, with
