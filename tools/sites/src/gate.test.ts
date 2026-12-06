@@ -686,7 +686,12 @@ describe("teardowns build", () => {
     const d = await content();
     const renders = path.join(path.dirname(d), "verify", "twenty", "sort");
     fs.mkdirSync(renders, { recursive: true });
-    fs.writeFileSync(path.join(renders, "kit-open-light.webp"), "render bytes");
+    const webp = await sharp({
+      create: { width: 321, height: 123, channels: 3, background: "#123456" },
+    })
+      .webp()
+      .toBuffer();
+    fs.writeFileSync(path.join(renders, "kit-open-light.webp"), webp);
     const rel = path.relative(REPO_ROOT, path.join(renders, "kit-open-light.webp"));
     const site = withKit((p) => {
       (p.verification as Record<string, unknown>).renders = [
@@ -698,6 +703,10 @@ describe("teardowns build", () => {
     const key = rows.parts[0]?.verification?.renders?.[0]?.key ?? "-";
     expect(key).toMatch(/^sites\/twenty\/people-sort-kit-open-light-[0-9a-f]{10}\.webp$/);
     expect(put).toContain(key);
+    const render = rows.parts[0]?.verification?.renders?.[0];
+    expect([render?.width, render?.height]).toEqual([321, 123]);
+    fs.writeFileSync(path.join(renders, "kit-open-light.webp"), "not an image");
+    await expect(buildSite(site, { put: () => {} }, d)).rejects.toThrow(/is not a WebP/);
   });
 
   it("never publishes an unreviewed no-match", async () => {

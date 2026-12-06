@@ -198,10 +198,37 @@ export function verificationAssets(
       }
       const data = fs.readFileSync(file);
       const key = `sites/${site.slug}/${screen.slug}-${part.slug}-kit-${r.state}-${r.variant}-${shortHash(data)}.webp`;
+      const size = webpSize(data);
+      if (!size) {
+        throw new Error(
+          `${site.slug}/${screen.slug}/${part.slug}: kit render ${r.key} is not a WebP`,
+        );
+      }
       files.put(key, data);
-      return { ...r, key };
+      return { ...r, key, ...size };
     }),
   };
+}
+
+/** A WebP's pixel size from its header (VP8, VP8L or VP8X), or null when it is not one. */
+export function webpSize(b: Buffer): { width: number; height: number } | null {
+  if (
+    b.length < 30 ||
+    b.toString("ascii", 0, 4) !== "RIFF" ||
+    b.toString("ascii", 8, 12) !== "WEBP"
+  ) {
+    return null;
+  }
+  const chunk = b.toString("ascii", 12, 16);
+  if (chunk === "VP8X") return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  if (chunk === "VP8L" && b[20] === 0x2f) {
+    const bits = b.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  if (chunk === "VP8 " && b[23] === 0x9d && b[24] === 0x01 && b[25] === 0x2a) {
+    return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+  }
+  return null;
 }
 
 interface Files {

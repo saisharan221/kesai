@@ -9,6 +9,7 @@ import { button, chip, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import type { PartView } from "../../lib/sites.server.ts";
+import { captureDate } from "../../lib/sites.ts";
 import { copyText } from "../../lib/store.ts";
 import {
   gradeOf,
@@ -28,6 +29,9 @@ import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
 
 /** A command in a pill with a Copy button: the thing to paste into a terminal. */
+/** An install command that points at a kit server on this machine, not a public registry. */
+const LOCAL_REGISTRY = /\/\/(localhost|127\.0\.0\.1)[:/]/;
+
 export function CopyCommand({ cmd, what }: { cmd: string; what: string }) {
   return (
     <div className="flex h-10 w-full max-w-2xl min-w-0 items-center gap-2 rounded-full bg-surface-2 pr-1 pl-4">
@@ -104,7 +108,14 @@ export function GetIt({
   const copyleft = site && !site.copy.canCopyIntoClosedSource && site.copy.policy !== "unknown";
   return (
     <div className="flex flex-col gap-4">
-      <CopyCommand cmd={kit.installCmd} what="Install command" />
+      <div className="flex flex-col gap-2">
+        <CopyCommand cmd={kit.installCmd} what="Install command" />
+        {LOCAL_REGISTRY.test(kit.installCmd) && (
+          <p className="text-caption text-fg-muted">
+            Local dev registry: works only while Kesai's kit server runs on this machine.
+          </p>
+        )}
+      </div>
       <Rows>
         <Row label="What it is">
           {kindLine(kit, siteName, site)}
@@ -260,13 +271,11 @@ function ProofPane({
 }
 
 export function CheckIt({
-  siteSlug,
   siteName,
   part,
   current,
   onCurrent,
 }: {
-  siteSlug: string;
   siteName: string;
   part: PartView;
   /** The state selected in "See it"; picking one here moves both. */
@@ -277,9 +286,12 @@ export function CheckIt({
   const v = t?.verification;
   const pageTheme = useDocumentTheme();
   const [fullHeight, setFullHeight] = useState(false);
-  // Scores per state and variant (light, dark, phone); one chip per state.
-  const scored = (v?.visual?.perState ?? []).filter((s) =>
-    t?.states.some((x) => x.state === s.state),
+  // Scores per state and variant (light, dark, phone) that have a kit render to show; one chip
+  // per state. A state without a render says nothing rather than "not reached".
+  const scored = (v?.visual?.perState ?? []).filter(
+    (s) =>
+      t?.states.some((x) => x.state === s.state) &&
+      t.kitRenders.some((r) => r.state === s.state && r.variant === s.variant),
   );
   const keys: string[] = [...new Set(scored.map((s) => s.state))];
   const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(
@@ -289,7 +301,12 @@ export function CheckIt({
   );
   if (!t?.kit || !v) return null;
 
+  // The portable behaviour spec the kit installs: the same checks, runnable on your page.
+  const spec = t.kit.files.find((f) => f.endsWith(".kesai.spec.ts")) ?? null;
   const keyboard = t.a11y?.keyboard ?? [];
+  // Transcribed from the capture rather than run now (Excalidraw's keyboard checks).
+  const recorded = v.original?.origin === "recorded";
+  const checked = captureDate(v.checkedAt);
   const original = v.original?.behaviour ?? {
     passed: keyboard.filter((k) => k.pass).length,
     total: keyboard.length,
@@ -335,22 +352,11 @@ export function CheckIt({
             />
             <ProofPane
               label="Kit"
-              note={
-                render?.placeholder
-                  ? `placeholder: ${siteName}'s capture until it's rendered`
-                  : undefined
-              }
               image={render}
               alt={`The kit's ${part.label.toLowerCase()}, ${stateName}`}
               scale={scale}
               clip={clip}
-            >
-              {!render && (
-                <p className="max-w-xs self-center text-center text-ui text-fg-muted">
-                  Not reached: the check couldn't get the kit to this state.
-                </p>
-              )}
-            </ProofPane>
+            />
           </div>
           {tall && (
             <div className="hidden md:block">
@@ -391,24 +397,18 @@ export function CheckIt({
               })}
             </div>
             <p className="text-ui text-fg" aria-live="polite">
-              {/* Every scored variant of this state, as measured: phone scores are low and
-                  shown as they are. */}
+              {/* Every rendered variant of this state, as measured: low phone scores are shown
+                  as they are. */}
               Like the original:{" "}
-              {variants
-                .map((s) => {
-                  const reached = t.kitRenders.some(
-                    (r) => r.state === s.state && r.variant === s.variant,
-                  );
-                  return `${VARIANT_WORD[s.variant]} ${reached ? pct(s.score) : "not reached"}`;
-                })
-                .join(", ")}
+              {variants.map((s) => `${VARIANT_WORD[s.variant]} ${pct(s.score)}`).join(", ")}
             </p>
           </div>
         </div>
       )}
       <Rows>
         <Row label="Behaviour">
-          {original.total > 0 && `Original ${original.passed} of ${original.total}, `}
+          {original.total > 0 &&
+            `Original ${original.passed} of ${original.total}${recorded ? " (recorded, not re-run)" : ""}, `}
           kit {v.behaviour.passed} of {v.behaviour.total} checks pass
         </Row>
         {v.visual && (
@@ -422,11 +422,14 @@ export function CheckIt({
             )}
           </Row>
         )}
+        {checked && <Row label="Checked">{checked}</Row>}
       </Rows>
-      <CopyCommand
-        cmd={`bunx @kesai/verify ${siteSlug}/${part.slug} --url http://localhost:5173/<your-page>`}
-        what="Verify command"
-      />
+      {spec && (
+        <CopyCommand
+          cmd={`KESAI_URL=<your page> npx playwright test ${spec}`}
+          what="Test command"
+        />
+      )}
     </div>
   );
 }

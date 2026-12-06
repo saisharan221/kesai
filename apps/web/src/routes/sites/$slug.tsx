@@ -379,13 +379,7 @@ function SitePageView() {
           )}
           {selected.teardown?.kit && selected.teardown.verification && (
             <Section id="check-it" title="Check it">
-              <CheckIt
-                siteSlug={s.slug}
-                siteName={s.name}
-                part={selected}
-                current={state}
-                onCurrent={setState}
-              />
+              <CheckIt siteName={s.name} part={selected} current={state} onCurrent={setState} />
             </Section>
           )}
         </div>
