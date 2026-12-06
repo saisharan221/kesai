@@ -14,6 +14,8 @@ node tools/verify/src/cli.ts twenty/command-menu --url http://localhost:5173/com
 
 Node needs version 23.6 or later, because the CLI is TypeScript run directly.
 
+The page must load with the part closed (D's demo app: add `&closed`). If the part is already open, every check fails, saying so.
+
 ## Hooks the kit emits
 
 The suite finds the part only through these attributes. Kits in `tools/kits` emit them.
@@ -79,7 +81,7 @@ A state the kit can't reach scores 0. The overall score is the mean.
 | Light vs dark            | ≤ 10  |
 | A plain `<ul>` list      | ≤ 25  |
 
-Twenty re-rendered live against its own capture scores 93–100 per state (`bun run src/original.ts twenty/command-menu --visual`). That's the ceiling.
+Twenty re-rendered live against its own capture scores 93–100 per state (`bun run src/original.ts twenty/command-menu`). That's the ceiling, and it's written as `original.visual` so a reader can tell a kit's gap from the scorer's limit.
 
 ## Output (for the MCP's `verify_build`)
 
