@@ -2,12 +2,21 @@ import { groupTypes, LEAD_TYPES, TYPE_GROUPS, typeLabel } from "@cc/core";
 import { chip } from "@cc/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { TypeCard } from "../../components/TypeCard.tsx";
-import { fetchCompareHub } from "../../lib/catalog.functions.ts";
+import { fetchCatalogNav, fetchCompareHub } from "../../lib/catalog.functions.ts";
 import { itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 
 export const Route = createFileRoute("/compare/")({
-  loader: () => fetchCompareHub(),
+  // The hub's ranked sets, plus every type that has a compare page (a set, or live previews the
+  // page builds from), so the count here matches what /compare/<type> actually shows.
+  loader: async () => {
+    const [hub, nav] = await Promise.all([
+      fetchCompareHub(),
+      fetchCatalogNav().catch(() => ({ types: [] })),
+    ]);
+    const comparable = nav.types.filter((t) => t.compareCount > 0 || t.previewCount > 0);
+    return { ...hub, comparable };
+  },
   head: ({ loaderData }) => {
     const sets = loaderData?.sets ?? [];
     return {
@@ -42,11 +51,16 @@ export const Route = createFileRoute("/compare/")({
 const GRID = "grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4";
 
 function CompareIndex() {
-  const { sets } = Route.useLoaderData();
+  const { sets, comparable } = Route.useLoaderData();
   const lead = LEAD_TYPES.flatMap((type) => sets.filter((s) => s.type === type));
   const leadTypes = new Set(lead.map((s) => s.type));
   const groups = groupTypes(sets.filter((s) => !leadTypes.has(s.type)));
   const libraryTotal = sets.reduce((max, s) => Math.max(max, s.libraryCount), 0);
+  // One count for the stat and the empty state: every type with a compare page.
+  const pageTypes = new Set([...sets.map((s) => s.type), ...comparable.map((t) => t.type)]);
+  const comparisons = pageTypes.size;
+  // Without ranked sets, the types that do have a page, grouped, as links.
+  const pageGroups = groupTypes(comparable);
 
   return (
     <div className="frame pt-14 pb-10 lg:pt-10">
@@ -57,19 +71,22 @@ function CompareIndex() {
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
         One component type, every library, live and side by side.
       </p>
-      {sets.length > 0 && (
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-meta text-fg-subtle">
+      {comparisons > 0 && (
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-caption text-fg-subtle">
           <span>
-            <span className="text-fg tabular-nums">{sets.length}</span> comparisons
+            <span className="text-fg tabular-nums">{comparisons}</span>{" "}
+            {comparisons === 1 ? "comparison" : "comparisons"}
           </span>
-          <span>
-            up to <span className="text-fg tabular-nums">{libraryTotal}</span> libraries each
-          </span>
+          {libraryTotal > 0 && (
+            <span>
+              up to <span className="text-fg tabular-nums">{libraryTotal}</span> libraries each
+            </span>
+          )}
         </p>
       )}
 
-      {sets.length === 0 ? (
-        <section className="mt-12 space-y-10">
+      {comparisons === 0 ? (
+        <section className="mt-12 space-y-12">
           <div className="hairline rounded-stage p-8">
             <h2 className="text-xl font-semibold tracking-[-0.025em]">
               No comparisons published yet
@@ -92,8 +109,33 @@ function CompareIndex() {
             </div>
           ))}
         </section>
+      ) : sets.length === 0 ? (
+        <div className="mt-14 space-y-12 lg:mt-12">
+          {pageGroups.map(({ group, items }) => (
+            <section key={group.id} aria-labelledby={`group-${group.id}`}>
+              <h2
+                id={`group-${group.id}`}
+                className="mb-4 text-xl font-semibold tracking-[-0.025em]"
+              >
+                {group.label}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {items.map((t) => (
+                  <Link
+                    key={t.type}
+                    to="/compare/$type"
+                    params={{ type: t.type }}
+                    className={chip(false)}
+                  >
+                    {t.label}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       ) : (
-        <div className="mt-14 space-y-24 lg:mt-12 lg:space-y-16">
+        <div className="mt-14 space-y-16 lg:mt-12">
           {lead.length > 0 && (
             <section aria-labelledby="lead">
               <h2

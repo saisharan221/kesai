@@ -10,6 +10,7 @@ import { CropStage } from "../../components/sites/Crop.tsx";
 import { EarlierToggle } from "../../components/sites/EarlierToggle.tsx";
 import { CellLabel } from "../../components/sites/SeenIn.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
+import { TeardownCard } from "../../components/sites/TeardownCard.tsx";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
@@ -36,21 +37,21 @@ export const Route = createFileRoute("/sites/patterns/$type")({
     if (!rows.length) throw notFound();
     return { rows };
   },
-  head: ({ params }) => {
+  head: ({ params, loaderData }) => {
     const label = typeLabel(params.type);
     const path = `/sites/patterns/${params.type}`;
     return {
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: `${label} in real products`,
+        title: title(label, loaderData?.rows.filter((p) => !p.legacy).length ?? 2),
         description: `How real open-source products build a ${label.toLowerCase()}: each one's keyboard checks, licence and installable kit, side by side.`,
         path,
       }),
       scripts: [
         jsonLdScript(
           breadcrumbJsonLd(site.SITE_URL, [
-            { name: "Sites", path: "/sites" },
+            { name: "Teardowns", path: "/sites" },
             { name: label, path },
           ]),
         ),
@@ -59,6 +60,42 @@ export const Route = createFileRoute("/sites/patterns/$type")({
   },
   component: PatternPage,
 });
+
+/** Below this many products a table is mostly empty columns: show cards, as on /sites. */
+const CARDS_BELOW = 4;
+
+/** "Command menu in a real product" for one, "… in real products" for more. */
+function title(label: string, n: number): string {
+  return `${label} in ${n === 1 ? "a real product" : "real products"}`;
+}
+
+/** A product's part as a card: its kit (or none) and, muted, its keyboard checks and licence. */
+function ProductCard({ p, eager }: { p: GalleryPart; eager: boolean }) {
+  const t = p.teardown;
+  const kit = t?.kit;
+  const lead = kit
+    ? `${kit.kind === "rebuild" ? "Clean-room rebuild" : "Extracted"} kit, ${licenceShort(kit.licence)}`
+    : "No kit yet";
+  const detail = [
+    t?.keyboard ? `${t.keyboard.pass} of ${t.keyboard.total} keyboard checks pass` : null,
+    t ? `${licenceShort(t.licence)} licence` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <TeardownCard
+      slug={p.site}
+      name={p.siteName}
+      logo={p.siteLogo}
+      part={p}
+      reviewed={false}
+      lead={lead}
+      detail={detail || null}
+      eager={eager}
+      heading="h2"
+    />
+  );
+}
 
 const COLS = "lg:grid-cols-[9rem_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]";
 
@@ -141,19 +178,19 @@ function PatternPage() {
         className="mb-5"
         trail={[
           <Link key="sites" to="/sites" search={{}} className={crumbLink}>
-            Sites
+            Teardowns
           </Link>,
         ]}
         current={label}
       />
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1 className="text-4xl leading-none font-medium tracking-[-0.035em]">
-          {label} in real products
+          {title(label, teardowns.length)}
         </h1>
         <Link
           to="/compare/$type"
           params={{ type }}
-          className="tip-end inline-flex min-h-6 items-center gap-2 text-ui text-fg-muted hover:text-fg"
+          className="tip-end inline-flex min-h-6 items-center gap-2 pointer-coarse:min-h-11 text-ui text-fg-muted hover:text-fg"
           data-tip={`Every library's ${label.toLowerCase()}, compared`}
         >
           See libraries
@@ -161,27 +198,40 @@ function PatternPage() {
         </Link>
       </div>
 
-      <section aria-label={`${label} in real products`} className="mt-16">
-        <div
-          aria-hidden="true"
-          className={`hidden gap-x-8 pb-3 text-meta text-fg-muted lg:grid ${COLS}`}
+      {teardowns.length > 0 && teardowns.length < CARDS_BELOW ? (
+        <ul
+          aria-label={title(label, teardowns.length)}
+          className="mt-12 grid gap-x-5 gap-y-12 md:grid-cols-2"
         >
-          <span />
-          <span>Product</span>
-          <span>Keyboard</span>
-          <span>Licence</span>
-          <span>Kit</span>
-        </div>
-        {teardowns.length ? (
-          <ul className="flex flex-col gap-8 lg:gap-6">
-            {teardowns.map((p) => (
-              <ProductRow key={p.site} p={p} />
-            ))}
-          </ul>
-        ) : (
-          <p className="text-ui text-fg-muted">No teardown of a {label.toLowerCase()} yet.</p>
-        )}
-      </section>
+          {teardowns.map((p, i) => (
+            <li key={p.site} className="min-w-0">
+              <ProductCard p={p} eager={i === 0} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <section aria-label={title(label, teardowns.length)} className="mt-16">
+          <div
+            aria-hidden="true"
+            className={`hidden gap-x-8 pb-3 text-meta text-fg-muted lg:grid ${COLS}`}
+          >
+            <span />
+            <span>Product</span>
+            <span>Keyboard</span>
+            <span>Licence</span>
+            <span>Kit</span>
+          </div>
+          {teardowns.length ? (
+            <ul className="flex flex-col gap-8 lg:gap-6">
+              {teardowns.map((p) => (
+                <ProductRow key={p.site} p={p} />
+              ))}
+            </ul>
+          ) : (
+            <p className="text-ui text-fg-muted">No teardown of a {label.toLowerCase()} yet.</p>
+          )}
+        </section>
+      )}
 
       {earlier.length > 0 && (
         <div className="mt-16 flex flex-col gap-8">
