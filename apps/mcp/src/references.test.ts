@@ -322,4 +322,295 @@ describe("pickReferences", () => {
     expect(a.map((p) => p.record.screen.id)).toEqual(b.map((p) => p.record.screen.id));
     expect(new Set(a.map((p) => p.record.site.slug)).size).toBe(3);
   });
+
+  test("replaces the lowest-scoring non-exact slot with a dark companion when the list is full", async () => {
+    const sites = createMemorySites({
+      sites: [
+        site("alpha", 10, { category: "marketing" }),
+        site("beta", 20, { category: "developer-tools" }),
+        site("gamma", 30, { category: "productivity" }),
+        site("delta", 40, { category: "commerce" }),
+        site("vercel-geist", 50, { category: "design-system" }),
+      ],
+      screens: [
+        screen("alpha", "home", reference({ patterns: ["landing"], mode: "website" })),
+        screen("beta", "home", reference({ patterns: ["landing"], mode: "website" })),
+        screen("gamma", "home", reference({ patterns: ["landing"], mode: "website" })),
+        screen("delta", "home", reference({ patterns: ["landing"], mode: "website" })),
+        screen(
+          "vercel-geist",
+          "introduction",
+          reference({
+            patterns: ["docs"],
+            mode: "website",
+            themes: ["light", "dark"],
+            specs: specs("#0070f3", "Geist", 6),
+          }),
+          true,
+        ),
+      ],
+      parts: [],
+    });
+    const all = await sites.listReferences();
+    const picked = pickReferences(all, {
+      pattern: "landing",
+      mode: "website",
+      theme: "dark",
+      limit: 4,
+    });
+    expect(picked).toHaveLength(4);
+    expect(picked.slice(0, 3).every((p) => p.record.screen.patterns.includes("landing"))).toBe(
+      true,
+    );
+    expect(picked[3]).toMatchObject({
+      exact: false,
+      companionRole: "dark-surface",
+      record: { screen: { id: "vercel-geist/introduction" } },
+    });
+
+    // Respects limit=1 without dropping the only pattern-structure reference.
+    const single = pickReferences(all, {
+      pattern: "landing",
+      mode: "website",
+      theme: "dark",
+      limit: 1,
+    });
+    expect(single).toHaveLength(1);
+    expect(single[0]?.record.screen.patterns).toContain("landing");
+    expect(single[0]?.companionRole).toBeUndefined();
+  });
+});
+
+function darkFallbackFixture(opts: { darkLanding?: boolean; darkPricing?: boolean } = {}) {
+  return createMemorySites({
+    sites: [
+      site("cal", 10, { category: "scheduling" }),
+      site("linear", 20, { category: "project-management" }),
+      site("vercel-geist", 30, { category: "design-system" }),
+      site("rallly", 40, { category: "scheduling" }),
+      site("wikipedia", 50, { category: "reference" }),
+      site("grafana", 60, { category: "observability" }),
+    ],
+    screens: [
+      screen(
+        "cal",
+        "home",
+        reference({
+          patterns: ["landing"],
+          mode: "website",
+          density: "airy",
+          themes: ["light"],
+          specs: specs("#111111", "Inter", 8),
+        }),
+      ),
+      screen(
+        "cal",
+        "pricing",
+        reference({
+          patterns: ["pricing"],
+          mode: "website",
+          density: "balanced",
+          themes: ["light"],
+          specs: specs("#111111", "Inter", 8),
+        }),
+      ),
+      ...(opts.darkLanding
+        ? [
+            screen(
+              "linear",
+              "home",
+              reference({
+                patterns: ["landing"],
+                mode: "website",
+                density: "airy",
+                themes: ["dark"],
+                specs: specs("#5e6ad2", "Inter", 8),
+              }),
+              true,
+            ),
+          ]
+        : []),
+      ...(opts.darkPricing
+        ? [
+            screen(
+              "linear",
+              "pricing",
+              reference({
+                patterns: ["pricing"],
+                mode: "website",
+                density: "balanced",
+                themes: ["light", "dark"],
+                specs: specs("#5e6ad2", "Inter", 8),
+              }),
+              true,
+            ),
+          ]
+        : []),
+      // Dark website companions across diverse products
+      screen(
+        "vercel-geist",
+        "introduction",
+        reference({
+          patterns: ["docs"],
+          mode: "website",
+          density: "balanced",
+          themes: ["light", "dark"],
+          specs: specs("#0070f3", "Geist", 6),
+        }),
+        true,
+      ),
+      screen(
+        "rallly",
+        "new-poll",
+        reference({
+          patterns: ["form"],
+          mode: "website",
+          density: "airy",
+          themes: ["light", "dark"],
+          specs: specs("#6366f1", "Plus Jakarta Sans", 10),
+        }),
+        true,
+      ),
+      screen(
+        "wikipedia",
+        "article",
+        reference({
+          patterns: ["detail"],
+          mode: "website",
+          density: "dense",
+          themes: ["light", "dark"],
+          specs: specs("#3366cc", "Georgia", 2),
+        }),
+        true,
+      ),
+      // Dark platform screen (should lose to dark website screens when mode="website")
+      screen(
+        "grafana",
+        "dashboard",
+        reference({
+          patterns: ["dashboard"],
+          mode: "platform",
+          density: "dense",
+          themes: ["light", "dark"],
+          specs: specs("#3d71d9", "Inter", 2),
+        }),
+        true,
+      ),
+    ],
+    parts: [],
+  });
+}
+
+describe("dark-mode reference fallback", () => {
+  test("landing + website + dark returns landing structure ref plus dark website companions when no dark landing exists", async () => {
+    const { call } = setup(() => darkFallbackFixture());
+    const res = await call({ pattern: "landing", mode: "website", theme: "dark" });
+    const refs = res.structuredContent.references as Array<{
+      site: string;
+      screen: string;
+      pattern: string;
+      mode: string;
+      theme: string;
+      imageUrl: string;
+      relaxed?: boolean;
+      companionRole?: string;
+    }>;
+    expect(refs).toHaveLength(3);
+    expect(refs[0]).toMatchObject({
+      site: "cal",
+      screen: "home",
+      pattern: "landing",
+      theme: "light",
+      relaxed: true,
+    });
+    expect(refs[0]?.companionRole).toBeUndefined();
+
+    const companions = refs.slice(1);
+    expect(companions).toHaveLength(2);
+    expect(new Set(companions.map((r) => r.site)).size).toBe(2);
+    for (const c of companions) {
+      expect(c.mode).toBe("website");
+      expect(c.theme).toBe("dark");
+      expect(c.imageUrl).toContain("-dark-");
+      expect(c.relaxed).toBe(true);
+      expect(c.companionRole).toBe("dark-surface");
+      expect(["vercel-geist", "rallly", "wikipedia"]).toContain(c.site);
+    }
+    expect(res.structuredContent.note).toContain("No dark-mode landing");
+    expect(res.structuredContent.note).toContain("dark-mode website screens");
+    expect(res.content[0].text).toContain("dark-surface companion");
+  });
+
+  test("pricing + website + dark returns pricing structure ref plus dark website companions when no dark pricing exists", async () => {
+    const { call } = setup(() => darkFallbackFixture());
+    const res = await call({ pattern: "pricing", mode: "website", theme: "dark" });
+    const refs = res.structuredContent.references as Array<{
+      site: string;
+      screen: string;
+      pattern: string;
+      mode: string;
+      theme: string;
+      imageUrl: string;
+      relaxed?: boolean;
+      companionRole?: string;
+    }>;
+    expect(refs).toHaveLength(3);
+    expect(refs[0]).toMatchObject({
+      site: "cal",
+      screen: "pricing",
+      pattern: "pricing",
+      theme: "light",
+      relaxed: true,
+    });
+    const companions = refs.slice(1);
+    expect(companions).toHaveLength(2);
+    expect(new Set(companions.map((r) => r.site)).size).toBe(2);
+    for (const c of companions) {
+      expect(c.mode).toBe("website");
+      expect(c.theme).toBe("dark");
+      expect(c.imageUrl).toContain("-dark-");
+      expect(c.relaxed).toBe(true);
+      expect(c.companionRole).toBe("dark-surface");
+    }
+    expect(res.structuredContent.note).toContain("No dark-mode pricing");
+    expect(res.structuredContent.note).toContain("dark-mode website screens");
+  });
+
+  test("when a dark landing or pricing screen exists, picks it first as exact without fallback companions", async () => {
+    const { call } = setup(() => darkFallbackFixture({ darkLanding: true, darkPricing: true }));
+
+    const landing = await call({ pattern: "landing", mode: "website", theme: "dark" });
+    const landingRefs = landing.structuredContent.references as Array<{
+      site: string;
+      screen: string;
+      theme: string;
+      relaxed?: boolean;
+      companionRole?: string;
+    }>;
+    expect(landingRefs[0]).toMatchObject({
+      site: "linear",
+      screen: "home",
+      theme: "dark",
+    });
+    expect(landingRefs[0]?.relaxed).toBeUndefined();
+    expect(landingRefs.every((r) => r.companionRole === undefined)).toBe(true);
+    expect(landing.structuredContent.note).not.toContain("No dark-mode landing");
+
+    const pricing = await call({ pattern: "pricing", mode: "website", theme: "dark" });
+    const pricingRefs = pricing.structuredContent.references as Array<{
+      site: string;
+      screen: string;
+      theme: string;
+      relaxed?: boolean;
+      companionRole?: string;
+    }>;
+    expect(pricingRefs[0]).toMatchObject({
+      site: "linear",
+      screen: "pricing",
+      theme: "dark",
+    });
+    expect(pricingRefs[0]?.relaxed).toBeUndefined();
+    expect(pricingRefs.every((r) => r.companionRole === undefined)).toBe(true);
+    expect(pricing.structuredContent.note).not.toContain("No dark-mode pricing");
+  });
 });
