@@ -448,6 +448,9 @@ export function SameScale({
   const [pane, setPane] = useState({ w: 0, h: 0 });
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
+  // The still that failed to load (a preview not yet uploaded), so the pane says so instead
+  // of showing a broken image; keyed by URL so another match retries.
+  const [failed, setBroken] = useState<string | null>(null);
   const theme = useDocumentTheme();
   const dark = theme === "dark";
   const slot = e ? `site:${part.key}:${e.id}` : "";
@@ -495,6 +498,7 @@ export function SameScale({
 
   const src = e ? previewSrc(e.path, { mode: theme }) : "";
   const thumb = e ? (dark ? e.card.dark || e.card.light : e.card.light) : "";
+  const broken = failed !== null && failed === thumb;
   const tone = e?.tone
     ? ({ "--tone-dark": e.tone.dark, "--tone-light": e.tone.light } as CSSProperties)
     : undefined;
@@ -611,7 +615,7 @@ export function SameScale({
               )}
               style={tone}
             >
-              {e && thumb && k > 0 && (
+              {e && thumb && k > 0 && !broken && (
                 <div
                   className={cn(
                     "absolute inset-0 transition-opacity duration-300",
@@ -620,6 +624,11 @@ export function SameScale({
                   style={boxMask ?? EDGE_FADE}
                 >
                   <img
+                    ref={(img) => {
+                      // An SSR'd image can fail before hydration, when onError isn't attached.
+                      if (img?.complete && img.naturalWidth === 0) setBroken(thumb);
+                    }}
+                    onError={() => setBroken(thumb)}
                     src={thumb}
                     alt={`${e.library} ${e.title}`}
                     decoding="async"
@@ -649,6 +658,11 @@ export function SameScale({
                       : centred(frameW, frameH)
                   }
                 />
+              )}
+              {broken && !live && (
+                <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-ui text-fg-muted">
+                  {src ? "No still of this one yet: try it live." : "No still of this one yet."}
+                </p>
               )}
               {src && !live && (
                 <button

@@ -352,8 +352,23 @@ function SitePageView() {
             <Section id="get-it" title="Get it">
               <GetIt key={selected.key} siteName={s.name} site={s.teardown} part={selected} />
             </Section>
+          ) : selected.teardown && !selected.legacy ? (
+            // A teardown without a kit keeps its "Get it" step and says so in one line; the
+            // closest match follows only when there is one or a reviewed no-match.
+            <Section id="get-it" title="Get it">
+              <p className="text-ui text-fg-muted">
+                {selected.matches.length > 0
+                  ? "No kit for this part yet: start from the closest open-source match."
+                  : "No kit for this part yet."}
+              </p>
+              {(selected.matches.length > 0 || selected.teardown.noMatch) && (
+                <div className="mt-4">
+                  <MatchSection key={selected.key} siteName={s.name} part={selected} />
+                </div>
+              )}
+            </Section>
           ) : (
-            // No unreviewed claims: a legacy capture makes none, and a teardown shows this only
+            // No unreviewed claims: a legacy capture makes none, and a part shows this only
             // with a match or a reviewed no-match (an empty search isn't "no match").
             !selected.legacy &&
             (selected.matches.length > 0 || selected.teardown?.noMatch) && (
