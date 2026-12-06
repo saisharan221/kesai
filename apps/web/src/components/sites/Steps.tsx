@@ -22,6 +22,7 @@ import {
 } from "../../lib/teardown.ts";
 import { CAPTURE_SCALE, MAT, MAT_PX, MAX_REAL_SCALE, matStyle, SPECIMEN } from "./Crop.tsx";
 import { behaviourLine, Diff, Row, Rows, SameScale } from "./Inspector.tsx";
+import { More } from "./More.tsx";
 import { PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
@@ -43,31 +44,6 @@ export function CopyCommand({ cmd, what }: { cmd: string; what: string }) {
         Copy
       </button>
     </div>
-  );
-}
-
-/** A disclosure whose summary is one plain line. */
-function More({
-  summary,
-  children,
-  wide,
-}: {
-  summary: string;
-  children: ReactNode;
-  wide?: boolean;
-}) {
-  return (
-    <details className="group/more">
-      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini text-ui text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
-        <span>{summary}</span>
-        <Icon
-          name="chevronDown"
-          size={14}
-          className="shrink-0 text-fg-muted transition-transform duration-150 group-open/more:rotate-180"
-        />
-      </summary>
-      <div className={wide ? "mt-6" : "mt-3 max-w-prose"}>{children}</div>
-    </details>
   );
 }
 

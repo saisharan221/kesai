@@ -26,6 +26,7 @@ import {
 } from "../../lib/teardown.ts";
 import { previewSrc } from "../CompareGrid.tsx";
 import { CAPTURE_SCALE } from "./Crop.tsx";
+import { Measured, ScreenReader } from "./Deep.tsx";
 import { GradeBadge, PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 
@@ -322,6 +323,16 @@ export function SourceRows({
       {t.a11y && (
         <Row label="Behaviour">
           <Behaviour a11y={t.a11y} />
+        </Row>
+      )}
+      {t.deep?.screenReader && (
+        <Row label="Screen reader">
+          <ScreenReader steps={t.deep.screenReader} />
+        </Row>
+      )}
+      {t.deep?.measured && (
+        <Row label="Measured">
+          <Measured measured={t.deep.measured} site={site} />
         </Row>
       )}
     </Rows>

@@ -36,6 +36,7 @@ import { isDbConfigured, withDb } from "./db.server.ts";
 import { LOCAL_ON, localDesignMd, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
+  deepOf,
   gradesOf,
   type KitRenderRow,
   kitRendersOf,
@@ -361,6 +362,11 @@ function teardownOf(
     noMatch: part.noMatch ?? null,
     review: typeof review === "string" ? { note: review } : review,
     gate: part.gate ?? null,
+    // Not in the contract yet: A's evidence file, attached by the local bundle.
+    deep: deepOf(
+      (part as PartRow & { evidence?: unknown }).evidence,
+      (file) => asset(`evidence:${part.siteSlug}/${file}`) || null,
+    ),
   };
 }
 
