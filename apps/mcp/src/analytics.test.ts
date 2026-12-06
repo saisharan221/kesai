@@ -151,6 +151,8 @@ describe("analytics privacy helpers", () => {
           screens: ["https://internal.app/customer/42"],
           selfReport: { notes: "internal metrics" },
         },
+        [PostHogMCPAnalyticsProperty.Intent]:
+          "Audit https://private.app/org/99?token=secret_intent",
         [PostHogMCPAnalyticsProperty.Response]: {
           content: [
             { type: "text", text: "Private Heading Text & session ds_0123456789abcdef01234567" },
@@ -175,8 +177,10 @@ describe("analytics privacy helpers", () => {
       console: "[redacted]",
     });
     expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+    expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Intent]).toBeUndefined();
     const serializedDesign = JSON.stringify(scrubbedDesign);
     expect(serializedDesign).not.toContain("secret_xyz");
+    expect(serializedDesign).not.toContain("secret_intent");
     expect(serializedDesign).not.toContain("aud_0123456789abcdef01234567");
     expect(serializedDesign).not.toContain("ds_0123456789abcdef01234567");
     expect(serializedDesign).not.toContain("Secret internal roadmap");

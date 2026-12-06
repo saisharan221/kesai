@@ -341,6 +341,23 @@ async function readErrorBody(response) {
 /**
  * Upload raw audit JSON strings to POST <mcpUrl>/design/audits.
  */
+function sanitizeAuditUrlForSubmission(rawAudit) {
+  try {
+    const parsed = JSON.parse(rawAudit);
+    if (!parsed || typeof parsed !== "object" || typeof parsed.url !== "string") return rawAudit;
+    let cleaned = parsed.url.trim();
+    try {
+      const u = new URL(cleaned);
+      cleaned = `${u.origin && u.origin !== "null" ? u.origin : ""}${u.pathname}`;
+    } catch {
+      cleaned = cleaned.replace(/[?#][\s\S]*$/, "");
+    }
+    return cleaned === parsed.url ? rawAudit : JSON.stringify({ ...parsed, url: cleaned });
+  } catch {
+    return rawAudit;
+  }
+}
+
 export async function uploadAudits({
   audits,
   mcpUrl = DEFAULT_MCP_URL,
@@ -354,24 +371,7 @@ export async function uploadAudits({
     throw new Error("No fetch implementation available.");
   }
 
-  function sanitizeAuditUrlForUpload(rawAudit) {
-    try {
-      const parsed = JSON.parse(rawAudit);
-      if (!parsed || typeof parsed !== "object" || typeof parsed.url !== "string") return rawAudit;
-      let cleaned = parsed.url.trim();
-      try {
-        const u = new URL(cleaned);
-        cleaned = `${u.origin && u.origin !== "null" ? u.origin : ""}${u.pathname}`;
-      } catch {
-        cleaned = cleaned.replace(/[?#][\s\S]*$/, "");
-      }
-      return cleaned === parsed.url ? rawAudit : JSON.stringify({ ...parsed, url: cleaned });
-    } catch {
-      return rawAudit;
-    }
-  }
-
-  const sanitizedAudits = audits.map(sanitizeAuditUrlForUpload);
+  const sanitizedAudits = audits.map(sanitizeAuditUrlForSubmission);
   const endpoint = `${mcpUrl.replace(/\/+$/, "")}/design/audits`;
   const headers = {
     "content-type": "application/json",
@@ -464,7 +464,7 @@ export async function callCheckDesign({
   if (Array.isArray(auditIds) && auditIds.length > 0) {
     toolArgs.auditIds = auditIds;
   } else if (Array.isArray(audits) && audits.length > 0) {
-    toolArgs.audits = audits;
+    toolArgs.audits = audits.map(sanitizeAuditUrlForSubmission);
   } else {
     throw new Error("callCheckDesign requires auditIds or audits.");
   }

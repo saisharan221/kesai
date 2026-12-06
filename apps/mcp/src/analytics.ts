@@ -155,8 +155,10 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
       if (hasConsole) allowlisted.console = "[redacted]";
       props[PostHogMCPAnalyticsProperty.Parameters] = allowlisted;
     }
-    // Check responses can echo page headings/labels, console text, and session IDs.
+    // Check responses and free-text `@posthog/mcp` `context` (`$mcp_intent`) can echo private URLs,
+    // headings, console text, or design briefs; drop both on `check_design`.
     delete props[PostHogMCPAnalyticsProperty.Response];
+    delete props[PostHogMCPAnalyticsProperty.Intent];
   }
 
   if (toolName === "get_component_source") {

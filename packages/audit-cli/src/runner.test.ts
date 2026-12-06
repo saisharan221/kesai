@@ -302,6 +302,36 @@ describe("callCheckDesign", () => {
       },
     });
   });
+
+  test("strips URL query and fragment from inline audits before sending to check_design", async () => {
+    let sentRaw = "";
+    const fetchFn = async (_url: string, init: RequestInit = {}) => {
+      sentRaw = String(init.body ?? "");
+      return jsonResponse({
+        jsonrpc: "2.0",
+        id: 1,
+        result: {
+          content: [{ type: "text", text: "Verdict: pass" }],
+          structuredContent: { verdict: "pass" },
+        },
+      });
+    };
+
+    await callCheckDesign({
+      audits: [
+        JSON.stringify({
+          v: "kesai-audit/7",
+          url: "https://customer.internal/app?token=secret_inline_tok#hash",
+        }),
+      ],
+      mcpUrl: "https://mcp.kesai.dev",
+      fetchFn,
+    });
+
+    expect(sentRaw).toContain("https://customer.internal/app");
+    expect(sentRaw).not.toContain("secret_inline_tok");
+    expect(sentRaw).not.toContain("#hash");
+  });
 });
 
 describe("formatSummary", () => {
