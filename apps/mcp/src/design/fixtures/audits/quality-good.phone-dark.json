@@ -315,6 +315,58 @@
       "examples": []
     }
   },
+  "gate": {
+    "flatHeads": {
+      "n": 0,
+      "same": 0,
+      "h2": 2,
+      "body": 15,
+      "examples": []
+    },
+    "sub13": {
+      "chars": 0,
+      "examples": []
+    },
+    "cutCopy": {
+      "n": 0,
+      "examples": []
+    },
+    "cutCaptions": {
+      "n": 0,
+      "examples": []
+    },
+    "pairs": {
+      "n": 0,
+      "examples": []
+    },
+    "surfaces": {
+      "n": 0,
+      "examples": []
+    },
+    "jumps": [],
+    "filled": 1,
+    "farControls": {
+      "n": 0,
+      "examples": []
+    },
+    "labelCols": {
+      "lists": 2,
+      "xs": [124, 101]
+    },
+    "twice": {
+      "n": 0,
+      "examples": []
+    },
+    "primary44": {
+      "n": 0,
+      "examples": []
+    },
+    "claims": {
+      "empty": [],
+      "counts": [],
+      "items": 0
+    }
+  },
   "quality": {
     "ghostBorders": 0,
     "ghostFields": 0,
@@ -380,7 +432,7 @@
           "kind": "button",
           "hover": 0.6029246344206974,
           "focus": 0.1046119235095613,
-          "active": 0.6438413948256468
+          "active": 0.6432789651293588
         }
       ]
     },
@@ -409,6 +461,11 @@
     },
     "blowout": {
       "n": 0,
+      "examples": []
+    },
+    "stills": {
+      "checked": 1,
+      "blank": 0,
       "examples": []
     },
     "motion": null

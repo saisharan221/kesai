@@ -330,7 +330,7 @@
       "rows": 0,
       "wide": 0,
       "max": 0,
-      "examples": ["84px vs 92px"]
+      "examples": []
     },
     "repeats": {
       "n": 1,
@@ -359,6 +359,58 @@
       "wraps": 0,
       "noCopy": 0,
       "examples": []
+    }
+  },
+  "gate": {
+    "flatHeads": {
+      "n": 0,
+      "same": 0,
+      "h2": 2,
+      "body": 15,
+      "examples": []
+    },
+    "sub13": {
+      "chars": 0,
+      "examples": []
+    },
+    "cutCopy": {
+      "n": 0,
+      "examples": []
+    },
+    "cutCaptions": {
+      "n": 0,
+      "examples": []
+    },
+    "pairs": {
+      "n": 0,
+      "examples": []
+    },
+    "surfaces": {
+      "n": 0,
+      "examples": []
+    },
+    "jumps": [],
+    "filled": 0,
+    "farControls": {
+      "n": 0,
+      "examples": []
+    },
+    "labelCols": {
+      "lists": 0,
+      "xs": []
+    },
+    "twice": {
+      "n": 0,
+      "examples": []
+    },
+    "primary44": {
+      "n": 1,
+      "examples": ["65×38 button.btn \"Save\""]
+    },
+    "claims": {
+      "empty": [],
+      "counts": [],
+      "items": 0
     }
   },
   "quality": {
@@ -460,6 +512,11 @@
     },
     "blowout": {
       "n": 0,
+      "examples": []
+    },
+    "stills": {
+      "checked": 2,
+      "blank": 0,
       "examples": []
     },
     "motion": null

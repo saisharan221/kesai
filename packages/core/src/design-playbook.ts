@@ -8,10 +8,10 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.10";
+export const PLAYBOOK_VERSION = "2026-12-06.v3.11";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 84;
+export const CHECK_COUNT = 91;
 
 export const AGGRESSIVENESS_LEVELS = ["subtle", "bold", "overhaul"] as const;
 export type Aggressiveness = (typeof AGGRESSIVENESS_LEVELS)[number];
@@ -610,7 +610,7 @@ export const TELLS: Tell[] = [
       "Grey two-tone headings as decoration, tight tracking on body text, random monospace labels, too many sizes or weights, grey-on-grey low contrast, text shrunk to fit.",
     why: "Sizes and weights chosen per element instead of per role.",
     instead:
-      "4–6 sizes with named roles, 2–3 weights, body ≥14px in apps (≥16px on websites), contrast ≥4.5:1.",
+      "4–6 sizes with named roles, 2–3 weights, body 14–15px, nothing under 13px (the house floor; a token scale doesn't lower it), h2 ≥1.25× body, contrast ≥4.5:1.",
     scope: "universal",
     checks: ["type-scale", "min-text-size", "contrast", "gradient-text", "type-details"],
   },
@@ -714,8 +714,8 @@ export const ELEMENT_PATTERNS: ElementPattern[] = [
     name: "Copy-command pill",
     use: "Any shell command the reader runs: install, init, verify.",
     rules: [
-      "One monospace line with a Copy button beside it; it never wraps.",
-      "On phone, truncate in the middle so the start (`npx shadcn add`) and the end (the item) stay visible; Copy always copies the full command.",
+      "One monospace line with a Copy button beside it; when it doesn't fit, it wraps (overflow-wrap: anywhere) or scrolls with a cue.",
+      "Never truncated, not even with a title: people read it before they run it. Copy copies the full command.",
       "Copy confirms in place (“Copied”) for ~1.5s; no toast.",
     ],
     checks: ["copy-command"],
@@ -725,8 +725,8 @@ export const ELEMENT_PATTERNS: ElementPattern[] = [
     name: "Anchor to the action",
     use: "A step-ordered page (read, install, verify) whose primary action lives in a later step.",
     rules: [
-      "Keep the steps in order; put one anchor button in the first viewport, labelled with the action (“Install”), that jumps to its section.",
-      "The section it lands on carries the real button; the anchor is not a second copy of it.",
+      "Keep the steps in order, but put the action itself (the command with Copy, the install button) in the first viewport; an anchor alone is not the primary action.",
+      "An anchor to a later step is fine as a secondary link when its target is within a screen; one that jumps further fails primary-action.",
     ],
     checks: ["primary-action"],
   },
@@ -862,7 +862,7 @@ export const PATTERN_GUIDES: Record<Pattern, PatternGuide> = {
     job: "Understand one object fully and act on it.",
     keep: "The object's name and status at the top, its fields grouped below, actions next to the object.",
     structure: [
-      "Title with the key value (amount, status) in the header; primary action top-right (step-ordered page: an anchor-to-action button instead); a clear way back.",
+      "Title with the key value (amount, status) in the header; primary action top-right (step-ordered page: the action itself in the first viewport, not an anchor to it); a clear way back.",
       "Properties as headed sections or tight label/value pairs (no wide label column); activity as a true timeline (order is real).",
       "Detail most readers skip goes in a disclosure whose summary states the conclusion.",
       "Related objects linked, not duplicated.",

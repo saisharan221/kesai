@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "strong-pinned.html",
   "title": "Harbor Pine workspace: members (anchored bar)",
   "vp": { "w": 1440, "h": 900 },
@@ -85,7 +85,10 @@
   "spacing": {
     "values": [[16, 76], [14, 36], [32, 4], [12, 2], [40, 1], [144, 1], [24, 1]],
     "distinct": 7,
-    "off4": 297.5
+    "off4": 297.5,
+    "off": [[14, 36]],
+    "total": 121,
+    "all": [[16, 76], [14, 36], [32, 4], [12, 2], [40, 1], [144, 1], [24, 1]]
   },
   "frames": {
     "n": 1,
@@ -118,11 +121,18 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 2, "maxWords": 1, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 58, "fails": 0, "greyOnTint": 1, "worst": [] },
-  "targets": { "n": 2, "under24": 0, "under44": 0, "examples": [] },
+  "contrast": {
+    "checked": 58,
+    "fails": 0,
+    "greyOnTint": 1,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": { "n": 2, "under24": 0, "under44": 0, "examples": [], "examples44": [] },
   "focus": { "tested": 2, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["Discard", "Save"],
+    "anchors": [],
     "filled": 2,
     "headings": ["Members"],
     "firstControlY": 847,
@@ -188,5 +198,54 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 0, "body": 16, "examples": [] },
+    "sub13": {
+      "chars": 36,
+      "examples": [
+        "12px main > ul > li:nth-of-type(1) > span.mk [329,113 24×24] \"PR\"",
+        "12px main > ul > li:nth-of-type(2) > span.mk [329,166 24×24] \"JE\"",
+        "12px main > ul > li:nth-of-type(3) > span.mk [329,219 24×24] \"MT\"",
+        "12px main > ul > li:nth-of-type(4) > span.mk [329,272 24×24] \"LF\"",
+        "12px main > ul > li:nth-of-type(5) > span.mk [329,325 24×24] \"TW\"",
+        "12px main > ul > li:nth-of-type(6) > span.mk [329,378 24×24] \"AO\"",
+        "12px main > ul > li:nth-of-type(7) > span.mk [329,431 24×24] \"HS\"",
+        "12px main > ul > li:nth-of-type(8) > span.mk [329,484 24×24] \"DV\""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 0, "examples": [] },
+    "claims": { "empty": [], "counts": [], "items": 18 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [25], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

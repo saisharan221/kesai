@@ -26,6 +26,7 @@
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .bar { position:sticky; bottom:0; display:flex; justify-content:flex-end; gap:8px; padding:12px 0; background:var(--bg); }
   @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; padding:20px 16px; gap:16px; } aside { display:none; } .row { grid-template-columns:1fr; gap:4px; } input[type=text], select { width:100%; } }
+  @media (max-width: 768px) { button, input, select, [role=tab], [role=switch] { min-height: 44px; } }
 </style>
 </head>
 <body>

@@ -319,7 +319,7 @@
       "rows": 0,
       "wide": 0,
       "max": 0,
-      "examples": ["16px vs 20px", "20px vs 24px", "24px vs 28px"]
+      "examples": []
     },
     "repeats": {
       "n": 0,
@@ -348,6 +348,58 @@
       "wraps": 0,
       "noCopy": 0,
       "examples": []
+    }
+  },
+  "gate": {
+    "flatHeads": {
+      "n": 0,
+      "same": 0,
+      "h2": 0,
+      "body": 15,
+      "examples": []
+    },
+    "sub13": {
+      "chars": 0,
+      "examples": []
+    },
+    "cutCopy": {
+      "n": 0,
+      "examples": []
+    },
+    "cutCaptions": {
+      "n": 0,
+      "examples": []
+    },
+    "pairs": {
+      "n": 0,
+      "examples": []
+    },
+    "surfaces": {
+      "n": 0,
+      "examples": []
+    },
+    "jumps": [],
+    "filled": 0,
+    "farControls": {
+      "n": 0,
+      "examples": []
+    },
+    "labelCols": {
+      "lists": 0,
+      "xs": []
+    },
+    "twice": {
+      "n": 0,
+      "examples": []
+    },
+    "primary44": {
+      "n": 0,
+      "examples": []
+    },
+    "claims": {
+      "empty": [],
+      "counts": [],
+      "items": 0
     }
   },
   "quality": {

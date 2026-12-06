@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "slop-radius-square.html",
   "title": "Fernhill projects (square)",
   "vp": { "w": 390, "h": 844 },
@@ -90,7 +90,10 @@
   "spacing": {
     "values": [[16, 34], [8, 27], [12, 26], [20, 11], [14, 2], [24, 2], [64, 1]],
     "distinct": 7,
-    "off4": 19.4
+    "off4": 19.4,
+    "off": [[14, 2]],
+    "total": 103,
+    "all": [[16, 34], [8, 27], [12, 26], [20, 11], [14, 2], [24, 2], [64, 1]]
   },
   "frames": {
     "n": 1,
@@ -123,11 +126,18 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 8, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 0, "tabular": 0, "mixedCols": 0 },
-  "contrast": { "checked": 32, "fails": 0, "greyOnTint": 1, "worst": [] },
-  "targets": { "n": 9, "under24": 0, "under44": 0, "examples": [] },
+  "contrast": {
+    "checked": 32,
+    "fails": 0,
+    "greyOnTint": 1,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": { "n": 9, "under24": 0, "under44": 0, "examples": [], "examples44": [] },
   "focus": { "tested": 9, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": ["New project", "All", "Over budget", "Due this month", "Open", "Open"],
+    "anchors": [],
     "filled": 5,
     "headings": [
       "Projects",
@@ -197,5 +207,42 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 4, "wide": 0, "max": 20, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 4, "body": 16, "examples": [] },
+    "sub13": { "chars": 0, "examples": [] },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 0, "examples": [] },
+    "claims": { "empty": [], "counts": [], "items": 4 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [24, 53], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

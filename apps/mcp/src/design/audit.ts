@@ -426,9 +426,10 @@ const SOURCE = String.raw`(() => {
     if (inline || ((el.type === "checkbox" || el.type === "radio") && el.closest("label"))) continue;
     // WCAG 2.2 target size (minimum): an undersized target passes when its 24px circle clears every other target.
     const cxy = (q) => [q.left + q.width / 2, q.top + q.height / 2];
-    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(rects.get(o))[0] - x, cxy(rects.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); } }
-    // The 44px touch size is for controls; links and chips in running content follow the 24px rule.
-    else if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) { under44++; ex(target44Ex, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); }
+    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(rects.get(o))[0] - x, cxy(rects.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); continue; } }
+    // The 44px touch size is for controls (a spaced 20px icon button too); links and chips in
+    // running content follow the 24px rule.
+    if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) { under44++; ex(target44Ex, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); }
   }
 
   // Copy ----------------------------------------------------------------------------------------
@@ -1016,7 +1017,7 @@ const SOURCE = String.raw`(() => {
     const kids = Array.from(row.children).filter((c) => rects.has(c));
     if (kids.length !== 2 || !(row.tagName === "TR" || /flex|grid/.test(st(row).display))) continue;
     const a = kids[0], b = kids[1], ra = rects.get(a), rb = rects.get(b), lt = clip(a.innerText, 40);
-    if (!lt || lt.length > 32 || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.querySelector("input,select,textarea,button,[role=switch]")) continue;
+    if (!lt || lt.length > 32 || directText(row) || a.getAttribute("aria-hidden") === "true" || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.querySelector("input,select,textarea,button,[role=switch]")) continue;
     const rg = document.createRange(); rg.selectNodeContents(a);
     const key = Math.round(ra.left) + ":" + Math.round(rb.left);
     gapCands.push({ gap: Math.round(rb.left - rg.getBoundingClientRect().right), w: rects.get(row).width, lt, key }); bump(gapCols, key);
@@ -1133,6 +1134,109 @@ const SOURCE = String.raw`(() => {
     if (kids.length < 2) continue;
     if (/reverse/.test(s.flexDirection) || kids.some((c) => st(c).order !== "0")) { reordered++; if (reorderEx.length < 3) reorderEx.push(desc(el) + (/reverse/.test(s.flexDirection) ? " (" + s.flexDirection + ")" : " (order)")); }
   }
+  // Gate (audit/12, design-lead gaps) --------------------------------------------------------------
+  const gBody = (top(sizes, 1)[0] || [16])[0] || 16;
+  // Section headings the size of body text: an h2 needs 1.25× body, or heavier and 2px larger.
+  // same: no larger than body at all, or regular weight under 1.25× (flat even in a dense app).
+  let flatN = 0, sameN = 0, h2N = 0; const flatEx = [];
+  for (const h of visible.filter((el) => el.tagName === "H2" && clip(el.innerText, 2) && !el.closest("footer,nav,[role=contentinfo],[role=navigation]"))) {
+    h2N++; const s = st(h), sz = px(s.fontSize), wt = Number(s.fontWeight) || 400;
+    if (!(sz >= gBody * 1.25 || (wt >= 600 && sz >= gBody + 2))) { flatN++; ex(flatEx, r1(sz) + "px " + wt + " " + desc(h)); if (sz <= gBody + 0.5 || wt < 600) sameN++; }
+  }
+  // Every run of text under 13px, with where it is (the house floor; kbd counts, sup/sub don't).
+  let sub13 = 0; const sub13Ex = [];
+  for (const el of visible) { const t = directText(el); if (!t || el.closest("sup,sub,svg")) continue; const sz = px(st(el).fontSize); if (sz < 12.99) { sub13 += t.length; if (sub13Ex.length < 8) sub13Ex.push(r1(sz) + "px " + at(el) + " " + JSON.stringify(clip(t, 24))); } }
+  // Copyable text that's cut: code, or text beside a Copy control, wider than its box and clipped.
+  // A title doesn't help: on touch it never shows, and the reader came to read this.
+  let cutCopyN = 0, cutCapN = 0; const cutCopyEx = [], cutCapEx = [], cutSeen = [];
+  const COPY_RE = /\bcopy\b/i;
+  for (const el of visible) {
+    // One to three lines of text in a leaf box; a card that clips its contents is not cut copy.
+    if (el.clientWidth < 20 || rects.get(el).height > 3 * (px(st(el).lineHeight) || 20) + 8 || el.querySelector("p,div,li,img,button") || !clip(el.textContent, 2) || cutSeen.some((q) => q.contains(el) || el.contains(q))) continue;
+    const s = st(el), wide = el.scrollWidth > el.clientWidth + 1 && (s.textOverflow === "ellipsis" || /hidden|clip/.test(s.overflowX));
+    const tall = s.webkitLineClamp && s.webkitLineClamp !== "none" && el.scrollHeight > el.clientHeight + 1;
+    if (!wide && !tall) continue;
+    const host = el.parentElement && el.parentElement.parentElement;
+    const copyable = el.matches("code,pre,samp,kbd") || !!el.closest("code,pre,samp") || (!!host && Array.from(host.querySelectorAll("button,[role=button]")).some((b) => COPY_RE.test(b.getAttribute("aria-label") || b.title || b.innerText || "")));
+    if (copyable) { cutCopyN++; cutSeen.push(el); ex2(cutCopyEx, at(el) + " " + JSON.stringify(clip(el.textContent, 48)) + " cut at " + el.clientWidth + " of " + el.scrollWidth + "px"); }
+    else if (el.closest("figcaption")) { cutCapN++; cutSeen.push(el); ex2(cutCapEx, at(el) + " " + JSON.stringify(clip(el.textContent, 48)) + " cut"); }
+  }
+  // A pair of renders shown side by side (original and kit) whose natural sizes differ by over 1%:
+  // one of them is cropped or padded differently, so the comparison isn't like for like.
+  let pairN = 0; const pairEx = [];
+  const pairImgs = mine("img").filter((im) => im.getBoundingClientRect().width >= 200 && im.naturalWidth > 0 && shown(im));
+  for (let i = 0; i < pairImgs.length; i++) for (let j = i + 1; j < pairImgs.length; j++) {
+    const a = pairImgs[i], b = pairImgs[j]; let host = a.parentElement;
+    for (let k = 0; k < 8 && host && !host.contains(b); k++) host = host.parentElement;
+    if (!host || !host.contains(b) || pairImgs.filter((q) => host.contains(q)).length !== 2 || a.currentSrc === b.currentSrc) continue;
+    const dw = Math.abs(a.naturalWidth - b.naturalWidth) / Math.max(a.naturalWidth, b.naturalWidth), dh = Math.abs(a.naturalHeight - b.naturalHeight) / Math.max(a.naturalHeight, b.naturalHeight);
+    if ((dw > 0.01 || dh > 0.01) && dw < 0.3 && dh < 0.3) { pairN++; ex2(pairEx, desc(a) + " " + a.naturalWidth + "×" + a.naturalHeight + " beside " + desc(b) + " " + b.naturalWidth + "×" + b.naturalHeight); }
+  }
+  // Surfaces with no edge: a panel whose own fill is within 0.04 OKLCH lightness of what's behind
+  // it and has no visible border, ring or shadow (dark stages that melt into the page).
+  const okL = (c) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const r = f(c.r), g = f(c.g), b = f(c.b); return 0.2104542553 * Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) + 0.793617785 * Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) - 0.0040720468 * Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); };
+  let surfN = 0; const surfEx = [], surfSeen = [];
+  for (const el of visible) {
+    const r = rects.get(el); if (r.width < 160 || r.height < 80 || surfSeen.some((q) => q.contains(el))) continue;
+    const s = st(el), own = rgba(s.backgroundColor); if (!own || own.a < 0.05 || !el.parentElement) continue;
+    const inner = effBg(el), outer = effBg(el.parentElement); if (!inner || !outer) continue;
+    // Dark only: on a light page a white card on a grey ground still reads; on a dark one it melts.
+    const d = Math.abs(okL(inner) - okL(outer)); if (d < 0.004 || d >= 0.04 || okL(outer) >= 0.4) continue;
+    const bw = px(s.borderTopWidth) || px(s.borderLeftWidth), bc = bw && s.borderTopStyle !== "none" ? rgba(s.borderTopColor) : null;
+    // An edge shows when it moves lightness: a hairline or border by 0.04, a soft shadow by 0.06
+    // (a black shadow on a near-black page moves almost nothing, which is the dark-theme failure).
+    const lift = (c) => Math.abs(okL(over(c, outer)) - okL(outer));
+    let edge = !!bc && lift(bc) >= 0.04;
+    if (!edge && s.boxShadow !== "none") for (const part of s.boxShadow.split(/,(?![^(]*\))/)) { const c = rgba((part.match(colorRe) || [])[0]); const n = (part.replace(colorRe, "").match(/-?[\d.]+px/g) || []).map(px); if (c && n.length >= 3 && lift(c) >= (n[2] === 0 && (n[3] || 0) >= 0.5 ? 0.04 : n[2] > 0 ? 0.06 : 9)) edge = true; }
+    if (edge) continue;
+    surfN++; surfSeen.push(el); ex2(surfEx, at(el) + " fill " + Math.round(okL(inner) * 1000) / 1000 + " on " + Math.round(okL(outer) * 1000) / 1000 + " OKLCH L, no edge");
+  }
+  // The first viewport's only filled calls to action jump to content more than a screen below.
+  // Primary fills only (an accent, or far from the page: black on white); grey header buttons aren't calls to action.
+  const gPrimary = filled.filter((b) => { const c = rgba(st(b).backgroundColor); return c && (family(c) || Math.abs(lum(c) - lum(bodyBg)) > 0.5); });
+  const gJumps = gPrimary.filter((b) => b.matches("a[href^='#']") && b.getAttribute("href").length > 1).map((b) => { const tg = document.getElementById(decodeURIComponent(b.getAttribute("href").slice(1))); return [label(b), tg ? Math.round(tg.getBoundingClientRect().top - rects.get(b).top) : 0]; });
+  // Controls out of view of what they change: the control and the top of its region can't share a screen.
+  let farN = 0; const farEx = [];
+  for (const c of visible.filter((el) => el.matches("[aria-controls],[role=toolbar],[role=tablist],[role=radiogroup]") && !(el.parentElement && el.parentElement.closest("[role=toolbar],[role=tablist],[role=radiogroup]")))) {
+    const id = c.getAttribute("aria-controls"); let region = id ? document.getElementById(id.split(/\s+/)[0]) : null;
+    if (!region) { const hostEl = c.closest("figure") || (c.parentElement && c.parentElement.parentElement); region = hostEl ? Array.from(hostEl.querySelectorAll("img,video,canvas,picture,[role=img]")).filter((m) => !c.contains(m) && m.getBoundingClientRect().height >= 200).sort((p, q) => q.getBoundingClientRect().height - p.getBoundingClientRect().height)[0] || null : null; }
+    if (!region || region.contains(c)) continue;
+    const a = rects.get(c), b = region.getBoundingClientRect(); if (b.height < 1) continue;
+    const span = Math.max(a.bottom, b.top + 40) - Math.min(a.top, b.top);
+    if (span > H) { farN++; ex2(farEx, desc(c) + " and the top of " + desc(region) + " span " + Math.round(span) + "px (viewport " + H + ")"); }
+  }
+  // Label lists in one column whose value columns start at different x.
+  const dlCols = [];
+  for (const d of mine("dl")) {
+    if (!rects.has(d)) continue;
+    const dts = Array.from(d.querySelectorAll(":scope > dt, :scope > div > dt")).filter((q) => rects.has(q)), dds = Array.from(d.querySelectorAll(":scope > dd, :scope > div > dd")).filter((q) => rects.has(q));
+    if (dts.length < 2 || dds.length < 2) continue;
+    const x = Math.min(...dds.map((q) => rects.get(q).left)); if (x - rects.get(dts[0]).left < 24) continue;
+    dlCols.push({ l: Math.round(rects.get(d).left), x: Math.round(x) });
+  }
+  const colXs = []; let colLists = 0;
+  for (const p of dlCols) { const same = dlCols.filter((q) => Math.abs(q.l - p.l) <= 8); const xs = [...new Set(same.map((q) => q.x))]; if (same.length >= 2 && Math.max(...xs) - Math.min(...xs) > 4 && !colXs.length) { colLists = same.length; colXs.push(...same.map((q) => q.x)); } }
+  // The same fact twice: a label repeated as its value's first word, and two lines in a section
+  // that share a phrase and both give a percentage.
+  let twiceN = 0; const twiceEx = [];
+  for (const dd of mine("dd")) { const dt = dd.previousElementSibling; if (!dt || dt.tagName !== "DT" || !rects.has(dd)) continue; const lw = words(dt.innerText), vw = words(dd.innerText); if (lw.length && lw[0].length >= 3 && vw[0] === lw[0]) { twiceN++; ex2(twiceEx, JSON.stringify(clip(dt.innerText, 20)) + " then " + JSON.stringify(clip(dd.innerText, 40))); } }
+  const STOP = new Set(["the", "a", "an", "of", "to", "in", "on", "and", "or", "is", "are", "at", "by", "for", "with", "this", "that", "it"]);
+  const pctRows = [];
+  for (const el of mine("dd,p,li,figcaption")) { if (!rects.has(el) || el.closest("table,[role=grid],nav")) continue; const dt = el.tagName === "DD" && el.previousElementSibling && el.previousElementSibling.tagName === "DT" ? el.previousElementSibling.innerText + " " : ""; const t = clip(dt + el.innerText, 200); if (/\d\s?%/.test(t)) pctRows.push({ el, sec: el.closest("section,article,[role=region]") || document.body, w: words(t) }); }
+  const tri = (w) => { const out = new Set(); for (let i = 2; i < w.length; i++) if (![w[i - 2], w[i - 1], w[i]].every((x) => STOP.has(x) || /^\d+$/.test(x))) out.add(w[i - 2] + " " + w[i - 1] + " " + w[i]); return out; };
+  for (let i = 0; i < pctRows.length; i++) for (let j = i + 1; j < pctRows.length; j++) {
+    const p = pctRows[i], q = pctRows[j]; if (p.sec !== q.sec || p.el.contains(q.el) || q.el.contains(p.el)) continue;
+    const tq = tri(q.w), hit = [...tri(p.w)].find((x) => tq.has(x));
+    if (hit) { twiceN++; ex2(twiceEx, JSON.stringify(hit) + " with a percentage in " + desc(p.el) + " and " + desc(q.el)); }
+  }
+  // Filled calls to action under 44px tall (the primary action on a touch screen): an accent fill,
+  // or a fill far from the page's (black on white); a white secondary button on white isn't one.
+  let primary44 = 0; const primary44Ex = [];
+  for (const b of btns) { const c = rgba(st(b).backgroundColor), r = rects.get(b); if (r && c && c.a > 0.5 && (family(c) || Math.abs(lum(c) - lum(bodyBg)) > 0.5) && r.height < 44 && r.height >= 8) { primary44++; ex2(primary44Ex, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(b)); } }
+  // Claims a page makes about its own data, for the cross-page pass: empty states, counts, rows shown.
+  const claimEmpty = [], claimCounts = [];
+  for (const el of visible) { const t = directText(el); if (!t || t.length > 80) continue; if (EMPTY.test(t) && claimEmpty.length < 6) claimEmpty.push(clip(t, 80)); const m = t.match(/\b(\d[\d,]*)\s+(comparisons?|libraries|components?|parts?|kits?|sites?|teardowns?|items?|results?|previews?|patterns?)\b/i); if (m && claimCounts.length < 12) claimCounts.push([Number(m[1].replace(/,/g, "")), m[2].toLowerCase()]); }
+  const claimItems = qMain.querySelectorAll("li,tbody tr,article,[role=listitem],[role=row]").length;
   pseudoOff.remove();
   const cleanUrl = ((location.origin && location.origin !== "null" ? location.origin : "") + (location.pathname || "")).slice(0, 160);
   return JSON.stringify({
@@ -1168,9 +1272,10 @@ const SOURCE = String.raw`(() => {
     resources: { failed: failedRes.length, examples: resEx },
     headings: { skipped, rhythm, stragglers },
     polish: { justified, cramped, bounce, wideTrack, halos, blobShapes },
-    read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: qGapEx }, repeats: { n: repeated.length, examples: repEx },
+    read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: gapEx }, repeats: { n: repeated.length, examples: repEx },
       emptyClaims: { n: emptyLies, examples: emptyEx }, media: { bands, blur: blurFill, examples: mediaEx }, panels: { crammed, examples: panelEx },
       disclosure: { n: discN, vague: discVague, examples: discEx }, commands: { n: cmdN, wraps: cmdWrap, noCopy: cmdNoCopy, examples: cmdEx } },
+    gate: { flatHeads: { n: flatN, same: sameN, h2: h2N, body: gBody, examples: flatEx }, sub13: { chars: sub13, examples: sub13Ex }, cutCopy: { n: cutCopyN, examples: cutCopyEx }, cutCaptions: { n: cutCapN, examples: cutCapEx }, pairs: { n: pairN, examples: pairEx }, surfaces: { n: surfN, examples: surfEx }, jumps: gJumps, filled: gPrimary.length, farControls: { n: farN, examples: farEx }, labelCols: { lists: colLists, xs: colXs }, twice: { n: twiceN, examples: twiceEx }, primary44: { n: primary44, examples: primary44Ex }, claims: { empty: claimEmpty, counts: claimCounts, items: claimItems } },
     quality: { ghostBorders, ghostFields, ghostExamples: ghostEx, rhythm: { gaps, near: gapNear, examples: qGapEx }, thumbs, thumbExamples: thumbEx, align: { near: nearAlign, examples: alignEx }, headings: { widows, orphans: orphanHeads, examples: headBreakEx }, focusDom: { positiveTabindex: posTab, reordered, examples: reorderEx } },
     scope: { reproduction: { regions: reproRoots.length, names: reproRoots.slice(0, 4).map((el) => clip(el.getAttribute("data-kesai-reproduction") || el.getAttribute("aria-label") || el.id || el.tagName.toLowerCase(), 40)), share: per(reproChars, reproChars + textChars) } },
   });

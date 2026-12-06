@@ -17,6 +17,7 @@ import {
   CHECK_IDS,
   type CheckInput,
   checkDesign,
+  checkSite,
   consoleErrors,
   renderCheckResult,
 } from "./checks.ts";
@@ -471,7 +472,7 @@ describe("readability (playbook v3.6+, audit v8+)", () => {
     expect(find(r, "media-crop")?.measured).toBe("1 letterboxed, 0 blurred fills");
     expect(find(r, "side-panel")?.status).toBe("warn");
     expect(find(r, "disclosure-summary")?.evidence).toEqual(["Details"]);
-    expect(find(r, "copy-command")?.measured).toBe("1 wrap; 1 without a Copy button");
+    expect(find(r, "copy-command")?.measured).toBe("1 without a Copy button");
   });
 
   test("a marked reproduction keeps its original's density without failing Kesai's rules", () => {
@@ -803,8 +804,18 @@ describe("playbook content", () => {
       audits: [
         base({ vp: { w: 1440, h: 900 } }),
         base({ vp: { w: 820, h: 1180 } }),
-        base({ vp: { w: 390, h: 844 } }),
+        // The table fixture's phone stand-in: its 32px desktop buttons grown to 44px on touch.
+        base({
+          vp: { w: 390, h: 844 },
+          targets: { n: 8, under24: 0, under44: 0, examples: [], examples44: [] },
+          gate: {
+            ...JSON.parse(audit("strong-table", "desktop")).gate,
+            primary44: { n: 0, examples: [] },
+          },
+        }),
       ],
+      // The fixture's 12px initials marks: a project override of the 13px website floor.
+      textFloorPx: 12,
       pattern: "pricing",
       references: ["linear/pricing"],
       states: ["monthly", "yearly: n/a - no yearly billing", "phone"],
@@ -865,7 +876,7 @@ describe("playbook content", () => {
     // audit/11 measures elements without their positioned tooltips (+~1K).
     // v3.7 (main) added region scoping, data-kesai-ignore, wider scroll cues and guards.
     // audit/12 adds APCA, invisible borders, rhythm, image scale, alignment and heading breaks (+~7K).
-    expect(AUDIT_SCRIPT.length).toBeLessThan(88_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(100_000);
   });
 });
 
@@ -1203,5 +1214,163 @@ describe("per-role shape specs and spec-type tolerances (playbook v3.7)", () => 
       verbose: true,
     });
     expect(failDesktop.findings.find((f) => f.id === "spec-type")?.status).toBe("fail");
+  });
+});
+
+describe("design-lead gate (audit/12): what a reviewer caught that the rules passed", () => {
+  const strong = JSON.parse(audit("strong-table", "desktop")) as Audit;
+  const gate = (g: Record<string, unknown>, over: Audit = {}) =>
+    base({ ...over, gate: { ...strong.gate, ...g } as Audit["gate"] });
+  const one = (audits: string[], extra: Partial<CheckInput> = {}) =>
+    checkDesign({ audits, review: "page", verbose: true, ...extra });
+  const status = (r: ReturnType<typeof checkDesign>, id: string) => findId(r, id)?.status;
+
+  test("the clean strong screens pass every gate rule", () => {
+    for (const id of ["flat-headings", "cut-copy", "stills", "edgeless-surfaces", "said-twice"])
+      expect([id, status(run("strong-table", { verbose: true }), id)]).not.toEqual([id, "fail"]);
+  });
+
+  test("h2 at body size fails on Kesai's own UI and websites; a dense app's panel titles only warn", () => {
+    const flat = {
+      flatHeads: { n: 4, same: 0, h2: 4, body: 15, examples: ['15px 600 h2 "Get it"'] },
+    };
+    expect(status(one([gate(flat)], { house: true }), "flat-headings")).toBe("fail");
+    expect(status(one([gate(flat)], { mode: "website" }), "flat-headings")).toBe("fail");
+    expect(status(one([gate(flat)]), "flat-headings")).toBe("pass");
+    const same = { flatHeads: { ...flat.flatHeads, same: 2 } };
+    expect(status(one([gate(same)]), "flat-headings")).toBe("warn");
+  });
+
+  test("the 13px floor wins over a token scale that lists 11px, and the floor is recorded", () => {
+    const tiny = gate({ sub13: { chars: 3, examples: ['11px kbd.keycap [12,40 18×16] "⌘K"'] } });
+    const r = one([tiny], { house: true, specs: { typeSizes: [11, 12, 13, 15, 20] } });
+    expect(status(r, "min-text-size")).toBe("fail");
+    expect(findId(r, "min-text-size")?.evidence?.[0]).toContain("kbd.keycap");
+    expect(r.textFloor).toEqual({ px: 13, from: "default" });
+    const own = one([base()], { textFloorPx: 12 });
+    expect(own.textFloor).toEqual({ px: 12, from: "project" });
+    expect(renderCheckResult(own)).toContain("Text floor: 12px (project override");
+  });
+
+  test("a cut command fails even with a title; a cut caption warns", () => {
+    const cmd = { cutCopy: { n: 1, examples: ['code "npx shadcn add …" cut at 300 of 520px'] } };
+    expect(status(one([gate(cmd)]), "cut-copy")).toBe("fail");
+    const cap = {
+      cutCopy: { n: 0, examples: [] },
+      cutCaptions: { n: 1, examples: ["figcaption"] },
+    };
+    expect(status(one([gate(cap)]), "cut-copy")).toBe("warn");
+  });
+
+  test("a blank still fails; a mismatched pair warns", () => {
+    const blank = base({
+      probe: { stills: { checked: 2, blank: 1, examples: ['img "stage" is 99.6% one colour'] } },
+    } as Audit);
+    expect(status(one([blank]), "stills")).toBe("fail");
+    const pair = { pairs: { n: 1, examples: ["img 1400×1205 beside img 1296×1107"] } };
+    expect(status(one([gate(pair)]), "stills")).toBe("warn");
+  });
+
+  test("an anchor that jumps over a screen is not the primary action", () => {
+    const far = gate({ jumps: [["Get it", 1648]], filled: 1 });
+    expect(status(one([far], { mode: "website" }), "primary-action")).toBe("fail");
+    expect(status(one([far], { primaryAction: "Get it" }), "primary-action")).toBe("fail");
+    const near = gate({ jumps: [["Get it", 400]], filled: 1 });
+    expect(status(one([near], { mode: "website" }), "primary-action")).toBe("pass");
+  });
+
+  test("far controls warn at 1440 and are skipped at phone width", () => {
+    const g = { farControls: { n: 1, examples: ["div[role=radiogroup] span 1008px"] } };
+    expect(status(one([gate(g)]), "far-controls")).toBe("warn");
+    expect(findId(one([gate(g, { vp: { w: 390, h: 844 } })]), "far-controls")).toBeUndefined();
+  });
+
+  test("label columns, said-twice and edgeless dark surfaces warn", () => {
+    const r = one([
+      gate({
+        labelCols: { lists: 3, xs: [397, 364, 369] },
+        twice: { n: 1, examples: ['"Fixes" then "Fixes 2 issues"'] },
+        surfaces: { n: 1, examples: ["figure fill 0.122 on 0.141 OKLCH L, no edge"] },
+      }),
+    ]);
+    expect(status(r, "label-columns")).toBe("warn");
+    expect(findId(r, "label-columns")?.measured).toContain("397/364/369px");
+    expect(status(r, "said-twice")).toBe("warn");
+    expect(status(r, "edgeless-surfaces")).toBe("warn");
+  });
+
+  test("touch widths fail on more than 5 small controls or any small filled action", () => {
+    const t = (w: number, under44: number, p44: number) =>
+      status(
+        one([
+          gate(
+            { primary44: { n: p44, examples: [] } },
+            { vp: { w, h: 900 }, targets: { n: 9, under24: 0, under44, examples: [] } },
+          ),
+        ]),
+        "targets",
+      );
+    expect(t(768, 6, 0)).toBe("fail");
+    expect(t(390, 0, 1)).toBe("fail");
+    expect(t(390, 5, 0)).toBe("warn");
+    expect(t(1024, 9, 3)).toBe("pass");
+  });
+
+  test("an unmarked kit demo gets one finding and nothing else", () => {
+    const demo = base({ url: "http://localhost:3421/demo/", scope: {} } as Audit);
+    const r = checkDesign({ audits: [demo] });
+    expect(r.findings.map((f) => f.id)).toEqual(["reproduction-unmarked"]);
+    expect(r.findings[0]?.fix).toContain('data-kesai-reproduction="<site>/<part>"');
+    const marked = base({
+      url: "http://localhost:3421/demo/",
+      scope: { reproduction: { regions: 1, names: ["twenty/command-menu"], share: 950 } },
+    } as Audit);
+    expect(
+      checkDesign({ audits: [marked] }).findings.some((f) => f.id === "reproduction-unmarked"),
+    ).toBe(false);
+  });
+
+  test("a not-found page's own 404 document is not a console error", () => {
+    const nf = base({ url: "http://x.test/sites/nope", resources: { failed: 0, examples: [] } });
+    const doc404 = {
+      type: "error",
+      text: "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      url: "http://x.test/sites/nope",
+    };
+    expect(status(one([nf], { console: [doc404] }), "console-errors")).toBe("pass");
+    const asset = { ...doc404, url: "http://x.test/assets/app.js" };
+    expect(status(one([nf], { console: [asset] }), "console-errors")).toBe("fail");
+  });
+
+  test("pages that contradict each other fail the site pass", () => {
+    const page = (url: string, claims: Record<string, unknown>) =>
+      JSON.parse(
+        gate({ claims: { empty: [], counts: [], items: 0, ...claims } }, { url } as Audit),
+      ) as Audit;
+    const index = page("http://x.test/compare", { empty: ["No comparisons published yet"] });
+    const child = page("http://x.test/compare/command-menu", {
+      items: 45,
+      counts: [[38, "libraries"]],
+    });
+    const f = checkSite([index, child]);
+    expect(f?.status).toBe("fail");
+    expect(f?.evidence?.[0]).toContain(
+      '/compare says "No comparisons published yet" but /compare/command-menu shows 45 items',
+    );
+    const zero = page("http://x.test/sites", { counts: [[0, "libraries"]] });
+    expect(checkSite([zero, child])?.evidence?.join(" ")).toContain(
+      "/sites counts 0 but /compare/command-menu says 38 libraries",
+    );
+    expect(checkSite([child])).toBeNull();
+    // In check_design, several pages bring the site pass in and name each audit by its path.
+    const r = checkDesign({
+      audits: [JSON.stringify(index), JSON.stringify(child)],
+      review: "page",
+    });
+    expect(r.findings.some((x) => x.id === "site-claims")).toBe(true);
+    expect(r.byViewport?.map((v) => v.viewport.split(" ")[0])).toEqual([
+      "/compare",
+      "/compare/command-menu",
+    ]);
   });
 });

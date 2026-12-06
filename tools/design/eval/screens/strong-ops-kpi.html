@@ -8,7 +8,7 @@
   * { box-sizing:border-box; }
   body { margin:0; font:14px/1.45 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; color:var(--fg); background:var(--bg); }
   main { padding:20px 24px; max-width:1360px; }
-  header { display:flex; align-items:baseline; gap:12px; margin-bottom:16px; }
+  header { display:flex; align-items:baseline; gap:12px; margin-bottom:20px; }
   h1 { font-size:20px; margin:0; font-weight:600; }
   .updated { color:var(--muted); }
   .kpis { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:20px; }
@@ -29,6 +29,7 @@
   .note { background:var(--panel); border-radius:8px; padding:16px; }
   .badge { display:inline-block; padding:2px 8px; border-radius:999px; background:#fde8dc; color:#7a2e05; font-size:13px; font-weight:500; }
   @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid { grid-template-columns:1fr; } main { padding:16px; } }
+  @media (max-width: 768px) { button, input, select, [role=tab], [role=switch] { min-height: 44px; } }
 </style>
 </head>
 <body>
