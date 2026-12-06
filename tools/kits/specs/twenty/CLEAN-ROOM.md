@@ -44,3 +44,18 @@ All paths relative to the Twenty repo at the pinned commit.
 - `catalogue-shadcn-command.json`: the shadcn `command` registry item (MIT), as `shadcn view command` prints it
 - `catalogue-matches.json`: Kesai's graded matches for the part (our own words, no Twenty code)
 - A fresh Vite + Tailwind + shadcn app with `command` installed, to type-check and run in
+
+## What the builder reported opening
+
+- `builder-in/`: the spec, both catalogue JSONs, and the screenshots default light, default phone, filled dark, open light and focus dark
+- `builder-app/`, including `node_modules` (`cmdk/dist`, `cn/package.json`, a listing of `lucide-react` icons)
+- No web searches, no pages fetched
+- Outside the two folders: it wrote its dev-server log one level up in the scratchpad, and the browser preview tool saved screenshots of its own demo. The agent harness also gave it its usual session context (git branch names, recent commit subjects, a memory index). None of that is Twenty source.
+
+## Edits after the builder
+
+Thread D made lint-only changes to the builder's files (no behaviour change). These were `item!.x` → `item?.x`, `a && a.isConnected` → `a?.isConnected`, `type="button"` on the demo's buttons, and real `href`s on the demo's nav links. D also added a header and the `?closed` / `?theme=` params to the demo page.
+
+## Result
+
+E's generated spec (`command-menu.kesai.spec.ts`, shipped in the kit) passes 9/9 against the kit installed in a fresh app. That includes `highlight-announced` and `escape-restores-focus`, which Twenty fails.

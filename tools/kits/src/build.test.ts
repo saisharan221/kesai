@@ -103,7 +103,7 @@ describe("outputs", () => {
   test("dev files install at their target and declare dev deps", () => {
     const files = [
       ...base.files,
-      { path: "menu.kesai.spec.ts", type: "registry:file", target: "tests/menu.kesai.spec.ts" },
+      { path: "menu.kesai.spec.ts", type: "registry:file", target: "~/tests/menu.kesai.spec.ts" },
     ];
     const k = kit(
       { files, devDependencies: ["@playwright/test"] },
@@ -114,7 +114,7 @@ describe("outputs", () => {
       },
     );
     expect(lintKit(k)).toEqual([]);
-    expect(registryItem(k).files[2]).toMatchObject({ target: "tests/menu.kesai.spec.ts" });
+    expect(registryItem(k).files[2]).toMatchObject({ target: "~/tests/menu.kesai.spec.ts" });
     expect(kitRecord(k.manifest).files[2]).toBe("tests/menu.kesai.spec.ts");
     const noTarget = [{ path: "x.spec.ts", type: "registry:file" }];
     expect(kitManifestSchema.safeParse({ ...base, files: noTarget }).success).toBe(false);
