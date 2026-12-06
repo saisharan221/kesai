@@ -6,9 +6,10 @@
  *   bun run src/original.ts twenty/command-menu
  *
  * If the instance is not up, `--recorded` uses the results the capture recorded in site.json
- * instead, and says so in the run. `--visual` also scores the original against its own capture
- * and prints it (not written): the ceiling a perfect kit could reach, and a check that the state
- * recipes reproduce what the capture saw.
+ * instead, and says so in the run. A live run also scores the original against its own capture
+ * (`original.visual`): the ceiling a perfect kit could reach, so a reader can tell a kit's gap
+ * from the scorer's limit, and a check that the state recipes reproduce what the capture saw.
+ * `--no-visual` skips it.
  */
 import { chromium } from "playwright";
 import { selfHostedSession } from "../../sites/src/selfhost.ts";
@@ -62,11 +63,11 @@ async function main() {
       adapter: original.adapter,
       against: "original",
       context: { storageState },
-      visual: process.argv.includes("--visual"),
+      visual: !process.argv.includes("--no-visual"),
     });
   }
   console.log(formatRun(part, r));
-  console.log(`\nwrote ${writeResults(part, { original: { ...r, visual: undefined } })}`);
+  console.log(`\nwrote ${writeResults(part, { original: r })}`);
 }
 
 if (import.meta.main) await main();

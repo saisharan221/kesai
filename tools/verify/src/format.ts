@@ -31,6 +31,11 @@ export function summaryLine(kit: Run, original?: Run): string {
   const parts = [];
   if (original) parts.push(`original ${original.behaviour.passed}/${original.behaviour.total}`);
   parts.push(`kit ${kit.behaviour.passed}/${kit.behaviour.total}`);
-  if (kit.visual) parts.push(`visual ${kit.visual.score}/100`);
+  if (kit.visual) {
+    const ceiling = original?.visual
+      ? ` (original vs its own capture: ${original.visual.score})`
+      : "";
+    parts.push(`visual ${kit.visual.score}/100${ceiling}`);
+  }
   return parts.join(" · ");
 }

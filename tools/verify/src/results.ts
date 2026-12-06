@@ -17,6 +17,13 @@ function behaviourOf(r: Run) {
   return { passed: checks.filter((c) => c.pass).length, total: checks.length, checks };
 }
 
+function visualOf(v: NonNullable<Run["visual"]>) {
+  return {
+    score: v.score / 100,
+    perState: v.perState.map((s) => ({ state: s.state, variant: s.variant, score: s.score / 100 })),
+  };
+}
+
 /** The original's results as the capture recorded them, when the instance can't be run. */
 export function recordedOriginal(part: PartData): Run {
   const checks = part.checks.map((c) => ({
@@ -37,20 +44,15 @@ export function verificationFile(kit: Run, original?: Run) {
   if (!kit.visual) throw new Error("A kit run needs its visual score");
   return {
     behaviour: behaviourOf(kit),
-    visual: {
-      score: kit.visual.score / 100,
-      perState: kit.visual.perState.map((s) => ({
-        state: s.state,
-        variant: s.variant,
-        score: s.score / 100,
-      })),
-    },
+    visual: visualOf(kit.visual),
     against: "kit" as const,
     checkedAt: kit.checkedAt,
     ...(original
       ? {
           original: {
             behaviour: behaviourOf(original),
+            // The original scored against its own capture: the ceiling for the kit's score.
+            ...(original.visual ? { visual: visualOf(original.visual) } : {}),
             against: "original" as const,
             checkedAt: original.checkedAt,
           },

@@ -80,6 +80,10 @@ export async function openPart(page: Page, a: Adapter): Promise<Opened> {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   const trigger = page.locator(a.trigger).first();
   await trigger.waitFor({ state: "visible", timeout: 30_000 });
+  // Open = its search field or its rows are showing (some products keep a closed panel mounted).
+  if ((await visible(page, a.input)) || (await visible(page, `${a.part} ${a.item}`))) {
+    throw new Error("The part is already open on load; give a URL where it starts closed");
+  }
   await trigger.focus();
   const key = a.openKey || (await trigger.getAttribute("data-kesai-open-key")) || "Enter";
   await page.keyboard.press(key);
