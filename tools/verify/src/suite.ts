@@ -52,6 +52,8 @@ export interface CheckResult {
   id: string;
   pass: boolean;
   note?: string;
+  /** How it ran: a keyboard script, or an axe rule. */
+  kind?: "keyboard" | "axe";
   observed?: unknown;
 }
 

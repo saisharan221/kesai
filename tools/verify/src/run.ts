@@ -34,18 +34,40 @@ export interface RunOptions {
 export interface StateScore extends VisualScore {
   state: string;
   variant: OriginalState["variant"];
-  /** Why the state could not be rendered: it scores 0. */
-  skipped?: string;
+  /** False when the run could not reach or render the state: it scores 0, `note` says why. */
+  reached: boolean;
+  note?: string;
+  /**
+   * Size check, 0–1: the rendered part's CSS box against the original's, width ratio × height
+   * ratio (each smaller over larger). Independent of the score, which crops to the original box.
+   */
+  size?: number;
+  /** CSS px of the kit's part and the original's box. */
+  sizes?: { kit: { w: number; h: number }; original: { w: number; h: number } };
   /** The saved render's file name, in `rendersDir`. */
   render?: string;
 }
 
+export interface Visual {
+  score: number;
+  perState: StateScore[];
+  /** States the capture lists that have nothing to compare with: not scored, not dropped. */
+  missing: PartData["missing"];
+  /** Mean size check over the reached states, 0–1; null when none was reached. */
+  size: number | null;
+}
+
 export interface Run {
   against: "kit" | "original";
+  /** `live`: run by this tool now. `recorded`: transcribed from the capture. */
+  origin: "live" | "recorded";
   url: string;
   checkedAt: string;
+  /** The kit measured (`@cc/core/kit-hash`), on a kit run whose files are known. */
+  kitHash?: string;
   behaviour: { passed: number; total: number; checks: CheckResult[] };
-  visual?: { score: number; perState: StateScore[] };
+  /** Null: the visual score was not run (`--no-visual`). */
+  visual?: Visual | null;
 }
 
 const PHONE = { width: 390, height: 844 };
@@ -97,17 +119,24 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
       ...o.context,
     });
     const base = { state: st.state, variant: st.variant, score: 0, structure: 0, colour: 0 };
+    const unreached = (note: string) => ({ ...base, reached: false, note: note.slice(0, 300) });
     try {
       const page = await ctx.newPage();
       await page.goto(o.url, { waitUntil: "load", timeout: 60_000 });
       await applyTheme(page, st.variant);
       const why = await driveState(page, o.adapter, st);
       if (why) {
-        perState.push({ ...base, skipped: why });
+        perState.push(unreached(why));
         continue;
       }
       const root = phone ? (o.adapter.phonePart ?? o.adapter.part) : o.adapter.part;
-      const shot = await renderPart(page, root, st, dpr);
+      const { shot, box } = await renderPart(page, root, st, dpr);
+      const vp = page.viewportSize() ?? viewport;
+      const ow = st.box.w * vp.width;
+      const oh = st.box.h * vp.height;
+      const ratio = (a: number, b: number) => (a && b ? Math.min(a, b) / Math.max(a, b) : 0);
+      const size = Math.round(ratio(box.w, ow) * ratio(box.h, oh) * 1000) / 1000;
+      const px = (w: number, h: number) => ({ w: Math.round(w), h: Math.round(h) });
       let render: string | undefined;
       if (o.rendersDir) {
         render = `${o.against}-${st.state}-${st.variant}.webp`;
@@ -116,10 +145,17 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
       // axe on the part as rendered in this state, after the screenshot so it can't disturb it.
       axeFound.push({ state: `${st.state}.${st.variant}`, violations: await runAxe(page, root) });
       const score = await compare(await rasterOf(st.file, st.box, st.margin), await rasterOf(shot));
-      perState.push({ ...base, ...score, ...(render ? { render } : {}) });
+      perState.push({
+        ...base,
+        ...score,
+        reached: true,
+        size,
+        sizes: { kit: px(box.w, box.h), original: px(ow, oh) },
+        ...(render ? { render } : {}),
+      });
     } catch (err) {
       const msg = err instanceof Error ? (err.message.split("\n")[0] ?? "") : String(err);
-      perState.push({ ...base, skipped: `could not render: ${msg}`.slice(0, 200) });
+      perState.push(unreached(`Could not render: ${msg}`));
     } finally {
       await ctx.close();
     }
@@ -127,7 +163,11 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
   const score = perState.length
     ? Math.round(perState.reduce((s, p) => s + p.score, 0) / perState.length)
     : 0;
-  return { score, perState };
+  const sized = perState.filter((p) => p.reached && p.size !== undefined);
+  const size = sized.length
+    ? Math.round((sized.reduce((s, p) => s + (p.size ?? 0), 0) / sized.length) * 1000) / 1000
+    : null;
+  return { score, perState, missing: part.missing, size };
 }
 
 /**
@@ -141,11 +181,34 @@ async function renderPart(
   root: string,
   st: OriginalState,
   dpr: number,
-): Promise<Buffer> {
+): Promise<{ shot: Buffer; box: { w: number; h: number } }> {
   const bb = await page.locator(root).first().boundingBox();
   const vp = page.viewportSize();
   if (!bb || !vp) throw new Error("the part has no box on screen");
   const overlay = bb.width * bb.height >= 0.9 * vp.width * vp.height;
+  // The size check needs the part's own box: inside an overlay, the first visible descendant
+  // that isn't viewport-sized (the dialog), not the backdrop.
+  const box = overlay
+    ? await page
+        .locator(root)
+        .first()
+        .evaluate(
+          (el, area) => {
+            const queue = [...el.children];
+            while (queue.length) {
+              const n = queue.shift() as Element;
+              const r = n.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0 && r.width * r.height < area) {
+                return { w: r.width, h: r.height };
+              }
+              queue.push(...n.children);
+            }
+            return null;
+          },
+          0.9 * vp.width * vp.height,
+        )
+    : { w: bb.width, h: bb.height };
+  if (!box) throw new Error("the overlay holds no element smaller than the viewport");
   const r = overlay
     ? {
         x: st.box.x * vp.width,
@@ -158,7 +221,7 @@ async function renderPart(
   const m = st.margin / dpr;
   const x = Math.max(0, r.x - m);
   const y = Math.max(0, r.y - m);
-  return page.screenshot({
+  const shot = await page.screenshot({
     animations: "disabled",
     clip: {
       x,
@@ -167,6 +230,7 @@ async function renderPart(
       height: Math.min(vp.height, r.y + r.h + m) - y,
     },
   });
+  return { shot, box };
 }
 
 /** axe on the opened part, for a run that renders no states. */
@@ -183,7 +247,7 @@ async function axeDefault(browser: Browser, part: PartData, o: RunOptions): Prom
   }
 }
 
-export async function run(part: PartData, o: RunOptions): Promise<Run> {
+export async function run(part: PartData, o: RunOptions & { kitHash?: string }): Promise<Run> {
   const browser = await chromium.launch();
   try {
     const b = await behaviour(browser, part, o);
@@ -192,15 +256,19 @@ export async function run(part: PartData, o: RunOptions): Promise<Run> {
     if (!v) found.push(...(await axeDefault(browser, part, o).catch(() => [])));
     // axe joins the behaviour checks: one per rule the original violated, plus any the kit adds.
     // Without a single scan (the part never rendered) there is nothing to judge, so none are added.
-    const checks = found.length
-      ? [...b.checks, ...axeChecks(found, part.axe?.rules ?? [])]
-      : b.checks;
+    const keyboard = b.checks.map((c) => ({ ...c, kind: "keyboard" as const }));
+    const axe = found.length
+      ? axeChecks(found, part.axe?.rules ?? []).map((c) => ({ ...c, kind: "axe" as const }))
+      : [];
+    const checks = [...keyboard, ...axe];
     return {
       against: o.against,
+      origin: "live",
       url: o.url,
       checkedAt: new Date().toISOString(),
+      ...(o.kitHash ? { kitHash: o.kitHash } : {}),
       behaviour: { passed: checks.filter((c) => c.pass).length, total: checks.length, checks },
-      ...(v ? { visual: v } : {}),
+      visual: v ?? null,
     };
   } finally {
     await browser.close();

@@ -68,7 +68,11 @@ Each state is put in place with the capture's own recipe. If the part's root is 
 - `structure` is SSIM on luminance over 8×8 windows, each weighted by its detail. Empty background can't carry the score.
 - `colour` is 1 minus the mean colour distance over 8 px blocks.
 
-A state the kit can't reach scores 0. The overall score is the mean.
+A state the kit can't reach scores 0 and is written with `reached: false` and a `note` saying why; it stays in the mean. A state the part data lists but that has no original screenshot (or box) can't be scored: it is listed under `visual.missing` with `why`, never dropped silently.
+
+**Alignment.** Before scoring, the render may slide by up to ±5% of each of the original's own dimensions (min 1 px), per axis, so a short part (a toolbar) can't be rescued by a shift of a quarter of its height.
+
+**Size.** Scoring crops the kit to the original's box, so a kit of the wrong size could still look right. The size check is its own number: per state, the kit part's CSS box against the original's (width ratio × height ratio, smaller over larger), in `visual.size` with both boxes. For a full-screen overlay root, the kit's box is its first visible child smaller than the viewport (the dialog). The gate fails a size score under `KIT_SIZE_MIN` (0.95).
 
 `src/visual.test.ts` calibrates the score on Twenty's crops:
 
@@ -77,6 +81,8 @@ A state the kit can't reach scores 0. The overall score is the mean.
 | Identical                | 100   |
 | JPEG q50, or 0.67× scale | ≥ 95  |
 | Shifted 2 px             | ≥ 85  |
+| Moved 4% of its width    | ≥ 90  |
+| A 4:1 strip moved 25% of its height | ≤ 35 |
 | Default vs filled state  | < 40  |
 | Light vs dark            | ≤ 10  |
 | A plain `<ul>` list      | ≤ 25  |
@@ -97,8 +103,12 @@ Behaviour  9/9
 
 Visual     81/100
   default.light     84
-  open.phone         0  (not rendered: <why>)
+  open.phone         0  NOT REACHED: <why>
   …
+  5/6 states reached · size 0.97
+  hover.dark         –  MISSING: no screenshot (…)
+
+Kit        kh1:sha256:…
 
 original 7/9 · kit 9/9 · visual 81/100
 JSON: /abs/path/kesai-verify/twenty/command-menu.json
@@ -117,32 +127,55 @@ The JSON goes to `./kesai-verify/<site>/<part>.json` (change it with `--out`, or
   "behaviour": {
     "passed": 9,
     "total": 9,
-    "checks": [{ "id": "escape-closes", "pass": true }, { "id": "…", "pass": false, "note": "…" }]
+    "checks": [
+      { "id": "escape-closes", "pass": true, "kind": "keyboard" },
+      { "id": "aria-dialog-name", "pass": false, "note": "…", "kind": "axe" }
+    ]
   },
   "visual": {
     "score": 0.81,
-    "perState": [{ "state": "default", "variant": "light", "score": 0.84 }]
+    "perState": [
+      { "state": "default", "variant": "light", "score": 0.84 },
+      { "state": "open", "variant": "phone", "score": 0, "reached": false, "note": "…" }
+    ],
+    "missing": [{ "state": "hover", "variant": "dark", "why": "no screenshot (…)" }],
+    "size": {
+      "score": 0.97,
+      "perState": [{ "state": "default", "variant": "light", "kit": { "w": 400, "h": 860 }, "original": { "w": 410, "h": 860 } }]
+    }
   },
   "against": "kit",
+  "origin": "live",
+  "kitHash": "kh1:sha256:…", // the kit measured: @cc/core/kit-hash
+  "renders": [{ "state": "default", "variant": "light", "key": "tools/verify/results/…/kit-default-light.webp" }],
   "checkedAt": "2026-12-06T20:00:00.000Z",
   "original": {
     "behaviour": { "passed": 7, "total": 9, "checks": [] },
     "against": "original",
+    "origin": "recorded", // or "live": run on the product by src/original.ts
     "checkedAt": "…"
   },
-  "runs": [] // raw runs: every observation, structure/colour per state, why a state was skipped
+  "runs": [] // raw runs: every observation, structure/colour per state
 }
 ```
+
+With `--no-visual` the file has `"visual": null`: it is not a verification build-sites can attach, and `--write-results` refuses it.
+
+**Which kit.** `kitHash` is the hash the sites gate recomputes from the kit record's `files[]` and `tools/kits/items/<site>/<part>/`. The CLI also hashes what the page's registry serves (`<origin>/r/<site>/<part>.json`, or `--registry`); if that differs from the repo's kit, it warns, and `--write-results` refuses (rebuild the demo). Re-running only the original reuses the stored kit run only when its `kitHash` is the current kit's; otherwise it stops and asks for a kit re-run.
 
 Scores in the JSON are 0–1. The printed result shows them out of 100.
 
 ## Results for the site
 
-`KESAI_CONTENT_DIR` points the tool at another checkout's `tools/sites/content`, for a part whose capture isn't on this branch yet.
+**Where the part data comes from.** `--content <url|dir>` (default: this repo's `tools/sites/content`, or `KESAI_CONTENT_DIR`). A URL must serve the content layout, `<url>/<site>/site.json` and `<url>/<site>/<screen>.<part>.<state>.<variant>.webp`; the files are cached beside the output in `.content/`. A screenshot the server doesn't have is reported missing.
+
+**Before it could be published** (it isn't; `private: true`): a public URL serving that content layout (or a manifest from build-sites' content-hashed keys); `@cc/core` is a workspace dependency (publish it or bundle `sites` and `kit-hash`); the bin is TypeScript run by Node 23+/Bun (ship compiled JS for older Node); the kit hash and `writeResults` read the repo (`tools/kits`), which a user's app doesn't have, so outside the repo only the served-registry hash applies; and Chromium is installed by `playwright install`, not by the package.
+
+Run the kit first after a kit change (it records the new `kitHash`), then the original if you want it live:
 
 ```sh
-bun run src/original.ts twenty/command-menu            # live original (needs Twenty on :3020); --recorded to use site.json
 node src/cli.ts twenty/command-menu --url <kit demo> --write-results
+bun run src/original.ts twenty/command-menu            # live original (needs Twenty on :3020); --recorded to use site.json
 ```
 
 This writes `results/<site>/<part>.json`, which build-sites reads, plus `results/<site>/<part>/kit-<state>-<variant>.webp`, the renders that sit beside the original crops.

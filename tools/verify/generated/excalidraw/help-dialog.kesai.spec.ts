@@ -7,8 +7,12 @@
  * data-kesai-input, data-kesai-item (highlighted row: data-highlighted, aria-selected or
  * data-selected), data-kesai-expand. Override any selector with KESAI_ADAPTER='{"input":"…"}'.
  *
+ * axe runs on the open part through @axe-core/playwright (a devDependency of the kit). Every rule
+ * the original violated must pass, and the kit must add no violation the original didn't have.
+ *
  *   KESAI_URL=http://localhost:5173/command-menu npx playwright test help-dialog.kesai.spec.ts
  */
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 /** How the suite finds the part. The defaults are the hook attributes a Kesai kit emits. */
@@ -55,6 +59,8 @@ export interface CheckResult {
   id: string;
   pass: boolean;
   note?: string;
+  /** How it ran: a keyboard script, or an axe rule. */
+  kind?: "keyboard" | "axe";
   observed?: unknown;
 }
 
@@ -208,28 +214,97 @@ const highlightedLabel = (page: Page, a: Adapter) =>
     )
     .catch(() => "");
 
-/** Does the focused element show a focus indicator (outline or box-shadow) right now? */
-const focusRing = (page: Page) =>
-  page.evaluate(() => {
-    const el = document.activeElement as HTMLElement | null;
-    if (!el || el === document.body) return null;
-    const cs = getComputedStyle(el);
-    const outline = cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0;
-    const shadow = cs.boxShadow !== "none" && cs.boxShadow !== "";
-    return {
-      outline: `${cs.outlineStyle} ${cs.outlineWidth}`,
-      boxShadow: cs.boxShadow,
-      visible: outline || shadow,
-    };
-  });
+/**
+ * The focus-indicator styles of an element and its two nearest ancestors inside the part (a
+ * focus ring may sit on a wrapper): outline and box-shadow. Compared focused vs unfocused, so a
+ * resting shadow (a card) never counts as a focus ring.
+ */
+const ringStyles = (page: Page, part: string, id: string) =>
+  page.evaluate(
+    ({ part, id }) => {
+      const el = document.querySelector<HTMLElement>(`[data-kesai-verify-id="${id}"]`);
+      if (!el) return null;
+      const chain: HTMLElement[] = [];
+      for (let n: HTMLElement | null = el; n && chain.length < 3; n = n.parentElement) {
+        chain.push(n);
+        if (n.matches(part)) break;
+      }
+      return chain.map((n) => {
+        const cs = getComputedStyle(n);
+        const outline =
+          cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0
+            ? `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`
+            : "none";
+        return { outline, boxShadow: cs.boxShadow || "none" };
+      });
+    },
+    { part, id },
+  );
 
-/** Text of the page outside the part: changes when running an item does something to the page. */
-const outsideText = (page: Page, a: Adapter) =>
+type RingStyles = NonNullable<Awaited<ReturnType<typeof ringStyles>>>;
+
+/** A visible indicator appears on focus: an outline or box-shadow that differs from at rest. */
+function ringAppears(rest: RingStyles | null, focused: RingStyles | null): boolean {
+  if (!rest || !focused) return false;
+  return focused.some((f, i) => {
+    const r = rest[i];
+    const outline = f.outline !== "none" && f.outline !== r?.outline;
+    const shadow = f.boxShadow !== "none" && f.boxShadow !== r?.boxShadow;
+    return outline || shadow;
+  });
+}
+
+/** Every tab stop inside the part, tagged with data-kesai-verify-id. */
+const tabStops = (page: Page, a: Adapter) =>
   page.evaluate((part) => {
-    const clone = document.body.cloneNode(true) as HTMLElement;
-    for (const el of clone.querySelectorAll(part)) el.remove();
-    return clone.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    const root = document.querySelector(part);
+    if (!root) return [] as { id: string; name: string }[];
+    return [
+      ...root.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, summary, [contenteditable="true"], [tabindex]',
+      ),
+    ]
+      .filter((el) => {
+        if (el.tabIndex < 0 || (el as HTMLButtonElement).disabled || el.closest("[inert]"))
+          return false;
+        if (el.getClientRects().length === 0) return false;
+        return getComputedStyle(el).visibility !== "hidden";
+      })
+      .map((el) => {
+        if (!el.dataset.kesaiVerifyId)
+          el.dataset.kesaiVerifyId = Math.random().toString(36).slice(2);
+        const name = (
+          el.getAttribute("aria-label") ??
+          el.getAttribute("placeholder") ??
+          el.textContent ??
+          ""
+        )
+          .trim()
+          .replace(/\s+/g, " ");
+        return {
+          id: el.dataset.kesaiVerifyId,
+          name: `${el.tagName.toLowerCase()} "${name.slice(0, 40)}"`,
+        };
+      });
   }, a.part);
+
+/**
+ * Text of the page outside the part: changes when running an item does something to the page.
+ * The part is tagged when it is open, so it stays excluded once closed (a `hidden` part no longer
+ * matches the adapter's selector, and its own text must not read as "the page changed").
+ */
+const tagPart = (page: Page, a: Adapter) =>
+  page.evaluate((part) => {
+    for (const el of document.querySelectorAll(part)) el.setAttribute("data-kesai-verify-part", "");
+  }, a.part);
+
+const outsideText = (page: Page) =>
+  page.evaluate(() => {
+    const clone = document.body.cloneNode(true) as HTMLElement;
+    for (const el of clone.querySelectorAll("[data-kesai-verify-part], [data-kesai-part]"))
+      el.remove();
+    return clone.textContent?.replace(/\s+/g, " ").trim() ?? "";
+  });
 
 export const CHECKS: Record<string, Check> = {
   async "open-focuses-input"(page, a) {
@@ -326,21 +401,22 @@ export const CHECKS: Record<string, Check> = {
     await wait(page, 200);
     const target = await highlightedLabel(page, a);
     const urlBefore = page.url();
-    const textBefore = await outsideText(page, a);
+    await tagPart(page, a);
+    const textBefore = await outsideText(page);
     await page.keyboard.press("Enter");
     await wait(page, 1500);
     const runs = await page.evaluate(
       () => (window as unknown as { __kesaiRuns?: string[] }).__kesaiRuns ?? [],
     );
     const urlAfter = page.url();
-    const pageChanged = (await outsideText(page, a)) !== textBefore;
+    const pageChanged = (await outsideText(page)) !== textBefore;
     const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged);
     const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged };
     return pass
       ? { pass, observed }
       : {
           pass,
-          note: `Enter on "${target}" fired no kesai:run event and changed neither the URL nor the page`,
+          note: `Enter on "${target}" fired no kesai:run event and changed neither the URL nor anything outside the part`,
           observed,
         };
   },
@@ -369,42 +445,35 @@ export const CHECKS: Record<string, Check> = {
 
   async "tab-reaches-all"(page, a) {
     await openPart(page, a);
-    const tabbable = await page.evaluate((part) => {
-      const root = document.querySelector(part);
-      if (!root) return 0;
-      const els = root.querySelectorAll<HTMLElement>(
-        'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      );
-      return [...els].filter(
-        (el) =>
-          el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled && el.getClientRects().length > 0,
-      ).length;
-    }, a.part);
-    const seen = new Set<string>();
-    let reached = 1; // the search field holds focus on open
-    for (let i = 0; i < tabbable + 3; i++) {
+    const stops = await tabStops(page, a);
+    const reached = new Set<string>();
+    const first = await focusedId(page);
+    if (first) reached.add(first);
+    for (let i = 0; i < stops.length + 3; i++) {
       await page.keyboard.press("Tab");
       await wait(page, 120);
-      const where = await page.evaluate((part) => {
-        const el = document.activeElement as HTMLElement | null;
-        if (!el?.closest(part)) return null;
-        // An identity for the element that survives across evaluations.
-        if (!el.dataset.kesaiVerifyId)
-          el.dataset.kesaiVerifyId = Math.random().toString(36).slice(2);
-        return el.dataset.kesaiVerifyId;
-      }, a.part);
-      if (!where) break;
-      if (seen.has(where)) break; // a trap that cycled: every stop has been visited
-      seen.add(where);
-      reached = Math.max(reached, seen.size);
+      const f = await describeFocus(page, a);
+      if (!f.inPart) break;
+      const id = await focusedId(page);
+      if (!id || reached.has(id)) {
+        if (id) break; // a trap that cycled: every stop it has was visited
+        continue;
+      }
+      reached.add(id);
     }
-    const pass = reached >= tabbable - 1;
-    const observed = { tabbable, reached };
-    return pass
-      ? { pass, observed }
+    const missed = stops.filter((s) => !reached.has(s.id));
+    const observed = { stops: stops.length, reached: stops.length - missed.length };
+    return missed.length === 0 && stops.length > 0
+      ? { pass: true, observed }
       : {
-          pass,
-          note: `Tab left the part after ${reached} of ${tabbable} focusable controls`,
+          pass: false,
+          note:
+            stops.length === 0
+              ? "The part has no tab stop"
+              : `Tab never reached ${missed.length} of ${stops.length} controls in the part (${missed
+                  .slice(0, 3)
+                  .map((m) => m.name)
+                  .join(", ")})`,
           observed,
         };
   },
@@ -567,42 +636,121 @@ export const CHECKS: Record<string, Check> = {
 
   async "focus-visible"(page, a) {
     await openPart(page, a);
-    const stops: { name: string; visible: boolean }[] = [];
+    const stops = await tabStops(page, a);
+    // Each control at rest: taken while it doesn't have focus.
+    const rest = new Map<string, RingStyles | null>();
+    const startOn = await focusedId(page);
+    for (const s of stops)
+      if (s.id !== startOn) rest.set(s.id, await ringStyles(page, a.part, s.id));
+    const results: { name: string; visible: boolean }[] = [];
     const seen = new Set<string>();
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < stops.length + 3; i++) {
       await page.keyboard.press("Tab");
-      await wait(page, 120);
+      await wait(page, 150);
       const f = await describeFocus(page, a);
       if (!f.inPart) break;
-      const key = await page.evaluate(() => {
-        const el = document.activeElement as HTMLElement;
-        if (!el.dataset.kesaiVerifyId)
-          el.dataset.kesaiVerifyId = Math.random().toString(36).slice(2);
-        return el.dataset.kesaiVerifyId;
+      const id = await focusedId(page);
+      if (!id || seen.has(id)) break;
+      seen.add(id);
+      // The control focus started on: its rest is measured now that focus has moved off it.
+      if (startOn && !rest.has(startOn) && id !== startOn) {
+        rest.set(startOn, await ringStyles(page, a.part, startOn));
+      }
+      const focused = await ringStyles(page, a.part, id);
+      results.push({
+        name: `${f.tag} "${f.name}"`,
+        visible: ringAppears(rest.get(id) ?? null, focused),
       });
-      if (seen.has(key)) break;
-      seen.add(key);
-      stops.push({ name: `${f.tag} "${f.name}"`, visible: !!(await focusRing(page))?.visible });
     }
-    const ringless = stops.filter((s) => !s.visible);
-    const pass = stops.length > 0 && ringless.length === 0;
-    if (pass) return { pass, observed: stops };
+    const ringless = results.filter((s) => !s.visible);
+    const pass = results.length > 0 && ringless.length === 0;
+    if (pass) return { pass, observed: results };
     return {
       pass,
       note:
-        stops.length === 0
+        results.length === 0
           ? "Tab never landed on a control inside the part"
-          : `${ringless.length} of ${stops.length} Tab stops show neither an outline nor a box-shadow (${ringless
+          : `${ringless.length} of ${results.length} Tab stops gain no outline or box-shadow when focused (${ringless
               .slice(0, 3)
               .map((s) => s.name)
               .join(", ")})`,
-      observed: stops,
+      observed: results,
     };
   },
 };
 
 // A part without a search field ("opening moves focus into the dialog") is the same check.
 CHECKS["open-moves-focus"] = CHECKS["open-focuses-input"] as Check;
+
+// ---------------------------------------------------------------------------------------------
+// axe, scoped to the part. The runner is supplied by the caller: the CLI injects axe-core, the
+// portable spec uses @axe-core/playwright. The verdicts are made here, the same for both.
+
+export interface AxeViolation {
+  id: string;
+  impact: string | null;
+  help: string;
+  nodes: number;
+}
+
+export type AxeRunner = (page: Page, include: string) => Promise<AxeViolation[]>;
+
+/** A rule the original violated when it was captured (`a11y.axe.rules`). */
+export interface RecordedAxeRule {
+  id: string;
+  impact: string;
+  help?: string;
+}
+
+/**
+ * Axe checks from the violations found in each rendered state. One check per rule the original
+ * violated (id = the axe rule id), passing when no state violates it; plus one failing check per
+ * rule the kit violates that the original didn't: a kit must not be worse.
+ */
+export function axeChecks(
+  found: { state: string; violations: AxeViolation[] }[],
+  original: RecordedAxeRule[],
+): CheckResult[] {
+  const where = new Map<string, { states: string[]; v: AxeViolation }>();
+  for (const f of found) {
+    for (const v of f.violations) {
+      const w = where.get(v.id) ?? { states: [], v };
+      w.states.push(f.state);
+      where.set(v.id, w);
+    }
+  }
+  const describe = (id: string) => {
+    const w = where.get(id);
+    if (!w) return "";
+    const states = w.states.slice(0, 4).join(", ") + (w.states.length > 4 ? ", …" : "");
+    return `axe ${id} (${w.v.impact ?? "unknown"}, ${w.v.nodes} node${w.v.nodes === 1 ? "" : "s"}): ${w.v.help}; in ${states}`;
+  };
+  const out: CheckResult[] = original.map((r) =>
+    where.has(r.id)
+      ? {
+          id: r.id,
+          pass: false,
+          note: `Still violated, as on the original. ${describe(r.id)}`.slice(0, 300),
+        }
+      : { id: r.id, pass: true, observed: { scanned: found.map((f) => f.state) } },
+  );
+  for (const id of where.keys()) {
+    if (original.some((r) => r.id === id)) continue;
+    out.push({
+      id,
+      pass: false,
+      note: `New: the original did not violate this. ${describe(id)}`.slice(0, 300),
+    });
+  }
+  return out;
+}
+
+/** Open the part and run axe on it: the default state, for runs that render no other states. */
+export async function axeOnOpen(page: Page, url: string, a: Adapter, runAxe: AxeRunner) {
+  await page.goto(url, { waitUntil: "load", timeout: 60_000 });
+  await openPart(page, a);
+  return runAxe(page, a.part);
+}
 
 /** Run one check on a fresh load of `url`. `prepare` runs before each navigation (themes, auth). */
 export async function runCheck(
@@ -672,6 +820,21 @@ const ADAPTER: Adapter = {
   ...(process.env.KESAI_ADAPTER ? (JSON.parse(process.env.KESAI_ADAPTER) as Partial<Adapter>) : {}),
 };
 
+/** The axe rules the original violated when it was captured. */
+const ORIGINAL_AXE: RecordedAxeRule[] = [
+  {
+    "id": "aria-dialog-name",
+    "impact": "serious",
+    "nodes": 1,
+    "help": "ARIA dialog and alertdialog nodes should have an accessible name"
+  }
+];
+
+const runAxe: AxeRunner = async (page, include) => {
+  const r = await new AxeBuilder({ page }).include(include).analyze();
+  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+};
+
 test.describe("Help dialog behaviour (kesai excalidraw/help-dialog)", () => {
   for (const c of PART_CHECKS) {
     test(`${c.id}: ${c.check}`, async ({ page }) => {
@@ -679,4 +842,22 @@ test.describe("Help dialog behaviour (kesai excalidraw/help-dialog)", () => {
       expect(r.pass, r.note).toBe(true);
     });
   }
+
+  // One test per axe rule the original violated, then one for anything new.
+  for (const rule of ORIGINAL_AXE) {
+    test(`${rule.id}: axe, violated on the original (${rule.impact})`, async ({ page }) => {
+      const violations = await axeOnOpen(page, URL_UNDER_TEST, ADAPTER, runAxe);
+      const c = axeChecks([{ state: "default", violations }], [rule])[0];
+      expect(c?.pass, c?.note).toBe(true);
+    });
+  }
+
+  test("axe: no violation the original didn't have", async ({ page }) => {
+    const violations = await axeOnOpen(page, URL_UNDER_TEST, ADAPTER, runAxe);
+    const known = new Set(ORIGINAL_AXE.map((r) => r.id));
+    const added = axeChecks([{ state: "default", violations }], ORIGINAL_AXE).filter(
+      (c) => !c.pass && !known.has(c.id),
+    );
+    expect(added.map((c) => `${c.id}: ${c.note}`)).toEqual([]);
+  });
 });
