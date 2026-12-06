@@ -17,7 +17,17 @@ import path from "node:path";
 import { HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getServerEnv, type ServerEnv } from "@cc/config";
 import { liveMatches } from "@cc/core/sites";
-import { inArray, not, previews, siteParts, siteScreens, sites, sql, withDbClient } from "@cc/db";
+import {
+  and,
+  inArray,
+  not,
+  previews,
+  siteParts,
+  siteScreens,
+  sites,
+  sql,
+  withDbClient,
+} from "@cc/db";
 import type { Rows } from "./build.ts";
 import { DIST_DIR, hasFlag } from "./paths.ts";
 
@@ -125,7 +135,44 @@ async function upload(client: S3Client, bucket: string, files: { key: string; fi
 
 const excluded = (column: string) => sql.raw(`excluded."${column}"`);
 
-async function writeRows(databaseUrl: string, plan: Plan) {
+/** Below this share of a build's match ids found in app.previews, the catalogue looks broken. */
+export const PREVIEWS_FLOOR = 0.5;
+
+/**
+ * Why publishing against this catalogue would be wrong, or null. An empty app.previews, or one
+ * missing more than half of the previews the build matches against, would demote every approved
+ * part and drop its matches: the same broken-sync guard as tools/previews sync-db.
+ */
+export function refusePreviews(
+  rows: Pick<Rows, "parts">,
+  known: ReadonlySet<string>,
+  allowShrink = false,
+): string | null {
+  if (known.size === 0) {
+    return "Refusing to publish: app.previews is empty, so every match would be dropped. Sync the previews first.";
+  }
+  const ids = new Set(rows.parts.flatMap((p) => (p.matches ?? []).map((m) => m.id)));
+  const found = [...ids].filter((id) => known.has(id)).length;
+  if (!allowShrink && ids.size > 0 && found < ids.size * PREVIEWS_FLOOR) {
+    return `Refusing to publish: only ${found} of ${ids.size} matched previews are in app.previews. Fix the previews sync, or pass --allow-shrink.`;
+  }
+  return null;
+}
+
+/**
+ * Delete only inside what this build covers: a build made with `--only` must never remove the
+ * other sites, their screens or their parts.
+ */
+function scopeOf(rows: Pick<Rows, "only">) {
+  const only = rows.only?.length ? rows.only : null;
+  return {
+    sites: only ? inArray(sites.slug, only) : undefined,
+    screens: only ? inArray(siteScreens.siteSlug, only) : undefined,
+    parts: only ? inArray(siteParts.siteSlug, only) : undefined,
+  };
+}
+
+async function writeRows(databaseUrl: string, plan: Plan, allowShrink = false) {
   const { rows } = plan;
   return withDbClient(databaseUrl, async (db) => {
     const [tables] = await db.execute<{ ok: boolean }>(
@@ -137,7 +184,10 @@ async function writeRows(databaseUrl: string, plan: Plan) {
       );
     }
     const known = new Set((await db.select({ id: previews.id }).from(previews)).map((r) => r.id));
+    const refused = refusePreviews(rows, known, allowShrink);
+    if (refused) throw new Error(refused);
     const live = planPublish(rows, (id) => known.has(id));
+    const scope = scopeOf(rows);
     const slugs = live.rows.sites.map((s) => s.slug);
     await db.transaction(async (tx) => {
       await tx
@@ -168,7 +218,7 @@ async function writeRows(databaseUrl: string, plan: Plan) {
             updatedAt: sql`now()`,
           },
         });
-      await tx.delete(sites).where(not(inArray(sites.slug, slugs)));
+      await tx.delete(sites).where(and(scope.sites, not(inArray(sites.slug, slugs))));
       const screens = live.rows.screens.map((s) => ({ ...s, capturedAt: new Date(s.capturedAt) }));
       await tx
         .insert(siteScreens)
@@ -201,14 +251,11 @@ async function writeRows(databaseUrl: string, plan: Plan) {
             ].map((c) => [c.replace(/_([a-z])/g, (_, l: string) => l.toUpperCase()), excluded(c)]),
           ),
         });
-      await tx.delete(siteScreens).where(
-        not(
-          inArray(
-            siteScreens.id,
-            screens.map((s) => s.id),
-          ),
-        ),
-      );
+      await tx
+        .delete(siteScreens)
+        .where(
+          and(scope.screens, not(inArray(siteScreens.id, screens.map((s) => s.id).concat(["-"])))),
+        );
       if (live.rows.parts.length) {
         await tx
           .insert(siteParts)
@@ -251,7 +298,12 @@ async function writeRows(databaseUrl: string, plan: Plan) {
       }
       await tx
         .delete(siteParts)
-        .where(not(inArray(siteParts.id, live.rows.parts.map((p) => p.id).concat(["-"]))));
+        .where(
+          and(
+            scope.parts,
+            not(inArray(siteParts.id, live.rows.parts.map((p) => p.id).concat(["-"]))),
+          ),
+        );
     });
     return live;
   });
@@ -278,6 +330,7 @@ async function main() {
     .concat(
       rows.parts.flatMap((p) => (p.deep?.recordings ?? []).flatMap((r) => [r.file, ...r.frames])),
     )
+    .concat(rows.parts.flatMap((p) => (p.verification?.renders ?? []).map((r) => r.key)))
     .concat(rows.sites.map((site) => site.logo?.key))
     .filter((k): k is string => Boolean(k) && !files.some((f) => f.key === k));
   if (missing.length)
@@ -303,6 +356,7 @@ async function main() {
   const plan = await writeRows(
     databaseUrl,
     planPublish(rows, () => true),
+    hasFlag(process.argv, "allow-shrink"),
   );
   console.log(`[publish] database: ${summary(plan)}`);
   if (plan.demoted.length)

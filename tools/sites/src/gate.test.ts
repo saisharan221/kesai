@@ -17,6 +17,7 @@ import {
 } from "./content.ts";
 import { gatePart, gateSite, siteOutcome } from "./gate.ts";
 import type { FileLicence, LicenceRecord } from "./licences.ts";
+import { REPO_ROOT } from "./paths.ts";
 import { planPublish } from "./publish.ts";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
@@ -431,13 +432,15 @@ const KIT = {
   kind: "rebuild",
   licence: "MIT",
   basis: { library: "shadcn", item: "select" },
-  registryUrl: "http://localhost:3421/r/twenty-sort.json",
-  installCmd: "npx shadcn@latest add http://localhost:3421/r/twenty-sort.json",
+  registryUrl: "https://kits.kesai.dev/r/twenty-sort.json",
+  installCmd: "npx shadcn@latest add https://kits.kesai.dev/r/twenty-sort.json",
   files: ["components/kesai/sort.tsx"],
   fixes: [{ check: "escape-restores-focus", note: "Focus returns to the trigger" }],
   credit: "Clean-room rebuild of Twenty's sort menu (AGPL-3.0), behaviour only.",
-  cleanRoom: { specPath: "tools/kits/specs/twenty/sort.md", builderSawSource: false },
+  cleanRoom: { specPath: "tools/kits/specs/twenty/command-menu.md", builderSawSource: false },
+  hash: `kh1:sha256:${"a".repeat(64)}`,
 };
+const KIT_HASH = KIT.hash;
 const run = (against: "kit" | "original", restores: boolean) => ({
   behaviour: {
     passed: restores ? 2 : 1,
@@ -456,7 +459,11 @@ const run = (against: "kit" | "original", restores: boolean) => ({
 const withKit = (mutate?: (p: Record<string, unknown>) => void) =>
   parsed((r) => {
     part0(r).kit = structuredClone(KIT);
-    part0(r).verification = { ...run("kit", true), original: run("original", false) };
+    part0(r).verification = {
+      ...run("kit", true),
+      original: run("original", false),
+      kitHash: KIT_HASH,
+    };
     mutate?.(part0(r));
   });
 
@@ -480,7 +487,11 @@ describe("teardowns gate", () => {
   it("needs a full verification behind every kit", () => {
     expect(failuresOf(withKit((p) => delete p.verification))).toEqual(["verification"]);
     const partial = withKit((p) => {
-      p.verification = { ...run("kit", false), original: run("original", false) };
+      p.verification = {
+        ...run("kit", false),
+        original: run("original", false),
+        kitHash: KIT_HASH,
+      };
     });
     // 1/2 on the kit, and the claimed fix is not a passing kit check.
     expect(failuresOf(partial)).toEqual(["verification", "verification"]);
@@ -488,9 +499,57 @@ describe("teardowns gate", () => {
 
   it("refuses a fix the original never needed", () => {
     const site = withKit((p) => {
-      p.verification = { ...run("kit", true), original: run("original", true) };
+      p.verification = { ...run("kit", true), original: run("original", true), kitHash: KIT_HASH };
     });
     expect(failuresOf(site)).toEqual(["verification"]);
+  });
+
+  it("ties the verification to the kit it measured", () => {
+    const v = (kitHash?: string) =>
+      withKit((p) => {
+        p.verification = {
+          ...run("kit", true),
+          original: run("original", false),
+          ...(kitHash ? { kitHash } : {}),
+        };
+      });
+    expect(failuresOf(v())).toEqual(["verification"]);
+    expect(failuresOf(v(`kh1:sha256:${"b".repeat(64)}`))).toEqual(["verification"]);
+    expect(failuresOf(withKit((p) => delete (p.kit as Record<string, unknown>).hash))).toEqual([
+      "kit",
+    ]);
+  });
+
+  it("refuses a fix claimed without a run on the original", () => {
+    const site = withKit((p) => {
+      p.verification = { ...run("kit", true), kitHash: KIT_HASH };
+    });
+    expect(failuresOf(site)).toEqual(["verification"]);
+  });
+
+  it("refuses a kit that installs from localhost, and a rebuild whose spec is missing", () => {
+    const local = withKit((p) => {
+      p.kit = { ...(p.kit as object), registryUrl: "http://localhost:3421/r/sort.json" };
+    });
+    expect(failuresOf(local)).toEqual(["kit-host"]);
+    const noSpec = withKit((p) => {
+      p.kit = {
+        ...(p.kit as object),
+        cleanRoom: { specPath: "tools/kits/specs/twenty/nope.md", builderSawSource: false },
+      };
+    });
+    expect(failuresOf(noSpec)).toEqual(["kit"]);
+  });
+
+  it("judges a kit by its files, not its declared kind", () => {
+    // An MIT "extracted" kit whose source file the scan says is AGPL: refused even on an MIT site.
+    const site = withKit((p) => {
+      const { cleanRoom: _c, basis: _b, ...rest } = KIT;
+      p.kit = { ...rest, kind: "extracted", sourceFiles: [FILE] };
+    });
+    const failures =
+      gateSite(site, new Map([["people", "light"]]), scan("AGPL-3.0"))[0]?.failures ?? [];
+    expect(failures.some((f) => f.rule === "kit" && f.message.includes("not copyable"))).toBe(true);
   });
 
   it("refuses a verification without a kit", () => {
@@ -621,6 +680,24 @@ describe("teardowns build", () => {
     expect(failuresOf(deep(""))).toEqual(["deep"]);
     fs.rmSync(path.join(d, "twenty", "recordings", "sort.webm"));
     await expect(buildSite(deep("Enter"), { put: () => {} }, d)).rejects.toThrow(/missing/);
+  });
+
+  it("stores kit renders under hashed keys so production shows them", async () => {
+    const d = await content();
+    const renders = path.join(path.dirname(d), "verify", "twenty", "sort");
+    fs.mkdirSync(renders, { recursive: true });
+    fs.writeFileSync(path.join(renders, "kit-open-light.webp"), "render bytes");
+    const rel = path.relative(REPO_ROOT, path.join(renders, "kit-open-light.webp"));
+    const site = withKit((p) => {
+      (p.verification as Record<string, unknown>).renders = [
+        { state: "open", variant: "light", key: rel },
+      ];
+    });
+    const put: string[] = [];
+    const rows = await buildSite(site, { put: (k) => put.push(k) }, d);
+    const key = rows.parts[0]?.verification?.renders?.[0]?.key ?? "-";
+    expect(key).toMatch(/^sites\/twenty\/people-sort-kit-open-light-[0-9a-f]{10}\.webp$/);
+    expect(put).toContain(key);
   });
 
   it("never publishes an unreviewed no-match", async () => {
