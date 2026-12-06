@@ -110,6 +110,8 @@ export interface PartRecord {
   verification?: PartVerification | null;
   /** A public capture without source, states or a11y (not a teardown); hidden unless asked. */
   legacy?: boolean;
+  /** One plain line: what the part is and where it sits (0008). */
+  summary?: string | null;
 }
 
 /** Legacy per the stored flag, or derived from the record when the flag is absent. */
@@ -212,6 +214,7 @@ function toPart(row: typeof siteParts.$inferSelect, screenSlug: string): PartRec
     kit: row.kit ?? null,
     verification: row.verification ?? null,
     legacy: row.legacy,
+    summary: row.summary ?? null,
   };
 }
 
