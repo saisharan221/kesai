@@ -72,7 +72,11 @@ async function locate(
   return { detail, part };
 }
 
-/** "Original 7/9 · Kit 9/9 · visual 0.94": the published verification in one line. */
+/**
+ * The published verification in one line: original vs kit behaviour, then the visual score with
+ * its per-state spread and the lowest state named, e.g.
+ * "Original 8/10 · Kit 10/10 · visual 0.71 (0.42–0.90; lowest default (phone) 0.42)".
+ */
 export function verificationSummary(v: PartVerification | null | undefined) {
   if (!v) return null;
   const kit = `${v.behaviour.passed}/${v.behaviour.total}`;
@@ -80,19 +84,42 @@ export function verificationSummary(v: PartVerification | null | undefined) {
     ? `${v.original.behaviour.passed}/${v.original.behaviour.total}`
     : null;
   const visual = v.visual?.score ?? null;
+  const states = [...(v.visual?.perState ?? [])].sort((a, b) => a.score - b.score);
+  const low = states[0];
+  const high = states[states.length - 1];
+  const lowest = low ? { state: low.state, variant: low.variant, score: low.score } : null;
+  const spread = low && high ? { min: low.score, max: high.score } : null;
+  // Checks the original fails and the kit passes: what installing the kit buys.
+  const kitPass = new Set(v.behaviour.checks.filter((c) => c.pass).map((c) => c.id));
+  const fixed = (v.original?.behaviour.checks ?? [])
+    .filter((c) => !c.pass && kitPass.has(c.id))
+    .map((c) => c.id);
+  const visualText =
+    visual === null
+      ? null
+      : `visual ${visual.toFixed(2)}${spread && lowest && states.length > 1 ? ` (${spread.min.toFixed(2)}–${spread.max.toFixed(2)}; lowest ${lowest.state} (${lowest.variant}) ${lowest.score.toFixed(2)})` : ""}`;
   return {
     kit,
     original,
     visual,
+    lowest,
+    spread,
+    fixed,
     checkedAt: v.checkedAt,
-    line: [
-      original ? `Original ${original}` : null,
-      `Kit ${kit}`,
-      visual !== null ? `visual ${visual.toFixed(2)}` : null,
-    ]
+    line: [original ? `Original ${original}` : null, `Kit ${kit}`, visualText]
       .filter(Boolean)
       .join(" · "),
   };
+}
+
+/** The dossier's verification section: the summary line, then what the kit fixes. */
+function verificationLines(v: PartVerification | null | undefined): string[] {
+  const sum = verificationSummary(v);
+  if (!sum) return ["Not verified yet: no published @kesai/verify run for this part."];
+  return [
+    `${sum.line} (checked ${sum.checkedAt.slice(0, 10)}).`,
+    sum.fixed.length ? `The kit passes what the original fails: ${sum.fixed.join(", ")}.` : null,
+  ].filter((l): l is string => l !== null);
 }
 
 const ref = (p: PartRecord) => `${p.screenSlug}/${p.slug}`;
@@ -102,17 +129,14 @@ const ref = (p: PartRecord) => `${p.screenSlug}/${p.slug}`;
  * carries. Read from the kit record when it says (`wiring`, `theme`); otherwise say it doesn't.
  */
 export function kitUsage(kit: PartKit): { wiring: string; theme: string } {
-  const extra = kit as PartKit & { wiring?: unknown; theme?: unknown };
   const main = kit.files.find((f) => !/\.(spec|test)\.[jt]sx?$/.test(f)) ?? kit.files[0];
   return {
-    wiring:
-      typeof extra.wiring === "string" && extra.wiring.trim()
-        ? extra.wiring.trim()
-        : `the kit record doesn't say; follow the usage example in \`${main}\` and pass every prop it marks required before you verify (a missing handler fails behaviour checks).`,
-    theme:
-      typeof extra.theme === "string" && extra.theme.trim()
-        ? extra.theme.trim()
-        : "the kit record doesn't say whether it carries the original's look or takes your theme; get_design_md has the original's tokens to compare.",
+    wiring: kit.wiring?.trim()
+      ? kit.wiring.trim()
+      : `the kit record doesn't say; follow the usage example in \`${main}\` and pass every prop it marks required before you verify (a missing handler fails behaviour checks).`,
+    theme: kit.theme?.trim()
+      ? kit.theme.trim()
+      : "the kit record doesn't say whether it carries the original's look or takes your theme; get_design_md has the original's tokens to compare.",
   };
 }
 
@@ -285,6 +309,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           ? { kind: part.kit.kind, licence: part.kit.licence, installCmd: part.kit.installCmd }
           : null,
         verification: part.verification ?? null,
+        verificationSummary: verificationSummary(part.verification),
       };
       const kb = v.a11y?.keyboard ?? [];
       const failsKb = kb.filter((k) => !k.pass);
@@ -340,6 +365,9 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
               )
             : ["None: no recorded match resolves to a component in this catalogue."]),
         "",
+        "**Verification**",
+        ...verificationLines(part.verification),
+        "",
         "**Licence**",
         `${route.meaning} Default route: ${route.defaultRoute}.`,
         "",
@@ -368,30 +396,44 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       const kit = part.kit;
       if (!kit) {
         const v = await partView(part, detail.site, catalog, site);
-        const best = v.matches[0];
+        // Reviewed matches first (exact, close, adapt), as partView orders them; at most three.
+        const startFrom = v.matches
+          .filter((m) => m.grade)
+          .slice(0, 3)
+          .map((m) => ({
+            id: m.id,
+            library: m.library,
+            title: m.title,
+            grade: m.grade,
+            installCmd: m.installCmd ?? null,
+            licence: m.licence ?? null,
+            add: [...(m.diff?.missing ?? []), ...(m.diff?.differs ?? [])],
+          }));
+        const best = startFrom[0] ?? null;
         const data = {
           site: detail.site.slug,
           part: ref(part),
           kit: null,
           licence: route,
-          fallback: best
-            ? {
-                id: best.id,
-                installCmd: best.installCmd,
-                licence: best.licence,
-                missing: best.diff?.missing ?? [],
-              }
-            : null,
+          startFrom,
+          fallback: best,
         };
         const md = [
-          `No kit published yet for ${detail.site.name}: ${part.label}.`,
-          route.meaning,
-          route.canCopyIntoClosedSource
-            ? "You may extract it yourself with the credit and licence notice kept."
-            : "Do not copy its code. Rebuild from the dossier's states and keyboard checks.",
-          best
-            ? `Start from ${best.library} ${best.title}${best.installCmd ? ` (\`${best.installCmd}\`)` : ""} and add: ${best.diff?.missing.join("; ") || "nothing listed"}.`
-            : "No close installable component either: build from the dossier.",
+          `No kit for ${detail.site.name}: ${part.label}. Kesai has nothing to install for this part yet.`,
+          `${route.meaning} ${
+            route.canCopyIntoClosedSource
+              ? "You may extract it yourself with the credit and licence notice kept."
+              : "Do not copy its code; rebuild from the dossier's states and keyboard checks."
+          }`,
+          "",
+          startFrom.length
+            ? `Start from a reviewed match and adapt it:\n${startFrom
+                .map(
+                  (m) =>
+                    `- ${m.library} ${m.title} (\`${m.id}\`) · ${m.grade}${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${m.add.length ? `\n  Add: ${m.add.join("; ")}` : ""}`,
+                )
+                .join("\n")}`
+            : "No reviewed match to start from either: build from get_part_dossier's states, measurements and keyboard checks.",
         ].join("\n");
         return ok(md, data, provider.configured);
       }
@@ -422,6 +464,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         inherited,
         original: route,
         verification: part.verification ?? null,
+        verificationSummary: verificationSummary(part.verification),
         next: verifyCommand(detail.site.slug, part.slug),
         spec: specCommand(kit.files),
       };
@@ -511,7 +554,13 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           .join("\n");
         return ok(
           md,
-          { command, spec, howToRead: VERIFY_OUTPUT_GUIDE, published },
+          {
+            command,
+            spec,
+            howToRead: VERIFY_OUTPUT_GUIDE,
+            published,
+            publishedSummary: verificationSummary(published),
+          },
           provider.configured,
         );
       }
