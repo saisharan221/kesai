@@ -813,8 +813,13 @@ export const partStatesSchema = z
   .max(PART_STATES.length)
   .refine((s) => new Set(s.map((x) => x.state)).size === s.length, "Each state once");
 
+/** A stable, kebab-case check id shared by a11y records and verification (`escape-closes`). */
+export const CHECK_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export const keyboardCheckSchema = z
   .object({
+    /** Stable id, so verification can run the same check on the original and the kit. */
+    id: z.string().regex(CHECK_ID_RE, "Use a kebab-case check id, e.g. escape-closes").optional(),
     /** What was tried, e.g. "Tab reaches the trigger", "Escape closes and returns focus". */
     check: z.string().trim().min(6).max(160),
     pass: z.boolean(),
@@ -1059,3 +1064,227 @@ export function specsSanity(specs: ScreenSpecs, theme: ScreenTheme | null): stri
 }
 
 export { type CopyVerdict, canCopyIntoClosedSource, copyVerdict } from "./licence.ts";
+
+// ---------------------------------------------------------------------------------------------
+// Teardowns phase 0: kits (installable code), verification (behaviour + visual results against
+// the kit), DESIGN.md per site, and the legacy flag for public captures without source.
+
+/** How a kit came to be: the product's own code made standalone, or a clean-room rebuild. */
+export const KIT_KINDS = ["extracted", "rebuild"] as const;
+export type KitKind = (typeof KIT_KINDS)[number];
+
+/** A registry item URL: https, or http on localhost for local development. */
+const registryUrl = z
+  .string()
+  .url()
+  .refine(
+    (u) => u.startsWith("https://") || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u),
+    "Use an https URL (http only on localhost)",
+  );
+
+const repoRelative = z
+  .string()
+  .trim()
+  .min(1)
+  .max(300)
+  .refine((p) => !p.startsWith("/") && !p.split("/").includes(".."), "Use a relative path");
+
+/**
+ * The installable version of a part (a shadcn registry item). An `extracted` kit is the
+ * product's own code, so the product's licence must allow it and the kit keeps that licence.
+ * A `rebuild` is written clean-room from a spec by someone who never saw the source; it carries
+ * Kesai's own licence and may build on a catalogue component (`basis`).
+ */
+export const partKitSchema = z
+  .object({
+    kind: z.enum(KIT_KINDS),
+    /** The kit's own licence (SPDX). */
+    licence: spdxSchema,
+    /** For a rebuild: the catalogue component it builds on (`app.previews` `<lib>/<item>`). */
+    basis: z
+      .object({ library: slugSchema, item: z.string().trim().min(1).max(120) })
+      .strict()
+      .optional(),
+    /** The shadcn registry item JSON. */
+    registryUrl,
+    /** e.g. `npx shadcn@latest add https://kits.kesai.dev/twenty/command-menu.json` */
+    installCmd: z.string().trim().min(8).max(300),
+    /** Files the item installs, relative to the consuming project. */
+    files: z.array(repoRelative).min(1).max(40),
+    /** Original failures the kit fixes: `check` is a verification check id. */
+    fixes: z
+      .array(
+        z
+          .object({
+            check: z.string().trim().min(2).max(80),
+            note: z.string().trim().min(6).max(200),
+          })
+          .strict(),
+      )
+      .max(30)
+      .default([]),
+    /** Credit line shipped with the kit ("Based on Twenty (AGPL-3.0) …" / "From Excalidraw …"). */
+    credit: z.string().trim().min(10).max(300),
+    /** Clean-room evidence: the spec the builder worked from, and that they never saw the source. */
+    cleanRoom: z
+      .object({ specPath: repoRelative, builderSawSource: z.literal(false) })
+      .strict()
+      .optional(),
+    /**
+     * The product's files the kit was extracted from (extracted kits), repo-relative at the
+     * site's pinned commit. The per-file licence check reads these.
+     */
+    sourceFiles: z.array(repoRelative).max(60).optional(),
+  })
+  .strict()
+  .superRefine((k, ctx) => {
+    if (k.kind === "rebuild" && !k.cleanRoom) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["cleanRoom"],
+        message: "A rebuild needs clean-room evidence (specPath, builderSawSource: false)",
+      });
+    }
+    if (k.kind === "extracted" && k.cleanRoom) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["cleanRoom"],
+        message: "An extracted kit is the original code, not a clean-room rebuild",
+      });
+    }
+    if (k.kind === "extracted" && !k.sourceFiles?.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["sourceFiles"],
+        message: "An extracted kit lists the product files it came from",
+      });
+    }
+    if (k.kind === "extracted" && k.basis) {
+      ctx.addIssue({ code: "custom", path: ["basis"], message: "Only a rebuild has a basis" });
+    }
+    if (!copyVerdict(k.licence).canCopyIntoClosedSource) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["licence"],
+        message: `A kit must be usable in closed-source apps; ${k.licence} is not`,
+      });
+    }
+    if (new Set(k.fixes.map((f) => f.check)).size !== k.fixes.length) {
+      ctx.addIssue({ code: "custom", path: ["fixes"], message: "Each check once" });
+    }
+  });
+export type PartKit = z.output<typeof partKitSchema>;
+
+const checkId = z.string().regex(CHECK_ID_RE, "Use a kebab-case check id, e.g. escape-closes");
+
+/** What a verification run was against: the kit, or the original product (same checks). */
+export const VERIFICATION_TARGETS = ["kit", "original"] as const;
+
+const verificationRunSchema = z
+  .object({
+    behaviour: z
+      .object({
+        passed: z.number().int().min(0),
+        total: z.number().int().min(0),
+        checks: z
+          .array(
+            z
+              .object({
+                id: checkId,
+                pass: z.boolean(),
+                note: z.string().trim().min(3).max(300).optional(),
+              })
+              .strict(),
+          )
+          .max(200),
+      })
+      .strict()
+      .superRefine((b, ctx) => {
+        if (b.total !== b.checks.length) {
+          ctx.addIssue({ code: "custom", path: ["total"], message: "total must equal checks" });
+        }
+        if (b.passed !== b.checks.filter((c) => c.pass).length) {
+          ctx.addIssue({ code: "custom", path: ["passed"], message: "passed must count passes" });
+        }
+        if (new Set(b.checks.map((c) => c.id)).size !== b.checks.length) {
+          ctx.addIssue({ code: "custom", path: ["checks"], message: "Each check id once" });
+        }
+        for (const [i, c] of b.checks.entries()) {
+          if (!c.pass && !c.note) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["checks", i, "note"],
+              message: "A failed check needs a note",
+            });
+          }
+        }
+      }),
+    visual: z
+      .object({
+        /** 0–1 similarity of the kit to the original, over all states and variants. */
+        score: z.number().min(0).max(1),
+        perState: z
+          .array(
+            z
+              .object({
+                state: z.enum(PART_STATES),
+                variant: z.enum(SCREEN_VARIANTS),
+                score: z.number().min(0).max(1),
+              })
+              .strict(),
+          )
+          .max(40)
+          .refine(
+            (s) => new Set(s.map((x) => `${x.state}.${x.variant}`)).size === s.length,
+            "Each state and variant once",
+          ),
+      })
+      .strict()
+      .optional(),
+    against: z.enum(VERIFICATION_TARGETS),
+    checkedAt: z.string().datetime(),
+  })
+  .strict();
+export type VerificationRun = z.output<typeof verificationRunSchema>;
+
+/**
+ * Results of the behaviour checks and the visual comparison against the kit, written by
+ * tools/verify to `tools/verify/results/<site>/<part>.json` and merged in by build-sites.
+ * `original` is the same checks run on the product itself ("Original 7/9 · Kit 9/9").
+ */
+export const partVerificationSchema = verificationRunSchema
+  .extend({
+    against: z.literal("kit"),
+    original: verificationRunSchema.extend({ against: z.literal("original") }).optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (!v.visual) {
+      ctx.addIssue({ code: "custom", path: ["visual"], message: "A kit run needs a visual score" });
+    }
+  });
+export type PartVerification = z.output<typeof partVerificationSchema>;
+
+/** The file tools/verify writes: the verification plus its raw `runs`, which build ignores. */
+export const verificationFileSchema = z
+  .object({ runs: z.array(z.unknown()).optional() })
+  .passthrough()
+  .transform(({ runs: _runs, ...rest }) => rest)
+  .pipe(partVerificationSchema);
+
+/** `DESIGN.md` path for a site, relative to its content folder (`DESIGN.md`, `design/DESIGN.md`). */
+export const designMdPathSchema = repoRelative.refine(
+  (p) => p.endsWith(".md"),
+  "DESIGN.md must be a .md file",
+);
+
+/**
+ * A part captured the old way: a public page with no source, no states or no accessibility
+ * record. Pages and MCP hide legacy parts unless asked; they are not teardowns.
+ */
+export function isLegacyPart(part: {
+  source?: unknown;
+  states?: readonly unknown[] | null;
+  a11y?: unknown;
+}): boolean {
+  return !part.source || !part.states?.length || !part.a11y;
+}

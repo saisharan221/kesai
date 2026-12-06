@@ -8,16 +8,19 @@ import {
   builtWithClaimSchema,
   CAPTURE_METHODS,
   componentTypeSchema,
+  designMdPathSchema,
   noMatchSchema,
   PART_STATUSES,
   type PartState,
   parseGithubBlob,
   partA11ySchema,
   partBoxSchema,
+  partKitSchema,
   partMatchSchema,
   partReviewSchema,
   partSourceSchema,
   partStatesSchema,
+  partVerificationSchema,
   repoUrlSchema,
   SCREEN_DENSITIES,
   SCREEN_MODES,
@@ -106,6 +109,13 @@ export const partSchema = z
     a11y: partA11ySchema.optional(),
     /** An honest "no installable component is close enough", instead of a weak match. */
     noMatch: noMatchSchema.optional(),
+    /**
+     * The installable kit and its verification. Normally merged in at build from
+     * `tools/kits/records/<site>/<part>.json` and `tools/verify/results/<site>/<part>.json`
+     * (src/records.ts); inline here only for tests.
+     */
+    kit: partKitSchema.optional(),
+    verification: partVerificationSchema.optional(),
   })
   .strict()
   .refine((p) => p.selector || p.box, {
@@ -178,6 +188,8 @@ export const siteSchema = z
     version: siteVersionSchema.optional(),
     /** Self-hosted: what the capture was seeded with; must be fictional (CHECKLIST seed-fictional). */
     seed: siteSeedSchema.optional(),
+    /** DESIGN.md generated from the product's source, relative to this site's folder. */
+    designMd: designMdPathSchema.optional(),
     position: z.number().int().min(0).default(100),
     /**
      * The product's own icon, fetched by `src/logo.ts` into `logo.png` next to this file.

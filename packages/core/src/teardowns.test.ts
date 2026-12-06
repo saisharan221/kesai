@@ -1,0 +1,170 @@
+// Teardowns phase 0 contract: kit, verification (kit + original), DESIGN.md path, legacy flag,
+// keyboard check ids.
+import { describe, expect, it } from "bun:test";
+import {
+  designMdPathSchema,
+  isLegacyPart,
+  keyboardCheckSchema,
+  partKitSchema,
+  partVerificationSchema,
+  verificationFileSchema,
+} from "./sites.ts";
+
+const ok = (schema: { safeParse(v: unknown): { success: boolean } }, v: unknown) =>
+  schema.safeParse(v).success;
+
+const rebuild = {
+  kind: "rebuild",
+  licence: "MIT",
+  basis: { library: "shadcn", item: "command" },
+  registryUrl: "http://localhost:3421/r/twenty-command-menu.json",
+  installCmd: "npx shadcn@latest add http://localhost:3421/r/twenty-command-menu.json",
+  files: ["components/kesai/command-menu.tsx"],
+  fixes: [{ check: "escape-restores-focus", note: "Focus returns to the trigger on Escape" }],
+  credit: "Clean-room rebuild of Twenty's command menu (AGPL-3.0), behaviour only.",
+  cleanRoom: { specPath: "tools/kits/specs/twenty/command-menu.md", builderSawSource: false },
+};
+const extracted = {
+  kind: "extracted",
+  licence: "MIT",
+  registryUrl: "https://kits.kesai.dev/r/excalidraw-help-dialog.json",
+  installCmd: "npx shadcn@latest add https://kits.kesai.dev/r/excalidraw-help-dialog.json",
+  files: ["components/kesai/help-dialog.tsx"],
+  credit: "From Excalidraw (MIT), © Excalidraw contributors.",
+  sourceFiles: ["packages/excalidraw/components/HelpDialog.tsx"],
+};
+
+describe("kit", () => {
+  it("accepts a clean-room rebuild and an extracted kit", () => {
+    expect(ok(partKitSchema, rebuild)).toBe(true);
+    expect(ok(partKitSchema, extracted)).toBe(true);
+  });
+
+  it("needs clean-room evidence for a rebuild, and only for a rebuild", () => {
+    const { cleanRoom: _c, ...bare } = rebuild;
+    expect(ok(partKitSchema, bare)).toBe(false);
+    expect(
+      ok(partKitSchema, {
+        ...rebuild,
+        cleanRoom: { ...rebuild.cleanRoom, builderSawSource: true },
+      }),
+    ).toBe(false);
+    expect(ok(partKitSchema, { ...extracted, cleanRoom: rebuild.cleanRoom })).toBe(false);
+  });
+
+  it("needs the source files of an extracted kit, and no basis", () => {
+    const { sourceFiles: _s, ...bare } = extracted;
+    expect(ok(partKitSchema, bare)).toBe(false);
+    expect(ok(partKitSchema, { ...extracted, basis: rebuild.basis })).toBe(false);
+  });
+
+  it("must be usable in closed source", () => {
+    expect(ok(partKitSchema, { ...rebuild, licence: "AGPL-3.0" })).toBe(false);
+  });
+
+  it("rejects remote http registries, absolute or escaping files, repeated fixes", () => {
+    expect(ok(partKitSchema, { ...rebuild, registryUrl: "http://kits.example/r.json" })).toBe(
+      false,
+    );
+    expect(ok(partKitSchema, { ...rebuild, files: ["/etc/passwd"] })).toBe(false);
+    expect(ok(partKitSchema, { ...rebuild, files: ["../x.tsx"] })).toBe(false);
+    expect(ok(partKitSchema, { ...rebuild, fixes: [rebuild.fixes[0], rebuild.fixes[0]] })).toBe(
+      false,
+    );
+  });
+});
+
+describe("verification", () => {
+  const checks = [
+    { id: "escape-closes", pass: true },
+    { id: "escape-restores-focus", pass: true },
+  ];
+  const kit = {
+    behaviour: { passed: 2, total: 2, checks },
+    visual: { score: 0.91, perState: [{ state: "open", variant: "light", score: 0.93 }] },
+    against: "kit",
+    checkedAt: "2026-12-06T10:00:00.000Z",
+  };
+  const original = {
+    behaviour: {
+      passed: 1,
+      total: 2,
+      checks: [checks[0], { id: "escape-restores-focus", pass: false, note: "Focus goes to body" }],
+    },
+    against: "original",
+    checkedAt: "2026-12-06T10:00:00.000Z",
+  };
+
+  it("accepts a kit run with the original's run beside it", () => {
+    expect(ok(partVerificationSchema, kit)).toBe(true);
+    expect(ok(partVerificationSchema, { ...kit, original })).toBe(true);
+  });
+
+  it("keeps the counts honest", () => {
+    expect(ok(partVerificationSchema, { ...kit, behaviour: { ...kit.behaviour, passed: 1 } })).toBe(
+      false,
+    );
+    expect(ok(partVerificationSchema, { ...kit, behaviour: { ...kit.behaviour, total: 3 } })).toBe(
+      false,
+    );
+    expect(
+      ok(partVerificationSchema, {
+        ...kit,
+        behaviour: { passed: 2, total: 2, checks: [checks[0], checks[0]] },
+      }),
+    ).toBe(false);
+  });
+
+  it("needs a note on a failed check, a visual score on the kit run, and the right targets", () => {
+    expect(
+      ok(partVerificationSchema, {
+        ...kit,
+        original: {
+          ...original,
+          behaviour: {
+            ...original.behaviour,
+            checks: [checks[0], { id: "escape-restores-focus", pass: false }],
+          },
+        },
+      }),
+    ).toBe(false);
+    const { visual: _v, ...noVisual } = kit;
+    expect(ok(partVerificationSchema, noVisual)).toBe(false);
+    expect(ok(partVerificationSchema, { ...kit, against: "original" })).toBe(false);
+    expect(ok(partVerificationSchema, { ...kit, original: { ...original, against: "kit" } })).toBe(
+      false,
+    );
+  });
+
+  it("reads the results file and drops its raw runs", () => {
+    const parsed = verificationFileSchema.parse({ ...kit, original, runs: [{ any: "thing" }] });
+    expect("runs" in parsed).toBe(false);
+    expect(parsed.original?.behaviour.passed).toBe(1);
+  });
+});
+
+describe("DESIGN.md, legacy and check ids", () => {
+  it("takes a relative .md path", () => {
+    expect(ok(designMdPathSchema, "DESIGN.md")).toBe(true);
+    expect(ok(designMdPathSchema, "design/DESIGN.txt")).toBe(false);
+    expect(ok(designMdPathSchema, "../DESIGN.md")).toBe(false);
+  });
+
+  it("flags parts without source, states or a11y as legacy", () => {
+    const full = { source: {}, states: [{}], a11y: {} };
+    expect(isLegacyPart(full)).toBe(false);
+    expect(isLegacyPart({ ...full, source: undefined })).toBe(true);
+    expect(isLegacyPart({ ...full, states: [] })).toBe(true);
+    expect(isLegacyPart({ ...full, a11y: null })).toBe(true);
+  });
+
+  it("takes an optional kebab-case id on keyboard checks", () => {
+    expect(
+      ok(keyboardCheckSchema, { id: "escape-closes", check: "Escape closes it", pass: true }),
+    ).toBe(true);
+    expect(
+      ok(keyboardCheckSchema, { id: "Escape Closes", check: "Escape closes it", pass: true }),
+    ).toBe(false);
+    expect(ok(keyboardCheckSchema, { check: "Escape closes it", pass: true })).toBe(true);
+  });
+});

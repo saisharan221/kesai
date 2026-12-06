@@ -11,10 +11,12 @@ import type {
   PartA11y,
   PartBox,
   PartCrop,
+  PartKit,
   PartMatch,
   PartReview,
   PartSource,
   PartStatus,
+  PartVerification,
   PublishedPartState,
   ScreenDensity,
   ScreenMode,
@@ -70,6 +72,10 @@ export const sites = appSchema.table(
     seed: jsonb("seed").$type<SiteSeed>(),
     /** Quality gate roll-up over the approved parts, written by build-sites. */
     gate: jsonb("gate").$type<GateOutcome>(),
+    /** DESIGN.md generated from the product's source (markdown), served to agents (0007). */
+    designMd: text("design_md"),
+    /** Every part is legacy (no source, states or a11y): hidden from the gallery by default. */
+    legacy: boolean("legacy").notNull().default(true),
     /** Site-wide "built with" evidence; every confirmed/likely claim carries a source URL. */
     builtWith: jsonb("built_with").$type<BuiltWithClaim[]>().notNull().default([]),
     position: integer("position").notNull().default(0),
@@ -108,6 +114,8 @@ export const siteScreens = appSchema.table(
     capturedAt: timestamp("captured_at", { withTimezone: true }).notNull(),
     /** The public page the screenshot was taken from. */
     sourceUrl: text("source_url").notNull(),
+    /** Self-hosted screens: the app route captured (`/objects/companies`), 0007. */
+    route: text("route"),
     /** Screen patterns (a fixed taxonomy in @cc/core/sites), most fitting first. */
     patterns: jsonb("patterns").$type<ScreenPattern[]>().notNull().default([]),
     mode: text("mode").$type<ScreenMode>(),
@@ -167,11 +175,21 @@ export const siteParts = appSchema.table(
     review: jsonb("review").$type<PartReview>(),
     /** The part's quality gate result, written by build-sites; the page reads it as is. */
     gate: jsonb("gate").$type<GateOutcome>(),
+    /** The installable kit (shadcn registry item) for this part, from tools/kits (0007). */
+    kit: jsonb("kit").$type<PartKit>(),
+    /** Behaviour and visual results against the kit, from tools/verify (0007). */
+    verification: jsonb("verification").$type<PartVerification>(),
+    /**
+     * A public capture without source, states or a11y: not a teardown. Pages and MCP hide legacy
+     * parts unless asked. Written by build-sites (`isLegacyPart`).
+     */
+    legacy: boolean("legacy").notNull().default(true),
     updatedAt: updatedAt(),
   },
   (t) => [
     index("site_parts_screen_idx").on(t.screenId, t.position),
     index("site_parts_type_status_idx").on(t.componentType, t.status),
+    index("site_parts_legacy_idx").on(t.legacy, t.status),
     check(
       "site_parts_built_with_source",
       sql`${t.builtWith} is null or ${t.builtWith} = 'own' or ${t.builtWithUrl} is not null`,
