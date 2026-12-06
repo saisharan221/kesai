@@ -2,6 +2,9 @@
 // building one screen, kept around ~1.5k tokens; everything else is one `section` away.
 
 import {
+  AGGRESSIVENESS_GUIDE,
+  AGGRESSIVENESS_LEVELS,
+  type Aggressiveness,
   CALIBRATION,
   CONTEXT_RULES,
   DIALS,
@@ -37,8 +40,14 @@ export interface PlaybookArgs {
   mode?: Mode;
   section?: Section;
   auditUrl: string;
+  /** Public URL of the zero-install CLI runner (`GET /design/run.mjs`). */
+  runnerUrl?: string;
+  /** Public URL of the audit upload endpoint (`POST /design/audits`). */
+  uploadUrl?: string;
   /** The user's style direction ("soft, very rounded, calm"), when they gave one. */
   direction?: string;
+  /** How aggressively to refactor/de-slop the UI (`subtle` | `bold` [default] | `overhaul`). */
+  aggressiveness?: Aggressiveness;
 }
 
 const tellLine = (t: Tell) =>
@@ -100,21 +109,40 @@ function modeSection(m: Mode): string {
   return [`## Mode: ${m}`, ...MODE_GUIDE[m].map((s) => `- ${s}`)].join("\n");
 }
 
-function auditSection(url: string, inline: boolean): string {
+function deriveSiblingUrl(auditUrl: string, pathname: string): string {
+  try {
+    return new URL(pathname, auditUrl).toString();
+  } catch {
+    return `https://mcp.kesai.dev${pathname}`;
+  }
+}
+
+function auditSection(
+  url: string,
+  inline: boolean,
+  runnerUrl?: string,
+  uploadUrl?: string,
+): string {
+  const runner = runnerUrl ?? deriveSiblingUrl(url, "/design/run.mjs");
+  const upload = uploadUrl ?? deriveSiblingUrl(url, "/design/audits");
   const lines = [
     "## Audit script",
-    `Load it from ${url} (plain JS, no dependencies) so it never enters your context:`,
+    `Zero-token upload (\`npx @kesai/audit\` or hosted runner → compact \`auditIds\`):`,
+    "```bash",
+    `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload`,
+    "```",
+    `Or fetch ${url} in Playwright (POST \`{ audits }\` to \`${upload}\` or pass \`audits\` inline):`,
     "```js",
     `const script = await (await fetch("${url}")).text();`,
-    "const consoleErrors = []; // listen before page.goto",
+    "const consoleErrors = []; // before page.goto",
     "page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));",
     "page.on('pageerror', (e) => consoleErrors.push(String(e)));",
     "for (const [w, h] of [[1440, 900], [820, 1180], [390, 844]]) for (const scheme of ['light', 'dark']) {",
     "  await page.setViewportSize({ width: w, height: h }); await page.emulateMedia({ colorScheme: scheme });",
-    "  audits.push(await page.evaluate(script)); // a JSON string; pass it unchanged",
+    "  audits.push(await page.evaluate(script));",
     "}",
     "```",
-    "Then `check_design({ audits, console: consoleErrors.slice(0, 10), pattern, mode, dials, specs, references, states, decisions })`. Chrome DevTools MCP or a console work too: evaluate the script as an expression, and copy the console's errors.",
+    "Call `check_design({ auditIds, console: consoleErrors.slice(0, 10), pattern, mode, dials, specs, references, states, decisions })`. Next round, pass only `{ sessionId, auditIds }` to carry specs, references and exceptions forward.",
   ];
   if (inline) lines.push("", "Inline copy:", "```js", AUDIT_SCRIPT, "```");
   return lines.join("\n");
@@ -144,7 +172,8 @@ export function renderPlaybook(args: PlaybookArgs): string {
   if (section === "patterns")
     return [head, ...PATTERNS.map(patternSection), elementPatterns()].join("\n\n");
   if (section === "checks") return [head, checksSection()].join("\n\n");
-  if (section === "audit") return [head, auditSection(args.auditUrl, true)].join("\n\n");
+  if (section === "audit")
+    return [head, auditSection(args.auditUrl, true, args.runnerUrl, args.uploadUrl)].join("\n\n");
   if (section === "calibration")
     return [
       head,
@@ -154,6 +183,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
 
   const full = section === "full";
   const direction = args.direction?.replace(/\s+/g, " ").trim().slice(0, 120);
+  const aggressiveness: Aggressiveness = args.aggressiveness ?? "bold";
   const relevant = args.pattern
     ? PATTERN_GUIDES[args.pattern].avoid
         .map((id) => TELLS.find((t) => t.id === id))
@@ -163,6 +193,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
   return [
     head,
     "Follow every step in order; don't skip references, states or the check. Steps 1–3 come before any UI code.",
+    aggressivenessBlock(aggressiveness),
     direction ? directionBlock(direction) : null,
     block(
       "Principles",
@@ -192,7 +223,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
       "Self-check before you report",
       SELF_CHECK.map((q) => `- ${q}`),
     ),
-    auditSection(args.auditUrl, false),
+    auditSection(args.auditUrl, false, args.runnerUrl, args.uploadUrl),
     full
       ? checksSection()
       : 'What each check measures: `section: "checks"`. Judgment cases: `section: "calibration"`.',
@@ -200,6 +231,20 @@ export function renderPlaybook(args: PlaybookArgs): string {
     .filter(Boolean)
     .join("\n\n");
 }
+
+/** Refactor aggressiveness rules (`subtle` | `bold` | `overhaul`). */
+const aggressivenessBlock = (level: Aggressiveness) => {
+  const g = AGGRESSIVENESS_GUIDE[level];
+  const others = AGGRESSIVENESS_LEVELS.filter((l) => l !== level)
+    .map((l) => `\`${l}\``)
+    .join(", ");
+  return [
+    `## Refactor aggressiveness: ${g.label}`,
+    g.structuralBar,
+    ...g.rules.map((r) => `- ${r}`),
+    `Other levels via \`aggressiveness\`: ${others}.`,
+  ].join("\n");
+};
 
 /** The user's direction decides the style; references and the rules still apply. */
 const directionBlock = (d: string) =>

@@ -50,7 +50,9 @@ describe("agent-discovery endpoints", () => {
       serverInfo: { name: string; version: string };
       transport: { type: string; endpoint: string };
       capabilities: { tools: unknown; resources: unknown; prompts: unknown };
-      tools: Array<{ name: string }>;
+      tools: Array<{ name: string; description: string }>;
+      toolSummaries: Record<string, string>;
+      resources: string[];
     };
     expect(card.serverInfo.name).toBe("kesai");
     expect(card.serverInfo.version).toBeTruthy();
@@ -60,6 +62,13 @@ describe("agent-discovery endpoints", () => {
     expect(card.capabilities.prompts).toBeTruthy();
     expect(card.tools.map((t) => t.name)).toContain("get_site");
     expect(card.tools.map((t) => t.name)).toContain("find_components_like");
+    expect(card.tools.map((t) => t.name)).toContain("find_references");
+    expect(card.tools.map((t) => t.name)).toContain("check_design");
+    expect(card.resources).toContain("kesai://references/{pattern}");
+    for (const tool of card.tools) {
+      expect(card.toolSummaries[tool.name]).toBeTruthy();
+      expect(card.toolSummaries[tool.name]?.length).toBeLessThanOrEqual(120);
+    }
   });
 
   it("negotiates Markdown for /sites and /sites/<slug>", async () => {
@@ -293,6 +302,20 @@ describe("agent-discovery endpoints", () => {
       { site: SITE },
     );
     expect(prmRes?.status).toBe(200);
+    const mcpPrmRes = await handleAgentDiscovery(
+      new Request("https://kesai.dev/.well-known/oauth-protected-resource/mcp"),
+      "/.well-known/oauth-protected-resource/mcp",
+      { site: { ...SITE, clerkIssuer: "https://clerk.kesai.dev" } },
+    );
+    expect(mcpPrmRes?.status).toBe(200);
+    const mcpPrm = (await mcpPrmRes?.json()) as {
+      resource: string;
+      authorization_servers: string[];
+      scopes_supported: string[];
+    };
+    expect(mcpPrm.resource).toBe("https://mcp.kesai.dev/mcp");
+    expect(mcpPrm.authorization_servers).toEqual(["https://clerk.kesai.dev"]);
+    expect(mcpPrm.scopes_supported).toEqual(["openid", "profile", "email"]);
     const prm = (await prmRes?.json()) as {
       resource: string;
       authorization_servers: string[];
@@ -353,6 +376,17 @@ describe("agent-discovery endpoints", () => {
     expect(authMd).toContain("https://kesai.dev/oauth/token");
     expect(authMd).toContain("https://kesai.dev/oauth/revoke");
     expect(authMd).toContain("https://mcp.kesai.dev/.well-known/oauth-protected-resource");
+    expect(authMd).toContain("## Zero-Token Audit Runner");
+    expect(authMd).toContain("npx @kesai/audit");
+    expect(authMd).toContain(
+      "curl -fsSL https://mcp.kesai.dev/design/run.mjs | node - <url> --upload",
+    );
+    expect(authMd).toContain("sessionId");
+    expect(authMd).toContain("## Data & Privacy");
+    expect(authMd).toContain("never leave your machine");
+    expect(authMd).toContain("POST https://mcp.kesai.dev/design/audits");
+    expect(authMd).toContain("24 hours");
+    expect(authMd).toContain("send_feedback");
   });
 });
 

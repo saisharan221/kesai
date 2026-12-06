@@ -85,10 +85,12 @@ describe("MCP Clerk OAuth 2.1 authentication", () => {
       const body = (await res.json()) as {
         resource: string;
         authorization_servers: string[];
+        scopes_supported: string[];
         bearer_methods_supported: string[];
       };
       expect(body.resource).toBe("https://mcp.kesai.dev/mcp");
-      expect(body.authorization_servers).toEqual([ISSUER, TEST_ENV.SITE_URL]);
+      expect(body.authorization_servers).toEqual([ISSUER]);
+      expect(body.scopes_supported).toEqual(["openid", "profile", "email"]);
       expect(body.bearer_methods_supported).toContain("header");
     }
 

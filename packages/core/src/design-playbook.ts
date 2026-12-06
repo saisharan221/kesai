@@ -8,10 +8,52 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.8";
+export const PLAYBOOK_VERSION = "2026-12-06.v3.9";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 67;
+export const CHECK_COUNT = 73;
+
+export const AGGRESSIVENESS_LEVELS = ["subtle", "bold", "overhaul"] as const;
+export type Aggressiveness = (typeof AGGRESSIVENESS_LEVELS)[number];
+
+export interface AggressivenessGuide {
+  label: string;
+  when: string;
+  structuralBar: string;
+  rules: string[];
+}
+
+export const AGGRESSIVENESS_GUIDE: Record<Aggressiveness, AggressivenessGuide> = {
+  subtle: {
+    label: "Subtle (surgical polish)",
+    when: "Targeted cleanup without moving layout blocks.",
+    structuralBar:
+      "Keep the existing layout skeleton and tokens; fix contrast, overlaps, clipping, slop marks and `check_design` fails.",
+    rules: [
+      "Preserve layout hierarchy; strip slop marks (dots, stripes, nested borders, icon tiles, extra subtitles) and clear all fails.",
+    ],
+  },
+  bold: {
+    label: "Bold (structural de-slop — default)",
+    when: "Redesigning, un-slopping, or building a screen from scratch.",
+    structuralBar:
+      "No timid CSS tweaks on a sloppy skeleton. Transform ≥3 of: layout hierarchy, type scale, surface/shape system, catalog components, clutter cuts.",
+    rules: [
+      "Audit BEFORE first on existing UIs; tear down generated templates (KPI rows, card soup, icon tiles, 4–6px defaults) around your references.",
+      "Resolve BOTH `fail` and non-excepted `warn` in `check_design`; pass the 2-second Before/After squint test at 50% zoom.",
+    ],
+  },
+  overhaul: {
+    label: "Overhaul (first-principles redesign)",
+    when: "Full visual and architectural reset.",
+    structuralBar:
+      "Treat existing layout, tokens, palette, and card wrappers as disposable; rebuild from scratch around the job, data contract, and references.",
+    rules: [
+      "Re-sequence the first viewport around the working surface, replace weak blocks with catalog components, commit to new scale/surface/shape/accent.",
+      "Resolve every `fail` and `warn` in `check_design`; Before vs After must read as a different tier of product.",
+    ],
+  },
+};
 
 export const PATTERNS = [
   "dashboard",
@@ -33,18 +75,18 @@ export const MODES = ["platform", "website"] as const;
 export type Mode = (typeof MODES)[number];
 
 export const PRINCIPLES = [
-  "Correct is not finished. A screen that only avoids the tells reads as anonymous; give it one decision a generic version would never make, from the domain or a reference.",
-  "Point of view first. Before building, write who it is for, the one job, and what this product does that a generic one would not. Without that, the model's trend-leaning default fills the gap.",
-  "Real references before pixels. Look at shipped product UI for the same pattern, then decide. Agents design far better after seeing top-tier work than from rules alone.",
-  "Every visible value needs a reason: what it does to the person, why this value and not the default, what breaks if it is removed. If nothing breaks, remove it.",
+  "Redesign structurally, never cosmetically. Unless `aggressiveness` is `subtle`, tear down sloppy layouts so Before vs After is unmistakable in two seconds.",
+  "Correct is not finished. Avoiding tells alone reads anonymous; make one bold, visible decision from the domain or a reference.",
+  "Point of view first: write who it is for, the one job, and what only this product does before touching pixels.",
+  "Real references before pixels: study shipped product UI for the same pattern, then decide.",
+  "Every visible value needs a reason; if removing it breaks nothing, remove it.",
   "Text earns its place. App UI: labels and data, explanations in tooltips. Website: short, specific copy. Each fact once (one comparison is one fact).",
   "Lead with the flagship; legacy or secondary items go below it or behind a link.",
   "Readable first: headed sections (heading above content, no wide label column), text ≤ ~65ch, side panels with a few facts.",
   "Never contradict the data: no empty state beside items, counts match rows. Crop photos and screens to the subject; show a specimen whole on a mat (data-kesai-specimen).",
   "Scope: these rules are for Kesai's own UI. A reproduction (a demo or proof that clones an original to be scored against it) copies the original's density and type, even under 13px: mark its root data-kesai-reproduction and check_design leaves it out; @kesai/verify scores it.",
   "Composition before polish: width budget, grouping and hierarchy with realistic content, then borders, colour and motion.",
-  "Done is not 'renders'. Done is: every state works, it holds up at real size on desktop and phone, the checks pass, and you can name the reason for each visible choice.",
-  "Keep what is already good. A conventional screen that serves its task is a valid result; don't make it 'distinctive' by adding flourish.",
+  "Done is not '0 fail, 6 warn': every state works on desktop and phone, fails and non-excepted warnings are resolved, and the upgrade is obvious.",
 ];
 
 export interface Step {
@@ -61,7 +103,7 @@ export const WORKFLOW: Step[] = [
     do: [
       "Who uses it, the one job they come to do, how often (daily tool vs one visit), and the mode: `platform` (in-product UI people work in) or `website` (pages that explain and convince).",
       "Name what this product does that a generic version would not (a domain object, verb, shortcut or piece of evidence). That is where distinctiveness comes from, not decoration.",
-      "Set the dials (density, expression, theme, shape) from the brief and write one reason for each. Read the existing product first: tokens, components, sibling screens. Their deliberate oddities are identity; keep them.",
+      "Set the dials (density, expression, theme, shape) and aggressiveness (`subtle` | `bold` | `overhaul`) from the brief with one reason each. On an existing UI, capture a BEFORE screenshot/audit first so you see every slop tell to kill; keep real brand identity, not sloppy templates or weak default tokens.",
     ],
     output: "4–6 lines: user, job, frequency, mode, the distinctive thing, dials with reasons.",
   },
@@ -110,7 +152,7 @@ export const WORKFLOW: Step[] = [
     do: [
       "Write the spec before code, starting from your main reference's measured `specs`: type sizes (usually 4–6), spacing steps, radius (from the Shape step), accent count (usually 1, plus status colours), fonts, density, and a component per part (each reference lists matched installable components).",
       "Each value gets a reason tied to the brief or a reference ('14px body: dense daily table, matches <reference>'). 'Library default' is not a reason; 'the default fits because…' is.",
-      "Keep `specs.character`, `specs.shape` and `specs.composition` from the earlier steps in the block. Pass `references` (their `site/screen` ids) to `check_design`; it compares the rendered page with your committed `specs` (drift fails), or with the first reference's measured type, spacing, radius and accents when you send none (drift warns; its font is never a target).",
+      "Keep `specs.character`, `specs.shape` and `specs.composition` in the block. Pass `references` (`site/screen`) to `check_design`; drift from your specs fails, drift from the first reference's specs warns.",
     ],
     output: "A spec block with a reason per value.",
   },
@@ -118,7 +160,7 @@ export const WORKFLOW: Step[] = [
     id: "components",
     title: "Build with real components",
     do: [
-      "Use the project's own primitives and tokens first. For missing parts: `find_components_like` (what real products use), `compare_components` (measured size, primitives, licence), `search_components`; then `get_component_source` and keep the credit header.",
+      "Use strong project primitives first, and actively replace clunky hand-rolled blocks or generic default cards with measured catalog components: `find_components_like` (what real products use), `compare_components` (measured size, primitives, licence), `search_components`; then `get_component_source` and keep the credit header.",
       "A pattern that appears on two sibling screens is one shared component, not two hand-made copies.",
     ],
     output: "Component per part, with why.",
@@ -155,9 +197,9 @@ export const WORKFLOW: Step[] = [
     id: "check",
     title: "Measure: check_design",
     do: [
-      "Run the audit script on each rendered viewport/theme (load it from `auditUrl`, or `get_design_playbook({ section: 'audit' })` for the inline copy) and pass the JSON strings to `check_design` with your pattern, mode, dials, references (`site/screen`), specs (`character`, `shape`, `composition`, plus only the values you changed from the reference), states, decisions and the console errors you captured while rendering (`console`).",
-      "Run it at scroll top with the page settled (fonts and images loaded, menus in the state you're showing). It measures what screenshots hide: text covered by sticky bars, badges or decoration; cards pulled onto each other; text cut by overflow: hidden; truncated names nobody can read in full; chart labels cut by or touching the chart edge; tables that scroll sideways on phones with no visible cue; broken or stretched images; failed requests. Each finding names the element (CSS path), its page rect and the viewport.",
-      "No browser? Pass `selfReport` with what you measured from screenshots and code; it is scored at lower confidence.",
+      "Run the audit script on each rendered viewport/theme (`auditUrl` or `section: 'audit'`) and pass `audits`, `aggressiveness`, `pattern`, `mode`, `dials`, `references`, `specs`, `states`, `decisions` and `console` to `check_design`.",
+      "Run at scroll top once settled (fonts/images loaded). It catches hidden overlaps, colliding cards, clipped/truncated text, chart label spills, uncued horizontal scroll, broken/stretched images and failed requests, naming CSS path + rect.",
+      "No browser? Pass `selfReport` (scored at lower confidence).",
     ],
     output: "check_design verdict and findings.",
   },
@@ -165,7 +207,7 @@ export const WORKFLOW: Step[] = [
     id: "fix",
     title: "Fix and re-check",
     do: [
-      "Fix failures in the order returned (task and structure before decoration). Re-render, re-audit, re-check until no `fail` remains. Then run the self-check questions on your own screenshot.",
+      "Fix failures and non-excepted warnings in order (task/structure before polish); never stop on `0 fail, N warn` at `bold`/`overhaul`. Re-render, re-audit, re-check until clean, then run the self-check.",
       "A check you deliberately keep needs an exception with a reason (`exceptions: ['card-row: KPI row is the job of this screen']`).",
     ],
     output: "Verdict `pass`, or exceptions with reasons.",
@@ -641,6 +683,7 @@ export const SELF_CHECK = [
   "Does the first viewport serve the main job, with the primary action visible without scrolling?",
   "Did text shrink anywhere to fit? Did you check every page and state you changed?",
   "At phone width: is anything covered, overlapping or cut off? Does every sideways-scrolling table show that it scrolls?",
+  "At `bold`/`overhaul`: side-by-side at 50% zoom, is Before→After an unmistakable structural upgrade or just subtle CSS tweaks?",
 ];
 
 /** Small named patterns that recur across screens, each with the check that measures it. */

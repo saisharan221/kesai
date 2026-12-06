@@ -653,6 +653,63 @@ describe("playbook content", () => {
     expect(none).not.toContain("## Direction");
   });
 
+  test("aggressiveness defaults to bold and renders subtle, bold, and overhaul rules", () => {
+    const def = renderPlaybook({ pattern: "dashboard", auditUrl: "https://mcp.test/audit.js" });
+    expect(def).toContain("## Refactor aggressiveness: Bold");
+    expect(def).toContain("2-second Before/After squint test");
+
+    const subtle = renderPlaybook({
+      pattern: "dashboard",
+      aggressiveness: "subtle",
+      auditUrl: "https://mcp.test/audit.js",
+    });
+    expect(subtle).toContain("## Refactor aggressiveness: Subtle");
+    expect(subtle).toContain("Keep the existing layout skeleton");
+
+    const overhaul = renderPlaybook({
+      pattern: "dashboard",
+      aggressiveness: "overhaul",
+      auditUrl: "https://mcp.test/audit.js",
+    });
+    expect(overhaul).toContain("## Refactor aggressiveness: Overhaul");
+    expect(overhaul).toContain("disposable");
+
+    const warnResult = run("strong-ops-kpi", { exceptions: [], aggressiveness: "bold" });
+    const rendered = renderCheckResult(warnResult);
+    expect(rendered).toContain("Action required (`bold`)");
+    expect(rendered).toContain("Do NOT stop");
+    expect(warnResult.aggressivenessGuidance).toContain("Do NOT stop");
+
+    // Inapplicable pattern states (`state: n/a ...`) satisfy coverage and pass includes inline selfCheck.
+    const pricingPass = checkDesign({
+      audits: [
+        base({ vp: { w: 1440, h: 900 } }),
+        base({ vp: { w: 820, h: 1180 } }),
+        base({ vp: { w: 390, h: 844 } }),
+      ],
+      pattern: "pricing",
+      references: ["linear/pricing"],
+      states: ["monthly", "yearly: n/a - no yearly billing", "phone"],
+      specs: {
+        character: { decision: "Annual savings sit right beside the toggle" },
+        shape: { style: "middle", from: "linear/pricing", reason: "Matches crisp 8px cards" },
+        composition: [
+          { decision: "Three plans side by side", from: "linear/pricing" },
+          { decision: "Full matrix below fold", from: "linear/pricing" },
+        ],
+      },
+      decisions: [
+        "Plan columns → side by side → easy scan",
+        "Flat cards → no glow → clear hierarchy",
+        "Single accent → primary CTA → clear choice",
+      ],
+    });
+    expect(pricingPass.missing).toEqual([]);
+    expect(pricingPass.verdict).toBe("pass");
+    expect(pricingPass.selfCheck?.length).toBeGreaterThan(5);
+    expect(renderCheckResult(pricingPass)).toContain("Self-check on your screenshots:");
+  });
+
   test("default view stays compact and points at find_references with a fallback", () => {
     for (const p of PATTERNS) {
       const text = renderPlaybook({ pattern: p, auditUrl: "https://mcp.test/design/audit.js" });
@@ -688,6 +745,344 @@ describe("playbook content", () => {
     // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks,
     // v3.6 (audit/8) readability: measure, label gap, repeats, empty truth, media, panels, commands.
     // audit/11 measures elements without their positioned tooltips (+~1K).
-    expect(AUDIT_SCRIPT.length).toBeLessThan(74_000);
+    // v3.7 (main) added region scoping, data-kesai-ignore, wider scroll cues and guards.
+    expect(AUDIT_SCRIPT.length).toBeLessThan(76_000);
+  });
+});
+
+describe("polish split (playbook v3.7)", () => {
+  // biome-ignore lint/suspicious/noExplicitAny: unit tests mutate individual audit counters
+  const makeAudit = (mutate: (a: Record<string, any>) => void): string => {
+    const a = JSON.parse(audit("strong-table", "desktop"));
+    mutate(a);
+    return JSON.stringify(a);
+  };
+
+  test("each of the 7 polish-* checks fires independently with warn status", () => {
+    const cases: {
+      id: string;
+      // biome-ignore lint/suspicious/noExplicitAny: mutating fixture fields
+      trigger: (a: Record<string, any>) => void;
+      // biome-ignore lint/suspicious/noExplicitAny: mutating fixture fields
+      boundaryPass?: (a: Record<string, any>) => void;
+      fixIncludes?: string;
+    }[] = [
+      {
+        id: "polish-justified",
+        trigger: (a) => (a.polish.justified = 1),
+        boundaryPass: (a) => (a.polish.justified = 0),
+      },
+      {
+        id: "polish-cramped",
+        trigger: (a) => (a.polish.cramped = 1),
+        boundaryPass: (a) => (a.polish.cramped = 0),
+        fixIncludes: ">4 words",
+      },
+      {
+        id: "polish-bounce",
+        trigger: (a) => (a.polish.bounce = 1),
+        boundaryPass: (a) => (a.polish.bounce = 0),
+      },
+      {
+        id: "polish-wide-track",
+        trigger: (a) => (a.polish.wideTrack = 2),
+        boundaryPass: (a) => (a.polish.wideTrack = 1),
+      },
+      {
+        id: "polish-blobs",
+        trigger: (a) => (a.polish.blobShapes = 1),
+        boundaryPass: (a) => (a.polish.blobShapes = 0),
+      },
+      {
+        id: "polish-shadows",
+        trigger: (a) => (a.effects.distinctShadows = 5),
+        boundaryPass: (a) => (a.effects.distinctShadows = 4),
+      },
+      {
+        id: "polish-caps",
+        trigger: (a) => (a.type.upper = 151),
+        boundaryPass: (a) => (a.type.upper = 150),
+      },
+    ];
+
+    expect(CHECK_IDS).not.toContain("polish");
+    for (const tc of cases) {
+      expect(CHECK_IDS).toContain(tc.id);
+      const warned = checkDesign({ audits: [makeAudit(tc.trigger)], verbose: true });
+      const f = warned.findings.find((x) => x.id === tc.id);
+      expect(f?.status).toBe("warn");
+      if (tc.fixIncludes) expect(f?.fix).toContain(tc.fixIncludes);
+      // Other polish-* checks stay clean when only one is triggered.
+      const otherPolishWarns = warned.findings.filter(
+        (x) => x.id.startsWith("polish-") && x.id !== tc.id && x.status !== "pass",
+      );
+      expect(otherPolishWarns).toEqual([]);
+
+      if (tc.boundaryPass) {
+        const clean = checkDesign({ audits: [makeAudit(tc.boundaryPass)], verbose: true });
+        expect(clean.findings.find((x) => x.id === tc.id)?.status).toBe("pass");
+      }
+    }
+  });
+
+  test("per-check exception silences only that check, while legacy polish: alias silences all polish-*", () => {
+    const raw = makeAudit((a) => {
+      a.polish.bounce = 1;
+      a.polish.cramped = 1;
+      a.effects.distinctShadows = 6;
+    });
+
+    const single = checkDesign({
+      audits: [raw],
+      exceptions: ["polish-bounce: drawn animation spring on hero diagram"],
+      verbose: true,
+    });
+    const bySingle = Object.fromEntries(single.findings.map((f) => [f.id, f]));
+    expect(bySingle["polish-bounce"]?.status).toBe("pass");
+    expect(bySingle["polish-bounce"]?.exception).toContain("drawn animation spring");
+    expect(bySingle["polish-cramped"]?.status).toBe("warn");
+    expect(bySingle["polish-shadows"]?.status).toBe("warn");
+
+    const legacy = checkDesign({
+      audits: [raw],
+      exceptions: ["polish: intentional editorial art direction throughout screen"],
+      verbose: true,
+    });
+    const byLegacy = Object.fromEntries(legacy.findings.map((f) => [f.id, f]));
+    expect(byLegacy["polish-bounce"]?.status).toBe("pass");
+    expect(byLegacy["polish-cramped"]?.status).toBe("pass");
+    expect(byLegacy["polish-shadows"]?.status).toBe("pass");
+    expect(byLegacy["polish-bounce"]?.exception).toContain("editorial art direction");
+    expect(byLegacy["polish-cramped"]?.exception).toContain("editorial art direction");
+    expect(byLegacy["polish-shadows"]?.exception).toContain("editorial art direction");
+  });
+});
+
+describe("per-role shape specs and spec-type tolerances (playbook v3.7)", () => {
+  const makeAudit = (
+    // biome-ignore lint/suspicious/noExplicitAny: unit tests mutate shape and type measurements
+    mutate: (a: Record<string, any>) => void,
+    vp: "desktop" | "phone" = "desktop",
+  ) => {
+    const a = JSON.parse(audit("strong-table", vp));
+    mutate(a);
+    return JSON.stringify(a);
+  };
+
+  test("deliberate per-role controlRadii + containerRadii passes shape-system and spec-radius", () => {
+    const roleAudit = makeAudit((a) => {
+      a.shape = {
+        ...a.shape,
+        surfaces: 14,
+        pills: 0,
+        radius: [
+          [10, 10],
+          [16, 4],
+        ],
+        topRadiusShare: 714,
+        roles: {
+          controls: [[10, 10]],
+          containers: [[16, 4]],
+          ctl: [10, 0],
+          box: [4, 0],
+        },
+        offCorner: 0,
+      };
+    });
+    const specs: CheckInput["specs"] = {
+      shape: {
+        style: "round",
+        controlRadii: [10],
+        containerRadii: [16],
+        from: "stripe/dashboard",
+        reason: "10px crisp controls nested inside 16px rounded cards",
+      },
+    };
+    const r = checkDesign({ audits: [roleAudit], specs, verbose: true });
+    const by = Object.fromEntries(r.findings.map((f) => [f.id, f]));
+    expect(by["shape-system"]?.status).toBe("pass");
+    expect(by["shape-system"]?.measured).toContain("middle controls + round containers");
+    expect(by["spec-radius"]?.status).toBe("pass");
+
+    // Off-spec controls (4px instead of 10px) fail spec-radius with clear per-role reporting.
+    const badControls = makeAudit((a) => {
+      a.shape = {
+        ...a.shape,
+        surfaces: 14,
+        pills: 0,
+        radius: [
+          [4, 10],
+          [16, 4],
+        ],
+        topRadiusShare: 714,
+        roles: {
+          controls: [[4, 10]],
+          containers: [[16, 4]],
+          ctl: [10, 0],
+          box: [4, 0],
+        },
+        offCorner: 0,
+      };
+    });
+    const bad = checkDesign({ audits: [badControls], specs, verbose: true });
+    const radFinding = bad.findings.find((f) => f.id === "spec-radius");
+    expect(radFinding?.status).toBe("fail");
+    expect(radFinding?.measured).toContain("controls off-spec 4px (spec 10px)");
+
+    // Without roles in the audit, checkDesign still derives combined unique radii for spec-radius fallback.
+    const noRoles = makeAudit((a) => {
+      a.shape = {
+        surfaces: 14,
+        pills: 0,
+        radius: [
+          [10, 10],
+          [16, 4],
+        ],
+        topRadiusShare: 714,
+      };
+    });
+    const fallback = checkDesign({ audits: [noRoles], specs, verbose: true });
+    expect(fallback.findings.find((f) => f.id === "spec-radius")?.status).toBe("pass");
+  });
+
+  test("per-role sharp+round mixing or missing from/reason still warns in shape-system", () => {
+    const mixedAudit = makeAudit((a) => {
+      a.shape = {
+        ...a.shape,
+        surfaces: 12,
+        pills: 0,
+        radius: [
+          [2, 6],
+          [16, 6],
+        ],
+        topRadiusShare: 500,
+        roles: {
+          controls: [[2, 6]],
+          containers: [[16, 6]],
+          ctl: [6, 0],
+          box: [6, 0],
+        },
+        offCorner: 0,
+      };
+    });
+    const r = checkDesign({
+      audits: [mixedAudit],
+      specs: {
+        shape: {
+          style: "round",
+          controlRadii: [2],
+          containerRadii: [16],
+          from: "custom/brand",
+          reason: "Attempting to mix sharp 2px controls with 16px cards",
+        },
+      },
+      verbose: true,
+    });
+    expect(r.findings.find((f) => f.id === "shape-system")?.status).toBe("warn");
+  });
+
+  test("spec-type accepts ±1px rounding tolerance and catches larger drift", () => {
+    const nearSpec = makeAudit((a) => {
+      a.textChars = 1000;
+      a.type = {
+        ...a.type,
+        bodyPx: 14.4,
+        sizes: [
+          [12.8, 200],
+          [14.4, 650],
+          [23.2, 150],
+        ],
+      };
+    });
+    const ok = checkDesign({
+      audits: [nearSpec],
+      specs: { typeSizes: [12, 14, 24] },
+      verbose: true,
+    });
+    expect(ok.findings.find((f) => f.id === "spec-type")?.status).toBe("pass");
+
+    const drifted = makeAudit((a) => {
+      a.textChars = 1000;
+      a.type = {
+        ...a.type,
+        bodyPx: 14,
+        sizes: [
+          [14, 700],
+          [18, 300],
+        ],
+      };
+    });
+    const bad = checkDesign({
+      audits: [drifted],
+      specs: { typeSizes: [12, 14, 24] },
+      verbose: true,
+    });
+    expect(bad.findings.find((f) => f.id === "spec-type")?.status).toBe("fail");
+  });
+
+  test("spec-type allows responsive root-rem scaling on phone viewports while catching off-spec sizes", () => {
+    // Desktop spec [12, 14, 20, 28]; phone root rem scaled by 0.875 (14px -> 12.25px).
+    const scaledPhone = makeAudit((a) => {
+      a.textChars = 1000;
+      a.type = {
+        ...a.type,
+        bodyPx: 12.3,
+        sizes: [
+          [10.5, 100],
+          [12.3, 650],
+          [17.5, 150],
+          [24.5, 100],
+        ],
+      };
+    }, "phone");
+    const passScaled = checkDesign({
+      audits: [scaledPhone],
+      mode: "platform",
+      specs: { typeSizes: [12, 14, 20, 28] },
+      verbose: true,
+    });
+    expect(passScaled.findings.find((f) => f.id === "spec-type")?.status).toBe("pass");
+
+    // Genuinely off-spec size on phone (22px matches neither spec nor 0.875× scaled spec) still fails.
+    const badPhone = makeAudit((a) => {
+      a.textChars = 1000;
+      a.type = {
+        ...a.type,
+        bodyPx: 12.3,
+        sizes: [
+          [12.3, 700],
+          [22, 300],
+        ],
+      };
+    }, "phone");
+    const failPhone = checkDesign({
+      audits: [badPhone],
+      mode: "platform",
+      specs: { typeSizes: [12, 14, 20, 28] },
+      verbose: true,
+    });
+    expect(failPhone.findings.find((f) => f.id === "spec-type")?.status).toBe("fail");
+    expect(failPhone.findings.find((f) => f.id === "spec-type")?.measured).toContain("22");
+
+    // Same scaled sizes on desktop (not phone) do NOT get rem-scaling tolerance.
+    const scaledDesktop = makeAudit((a) => {
+      a.textChars = 1000;
+      a.type = {
+        ...a.type,
+        bodyPx: 12.3,
+        sizes: [
+          [12.3, 650],
+          [17.5, 200],
+          [24.5, 150],
+        ],
+      };
+    }, "desktop");
+    const failDesktop = checkDesign({
+      audits: [scaledDesktop],
+      mode: "platform",
+      specs: { typeSizes: [12, 14, 20, 28] },
+      verbose: true,
+    });
+    expect(failDesktop.findings.find((f) => f.id === "spec-type")?.status).toBe("fail");
   });
 });

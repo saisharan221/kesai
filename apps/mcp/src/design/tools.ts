@@ -3,7 +3,14 @@
 // modules. Stateless: check_design only reads find_references records to resolve the references
 // the agent names, so it can compare the rendered page with their measured specs.
 
-import { MODES, PATTERN_GUIDES, PATTERNS, PLAYBOOK_VERSION } from "@cc/core/design-playbook";
+import {
+  AGGRESSIVENESS_LEVELS,
+  type Aggressiveness,
+  MODES,
+  PATTERN_GUIDES,
+  PATTERNS,
+  PLAYBOOK_VERSION,
+} from "@cc/core/design-playbook";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -17,16 +24,28 @@ import {
   type Specs,
 } from "./checks.ts";
 import { renderPlaybook, SECTIONS } from "./render.ts";
+import {
+  AUDIT_ID_RE,
+  type DesignSessionState,
+  type DesignStateProvider,
+  MAX_AUDITS_PER_UPLOAD,
+  MAX_EXCEPTIONS,
+  mergeSessionState,
+  SESSION_ID_RE,
+  safeErrorTag,
+} from "./state.ts";
 
 export const DESIGN_TOOL_NAMES = ["get_design_playbook", "check_design"] as const;
 export const DESIGN_PROMPT_NAMES = ["design_ui"] as const;
 export const DESIGN_RESOURCE_URIS = ["kesai://design/playbook", "kesai://design/audit.js"] as const;
 
 export const DEFAULT_AUDIT_URL = `https://mcp.kesai.dev${AUDIT_PATH}`;
+export const DEFAULT_RUNNER_URL = "https://mcp.kesai.dev/design/run.mjs";
+export const DEFAULT_UPLOAD_URL = "https://mcp.kesai.dev/design/audits";
 
 /** Connect-time instruction line for UI work (covers find_references too). */
 export const DESIGN_INSTRUCTIONS =
-  'Before building or changing UI (a screen, page or layout), call get_design_playbook with its pattern and follow it: find_references for real shipped screens (study the mechanisms; never copy their screenshots, logos or brand), specs from them with a reason per value, real components, every state, then check_design on the rendered page until it passes. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
+  'Before building or redesigning UI (a screen, page or layout), call get_design_playbook with its pattern and `aggressiveness` (`subtle` | `bold` [default] | `overhaul` — default to `bold` so redesigns make unmistakable structural de-slop upgrades, not timid CSS tweaks). Follow every step: audit Before on existing UIs, find_references for shipped screens, commit to bold specs + real components, render every state, and run check_design until both failures and non-excepted warnings are resolved. If the user names a style direction ("sharp, dense, technical", "soft, very rounded, calm"), pass it as `direction`.';
 
 /** Find the find_references records an agent named (`site/screen`, or a site slug). */
 export async function resolveReferences(
@@ -76,6 +95,11 @@ export async function resolveReferences(
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
 
 const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
+const aggressivenessSchema = z
+  .enum(AGGRESSIVENESS_LEVELS)
+  .describe(
+    "How aggressively to refactor/de-slop the UI: `subtle` (surgical polish keeping layout), `bold` (default — structural de-slop across hierarchy, scale, surfaces & components), `overhaul` (first-principles redesign replacing layout, tokens & components wholesale).",
+  );
 const modeSchema = z
   .enum(MODES)
   .describe(
@@ -127,6 +151,20 @@ const shapeSchema = z
       .optional()
       .describe(
         "The radii the style uses (px, pills aside), largest first, e.g. outer and nested.",
+      ),
+    controlRadii: z
+      .array(z.number().nonnegative().max(100))
+      .max(4)
+      .optional()
+      .describe(
+        "Optional per-role radii (px) for controls (buttons, inputs, tabs), e.g. [10] paired with containerRadii: [16].",
+      ),
+    containerRadii: z
+      .array(z.number().nonnegative().max(100))
+      .max(4)
+      .optional()
+      .describe(
+        "Optional per-role radii (px) for containers (cards, panels, dialogs), e.g. [16] paired with controlRadii: [10].",
       ),
     from: z
       .string()
@@ -224,11 +262,38 @@ function result(text: string, data: Record<string, unknown>): CallToolResult {
   };
 }
 
-export function registerDesignTools(
-  server: McpServer,
-  deps: { auditUrl?: string; sites?: SitesProvider; siteUrl?: string } = {},
-): void {
+export interface RegisterDesignDeps {
+  auditUrl?: string;
+  runnerUrl?: string;
+  uploadUrl?: string;
+  sites?: SitesProvider;
+  siteUrl?: string;
+  designState?: DesignStateProvider;
+  principalId?: string;
+}
+
+function extractSessionPatch(
+  input: CheckInput & { specs?: Specs & { fonts?: string[] } },
+): Partial<DesignSessionState> {
+  const patch: Partial<DesignSessionState> = {};
+  if (input.pattern !== undefined) patch.pattern = input.pattern;
+  if (input.mode !== undefined) patch.mode = input.mode;
+  if (input.aggressiveness !== undefined) patch.aggressiveness = input.aggressiveness;
+  if (input.dials !== undefined) patch.dials = input.dials;
+  if (input.specs !== undefined) patch.specs = input.specs;
+  if (input.primaryAction !== undefined) patch.primaryAction = input.primaryAction;
+  if (input.references !== undefined) patch.references = input.references;
+  if (input.states !== undefined) patch.states = input.states;
+  if (input.screens !== undefined) patch.screens = input.screens;
+  if (input.decisions !== undefined) patch.decisions = input.decisions;
+  if (input.exceptions !== undefined) patch.exceptions = input.exceptions;
+  return patch;
+}
+
+export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps = {}): void {
   const auditUrl = deps.auditUrl ?? DEFAULT_AUDIT_URL;
+  const runnerUrl = deps.runnerUrl ?? DEFAULT_RUNNER_URL;
+  const uploadUrl = deps.uploadUrl ?? DEFAULT_UPLOAD_URL;
   const siteUrl = deps.siteUrl ?? "https://kesai.dev";
 
   server.registerTool(
@@ -236,10 +301,11 @@ export function registerDesignTools(
     {
       title: "Get design playbook",
       description:
-        "Kesai's anti-slop UI workflow. Call before building or changing UI. Default returns the step workflow (brief → find_references → committed specs → real components → states → screenshots → check_design), style dials, the pattern's guidance and the tells to avoid. `section` returns more: tells (30-pattern catalogue), patterns, checks, audit (inline audit script), calibration, full.",
+        "Kesai's anti-slop UI workflow. Call before building or redesigning UI. Supports `aggressiveness` (`subtle` | `bold` [default] | `overhaul`) so you match how bold the structural refactor should be. Default returns the step workflow, aggressiveness rules, style dials, pattern guidance and tells to avoid. `section` returns more: tells, patterns, checks, audit, calibration, full.",
       inputSchema: {
         pattern: patternSchema.optional(),
         mode: modeSchema.optional(),
+        aggressiveness: aggressivenessSchema.default("bold"),
         section: z.enum(SECTIONS).default("start").describe("Which part to return."),
         direction: z
           .string()
@@ -255,8 +321,11 @@ export function registerDesignTools(
       const text = renderPlaybook({
         pattern: args.pattern,
         mode: args.mode,
+        aggressiveness: args.aggressiveness,
         section: args.section,
         auditUrl,
+        runnerUrl,
+        uploadUrl,
         direction: args.direction,
       });
       return {
@@ -266,9 +335,15 @@ export function registerDesignTools(
           section: args.section,
           pattern: args.pattern ?? null,
           mode: args.mode ?? (args.pattern ? PATTERN_GUIDES[args.pattern].refs.mode : null),
+          aggressiveness: args.aggressiveness,
           auditUrl,
+          runnerUrl,
+          uploadUrl,
           auditVersion: AUDIT_VERSION,
           direction: args.direction ?? null,
+          // Include full Markdown inside structuredContent too, since clients like Claude Code
+          // prefer structuredContent over content[0].text when both are returned.
+          playbook: text,
         },
       };
     },
@@ -279,7 +354,7 @@ export function registerDesignTools(
     {
       title: "Check rendered design",
       description:
-        "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Run the playbook's audit script in your browser on each viewport × theme and pass the returned JSON strings in `audits` (or `selfReport` without a browser), plus the page's console errors in `console`. Returns verdict fix | incomplete | pass, findings with measured values, fixes, references to look at and component swaps, plus what is still unverified. Input is capped at 64 JSON values in total: send what you have.",
+        "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Pass uploaded `auditIds` from `POST /design/audits` / `@kesai/audit --upload` (or raw `audits` JSON strings, or `selfReport` without a browser), plus `console` errors. Pass `sessionId` from an earlier round so pattern, dials, specs, references, states, decisions and exceptions carry forward automatically.",
       inputSchema: {
         review: z
           .enum(["design", "page"])
@@ -287,9 +362,23 @@ export function registerDesignTools(
           .describe(
             "`design` (default) while you design a screen: references, character, shape, composition and decisions are required for a pass. `page` to audit an existing page: only the measurements decide.",
           ),
+        sessionId: z
+          .string()
+          .regex(SESSION_ID_RE, "Expected a sessionId returned by check_design (`ds_<24hex>`).")
+          .optional()
+          .describe(
+            "Server-side design session ID returned by an earlier check_design call (`ds_...`). Carries forward pattern, dials, specs, references, states, screens, decisions and exceptions; any fields you pass now merge on top.",
+          ),
+        auditIds: z
+          .array(z.string().regex(AUDIT_ID_RE, "Expected an auditId (`aud_<24hex>`)."))
+          .max(MAX_AUDITS_PER_UPLOAD)
+          .optional()
+          .describe(
+            "Short IDs returned by POST /design/audits or `@kesai/audit --upload` (`aud_...`). Avoids re-typing large audit JSON payloads.",
+          ),
         audits: z
           .array(z.string().min(2).max(40_000))
-          .max(6)
+          .max(MAX_AUDITS_PER_UPLOAD)
           .optional()
           .describe(
             "Audit script results, unchanged, one per viewport × theme (desktop, tablet, phone; light/dark).",
@@ -297,6 +386,7 @@ export function registerDesignTools(
         selfReport: selfReportSchema.optional(),
         pattern: patternSchema.optional(),
         mode: modeSchema.optional(),
+        aggressiveness: aggressivenessSchema.optional(),
         dials: dialsSchema.optional(),
         specs: specsSchema.optional(),
         primaryAction: z
@@ -313,10 +403,12 @@ export function registerDesignTools(
             "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`).",
           ),
         states: z
-          .array(z.string().min(1).max(40))
+          .array(z.string().min(1).max(120))
           .max(8)
           .optional()
-          .describe("States you rendered and checked, e.g. empty, loading, error, long."),
+          .describe(
+            "States you rendered and checked, e.g. `empty`, `loading`, `error`, `long`, or `yearly: n/a - no yearly billing` for inapplicable pattern states.",
+          ),
         screens: z
           .array(z.string().min(1).max(200))
           .max(6)
@@ -329,7 +421,7 @@ export function registerDesignTools(
           .describe("Your 3 most visible decisions: 'decision → mechanism → what the user gets'."),
         exceptions: z
           .array(z.string().min(1).max(300))
-          .max(6)
+          .max(MAX_EXCEPTIONS)
           .optional()
           .describe("Deliberate keeps as `check-id: reason` (reason ≥3 words)."),
         console: z
@@ -348,26 +440,146 @@ export function registerDesignTools(
           .max(10)
           .optional()
           .describe(
-            "Console errors captured while rendering (page.on('console') of type error + page.on('pageerror')), as plain strings (`{ type, text }` also accepted). Up to 10; they count toward the 64-value input cap. Errors fail `console-errors`.",
+            "Console errors captured while rendering (page.on('console') of type error + page.on('pageerror')), as plain strings (`{ type, text }` also accepted). Up to 10; errors fail `console-errors`.",
           ),
         verbose: z.boolean().default(false).describe("Include passing checks."),
       },
-      annotations: { title: "Check rendered design", ...READ_ONLY, openWorldHint: false },
+      annotations: {
+        title: "Check rendered design",
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async (args) => {
-      const input = args as CheckInput & { specs?: Specs & { fonts?: string[] } };
+      const { sessionId: requestedSessionId, auditIds, ...restArgs } = args;
+      const input = restArgs as CheckInput & { specs?: Specs & { fonts?: string[] } };
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };
       }
+
+      const combinedAuditCount = (auditIds?.length ?? 0) + (input.audits?.length ?? 0);
+      if (combinedAuditCount > MAX_AUDITS_PER_UPLOAD) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Too many audits: combined auditIds (${auditIds?.length ?? 0}) and audits (${input.audits?.length ?? 0}) total ${combinedAuditCount}, exceeding the limit of ${MAX_AUDITS_PER_UPLOAD} per check_design call.`,
+            },
+          ],
+          isError: true,
+        };
+      }
+
+      const stateProvider = deps.designState;
+      const patch = extractSessionPatch(input);
+      const hasSessionPatch = Object.keys(patch).length > 0;
+      const extraMissing: string[] = [];
+
+      // 1. Resolve & persist server-side design session state (if configured).
+      let effectiveState: DesignSessionState = patch;
+      let activeSessionId: string | undefined;
+      let sessionExpiresAt: string | undefined;
+      let sessionReset = false;
+
+      if (stateProvider?.configured && (requestedSessionId || hasSessionPatch)) {
+        try {
+          const saved = await stateProvider.upsertSession(
+            requestedSessionId,
+            patch,
+            deps.principalId,
+          );
+          effectiveState = saved.state;
+          activeSessionId = saved.sessionId;
+          sessionExpiresAt = saved.expiresAt;
+          sessionReset = Boolean(saved.sessionReset);
+          if (sessionReset && requestedSessionId) {
+            extraMissing.push(
+              `sessionId \`${requestedSessionId}\` was not found or expired; started fresh session \`${saved.sessionId}\` (resend pattern/specs/references/decisions).`,
+            );
+          }
+        } catch (err) {
+          console.error("[mcp] design session persistence failed", safeErrorTag(err));
+          if (requestedSessionId) {
+            extraMissing.push(
+              `Could not load sessionId \`${requestedSessionId}\`; pass pattern/specs/references inline.`,
+            );
+          }
+        }
+      } else if (requestedSessionId && !stateProvider?.configured) {
+        extraMissing.push(
+          `sessionId \`${requestedSessionId}\` requires server storage; pass pattern/specs/references inline on this instance.`,
+        );
+      }
+
+      // 2. Resolve uploaded auditIds (if provided) and combine with any inline audits.
+      const resolvedAudits: string[] = [];
+      if (auditIds?.length) {
+        if (!stateProvider?.configured) {
+          extraMissing.push(
+            "`auditIds` requires server storage; pass inline `audits` JSON strings on this instance.",
+          );
+        } else {
+          try {
+            const loaded = await stateProvider.getAudits(auditIds, deps.principalId);
+            for (const id of auditIds) {
+              const raw = loaded.audits.get(id);
+              if (raw) resolvedAudits.push(raw);
+            }
+            if (loaded.missing.length) {
+              extraMissing.push(
+                `auditIds not found or expired: ${loaded.missing.join(", ")} (re-upload via POST /design/audits or pass inline audits).`,
+              );
+            }
+          } catch (err) {
+            console.error("[mcp] design audit fetch failed", safeErrorTag(err));
+            extraMissing.push(
+              "Could not load uploaded `auditIds`; retry or pass inline `audits` JSON strings.",
+            );
+          }
+        }
+      }
+
+      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
+
+      const mergedInput: CheckInput = {
+        ...mergeSessionState(null, effectiveState),
+        audits: combinedAudits.length ? combinedAudits : input.audits,
+        selfReport: input.selfReport,
+        console: input.console,
+        verbose: input.verbose,
+      };
+
       let refs: Awaited<ReturnType<typeof resolveReferences>> = { resolved: [], unknown: [] };
       try {
-        refs = await resolveReferences(deps.sites, input.references ?? [], siteUrl);
+        refs = await resolveReferences(deps.sites, mergedInput.references ?? [], siteUrl);
       } catch {
         // References are optional context: a database hiccup must not block the check.
       }
-      const out = checkDesign({ ...input, resolvedRefs: refs.resolved, unknownRefs: refs.unknown });
-      return result(renderCheckResult(out), out as unknown as Record<string, unknown>);
+      const out = checkDesign({
+        ...mergedInput,
+        resolvedRefs: refs.resolved,
+        unknownRefs: refs.unknown,
+      });
+
+      if (extraMissing.length) {
+        out.missing = [...extraMissing, ...out.missing];
+        if (out.verdict === "pass") out.verdict = "incomplete";
+      }
+
+      const payload: Record<string, unknown> = {
+        ...(out as unknown as Record<string, unknown>),
+        ...(activeSessionId ? { sessionId: activeSessionId } : {}),
+        ...(sessionExpiresAt ? { sessionExpiresAt } : {}),
+        ...(sessionReset ? { sessionReset: true } : {}),
+      };
+      const baseText = renderCheckResult(out);
+      const text = activeSessionId
+        ? `${baseText}\n\nSession: \`${activeSessionId}\` (pass \`sessionId\` next round so pattern, specs, references, states, decisions & exceptions carry forward; expires ${sessionExpiresAt}).`
+        : baseText;
+      return result(text, payload);
     },
   );
 
@@ -428,6 +640,11 @@ export function registerDesignTools(
           .max(120)
           .optional()
           .describe("Style direction, e.g. `soft, very rounded, calm`. Optional."),
+        aggressiveness: z
+          .string()
+          .max(20)
+          .optional()
+          .describe("Refactor level: `subtle`, `bold` (default), or `overhaul`."),
       },
     },
     (args) => {
@@ -436,20 +653,27 @@ export function registerDesignTools(
         : undefined;
       const mode = args.mode === "website" || args.mode === "platform" ? args.mode : undefined;
       const direction = args.direction?.trim() || undefined;
+      const explicitAgg = (AGGRESSIVENESS_LEVELS as readonly string[]).includes(
+        args.aggressiveness ?? "",
+      )
+        ? (args.aggressiveness as Aggressiveness)
+        : undefined;
+      const aggressiveness: Aggressiveness = explicitAgg ?? "bold";
       const call = JSON.stringify({
         ...(pattern ? { pattern } : {}),
         ...(mode ? { mode } : {}),
         ...(direction ? { direction } : {}),
+        ...(explicitAgg ? { aggressiveness: explicitAgg } : {}),
       });
       const text = [
-        `Build this UI so it doesn't look generated: ${args.brief}`,
+        `Build or redesign this UI so it doesn't look generated (aggressiveness: \`${aggressiveness}\`): ${args.brief}`,
         "",
-        `1. Call \`get_design_playbook(${call === "{}" ? "" : call})\`${pattern ? "" : " with the closest pattern"} and follow its steps in order.`,
-        "2. Write the brief (who, the one job, frequency, mode, what only this product does) and set the dials with a reason each.",
+        `1. Call \`get_design_playbook(${call === "{}" ? "" : call})\`${pattern ? "" : " with the closest pattern"} and follow its steps and aggressiveness rules in order.`,
+        "2. Write the brief (who, the one job, frequency, mode, what only this product does) and set the dials with a reason each. On an existing UI, audit the BEFORE state first so you have a concrete slop hit-list.",
         "3. Call `find_references` (`get_site` / `find_components_like` only if it returns none), pick 2–3 different references, and start your specs from their measured specs, with a reason per value.",
-        "4. Build with the project's components plus matched ones from `find_components_like` / `compare_components`; composition before polish; render every state.",
-        "5. Screenshot desktop, tablet and phone (light/dark if shipped), run the audit script on each, and call `check_design` with the references as `site/screen` until the verdict is pass.",
-        "6. Report the references used, your 3 most visible decisions with their mechanism, the check result, and what you couldn't verify.",
+        "4. Build structurally (composition, hierarchy, scale contrast, surface & shape discipline before polish) and replace weak blocks with real catalog components via `find_components_like` / `compare_components` / `get_component_source`; render every state.",
+        `5. Screenshot desktop, tablet and phone (light/dark if shipped), run the audit script on each, and call \`check_design\` with \`aggressiveness: "${aggressiveness}"\` and your references as \`site/screen\` until both failures and non-excepted warnings are resolved.`,
+        "6. Report the references used, your 3 most visible structural decisions with their mechanism, the check result, and what you couldn't verify. If you hit any Kesai bottleneck or weak guidance, call `send_feedback`.",
       ].join("\n");
       return {
         description: "Kesai design workflow",

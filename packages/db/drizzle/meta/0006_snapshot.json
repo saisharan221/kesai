@@ -1,5 +1,5 @@
 {
-  "id": "a028d2f1-bc9a-4cfb-9e16-caa18cc92d70",
+  "id": "6d8480f2-7138-4dd7-a230-ef517bd19f33",
   "prevId": "effaf76c-d9d4-4a1b-bb2c-5b2e5768422f",
   "version": "7",
   "dialect": "postgresql",
@@ -140,9 +140,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -150,24 +150,24 @@
       "uniqueConstraints": {
         "agent_registrations_assertion_hash_unique": {
           "name": "agent_registrations_assertion_hash_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "assertion_hash"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "agent_registrations_claim_token_hash_unique": {
           "name": "agent_registrations_claim_token_hash_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "claim_token_hash"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "agent_registrations_claim_attempt_token_hash_unique": {
           "name": "agent_registrations_claim_attempt_token_hash_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "claim_attempt_token_hash"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -249,9 +249,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "agent_tokens_expires_idx": {
           "name": "agent_tokens_expires_idx",
@@ -264,35 +264,35 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "agent_tokens_registration_id_agent_registrations_id_fk": {
           "name": "agent_tokens_registration_id_agent_registrations_id_fk",
           "tableFrom": "agent_tokens",
+          "tableTo": "agent_registrations",
+          "schemaTo": "app",
           "columnsFrom": [
             "registration_id"
           ],
-          "tableTo": "agent_registrations",
-          "schemaTo": "app",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "agent_tokens_token_hash_unique": {
           "name": "agent_tokens_token_hash_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "token_hash"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -444,9 +444,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "items_type_idx": {
           "name": "items_type_idx",
@@ -459,25 +459,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "items_library_slug_libraries_slug_fk": {
           "name": "items_library_slug_libraries_slug_fk",
           "tableFrom": "items",
+          "tableTo": "libraries",
+          "schemaTo": "app",
           "columnsFrom": [
             "library_slug"
           ],
-          "tableTo": "libraries",
-          "schemaTo": "app",
           "columnsTo": [
             "slug"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -655,9 +655,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "libraries_adapter_idx": {
           "name": "libraries_adapter_idx",
@@ -670,9 +670,140 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "app.mcp_feedback": {
+      "name": "mcp_feedback",
+      "schema": "app",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "feedback_type": {
+          "name": "feedback_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "summary": {
+          "name": "summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "details": {
+          "name": "details",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tool_name": {
+          "name": "tool_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "friction_points": {
+          "name": "friction_points",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'"
+        },
+        "suggested_improvement": {
+          "name": "suggested_improvement",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "task_completed": {
+          "name": "task_completed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sentiment": {
+          "name": "sentiment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "principal_id": {
+          "name": "principal_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_id": {
+          "name": "client_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "mcp_feedback_type_created_idx": {
+          "name": "mcp_feedback_type_created_idx",
+          "columns": [
+            {
+              "expression": "feedback_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "mcp_feedback_created_idx": {
+          "name": "mcp_feedback_created_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -857,9 +988,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "previews_library_idx": {
           "name": "previews_library_idx",
@@ -872,25 +1003,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "previews_library_slug_libraries_slug_fk": {
           "name": "previews_library_slug_libraries_slug_fk",
           "tableFrom": "previews",
+          "tableTo": "libraries",
+          "schemaTo": "app",
           "columnsFrom": [
             "library_slug"
           ],
-          "tableTo": "libraries",
-          "schemaTo": "app",
           "columnsTo": [
             "slug"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -935,30 +1066,30 @@
         "shortlist_items_shortlist_id_shortlists_id_fk": {
           "name": "shortlist_items_shortlist_id_shortlists_id_fk",
           "tableFrom": "shortlist_items",
+          "tableTo": "shortlists",
+          "schemaTo": "app",
           "columnsFrom": [
             "shortlist_id"
           ],
-          "tableTo": "shortlists",
-          "schemaTo": "app",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "shortlist_items_preview_id_previews_id_fk": {
           "name": "shortlist_items_preview_id_previews_id_fk",
           "tableFrom": "shortlist_items",
+          "tableTo": "previews",
+          "schemaTo": "app",
           "columnsFrom": [
             "preview_id"
           ],
-          "tableTo": "previews",
-          "schemaTo": "app",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1038,9 +1169,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1048,10 +1179,10 @@
       "uniqueConstraints": {
         "shortlists_slug_unique": {
           "name": "shortlists_slug_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "slug"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -1231,43 +1362,6 @@
           "notNull": true,
           "default": "'draft'"
         },
-        "source": {
-          "name": "source",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "states": {
-          "name": "states",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
-        },
-        "a11y": {
-          "name": "a11y",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "no_match": {
-          "name": "no_match",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "review": {
-          "name": "review",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "gate": {
-          "name": "gate",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp with time zone",
@@ -1294,9 +1388,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "site_parts_type_status_idx": {
           "name": "site_parts_type_status_idx",
@@ -1315,39 +1409,39 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "site_parts_screen_id_site_screens_id_fk": {
           "name": "site_parts_screen_id_site_screens_id_fk",
           "tableFrom": "site_parts",
+          "tableTo": "site_screens",
+          "schemaTo": "app",
           "columnsFrom": [
             "screen_id"
           ],
-          "tableTo": "site_screens",
-          "schemaTo": "app",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "site_parts_site_slug_sites_slug_fk": {
           "name": "site_parts_site_slug_sites_slug_fk",
           "tableFrom": "site_parts",
+          "tableTo": "sites",
+          "schemaTo": "app",
           "columnsFrom": [
             "site_slug"
           ],
-          "tableTo": "sites",
-          "schemaTo": "app",
           "columnsTo": [
             "slug"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1528,25 +1622,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "site_screens_site_slug_sites_slug_fk": {
           "name": "site_screens_site_slug_sites_slug_fk",
           "tableFrom": "site_screens",
+          "tableTo": "sites",
+          "schemaTo": "app",
           "columnsFrom": [
             "site_slug"
           ],
-          "tableTo": "sites",
-          "schemaTo": "app",
           "columnsTo": [
             "slug"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1602,36 +1696,6 @@
           "notNull": true,
           "default": "'public'"
         },
-        "licence": {
-          "name": "licence",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "repo": {
-          "name": "repo",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version": {
-          "name": "version",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "seed": {
-          "name": "seed",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "gate": {
-          "name": "gate",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
         "built_with": {
           "name": "built_with",
           "type": "jsonb",
@@ -1685,9 +1749,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1702,10 +1766,10 @@
   "schemas": {
     "app": "app"
   },
-  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
+  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

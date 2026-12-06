@@ -53,6 +53,8 @@ export interface Picked {
   record: ReferenceRecord;
   /** Every requested filter holds (otherwise it was added to fill the list; see `note`). */
   exact: boolean;
+  /** Set when a cross-pattern dark screen is appended for surface/contrast specs. */
+  companionRole?: "dark-surface";
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -117,21 +119,26 @@ function sameness(look: Look, picked: readonly Look[]): number {
   return score;
 }
 
+function supportsDark(record: ReferenceRecord): boolean {
+  return record.screen.themes.includes("dark") || Boolean(record.screen.imageDark);
+}
+
 function matchesFilters(record: ReferenceRecord, q: ReferenceQuery): boolean {
   if (q.mode && record.screen.mode !== q.mode) return false;
   if (q.density && record.screen.density !== q.density) return false;
   if (q.theme === "light" && !record.screen.themes.includes("light")) return false;
-  if (q.theme === "dark" && !record.screen.themes.includes("dark") && !record.screen.imageDark) {
-    return false;
-  }
+  if (q.theme === "dark" && !supportsDark(record)) return false;
   return true;
 }
 
 /**
  * Pick up to `limit` references for a pattern: the requested filters first (exact), then the
  * nearest relaxed ones to fill the list. Each pick maximises relevance minus sameness to the
- * picks before it, so results spread across products and looks. Deterministic: `records` come in
- * curated order (site position, then screen position), which breaks ties.
+ * picks before it, so results spread across products and looks. When `theme: "dark"` finds no
+ * dark-capable screens for the requested pattern, appends up to 2 diverse dark-mode companion
+ * screens (preferring the same `mode`) so callers get both structure and dark surface/contrast
+ * references. Deterministic: `records` come in curated order (site position, then screen
+ * position), which breaks ties.
  */
 export function pickReferences(records: readonly ReferenceRecord[], q: ReferenceQuery): Picked[] {
   const pool = records
@@ -160,7 +167,59 @@ export function pickReferences(records: readonly ReferenceRecord[], q: Reference
     if (!best) break;
     picked.push(best.c);
   }
-  return picked.map((p) => ({ record: p.record, exact: p.exact }));
+
+  const results: Picked[] = picked.map((p) => ({ record: p.record, exact: p.exact }));
+
+  if (q.theme === "dark" && results.length > 0 && !results.some((p) => supportsDark(p.record))) {
+    const pickedIds = new Set(results.map((p) => p.record.screen.id));
+    const darkPool = records
+      .map((record, order) => ({ record, order, look: lookOf(record) }))
+      .filter((c) => !pickedIds.has(c.record.screen.id) && supportsDark(c.record));
+
+    if (darkPool.length > 0) {
+      let slots = 0;
+      if (results.length < q.limit) {
+        slots = Math.min(2, q.limit - results.length);
+      } else if (results.length >= 2) {
+        let replaceIdx = -1;
+        for (let i = results.length - 1; i >= 0; i--) {
+          if (!results[i]?.exact) {
+            replaceIdx = i;
+            break;
+          }
+        }
+        if (replaceIdx !== -1) {
+          results.splice(replaceIdx, 1);
+          slots = 1;
+        }
+      }
+
+      const companions: (typeof darkPool)[number][] = [];
+      const looks = results.map((p) => lookOf(p.record));
+      while (companions.length < slots) {
+        const left = darkPool.filter((c) => !companions.includes(c));
+        if (!left.length) break;
+        const best = left
+          .map((c) => ({
+            c,
+            score:
+              (q.mode && c.record.screen.mode === q.mode ? 10 : 0) +
+              (q.density && c.record.screen.density === q.density ? 1 : 0) -
+              sameness(c.look, looks),
+          }))
+          .sort((a, b) => b.score - a.score || a.c.order - b.c.order)[0];
+        if (!best) break;
+        companions.push(best.c);
+        looks.push(best.c.look);
+      }
+
+      for (const c of companions) {
+        results.push({ record: c.record, exact: false, companionRole: "dark-surface" });
+      }
+    }
+  }
+
+  return results;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -185,7 +244,7 @@ function specsView(specs: ScreenSpecs | null, density: ScreenDensity | null) {
 }
 
 async function referenceView(
-  { record, exact }: Picked,
+  { record, exact, companionRole }: Picked,
   q: ReferenceQuery,
   catalog: CatalogProvider,
   site: SiteConfig,
@@ -228,15 +287,18 @@ async function referenceView(
   const builtWith = owner.builtWith.map(
     (b) => `${b.name} (${b.tag === "own" ? "own design" : b.tag})`,
   );
+  const primaryPattern =
+    companionRole && !screen.patterns.includes(q.pattern)
+      ? (screen.patterns[0] ?? q.pattern)
+      : q.pattern;
+  const alsoShows = screen.patterns.filter((p) => p !== primaryPattern);
   return {
     site: owner.slug,
     siteName: owner.name,
     screen: screen.slug,
     title: screen.title,
-    pattern: q.pattern,
-    ...(screen.patterns.length > 1
-      ? { alsoShows: screen.patterns.filter((p) => p !== q.pattern) }
-      : {}),
+    pattern: primaryPattern,
+    ...(alsoShows.length ? { alsoShows } : {}),
     mode: screen.mode,
     theme,
     imageUrl: asset(dark ? screen.imageDark : screen.imageLight),
@@ -249,6 +311,7 @@ async function referenceView(
     ...(builtWith.length ? { builtWith } : {}),
     kesaiUrl: `${site.siteUrl.replace(/\/+$/, "")}/sites/${encodeURIComponent(owner.slug)}`,
     ...(exact ? {} : { relaxed: true }),
+    ...(companionRole ? { companionRole } : {}),
   };
 }
 
@@ -266,10 +329,21 @@ function noteFor(
     q.theme && q.theme !== "any" ? `theme=${q.theme}` : null,
   ].filter(Boolean);
   const exact = picked.filter((p) => p.exact).length;
+  const darkCompanions = picked.filter((p) => p.companionRole === "dark-surface");
+  const label = patternLabel(q.pattern).toLowerCase();
   const notes: string[] = [];
   if (!available) {
     notes.push(
-      `No approved ${patternLabel(q.pattern).toLowerCase()} references yet.${covered.length ? ` Patterns with references: ${covered.join(", ")}.` : ""}`,
+      `No approved ${label} references yet.${covered.length ? ` Patterns with references: ${covered.join(", ")}.` : ""}`,
+    );
+  } else if (darkCompanions.length > 0) {
+    const allCompanionsMatchMode =
+      Boolean(q.mode) && darkCompanions.every((p) => p.record.screen.mode === q.mode);
+    const companionScope = allCompanionsMatchMode
+      ? `dark-mode ${q.mode} screens`
+      : "dark-mode screens";
+    notes.push(
+      `No dark-mode ${label} screens are catalogued yet; showing ${label} structure references plus ${companionScope} for dark surface/contrast specs (marked relaxed).`,
     );
   } else if (filters.length && exact < picked.length) {
     notes.push(
@@ -307,7 +381,7 @@ function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note:
   for (const [i, r] of references.entries()) {
     lines.push(
       "",
-      `${i + 1}. **${r.siteName}: ${r.title}** · ${[r.mode, r.specs.density, r.theme].filter(Boolean).join(" · ")}${r.relaxed ? " · relaxed" : ""}`,
+      `${i + 1}. **${r.siteName}: ${r.title}** · ${[r.mode, r.specs.density, r.theme].filter(Boolean).join(" · ")}${r.relaxed ? " · relaxed" : ""}${r.companionRole === "dark-surface" ? " · dark-surface companion" : ""}`,
       `   Image: ${r.imageUrl}`,
       ...r.whyItWorks.map((w) => `   - ${w}`),
     );

@@ -235,6 +235,77 @@ export const agentTokens = appSchema.table(
   ],
 );
 
+/**
+ * Feedback & bottleneck reports submitted directly by AI coding agents via the MCP `send_feedback` tool.
+ * `kesai_mcp_ro` has INSERT-only access; `kesai_web_rw` has SELECT/INSERT.
+ */
+export const mcpFeedback = appSchema.table(
+  "mcp_feedback",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    feedbackType: text("feedback_type").notNull(),
+    summary: text("summary").notNull(),
+    details: text("details"),
+    toolName: text("tool_name"),
+    frictionPoints: text("friction_points").array().notNull().default([]),
+    suggestedImprovement: text("suggested_improvement"),
+    taskCompleted: boolean("task_completed"),
+    sentiment: text("sentiment"),
+    principalId: text("principal_id"),
+    clientId: text("client_id"),
+    userAgent: text("user_agent"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("mcp_feedback_type_created_idx").on(t.feedbackType, t.createdAt),
+    index("mcp_feedback_created_idx").on(t.createdAt),
+  ],
+);
+
+/**
+ * Ephemeral DOM audit snapshots uploaded via `upload_design_audit` / `POST /design/audits`
+ * and referenced by ID (`aud_<24hex>`) in `check_design`. TTL-scoped via `expires_at`.
+ */
+export const mcpDesignAudits = appSchema.table(
+  "mcp_design_audits",
+  {
+    /** Opaque audit handle (`aud_<24hex>`). */
+    id: text("id").primaryKey(),
+    principalId: text("principal_id"),
+    payload: text("payload").notNull(),
+    viewport: text("viewport"),
+    theme: text("theme"),
+    url: text("url"),
+    createdAt: createdAt(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index("mcp_design_audits_expires_idx").on(t.expiresAt),
+    index("mcp_design_audits_principal_idx").on(t.principalId, t.createdAt),
+  ],
+);
+
+/**
+ * Ephemeral design-check session state (`ds_<24hex>`) persisted across `check_design` rounds
+ * so agents do not re-send static pattern, dials, specs, references, and exceptions each turn.
+ */
+export const mcpDesignSessions = appSchema.table(
+  "mcp_design_sessions",
+  {
+    /** Opaque session handle (`ds_<24hex>`). */
+    id: text("id").primaryKey(),
+    principalId: text("principal_id"),
+    state: jsonb("state").$type<Record<string, unknown>>().notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index("mcp_design_sessions_expires_idx").on(t.expiresAt),
+    index("mcp_design_sessions_principal_idx").on(t.principalId, t.updatedAt),
+  ],
+);
+
 export type Library = typeof libraries.$inferSelect;
 export type NewLibrary = typeof libraries.$inferInsert;
 export type Item = typeof items.$inferSelect;
@@ -253,5 +324,11 @@ export type AgentRegistration = typeof agentRegistrations.$inferSelect;
 export type NewAgentRegistration = typeof agentRegistrations.$inferInsert;
 export type AgentToken = typeof agentTokens.$inferSelect;
 export type NewAgentToken = typeof agentTokens.$inferInsert;
+export type McpFeedback = typeof mcpFeedback.$inferSelect;
+export type NewMcpFeedback = typeof mcpFeedback.$inferInsert;
+export type McpDesignAudit = typeof mcpDesignAudits.$inferSelect;
+export type NewMcpDesignAudit = typeof mcpDesignAudits.$inferInsert;
+export type McpDesignSession = typeof mcpDesignSessions.$inferSelect;
+export type NewMcpDesignSession = typeof mcpDesignSessions.$inferInsert;
 
 export * from "./sites-schema.ts";

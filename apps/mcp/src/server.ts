@@ -19,6 +19,7 @@ import {
   searchTokens,
   typeSlug,
 } from "./data.ts";
+import type { DesignStateProvider } from "./design/state.ts";
 import {
   DESIGN_INSTRUCTIONS,
   DESIGN_PROMPT_NAMES,
@@ -27,6 +28,13 @@ import {
   registerDesignTools,
 } from "./design/tools.ts";
 import type { SiteConfig } from "./env.ts";
+import {
+  FEEDBACK_TOOL_NAMES,
+  type FeedbackEntry,
+  type FeedbackProvider,
+  type FeedbackResult,
+  registerFeedbackTools,
+} from "./feedback.ts";
 import { REFERENCE_RESOURCE_URIS, REFERENCE_TOOL_NAMES, registerReferences } from "./references.ts";
 import { emptySites, registerSiteTools, SITE_TOOL_NAMES, type SitesProvider } from "./sites.ts";
 import {
@@ -50,6 +58,7 @@ export const TOOL_NAMES = [
   ...TEARDOWN_TOOL_NAMES,
   ...REFERENCE_TOOL_NAMES,
   ...DESIGN_TOOL_NAMES,
+  ...FEEDBACK_TOOL_NAMES,
 ] as const;
 
 export const RESOURCE_URIS = [
@@ -71,15 +80,30 @@ export interface ServerDeps {
   catalog: CatalogProvider;
   /** Site teardowns (`get_site`, `find_components_like`); empty when not given. */
   sites?: SitesProvider;
+  /** Feedback sink (`send_feedback`); no-op when not given. */
+  feedback?: FeedbackProvider;
+  /** Ephemeral design state store (`auditIds` + `sessionId`); optional. */
+  designState?: DesignStateProvider;
+  /** Authenticated principal context for feedback/design-state attribution (never raw tokens). */
+  principalId?: string;
+  clientId?: string;
+  userAgent?: string;
+  /** Optional analytics hook fired whenever an agent calls `send_feedback`. */
+  onFeedback?: (entry: FeedbackEntry, result: FeedbackResult) => void | Promise<void>;
   site: SiteConfig;
   /** Public URL of the design audit script (defaults to mcp.kesai.dev). */
   auditUrl?: string;
+  /** Public URL of the hosted CLI audit runner (`GET /design/run.mjs`). */
+  runnerUrl?: string;
+  /** Public URL of the audit upload endpoint (`POST /design/audits`). */
+  uploadUrl?: string;
   /** Override `fetch` for source bundles (tests). */
   fetch?: SourceFetchOptions["fetch"];
 }
 
 const INSTRUCTIONS = `Kesai (kesai.dev) indexes open-source UI component libraries and measures every live preview (gzip size, primitives like Radix/React Aria, engines, packages, files added, licence).
-Typical flow: compare_components for a component type → pick by constraints → get_component_source for the chosen id. Use search_components for free-text lookups, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. To build something like a real product's UI, use get_site / find_components_like. Always cite the kesaiUrl and keep the credit header when reusing source.`;
+Typical flow: compare_components for a component type → pick by constraints → get_component_source for the chosen id. Use search_components for free-text lookups, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. To build something like a real product's UI, use get_site / find_components_like. Always cite the kesaiUrl and keep the credit header when reusing source.
+If you hit a bottleneck, missing component/reference, unclear rule, or weak UI refactoring output, call send_feedback so the Kesai team can fix it.`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
 
@@ -296,7 +320,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       instructions: `${INSTRUCTIONS}\n${TEARDOWN_INSTRUCTIONS}\n${DESIGN_INSTRUCTIONS}`,
       // Workers forbid `eval`/`new Function`, so never fall back to AJV code generation.
       jsonSchemaValidator: new CfWorkerJsonSchemaValidator(),
-      maxToolInputElements: 64,
+      maxToolInputElements: 256,
     },
   );
 
@@ -771,8 +795,21 @@ export function createMcpServer(deps: ServerDeps): McpServer {
   // Design workflow: get_design_playbook, check_design, design_ui (design/tools.ts) -----------
   registerDesignTools(server, {
     auditUrl: deps.auditUrl,
+    runnerUrl: deps.runnerUrl,
+    uploadUrl: deps.uploadUrl,
     sites: deps.sites ?? emptySites,
     siteUrl: site.siteUrl,
+    designState: deps.designState,
+    principalId: deps.principalId,
+  });
+
+  // Agent feedback & bottleneck reporting (feedback.ts) ---------------------------------------
+  registerFeedbackTools(server, {
+    feedback: deps.feedback,
+    principalId: deps.principalId,
+    clientId: deps.clientId,
+    userAgent: deps.userAgent,
+    onFeedback: deps.onFeedback,
   });
   registerTeardownTools(server, {
     sites: deps.sites ?? emptySites,

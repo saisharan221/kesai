@@ -3,10 +3,12 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PLAYBOOK_VERSION } from "@cc/core/design-playbook";
-import { createApp } from "../app.ts";
+import { createApp, DESIGN_AUDITS_PATH } from "../app.ts";
 import { createMemorySites, type MemorySitesData } from "../sites.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "../testing.ts";
 import { AUDIT_PATH, AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
+import { RUNNER_PATH } from "./runner-script.ts";
+import { createMemoryDesignState } from "./state.ts";
 
 const ACCEPT = "application/json, text/event-stream";
 const fixture = (name: string) =>
@@ -123,8 +125,19 @@ describe("design tools on MCP", () => {
       version: PLAYBOOK_VERSION,
       pattern: "dashboard",
       mode: "platform",
+      aggressiveness: "bold",
       auditVersion: AUDIT_VERSION,
     });
+    // Clients like Claude Code prefer structuredContent over content[0].text; playbook must be in both.
+    expect(r.structuredContent.playbook).toBe(text);
+    expect(r.structuredContent.playbook).toContain("## Workflow");
+    const overhaul = await call("get_design_playbook", {
+      pattern: "dashboard",
+      aggressiveness: "overhaul",
+    });
+    expect(overhaul.structuredContent.aggressiveness).toBe("overhaul");
+    expect(overhaul.content[0]?.text).toContain("## Refactor aggressiveness: Overhaul");
+    expect(overhaul.structuredContent.playbook).toContain("## Refactor aggressiveness: Overhaul");
     const audit = await call("get_design_playbook", { section: "audit" });
     expect(audit.content[0]?.text).toContain(AUDIT_SCRIPT.slice(0, 40));
   });
@@ -232,6 +245,370 @@ describe("design tools on MCP", () => {
     expect(res.headers.get("content-type")).toContain("javascript");
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
     expect(await res.text()).toBe(AUDIT_SCRIPT);
+  });
+
+  test("GET /design/run.mjs serves the hosted CLI runner cross-origin", async () => {
+    const { app } = setup();
+    const res = await app.request(`https://mcp.kesai.dev${RUNNER_PATH}`, {}, TEST_ENV);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("javascript");
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    const body = await res.text();
+    expect(body).toContain("https://mcp.kesai.dev");
+    expect(body).toContain("/design/audits");
+  });
+
+  test("POST /design/audits uploads audits and check_design reuses auditIds + sessionId across rounds", async () => {
+    const designState = createMemoryDesignState();
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites(SITES),
+      designState: () => designState,
+      fetch: fakeFetch().fetch,
+    });
+    let id = 1;
+    // biome-ignore lint/suspicious/noExplicitAny: JSON-RPC payloads are untyped in tests.
+    const call = async (name: string, args: Record<string, unknown>): Promise<any> => {
+      const res = await app.request(
+        "https://mcp.kesai.dev/mcp",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: ACCEPT },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: id++,
+            method: "tools/call",
+            params: { name, arguments: args },
+          }),
+        },
+        TEST_ENV,
+      );
+      expect(res.status).toBe(200);
+      const body = (await res.json()) as { result: unknown };
+      return body.result;
+    };
+
+    // 1. Upload audits via POST /design/audits
+    const uploadRes = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ audits: [fixture("strong-table.desktop")] }),
+      },
+      TEST_ENV,
+    );
+    expect(uploadRes.status).toBe(201);
+    const uploaded = (await uploadRes.json()) as {
+      auditIds: string[];
+      audits: { id: string; viewport: string | null }[];
+      expiresAt: string;
+    };
+    expect(uploaded.auditIds).toHaveLength(1);
+    expect(uploaded.auditIds[0]).toMatch(/^aud_[0-9a-f]{24}$/);
+
+    // 2. Round 1: pass auditIds + full brief/specs; server mints and returns a sessionId
+    const round1 = await call("check_design", {
+      auditIds: uploaded.auditIds,
+      pattern: "table",
+      mode: "platform",
+      dials: { density: "dense", expression: "quiet", theme: "light", shape: "soft" },
+      specs: {
+        character: { decision: "Sticky summary footer anchors totals without floating cards." },
+        shape: {
+          style: "middle",
+          controlRadii: [6],
+          containerRadii: [8],
+          from: "grafana/dashboard",
+          reason: "Slightly tighter control radius inside calm container panels.",
+        },
+        composition: [
+          { decision: "Filter bar sits inline above table columns", from: "grafana/dashboard" },
+          { decision: "Row actions appear on hover at row end", from: "grafana/dashboard" },
+        ],
+        typeSizes: [13, 14, 20],
+        fontFamilies: ["Inter Tight"],
+      },
+      references: ["grafana/dashboard"],
+      states: ["empty", "no-results", "loading", "error", "long", "selected"],
+      decisions: [
+        "Inline filter bar → removes toolbar stack → more rows above fold",
+        "Tabular numerals → aligns amounts vertically → faster scan",
+        "Quiet chrome → drops card boxes → higher data ink ratio",
+      ],
+    });
+    expect(round1.isError).toBeFalsy();
+    const sessionId = round1.structuredContent.sessionId as string;
+    expect(sessionId).toMatch(/^ds_[0-9a-f]{24}$/);
+    expect(round1.content[0].text).toContain(sessionId);
+
+    // 3. Round 2: pass ONLY { sessionId, auditIds } — pattern, specs, references, states & decisions carry forward!
+    const round2 = await call("check_design", {
+      sessionId,
+      auditIds: uploaded.auditIds,
+    });
+    expect(round2.isError).toBeFalsy();
+    expect(round2.structuredContent.sessionId).toBe(sessionId);
+    const missingText = (round2.structuredContent.missing as string[]).join(" ");
+    expect(missingText).not.toContain("References:");
+    expect(missingText).not.toContain("Character:");
+    expect(missingText).not.toContain("Shape:");
+    expect(missingText).not.toContain("Composition:");
+    expect(missingText).not.toContain("Decisions:");
+    expect(missingText).not.toContain("States not reported");
+  });
+
+  test("POST /design/audits enforces validation, CORS origin, 503 when unconfigured, and principal auth isolation", async () => {
+    // Unconfigured storage -> 503
+    const unconfiguredApp = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites(SITES),
+      fetch: fakeFetch().fetch,
+    });
+    const res503 = await unconfiguredApp.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ audits: [fixture("strong-table.desktop")] }),
+      },
+      TEST_ENV,
+    );
+    expect(res503.status).toBe(503);
+
+    // Disallowed browser origin -> 403
+    const res403 = await unconfiguredApp.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: "https://evil.example" },
+        body: JSON.stringify({ audits: [fixture("strong-table.desktop")] }),
+      },
+      TEST_ENV,
+    );
+    expect(res403.status).toBe(403);
+
+    // Auth-gated + principal isolation between agent tokens
+    const designState = createMemoryDesignState();
+    const authedEnv = { ...TEST_ENV, CLERK_ISSUER: "https://clerk.kesai.test" };
+    const tokens = new Map<string, string>([
+      ["ksm_token_user_a_0000000000000000", "user_a"],
+      ["ksm_token_user_b_0000000000000000", "user_b"],
+    ]);
+    const sha256Hex = async (s: string) => {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    };
+    const byHash = new Map<string, string>();
+    for (const [tok, uid] of tokens) byHash.set(await sha256Hex(tok), uid);
+
+    const authedApp = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites(SITES),
+      designState: () => designState,
+      agentTokenLookup: () => async (hash: string) => {
+        const uid = byHash.get(hash);
+        if (!uid) return null;
+        return {
+          registrationId: `reg_${uid}`,
+          claimedByClerkUserId: uid,
+          scopes: ["mcp:read"],
+          expiresAt: new Date(Date.now() + 60_000),
+          revoked: false,
+        };
+      },
+      fetch: fakeFetch().fetch,
+    });
+
+    // Missing Bearer token -> 401
+    const res401 = await authedApp.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ audits: [fixture("strong-table.desktop")] }),
+      },
+      authedEnv,
+    );
+    expect(res401.status).toBe(401);
+
+    // User A uploads an audit
+    const uploadA = await authedApp.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: "Bearer ksm_token_user_a_0000000000000000",
+        },
+        body: JSON.stringify({ audits: [fixture("strong-table.desktop")] }),
+      },
+      authedEnv,
+    );
+    expect(uploadA.status).toBe(201);
+    const { auditIds } = (await uploadA.json()) as { auditIds: string[] };
+
+    // User B tries to read User A's auditId via check_design -> treated as missing (not leaked!)
+    const callB = await authedApp.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          authorization: "Bearer ksm_token_user_b_0000000000000000",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/call",
+          params: { name: "check_design", arguments: { auditIds } },
+        }),
+      },
+      authedEnv,
+    );
+    expect(callB.status).toBe(200);
+    const bodyB = (await callB.json()) as { result: { structuredContent: { missing: string[] } } };
+    expect(bodyB.result.structuredContent.missing.join(" ")).toContain("auditIds not found");
+  });
+
+  test("redacts DB write failures from logs, validates combined audit limit, and advertises non-readonly annotations", async () => {
+    const sentinel = "SENTINEL_PRIVATE_PAYLOAD_999";
+    const failingState = {
+      configured: true,
+      putAudits: async () => {
+        const err = Object.assign(
+          new Error(`Failed query: insert into app.mcp_design_audits params: ["${sentinel}"]`),
+          { code: "23505" },
+        );
+        throw err;
+      },
+      getAudits: async () => {
+        throw Object.assign(new Error(`DB error echoing ${sentinel}`), { code: "08006" });
+      },
+      getSession: async () => null,
+      upsertSession: async () => {
+        throw Object.assign(new Error(`Failed query with decision ${sentinel}`), { code: "57014" });
+      },
+    };
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites(SITES),
+      designState: () => failingState,
+      fetch: fakeFetch().fetch,
+    });
+
+    const logged: string[] = [];
+    const origError = console.error;
+    console.error = (...args: unknown[]) => {
+      logged.push(args.map((a) => String(a)).join(" "));
+    };
+    try {
+      // 1. Forced DB write failure on POST /design/audits returns 500 and never logs sentinel
+      const res500 = await app.request(
+        `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ audits: [fixture("strong-table.desktop")] }),
+        },
+        TEST_ENV,
+      );
+      expect(res500.status).toBe(500);
+
+      // 2. Forced DB write failure on check_design session/audit lookup never logs sentinel
+      const checkFailRes = await app.request(
+        "https://mcp.kesai.dev/mcp",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: ACCEPT },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: {
+              name: "check_design",
+              arguments: {
+                auditIds: ["aud_0123456789abcdef01234567"],
+                pattern: "dashboard",
+                decisions: [`${sentinel} → mechanism → outcome`],
+              },
+            },
+          }),
+        },
+        TEST_ENV,
+      );
+      expect(checkFailRes.status).toBe(200);
+    } finally {
+      console.error = origError;
+    }
+
+    expect(logged.length).toBeGreaterThanOrEqual(2);
+    expect(logged.join("\n")).not.toContain(sentinel);
+    expect(logged.join("\n")).toContain("pg:23505");
+    expect(logged.join("\n")).toContain("pg:57014");
+
+    // 3. Combined auditIds + audits > 6 returns explicit tool error (never silently drops viewports)
+    const tooManyRes = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 2,
+          method: "tools/call",
+          params: {
+            name: "check_design",
+            arguments: {
+              auditIds: [
+                "aud_000000000000000000000001",
+                "aud_000000000000000000000002",
+                "aud_000000000000000000000003",
+                "aud_000000000000000000000004",
+              ],
+              audits: [
+                fixture("strong-table.desktop"),
+                fixture("strong-table.desktop"),
+                fixture("strong-table.desktop"),
+              ],
+            },
+          },
+        }),
+      },
+      TEST_ENV,
+    );
+    expect(tooManyRes.status).toBe(200);
+    const tooManyBody = (await tooManyRes.json()) as {
+      result: { isError?: boolean; content: { text: string }[] };
+    };
+    expect(tooManyBody.result.isError).toBe(true);
+    expect(tooManyBody.result.content[0]?.text).toContain("exceeding the limit of 6");
+
+    // 4. check_design advertises non-read-only, non-idempotent annotations because it mutates sessions
+    const listRes = await app.request(
+      "https://mcp.kesai.dev/mcp",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/list" }),
+      },
+      TEST_ENV,
+    );
+    const listBody = (await listRes.json()) as {
+      result: {
+        tools: {
+          name: string;
+          annotations?: { readOnlyHint?: boolean; idempotentHint?: boolean };
+        }[];
+      };
+    };
+    const checkTool = listBody.result.tools.find((t) => t.name === "check_design");
+    expect(checkTool?.annotations?.readOnlyHint).toBe(false);
+    expect(checkTool?.annotations?.idempotentHint).toBe(false);
   });
 
   test("design_ui prompt and resources", async () => {
