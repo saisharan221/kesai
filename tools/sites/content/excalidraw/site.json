@@ -320,7 +320,7 @@
                 "pass": false,
                 "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
               },
-              { "id": "dialog-named", "check": "The dialog has an accessible name (\"Help\")", "pass": false, "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name" },
+              { "id": "dialog-named", "check": "The dialog has an accessible name (\"Help\")", "pass": false, "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"hPpo91VVyTKhoNjkC3yoD-dialog-title\", so the dialog has no name" },
               { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog, wrapping at each end", "pass": true },
               { "id": "shift-tab-wraps", "check": "Shift+Tab from the first control wraps to the last", "pass": true },
               { "id": "page-down-scrolls", "check": "Page Down scrolls the shortcut list while a link has focus", "pass": true },
@@ -333,7 +333,7 @@
               "rules": [
                 { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
               ],
-              "checkedAt": "2026-12-06T19:47:41.160Z"
+              "checkedAt": "2026-12-06T21:17:12.727Z"
             }
           }
         }
@@ -627,7 +627,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-06T19:46:36.202Z"
+              "checkedAt": "2026-12-06T21:17:55.755Z"
             }
           }
         }
@@ -715,6 +715,9 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "spacing": "10px is the zoom reset button's side padding (0 0.625rem, Actions.scss:30): a one-off on this screen, not a spacing step."
         }
       },
       "parts": [
@@ -729,7 +732,112 @@
           "builtWith": null,
           "notes": null,
           "status": "draft",
-          "matches": []
+          "matches": [
+            {
+              "id": "pastaui/color-picker",
+              "score": 0.661,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Popover of colour swatches opened from a swatch trigger, with a hex field",
+                  "Picking a swatch applies the colour straight away"
+                ],
+                "missing": [
+                  "A letter key per swatch, shown on it",
+                  "Arrow keys between swatches: each swatch is its own Tab stop",
+                  "A shade row for the picked colour, and an eyedropper"
+                ],
+                "differs": [
+                  "Swatches expose aria-pressed; Excalidraw marks the current colour only with a class",
+                  "A full Tailwind palette with search, opacity and gradients; Excalidraw has 15 colours",
+                  "Base UI Popover returns focus to the trigger on close; Excalidraw does not"
+                ]
+              }
+            },
+            {
+              "id": "colorshot/color-picker",
+              "score": 0.605,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Swatches plus a hex value and an eyedropper",
+                  "ColorField: a swatch that opens the picker in a popover"
+                ],
+                "missing": [
+                  "A letter key per swatch, shown on it",
+                  "Arrow-key moves between swatches that apply the colour at once",
+                  "A fixed shade row for the picked colour"
+                ],
+                "differs": [
+                  "A full colour model (OKLCH, gradients) and swatch groups; Excalidraw is a fixed palette",
+                  "Takes and returns CSS strings; Excalidraw writes the shapes' stroke directly"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/excalidraw/components/ColorPicker/Picker.tsx",
+            "line": 40,
+            "component": "Picker",
+            "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/ColorPicker/Picker.tsx#L40"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Opened from the Stroke swatch with the seed's shapes selected; the current colour is ringed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second colour swatch"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Right once: the next colour is applied straight away and ringed"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Hex field focused with Tab and \"4c6ef5\" typed"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-with-keyboard", "check": "Enter on the focused Stroke swatch opens the picker", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the picker, onto the current colour", "pass": true },
+              { "id": "dialog-named", "check": "The picker is a named dialog", "pass": true },
+              { "id": "arrow-moves", "check": "Arrow Right moves to the next colour", "pass": true },
+              { "id": "hotkey-picks", "check": "The letter shown on a swatch picks that colour", "pass": true },
+              { "id": "current-exposed", "check": "The current colour is exposed to assistive tech (aria-pressed, -checked or -current)", "pass": false, "note": "the active swatch (\"Black — r\") is marked only by a class; nothing tells a screen reader which colour is current" },
+              { "id": "tab-cycles-sections", "check": "Tab moves between colours, shades and the hex field, and wraps", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the picker", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the picker", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Stroke swatch that opened it", "pass": false, "note": "after Escape focus is on div \"Selected shape actionsStrokeBackgroundFi\", not the Stroke swatch" },
+              { "id": "focus-visible", "check": "The focused swatch and the hex field show a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-06T21:14:08.644Z"
+            }
+          }
         }
       ]
     }
