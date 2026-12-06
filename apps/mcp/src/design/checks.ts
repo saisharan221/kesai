@@ -18,6 +18,8 @@ type Pair = [number, number];
 /** Shape of the JSON string returned by AUDIT_SCRIPT. Every field may be missing (self-report). */
 export interface AuditReport {
   v: string;
+  /** Reproduction surfaces ([data-kesai-reproduction]) the audit left out; share in ‰ of text. */
+  scope?: { reproduction?: { regions: number; names: string[]; share: number } };
   url: string;
   title: string;
   vp: { w: number; h: number };
@@ -138,6 +140,8 @@ export interface AuditReport {
   focus: { tested: number; none: number; fv: boolean; examples: string[] };
   fold: {
     buttons: string[];
+    /** First-viewport `#section` links: [label, buttons in the section it jumps to] (audit v8). */
+    anchors: [string, string][];
     filled: number;
     headings: string[];
     firstControlY: number;
@@ -205,6 +209,17 @@ export interface AuditReport {
   truncation: { n: number; identity: number; examples: string[] };
   resources: { failed: number; examples: string[] };
   headings: { skipped: number; rhythm: number; stragglers: number };
+  /** Readability (audit v8): measure, label columns, repeats, empty-state truth, media, panels. */
+  read: {
+    measure: { over: number; max: number; examples: string[] };
+    labelGap: { rows: number; wide: number; max: number; examples: string[] };
+    repeats: { n: number; examples: string[] };
+    emptyClaims: { n: number; examples: string[] };
+    media: { bands: number; blur: number; examples: string[] };
+    panels: { crammed: number; examples: string[] };
+    disclosure: { n: number; vague: number; examples: string[] };
+    commands: { n: number; wraps: number; noCopy: number; examples: string[] };
+  };
   polish: {
     justified: number;
     cramped: number;
@@ -375,6 +390,8 @@ export interface CheckResult {
   verdict: "fix" | "incomplete" | "pass";
   confidence: "measured" | "self-reported";
   summary: { fail: number; warn: number; pass: number; skipped: number; exitCode: 0 | 1 };
+  /** What the checks didn't judge, and why (reproduction surfaces). */
+  scope?: string;
   findings: Finding[];
   missing: string[];
   next: string[];
@@ -532,8 +549,15 @@ export const CHECKS: CheckDef[] = [
       if (c.primaryAction) {
         const want = c.primaryAction.trim().toLowerCase();
         const hit = labels.some((l) => (l ?? "").toLowerCase().includes(want));
-        return hit
-          ? pass(`"${c.primaryAction}" visible above the fold`)
+        if (hit) return pass(`"${c.primaryAction}" visible above the fold`);
+        // Anchor-to-action: a step-ordered page may put a jump link at the top instead.
+        const anchor = (a.fold?.anchors ?? []).find(
+          (x) =>
+            (x?.[0] ?? "").toLowerCase().includes(want) ||
+            (x?.[1] ?? "").toLowerCase().includes(want),
+        );
+        return anchor
+          ? pass(`"${anchor[0]}" in the first viewport jumps to "${c.primaryAction}"`)
           : {
               status: "fail",
               measured: `"${c.primaryAction}" not among first-viewport buttons [${list(labels as string[], 6)}]`,
@@ -1287,16 +1311,25 @@ export const CHECKS: CheckDef[] = [
     id: "type-scale",
     title: "Type has roles",
     measures:
-      "Font sizes carrying ≥1% of text (limit 6 app / 8 website, +1 dense), 3+ steps closer than 1.08×, weights, families (excl. mono).",
+      "Font sizes carrying ≥1% of text (limit 6 app / 8 website, +1 dense), 3+ steps closer than 1.08× (steps on your declared `specs.typeSizes` scale are exempt; sizes off it count), weights, families (excl. mono).",
     fix: "4–6 sizes with named roles (≥1.125× apart), 2–3 weights, 1–2 families.",
     lookFor: "the reference's measured type sizes (specs.typeSizes)",
     run(a, c) {
       const sizes = usedSizes(a);
       if (!sizes.length) return null;
       const limit = (c.mode === "website" ? 8 : 6) + (c.dials.density === "dense" ? 1 : 0);
+      // A declared token scale (specs.typeSizes) is a decision: steps on it are never "near
+      // duplicates" (e.g. 14 / 15 / 16 as text-sm, text-ui, body). Only off-scale sizes count.
+      const declared = c.specs?.typeSizes ?? [];
+      const onScale = (x: number) => declared.some((d) => Math.abs(d - x) <= 0.5);
       const close = sizes.filter(
-        (s, i) => i > 0 && s / (sizes[i - 1] ?? s) < 1.08 && s - (sizes[i - 1] ?? s) >= 0.5,
+        (s, i) =>
+          i > 0 &&
+          s / (sizes[i - 1] ?? s) < 1.08 &&
+          s - (sizes[i - 1] ?? s) >= 0.5 &&
+          !(onScale(s) && onScale(sizes[i - 1] ?? s)),
       );
+      const off = declared.length ? sizes.filter((x) => !onScale(x)) : [];
       const weights = (a.type?.weights ?? []).filter(
         (w) => (w?.[1] ?? 0) / Math.max(1, a.textChars ?? 1) >= 0.01,
       ).length;
@@ -1306,9 +1339,12 @@ export const CHECKS: CheckDef[] = [
           !/mono|menlo|consolas|courier/i.test(String(f[0])) &&
           (Number(f[1]) || 0) / Math.max(1, a.textChars ?? 1) >= 0.02,
       ).length;
-      const m = `${sizes.length} sizes (${sizes.join("/")}px), ${weights} weights, ${fams} families`;
-      if (sizes.length > limit + 2 || fams >= 4) return { status: "fail", measured: m };
-      if (sizes.length > limit || close.length >= 3 || weights >= 5 || fams >= 3)
+      const m = `${sizes.length} sizes (${sizes.join("/")}px), ${weights} weights, ${fams} families${off.length ? `; off your scale: ${off.join("/")}px` : ""}`;
+      const count = declared.length
+        ? off.length + Math.min(sizes.length - off.length, limit)
+        : sizes.length;
+      if (count > limit + 2 || fams >= 4) return { status: "fail", measured: m };
+      if (count > limit || off.length >= 2 || close.length >= 3 || weights >= 5 || fams >= 3)
         return {
           status: "warn",
           measured: close.length >= 3 ? `${m}; near-duplicate steps ${close.join("/")}px` : m,
@@ -1425,7 +1461,7 @@ export const CHECKS: CheckDef[] = [
     id: "targets",
     title: "Tap targets",
     measures:
-      "Interactive elements under 24×24px (fail) and under 44×44px on phone widths (warn); inline text links excluded.",
+      "Interactive elements under 24×24px whose 24px circle hits another target (fail, WCAG 2.2 spacing exception applies), and controls (buttons, inputs, tabs) under 44×44px on phone widths (warn); inline text links and chips follow the 24px rule only.",
     fix: "Min 24×24px everywhere (WCAG 2.2), 44×44px on touch; grow the hit area with padding, not the icon.",
     run(a, c) {
       const u = a.targets?.under24;
@@ -1865,6 +1901,148 @@ export const CHECKS: CheckDef[] = [
       return issues.length ? { status: "warn", measured: issues.join("; ") } : pass("details ok");
     },
   },
+  // Readability ------------------------------------------------------------------------------
+  {
+    id: "line-length",
+    title: "Readable line length",
+    measures: "Reading text (≥120 characters) wider than 75ch, measured in the element's own font.",
+    fix: "Cap reading text at ~65ch (`max-width: 65ch`); let tables and code use the width instead.",
+    run(a) {
+      const m = a.read?.measure;
+      if (!m || !isNum(m.over)) return null;
+      if (m.over === 0) return pass(`widest reading line ${m.max ?? 0}ch`);
+      return {
+        status: m.over >= 3 || (m.max ?? 0) > 100 ? "fail" : "warn",
+        measured: `${m.over} text blocks over 75ch, widest ${m.max}ch`,
+        evidence: strs(m.examples),
+      };
+    },
+  },
+  {
+    id: "label-gap",
+    title: "Headings above content, not a wide label column",
+    measures:
+      "Aligned label/value rows (2+) where the gap from the label's text to its value is ≥80px and >12% of the row.",
+    fix: "Put each label as a heading above its content, or set the label column to its content width (`grid-template-columns: max-content 1fr`, gap 16–24px).",
+    lookFor: "how the reference groups properties: headed sections or tight label/value pairs",
+    run(a) {
+      const g = a.read?.labelGap;
+      if (!g || !isNum(g.wide)) return null;
+      if (g.wide === 0) return pass(`${g.rows ?? 0} label rows, widest gap ${g.max ?? 0}px`);
+      return {
+        status: g.wide >= 4 ? "fail" : "warn",
+        measured: `${g.wide} of ${g.rows} label rows with a gap up to ${g.max}px before the value`,
+        evidence: strs(g.examples),
+      };
+    },
+  },
+  {
+    id: "repeated-text",
+    title: "Each fact once",
+    measures:
+      "The same sentence (≥4 words) shown in two places on one page; navigation, tables, buttons and comparisons (before/after, x of y vs x of y) are exempt.",
+    fix: "Keep the fact where it is used and delete the copy; link to it if another section needs it.",
+    run(a) {
+      const r = a.read?.repeats;
+      if (!r || !isNum(r.n)) return null;
+      if (r.n === 0) return pass("no repeated text");
+      return {
+        status: r.n >= 3 ? "fail" : "warn",
+        measured: `${r.n} texts shown more than once`,
+        evidence: strs(r.examples),
+      };
+    },
+  },
+  {
+    id: "empty-truth",
+    title: "The page doesn't contradict its data",
+    measures:
+      "An empty-state message (“No matches yet”, “Nothing here”, “0 results”) in a section that shows rows or list items.",
+    fix: "Render the empty state only when the data is empty; derive the message and every count from the same data the list uses.",
+    run(a) {
+      const e = a.read?.emptyClaims;
+      if (!e || !isNum(e.n)) return null;
+      if (e.n === 0) return pass("no contradicted empty states");
+      return {
+        status: "fail",
+        measured: `${e.n} empty-state messages next to items`,
+        evidence: strs(e.examples),
+      };
+    },
+  },
+  {
+    id: "media-crop",
+    title: "Media cropped to the subject",
+    measures:
+      "Images/video letterboxed (object-fit: contain with a different aspect ratio) or filled with a blurred copy / blurred backdrop.",
+    fix: "Crop the asset to its subject and size the pane to its aspect ratio; no blurred bands or backdrop slivers around it.",
+    run(a) {
+      const m = a.read?.media;
+      if (!m || !isNum(m.bands)) return null;
+      const n = m.bands + (m.blur ?? 0);
+      if (!n) return pass("media fills its panes");
+      return {
+        status: "warn",
+        measured: `${m.bands} letterboxed, ${m.blur ?? 0} blurred fills`,
+        evidence: strs(m.examples),
+      };
+    },
+  },
+  {
+    id: "side-panel",
+    title: "Side panels stay light",
+    measures: "Narrow side columns (200–360px on desktop) holding 14+ separate text facts.",
+    fix: "Keep a side panel to a few facts and actions; move the rest into a headed section of the main column.",
+    run(a, c) {
+      const p = a.read?.panels;
+      if (!p || !isNum(p.crammed) || c.phone) return null;
+      if (p.crammed === 0) return pass("no crammed side panels");
+      return {
+        status: "warn",
+        measured: `${p.crammed} narrow panels crammed with facts`,
+        evidence: strs(p.examples),
+      };
+    },
+  },
+  {
+    id: "disclosure-summary",
+    title: "Disclosures state their conclusion",
+    measures:
+      "`<details>` summaries that say “Details”, “More”, “Show more” instead of what is inside.",
+    fix: "Write the conclusion in the summary (“7 of 9 keyboard checks pass”) so most readers never need to open it.",
+    run(a) {
+      const d = a.read?.disclosure;
+      if (!d || !isNum(d.n) || d.n === 0) return null;
+      if (!d.vague) return pass(`${d.n} disclosures, all state a conclusion`);
+      return {
+        status: "warn",
+        measured: `${d.vague} of ${d.n} summaries are generic`,
+        evidence: strs(d.examples),
+      };
+    },
+  },
+  {
+    id: "copy-command",
+    title: "Commands are one line with Copy",
+    measures:
+      "Shell commands (npx, bunx, npm, curl…) in code that wrap onto a second line, or have no Copy button beside them.",
+    fix: "One monospace line with a Copy button; `white-space: nowrap` with truncation in the middle on phone; Copy copies the full command.",
+    run(a) {
+      const k = a.read?.commands;
+      if (!k || !isNum(k.n) || k.n === 0) return null;
+      if (!k.wraps && !k.noCopy) return pass(`${k.n} commands, one line with Copy`);
+      return {
+        status: "warn",
+        measured: [
+          k.wraps ? `${k.wraps} wrap` : "",
+          k.noCopy ? `${k.noCopy} without a Copy button` : "",
+        ]
+          .filter(Boolean)
+          .join("; "),
+        evidence: strs(k.examples),
+      };
+    },
+  },
   // Spec adherence: the rendered page against the committed / reference specs -----------------
   {
     id: "spec-type",
@@ -2246,6 +2424,7 @@ export function checkDesign(input: CheckInput): CheckResult {
       "Decisions: your 3 most visible decisions as 'decision → mechanism → what the user gets'.",
     );
 
+  const scope = reproductionScope(parsed.map((p) => p.audit));
   const fail = findings.filter((f) => f.status === "fail").length;
   const warn = findings.filter((f) => f.status === "warn").length;
   const passN = findings.filter((f) => f.status === "pass").length;
@@ -2267,10 +2446,30 @@ export function checkDesign(input: CheckInput): CheckResult {
     verdict,
     confidence: selfReported ? "self-reported" : "measured",
     summary: { fail, warn, pass: passN, skipped, exitCode: fail ? 1 : 0 },
+    ...(scope ? { scope } : {}),
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
   };
+}
+
+/**
+ * The playbook's rules are for Kesai's own UI. A reproduction surface (a demo or proof page that
+ * clones an original, to be scored against it) copies the original's density and type, even under
+ * 13px, so the audit leaves `[data-kesai-reproduction]` out and this says so.
+ */
+export function reproductionScope(audits: Audit[]): string | null {
+  const seen = audits.map((a) => a.scope?.reproduction).filter((r) => (r?.regions ?? 0) > 0);
+  if (!seen.length) return null;
+  const names = [...new Set(seen.flatMap((r) => r?.names ?? []))].slice(0, 4);
+  const share = Math.max(...seen.map((r) => r?.share ?? 0));
+  const n = Math.max(...seen.map((r) => r?.regions ?? 0));
+  const what = `${n} reproduction region${n === 1 ? "" : "s"} (${names.join(", ")}; ${Math.round(share / 10)}% of the text)`;
+  const verify =
+    "Its fidelity is scored against the original by `bunx @kesai/verify <site>/<part> --url <page>`, not by these rules.";
+  return share >= 900
+    ? `the page is almost all reproduction: ${what} was left out, so these findings cover only the chrome around it. ${verify}`
+    : `${what} left out: a copy of an original keeps the original's density and type. ${verify}`;
 }
 
 /** Compact Markdown for the tool's text content. */
@@ -2281,6 +2480,7 @@ export function renderCheckResult(r: CheckResult): string {
       ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass); ${r.missing.length} input${r.missing.length === 1 ? "" : "s"} still missing, see Missing (${r.confidence}; playbook ${r.playbook})`
       : `**${r.verdict.toUpperCase()}** — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
+  if (r.scope) lines.push(`Scope: ${r.scope}`);
   for (const f of r.findings) {
     lines.push(
       `${icon[f.status]} **${f.id}** — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,

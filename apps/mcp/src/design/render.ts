@@ -5,6 +5,7 @@ import {
   CALIBRATION,
   CONTEXT_RULES,
   DIALS,
+  ELEMENT_PATTERNS,
   MODE_GUIDE,
   type Mode,
   PATTERN_GUIDES,
@@ -85,6 +86,16 @@ function patternSection(p: Pattern): string {
   ].join("\n");
 }
 
+function elementPatterns(): string {
+  return [
+    "## Element patterns",
+    ...ELEMENT_PATTERNS.map(
+      (e) =>
+        `- **${e.name}** (\`${e.id}\`): ${e.use} ${e.rules.join(" ")} Checked by ${e.checks.map((c) => `\`${c}\``).join(", ")}.`,
+    ),
+  ].join("\n");
+}
+
 function modeSection(m: Mode): string {
   return [`## Mode: ${m}`, ...MODE_GUIDE[m].map((s) => `- ${s}`)].join("\n");
 }
@@ -130,7 +141,8 @@ export function renderPlaybook(args: PlaybookArgs): string {
       "## Context rules",
       ...CONTEXT_RULES.map((r) => `- ${r}`),
     ].join("\n\n");
-  if (section === "patterns") return [head, ...PATTERNS.map(patternSection)].join("\n\n");
+  if (section === "patterns")
+    return [head, ...PATTERNS.map(patternSection), elementPatterns()].join("\n\n");
   if (section === "checks") return [head, checksSection()].join("\n\n");
   if (section === "audit") return [head, auditSection(args.auditUrl, true)].join("\n\n");
   if (section === "calibration")
@@ -162,6 +174,9 @@ export function renderPlaybook(args: PlaybookArgs): string {
     args.pattern
       ? patternSection(args.pattern)
       : `## Patterns\nCall again with \`pattern\` for one of: ${PATTERNS.join(", ")}.`,
+    full
+      ? elementPatterns()
+      : `Element patterns (${ELEMENT_PATTERNS.map((e) => e.id).join(", ")}): \`section: "patterns"\`.`,
     full
       ? block("Tells", [
           ...TELLS.map(tellLine),

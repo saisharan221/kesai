@@ -448,6 +448,119 @@ describe("overlap, clipping, images, console (benchmark misses)", () => {
   });
 });
 
+describe("readability (playbook v3.6+, audit v8+)", () => {
+  // Real Chromium audits of small pages built to show each problem (and a clean twin).
+  const bad = audit("readability-bad", "desktop");
+  const good = audit("readability-good", "desktop");
+  const find = (r: ReturnType<typeof checkDesign>, id: string) =>
+    r.findings.find((f) => f.id === id);
+
+  test("each readability problem is measured and named", () => {
+    const r = checkDesign({ audits: [bad], verbose: true });
+    expect(find(r, "line-length")?.status).toBe("fail");
+    expect(find(r, "line-length")?.measured).toContain("118ch");
+    expect(find(r, "label-gap")?.status).toBe("warn");
+    expect(find(r, "label-gap")?.evidence?.join(" ")).toContain('187px after "Licence"');
+    expect(find(r, "repeated-text")?.status).toBe("warn");
+    expect(find(r, "empty-truth")?.status).toBe("fail");
+    expect(find(r, "empty-truth")?.evidence?.[0]).toContain("beside 2 items");
+    expect(find(r, "media-crop")?.measured).toBe("1 letterboxed, 0 blurred fills");
+    expect(find(r, "side-panel")?.status).toBe("warn");
+    expect(find(r, "disclosure-summary")?.evidence).toEqual(["Details"]);
+    expect(find(r, "copy-command")?.measured).toBe("1 wrap; 1 without a Copy button");
+  });
+
+  test("a marked reproduction keeps its original's density without failing Kesai's rules", () => {
+    // The same page twice in real Chromium: an 11px, label-column copy of an original, once marked
+    // data-kesai-reproduction and once not. Only the unmarked one is judged by the playbook.
+    const unmarked = checkDesign({
+      audits: [audit("reproduction-unmarked", "desktop")],
+      verbose: true,
+    });
+    expect(find(unmarked, "min-text-size")?.status).toBe("fail");
+    expect(find(unmarked, "label-gap")?.status).not.toBe("pass");
+    expect(unmarked.scope).toBeUndefined();
+
+    const marked = checkDesign({
+      audits: [audit("reproduction-marked", "desktop")],
+      verbose: true,
+    });
+    for (const id of ["min-text-size", "label-gap", "line-length"])
+      expect(find(marked, id)?.status ?? "pass").toBe("pass");
+    expect(marked.scope).toContain("1 reproduction region (twenty/command-menu; 79% of the text)");
+    expect(marked.scope).toContain("@kesai/verify");
+    expect(renderCheckResult(marked)).toContain("Scope: 1 reproduction region");
+  });
+
+  test("the clean twin passes every readability check", () => {
+    const r = checkDesign({ audits: [good], verbose: true });
+    for (const id of [
+      "line-length",
+      "label-gap",
+      "repeated-text",
+      "empty-truth",
+      "media-crop",
+      "side-panel",
+      "disclosure-summary",
+      "copy-command",
+    ])
+      expect(find(r, id)?.status).toBe("pass");
+    // An explicit comparison shown twice is not a repeat (it was in the bad page too).
+    expect(JSON.stringify(find(checkDesign({ audits: [bad] }), "repeated-text"))).not.toContain(
+      "original 7 of 9",
+    );
+  });
+
+  test("anchor-to-action: a first-viewport jump link satisfies the primary action", () => {
+    const r = checkDesign({ audits: [bad], primaryAction: "Copy install command", verbose: true });
+    expect(find(r, "primary-action")?.status).toBe("pass");
+    expect(find(r, "primary-action")?.measured).toContain('"Install" in the first viewport');
+  });
+
+  test("type scale: steps on the declared token scale are not near-duplicates", () => {
+    const sized = base({
+      type: {
+        ...JSON.parse(base()).type,
+        sizes: [
+          [16, 900],
+          [15, 700],
+          [14, 500],
+          [13, 300],
+          [20, 100],
+        ],
+      },
+    });
+    const free = find(checkDesign({ audits: [sized], verbose: true }), "type-scale");
+    expect(free?.measured).toContain("near-duplicate");
+    const declared = find(
+      checkDesign({ audits: [sized], specs: { typeSizes: [13, 14, 15, 16, 20] }, verbose: true }),
+      "type-scale",
+    );
+    expect(declared?.status).toBe("pass");
+    const off = find(
+      checkDesign({ audits: [sized], specs: { typeSizes: [14, 16, 20] }, verbose: true }),
+      "type-scale",
+    );
+    expect(off?.measured).toContain("off your scale: 13/15px");
+  });
+
+  test("targets: WCAG 2.2 spacing exception, and 44px on phone only for controls", () => {
+    // Two 16px buttons 4px apart fail; an isolated 16px link passes; a 36px button warns on
+    // phone; 30px chips (links) are not counted against 44px.
+    const t = JSON.parse(audit("readability-targets", "phone")).targets;
+    expect(t).toMatchObject({ under24: 2, under44: 1 });
+    expect(t.examples).toEqual(['16×16 button "a"', '16×16 button "b"']);
+  });
+
+  test("audits from audit v7 skip the readability checks", () => {
+    const old = JSON.parse(bad);
+    delete old.read;
+    const r = checkDesign({ audits: [JSON.stringify(old)], verbose: true });
+    for (const id of ["line-length", "label-gap", "empty-truth", "copy-command"])
+      expect(find(r, id)).toBeUndefined();
+  });
+});
+
 describe("playbook content", () => {
   test("every tell maps to real checks and every pattern to real tells", () => {
     expect(TELLS.length).toBe(30);
@@ -483,8 +596,10 @@ describe("playbook content", () => {
   test("default view stays compact and points at find_references with a fallback", () => {
     for (const p of PATTERNS) {
       const text = renderPlaybook({ pattern: p, auditUrl: "https://mcp.test/design/audit.js" });
-      // ~4K tokens: v3 added Character, v3.2 Shape, v3.4 Composition; keep new text in sections, not the default view.
-      expect(text.length).toBeLessThan(16_000);
+      // ~4K tokens: v3 added Character, v3.2 Shape, v3.4 Composition, v3.6 the readability
+      // principles (flagship first, headings above content, ~65ch, data truth); keep new text in
+      // sections, not the default view.
+      expect(text.length).toBeLessThan(17_000);
       expect(text).toContain(`find_references({ pattern: "${PATTERN_GUIDES[p].refs.pattern ?? p}"`);
       expect(text).toContain("get_site");
       expect(text).toContain("https://mcp.test/design/audit.js");
@@ -510,7 +625,8 @@ describe("playbook content", () => {
     expect(AUDIT_SCRIPT).toContain(`"${AUDIT_VERSION}"`);
     expect(AUDIT_SCRIPT).not.toContain("__name");
     // Served from auditUrl; the inline copy is only a fallback. Overlap/clipping sampling grew it.
-    // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks.
-    expect(AUDIT_SCRIPT.length).toBeLessThan(65_000);
+    // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks,
+    // v3.6 (audit/8) readability: measure, label gap, repeats, empty truth, media, panels, commands.
+    expect(AUDIT_SCRIPT.length).toBeLessThan(73_000);
   });
 });
