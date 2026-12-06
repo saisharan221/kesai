@@ -79,7 +79,11 @@ function dirs(kits: Record<string, unknown> = {}, results: Record<string, unknow
   };
   write("kits", kits);
   write("verify", results);
-  return { kits: path.join(root, "kits"), verify: path.join(root, "verify") };
+  return {
+    kits: path.join(root, "kits"),
+    verify: path.join(root, "verify"),
+    content: path.join(root, "content"),
+  };
 }
 
 const parts = (s: Site) => s.screens.flatMap((sc) => sc.parts);
@@ -98,6 +102,33 @@ describe("kit and verification records", () => {
     const out = attachRecords(site(), dirs({ sort: KIT }, { sort: { runs: RESULT.runs } }));
     expect(parts(out)[0]?.kit?.kind).toBe("rebuild");
     expect(parts(out)[0]?.verification).toBeUndefined();
+  });
+
+  it("attaches A's evidence file as the part's deep capture", () => {
+    const d = dirs();
+    const content = d.content;
+    fs.mkdirSync(path.join(content, "twenty", "evidence"), { recursive: true });
+    fs.writeFileSync(
+      path.join(content, "twenty", "evidence", "sort.json"),
+      JSON.stringify({
+        capturedAt: "2026-12-06T10:00:00.000Z",
+        states: [],
+        screenReader: {
+          tool: "@guidepup/virtual-screen-reader@0.33.0",
+          flow: "open",
+          steps: [{ key: "Enter", spoken: ["listbox"] }],
+          checkedAt: "2026-12-06T10:00:00.000Z",
+        },
+      }),
+    );
+    const out = attachRecords(site(), { ...d, content });
+    expect(parts(out)[0]?.deep?.screenReader?.steps[0]?.key).toBe("Enter");
+    expect(parts(out)[1]?.deep).toBeUndefined();
+    fs.writeFileSync(
+      path.join(content, "twenty", "evidence", "sort.json"),
+      JSON.stringify({ measured: { values: "nope" } }),
+    );
+    expect(() => attachRecords(site(), { ...d, content })).toThrow(/evidence record .* invalid/);
   });
 
   it("leaves a site without records untouched", () => {

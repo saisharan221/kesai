@@ -81,6 +81,11 @@ pages read the result instead of re-deriving it.
   optional `original` run in the same shape, and raw `runs`, which are dropped). `check`, `audit`
   and `build-sites` attach both to the part named by the file (`src/records.ts`); a record for an
   unknown part, or one that duplicates an inline field, is an error.
+- **Deep capture** (A) lives at `content/<site>/evidence/<part>.json`. Its `measured`,
+  `recordings` and `screenReader` attach to the part as `deep` (`partDeepSchema`). `build-sites`
+  stores each recording's webm and frames under content-hashed keys, and `publish-sites`
+  uploads them with the screenshots (`--skip-upload` skips both). The gate fails a
+  screen-reader step that doesn't name its key.
 - **Licence per file**: `bun run licences --only <site>` reads every file the site's parts and
   kits touch at the pinned commit (from GitHub, or `--repo <clone>`) and writes
   `licences/<site>.json` with each file's licence and the evidence (SPDX header, `@license`

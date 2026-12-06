@@ -15,6 +15,7 @@ import {
   parseGithubBlob,
   partA11ySchema,
   partBoxSchema,
+  partDeepSchema,
   partKitSchema,
   partMatchSchema,
   partReviewSchema,
@@ -119,6 +120,11 @@ export const partSchema = z
      */
     kit: partKitSchema.optional(),
     verification: partVerificationSchema.optional(),
+    /**
+     * Deep capture: measured values, keyboard recordings, screen-reader transcript. Normally
+     * merged in from `content/<site>/evidence/<part>.json` (src/records.ts).
+     */
+    deep: partDeepSchema.optional(),
   })
   .strict()
   .refine((p) => p.selector || p.box, {
