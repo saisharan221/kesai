@@ -172,7 +172,11 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntro
       )}
       {t?.kit ? (
         // The primary action, at the top: jump to the install command in "Get it".
-        <a href="#get-it" className={button("accent", "md", "mt-2")}>
+        <a
+          href="#get-it"
+          className={button("accent", "md", "mt-2")}
+          data-tip="The install command, its licence and what it fixes"
+        >
           <Icon name="chevronDown" size={15} />
           Get it
         </a>

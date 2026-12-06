@@ -849,6 +849,7 @@ function galleryPart(p: PartView): GalleryPart {
       graded: p.teardown?.grades.length ?? 0,
       kit: null,
     },
+    legacy: false,
   };
 }
 
@@ -868,6 +869,7 @@ const TWENTY_SUMMARY: SiteSummary = {
   hero: twentyGallery[0] ?? null,
   patterns: ["table"],
   teardown: TWENTY,
+  legacy: false,
   showcase: twentyGallery,
   stateCount: twentyParts.reduce((n, p) => n + (p.teardown?.states.length ?? 0), 0),
 };
@@ -921,6 +923,7 @@ const GRAFANA_GALLERY: GalleryPart = {
   match: BALLMAC_REAL,
   builtWith: GRAFANA_PART.builtWith,
   teardown: null,
+  legacy: true,
 };
 const GRAFANA_SUMMARY: SiteSummary = {
   slug: "grafana",
@@ -935,6 +938,7 @@ const GRAFANA_SUMMARY: SiteSummary = {
   hero: GRAFANA_GALLERY,
   patterns: ["dashboard"],
   teardown: null,
+  legacy: true,
   showcase: [GRAFANA_GALLERY],
   stateCount: 0,
 };

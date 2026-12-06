@@ -5,6 +5,7 @@ import { type CompareEntry, typeLabel } from "@cc/core";
 import {
   type BuiltWithClaim,
   type BuiltWithTag,
+  isLegacyPart,
   liveMatches,
   type PartBox,
   type PartCrop,
@@ -121,6 +122,8 @@ export interface GalleryPart {
   builtWith: BuiltWithClaim | null;
   /** Teardown facts (v2 only): grade of `match`, pinned source and the product's licence. */
   teardown: TeardownSummary | null;
+  /** A public capture without source, states or a11y (`isLegacyPart`): hidden unless asked. */
+  legacy: boolean;
 }
 
 export interface SiteSummary {
@@ -139,6 +142,8 @@ export interface SiteSummary {
   patterns: string[];
   /** v2 teardown facts; null for sites captured before teardowns. */
   teardown: TeardownSite | null;
+  /** Every part is legacy: listed under "Earlier captures", hidden by default. */
+  legacy: boolean;
   /** The parts to show on the index, best first (teardowns show several, v1 sites their hero). */
   showcase: GalleryPart[];
   /** Captured states across all parts (0 for v1 sites). */
@@ -402,6 +407,8 @@ export function galleryPartsOf(
         match: bestMatch(part.matches, byId),
         builtWith: claimOf(part),
         teardown: summaryOf(part, teardownSite(site), live),
+        // B's rule, the one build-sites writes to `legacy`; computed so older bundles agree.
+        legacy: isLegacyPart(part),
       },
     ];
   });
@@ -472,6 +479,7 @@ export function galleryOf(
         hero,
         patterns: patternsOf(s.slug),
         teardown,
+        legacy: own.every((p) => p.legacy),
         showcase: teardown ? own.filter((p) => p.teardown).slice(0, 6) : hero ? [hero] : [],
         stateCount: stateCounts.get(s.slug) ?? 0,
       },

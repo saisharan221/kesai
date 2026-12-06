@@ -4,6 +4,7 @@ import { button, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { CropStage } from "../../components/sites/Crop.tsx";
+import { EarlierToggle } from "../../components/sites/EarlierToggle.tsx";
 import { PairCard } from "../../components/sites/PairCard.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
@@ -17,6 +18,8 @@ interface SitesSearch {
   type?: string;
   /** A screen pattern: products with a reviewed screen of that kind. */
   pattern?: string;
+  /** Also list earlier (legacy) captures, which are hidden by default. */
+  earlier?: true;
 }
 
 const DESCRIPTION =
@@ -29,7 +32,9 @@ export const Route = createFileRoute("/sites/")({
       : typeof search.pattern === "string" &&
           (SCREEN_PATTERNS as readonly string[]).includes(search.pattern)
         ? { pattern: search.pattern }
-        : {},
+        : search.earlier === true || search.earlier === 1 || search.earlier === "1"
+          ? { earlier: true }
+          : {},
   loader: () => fetchSites(),
   head: ({ loaderData }) => {
     const list = loaderData?.sites ?? [];
@@ -60,20 +65,18 @@ export const Route = createFileRoute("/sites/")({
   component: SitesIndex,
 });
 
-/** Component types with enough real parts to be worth browsing (3 or more). */
-const MIN_TYPE_PARTS = 3;
-
+/** Component types with a teardown, each linking to its pattern page (every product's version). */
 function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
   if (!types.length) return null;
   return (
-    <nav aria-labelledby="by-component" className="mt-20">
+    <nav aria-labelledby="by-component" className="mt-16">
       <h2 id="by-component" className="text-xl font-semibold tracking-[-0.025em]">
         Parts by component
       </h2>
       <ul className="mt-4 flex flex-wrap gap-2">
         {types.map((t) => (
           <li key={t.type}>
-            <Link to="/sites" search={{ type: t.type }} className={chip(false)}>
+            <Link to="/sites/patterns/$type" params={{ type: t.type }} className={chip(false)}>
               {typeLabel(t.type)}
               <span className={chipCount(false)}>{t.count}</span>
             </Link>
@@ -172,18 +175,20 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
 
 function SitesIndex() {
   const { sites, parts, dbConfigured } = Route.useLoaderData();
-  const { type, pattern } = Route.useSearch();
+  const { type, pattern, earlier: showEarlier } = Route.useSearch();
+  // Only component types with a teardown; the count is how many products show one.
   const types = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const p of parts) counts.set(p.type, (counts.get(p.type) ?? 0) + 1);
+    const counts = new Map<string, Set<string>>();
+    for (const p of parts) {
+      if (!p.legacy) counts.set(p.type, (counts.get(p.type) ?? new Set()).add(p.site));
+    }
     return [...counts]
-      .map(([t, count]) => ({ type: t, count }))
-      .filter((t) => t.count >= MIN_TYPE_PARTS)
+      .map(([t, sites]) => ({ type: t, count: sites.size }))
       .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
   }, [parts]);
-  // Teardowns lead (reviewed first, then in review); public-page captures follow.
+  // Teardowns only (reviewed first, then in review); legacy captures wait behind a link.
   const deep = sites
-    .filter((s) => s.teardown && s.hero)
+    .filter((s) => !s.legacy && s.hero)
     .sort((a, b) => Number(isVerified(b.teardown?.gate)) - Number(isVerified(a.teardown?.gate)));
   const earlier = sites.filter((s) => !deep.includes(s));
   // ?type= and ?pattern= still work as links (search, screen notes): a flat list of real parts.
@@ -265,8 +270,14 @@ function SitesIndex() {
                   </ul>
                 </section>
               )}
+              <TypeLinks types={types} />
               {earlier.length > 0 && (
-                <section aria-labelledby="earlier" className={deep.length ? "mt-24" : "mt-12"}>
+                <div className="mt-16">
+                  <EarlierToggle shown={Boolean(showEarlier)} count={earlier.length} />
+                </div>
+              )}
+              {showEarlier && earlier.length > 0 && (
+                <section aria-labelledby="earlier" className="mt-8">
                   <h2 id="earlier" className="text-xl font-semibold tracking-[-0.025em]">
                     Earlier captures
                   </h2>
@@ -283,11 +294,10 @@ function SitesIndex() {
                   </ul>
                 </section>
               )}
-              <TypeLinks types={types} />
             </>
           )}
 
-          <p className="mt-20 max-w-2xl text-meta text-fg-muted">
+          <p className="mt-20 max-w-xl text-meta text-fg-muted">
             Teardowns are captured from a self-hosted build of each product's own source at a pinned
             commit; earlier captures from public pages. Every product is credited and linked, with
             personal details blurred. Every Confirmed or Likely claim links to its source. Products
