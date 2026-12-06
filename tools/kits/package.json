@@ -7,7 +7,8 @@
     "build-kits": "bun run src/build.ts",
     "serve": "bun run src/serve.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test src"
+    "test": "bun test src",
+    "proof:shots": "bun run proof/screenshot.ts"
   },
   "dependencies": {
     "@cc/core": "workspace:*",
@@ -17,6 +18,7 @@
     "@cc/tsconfig": "workspace:*",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
+    "playwright": "^1.56.0",
     "typescript": "catalog:"
   }
 }
