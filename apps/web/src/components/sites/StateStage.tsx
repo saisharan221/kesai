@@ -5,7 +5,7 @@
 // screen" swaps the stage for the whole screenshot zoomed to the part. Dark and Phone pick the
 // capture variant. v1 parts (no teardown) get "On screen" plus their one crop.
 import { chip, Icon, toggle } from "@cc/ui";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import { pickVariant, type StateImage, type StateView, stateLabel } from "../../lib/teardown.ts";
 import { CAPTURE_SCALE, MAX_REAL_SCALE, PHONE_CAPTURE_SCALE } from "./Crop.tsx";
@@ -13,7 +13,7 @@ import { SpotlightViewer } from "./SpotlightViewer.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
 
-const SCREEN = "on-screen";
+export const SCREEN = "on-screen";
 
 /** v1 crop as a one-state list, so both kinds of part switch the same way. */
 function statesOf(part: PartView): StateView[] {
@@ -25,6 +25,12 @@ function statesOf(part: PartView): StateView[] {
   ];
   if (c.dark) variants.push({ variant: "dark", image: c.dark, width: c.width, height: c.height });
   return [{ state: "default", variants, captured: variants.map((v) => v.variant) }];
+}
+
+/** The state the page opens on: "open" when captured (the part at work), else the first. */
+export function initialState(part: PartView): string {
+  const list = statesOf(part);
+  return list.find((s) => s.state === "open")?.state ?? list[0]?.state ?? SCREEN;
 }
 
 function StageImage({ v, alt }: { v: StateImage; alt: string }) {
@@ -50,17 +56,19 @@ export function StateStage({
   screenParts,
   part,
   onSelectPart,
+  current,
+  onCurrent: setCurrent,
 }: {
   siteName: string;
   screen: ScreenView;
   screenParts: readonly PartView[];
   part: PartView;
   onSelectPart: (key: string) => void;
+  /** The selected state, shared with "Check it" (the page owns it). */
+  current: string;
+  onCurrent: (state: string) => void;
 }) {
   const list = useMemo(() => statesOf(part), [part]);
-  const initial = list.find((s) => s.state === "open")?.state ?? list[0]?.state ?? SCREEN;
-  const [current, setCurrent] = useState(initial);
-  useEffect(() => setCurrent(initial), [initial]);
 
   const pageTheme = useDocumentTheme();
   const [darkPick, setDarkPick] = useState<boolean | null>(null);
@@ -188,7 +196,9 @@ export function StateStage({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-3 max-w-prose text-ui text-fg-muted">{caption}</figcaption>
+        <figcaption className="mt-3 max-w-prose truncate text-sm text-fg-muted" title={caption}>
+          {caption}
+        </figcaption>
       )}
     </figure>
   );

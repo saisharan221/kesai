@@ -87,7 +87,7 @@ function ProductRow({ p }: { p: GalleryPart }) {
         to="/sites/$slug"
         params={{ slug: p.site }}
         search={{ part: p.key }}
-        className="group/part block min-w-0 rounded-mini"
+        className="group/part flex min-h-11 min-w-0 flex-col justify-center rounded-mini"
       >
         <span className="flex min-w-0 items-center gap-2">
           <SiteLogo name={p.siteName} logo={p.siteLogo} size={16} />

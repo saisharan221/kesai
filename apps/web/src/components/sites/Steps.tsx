@@ -1,21 +1,28 @@
 // The part page's last two steps. "Get it": the kit's install command, what it is and what its
-// licence means for your app, what it fixes, and what it's built on. "Check it": the kit against
-// the original, and the command to check it yourself. Both render only when the part has a kit;
-// a part without one shows no placeholder.
+// licence means for your app, what it fixes, and the catalogue component it's built on (the full
+// comparison with that component waits behind a disclosure). "Check it": the original and the
+// kit side by side in the selected state, at the same scale, with that state's score, then the
+// totals and the command to check it yourself. Both render only when the part has a kit; a part
+// without one shows no placeholder.
 import { copyVerdict } from "@cc/core/sites";
-import { button, Icon } from "@cc/ui";
+import { button, chip, Icon } from "@cc/ui";
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { PartView } from "../../lib/sites.server.ts";
 import { copyText } from "../../lib/store.ts";
 import {
   gradeOf,
+  type KitRender,
   licenceShort,
   type PartKit,
+  type StateImage,
   stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
+import { CAPTURE_SCALE, MAX_REAL_SCALE } from "./Crop.tsx";
 import { Diff, Row, SameScale } from "./Inspector.tsx";
 import { PassMark } from "./Teardown.tsx";
+import { useRovingRow } from "./useRovingRow.ts";
 
 /** A command in a pill with a Copy button: the thing to paste into a terminal. */
 export function CopyCommand({ cmd, what }: { cmd: string; what: string }) {
@@ -38,7 +45,15 @@ export function CopyCommand({ cmd, what }: { cmd: string; what: string }) {
 }
 
 /** A disclosure whose summary is one plain line. */
-function More({ summary, children }: { summary: string; children: ReactNode }) {
+function More({
+  summary,
+  children,
+  wide,
+}: {
+  summary: string;
+  children: ReactNode;
+  wide?: boolean;
+}) {
   return (
     <details className="group/more">
       <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
@@ -49,18 +64,17 @@ function More({ summary, children }: { summary: string; children: ReactNode }) {
           className="shrink-0 text-fg-muted transition-transform duration-150 group-open/more:rotate-180"
         />
       </summary>
-      <div className="mt-3 max-w-prose">{children}</div>
+      <div className={wide ? "mt-6" : "mt-3 max-w-prose"}>{children}</div>
     </details>
   );
 }
 
-/** "Clean-room rebuild on shadcn/ui, MIT" / "Extracted from Excalidraw (MIT)". */
-function kindLine(kit: PartKit, siteName: string, site: TeardownSite | null, basisName?: string) {
+/** "Clean-room rebuild, MIT" / "Extracted from Excalidraw (MIT)". */
+function kindLine(kit: PartKit, siteName: string, site: TeardownSite | null) {
   if (kit.kind === "extracted") {
     return `Extracted from ${siteName} (${licenceShort(site?.licence ?? kit.licence)})`;
   }
-  const on = basisName ? ` on ${basisName}` : "";
-  return `${kit.cleanRoom ? "Clean-room rebuild" : "Rebuild"}${on}, ${licenceShort(kit.licence)}`;
+  return `${kit.cleanRoom ? "Clean-room rebuild" : "Rebuild"}, ${licenceShort(kit.licence)}`;
 }
 
 /** What the kit's licence means for the reader's own app, in one line. */
@@ -71,6 +85,14 @@ function licenceMeaning(spdx: string): string {
   if (v.policy === "unknown") return "No licence stated: don't ship it until there is one.";
   return `Your app must be released under ${licenceShort(spdx)} too.`;
 }
+
+/** A check id's plain wording, from the part's own a11y record (falls back to the id). */
+function checkLabel(t: NonNullable<PartView["teardown"]>, id: string): string {
+  return t.a11y?.keyboard.find((k) => k.id === id)?.check ?? id;
+}
+
+const inlineLink =
+  "text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg";
 
 export function GetIt({
   siteName,
@@ -84,69 +106,87 @@ export function GetIt({
   const t = part.teardown;
   const kit = t?.kit;
   if (!t || !kit) return null;
-  const basis = kit.basis
-    ? (part.matches.find((m) => m.id === `${kit.basis?.library}/${kit.basis?.item}`) ?? null)
-    : null;
+  const basisId = kit.basis ? `${kit.basis.library}/${kit.basis.item}` : null;
+  const basis = basisId ? (part.matches.find((m) => m.id === basisId) ?? null) : null;
   const graded = basis ? gradeOf(t, basis.id) : null;
+  const basisName = basis
+    ? `${basis.library} ${basis.title.toLowerCase()}`
+    : kit.basis
+      ? `${kit.basis.library} ${kit.basis.item}`
+      : null;
   const copyleft = site && !site.copy.canCopyIntoClosedSource && site.copy.policy !== "unknown";
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
-        <CopyCommand cmd={kit.installCmd} what="Install command" />
-        <dl className="flex max-w-2xl flex-col gap-3">
-          <Row label="What it is">
-            {kindLine(kit, siteName, site, basis?.library ?? kit.basis?.library)}
-            <span className="block text-fg-muted">{licenceMeaning(kit.licence)}</span>
+    <div className="flex flex-col gap-4">
+      <CopyCommand cmd={kit.installCmd} what="Install command" />
+      <dl className="flex max-w-2xl flex-col gap-3">
+        <Row label="What it is">
+          {kindLine(kit, siteName, site)}
+          <span className="block text-fg-muted">{licenceMeaning(kit.licence)}</span>
+        </Row>
+        {basisName && (
+          <Row label="Built on">
+            <Link
+              to="/compare/$type"
+              params={{ type: part.type }}
+              className={`inline-flex min-h-6 items-center ${inlineLink}`}
+              data-tip={`Every library's ${part.typeLabel.toLowerCase()}, compared`}
+            >
+              {basisName}
+            </Link>
           </Row>
-          {kit.fixes.length > 0 && (
-            <Row label="Fixes">
-              <More
-                summary={`Fixes ${kit.fixes.length} ${kit.fixes.length === 1 ? "issue" : "issues"} in the original`}
+        )}
+        {kit.fixes.length > 0 && (
+          <Row label="Fixes">
+            <More
+              summary={`Fixes ${kit.fixes.length} ${kit.fixes.length === 1 ? "issue" : "issues"} in the original`}
+            >
+              <ul className="flex flex-col gap-3">
+                {kit.fixes.map((f) => (
+                  <li key={f.check}>
+                    <PassMark pass>
+                      {checkLabel(t, f.check)}
+                      <span className="mt-1 block text-fg-muted">{f.note}</span>
+                    </PassMark>
+                  </li>
+                ))}
+              </ul>
+            </More>
+          </Row>
+        )}
+        {copyleft && site && (
+          <Row label="Original">
+            <More
+              summary={`${licenceShort(site.licence)}: your app must be ${licenceShort(site.licence).split("-")[0]} too`}
+            >
+              <p className="text-fg-muted">
+                {siteName}'s own code is {licenceShort(site.licence)}. Copy it and your app must be
+                released under the same licence.{" "}
+                {kit.cleanRoom
+                  ? `This kit was written from a spec without that code, so it's ${licenceShort(kit.licence)}.`
+                  : ""}
+              </p>
+              <a
+                href={t.source.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={`mt-3 inline-flex min-h-6 items-center gap-1 ${inlineLink}`}
               >
-                <ul className="flex flex-col gap-3">
-                  {kit.fixes.map((f) => (
-                    <li key={f.check}>
-                      <PassMark pass>
-                        {checkLabel(t, f.check)}
-                        <span className="mt-1 block text-fg-muted">{f.note}</span>
-                      </PassMark>
-                    </li>
-                  ))}
-                </ul>
-              </More>
-            </Row>
-          )}
-          {copyleft && site && (
-            <Row label="Original">
-              <More
-                summary={`${licenceShort(site.licence)}: your app must be ${licenceShort(site.licence).split("-")[0]} too`}
-              >
-                <p className="text-fg-muted">
-                  {siteName}'s own code is {licenceShort(site.licence)}. Copy it and your app must
-                  be released under the same licence.{" "}
-                  {kit.cleanRoom
-                    ? `This kit was written from a spec without that code, so it's ${licenceShort(kit.licence)}.`
-                    : ""}
-                </p>
-                <a
-                  href={t.source.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mt-3 inline-flex min-h-6 items-center gap-1 text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
-                >
-                  Open the original source
-                  <Icon name="arrowUpRight" size={12} className="text-fg-muted" />
-                </a>
-              </More>
-            </Row>
-          )}
-        </dl>
-      </div>
+                Open the original source
+                <Icon name="arrowUpRight" size={12} className="text-fg-muted" />
+              </a>
+            </More>
+          </Row>
+        )}
+      </dl>
       {basis && (
-        <div className="flex flex-col gap-6">
-          <h3 className="text-ui font-semibold text-fg">Built on</h3>
-          <SameScale part={part} entry={basis} siteName={siteName} grade={graded} />
-          {graded && <Diff graded={graded} />}
+        // For someone weighing the plain component instead of the kit: worth a screen, so asked for.
+        <div className="mt-4">
+          <More summary={`Compare with plain ${basis.library}`} wide>
+            <div className="flex flex-col gap-6">
+              <SameScale part={part} entry={basis} siteName={siteName} grade={graded} />
+              {graded && <Diff graded={graded} />}
+            </div>
+          </More>
         </div>
       )}
     </div>
@@ -157,39 +197,168 @@ function pct(score: number): string {
   return `${Math.round(score * 100)}%`;
 }
 
-/** A check id's plain wording, from the part's own a11y record (falls back to the id). */
-function checkLabel(t: NonNullable<PartView["teardown"]>, id: string): string {
-  return t.a11y?.keyboard.find((k) => k.id === id)?.check ?? id;
+/** One side of the proof pair: a label, then the image at real size on the stage colour. */
+function ProofPane({
+  label,
+  note,
+  image,
+  alt,
+  scale,
+  children,
+}: {
+  label: string;
+  /** Said beside the label, muted (a placeholder image says so here). */
+  note?: string;
+  image: StateImage | null;
+  alt: string;
+  /** Real-size scale shared by both panes, so they compare at the same scale. */
+  scale: number;
+  children?: ReactNode;
+}) {
+  return (
+    <figure className="flex min-w-0 flex-col gap-3">
+      <figcaption className="truncate text-ui text-fg" title={note ? `${label}, ${note}` : label}>
+        {label}
+        {note && <span className="text-fg-muted">, {note}</span>}
+      </figcaption>
+      <div className="flex min-h-80 flex-1 items-start justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile">
+        {image ? (
+          <img
+            key={image.image}
+            src={image.image}
+            alt={alt}
+            width={image.width}
+            height={image.height}
+            decoding="async"
+            className="h-auto min-w-0 rounded-item shadow-tile"
+            style={{ width: `min(100%, ${Math.round((image.width / CAPTURE_SCALE) * scale)}px)` }}
+          />
+        ) : null}
+        {children}
+      </div>
+    </figure>
+  );
 }
 
-export function CheckIt({ part }: { part: PartView }) {
+export function CheckIt({
+  siteSlug,
+  siteName,
+  part,
+  current,
+  onCurrent,
+}: {
+  siteSlug: string;
+  siteName: string;
+  part: PartView;
+  /** The state selected in "See it"; picking one here moves both. */
+  current: string;
+  onCurrent: (state: string) => void;
+}) {
   const t = part.teardown;
   const v = t?.verification;
+  const scored = (v?.visual?.perState ?? []).filter((s) =>
+    t?.states.some((x) => x.state === s.state),
+  );
+  const keys: string[] = scored.map((s) => s.state);
+  const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(
+    keys,
+    keys.includes(current) ? current : (keys[0] ?? ""),
+    onCurrent,
+  );
   if (!t?.kit || !v) return null;
+
   const keyboard = t.a11y?.keyboard ?? [];
   const original = v.original?.behaviour ?? {
     passed: keyboard.filter((k) => k.pass).length,
     total: keyboard.length,
   };
-  const visual = v.visual;
-  const states = (visual?.perState ?? [])
-    .map((s) => `${stateLabel(s.state).toLowerCase()} ${pct(s.score)}`)
-    .join(", ");
+  // The pair follows "See it"; on "On screen" (or a state the check didn't score) it shows the
+  // first scored state.
+  const pick = scored.find((s) => s.state === current) ?? scored[0] ?? null;
+  const originalImage = pick
+    ? (t.states
+        .find((s) => s.state === pick.state)
+        ?.variants.find((x) => x.variant === pick.variant) ?? null)
+    : null;
+  const render: KitRender | null = pick
+    ? (t.kitRenders.find((r) => r.state === pick.state && r.variant === pick.variant) ?? null)
+    : null;
+  // Same scale for both: tall parts at 1×, small ones up to the stage's real-size cap.
+  const scale =
+    originalImage && originalImage.height > originalImage.width * 1.3 ? 1 : MAX_REAL_SCALE;
+  const stateName = pick ? stateLabel(pick.state).toLowerCase() : "";
+
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-8">
+      {pick && (
+        <div className="flex max-w-5xl flex-col gap-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            <ProofPane
+              label={siteName}
+              image={originalImage}
+              alt={`${siteName} ${part.label}, ${stateName}`}
+              scale={scale}
+            />
+            <ProofPane
+              label="Kit"
+              note={
+                render?.placeholder
+                  ? `placeholder: ${siteName}'s capture until it's rendered`
+                  : undefined
+              }
+              image={render}
+              alt={`The kit's ${part.label.toLowerCase()}, ${stateName}`}
+              scale={scale}
+            >
+              {!render && (
+                <p className="max-w-xs self-center text-center text-ui text-fg-muted">
+                  Not reached: the check couldn't get the kit to this state.
+                </p>
+              )}
+            </ProofPane>
+          </div>
+          <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+            <div
+              ref={ref}
+              role="toolbar"
+              aria-label="States checked"
+              onKeyDown={onKeyDown}
+              className="flex min-w-0 flex-wrap gap-2"
+            >
+              {scored.map((s) => {
+                const on = s.state === pick.state;
+                return (
+                  <button
+                    key={s.state}
+                    type="button"
+                    data-key={s.state}
+                    aria-pressed={on}
+                    tabIndex={on ? 0 : -1}
+                    onClick={() => onCurrent(s.state)}
+                    className={chip(on)}
+                  >
+                    {stateLabel(s.state)}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-ui text-fg" aria-live="polite">
+              {render ? `${pct(pick.score)} like the original` : "Not reached, scored 0%"}
+            </p>
+          </div>
+        </div>
+      )}
       <dl className="flex max-w-2xl flex-col gap-3">
         <Row label="Behaviour">
           {original.total > 0 && `Original ${original.passed} of ${original.total}, `}
           kit {v.behaviour.passed} of {v.behaviour.total} checks pass
         </Row>
-        {visual && (
-          <Row label="Looks">
-            {pct(visual.score)} like the original
-            {states && <span className="block text-fg-muted">By state: {states}</span>}
-          </Row>
-        )}
+        {v.visual && <Row label="Looks">{pct(v.visual.score)} like the original overall</Row>}
       </dl>
-      <CopyCommand cmd={`bunx @kesai/verify ${t.kit.registryUrl}`} what="Verify command" />
+      <CopyCommand
+        cmd={`bunx @kesai/verify ${siteSlug}/${part.slug} --url http://localhost:5173/<your-page>`}
+        what="Verify command"
+      />
     </div>
   );
 }

@@ -167,8 +167,12 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntro
             : status && status[0]?.toUpperCase() + status.slice(1)}
         </p>
       )}
-      {part.notes && (
-        <p className="max-w-prose text-ui leading-relaxed text-fg">{firstSentence(part.notes)}</p>
+      {/* Plain words up top; the technical note is in "How it's built". Older parts have
+          only the note, so it stays here for them. */}
+      {(part.summary ?? (t ? null : part.notes)) && (
+        <p className="max-w-prose text-ui leading-relaxed text-fg">
+          {part.summary ?? firstSentence(part.notes ?? "")}
+        </p>
       )}
       {t?.kit ? (
         // The primary action, at the top: jump to the install command in "Get it".
@@ -209,18 +213,14 @@ export function SourceRows({
 }) {
   const t = part.teardown;
   if (!t) {
+    // The header already says an earlier capture isn't traced to source; don't say it twice.
     return part.builtWith ? (
       <dl className="flex max-w-2xl flex-col gap-3">
         <Row label="Built with">
           <Claim claim={part.builtWith} />
         </Row>
-        <Row label="Source">
-          <span className="text-fg-muted">Not traced to its source yet</span>
-        </Row>
       </dl>
-    ) : (
-      <p className="text-ui text-fg-muted">Not traced to its source yet.</p>
-    );
+    ) : null;
   }
   const file = t.source.path.split("/").pop() ?? t.source.path;
   // With a kit, the licence is said in "Get it"; a copyleft original's code sits behind its
@@ -228,6 +228,7 @@ export function SourceRows({
   const gated = Boolean(t.kit && site && !site.copy.canCopyIntoClosedSource);
   return (
     <dl className="flex max-w-2xl flex-col gap-3">
+      {part.notes && <Row label="Structure">{firstSentence(part.notes)}</Row>}
       <Row label="Component">
         {gated ? (
           <span className="font-medium [overflow-wrap:anywhere]">{t.source.component}</span>

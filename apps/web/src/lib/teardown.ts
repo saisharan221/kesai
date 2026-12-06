@@ -105,10 +105,56 @@ export interface GradedMatch {
   diff: MatchDiff;
 }
 
+/**
+ * The kit rendered in one state, to set beside the original's capture. E writes these (paths to
+ * be agreed); until then a dev fixture can mark a state `placeholder`, which reuses the
+ * original's image and is labelled as a placeholder on the page.
+ */
+export interface KitRender extends StateImage {
+  state: PartState;
+  placeholder: boolean;
+}
+
+/** A kit render as a row may carry it: an asset key, or a placeholder (dev fixture only). */
+export interface KitRenderRow {
+  state: PartState;
+  variant: ScreenVariant;
+  key?: string;
+  width?: number;
+  height?: number;
+  placeholder?: true;
+}
+
+/**
+ * Kit renders with their image URLs. A render is cropped to the part's own box, like the
+ * original's crop, so it takes the original state's size when the row doesn't give one.
+ * Placeholders (dev fixture) borrow the original state's capture.
+ */
+export function kitRendersOf(
+  rows: readonly KitRenderRow[],
+  states: readonly StateView[],
+  url: (key: string) => string,
+): KitRender[] {
+  return rows.flatMap((r): KitRender[] => {
+    const original = states
+      .find((s) => s.state === r.state)
+      ?.variants.find((x) => x.variant === r.variant);
+    if (r.placeholder) return original ? [{ ...original, state: r.state, placeholder: true }] : [];
+    const image = r.key ? url(r.key) : "";
+    const width = r.width ?? original?.width;
+    const height = r.height ?? original?.height;
+    return image && width && height
+      ? [{ state: r.state, variant: r.variant, image, width, height, placeholder: false }]
+      : [];
+  });
+}
+
 export interface TeardownPart {
   source: PartSource;
   kit: PartKit | null;
   verification: PartVerification | null;
+  /** The kit in each state, for "Check it"; empty until E's renders land. */
+  kitRenders: KitRender[];
   states: StateView[];
   a11y: PartA11y | null;
   /** Grades for `PartView.matches`, by preview id, in the order the matches are ranked. */

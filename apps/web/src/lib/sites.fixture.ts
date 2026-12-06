@@ -492,10 +492,13 @@ const PARTS: FixturePart[] = [
       },
       notes:
         "A typed date field that opens a month grid under it. Monday-first weeks, today outlined, the chosen day filled in the accent, and Clear in the footer. 32px field, 4px radius.",
+      summary: null,
+      legacy: false,
       matches: [COSS, INTENT, BALLMAC],
       teardown: {
         kit: null,
         verification: null,
+        kitRenders: [],
         source: {
           path: DATE_PATH,
           line: 287,
@@ -628,10 +631,13 @@ const PARTS: FixturePart[] = [
       },
       notes:
         "Picks one company for a record. Search sits in the menu, each result has a colour square, the current one is ticked, and an empty search offers Add new.",
+      summary: null,
+      legacy: false,
       matches: [DICE, HEXTA],
       teardown: {
         kit: null,
         verification: null,
+        kitRenders: [],
         source: {
           path: RELATION_PATH,
           line: 41,
@@ -728,10 +734,13 @@ const PARTS: FixturePart[] = [
       },
       notes:
         "Opportunities grouped by stage. Each column is a value of the record's Stage field with its own tint and count; cards show the record's key fields and drag between columns.",
+      summary: null,
+      legacy: false,
       matches: [],
       teardown: {
         kit: null,
         verification: null,
+        kitRenders: [],
         source: { path: BOARD_PATH, line: 64, component: "RecordBoard", url: blob(BOARD_PATH, 64) },
         states: states(
           [
@@ -907,6 +916,8 @@ const GRAFANA_PART: PartView = {
   },
   notes:
     "Two-column popover: absolute From and To fields with calendar buttons on the left, a searchable list of relative ranges on the right, time zone row in the footer. Compact 32px controls, 2px radius, orange accent on the selected range.",
+  summary: null,
+  legacy: true,
   matches: [BALLMAC_REAL],
   teardown: null,
 };

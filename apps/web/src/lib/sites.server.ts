@@ -37,6 +37,8 @@ import { LOCAL_ON, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
   gradesOf,
+  type KitRenderRow,
+  kitRendersOf,
   type PartKit,
   shownGrade,
   stateViews,
@@ -193,7 +195,12 @@ export interface PartView {
   boxPhone: PartBox | null;
   crop: CropView | null;
   builtWith: BuiltWithClaim | null;
+  /** Technical notes from the capture (role, structure); How it's built shows them. */
   notes: string | null;
+  /** One plain sentence on what the part is, for the part line. Not in the contract yet. */
+  summary: string | null;
+  /** A public capture without source, states or a11y: the page says so and claims no match. */
+  legacy: boolean;
   /** Up to three closest live previews of the same type, best first. */
   matches: MatchEntry[];
   /** v2 teardown of this part; null for parts captured before teardowns. */
@@ -334,17 +341,26 @@ function teardownOf(
 ): TeardownPart | null {
   if (!part.source) return null;
   const review = part.review as PartReview | string | null;
+  const states = stateViews(part.states ?? [], asset, cropOf(part.crop, asset));
+  // Not in the contract yet: E's per-state kit renders (or the dev fixture's placeholders).
+  const renders = (part as PartRow & { kitRenders?: KitRenderRow[] }).kitRenders ?? [];
   return {
     source: part.source,
     kit: part.kit ?? null,
     verification: part.verification ?? null,
-    states: stateViews(part.states ?? [], asset, cropOf(part.crop, asset)),
+    kitRenders: part.kit ? kitRendersOf(renders, states, asset) : [],
+    states,
     a11y: part.a11y ?? null,
     grades: gradesOf(liveMatches(part.matches ?? [], live)),
     noMatch: part.noMatch ?? null,
     review: typeof review === "string" ? { note: review } : review,
     gate: part.gate ?? null,
   };
+}
+
+/** B's stored flag; bundles built before it existed fall back to the same rule. */
+function legacyOf(part: PartRow): boolean {
+  return typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part);
 }
 
 function kitOf(part: PartRow): Pick<PartKit, "kind" | "licence"> | null {
@@ -408,7 +424,7 @@ export function galleryPartsOf(
         builtWith: claimOf(part),
         teardown: summaryOf(part, teardownSite(site), live),
         // B's rule, the one build-sites writes to `legacy`; computed so older bundles agree.
-        legacy: isLegacyPart(part),
+        legacy: legacyOf(part),
       },
     ];
   });
@@ -561,6 +577,8 @@ export function sitePageOf(
     crop: cropOf(part.crop, asset),
     builtWith: claimOf(part),
     notes: part.notes,
+    summary: (part as PartRow & { summary?: string | null }).summary ?? null,
+    legacy: legacyOf(part),
     matches: liveMatches(part.matches ?? [], live).flatMap((m) => {
       const e = byId.get(m.id);
       return e ? [e] : [];

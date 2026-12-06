@@ -1,7 +1,7 @@
 import { humanizeSlug } from "@cc/core";
 import { button, buttonRow, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound, type SearchSchemaInput } from "@tanstack/react-router";
-import { type ReactNode, useCallback } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import {
   Claim,
@@ -11,7 +11,7 @@ import {
   SourceRows,
 } from "../../components/sites/Inspector.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
-import { StateStage } from "../../components/sites/StateStage.tsx";
+import { initialState, StateStage } from "../../components/sites/StateStage.tsx";
 import { CheckIt, GetIt } from "../../components/sites/Steps.tsx";
 import { useRovingRow } from "../../components/sites/useRovingRow.ts";
 import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo } from "../../lib/seo.ts";
@@ -225,6 +225,8 @@ function ProductHeader({ page }: { page: SitePage }) {
             )}
             {!isVerified(t.gate) && ", in review"}.
           </>
+        ) : page.parts.every((p) => p.legacy) ? (
+          "Earlier capture: not traced to source, no kit."
         ) : (
           <>
             Public pages{firstCapture ? `, captured ${captureDate(firstCapture)}` : ""}, not traced
@@ -258,6 +260,10 @@ function SitePageView() {
     (key: string) => navigate({ search: { part: key }, replace: true, resetScroll: false }),
     [navigate],
   );
+  // One selected state for the part, shared by "See it" and "Check it".
+  const first = selected ? initialState(selected) : "";
+  const [state, setState] = useState(first);
+  useEffect(() => setState(first), [first]);
 
   if (!page || !screen) {
     return (
@@ -318,23 +324,36 @@ function SitePageView() {
               screenParts={screenParts}
               part={selected}
               onSelectPart={select}
+              current={state}
+              onCurrent={setState}
             />
           </Section>
-          <Section id="how-its-built" title="How it's built">
-            <SourceRows site={s.teardown} part={selected} screen={screen} />
-          </Section>
+          {(selected.teardown || selected.builtWith) && (
+            <Section id="how-its-built" title="How it's built">
+              <SourceRows site={s.teardown} part={selected} screen={screen} />
+            </Section>
+          )}
           {selected.teardown?.kit ? (
             <Section id="get-it" title="Get it">
               <GetIt key={selected.key} siteName={s.name} site={s.teardown} part={selected} />
             </Section>
           ) : (
-            <Section id="match" title={matchHeading(selected)}>
-              <MatchSection key={selected.key} siteName={s.name} part={selected} />
-            </Section>
+            // A legacy capture makes no match claim at all: that's where a false "no match" lived.
+            !selected.legacy && (
+              <Section id="match" title={matchHeading(selected)}>
+                <MatchSection key={selected.key} siteName={s.name} part={selected} />
+              </Section>
+            )
           )}
           {selected.teardown?.kit && selected.teardown.verification && (
             <Section id="check-it" title="Check it">
-              <CheckIt part={selected} />
+              <CheckIt
+                siteSlug={s.slug}
+                siteName={s.name}
+                part={selected}
+                current={state}
+                onCurrent={setState}
+              />
             </Section>
           )}
         </div>
