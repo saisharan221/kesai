@@ -18,6 +18,7 @@ import {
   isLegacyPart,
   type PartBox,
   type PartCrop,
+  type PartDeep,
   type PublishedPartState,
   type ScreenTheme,
   type ScreenVariant,
@@ -26,8 +27,9 @@ import type { NewSite, NewSitePart, NewSiteScreen } from "@cc/db";
 import sharp, { type Sharp } from "sharp";
 import {
   imageFile,
-  loadSites,
   logoFile,
+  type Part,
+  type Screen,
   type Site,
   screenSourceUrl,
   siteDir,
@@ -130,6 +132,42 @@ async function cropOne(file: Buffer, box: PartBox, margin = 10) {
     width: out.width ?? rect.width,
     height: out.height ?? rect.height,
     tone: await edgeTone(cut),
+  };
+}
+
+/**
+ * The part's deep capture with each recording (webm) and its frames stored under content-hashed
+ * keys, `sites/<site>/<screen>-<part>-<flow>-<variant>-<hash>.webm` (frames `…-NN-…webp`). A
+ * recording listed in the evidence but missing on disk fails the build.
+ */
+export function deepAssets(
+  site: Site,
+  screen: Screen,
+  part: Part,
+  files: Files,
+  contentDir = CONTENT_DIR,
+): PartDeep | null {
+  const deep = part.deep;
+  if (!deep) return null;
+  const store = (rel: string, name: string, ext: string) => {
+    const file = path.join(siteDir(site.slug, contentDir), rel);
+    if (!fs.existsSync(file)) {
+      throw new Error(`${site.slug}/${screen.slug}/${part.slug}: recording ${rel} is missing`);
+    }
+    const data = fs.readFileSync(file);
+    const key = `sites/${site.slug}/${screen.slug}-${part.slug}-${name}-${shortHash(data)}.${ext}`;
+    files.put(key, data);
+    return key;
+  };
+  return {
+    ...deep,
+    recordings: deep.recordings.map((r) => ({
+      ...r,
+      file: store(r.file, `${r.flow}-${r.variant}`, "webm"),
+      frames: r.frames.map((f, i) =>
+        store(f, `${r.flow}-${String(i + 1).padStart(2, "0")}-${r.variant}`, "webp"),
+      ),
+    })),
   };
 }
 
@@ -403,6 +441,7 @@ export async function buildSite(
         kit: part.kit ?? null,
         verification: part.verification ?? null,
         summary: part.summary ?? null,
+        deep: part.status === "hidden" ? null : deepAssets(site, screen, part, files, contentDir),
         legacy: isLegacyPart(part),
         // Only a completed review is public (who approved it and when); notes stay in git.
         review:

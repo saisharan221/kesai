@@ -583,6 +583,46 @@ describe("teardowns build", () => {
     expect(failuresOf(praise)).toEqual(["notes"]);
   });
 
+  it("stores recordings and frames under hashed keys, and fails an unnamed screen-reader step", async () => {
+    const d = await content();
+    fs.mkdirSync(path.join(d, "twenty", "recordings"));
+    fs.writeFileSync(path.join(d, "twenty", "recordings", "sort.webm"), "webm bytes");
+    fs.writeFileSync(path.join(d, "twenty", "recordings", "sort.01.webp"), "webp bytes");
+    const deep = (key: string) =>
+      parsed((r) => {
+        (part0(r).a11y as Record<string, unknown>).screenReader = {
+          tool: "@guidepup/virtual-screen-reader@0.33.0",
+          flow: "open-escape",
+          steps: [{ key, spoken: ["combobox, Sort"] }],
+          checkedAt: "2026-12-06T10:00:00.000Z",
+        };
+        part0(r).deep = {
+          recordings: [
+            {
+              flow: "open-escape",
+              file: "recordings/sort.webm",
+              frames: ["recordings/sort.01.webp"],
+              steps: [{ key: "Enter" }],
+              variant: "light",
+            },
+          ],
+        };
+      });
+    const put: string[] = [];
+    const rows = await buildSite(deep("Enter"), { put: (k) => put.push(k) }, d);
+    const rec = rows.parts[0]?.deep?.recordings[0];
+    expect(rec?.file).toMatch(/^sites\/twenty\/people-sort-open-escape-light-[0-9a-f]{10}\.webm$/);
+    expect(rec?.frames[0]).toMatch(
+      /^sites\/twenty\/people-sort-open-escape-01-light-[0-9a-f]{10}\.webp$/,
+    );
+    expect(put).toContain(rec?.file ?? "-");
+    const plan = planPublish({ generatedAt: "", ...rows }, () => false);
+    expect(plan.rows.parts[0]?.a11y?.screenReader?.steps[0]?.key).toBe("Enter");
+    expect(failuresOf(deep(""))).toEqual(["deep"]);
+    fs.rmSync(path.join(d, "twenty", "recordings", "sort.webm"));
+    await expect(buildSite(deep("Enter"), { put: () => {} }, d)).rejects.toThrow(/missing/);
+  });
+
   it("never publishes an unreviewed no-match", async () => {
     const site = parsed((r) => {
       part0(r).matches = [];

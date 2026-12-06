@@ -12,6 +12,7 @@ import {
   REAL_BRANDS,
   type ScreenTheme,
   specsSanity,
+  unnamedScreenReaderSteps,
 } from "@cc/core/sites";
 import { isSourceTraced, type Part, type Screen, type Site } from "./content.ts";
 import { fileProblem, type LicenceRecord, readLicenceRecord } from "./licences.ts";
@@ -28,6 +29,7 @@ export const GATE_RULES = {
   kit: "kit does not fit the site's licence or lacks verification",
   verification: "verification missing, failing, or not covering the kit's fixes",
   licence: "a touched file is not under the site's licence (or is commercial)",
+  deep: "a screen-reader step does not name the key that was pressed",
   ungraded: "a match without grade and diff",
   specs: "screen specs fail the sanity check",
   notes: "style notes praise instead of naming a mechanism",
@@ -138,6 +140,10 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
 
   if (ctx.screen.specs) {
     for (const problem of specsSanity(ctx.screen.specs, ctx.theme)) fail("specs", problem);
+  }
+  const unnamed = unnamedScreenReaderSteps(part.a11y);
+  if (unnamed.length) {
+    fail("deep", `screen-reader step ${unnamed.join(", ")} does not name its key`);
   }
   if (part.summary && GENERIC_PRAISE.test(part.summary)) {
     fail("notes", `summary says "${GENERIC_PRAISE.exec(part.summary)?.[0]}": say what it is`);

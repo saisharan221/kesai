@@ -2,14 +2,15 @@
 //
 //   tools/kits/records/<site>/<part>.json     a kit (partKitSchema), written by tools/kits (D)
 //   tools/verify/results/<site>/<part>.json   a verification (+ original, + raw runs), tools/verify (E)
+//   content/<site>/evidence/<part>.json        deep capture (measured, recordings, screen reader), A
 //
 // `<part>` is the part slug; it must name exactly one part of the site. A record for a part that
 // does not exist is an error, so a renamed part cannot silently lose its kit.
 import fs from "node:fs";
 import path from "node:path";
-import { partKitSchema, verificationFileSchema } from "@cc/core/sites";
+import { evidenceOf, partKitSchema, verificationFileSchema } from "@cc/core/sites";
 import { loadSites, type Site } from "./content.ts";
-import { REPO_ROOT } from "./paths.ts";
+import { CONTENT_DIR, REPO_ROOT } from "./paths.ts";
 
 export const KITS_DIR = path.join(REPO_ROOT, "tools/kits/records");
 export const VERIFY_DIR = path.join(REPO_ROOT, "tools/verify/results");
@@ -17,6 +18,8 @@ export const VERIFY_DIR = path.join(REPO_ROOT, "tools/verify/results");
 export interface RecordDirs {
   kits?: string;
   verify?: string;
+  /** The content folder; evidence is read from `<content>/<site>/evidence/`. */
+  content?: string;
 }
 
 function readRecords(dir: string, site: string): Map<string, unknown> {
@@ -63,7 +66,8 @@ function pendingResult(value: unknown): boolean {
 export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
   const kits = readRecords(dirs.kits ?? KITS_DIR, site.slug);
   const results = readRecords(dirs.verify ?? VERIFY_DIR, site.slug);
-  if (!kits.size && !results.size) return site;
+  const evidence = readRecords(path.join(dirs.content ?? CONTENT_DIR, site.slug, "evidence"), "");
+  if (!kits.size && !results.size && !evidence.size) return site;
   const bySlug = new Map<string, number>();
   for (const screen of site.screens) {
     for (const part of screen.parts) bySlug.set(part.slug, (bySlug.get(part.slug) ?? 0) + 1);
@@ -72,6 +76,7 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
   for (const [kind, records] of [
     ["kit", kits],
     ["verification", results],
+    ["evidence", evidence],
   ] as const) {
     for (const slug of records.keys()) {
       const n = bySlug.get(slug) ?? 0;
@@ -110,6 +115,32 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
           }
           next.verification = parsed.data;
         }
+        if (evidence.has(part.slug)) {
+          let found: ReturnType<typeof evidenceOf>;
+          try {
+            found = evidenceOf(evidence.get(part.slug));
+          } catch (error) {
+            const detail =
+              error && typeof error === "object" && "issues" in error
+                ? issues(error as Parameters<typeof issues>[0])
+                : String(error);
+            throw new Error(`${where("evidence", part.slug)} is invalid:\n${detail}`);
+          }
+          if (found.deep) {
+            if (part.deep)
+              throw new Error(`${where("evidence", part.slug)}: the part also has deep`);
+            next.deep = found.deep;
+          }
+          if (found.screenReader) {
+            if (!part.a11y) {
+              throw new Error(`${where("evidence", part.slug)}: a screen reader run, but no a11y`);
+            }
+            if (part.a11y.screenReader) {
+              throw new Error(`${where("evidence", part.slug)}: a11y.screenReader is also inline`);
+            }
+            next.a11y = { ...part.a11y, screenReader: found.screenReader };
+          }
+        }
         return next;
       }),
     })),
@@ -118,5 +149,5 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
 
 /** Every site (or only these) with its kit and verification records attached. */
 export function loadTeardowns(only?: readonly string[], dirs: RecordDirs = {}): Site[] {
-  return loadSites(undefined, only).map((site) => attachRecords(site, dirs));
+  return loadSites(dirs.content, only).map((site) => attachRecords(site, dirs));
 }

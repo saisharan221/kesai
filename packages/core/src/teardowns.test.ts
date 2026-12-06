@@ -3,11 +3,13 @@
 import { describe, expect, it } from "bun:test";
 import {
   designMdPathSchema,
+  evidenceOf,
   isLegacyPart,
   keyboardCheckSchema,
   partKitSchema,
   partSummarySchema,
   partVerificationSchema,
+  unnamedScreenReaderSteps,
   verificationFileSchema,
 } from "./sites.ts";
 
@@ -57,6 +59,15 @@ describe("kit", () => {
     const { sourceFiles: _s, ...bare } = extracted;
     expect(ok(partKitSchema, bare)).toBe(false);
     expect(ok(partKitSchema, { ...extracted, basis: rebuild.basis })).toBe(false);
+  });
+
+  it("takes one-line wiring and theme instructions", () => {
+    const lines = {
+      wiring: "Pass onRun to CommandMenu; items dispatch kesai:run by default",
+      theme: 'Twenty\'s look scoped to the part; set data-kesai-theme="host" to inherit your theme',
+    };
+    expect(ok(partKitSchema, { ...rebuild, ...lines })).toBe(true);
+    expect(ok(partKitSchema, { ...rebuild, wiring: "Two\nlines here, not one" })).toBe(false);
   });
 
   it("must be usable in closed source", () => {
@@ -176,5 +187,105 @@ describe("part summary", () => {
     expect(ok(partSummarySchema, "Short")).toBe(false);
     expect(ok(partSummarySchema, "x".repeat(91))).toBe(false);
     expect(ok(partSummarySchema, "A panel.\nWith a second line")).toBe(false);
+  });
+});
+
+describe("deep capture", () => {
+  const evidence = {
+    capturedAt: "2026-12-06T18:52:29.964Z",
+    deepCapturedAt: "2026-12-06T21:07:20.893Z",
+    states: [{ ignored: true }],
+    measured: {
+      values: [
+        {
+          element: "panel",
+          property: "fontSize",
+          value: "13px",
+          variant: "light",
+          source: { path: "packages/ui/Panel.scss", line: 12 },
+          token: "--font-size-md",
+        },
+      ],
+      motion: [
+        { element: "panel", property: "width", durationMs: 300, easing: "ease", trigger: "open" },
+      ],
+      checkedAt: "2026-12-06T21:06:33.580Z",
+    },
+    recordings: [
+      {
+        flow: "open-escape",
+        file: "recordings/a.open-escape.light.webm",
+        frames: ["recordings/a.open-escape.01.light.webp"],
+        steps: [{ key: "⌘K", note: "Open" }],
+        variant: "light",
+        durationMs: 2400,
+      },
+    ],
+    screenReader: {
+      tool: "@guidepup/virtual-screen-reader@0.33.0",
+      flow: "open-escape",
+      steps: [
+        { key: "⌘K", spoken: ["textbox, Search"] },
+        { key: "Escape", spoken: [] },
+      ],
+      checkedAt: "2026-12-06T21:07:00.000Z",
+    },
+  };
+
+  it("reads A's evidence file: deep keeps measured and recordings, screen reader apart", () => {
+    const { deep, screenReader } = evidenceOf(evidence);
+    expect(deep?.capturedAt).toBe("2026-12-06T21:07:20.893Z");
+    expect(deep?.measured?.values[0]?.token).toBe("--font-size-md");
+    expect(deep?.recordings[0]?.frames).toHaveLength(1);
+    expect(deep && ("states" in deep || "screenReader" in deep)).toBe(false);
+    expect(screenReader?.steps[1]?.spoken).toEqual([]);
+    expect(evidenceOf({ capturedAt: "2026-12-06T18:52:29.964Z", states: [] })).toEqual({
+      deep: null,
+      screenReader: null,
+    });
+  });
+
+  it("keeps a value's state, a motion's delay and long layered shadows", () => {
+    const shadow = Array.from({ length: 6 }, (_, i) => `rgba(0, 0, 0, 0.0${i}) 0px ${i}px 8px 0px`)
+      .join(", ")
+      .padEnd(284, " ");
+    const { deep } = evidenceOf({
+      ...evidence,
+      measured: {
+        ...evidence.measured,
+        values: [{ element: "dialog", property: "shadow", value: shadow.trim(), state: "open" }],
+        motion: [{ ...evidence.measured.motion[0], delayMs: 50 }],
+      },
+    });
+    expect(deep?.measured?.values[0]?.state).toBe("open");
+    expect(deep?.measured?.motion[0]?.delayMs).toBe(50);
+  });
+
+  it("rejects a malformed capture and finds unnamed screen-reader steps", () => {
+    expect(() =>
+      evidenceOf({ ...evidence, recordings: [{ ...evidence.recordings[0], variant: "x" }] }),
+    ).toThrow();
+    const { screenReader } = evidenceOf({
+      ...evidence,
+      screenReader: { ...evidence.screenReader, steps: [{ key: " ", spoken: ["button"] }] },
+    });
+    const a11y = { role: "dialog", keyboard: [], screenReader: screenReader ?? undefined };
+    expect(unnamedScreenReaderSteps(a11y)).toEqual([1]);
+    expect(
+      unnamedScreenReaderSteps({
+        ...a11y,
+        screenReader: evidenceOf(evidence).screenReader ?? undefined,
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe("toolbar and color-picker types", () => {
+  it("classifies tool bars and colour pickers into their own pools", async () => {
+    const { classifyType } = await import("./taxonomy.ts");
+    expect(classifyType({ name: "toolbar" })).toBe("toolbar");
+    expect(classifyType({ name: "toggle-group" })).toBe("toolbar");
+    expect(classifyType({ name: "color-picker" })).toBe("color-picker");
+    expect(classifyType({ name: "colour-picker-with-swatches" })).toBe("color-picker");
   });
 });
