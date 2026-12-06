@@ -11,8 +11,8 @@
  *   detail it holds, so the empty background two panels share can't carry the score.
  * - colour: 1 minus the mean colour distance over 8×8 px blocks, which catches a theme mismatch.
  *
- * Before scoring, the render is aligned on the original: the shift within ±MAX_SHIFT px (≈5% of
- * the width) that lines their structure up best. Placement a few pixels off is not a different
+ * Before scoring, the render is aligned on the original: the shift within ±5% of each of the
+ * original's dimensions (min 1 px) that lines their structure up best. Placement a few pixels off is not a different
  * look; a different layout finds no shift that fits.
  *
  * score = 100 × structure^STRUCTURE_POWER × colour^COLOUR_POWER, clamped to 0–100.
@@ -204,8 +204,14 @@ export interface VisualScore {
   colour: number;
 }
 
-/** Largest shift tried when aligning, in px at NORMAL_WIDTH (≈5% of the width). */
-export const MAX_SHIFT = 6;
+/** Largest shift tried when aligning, as a share of each dimension of the original (min 1 px). */
+export const MAX_SHIFT_SHARE = 0.05;
+
+/** The shift limits for an original `width × height` px (at NORMAL_WIDTH): per axis. */
+export const shiftLimits = (width: number, height: number) => ({
+  x: Math.max(1, Math.round(width * MAX_SHIFT_SHARE)),
+  y: Math.max(1, Math.round(height * MAX_SHIFT_SHARE)),
+});
 
 /** `r` moved by (dx, dy), the uncovered edge filled with its own edge tone. */
 export function shift(r: Raster, dx: number, dy: number): Raster {
@@ -233,19 +239,26 @@ export function shift(r: Raster, dx: number, dy: number): Raster {
 }
 
 /**
- * Align `b` on `a`: the shift within ±MAX_SHIFT that maximises structure. A rebuild placed a few
- * pixels lower than the original is the same picture; a different layout finds no shift that
- * lines its rows up, so it stays low. Coarse pass on even shifts, then refined around the best.
+ * Align `b` on `a`: the shift within `limits` (±5% of each of the original's dimensions) that
+ * maximises structure. A rebuild placed a few pixels lower than the original is the same picture;
+ * a different layout finds no shift that lines its rows up, so it stays low. Per axis, so a short
+ * part (a toolbar) can't be rescued by sliding it a large share of its own height. Coarse pass,
+ * then refined around the best.
  */
-export function align(a: Raster, b: Raster): { dx: number; dy: number; structure: number } {
+export function align(
+  a: Raster,
+  b: Raster,
+  limits = shiftLimits(a.width, a.height),
+): { dx: number; dy: number; structure: number } {
   let best = { dx: 0, dy: 0, structure: structure(a, b) };
   const tryAt = (dx: number, dy: number) => {
-    if (Math.abs(dx) > MAX_SHIFT || Math.abs(dy) > MAX_SHIFT) return;
+    if (Math.abs(dx) > limits.x || Math.abs(dy) > limits.y) return;
     const v = structure(a, shift(b, dx, dy));
     if (v > best.structure) best = { dx, dy, structure: v };
   };
-  for (let dy = -MAX_SHIFT; dy <= MAX_SHIFT; dy += 2) {
-    for (let dx = -MAX_SHIFT; dx <= MAX_SHIFT; dx += 2) tryAt(dx, dy);
+  const step = (n: number) => (n >= 4 ? 2 : 1);
+  for (let dy = -limits.y; dy <= limits.y; dy += step(limits.y)) {
+    for (let dx = -limits.x; dx <= limits.x; dx += step(limits.x)) tryAt(dx, dy);
   }
   const { dx: cx, dy: cy } = best;
   for (let dy = cy - 1; dy <= cy + 1; dy++) {
@@ -256,7 +269,9 @@ export function align(a: Raster, b: Raster): { dx: number; dy: number; structure
 
 export async function compare(a: Raster, b: Raster): Promise<VisualScore> {
   const [na, nb] = await normalise(a, b);
-  const { dx, dy, structure: s } = align(na, nb);
+  // Limits from the original's own height at this width, not the padded one.
+  const ownHeight = Math.max(1, Math.round((a.height * na.width) / a.width));
+  const { dx, dy, structure: s } = align(na, nb, shiftLimits(na.width, ownHeight));
   const c = colour(na, shift(nb, dx, dy));
   const raw = Math.max(0, s) ** STRUCTURE_POWER * Math.max(0, c) ** COLOUR_POWER;
   return {
