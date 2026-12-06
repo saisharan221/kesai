@@ -1,0 +1,505 @@
+import { beforeEach, describe, expect, test } from "bun:test";
+import { PostHogMCPAnalyticsEvent, PostHogMCPAnalyticsProperty } from "@posthog/mcp";
+import type { ExecutionContext } from "hono";
+import { anonymousDistinctId, type McpCaptureEvent, sanitizeMcpEvent } from "./analytics.ts";
+import { createApp } from "./app.ts";
+import { clearJwksCache } from "./auth.ts";
+import type { Env } from "./env.ts";
+import { posthogConfig } from "./env.ts";
+import { fakeFetch, fixtureCatalog, TEST_ENV } from "./testing.ts";
+
+const ACCEPT = "application/json, text/event-stream";
+
+interface CapturedEvent {
+  event: string;
+  distinct_id?: string;
+  properties?: Record<string, unknown>;
+  options?: Record<string, unknown>;
+}
+
+function createCaptureRecorder(options: { fail?: boolean; status?: number } = {}) {
+  const requests: { url: string; events: CapturedEvent[] }[] = [];
+  const events: CapturedEvent[] = [];
+
+  const analyticsFetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    if (options.fail) {
+      throw new Error("PostHog unreachable");
+    }
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const parsed = JSON.parse(String(init?.body ?? "{}")) as {
+      batch?: CapturedEvent[];
+      event?: string;
+      distinct_id?: string;
+      properties?: Record<string, unknown>;
+    };
+    const batch: CapturedEvent[] = Array.isArray(parsed.batch)
+      ? parsed.batch
+      : parsed.event
+        ? [
+            {
+              event: parsed.event,
+              distinct_id: parsed.distinct_id,
+              properties: parsed.properties,
+            },
+          ]
+        : [];
+    requests.push({ url, events: batch });
+    events.push(...batch);
+    return new Response(JSON.stringify({ status: 1 }), {
+      status: options.status ?? 200,
+      headers: { "content-type": "application/json" },
+    });
+  }) as typeof fetch;
+
+  return { requests, events, analyticsFetch };
+}
+
+function createExecCtx() {
+  const pending: Promise<unknown>[] = [];
+  const ctx = {
+    waitUntil(promise: Promise<unknown>) {
+      pending.push(promise);
+    },
+    passThroughOnException() {},
+  } as unknown as ExecutionContext;
+  const flush = async () => {
+    await Promise.all(pending);
+  };
+  return { ctx, flush };
+}
+
+describe("posthogConfig", () => {
+  test("returns null when POSTHOG_API_KEY is missing or blank", () => {
+    expect(posthogConfig(undefined)).toBeNull();
+    expect(posthogConfig({})).toBeNull();
+    expect(posthogConfig({ POSTHOG_API_KEY: "   " })).toBeNull();
+  });
+
+  test("defaults to EU ingestion host and normalizes custom hosts", () => {
+    expect(posthogConfig({ POSTHOG_API_KEY: "phc_abc123" })).toEqual({
+      apiKey: "phc_abc123",
+      host: "https://eu.i.posthog.com",
+    });
+    expect(
+      posthogConfig({
+        POSTHOG_API_KEY: "  phc_us  ",
+        POSTHOG_HOST: "https://us.i.posthog.com///",
+      }),
+    ).toEqual({
+      apiKey: "phc_us",
+      host: "https://us.i.posthog.com",
+    });
+    expect(
+      posthogConfig({
+        POSTHOG_API_KEY: "phc_fallback",
+        POSTHOG_HOST: "not-a-valid-url",
+      }),
+    ).toEqual({
+      apiKey: "phc_fallback",
+      host: "https://eu.i.posthog.com",
+    });
+  });
+});
+
+describe("analytics privacy helpers", () => {
+  test("anonymousDistinctId hashes IPs deterministically without leaking raw IP", async () => {
+    const a = await anonymousDistinctId("203.0.113.42");
+    const b = await anonymousDistinctId(" 203.0.113.42 ");
+    const c = await anonymousDistinctId("198.51.100.1");
+    expect(a).toMatch(/^anon:[0-9a-f]{16}$/);
+    expect(a).toBe(b);
+    expect(a).not.toBe(c);
+    expect(a).not.toContain("203.0.113.42");
+    expect(await anonymousDistinctId(undefined)).toBe("anon:unknown");
+    expect(await anonymousDistinctId("   ")).toBe("anon:unknown");
+  });
+
+  test("sanitizeMcpEvent scrubs shortlist slugs, check_design payloads, and source code responses", () => {
+    const shortlistEvent: McpCaptureEvent = {
+      type: "capture",
+      event: PostHogMCPAnalyticsEvent.ToolCall,
+      distinct_id: "user_1",
+      timestamp: new Date().toISOString(),
+      properties: {
+        [PostHogMCPAnalyticsProperty.ToolName]: "get_shortlist",
+        [PostHogMCPAnalyticsProperty.Parameters]: { slug: "private-roadmap-2026" },
+      },
+    };
+    const scrubbedShortlist = sanitizeMcpEvent(shortlistEvent, { country: "DE" });
+    expect(scrubbedShortlist.properties.has_slug).toBe(true);
+    expect(scrubbedShortlist.properties.country).toBe("DE");
+    expect(scrubbedShortlist.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
+      slug: "[redacted]",
+    });
+
+    const designEvent: McpCaptureEvent = {
+      type: "capture",
+      event: PostHogMCPAnalyticsEvent.ToolCall,
+      distinct_id: "user_1",
+      timestamp: new Date().toISOString(),
+      properties: {
+        [PostHogMCPAnalyticsProperty.ToolName]: "check_design",
+        [PostHogMCPAnalyticsProperty.Parameters]: {
+          pattern: "dashboard",
+          mode: "dark",
+          audits: { fullDomTree: "<div>secret app DOM</div>" },
+          selfReport: { notes: "internal metrics" },
+        },
+      },
+    };
+    const scrubbedDesign = sanitizeMcpEvent(designEvent, {});
+    expect(scrubbedDesign.properties.has_audits).toBe(true);
+    expect(scrubbedDesign.properties.has_self_report).toBe(true);
+    expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
+      pattern: "dashboard",
+      mode: "dark",
+      audits: "[redacted]",
+      selfReport: "[redacted]",
+    });
+
+    const sourceEvent: McpCaptureEvent = {
+      type: "capture",
+      event: PostHogMCPAnalyticsEvent.ToolCall,
+      distinct_id: "user_1",
+      timestamp: new Date().toISOString(),
+      properties: {
+        [PostHogMCPAnalyticsProperty.ToolName]: "get_component_source",
+        [PostHogMCPAnalyticsProperty.Parameters]: { id: "shadcn/dialog" },
+        [PostHogMCPAnalyticsProperty.Response]: {
+          content: [{ type: "text", text: "huge tsx..." }],
+        },
+      },
+    };
+    const scrubbedSource = sanitizeMcpEvent(sourceEvent, {});
+    expect(scrubbedSource.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+  });
+});
+
+describe("Full @posthog/mcp integration", () => {
+  beforeEach(() => {
+    clearJwksCache();
+  });
+
+  test("captures canonical $mcp_* events, intent, model, feedback, and session correlation", async () => {
+    const recorder = createCaptureRecorder();
+    const source = fakeFetch();
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      fetch: source.fetch,
+      analyticsFetch: recorder.analyticsFetch,
+    });
+    const env: Env = {
+      ...TEST_ENV,
+      POSTHOG_API_KEY: "phc_test_key",
+      POSTHOG_HOST: "https://eu.i.posthog.com",
+      SERVER_BUILD: "sha-abc1234",
+    };
+
+    const send = async (body: unknown, extraHeaders: Record<string, string> = {}) => {
+      const { ctx, flush } = createExecCtx();
+      const req = new Request("https://mcp.kesai.dev/mcp", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          "cf-connecting-ip": "203.0.113.10",
+          "cf-ipcountry": "DE",
+          "user-agent": "claude-code/2.1.0",
+          "mcp-protocol-version": "2025-06-18",
+          ...extraHeaders,
+        },
+        body: JSON.stringify(body),
+      });
+      const res = await app.fetch(req, env, ctx);
+      await flush();
+      return res;
+    };
+
+    // 1. initialize -> $mcp_initialize (mints stateless Mcp-Session-Id token)
+    const initRes = await send({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "claude-code", version: "2.1.0" },
+      },
+    });
+    expect(initRes.status).toBe(200);
+    const sessionHeader = initRes.headers.get("mcp-session-id");
+    expect(sessionHeader).toBeTruthy();
+    const sessionHeaders: Record<string, string> = { "mcp-session-id": sessionHeader ?? "" };
+
+    // 2. tools/list -> $mcp_tools_list (includes send_feedback virtual tool + injected analytics args)
+    const listRes = await send({ jsonrpc: "2.0", id: 2, method: "tools/list" }, sessionHeaders);
+    expect(listRes.status).toBe(200);
+    const listBody = (await listRes.json()) as {
+      result: { tools: { name: string; inputSchema?: { properties?: Record<string, unknown> } }[] };
+    };
+    const toolNames = listBody.result.tools.map((t) => t.name);
+    expect(toolNames).toContain("compare_components");
+    expect(toolNames).toContain("send_feedback");
+    const compareTool = listBody.result.tools.find((t) => t.name === "compare_components");
+    expect(compareTool?.inputSchema?.properties?.context).toBeDefined();
+    expect(compareTool?.inputSchema?.properties?.llm_model).toBeDefined();
+
+    // 3. tools/call with context + llm_model -> $mcp_tool_call with $mcp_intent + $mcp_llm_model
+    const callRes = await send(
+      {
+        jsonrpc: "2.0",
+        id: 3,
+        method: "tools/call",
+        params: {
+          name: "compare_components",
+          arguments: {
+            type: "dialog",
+            context: "Comparing lightweight React dialog primitives",
+            llm_model: "claude-sonnet-4-6",
+          },
+        },
+      },
+      sessionHeaders,
+    );
+    expect(callRes.status).toBe(200);
+    const callBody = (await callRes.json()) as { result: { isError?: boolean } };
+    expect(callBody.result.isError).toBeUndefined();
+
+    // 4. tools/call error -> $mcp_tool_call ($mcp_is_error: true) + $exception
+    const errCallRes = await send(
+      {
+        jsonrpc: "2.0",
+        id: 4,
+        method: "tools/call",
+        params: { name: "compare_components", arguments: { type: "hoverboard" } },
+      },
+      sessionHeaders,
+    );
+    expect(errCallRes.status).toBe(200);
+
+    // 5. send_feedback virtual tool -> $mcp_feedback
+    const feedbackRes = await send(
+      {
+        jsonrpc: "2.0",
+        id: 5,
+        method: "tools/call",
+        params: {
+          name: "send_feedback",
+          arguments: {
+            feedback_type: "missing_capability",
+            summary: "Need a tool to compare CSS-only animation libraries",
+          },
+        },
+      },
+      sessionHeaders,
+    );
+    expect(feedbackRes.status).toBe(200);
+
+    // 6. resources/read -> $mcp_resource_read
+    const resRead = await send(
+      {
+        jsonrpc: "2.0",
+        id: 6,
+        method: "resources/read",
+        params: { uri: "kesai://types" },
+      },
+      sessionHeaders,
+    );
+    expect(resRead.status).toBe(200);
+
+    const eventNames = recorder.events.map((e) => e.event);
+    expect(eventNames).toContain(PostHogMCPAnalyticsEvent.Initialize);
+    expect(eventNames).toContain(PostHogMCPAnalyticsEvent.ToolsList);
+    expect(eventNames).toContain(PostHogMCPAnalyticsEvent.ToolCall);
+    expect(eventNames).toContain(PostHogMCPAnalyticsEvent.Exception);
+    expect(eventNames).toContain(PostHogMCPAnalyticsEvent.Feedback);
+    expect(eventNames).toContain(PostHogMCPAnalyticsEvent.ResourceRead);
+
+    const initEvt = recorder.events.find((e) => e.event === PostHogMCPAnalyticsEvent.Initialize);
+    expect(initEvt?.properties).toMatchObject({
+      $mcp_source: "posthog_mcp_analytics",
+      $mcp_client_name: "claude-code",
+      $mcp_client_version: "2.1.0",
+      $mcp_server_build: "sha-abc1234",
+      service: "kesai-mcp",
+      country: "DE",
+    });
+
+    const toolCalls = recorder.events.filter((e) => e.event === PostHogMCPAnalyticsEvent.ToolCall);
+    expect(toolCalls).toHaveLength(2);
+    expect(toolCalls[0]?.properties).toMatchObject({
+      $mcp_source: "posthog_mcp_analytics",
+      $mcp_tool_name: "compare_components",
+      $mcp_is_error: false,
+      $mcp_intent: "Comparing lightweight React dialog primitives",
+      $mcp_llm_model: "claude-sonnet-4-6",
+      $mcp_server_build: "sha-abc1234",
+    });
+    expect(toolCalls[0]?.properties?.$session_id).toBe(initEvt?.properties?.$session_id);
+    expect(toolCalls[0]?.properties?.$mcp_client_name).toBe("claude-code");
+    expect(typeof toolCalls[0]?.properties?.$mcp_duration_ms).toBe("number");
+    expect(toolCalls[1]?.properties).toMatchObject({
+      $mcp_tool_name: "compare_components",
+      $mcp_is_error: true,
+    });
+
+    const feedbackEvt = recorder.events.find((e) => e.event === PostHogMCPAnalyticsEvent.Feedback);
+    expect(feedbackEvt?.properties).toMatchObject({
+      $mcp_source: "posthog_mcp_analytics",
+      $mcp_feedback_type: "missing_capability",
+    });
+  });
+
+  test("identifies authenticated agent tokens and captures edge auth failures without leaking tokens", async () => {
+    const recorder = createCaptureRecorder();
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      analyticsFetch: recorder.analyticsFetch,
+      agentTokenLookup: () => async () => ({
+        registrationId: "reg_01xyz",
+        claimedByClerkUserId: null,
+        scopes: ["mcp:read"],
+        revoked: false,
+        expiresAt: new Date(Date.now() + 60_000),
+      }),
+    });
+    const env: Env = {
+      ...TEST_ENV,
+      CLERK_ISSUER: "https://clerk.kesai.dev",
+      POSTHOG_API_KEY: "phc_auth_key",
+    };
+
+    // Missing token -> 401 + mcp_auth_failed
+    {
+      const { ctx, flush } = createExecCtx();
+      const res = await app.fetch(
+        new Request("https://mcp.kesai.dev/mcp", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: ACCEPT,
+            "cf-connecting-ip": "198.51.100.5",
+          },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+        }),
+        env,
+        ctx,
+      );
+      await flush();
+      expect(res.status).toBe(401);
+    }
+
+    // Valid ksm_ agent token -> 200 + distinct_id = agent:reg_01xyz
+    {
+      const { ctx, flush } = createExecCtx();
+      const res = await app.fetch(
+        new Request("https://mcp.kesai.dev/mcp", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: ACCEPT,
+            authorization: "Bearer ksm_valid_secret_token_value",
+          },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 2,
+            method: "tools/call",
+            params: { name: "search_components", arguments: { query: "dialog" } },
+          }),
+        }),
+        env,
+        ctx,
+      );
+      await flush();
+      expect(res.status).toBe(200);
+    }
+
+    const authFailEvt = recorder.events.find((e) => e.event === "mcp_auth_failed");
+    expect(authFailEvt?.properties).toMatchObject({
+      http_status: 401,
+      reason: "missing_token",
+      token_kind: "none",
+    });
+
+    const toolEvt = recorder.events.find((e) => e.event === PostHogMCPAnalyticsEvent.ToolCall);
+    expect(toolEvt?.distinct_id).toBe("agent:reg_01xyz");
+    expect(toolEvt?.properties?.$mcp_tool_name).toBe("search_components");
+    expect(toolEvt?.properties?.$set).toMatchObject({
+      auth_type: "agent_token",
+      client_id: "reg_01xyz",
+    });
+    expect(JSON.stringify(recorder.events)).not.toContain("ksm_valid_secret_token_value");
+    expect(JSON.stringify(recorder.events)).not.toContain("198.51.100.5");
+  });
+
+  test("captures mcp_rate_limited on 429", async () => {
+    const recorder = createCaptureRecorder();
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      analyticsFetch: recorder.analyticsFetch,
+    });
+    const env: Env = {
+      ...TEST_ENV,
+      POSTHOG_API_KEY: "phc_rl_key",
+      MCP_RATE_LIMITER: { limit: async () => ({ success: false }) },
+    };
+    const { ctx, flush } = createExecCtx();
+    const res = await app.fetch(
+      new Request("https://mcp.kesai.dev/mcp", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          "cf-connecting-ip": "203.0.113.99",
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      }),
+      env,
+      ctx,
+    );
+    await flush();
+    expect(res.status).toBe(429);
+    expect(recorder.events).toHaveLength(1);
+    expect(recorder.events[0]?.event).toBe("mcp_rate_limited");
+    expect(recorder.events[0]?.properties).toMatchObject({ http_status: 429 });
+  });
+
+  test("degrades silently when PostHog is unreachable or unconfigured", async () => {
+    const failing = createCaptureRecorder({ fail: true });
+    const failingApp = createApp({
+      catalog: () => fixtureCatalog(),
+      analyticsFetch: failing.analyticsFetch,
+    });
+    const { ctx, flush } = createExecCtx();
+    const res = await failingApp.fetch(
+      new Request("https://mcp.kesai.dev/mcp", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      }),
+      { ...TEST_ENV, POSTHOG_API_KEY: "phc_fail" },
+      ctx,
+    );
+    await flush();
+    expect(res.status).toBe(200);
+
+    const unconfigured = createCaptureRecorder();
+    const bareApp = createApp({
+      catalog: () => fixtureCatalog(),
+      analyticsFetch: unconfigured.analyticsFetch,
+    });
+    const exec2 = createExecCtx();
+    const bareRes = await bareApp.fetch(
+      new Request("https://mcp.kesai.dev/mcp", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: ACCEPT },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      }),
+      TEST_ENV,
+      exec2.ctx,
+    );
+    await exec2.flush();
+    expect(bareRes.status).toBe(200);
+    expect(unconfigured.events).toHaveLength(0);
+  });
+});

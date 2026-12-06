@@ -3,7 +3,12 @@
 // posts. Unknown slugs 404; a brief WordPress outage shows a retry state instead of a false 404.
 import { button, buttonRow, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { BlogCard, CategoryPills, PostMeta } from "../../components/BlogCards.tsx";
+import {
+  BlogCard,
+  CategoryPills,
+  PostMeta,
+  PoweredByVidenticCta,
+} from "../../components/BlogCards.tsx";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { fetchBlogPost } from "../../lib/blog.functions.ts";
 import { blogImageSrcSet, blogImageUrl, formatBlogDate, wasUpdated } from "../../lib/blog.ts";
@@ -219,6 +224,7 @@ function Article({ post }: { post: BlogPostDetail }) {
       )}
 
       <ConversionCard />
+      <PoweredByVidenticCta className="frame mt-6 max-w-3xl" />
     </article>
   );
 }

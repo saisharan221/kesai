@@ -6,7 +6,16 @@ import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import {
+  anonymousDistinctId,
+  captureEdgeEvent,
+  createPostHogClient,
+  flushAndCloseAnalytics,
+  instrumentMcpServer,
+  type RequestMeta,
+} from "./analytics.ts";
+import {
   type AgentTokenLookup,
+  type AuthenticatedPrincipal,
   buildAuthorizationServerFallback,
   buildProtectedResourceMetadata,
   buildWwwAuthenticateHeader,
@@ -26,6 +35,7 @@ import {
   type Env,
   isAllowedOrigin,
   isLoopbackHost,
+  posthogConfig,
   siteConfig,
 } from "./env.ts";
 import {
@@ -46,6 +56,8 @@ export interface AppOptions {
   fetch?: typeof fetch;
   /** `fetch` used for Clerk JWKS / OAuth verification calls (tests). */
   authFetch?: typeof fetch;
+  /** `fetch` used for PostHog analytics capture calls (tests). */
+  analyticsFetch?: typeof fetch;
   /** Lookup for Kesai Auth.md autonomous agent tokens (`ksm_...`). Defaults to Postgres. */
   agentTokenLookup?: (env: Env) => AgentTokenLookup | null;
 }
@@ -120,11 +132,33 @@ function isProductionHttps(requestUrl: string): boolean {
   }
 }
 
+function readRequestMeta(header: (name: string) => string | undefined): RequestMeta {
+  return {
+    ip: header("cf-connecting-ip"),
+    country: header("cf-ipcountry"),
+    userAgent: header("user-agent"),
+    protocolVersion: header("mcp-protocol-version"),
+  };
+}
+
+function scheduleBackground(
+  c: { readonly executionCtx: { waitUntil(promise: Promise<unknown>): void } },
+  work: Promise<unknown>,
+) {
+  try {
+    c.executionCtx.waitUntil(work);
+  } catch {
+    // Unit tests run Hono without a Cloudflare Workers ExecutionContext.
+    void work;
+  }
+}
+
 export function createApp(options: AppOptions = {}) {
   const makeCatalog = options.catalog ?? createDbCatalog;
   const makeSites = options.sites ?? createDbSites;
   const makeAgentTokenLookup = options.agentTokenLookup ?? createDbAgentTokenLookup;
-  const app = new Hono<{ Bindings: Env }>();
+  const analyticsFetch = options.analyticsFetch;
+  const app = new Hono<{ Bindings: Env; Variables: { principal?: AuthenticatedPrincipal } }>();
 
   // Security headers on every response, including errors. HSTS only on the public HTTPS host
   // so `wrangler dev` on http://localhost is not pinned.
@@ -276,6 +310,7 @@ export function createApp(options: AppOptions = {}) {
         service: "kesai-mcp",
         dbConfigured: connectionString(c.env) !== null,
         authRequired: clerkAuthConfig(c.env) !== null,
+        analyticsConfigured: posthogConfig(c.env) !== null,
       },
       200,
       { "cache-control": "no-store" },
@@ -302,6 +337,26 @@ export function createApp(options: AppOptions = {}) {
         const key = c.req.header("cf-connecting-ip") ?? "unknown";
         const { success } = await limiter.limit({ key });
         if (!success) {
+          const ph = posthogConfig(c.env);
+          if (ph) {
+            const meta = readRequestMeta((name) => c.req.header(name));
+            scheduleBackground(
+              c,
+              anonymousDistinctId(meta.ip).then((distinctId) =>
+                captureEdgeEvent(
+                  ph,
+                  "mcp_rate_limited",
+                  distinctId,
+                  {
+                    http_status: 429,
+                    country: meta.country,
+                    user_agent: meta.userAgent?.slice(0, 120),
+                  },
+                  analyticsFetch,
+                ),
+              ),
+            );
+          }
           return c.json(jsonRpcError(-32000, "Rate limit exceeded. Retry in 60 seconds."), 429, {
             "Retry-After": "60",
           });
@@ -313,8 +368,30 @@ export function createApp(options: AppOptions = {}) {
     async (c, next) => {
       const auth = clerkAuthConfig(c.env);
       if (!auth) return next();
+      const ph = posthogConfig(c.env);
       const token = extractBearerToken(c.req.header("authorization"));
       if (!token) {
+        if (ph) {
+          const meta = readRequestMeta((name) => c.req.header(name));
+          scheduleBackground(
+            c,
+            anonymousDistinctId(meta.ip).then((distinctId) =>
+              captureEdgeEvent(
+                ph,
+                "mcp_auth_failed",
+                distinctId,
+                {
+                  http_status: 401,
+                  reason: "missing_token",
+                  token_kind: "none",
+                  country: meta.country,
+                  user_agent: meta.userAgent?.slice(0, 120),
+                },
+                analyticsFetch,
+              ),
+            ),
+          );
+        }
         return c.json(
           jsonRpcError(
             -32001,
@@ -328,6 +405,11 @@ export function createApp(options: AppOptions = {}) {
         );
       }
       const site = siteConfig(c.env);
+      const tokenKind = isAgentBearerToken(token)
+        ? "agent_token"
+        : token.split(".").length === 3
+          ? "jwt"
+          : "opaque";
       const verified = isAgentBearerToken(token)
         ? await verifyAgentBearerToken(token, makeAgentTokenLookup(c.env))
         : await verifyClerkBearerToken(
@@ -338,6 +420,27 @@ export function createApp(options: AppOptions = {}) {
             options.authFetch ?? globalThis.fetch,
           );
       if (!verified.ok) {
+        if (ph) {
+          const meta = readRequestMeta((name) => c.req.header(name));
+          scheduleBackground(
+            c,
+            anonymousDistinctId(meta.ip).then((distinctId) =>
+              captureEdgeEvent(
+                ph,
+                "mcp_auth_failed",
+                distinctId,
+                {
+                  http_status: 401,
+                  reason: verified.error,
+                  token_kind: tokenKind,
+                  country: meta.country,
+                  user_agent: meta.userAgent?.slice(0, 120),
+                },
+                analyticsFetch,
+              ),
+            ),
+          );
+        }
         return c.json(jsonRpcError(-32001, `Unauthorized: ${verified.description}`), 401, {
           "WWW-Authenticate": buildWwwAuthenticateHeader(
             c.req.url,
@@ -347,6 +450,7 @@ export function createApp(options: AppOptions = {}) {
           "Cache-Control": "no-store",
         });
       }
+      c.set("principal", verified.principal);
       return next();
     },
     bodyLimit({
@@ -396,13 +500,31 @@ export function createApp(options: AppOptions = {}) {
         auditUrl: new URL(AUDIT_PATH, publicEndpoint(c.req.url)).toString(),
         fetch: options.fetch,
       });
+      const ph = posthogConfig(c.env);
+      const posthog = ph ? createPostHogClient(ph, analyticsFetch) : null;
+      const analytics = posthog
+        ? instrumentMcpServer(server, posthog, {
+            principal: c.get("principal"),
+            meta: readRequestMeta((name) => c.req.header(name)),
+            serverBuild: c.env?.SERVER_BUILD,
+          })
+        : null;
       const transport = new WebStandardStreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
       });
       try {
         await server.connect(transport);
-        return await transport.handleRequest(c.req.raw, { parsedBody });
+        const response = await transport.handleRequest(c.req.raw, { parsedBody });
+        if (analytics && posthog) {
+          scheduleBackground(c, flushAndCloseAnalytics(analytics, posthog));
+        }
+        return response;
+      } catch (err) {
+        if (analytics && posthog) {
+          scheduleBackground(c, flushAndCloseAnalytics(analytics, posthog));
+        }
+        throw err;
       } finally {
         // JSON mode resolves only once every response is ready, so closing here is safe.
         await server.close();

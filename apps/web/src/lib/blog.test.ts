@@ -1,4 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PoweredByVidenticCta, VIDENTIC_CTA_URL } from "../components/BlogCards.tsx";
 import { blogImageSrcSet, blogImageUrl, formatBlogDate, wasUpdated } from "./blog.ts";
 
 describe("blog helpers", () => {
@@ -27,5 +30,12 @@ describe("blog helpers", () => {
       "https://kesai.files.wordpress.com/a.png?w=400 1x, https://kesai.files.wordpress.com/a.png?w=800 2x",
     );
     expect(blogImageSrcSet("https://cms.example.com/a.png", 400)).toBeUndefined();
+  });
+
+  it("renders the Powered by Videntic blog CTA as a dofollow link", () => {
+    const html = renderToStaticMarkup(createElement(PoweredByVidenticCta));
+    expect(html).toContain(`href="${VIDENTIC_CTA_URL}"`);
+    expect(html).toContain("Powered by Videntic");
+    expect(html).not.toMatch(/rel="[^"]*(nofollow|ugc|sponsored)/i);
   });
 });

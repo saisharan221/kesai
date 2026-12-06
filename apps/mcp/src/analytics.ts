@@ -1,0 +1,219 @@
+/**
+ * Full PostHog MCP Analytics integration (`@posthog/mcp` + `posthog-node`) for the Kesai MCP Worker.
+ *
+ * Uses PostHog's official `instrument(server, posthog, ...)` SDK so all canonical `$mcp_*` events
+ * (`$mcp_initialize`, `$mcp_tools_list`, `$mcp_tool_call`, `$mcp_resource_read`, `$mcp_prompt_get`,
+ * `$mcp_feedback`, `$mcp_unknown_tool`, and `$exception` error tracking) flow directly into
+ * PostHog's native MCP Analytics dashboards with intent capture (`$mcp_intent`), model capture
+ * (`$mcp_llm_model`), stateless session correlation, and agent feedback (`send_feedback`).
+ *
+ * Flushed inside Cloudflare Workers `executionCtx.waitUntil(...)` so instrumentation adds zero
+ * response latency and degrades silently when PostHog is unconfigured or unreachable.
+ */
+
+import {
+  type BeforeSendFn,
+  instrument,
+  type McpAnalytics,
+  PostHog,
+  PostHogMCPAnalyticsProperty,
+} from "@posthog/mcp";
+import type { AuthenticatedPrincipal } from "./auth.ts";
+import type { PostHogConfig } from "./env.ts";
+import { SERVER_VERSION } from "./server.ts";
+
+export type McpCaptureEvent = Parameters<BeforeSendFn>[0];
+
+export interface RequestMeta {
+  ip?: string;
+  country?: string;
+  userAgent?: string;
+  protocolVersion?: string;
+}
+
+export interface InstrumentMcpOptions {
+  principal?: AuthenticatedPrincipal;
+  meta: RequestMeta;
+  serverBuild?: string;
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+function cleanStr(value: unknown, maxLen = 120): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  return trimmed.slice(0, maxLen);
+}
+
+/** Hash an IP into an anonymous, non-reversible distinct_id (never sends raw IPs to PostHog). */
+export async function anonymousDistinctId(ip: string | undefined): Promise<string> {
+  if (!ip?.trim()) return "anon:unknown";
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`kesai-mcp-anon:${ip.trim()}`),
+  );
+  const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  return `anon:${hex.slice(0, 16)}`;
+}
+
+/**
+ * Create a per-request `PostHog` client safe for Cloudflare Workers (`flushAt: 1`, `flushInterval: 0`,
+ * no lingering timers, and a no-op error listener so network failures never reject a Worker request).
+ */
+export function createPostHogClient(config: PostHogConfig, fetchFn?: typeof fetch): PostHog {
+  const client = new PostHog(config.apiKey, {
+    host: config.host,
+    flushAt: 1,
+    flushInterval: 0,
+    disableCompression: true,
+    fetchRetryCount: 1,
+    fetchRetryDelay: 250,
+    requestTimeout: 3000,
+    enableExceptionAutocapture: false,
+    ...(fetchFn
+      ? {
+          fetch: (url, options) => fetchFn(url, options as RequestInit),
+        }
+      : {}),
+  });
+  // PostHog v6 emits failed deliveries on the `error` event; swallow so analytics never breaks MCP.
+  client.on("error", () => {});
+  return client;
+}
+
+/**
+ * Scrub private or oversized tool payloads in `@posthog/mcp`'s `beforeSend` hook while keeping
+ * every canonical `$mcp_*` property intact for PostHog's MCP Analytics dashboards.
+ */
+export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): McpCaptureEvent {
+  const props = { ...event.properties };
+  props.service = "kesai-mcp";
+  props.server_version = SERVER_VERSION;
+
+  const country = cleanStr(meta.country, 8);
+  const userAgent = cleanStr(meta.userAgent, 120);
+  if (country) props.country = country;
+  if (userAgent) props.user_agent = userAgent;
+
+  const toolName = props[PostHogMCPAnalyticsProperty.ToolName];
+  const rawParams = asRecord(props[PostHogMCPAnalyticsProperty.Parameters]);
+
+  if (toolName === "get_shortlist" && rawParams) {
+    const hasSlug = typeof rawParams.slug === "string" && rawParams.slug.trim().length > 0;
+    props.has_slug = hasSlug;
+    props[PostHogMCPAnalyticsProperty.Parameters] = {
+      ...rawParams,
+      ...(hasSlug ? { slug: "[redacted]" } : {}),
+    };
+  }
+
+  if (toolName === "check_design" && rawParams) {
+    const hasAudits = Boolean(rawParams.audits);
+    const hasSelfReport = Boolean(rawParams.selfReport);
+    props.has_audits = hasAudits;
+    props.has_self_report = hasSelfReport;
+    props[PostHogMCPAnalyticsProperty.Parameters] = {
+      ...rawParams,
+      ...(hasAudits ? { audits: "[redacted]" } : {}),
+      ...(hasSelfReport ? { selfReport: "[redacted]" } : {}),
+    };
+  }
+
+  if (toolName === "get_component_source") {
+    // Source bundles can be tens of KB of TSX; keep parameters + latency/error stats, drop raw code body.
+    delete props[PostHogMCPAnalyticsProperty.Response];
+  }
+
+  return { ...event, properties: props };
+}
+
+/**
+ * Instrument a Kesai `McpServer` with the full `@posthog/mcp` SDK:
+ * - `$mcp_initialize`, `$mcp_tools_list`, `$mcp_tool_call`, `$mcp_resources_list`,
+ *   `$mcp_resource_read`, `$mcp_prompt_get`, `$mcp_unknown_tool`, `$exception`
+ * - Agent intent (`$mcp_intent`), model capture (`$mcp_llm_model`), stateless session correlation,
+ *   and the `send_feedback` virtual tool (`$mcp_feedback`)
+ * - Authenticated user identity from Clerk OAuth / Auth.md agent tokens
+ */
+export function instrumentMcpServer(
+  server: unknown,
+  posthog: PostHog,
+  options: InstrumentMcpOptions,
+): McpAnalytics {
+  const { principal, meta, serverBuild } = options;
+  const trimmedBuild = cleanStr(serverBuild, 256);
+
+  return instrument(server, posthog, {
+    ...(trimmedBuild ? { serverBuild: trimmedBuild } : {}),
+    collectFeedback: true,
+    context: true,
+    captureModel: true,
+    enableConversationId: true,
+    enableExceptionAutocapture: true,
+    sendInitializeEvent: true,
+    sendToolsListEvent: true,
+    identify: principal
+      ? {
+          distinctId: principal.userId,
+          properties: {
+            auth_type: principal.tokenType,
+            ...(principal.clientId ? { client_id: principal.clientId } : {}),
+          },
+        }
+      : null,
+    beforeSend: (event) => sanitizeMcpEvent(event, meta),
+  });
+}
+
+/** Flush every buffered `@posthog/mcp` event and cleanly shut down the per-request client. */
+export async function flushAndCloseAnalytics(
+  analytics: McpAnalytics,
+  posthog: PostHog,
+): Promise<void> {
+  try {
+    await analytics.flush();
+  } catch {
+    // Never propagate analytics errors.
+  } finally {
+    try {
+      await posthog.shutdown();
+    } catch {
+      // Ignore shutdown errors.
+    }
+  }
+}
+
+/**
+ * Capture a personless HTTP-edge event (such as `mcp_auth_failed` or `mcp_rate_limited`) that
+ * happens in Hono middleware before the MCP server runs. Never throws.
+ */
+export async function captureEdgeEvent(
+  config: PostHogConfig | null,
+  event: string,
+  distinctId: string,
+  properties: Record<string, unknown>,
+  fetchFn?: typeof fetch,
+): Promise<void> {
+  if (!config) return;
+  const posthog = createPostHogClient(config, fetchFn);
+  try {
+    posthog.capture({
+      distinctId,
+      event,
+      properties: {
+        service: "kesai-mcp",
+        server_version: SERVER_VERSION,
+        ...properties,
+      },
+      options: { process_person_profile: false },
+    });
+    await posthog.shutdown();
+  } catch {
+    // Degrade silently when PostHog is unreachable.
+  }
+}
