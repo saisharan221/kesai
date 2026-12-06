@@ -57,10 +57,13 @@ export function imageKey(site: string, screen: string, variant: string, hash: st
 export const CROP_MAX_WIDTH = 1400;
 
 /** The part plus a thin margin of its own background. */
-export function cropRect(box: PartBox, width: number, height: number) {
+/**
+ * The crop for a part box. `margin` px of the surface it sits on, not its neighbours (fragments
+ * of nearby UI read as broken). A part captured with `pad: 0` is cropped to its box exactly: it
+ * sits flush against other UI (a docked panel), so any margin is a neighbour's pixels.
+ */
+export function cropRect(box: PartBox, width: number, height: number, margin = 10) {
   const rect = boxToPixels(box, width, height);
-  // A hint of the surface it sits on, not its neighbours (fragments of nearby UI read as broken).
-  const margin = 10;
   const left = Math.max(0, rect.left - margin);
   const top = Math.max(0, rect.top - margin);
   return {
@@ -105,9 +108,12 @@ export async function edgeTone(image: Sharp): Promise<string> {
   return `#${hex(best.r)}${hex(best.g)}${hex(best.b)}`;
 }
 
-async function cropOne(file: Buffer, box: PartBox) {
+/** Build margin for a part: none when it was captured flush (`pad: 0`). */
+const cropMargin = (part: { pad: number }) => (part.pad === 0 ? 0 : 10);
+
+async function cropOne(file: Buffer, box: PartBox, margin = 10) {
   const meta = await sharp(file).metadata();
-  const rect = cropRect(box, meta.width ?? 1, meta.height ?? 1);
+  const rect = cropRect(box, meta.width ?? 1, meta.height ?? 1, margin);
   const cut = sharp(file).extract(rect);
   const data = await cut
     .clone()
@@ -235,7 +241,7 @@ async function stateCrops(
           `${site.slug}/${screen.slug}/${part.slug}: no ${variant} image or box for state ${st.state}`,
         );
       }
-      const c = await cropOne(fs.readFileSync(file), box);
+      const c = await cropOne(fs.readFileSync(file), box, cropMargin(part));
       const key = imageKey(
         site.slug,
         screen.slug,
@@ -329,7 +335,7 @@ export async function buildSite(
       if (!part.box) continue;
       let crop: PartCrop | null = null;
       if (part.status !== "hidden") {
-        const l = await cropOne(light, part.box);
+        const l = await cropOne(light, part.box, cropMargin(part));
         const lightKey = imageKey(
           site.slug,
           screen.slug,
@@ -340,7 +346,7 @@ export async function buildSite(
         let darkKey: string | null = null;
         let darkTone: string | null = null;
         if (dark) {
-          const d = await cropOne(dark, part.box);
+          const d = await cropOne(dark, part.box, cropMargin(part));
           darkKey = imageKey(site.slug, screen.slug, `${part.slug}-crop-dark`, shortHash(d.data));
           files.put(darkKey, d.data);
           darkTone = d.tone;

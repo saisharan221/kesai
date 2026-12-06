@@ -370,6 +370,15 @@ describe("crops", () => {
     expect(edge.width).toBeLessThanOrEqual(1000);
   });
 
+  it("crops a flush part (pad 0) to its box exactly", () => {
+    expect(cropRect({ x: 0.7222, y: 0, w: 0.2778, h: 1 }, 2160, 1350, 0)).toEqual({
+      left: 1560,
+      top: 0,
+      width: 600,
+      height: 1350,
+    });
+  });
+
   it("reads the dominant edge colour so the stage can match it", async () => {
     const tone = await edgeTone(sharp(await rows(250, 30, 300, 200).png().toBuffer()));
     expect(tone).toBe("#fafafa");
