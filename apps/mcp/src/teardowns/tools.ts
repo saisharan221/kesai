@@ -25,7 +25,7 @@ import {
 } from "../sites.ts";
 import { type Candidate, parseQuery, rank } from "./rank.ts";
 import { REBUILD_LIKE_SKILL } from "./skills.ts";
-import { readVerifyResult, VERIFY_OUTPUT_GUIDE, verifyCommand } from "./verify.ts";
+import { readVerifyResult, specCommand, VERIFY_OUTPUT_GUIDE, verifyCommand } from "./verify.ts";
 
 export const TEARDOWN_TOOL_NAMES = [
   "find_teardown",
@@ -392,7 +392,8 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         },
         original: route,
         verification: part.verification ?? null,
-        next: verifyCommand(detail.site.slug, ref(part)),
+        next: verifyCommand(detail.site.slug, part.slug),
+        spec: specCommand(kit.files),
       };
       const md = [
         `**${detail.site.name}: ${part.label}** · ${kit.kind === "rebuild" ? "clean-room rebuild" : "extracted"} · ${kit.licence}`,
@@ -403,6 +404,9 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         kit.installCmd,
         "```",
         kit.files.length ? `Files: ${kit.files.map((f) => `\`${f}\``).join(", ")}` : null,
+        specCommand(kit.files)
+          ? `Ships a portable behaviour spec: \`${specCommand(kit.files)}\``
+          : null,
         kit.basis ? `Built on: ${kit.basis.library} ${kit.basis.item}` : null,
         kit.fixes.length
           ? `Fixes the original's failures:\n${kit.fixes.map((f) => `- ${f.check}: ${f.note}`).join("\n")}`
@@ -453,7 +457,8 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       if (typeof found === "string")
         return provider.configured ? fail(found) : ok(found, { site: args.site }, false);
       const { detail, part } = found;
-      const command = verifyCommand(detail.site.slug, ref(part), args.url);
+      const command = verifyCommand(detail.site.slug, part.slug, args.url);
+      const spec = specCommand(part.kit?.files ?? [], args.url);
       const published = part.verification ?? null;
       if (!args.result) {
         const md = [
@@ -461,12 +466,19 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           "```sh",
           command,
           "```",
+          spec ? `No install: \`${spec}\` runs the same behaviour checks.` : null,
           ...VERIFY_OUTPUT_GUIDE.map((l) => `- ${l}`),
           published
             ? `Published: ${verificationSummary(published)?.line} (${published.checkedAt}).`
             : "No published verification yet: your result is read against a 0.9 visual floor and all-pass behaviour.",
-        ].join("\n");
-        return ok(md, { command, howToRead: VERIFY_OUTPUT_GUIDE, published }, provider.configured);
+        ]
+          .filter((l) => l !== null)
+          .join("\n");
+        return ok(
+          md,
+          { command, spec, howToRead: VERIFY_OUTPUT_GUIDE, published },
+          provider.configured,
+        );
       }
       const reading = readVerifyResult(args.result, published, part.kit ?? null);
       const md =

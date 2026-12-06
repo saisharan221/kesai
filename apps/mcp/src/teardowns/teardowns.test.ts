@@ -75,7 +75,7 @@ const KIT: PartKit = {
   basis: { library: "shadcn", item: "command" },
   registryUrl: "https://kits.kesai.test/twenty/command-menu.json",
   installCmd: "npx shadcn@latest add https://kits.kesai.test/twenty/command-menu.json",
-  files: ["components/kesai/twenty-command-menu.tsx"],
+  files: ["components/kesai/twenty-command-menu.tsx", "kesai/command-menu.kesai.spec.ts"],
   fixes: [
     { check: "highlight-announced", note: "role=option + aria-activedescendant" },
     { check: "escape-returns-focus", note: "restores focus to the opener" },
@@ -318,7 +318,7 @@ describe("get_build_kit", () => {
     expect(k.licenceMeaning).toContain("default is a rebuild");
     expect(k.licenceMeaning).toContain("MIT");
     expect(res.structuredContent.next).toBe(
-      "npx @kesai/verify twenty/companies/command-menu --url http://localhost:5173 --json",
+      "bunx @kesai/verify twenty/command-menu --url http://localhost:5173 --json",
     );
     expect(res.content[0]?.text).toContain("highlight-announced: role=option");
   });
@@ -345,9 +345,12 @@ describe("verify_build", () => {
       url: "http://localhost:5174/demo",
     });
     expect(res.structuredContent.command).toBe(
-      "npx @kesai/verify twenty/companies/command-menu --url http://localhost:5174/demo --json",
+      "bunx @kesai/verify twenty/command-menu --url http://localhost:5174/demo --json",
     );
     expect(res.content[0]?.text).toContain("Original 1/3 · Kit 3/3");
+    expect(res.structuredContent.spec).toBe(
+      "KESAI_URL=http://localhost:5174/demo npx playwright test kesai/command-menu.kesai.spec.ts",
+    );
   });
 
   test("with a failing result says what to fix", async () => {
@@ -447,8 +450,8 @@ describe("helpers", () => {
   });
 
   test("verifyCommand and readVerifyResult without a published run use the floor", () => {
-    expect(verifyCommand("a", "b/c")).toBe(
-      "npx @kesai/verify a/b/c --url http://localhost:5173 --json",
+    expect(verifyCommand("a", "b")).toBe(
+      "bunx @kesai/verify a/b --url http://localhost:5173 --json",
     );
     const r = readVerifyResult(
       { behaviour: { checks: [{ id: "x", pass: true }] }, visual: { score: 0.8 } },
