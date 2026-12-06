@@ -110,7 +110,7 @@ export const Dialog = (props: DialogProps) => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
       const focusable = queryFocusableElements(islandNode);
-      const currentIndex = focusable.findIndex((el) => el === document.activeElement);
+      const currentIndex = focusable.indexOf(document.activeElement as HTMLElement);
       if (currentIndex === 0 && event.shiftKey) {
         focusable[focusable.length - 1]?.focus();
         event.preventDefault();

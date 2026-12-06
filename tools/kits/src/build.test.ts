@@ -100,6 +100,25 @@ describe("outputs", () => {
       "closed-source",
     );
   });
+  test("dev files install at their target and declare dev deps", () => {
+    const files = [
+      ...base.files,
+      { path: "menu.kesai.spec.ts", type: "registry:file", target: "tests/menu.kesai.spec.ts" },
+    ];
+    const k = kit(
+      { files, devDependencies: ["@playwright/test"] },
+      {
+        "acme-menu.tsx": `${header}import { items } from "./acme-menu-data";\n`,
+        "acme-menu-data.ts": header,
+        "menu.kesai.spec.ts": `${header}import { test } from "@playwright/test";\n`,
+      },
+    );
+    expect(lintKit(k)).toEqual([]);
+    expect(registryItem(k).files[2]).toMatchObject({ target: "tests/menu.kesai.spec.ts" });
+    expect(kitRecord(k.manifest).files[2]).toBe("tests/menu.kesai.spec.ts");
+    const noTarget = [{ path: "x.spec.ts", type: "registry:file" }];
+    expect(kitManifestSchema.safeParse({ ...base, files: noTarget }).success).toBe(false);
+  });
   test("loadKits checks folder names", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kits-"));
     fs.mkdirSync(path.join(dir, "acme", "wrong"), { recursive: true });
