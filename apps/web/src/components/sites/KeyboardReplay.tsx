@@ -227,8 +227,6 @@ function StepList({ voices, children }: { voices: "none" | "one" | "two"; childr
 
 const STAGE =
   "relative overflow-hidden rounded-card bg-stage shadow-tile [--pad:1rem] @md:[--pad:2rem]";
-/** A cut-off frame fades into the stage instead of ending in a hard edge. */
-const FADE = "linear-gradient(to bottom, #000 calc(100% - 5rem), transparent)";
 const DISSOLVE_MS = 200;
 const LAYER =
   "absolute inset-0 flex justify-center px-(--pad) pt-(--pad) transition-opacity duration-200 ease-out motion-reduce:transition-none";
@@ -304,9 +302,9 @@ function Frames({
             className={cn(
               LAYER,
               on ? "opacity-100" : "opacity-0",
+              // A frame too tall for the stage runs off its bottom edge: untouched, plainly cut.
               fit?.clipped ? "items-start" : "items-center pb-(--pad)",
             )}
-            style={fit?.clipped ? { maskImage: FADE } : undefined}
           >
             <img
               ref={(img) => measure(i, img)}
@@ -550,7 +548,6 @@ function Player({
                     videoFit ? "opacity-100" : "opacity-0",
                     videoFit?.clipped ? "items-start" : "items-center pb-(--pad)",
                   )}
-                  style={videoFit?.clipped ? { maskImage: FADE } : undefined}
                 >
                   <video
                     ref={video}
