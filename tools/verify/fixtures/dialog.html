@@ -13,7 +13,7 @@
   [data-kesai-part][hidden] { display: none; }
   .list { overflow: auto; flex: 1; }
   .list p { margin: 0; padding: 8px 0; border-bottom: 1px solid #eee; }
-  button:focus-visible, a:focus-visible { outline: 2px solid #6965db; }
+  button:focus-visible, a:focus-visible, .list:focus-visible { outline: 2px solid #6965db; }
 </style></head>
 <body>
 <button type="button" data-kesai-trigger data-kesai-open-key="Shift+?">Help</button>
@@ -21,7 +21,8 @@
 <div data-kesai-part="help-dialog" role="dialog" aria-modal="true" aria-labelledby="title" hidden>
   <h2 id="title">Help</h2>
   <div><a href="#docs">Documentation</a> <a href="#blog">Blog</a> <button type="button" id="close" aria-label="Close">×</button></div>
-  <div class="list"></div>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: axe scrollable-region-focusable wants the scroll area reachable by keyboard -->
+  <section class="list" tabindex="0" aria-label="Shortcuts"></section>
 </div>
 <script>
   const flags = new Set((new URLSearchParams(location.search).get("broken") ?? "").split(",").filter(Boolean));
@@ -31,7 +32,7 @@
   for (let i = 1; i <= 60; i++) list.insertAdjacentHTML("beforeend", `<p>Shortcut ${i} <kbd>Ctrl</kbd>+<kbd>${i}</kbd></p>`);
   if (flags.has("name")) part.setAttribute("aria-labelledby", "missing-title");
   let before = null;
-  const focusables = () => [...part.querySelectorAll("a, button")];
+  const focusables = () => [...part.querySelectorAll("a, button, .list")];
   const open = () => { before = document.activeElement; part.hidden = false; focusables()[flags.has("first") ? 1 : 0].focus(); };
   const close = () => { part.hidden = true; before?.focus(); };
   trigger.onclick = () => (part.hidden ? open() : close());

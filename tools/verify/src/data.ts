@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { type RecordedCheck, type SuiteCheck, suiteFor } from "./checks.ts";
+import type { RecordedAxeRule } from "./suite.ts";
 
 export const VERIFY_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /** Sites content; `KESAI_CONTENT_DIR` points at another checkout (e.g. an integration branch). */
@@ -33,6 +34,16 @@ export interface OriginalState {
   file: string;
   /** The part's box in that screenshot, relative 0–1. */
   box: Box;
+  /**
+   * Image px of margin around the box, as build-sites crops it: none for a part captured flush
+   * (`pad: 0`), else 10. The kit's render gets the same margin.
+   */
+  margin: number;
+  /**
+   * CSS px the capture added around the element on each side (`pad`, default 4), clamped at the
+   * viewport edge: the box is the element plus this.
+   */
+  pad: number;
   note?: string;
 }
 
@@ -42,8 +53,18 @@ export interface PartData {
   label: string;
   type: string;
   role: string;
+  /**
+   * The original's axe run, if the capture made one: the rules it violated (empty when clean).
+   * Absent: axe never ran on the original, so no rule can be called "new".
+   */
+  axe?: { rules: RecordedAxeRule[] };
   checks: SuiteCheck[];
   states: OriginalState[];
+  /**
+   * States the part data lists but that can't be scored: no screenshot, or no box. They are
+   * reported with the visual score, never silently dropped.
+   */
+  missing: { state: string; variant: Variant; reason: string }[];
   /** Viewport the original was captured at (desktop). */
   viewport: { width: number; height: number };
 }
@@ -54,8 +75,14 @@ interface RawPart {
   type: string;
   box?: Box;
   boxPhone?: Box;
+  /** Capture padding; build-sites crops with no margin only when it is 0 (default 4). */
+  pad?: number;
   states?: { state: string; variants: Variant[]; note?: string; box?: Box; boxPhone?: Box }[];
-  a11y?: { role: string; keyboard?: RecordedCheck[] };
+  a11y?: {
+    role: string;
+    keyboard?: RecordedCheck[];
+    axe?: { violations: number; rules?: RecordedAxeRule[] };
+  };
 }
 
 interface RawScreen {
@@ -81,6 +108,7 @@ export function loadPart(site: string, part: string, contentDir = CONTENT_DIR): 
     if (!p) continue;
     if (!p.a11y) throw new Error(`${site}/${part} has no a11y record to build a suite from`);
     const states: OriginalState[] = [];
+    const missing: PartData["missing"] = [];
     for (const s of p.states ?? []) {
       for (const variant of s.variants) {
         const box = variant === "phone" ? (s.boxPhone ?? p.boxPhone) : (s.box ?? p.box);
@@ -89,12 +117,25 @@ export function loadPart(site: string, part: string, contentDir = CONTENT_DIR): 
           site,
           `${screen.slug}.${part}.${s.state}.${variant}.webp`,
         );
-        if (!box || !fs.existsSync(shot)) continue;
+        if (!box) {
+          missing.push({ state: s.state, variant, reason: "no measured box in the capture" });
+          continue;
+        }
+        if (!fs.existsSync(shot)) {
+          missing.push({
+            state: s.state,
+            variant,
+            reason: `no screenshot (${path.basename(shot)})`,
+          });
+          continue;
+        }
         states.push({
           state: s.state,
           variant,
           file: shot,
           box,
+          margin: (p.pad ?? 4) === 0 ? 0 : 10,
+          pad: p.pad ?? 4,
           ...(s.note ? { note: s.note } : {}),
         });
       }
@@ -106,9 +147,67 @@ export function loadPart(site: string, part: string, contentDir = CONTENT_DIR): 
       type: p.type,
       role: p.a11y.role,
       checks: suiteFor(p.a11y.keyboard ?? []),
+      ...(p.a11y.axe ? { axe: { rules: p.a11y.axe.rules ?? [] } } : {}),
       states,
+      missing,
       viewport: { width: screen.width ?? 1440, height: screen.height ?? 900 },
     };
   }
   throw new Error(`No part "${part}" in ${site}`);
+}
+
+/** The screenshot file names a site's parts reference: `<screen>.<part>.<state>.<variant>.webp`. */
+function shotNames(raw: { screens?: RawScreen[] }, part: string): string[] {
+  const out: string[] = [];
+  for (const screen of raw.screens ?? []) {
+    const p = screen.parts?.find((x) => x.slug === part);
+    for (const s of p?.states ?? []) {
+      for (const v of s.variants) out.push(`${screen.slug}.${part}.${s.state}.${v}.webp`);
+    }
+  }
+  return out;
+}
+
+/**
+ * Fetch a part's data and original captures from `base` (a URL serving the content layout:
+ * `<base>/<site>/site.json` and `<base>/<site>/<screen>.<part>.<state>.<variant>.webp`) into
+ * `cacheDir`, and return that folder for `loadPart`. A screenshot the server doesn't have stays
+ * missing and is reported as such.
+ */
+export async function fetchContent(
+  base: string,
+  site: string,
+  part: string,
+  cacheDir: string,
+): Promise<string> {
+  const root = base.endsWith("/") ? base : `${base}/`;
+  const get = async (rel: string) => {
+    const res = await fetch(new URL(rel, root));
+    return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+  };
+  const json = await get(`${site}/site.json`);
+  if (!json) throw new Error(`No site.json at ${new URL(`${site}/site.json`, root)}`);
+  const dir = path.join(cacheDir, site);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "site.json"), json);
+  const raw = JSON.parse(new TextDecoder().decode(json)) as { screens?: RawScreen[] };
+  for (const name of shotNames(raw, part)) {
+    const bytes = await get(`${site}/${name}`);
+    const file = path.join(dir, name);
+    if (bytes) fs.writeFileSync(file, bytes);
+    else fs.rmSync(file, { force: true });
+  }
+  return cacheDir;
+}
+
+/** `--content`: a URL is fetched into `cacheDir`; a folder is used as is; absent, the repo's. */
+export async function resolveContent(
+  source: string | undefined,
+  site: string,
+  part: string,
+  cacheDir: string,
+) {
+  if (!source) return CONTENT_DIR;
+  if (/^https?:\/\//.test(source)) return fetchContent(source, site, part, cacheDir);
+  return path.resolve(source);
 }

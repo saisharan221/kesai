@@ -1,43 +1,64 @@
 {
   "behaviour": {
     "passed": 9,
-    "total": 9,
+    "total": 11,
     "checks": [
       {
         "id": "open-focuses-input",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "arrow-down-moves",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "arrow-up-moves",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "highlight-announced",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "enter-runs",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "escape-closes",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "escape-restores-focus",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "tab-reaches-all",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
       },
       {
         "id": "focus-visible",
-        "pass": true
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "color-contrast",
+        "pass": false,
+        "note": "New: the original did not violate this. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.dark, default.phone, selected.light, …",
+        "kind": "axe"
+      },
+      {
+        "id": "nested-interactive",
+        "pass": false,
+        "note": "New: the original did not violate this. axe nested-interactive (serious, 2 nodes): Interactive controls must not be nested; in default.light, default.dark, default.phone, selected.light, …",
+        "kind": "axe"
       }
     ]
   },
@@ -119,52 +140,337 @@
         "variant": "phone",
         "score": 0.95
       }
-    ]
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 844
+          },
+          "original": {
+            "w": 390,
+            "h": 844
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "open",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 844
+          },
+          "original": {
+            "w": 390,
+            "h": 844
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 400,
+            "h": 900
+          },
+          "original": {
+            "w": 400,
+            "h": 900
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 844
+          },
+          "original": {
+            "w": 390,
+            "h": 844
+          }
+        }
+      ]
+    }
   },
   "against": "kit",
-  "checkedAt": "2026-12-06T21:27:48.722Z",
+  "origin": "live",
+  "checkedAt": "2026-12-06T22:21:44.243Z",
+  "kitHash": "kh1:sha256:06dbc5461d7857c3ccacf4b800469a1dc431d170d8a1db070b715b9f3d424e38",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/command-menu/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/command-menu/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/twenty/command-menu/kit-default-phone.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/command-menu/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/command-menu/kit-selected-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/command-menu/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/command-menu/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/command-menu/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/command-menu/kit-focus-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/command-menu/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/command-menu/kit-open-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "phone",
+      "key": "tools/verify/results/twenty/command-menu/kit-open-phone.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/command-menu/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/command-menu/kit-filled-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "phone",
+      "key": "tools/verify/results/twenty/command-menu/kit-filled-phone.webp"
+    }
+  ],
   "original": {
     "behaviour": {
-      "passed": 7,
-      "total": 9,
+      "passed": 8,
+      "total": 11,
       "checks": [
         {
           "id": "open-focuses-input",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "arrow-down-moves",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "arrow-up-moves",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "highlight-announced",
           "pass": false,
-          "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only"
+          "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+          "kind": "keyboard"
         },
         {
           "id": "enter-runs",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "escape-closes",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "escape-restores-focus",
           "pass": false,
-          "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body"
+          "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body",
+          "kind": "keyboard"
         },
         {
           "id": "tab-reaches-all",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
         },
         {
           "id": "focus-visible",
-          "pass": true
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "New: the original did not violate this. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.phone, open.phone, filled.phone",
+          "kind": "axe"
+        },
+        {
+          "id": "nested-interactive",
+          "pass": true,
+          "note": "Not violated when axe ran on the original",
+          "kind": "axe"
         }
       ]
     },
@@ -246,19 +552,207 @@
           "variant": "phone",
           "score": 1
         }
-      ]
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 390,
+              "h": 844
+            },
+            "original": {
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "open",
+            "variant": "phone",
+            "kit": {
+              "w": 390,
+              "h": 844
+            },
+            "original": {
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "kit": {
+              "w": 400,
+              "h": 900
+            },
+            "original": {
+              "w": 400,
+              "h": 900
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "phone",
+            "kit": {
+              "w": 390,
+              "h": 844
+            },
+            "original": {
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      }
     },
     "against": "original",
-    "checkedAt": "2026-12-06T21:12:08.395Z"
+    "origin": "live",
+    "checkedAt": "2026-12-06T22:19:35.189Z"
   },
   "runs": [
     {
       "against": "kit",
+      "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/command-menu",
-      "checkedAt": "2026-12-06T21:27:48.722Z",
+      "checkedAt": "2026-12-06T22:21:44.243Z",
+      "kitHash": "kh1:sha256:06dbc5461d7857c3ccacf4b800469a1dc431d170d8a1db070b715b9f3d424e38",
       "behaviour": {
         "passed": 9,
-        "total": 9,
+        "total": 11,
         "checks": [
           {
             "id": "open-focuses-input",
@@ -268,7 +762,8 @@
               "name": "Search",
               "inPart": true,
               "isTrigger": false
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "arrow-down-moves",
@@ -276,14 +771,16 @@
             "observed": {
               "from": "Export View",
               "to": "See deleted Companies"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "arrow-up-moves",
             "pass": true,
             "observed": {
               "now": "Export View"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "highlight-announced",
@@ -294,7 +791,8 @@
               "highlightedRole": "option",
               "highlightedAriaSelected": "true",
               "focusOnHighlighted": false
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "enter-runs",
@@ -307,11 +805,13 @@
               "urlBefore": "http://localhost:3421/demo/?part=twenty/command-menu",
               "urlAfter": "http://localhost:3421/demo/?part=twenty/command-menu",
               "pageChanged": true
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "escape-closes",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "escape-restores-focus",
@@ -321,15 +821,17 @@
               "name": "Command Menu",
               "inPart": false,
               "isTrigger": true
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "tab-reaches-all",
             "pass": true,
             "observed": {
-              "tabbable": 20,
-              "reached": 19
-            }
+              "stops": 20,
+              "reached": 20
+            },
+            "kind": "keyboard"
           },
           {
             "id": "focus-visible",
@@ -411,7 +913,20 @@
                 "name": "div \"Search/\"",
                 "visible": true
               }
-            ]
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "New: the original did not violate this. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.dark, default.phone, selected.light, …",
+            "kind": "axe"
+          },
+          {
+            "id": "nested-interactive",
+            "pass": false,
+            "note": "New: the original did not violate this. axe nested-interactive (serious, 2 nodes): Interactive controls must not be nested; in default.light, default.dark, default.phone, selected.light, …",
+            "kind": "axe"
           }
         ]
       },
@@ -424,6 +939,18 @@
             "score": 97,
             "structure": 0.981,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-default-light.webp"
           },
           {
@@ -432,6 +959,18 @@
             "score": 97,
             "structure": 0.98,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-default-dark.webp"
           },
           {
@@ -440,6 +979,18 @@
             "score": 82,
             "structure": 0.879,
             "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 844
+              },
+              "original": {
+                "w": 390,
+                "h": 844
+              }
+            },
             "render": "kit-default-phone.webp"
           },
           {
@@ -448,6 +999,18 @@
             "score": 97,
             "structure": 0.981,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-selected-light.webp"
           },
           {
@@ -456,6 +1019,18 @@
             "score": 97,
             "structure": 0.98,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-selected-dark.webp"
           },
           {
@@ -464,6 +1039,18 @@
             "score": 97,
             "structure": 0.982,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-hover-light.webp"
           },
           {
@@ -472,6 +1059,18 @@
             "score": 97,
             "structure": 0.98,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-hover-dark.webp"
           },
           {
@@ -480,6 +1079,18 @@
             "score": 97,
             "structure": 0.983,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-focus-light.webp"
           },
           {
@@ -488,6 +1099,18 @@
             "score": 97,
             "structure": 0.98,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-focus-dark.webp"
           },
           {
@@ -496,6 +1119,18 @@
             "score": 91,
             "structure": 0.943,
             "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-open-light.webp"
           },
           {
@@ -504,6 +1139,18 @@
             "score": 88,
             "structure": 0.925,
             "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-open-dark.webp"
           },
           {
@@ -512,6 +1159,18 @@
             "score": 80,
             "structure": 0.869,
             "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 844
+              },
+              "original": {
+                "w": 390,
+                "h": 844
+              }
+            },
             "render": "kit-open-phone.webp"
           },
           {
@@ -520,6 +1179,18 @@
             "score": 96,
             "structure": 0.978,
             "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-filled-light.webp"
           },
           {
@@ -528,6 +1199,18 @@
             "score": 96,
             "structure": 0.976,
             "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            },
             "render": "kit-filled-dark.webp"
           },
           {
@@ -536,18 +1219,33 @@
             "score": 95,
             "structure": 0.966,
             "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 844
+              },
+              "original": {
+                "w": 390,
+                "h": 844
+              }
+            },
             "render": "kit-filled-phone.webp"
           }
-        ]
+        ],
+        "missing": [],
+        "size": 1
       }
     },
     {
       "against": "original",
+      "origin": "live",
       "url": "http://localhost:3020/objects/companies",
-      "checkedAt": "2026-12-06T21:12:08.395Z",
+      "checkedAt": "2026-12-06T22:19:35.189Z",
       "behaviour": {
         "passed": 7,
-        "total": 9,
+        "total": 10,
         "checks": [
           {
             "id": "open-focuses-input",
@@ -557,7 +1255,8 @@
               "name": "Search",
               "inPart": true,
               "isTrigger": false
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "arrow-down-moves",
@@ -565,14 +1264,16 @@
             "observed": {
               "from": "Export View",
               "to": "See deleted Companies"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "arrow-up-moves",
             "pass": true,
             "observed": {
               "now": "Export View"
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "highlight-announced",
@@ -584,7 +1285,8 @@
               "highlightedRole": null,
               "highlightedAriaSelected": null,
               "focusOnHighlighted": false
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "enter-runs",
@@ -595,11 +1297,13 @@
               "urlBefore": "http://localhost:3020/objects/companies",
               "urlAfter": "http://localhost:3020/objects/companies",
               "pageChanged": true
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "escape-closes",
-            "pass": true
+            "pass": true,
+            "kind": "keyboard"
           },
           {
             "id": "escape-restores-focus",
@@ -610,15 +1314,17 @@
               "name": "",
               "inPart": false,
               "isTrigger": false
-            }
+            },
+            "kind": "keyboard"
           },
           {
             "id": "tab-reaches-all",
             "pass": true,
             "observed": {
-              "tabbable": 20,
-              "reached": 19
-            }
+              "stops": 20,
+              "reached": 20
+            },
+            "kind": "keyboard"
           },
           {
             "id": "focus-visible",
@@ -700,7 +1406,14 @@
                 "name": "button \"Search/\"",
                 "visible": true
               }
-            ]
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "New: the original did not violate this. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.phone, open.phone, filled.phone",
+            "kind": "axe"
           }
         ]
       },
@@ -712,107 +1425,289 @@
             "variant": "light",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "default",
             "variant": "dark",
             "score": 100,
             "structure": 0.999,
-            "colour": 1
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "default",
             "variant": "phone",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 844
+              },
+              "original": {
+                "w": 390,
+                "h": 844
+              }
+            }
           },
           {
             "state": "selected",
             "variant": "light",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "selected",
             "variant": "dark",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "hover",
             "variant": "light",
             "score": 97,
             "structure": 0.985,
-            "colour": 0.997
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "hover",
             "variant": "dark",
             "score": 94,
             "structure": 0.965,
-            "colour": 0.996
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "focus",
             "variant": "light",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "focus",
             "variant": "dark",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "open",
             "variant": "light",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "open",
             "variant": "dark",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "open",
             "variant": "phone",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 844
+              },
+              "original": {
+                "w": 390,
+                "h": 844
+              }
+            }
           },
           {
             "state": "filled",
             "variant": "light",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "filled",
             "variant": "dark",
             "score": 100,
             "structure": 0.999,
-            "colour": 1
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 400,
+                "h": 900
+              },
+              "original": {
+                "w": 400,
+                "h": 900
+              }
+            }
           },
           {
             "state": "filled",
             "variant": "phone",
             "score": 100,
             "structure": 0.999,
-            "colour": 0.999
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 844
+              },
+              "original": {
+                "w": 390,
+                "h": 844
+              }
+            }
           }
-        ]
+        ],
+        "missing": [],
+        "size": 1
       }
     }
   ]

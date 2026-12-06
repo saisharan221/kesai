@@ -36,6 +36,24 @@ describe("behaviour suite on the fixture", () => {
     expect(failed.every((c) => (c.note ?? "").length > 10)).toBe(true);
   }, 120_000);
 
+  test("a kit broken in a way the original wasn't fails the matching check", async () => {
+    const failed = async (flag: string) => {
+      const r = await run(part, {
+        url: `${FIXTURE}?bad=${flag}`,
+        adapter: KIT_ADAPTER,
+        against: "kit",
+        visual: false,
+      });
+      return r.behaviour.checks.filter((c) => !c.pass).map((c) => c.id);
+    };
+    // A resting shadow is not a focus ring.
+    expect(await failed("ring")).toEqual(["focus-visible"]);
+    // A control Tab can't reach.
+    expect(await failed("tab")).toEqual(["tab-reaches-all"]);
+    // Enter that only closes the part runs nothing.
+    expect(await failed("enter")).toEqual(["enter-runs"]);
+  }, 240_000);
+
   test("a dialog without a search field: every dialog check, and each broken flag fails its own", async () => {
     const dialog = { ...part, checks: suiteFor(DIALOG_CHECKS), states: [] };
     const failed = async (flags: string) => {
@@ -51,7 +69,12 @@ describe("behaviour suite on the fixture", () => {
     // Open on load: the suite closes it first, so nothing fails.
     expect(await failed("open")).toEqual([]);
     expect(await failed("trap")).toEqual(["focus-trapped", "shift-tab-wraps"]);
-    expect(await failed("first,name")).toEqual(["open-focuses-first", "dialog-named"]);
+    // A dialog with no name also fails axe's aria-dialog-name: a new violation, reported as such.
+    expect(await failed("first,name")).toEqual([
+      "open-focuses-first",
+      "dialog-named",
+      "aria-dialog-name",
+    ]);
   }, 240_000);
 });
 

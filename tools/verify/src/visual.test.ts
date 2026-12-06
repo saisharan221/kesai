@@ -58,6 +58,21 @@ describe("visual score calibration", () => {
     expect((await compare(base, await cut(24, 24))).score).toBeGreaterThanOrEqual(90);
   });
 
+  test("a short part moved by 25% of its own height scores low: alignment is per axis", async () => {
+    const s = state("default", "light");
+    const meta = await sharp(s.file).metadata();
+    const left = Math.round(s.box.x * (meta.width ?? 0));
+    // A 600×150 strip (search bar and first rows): toolbar-like, 4:1.
+    const strip = (top: number) =>
+      sharp(s.file)
+        .extract({ left, top, width: 600, height: 150 })
+        .toBuffer()
+        .then((b) => rasterOf(b));
+    const base = await strip(60);
+    expect((await compare(base, await strip(64))).score).toBeGreaterThanOrEqual(90);
+    expect((await compare(base, await strip(60 + 37))).score).toBeLessThanOrEqual(35);
+  });
+
   test("states of the same part that look alike score high; a different layout drops", async () => {
     const d = await crop("default", "light");
     expect((await compare(d, await crop("selected", "light"))).score).toBeGreaterThanOrEqual(90);
