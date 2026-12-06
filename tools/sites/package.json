@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@cc/tsconfig": "workspace:*",
+    "@guidepup/virtual-screen-reader": "0.33.0",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:"
