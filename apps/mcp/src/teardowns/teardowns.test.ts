@@ -329,6 +329,33 @@ describe("get_build_kit", () => {
     expect(res.content[0]?.text).toContain("highlight-announced: role=option");
   });
 
+  test("names the original's failures the kit doesn't fix", async () => {
+    const full = setup();
+    const res = await full.call("get_build_kit", {
+      site: "twenty",
+      part: "companies/command-menu",
+    });
+    expect(res.structuredContent.inherited).toEqual([]);
+    expect(res.content[0]?.text).not.toContain("Still fails");
+    const fixes = KIT.fixes;
+    KIT.fixes = fixes.filter((f) => f.check === "highlight-announced");
+    try {
+      const partial = setup();
+      const r = await partial.call("get_build_kit", {
+        site: "twenty",
+        part: "companies/command-menu",
+      });
+      expect(r.structuredContent.inherited).toEqual([
+        { id: "escape-returns-focus", check: "Escape returns focus to the trigger" },
+      ]);
+      expect(r.content[0]?.text).toContain(
+        "Still fails like the original (the kit doesn't fix these; fix them in your copy or expect them in verify): Escape returns focus to the trigger.",
+      );
+    } finally {
+      KIT.fixes = fixes;
+    }
+  });
+
   test("states the wiring step and whose theme it carries, one line each", async () => {
     const { call } = setup();
     const res = await call("get_build_kit", { site: "twenty", part: "companies/command-menu" });

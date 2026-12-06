@@ -397,6 +397,11 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       }
       const meaning = kitLicenceMeaning(kit, detail.site);
       const { wiring, theme } = kitUsage(kit);
+      // The original's keyboard failures the kit doesn't claim to fix ship with it (extracted kits).
+      const fixed = new Set(kit.fixes.map((f) => f.check));
+      const inherited = (part.a11y?.keyboard ?? [])
+        .filter((k) => !k.pass && !(k.id && fixed.has(k.id)))
+        .map((k) => ({ id: k.id ?? null, check: k.check }));
       const data = {
         site: detail.site.slug,
         part: ref(part),
@@ -414,6 +419,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         },
         wiring,
         theme,
+        inherited,
         original: route,
         verification: part.verification ?? null,
         next: verifyCommand(detail.site.slug, part.slug),
@@ -436,6 +442,9 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         kit.basis ? `Built on: ${kit.basis.library} ${kit.basis.item}` : null,
         kit.fixes.length
           ? `Fixes the original's failures:\n${kit.fixes.map((f) => `- ${f.check}: ${f.note}`).join("\n")}`
+          : null,
+        inherited.length
+          ? `Still fails like the original (the kit doesn't fix these; fix them in your copy or expect them in verify): ${inherited.map((k) => k.check).join("; ")}.`
           : null,
         kit.cleanRoom
           ? `Clean room: written from \`${kit.cleanRoom.specPath}\`; the builder never saw the source.`
