@@ -27,7 +27,7 @@ import { type Adapter, KIT_ADAPTER } from "./suite.ts";
 interface Original {
   url: string;
   adapter: Adapter;
-  /** A standing part: the state recipes open a part from its trigger, so there is no score yet. */
+  /** False: skip the visual self-score for this original. */
   visual?: false;
 }
 
@@ -68,7 +68,6 @@ export const ORIGINALS: Record<string, Original> = {
       item: 'input[name="editor-current-shape"]',
       ready: ".App-toolbar",
     },
-    visual: false,
   },
 };
 

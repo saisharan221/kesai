@@ -134,7 +134,7 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
       const root = phone ? (o.adapter.phonePart ?? o.adapter.part) : o.adapter.part;
       const { shot, box } = await renderPart(page, root, st, dpr);
       const vp = page.viewportSize() ?? viewport;
-      const { w: ow, h: oh } = originalElementSize(st, vp);
+      const { w: ow, h: oh } = originalSizeFor(originalElementSize(st, vp), box);
       const ratio = (a: number, b: number) => (a && b ? Math.min(a, b) / Math.max(a, b) : 0);
       const size = Math.round(ratio(box.w, ow) * ratio(box.h, oh) * 1000) / 1000;
       const px = (w: number, h: number) => ({ w: Math.round(w), h: Math.round(h) });
@@ -172,18 +172,32 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
 }
 
 /**
- * The original element's CSS size: the measured box less the capture's `pad` on each side that
- * wasn't clamped at the viewport edge (capture measures `rect ± pad`, clamped).
+ * The original element's CSS size, as a range per axis. The capture measured `rect ± pad`,
+ * clamped at the viewport: an unclamped side lost exactly `pad`, but a side on the viewport edge
+ * lost anywhere from 0 to `pad`, which the box alone can't tell.
  */
 export function originalElementSize(st: OriginalState, vp: { width: number; height: number }) {
   const eps = 0.5;
-  const x0 = st.box.x * vp.width;
-  const y0 = st.box.y * vp.height;
-  const x1 = (st.box.x + st.box.w) * vp.width;
-  const y1 = (st.box.y + st.box.h) * vp.height;
-  const w = x1 - x0 - (x0 > eps ? st.pad : 0) - (x1 < vp.width - eps ? st.pad : 0);
-  const h = y1 - y0 - (y0 > eps ? st.pad : 0) - (y1 < vp.height - eps ? st.pad : 0);
-  return { w: Math.max(1, w), h: Math.max(1, h) };
+  const axis = (start: number, end: number, edge: number) => {
+    const total = end - start;
+    const sides = [start > eps, end < edge - eps];
+    const sure = sides.filter(Boolean).length * st.pad;
+    const unsure = sides.filter((x) => !x).length * st.pad;
+    return { min: Math.max(1, total - sure - unsure), max: Math.max(1, total - sure) };
+  };
+  return {
+    w: axis(st.box.x * vp.width, (st.box.x + st.box.w) * vp.width, vp.width),
+    h: axis(st.box.y * vp.height, (st.box.y + st.box.h) * vp.height, vp.height),
+  };
+}
+
+/** The original's size nearest the kit's within its range: the capture can't say more. */
+export function originalSizeFor(
+  range: ReturnType<typeof originalElementSize>,
+  kit: { w: number; h: number },
+) {
+  const near = (r: { min: number; max: number }, v: number) => Math.min(r.max, Math.max(r.min, v));
+  return { w: near(range.w, kit.w), h: near(range.h, kit.h) };
 }
 
 /**

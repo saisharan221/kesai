@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { CONTENT_DIR, fetchContent, loadPart } from "./data.ts";
-import { originalElementSize } from "./run.ts";
+import { originalElementSize, originalSizeFor } from "./run.ts";
 
 describe("part data", () => {
   test("loads from a URL serving the content layout, the same as from the repo", async () => {
@@ -44,20 +44,26 @@ describe("part data", () => {
     }
   });
 
-  test("the original's element size is its box less the capture pad, except at a clamped edge", () => {
+  test("the original's element size is its box less the capture pad; a clamped edge is a range", () => {
     const vp = { width: 1440, height: 900 };
     const base = { state: "default", variant: "light" as const, file: "", margin: 10 };
-    // Excalidraw's help dialog: x 224–1216, y 24–876 at 1440×900, pad 16 → a 960×820 dialog.
+    // Excalidraw's help dialog: x 224–1216, y 24–876 at 1440×900, pad 16 → exactly 960×820.
     const dialog = {
       ...base,
       pad: 16,
       box: { x: 224 / 1440, y: 24 / 900, w: 992 / 1440, h: 852 / 900 },
     };
-    expect(originalElementSize(dialog, vp)).toEqual({ w: 960, h: 820 });
-    // A panel flush to the right and top edges: only the unclamped sides lose the pad.
-    const panel = { ...base, pad: 4, box: { x: 1036 / 1440, y: 0, w: 404 / 1440, h: 1 } };
-    const size = originalElementSize(panel, vp);
-    expect(Math.round(size.w)).toBe(400);
-    expect(size.h).toBe(900);
+    expect(originalElementSize(dialog, vp)).toEqual({
+      w: { min: 960, max: 960 },
+      h: { min: 820, max: 820 },
+    });
+    // Excalidraw's toolbar: 76 px tall from the top edge, pad 16 → 44 to 60 px; a 44 px kit fits,
+    // a 30 px one is compared with 44.
+    const toolbar = { ...base, pad: 16, box: { x: 429 / 1440, y: 0, w: 582 / 1440, h: 76 / 900 } };
+    const range = originalElementSize(toolbar, vp);
+    expect(range.h).toEqual({ min: 44, max: 60 });
+    const fit = originalSizeFor(range, { w: 550, h: 44 });
+    expect([Math.round(fit.w), fit.h]).toEqual([550, 44]);
+    expect(originalSizeFor(range, { w: 550, h: 30 }).h).toBe(44);
   });
 });
