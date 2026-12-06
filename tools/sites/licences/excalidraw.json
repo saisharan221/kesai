@@ -2,13 +2,81 @@
   "site": "excalidraw",
   "repo": "https://github.com/excalidraw/excalidraw",
   "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-  "generatedAt": "2026-12-06T19:51:12.133Z",
+  "generatedAt": "2026-12-06T19:52:28.131Z",
   "files": {
+    "packages/excalidraw/actions/shortcuts.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/clipboard.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
     "packages/excalidraw/components/Actions.tsx": {
       "licence": "MIT",
       "evidence": "package.json at packages/excalidraw"
     },
+    "packages/excalidraw/components/Dialog.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Dialog.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/HelpButton.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/HelpDialog.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
     "packages/excalidraw/components/HelpDialog.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Island.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Island.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Modal.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Modal.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/icons.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/constants.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/css/styles.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/css/theme.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/css/variables.module.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/locales/en.json": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/utils.ts": {
       "licence": "MIT",
       "evidence": "package.json at packages/excalidraw"
     }
