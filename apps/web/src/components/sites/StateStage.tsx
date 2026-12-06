@@ -3,7 +3,7 @@
 // screen" swaps the stage for the whole screenshot zoomed to the part. Dark and Phone pick the
 // capture variant. v1 parts (no teardown) get "On screen" plus their one crop.
 import { cn, Icon, toggle } from "@cc/ui";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import { pickVariant, type StateImage, type StateView, stateLabel } from "../../lib/teardown.ts";
 import { CAPTURE_SCALE, MAX_REAL_SCALE } from "./Crop.tsx";
@@ -70,6 +70,25 @@ export function StateStage({
   const hasPhone = list.some((s) => s.variants.some((v) => v.variant === "phone"));
   const keys = [SCREEN, ...list.map((s) => s.state)];
   const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(keys, current, setCurrent);
+  // Fade only the edges that hide more states, like the chip rails, so nothing ends mid-word.
+  const [cut, setCut] = useState({ start: false, end: false });
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const start = el.scrollLeft > 1;
+    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+    setCut((c) => (c.start === start && c.end === end ? c : { start, end }));
+  }, [ref]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref, measure]);
+  const fade = (on: boolean) => (on ? "transparent" : "#000");
+  const railMask = `linear-gradient(to right, ${fade(cut.start)}, #000 56px, #000 calc(100% - 56px), ${fade(cut.end)})`;
 
   const state = list.find((s) => s.state === current) ?? null;
   const shown = state ? pickVariant(state, { dark, phone }) : null;
@@ -143,7 +162,9 @@ export function StateStage({
         role="toolbar"
         aria-label="States"
         onKeyDown={onKeyDown}
-        className="-mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pt-1 pb-2 [scrollbar-width:thin]"
+        onScroll={measure}
+        className="mt-3 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]"
+        style={{ maskImage: railMask }}
       >
         <button
           type="button"
@@ -151,14 +172,14 @@ export function StateStage({
           aria-pressed={current === SCREEN}
           tabIndex={current === SCREEN ? 0 : -1}
           onClick={() => setCurrent(SCREEN)}
-          className="group flex w-36 shrink-0 flex-col gap-1.5 self-start rounded-item text-left outline-offset-2"
+          className="group flex w-36 shrink-0 flex-col gap-1.5 self-start rounded-item text-left -outline-offset-2"
           data-tip="Where it sits on the screen"
         >
           <span
             className={cn(
               "block h-24 w-full overflow-hidden rounded-item bg-stage transition-shadow duration-150",
               current === SCREEN
-                ? "shadow-[0_0_0_2px_var(--fg)]"
+                ? "shadow-[inset_0_0_0_2px_var(--fg)]"
                 : "shadow-tile group-hover:shadow-[0_0_0_1px_var(--line-strong)]",
             )}
           >
@@ -191,13 +212,13 @@ export function StateStage({
                 aria-describedby={s.note ? `state-note-${s.state}` : undefined}
                 tabIndex={on ? 0 : -1}
                 onClick={() => setCurrent(s.state)}
-                className="group flex flex-col gap-1.5 rounded-item text-left outline-offset-2"
+                className="group flex flex-col gap-1.5 rounded-item text-left -outline-offset-2"
               >
                 <span
                   className={cn(
                     "relative block h-24 w-full overflow-hidden rounded-item bg-stage transition-shadow duration-150",
                     on
-                      ? "shadow-[0_0_0_2px_var(--fg)]"
+                      ? "shadow-[inset_0_0_0_2px_var(--fg)]"
                       : "shadow-tile group-hover:shadow-[0_0_0_1px_var(--line-strong)]",
                   )}
                 >
