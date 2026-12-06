@@ -18,6 +18,8 @@ type Pair = [number, number];
 /** Shape of the JSON string returned by AUDIT_SCRIPT. Every field may be missing (self-report). */
 export interface AuditReport {
   v: string;
+  /** Reproduction surfaces ([data-kesai-reproduction]) the audit left out; share in ‰ of text. */
+  scope?: { reproduction?: { regions: number; names: string[]; share: number } };
   url: string;
   title: string;
   vp: { w: number; h: number };
@@ -388,6 +390,8 @@ export interface CheckResult {
   verdict: "fix" | "incomplete" | "pass";
   confidence: "measured" | "self-reported";
   summary: { fail: number; warn: number; pass: number; skipped: number; exitCode: 0 | 1 };
+  /** What the checks didn't judge, and why (reproduction surfaces). */
+  scope?: string;
   findings: Finding[];
   missing: string[];
   next: string[];
@@ -2420,6 +2424,7 @@ export function checkDesign(input: CheckInput): CheckResult {
       "Decisions: your 3 most visible decisions as 'decision → mechanism → what the user gets'.",
     );
 
+  const scope = reproductionScope(parsed.map((p) => p.audit));
   const fail = findings.filter((f) => f.status === "fail").length;
   const warn = findings.filter((f) => f.status === "warn").length;
   const passN = findings.filter((f) => f.status === "pass").length;
@@ -2441,10 +2446,30 @@ export function checkDesign(input: CheckInput): CheckResult {
     verdict,
     confidence: selfReported ? "self-reported" : "measured",
     summary: { fail, warn, pass: passN, skipped, exitCode: fail ? 1 : 0 },
+    ...(scope ? { scope } : {}),
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
   };
+}
+
+/**
+ * The playbook's rules are for Kesai's own UI. A reproduction surface (a demo or proof page that
+ * clones an original, to be scored against it) copies the original's density and type, even under
+ * 13px, so the audit leaves `[data-kesai-reproduction]` out and this says so.
+ */
+export function reproductionScope(audits: Audit[]): string | null {
+  const seen = audits.map((a) => a.scope?.reproduction).filter((r) => (r?.regions ?? 0) > 0);
+  if (!seen.length) return null;
+  const names = [...new Set(seen.flatMap((r) => r?.names ?? []))].slice(0, 4);
+  const share = Math.max(...seen.map((r) => r?.share ?? 0));
+  const n = Math.max(...seen.map((r) => r?.regions ?? 0));
+  const what = `${n} reproduction region${n === 1 ? "" : "s"} (${names.join(", ")}; ${Math.round(share / 10)}% of the text)`;
+  const verify =
+    "Its fidelity is scored against the original by `bunx @kesai/verify <site>/<part> --url <page>`, not by these rules.";
+  return share >= 900
+    ? `the page is almost all reproduction: ${what} was left out, so these findings cover only the chrome around it. ${verify}`
+    : `${what} left out: a copy of an original keeps the original's density and type. ${verify}`;
 }
 
 /** Compact Markdown for the tool's text content. */
@@ -2455,6 +2480,7 @@ export function renderCheckResult(r: CheckResult): string {
       ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass); ${r.missing.length} input${r.missing.length === 1 ? "" : "s"} still missing, see Missing (${r.confidence}; playbook ${r.playbook})`
       : `**${r.verdict.toUpperCase()}** — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
+  if (r.scope) lines.push(`Scope: ${r.scope}`);
   for (const f of r.findings) {
     lines.push(
       `${icon[f.status]} **${f.id}** — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,

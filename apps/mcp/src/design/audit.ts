@@ -7,10 +7,10 @@
 // template literals, no `${`. Bump AUDIT_VERSION whenever the output shape changes; checks.ts
 // reads the same shape (AuditReport).
 
-export const AUDIT_VERSION = "kesai-audit/8";
+export const AUDIT_VERSION = "kesai-audit/9";
 
 const SOURCE = String.raw`(() => {
-  const VERSION = "kesai-audit/8";
+  const VERSION = "kesai-audit/9";
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
   const pageW = Math.max(root.scrollWidth, W), pageH = Math.max(root.scrollHeight, H);
@@ -83,10 +83,17 @@ const SOURCE = String.raw`(() => {
   const QUOTED = "code,pre,samp,kbd,q";
   const visible = [], rects = new Map();
   let revealHidden = 0;
+  // Reproduction surfaces (a demo or proof that clones an original to be scored against it) copy
+  // the original's density and type on purpose: they're left out of every check, and reported.
+  const REPRO = "[data-kesai-reproduction]";
+  const reproRoots = Array.from(document.querySelectorAll(REPRO)).filter((el) => !el.parentElement?.closest(REPRO) && el.getBoundingClientRect().width >= 1);
+  let reproChars = 0;
+  const mine = (sel) => Array.from(document.querySelectorAll(sel)).filter((el) => !reproRoots.length || !el.closest(REPRO));
   for (const el of all.slice(0, MAX)) {
     if (skipTag.test(el.tagName) || el instanceof SVGElement) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
+    if (reproRoots.length && el.closest(REPRO)) { for (const n of el.childNodes) if (n.nodeType === 3) reproChars += n.nodeValue.trim().length; continue; }
     // Visually hidden (sr-only: a skip link, a table caption): read by assistive tech, not seen.
     if (r.width <= 1 && r.height <= 1) continue;
     // Inside a closed <details> (but not its summary): laid out by Chrome, never shown.
@@ -351,7 +358,7 @@ const SOURCE = String.raw`(() => {
   // Numeric table cells -------------------------------------------------------------------------
   let numeric = 0, tabular = 0, mixedCols = 0;
   const numRe = /^[-+−]?[$€£¥]?\s?\d[\d,.\s]*\s?(?:%|[kKmMbB]|ms|s|x)?$/;
-  for (const t of document.querySelectorAll("table,[role=table],[role=grid]")) {
+  for (const t of mine("table,[role=table],[role=grid]")) {
     const cols = new Map();
     const rows = t.matches("table") ? t.querySelectorAll("tr") : t.querySelectorAll("[role=row]");
     for (const row of rows) {
@@ -387,7 +394,7 @@ const SOURCE = String.raw`(() => {
   // The page's own voice: quoted or literal text (q, code, samp, kbd, pre) is left out, so a page
   // that quotes examples of generated copy isn't scored as writing it.
   let text = (document.body ? document.body.innerText : "").slice(0, 200000);
-  for (const q of document.querySelectorAll(QUOTED)) {
+  for (const q of mine(QUOTED)) {
     if (q.parentElement && q.parentElement.closest(QUOTED)) continue;
     const qt = q.innerText;
     if (qt) text = text.replace(qt, " ");
@@ -404,14 +411,14 @@ const SOURCE = String.raw`(() => {
   };
 
   // Icons, imagery, page templates --------------------------------------------------------------
-  const svgs = Array.from(document.querySelectorAll("svg")).filter((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.width <= 40; });
+  const svgs = Array.from(mine("svg")).filter((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.width <= 40; });
   const cls = (g) => (g.getAttribute("class") || "") + " " + (g.getAttribute("data-icon") || "");
   const sparkles = svgs.filter((g) => /sparkle|wand|magic/i.test(cls(g))).length + (text.match(/✨|🪄/g) || []).length;
-  const bigImages = Array.from(document.querySelectorAll("img,picture,video")).filter((m) => { const r = m.getBoundingClientRect(); return r.width * r.height >= 0.15 * W * H; }).length;
+  const bigImages = Array.from(mine("img,picture,video")).filter((m) => { const r = m.getBoundingClientRect(); return r.width * r.height >= 0.15 * W * H; }).length;
   const bodyBg = effBg(document.body) || { r: 255, g: 255, b: 255, a: 1 };
   const bx = hsl(bodyBg);
   const warmNeutral = bx.h >= 20 && bx.h <= 60 && bx.s >= 0.12 && bx.l >= 0.84 && bx.l <= 0.97;
-  const heads = Array.from(document.querySelectorAll("h1,h2,h3")).map((h) => h.innerText.toLowerCase());
+  const heads = Array.from(mine("h1,h2,h3")).map((h) => h.innerText.toLowerCase());
   const has = (re) => re.test(low);
   const logoStrip = visible.some((p) => { const k = Array.from(p.children).filter((c) => rects.has(c) || c.tagName === "IMG" || c.tagName === "svg"); return k.length >= 5 && k.every((c) => c.tagName === "IMG" || c.tagName === "svg" || c.querySelector("img,svg")) && k.every((c) => !clip(c.innerText, 2)); });
   const firstFold = visible.filter(inFold);
@@ -473,7 +480,7 @@ const SOURCE = String.raw`(() => {
   const ex2 = (arr, s) => { if (arr.length < 3) arr.push(s.slice(0, 220)); };
   const LAYER = "dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true],[role=menu],[role=menubar] [aria-expanded=true]+*,[role=listbox],[role=tooltip],[popover],[data-state=open],[data-open],[data-headlessui-state~=open],[class*=dropdown],[class*=popover],[class*=tooltip],[class*=toast],[class*=menu-panel]";
   const layerSet = new Set();
-  for (const t of document.querySelectorAll("[aria-expanded=true]")) {
+  for (const t of mine("[aria-expanded=true]")) {
     for (const id of ((t.getAttribute("aria-controls") || "") + " " + (t.getAttribute("aria-owns") || "")).split(/\s+/)) { const n = id && document.getElementById(id); if (n) layerSet.add(n); }
     const sib = t.nextElementSibling; if (sib && /absolute|fixed/.test(st(sib).position)) layerSet.add(sib);
   }
@@ -745,7 +752,7 @@ const SOURCE = String.raw`(() => {
   }
   // Chart labels: SVG text cut by the chart's bounds (fails) or within 2px of its edge (warns).
   let chartCut = 0, chartEdge = 0; const chartEx = [];
-  for (const t of document.querySelectorAll("svg text")) {
+  for (const t of mine("svg text")) {
     if (!clip(t.textContent, 1)) continue;
     const r = t.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) continue;
@@ -757,7 +764,7 @@ const SOURCE = String.raw`(() => {
   }
   // Chart labels that collide: two labels overlapping, or a label sitting on a plotted data line.
   let chartCollide = 0, chartOnLine = 0;
-  for (const svg of document.querySelectorAll("svg")) {
+  for (const svg of mine("svg")) {
     const ts = Array.from(svg.querySelectorAll("text")).filter((t) => clip(t.textContent, 1)).map((t) => [t, t.getBoundingClientRect()]).filter(([, r]) => r.width > 2);
     for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) {
       const a = ts[i][1], b = ts[j][1], w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
@@ -776,7 +783,7 @@ const SOURCE = String.raw`(() => {
   // Chart graphics (bars, axes, labels) drawn past their card: an SVG or canvas wider than the
   // box that holds it. Measured on what shows: SVG shapes clipped to the SVG unless it overflows.
   let chartSpill = 0;
-  for (const g of document.querySelectorAll("svg,canvas")) {
+  for (const g of mine("svg,canvas")) {
     const gr = g.getBoundingClientRect();
     if (gr.width < 40 || gr.height < 24 || g.parentElement.closest("svg")) continue;
     let p = g.parentElement;
@@ -842,7 +849,7 @@ const SOURCE = String.raw`(() => {
   const tail = (u) => (u || "").split(/[?#]/)[0].split("/").slice(-2).join("/").slice(-60);
   const brokenEx = [], distortEx = [], cropEx = [];
   let distorted = 0, cropped = 0;
-  for (const im of Array.from(document.images)) {
+  for (const im of mine("img")) {
     const r = im.getBoundingClientRect();
     if (r.width < 1 || st(im).visibility === "hidden") continue;
     if (im.complete && im.naturalWidth === 0) { ex2(brokenEx, sel(im) + " " + box(r) + " src " + tail(im.currentSrc || im.src)); continue; }
@@ -905,7 +912,7 @@ const SOURCE = String.raw`(() => {
     if (/path\(|polygon\(.{40,}/.test(s.clipPath) || /%.*%.*\/.*%/.test(s.borderRadius)) blobShapes++;
     if (frames.has(el) && (r.left < 2 || r.right > W - 2) && r.width < W - 4) flushCards++;
   }
-  const brokenImages = Array.from(document.images).filter((im) => im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 0).length;
+  const brokenImages = mine("img").filter((im) => im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 0).length;
 
   // Readability (v8): line length, label columns, repeated text, contradicted empty states, media fill, crammed side panels.
   let measOver = 0, measMax = 0, nMeas = 0, gapRows = 0, gapWide = 0, gapMax = 0, emptyLies = 0, bands = 0, blurFill = 0, crammed = 0;
@@ -943,7 +950,7 @@ const SOURCE = String.raw`(() => {
     gapRows++; gapMax = Math.max(gapMax, g.gap);
     if (g.gap >= 80 && g.gap > 0.12 * g.w) { gapWide++; ex(gapEx, g.gap + "px after " + JSON.stringify(g.lt)); }
   }
-  for (const m of Array.from(document.querySelectorAll("img,video")).slice(0, 300)) {
+  for (const m of Array.from(mine("img,video")).slice(0, 300)) {
     const r = m.getBoundingClientRect(); if (r.width < 80 || r.height < 60) continue;
     const s = st(m), nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight, bl = /blur\(([\d.]+)px/.exec(s.filter);
     if (nw && nh && /contain|scale-down/.test(s.objectFit) && Math.abs(nw / nh - r.width / r.height) / (r.width / r.height) > 0.06) { bands++; ex(mediaEx, "letterboxed " + desc(m)); }
@@ -1008,6 +1015,7 @@ const SOURCE = String.raw`(() => {
     read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: gapEx }, repeats: { n: repeated.length, examples: repEx },
       emptyClaims: { n: emptyLies, examples: emptyEx }, media: { bands, blur: blurFill, examples: mediaEx }, panels: { crammed, examples: panelEx },
       disclosure: { n: discN, vague: discVague, examples: discEx }, commands: { n: cmdN, wraps: cmdWrap, noCopy: cmdNoCopy, examples: cmdEx } },
+    scope: { reproduction: { regions: reproRoots.length, names: reproRoots.slice(0, 4).map((el) => clip(el.getAttribute("data-kesai-reproduction") || el.getAttribute("aria-label") || el.id || el.tagName.toLowerCase(), 40)), share: per(reproChars, reproChars + textChars) } },
   });
 })()`;
 

@@ -448,7 +448,7 @@ describe("overlap, clipping, images, console (benchmark misses)", () => {
   });
 });
 
-describe("readability (playbook v3.6, audit v8)", () => {
+describe("readability (playbook v3.6+, audit v8+)", () => {
   // Real Chromium audits of small pages built to show each problem (and a clean twin).
   const bad = audit("readability-bad", "desktop");
   const good = audit("readability-good", "desktop");
@@ -468,6 +468,28 @@ describe("readability (playbook v3.6, audit v8)", () => {
     expect(find(r, "side-panel")?.status).toBe("warn");
     expect(find(r, "disclosure-summary")?.evidence).toEqual(["Details"]);
     expect(find(r, "copy-command")?.measured).toBe("1 wrap; 1 without a Copy button");
+  });
+
+  test("a marked reproduction keeps its original's density without failing Kesai's rules", () => {
+    // The same page twice in real Chromium: an 11px, label-column copy of an original, once marked
+    // data-kesai-reproduction and once not. Only the unmarked one is judged by the playbook.
+    const unmarked = checkDesign({
+      audits: [audit("reproduction-unmarked", "desktop")],
+      verbose: true,
+    });
+    expect(find(unmarked, "min-text-size")?.status).toBe("fail");
+    expect(find(unmarked, "label-gap")?.status).not.toBe("pass");
+    expect(unmarked.scope).toBeUndefined();
+
+    const marked = checkDesign({
+      audits: [audit("reproduction-marked", "desktop")],
+      verbose: true,
+    });
+    for (const id of ["min-text-size", "label-gap", "line-length"])
+      expect(find(marked, id)?.status ?? "pass").toBe("pass");
+    expect(marked.scope).toContain("1 reproduction region (twenty/command-menu; 79% of the text)");
+    expect(marked.scope).toContain("@kesai/verify");
+    expect(renderCheckResult(marked)).toContain("Scope: 1 reproduction region");
   });
 
   test("the clean twin passes every readability check", () => {
