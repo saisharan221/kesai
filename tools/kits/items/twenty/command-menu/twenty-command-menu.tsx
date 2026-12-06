@@ -3,6 +3,28 @@
 //
 // A docked, non-modal command menu: a right-hand side panel holding a search
 // field above grouped, filterable commands. Built on shadcn/ui `command` (cmdk).
+//
+// Usage — works with no props at all (shipped example content, no handlers):
+//
+//   import { CommandMenu, CommandMenuTrigger } from "@/components/twenty-command-menu";
+//
+//   const [open, setOpen] = useState(false);
+//   <CommandMenuTrigger open={open} onClick={() => setOpen((o) => !o)} />
+//   <CommandMenu
+//     open={open}
+//     onOpenChange={setOpen}
+//     groups={groups}            // optional: [{ key: "view", title: "View" }, …]
+//     items={items}              // optional: [{ key: "export", group: "view", title: "Export View" }, …]
+//     onRun={(value, item) => console.log("ran", value, item)}
+//   />
+//
+// Every row runs even without a `run` field: it dispatches a bubbling
+// `kesai:run` CustomEvent ({ detail: { value } }) from the panel, calls `onRun`,
+// and closes the menu. ⌘K / Ctrl+K toggles it from anywhere.
+//
+// Styling ships with the kit (a scoped <style> keyed on `.kcm`), so the menu
+// looks the same in any host app. Pass theme="host" to map it onto the host's
+// shadcn tokens instead.
 
 import { Command as CommandPrimitive, useCommandState } from "cmdk";
 import {
@@ -15,7 +37,7 @@ import {
 } from "lucide-react";
 import * as React from "react";
 
-import { Command, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
+import { CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
 
 import {
@@ -26,6 +48,9 @@ import {
   type CommandMenuItem,
   type CommandMenuPrompt,
   type CommandMenuSection,
+  defaultCommandMenuGroups,
+  defaultCommandMenuItems,
+  defaultCommandMenuPrompt,
   defaultHighlight,
   isMacPlatform,
   PROMPT_VALUE,
@@ -39,11 +64,23 @@ export type {
   CommandMenuItemKind,
   CommandMenuPrompt,
 } from "./twenty-command-menu-data";
+export {
+  defaultCommandMenuGroups,
+  defaultCommandMenuItems,
+  defaultCommandMenuPrompt,
+} from "./twenty-command-menu-data";
+
+export type CommandMenuTheme = "twenty" | "host";
 
 export interface CommandMenuProps {
-  groups: CommandMenuGroup[];
-  items: CommandMenuItem[];
-  /** Adds the "Ask AI · “query”" row while a query is present (⌘↵ runs it). */
+  /** Groups in display order. Defaults to the shipped example groups. */
+  groups?: CommandMenuGroup[];
+  /** Items; `run` is optional on each. Defaults to the shipped example items. */
+  items?: CommandMenuItem[];
+  /**
+   * Adds the "Ask AI · “query”" row while a query is present (⌘↵ runs it).
+   * Defaults to the shipped prompt when `groups` and `items` are not passed.
+   */
   prompt?: CommandMenuPrompt;
   /** Controlled open state. */
   open?: boolean;
@@ -56,26 +93,360 @@ export interface CommandMenuProps {
   label?: string;
   /** Bind ⌘K / Ctrl+K globally to toggle the menu (default true). */
   hotkey?: boolean;
-  /** Called with the run value (item key, or "__prompt") after any row runs. */
-  onRun?: (value: string, detail: { query: string }) => void;
+  /**
+   * Called after any row runs, with the run value (the item key, or "__prompt"
+   * for the Ask AI row), the item (undefined for the Ask AI row) and the query.
+   */
+  onRun?: (value: string, item: CommandMenuItem | undefined, detail: { query: string }) => void;
+  /** "twenty" (default): the measured Twenty look. "host": the host's shadcn tokens. */
+  theme?: CommandMenuTheme;
   className?: string;
 }
 
-/** Colour tokens from the spec (light / `.dark` on <html>). */
-const THEME = cn(
-  "[--cm-bg:#ffffff] [--cm-bg2:#fcfcfc] [--cm-bg3:#f1f1f1] [--cm-bg4:#ebebeb] [--cm-border:#ebebeb]",
-  "[--cm-primary:#333333] [--cm-secondary:#666666] [--cm-tertiary:#999999] [--cm-light:#b3b3b3]",
-  "[--cm-tint:rgba(0,0,0,0.039)] [--cm-tint-lighter:rgba(0,0,0,0.02)]",
-  "dark:[--cm-bg:#171717] dark:[--cm-bg2:#1b1b1b] dark:[--cm-bg3:#1d1d1d] dark:[--cm-bg4:#222222] dark:[--cm-border:#222222]",
-  "dark:[--cm-primary:#ebebeb] dark:[--cm-secondary:#b3b3b3] dark:[--cm-tertiary:#818181] dark:[--cm-light:#666666]",
-  "dark:[--cm-tint:rgba(255,255,255,0.059)] dark:[--cm-tint-lighter:rgba(255,255,255,0.031)]",
-);
+/* -------------------------------------------------------------------------- */
+/* Scoped styles                                                              */
+/* -------------------------------------------------------------------------- */
+// Unlayered CSS, so it outranks Tailwind's base/components/utilities layers
+// (including the shadcn wrappers' own classes and `* { border-color }`).
+// Every value reads from a --kcm-* variable defined on the panel root.
 
-const FOCUS_RING =
-  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-[#3e63dd]";
-const SQUIRCLE = "[corner-shape:squircle]";
+const VARS_LIGHT = `
+  --kcm-bg: #ffffff;
+  --kcm-bg-secondary: #fcfcfc;
+  --kcm-bg-tertiary: #f1f1f1;
+  --kcm-bg-quaternary: #ebebeb;
+  --kcm-border: #ebebeb;
+  --kcm-text-primary: #333333;
+  --kcm-text-secondary: #666666;
+  --kcm-text-tertiary: #999999;
+  --kcm-text-light: #b3b3b3;
+  --kcm-tint: rgba(0, 0, 0, 0.039);
+  --kcm-tint-lighter: rgba(0, 0, 0, 0.02);
+  --kcm-accent: #3e63dd;
+  --kcm-shadow: 2px 4px 16px rgba(0, 0, 0, 0.161), 0 2px 4px rgba(0, 0, 0, 0.078);
+  --kcm-avatar-bg: #fde4e1;
+  --kcm-avatar-fg: #b4302a;`;
 
-function renderIcon(icon: CommandMenuIcon | undefined, className = "size-4") {
+const VARS_DARK = `
+  --kcm-bg: #171717;
+  --kcm-bg-secondary: #1b1b1b;
+  --kcm-bg-tertiary: #1d1d1d;
+  --kcm-bg-quaternary: #222222;
+  --kcm-border: #222222;
+  --kcm-text-primary: #ebebeb;
+  --kcm-text-secondary: #b3b3b3;
+  --kcm-text-tertiary: #818181;
+  --kcm-text-light: #666666;
+  --kcm-tint: rgba(255, 255, 255, 0.059);
+  --kcm-tint-lighter: rgba(255, 255, 255, 0.031);
+  --kcm-accent: #3e63dd;
+  --kcm-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --kcm-avatar-bg: #4a1714;
+  --kcm-avatar-fg: #ff9b8f;`;
+
+const VARS_METRICS = `
+  --kcm-font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --kcm-font-size: 13px;
+  --kcm-font-size-hint: 11.96px;
+  --kcm-font-weight: 400;
+  --kcm-font-weight-medium: 500;
+  --kcm-line-height: normal;
+  --kcm-border-width: 1px;
+  --kcm-topbar-height: 48px;
+  --kcm-topbar-padding-x: 8px;
+  --kcm-topbar-gap: 16px;
+  --kcm-button-size: 24px;
+  --kcm-list-padding: 8px;
+  --kcm-section-gap: 12px;
+  --kcm-heading-gap: 8px;
+  --kcm-row-gap: 2px;
+  --kcm-heading-height: 32px;
+  --kcm-heading-padding-left: 4px;
+  --kcm-row-height: 32px;
+  --kcm-row-padding-x: 4px;
+  --kcm-item-gap: 8px;
+  --kcm-tile-size: 24px;
+  --kcm-icon-size: 16px;
+  --kcm-chevron-size: 14px;
+  --kcm-detail-gap: 4px;
+  --kcm-radius-row: 4px;
+  --kcm-radius-tile: 4px;
+  --kcm-radius-button: 8px;
+  --kcm-focus-width: 2px;
+  --kcm-focus-offset: 1px;
+  --kcm-duration: 300ms;
+  --kcm-row-transition: 75ms;
+  --kcm-button-transition: 100ms;`;
+
+// Phone (< 768px): Twenty's phone capture (390×844 CSS at 2x) measures every
+// metric at 14/13 of desktop — 14px text, 34px rows, 56px top bar.
+const VARS_PHONE = `
+  --kcm-font-size: 14px;
+  --kcm-font-size-hint: 12.88px;
+  --kcm-topbar-height: 56px;
+  --kcm-topbar-padding-x: 9px;
+  --kcm-topbar-gap: 17px;
+  --kcm-button-size: 25px;
+  --kcm-list-padding: 9px;
+  --kcm-section-gap: 13px;
+  --kcm-heading-gap: 9px;
+  --kcm-row-gap: 2px;
+  --kcm-heading-height: 34px;
+  --kcm-heading-padding-left: 4.5px;
+  --kcm-row-height: 34px;
+  --kcm-row-padding-x: 4.5px;
+  --kcm-item-gap: 8.5px;
+  --kcm-tile-size: 26px;
+  --kcm-icon-size: 17px;
+  --kcm-chevron-size: 15px;
+  --kcm-detail-gap: 4.5px;
+  --kcm-radius-row: 4.5px;
+  --kcm-radius-tile: 4.5px;
+  --kcm-radius-button: 8.5px;`;
+
+const VARS_HOST = `
+  --kcm-bg: var(--background, #fff);
+  --kcm-bg-secondary: color-mix(in oklab, var(--muted, #f5f5f5) 40%, var(--background, #fff));
+  --kcm-bg-tertiary: var(--accent, #f5f5f5);
+  --kcm-bg-quaternary: var(--muted, #f5f5f5);
+  --kcm-border: var(--border, #e5e5e5);
+  --kcm-text-primary: var(--foreground, #0a0a0a);
+  --kcm-text-secondary: var(--muted-foreground, #737373);
+  --kcm-text-tertiary: color-mix(in oklab, var(--muted-foreground, #737373) 75%, var(--background, #fff));
+  --kcm-text-light: color-mix(in oklab, var(--muted-foreground, #737373) 55%, var(--background, #fff));
+  --kcm-tint: var(--accent, #f5f5f5);
+  --kcm-tint-lighter: color-mix(in oklab, var(--accent, #f5f5f5) 50%, transparent);
+  --kcm-accent: var(--ring, #a1a1a1);
+  --kcm-avatar-bg: var(--muted, #f5f5f5);
+  --kcm-avatar-fg: var(--foreground, #0a0a0a);
+  --kcm-font-family: var(--font-sans, inherit);`;
+
+const ROOTS = ".kcm, .kcm-trigger";
+const TWENTY = `.kcm:not([data-kesai-theme="host"]), .kcm-trigger:not([data-kesai-theme="host"])`;
+const PHONE = "@media (max-width: 767.98px)";
+
+const KIT_CSS = `
+${ROOTS} {${VARS_LIGHT}${VARS_METRICS}
+}
+.dark :is(${TWENTY}) {${VARS_DARK}
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) :is(${TWENTY}) {${VARS_DARK}
+  }
+}
+${PHONE} {
+  .kcm {${VARS_PHONE}
+  }
+}
+@supports (corner-shape: squircle) {
+  ${ROOTS} { --kcm-radius-row: 12px; --kcm-radius-tile: 8px; --kcm-radius-button: 16px; }
+  .kcm .kcm-row, .kcm .kcm-tile, .kcm .kcm-close, .kcm .kcm-toggle, .kcm-trigger { corner-shape: squircle; }
+  ${PHONE} { .kcm { --kcm-radius-row: 13px; --kcm-radius-tile: 8.5px; --kcm-radius-button: 17px; } }
+}
+.kcm[data-kesai-theme="host"], .kcm-trigger[data-kesai-theme="host"] {${VARS_HOST}
+}
+
+/* dock: docked in the host's flex row; the width animates 0 <-> panel width */
+.kcm-dock {
+  position: relative; flex: 0 0 auto; height: 100%; width: 0; overflow: hidden;
+  transition: width 300ms ease;
+}
+.kcm-dock[data-state="open"] { width: var(--kcm-panel-width, 400px); }
+
+/* panel root */
+.kcm {
+  display: flex; flex-direction: column; box-sizing: border-box;
+  height: 100%; width: var(--kcm-panel-width, 400px); margin: 0; padding: 0;
+  border: 0; border-left: var(--kcm-border-width) solid var(--kcm-border); border-radius: 0;
+  background: var(--kcm-bg); color: var(--kcm-text-secondary); box-shadow: none;
+  font-family: var(--kcm-font-family); font-size: var(--kcm-font-size);
+  font-weight: var(--kcm-font-weight); line-height: var(--kcm-line-height);
+  letter-spacing: normal; text-align: left; text-transform: none;
+  -webkit-font-smoothing: antialiased;
+}
+.kcm *, .kcm *::before, .kcm *::after {
+  box-sizing: border-box; border-color: var(--kcm-border); outline-color: var(--kcm-accent);
+}
+
+${PHONE} {
+  .kcm-dock {
+    position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%;
+    pointer-events: none; transition: none;
+  }
+  .kcm-dock[data-state="open"] { width: 100%; pointer-events: auto; }
+  .kcm {
+    width: 100%; transform: translateX(100%); box-shadow: var(--kcm-shadow);
+    transition: transform var(--kcm-duration) ease-out;
+  }
+  .kcm-dock[data-state="open"] > .kcm { transform: none; }
+}
+
+.kcm .kcm-cmd {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; width: 100%;
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: inherit; outline: none; overflow: hidden;
+}
+
+/* top bar */
+.kcm .kcm-top {
+  display: flex; flex: 0 0 auto; align-items: center; gap: var(--kcm-topbar-gap);
+  height: var(--kcm-topbar-height); margin: 0; padding: 0 var(--kcm-topbar-padding-x);
+  background: var(--kcm-bg-secondary);
+  border: 0; border-bottom: var(--kcm-border-width) solid var(--kcm-border);
+}
+.kcm .kcm-input {
+  flex: 1 1 auto; min-width: 0; height: 100%; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none;
+  appearance: none; color: var(--kcm-text-primary);
+  font-family: inherit; font-size: var(--kcm-font-size); font-weight: var(--kcm-font-weight);
+  line-height: var(--kcm-line-height); letter-spacing: normal;
+}
+.kcm .kcm-input::placeholder { color: var(--kcm-text-light); opacity: 1; }
+.kcm .kcm-input:focus, .kcm .kcm-input:focus-visible { outline: none; box-shadow: none; }
+
+.kcm .kcm-close, .kcm-trigger {
+  display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
+  width: var(--kcm-button-size); height: var(--kcm-button-size); margin: 0; padding: 0;
+  border: var(--kcm-border-width) solid var(--kcm-tint); border-radius: var(--kcm-radius-button);
+  background: var(--kcm-tint-lighter); color: var(--kcm-text-secondary); box-shadow: none;
+  cursor: pointer; font: inherit; line-height: 1;
+  transition: background-color var(--kcm-button-transition) ease;
+}
+.kcm-trigger { border-color: var(--kcm-border); background: var(--kcm-bg); }
+.kcm .kcm-close:hover, .kcm-trigger:hover { background: var(--kcm-bg-tertiary); }
+.kcm .kcm-close:active, .kcm-trigger:active { background: var(--kcm-bg-quaternary); }
+
+.kcm .kcm-icon, .kcm-trigger .kcm-icon {
+  flex: 0 0 auto; width: var(--kcm-icon-size); height: var(--kcm-icon-size);
+}
+
+/* list */
+.kcm .kcm-list {
+  flex: 1 1 auto; min-height: 0; max-height: none; height: auto;
+  margin: 0; padding: var(--kcm-list-padding);
+  overflow-x: hidden; overflow-y: auto; scroll-padding: 0; outline: none;
+}
+.kcm .kcm-list > [cmdk-list-sizer] { display: flex; flex-direction: column; gap: var(--kcm-section-gap); }
+.kcm .kcm-group { margin: 0; padding: 0; overflow: visible; color: inherit; }
+.kcm .kcm-group > [cmdk-group-heading] {
+  margin: 0 0 var(--kcm-heading-gap); padding: 0;
+  font-size: inherit; font-weight: inherit; color: inherit;
+}
+.kcm .kcm-group[data-collapsible] > [cmdk-group-heading] { margin: 0; }
+.kcm .kcm-group > [cmdk-group-items] { display: flex; flex-direction: column; gap: var(--kcm-row-gap); }
+
+/* section headings */
+.kcm .kcm-heading {
+  display: flex; align-items: center; gap: var(--kcm-item-gap);
+  height: var(--kcm-heading-height); margin: 0; padding: 0 0 0 var(--kcm-heading-padding-left);
+  border: 0; border-bottom: var(--kcm-border-width) solid var(--kcm-border); user-select: none;
+}
+.kcm .kcm-heading-icon {
+  display: flex; flex: 0 0 auto; align-items: center; justify-content: center;
+  width: var(--kcm-tile-size); color: var(--kcm-text-secondary);
+}
+.kcm .kcm-heading-text {
+  flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--kcm-font-size); font-weight: var(--kcm-font-weight-medium); color: var(--kcm-text-primary);
+}
+.kcm .kcm-preview {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--kcm-font-size); font-weight: var(--kcm-font-weight); color: var(--kcm-text-light);
+}
+.kcm .kcm-toggle {
+  display: flex; flex: 0 0 auto; align-items: center; justify-content: center;
+  width: var(--kcm-button-size); height: var(--kcm-button-size); margin: 0 0 0 auto; padding: 0;
+  border: 0; border-radius: var(--kcm-radius-tile); background: transparent; box-shadow: none;
+  color: var(--kcm-text-secondary); cursor: pointer;
+}
+.kcm .kcm-toggle:hover { background: var(--kcm-tint); }
+.kcm .kcm-avatar, .kcm-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--kcm-icon-size, 16px); height: var(--kcm-icon-size, 16px); border-radius: 4px;
+  background: var(--kcm-avatar-bg); color: var(--kcm-avatar-fg);
+  font-size: 10px; font-weight: 600; line-height: 1;
+}
+
+/* rows */
+.kcm .kcm-row {
+  position: relative; display: flex; align-items: center; gap: var(--kcm-item-gap);
+  width: 100%; min-height: var(--kcm-row-height); margin: 0; padding: 0 var(--kcm-row-padding-x);
+  border: 0; border-radius: var(--kcm-radius-row); background: transparent; box-shadow: none;
+  color: var(--kcm-text-secondary); opacity: 1;
+  font-size: var(--kcm-font-size); font-weight: var(--kcm-font-weight); line-height: var(--kcm-line-height);
+  cursor: pointer; user-select: none; outline: none;
+  transition: background-color var(--kcm-row-transition) ease;
+}
+.kcm .kcm-row[data-first] { scroll-margin-top: calc(var(--kcm-heading-height) + 2 * var(--kcm-list-padding)); }
+@media (hover: hover) { .kcm .kcm-row:hover { background: var(--kcm-tint); } }
+.kcm .kcm-row[data-selected="true"] { background: var(--kcm-tint); color: var(--kcm-text-secondary); }
+.kcm .kcm-row[data-disabled="true"] {
+  color: var(--kcm-text-tertiary); background: transparent; cursor: default; pointer-events: none;
+}
+.kcm .kcm-row > svg:last-child { display: none; } /* shadcn's built-in check mark */
+.kcm .kcm-row[data-kind="heading"] {
+  height: var(--kcm-heading-height); min-height: var(--kcm-heading-height);
+  padding: 0 0 0 var(--kcm-heading-padding-left); border-radius: 0;
+  border-bottom: var(--kcm-border-width) solid var(--kcm-border); cursor: default;
+}
+@media (hover: hover) { .kcm .kcm-row[data-kind="heading"]:hover { background: transparent; } }
+.kcm .kcm-row[data-kind="heading"][data-selected="true"] {
+  background: var(--kcm-tint); border-radius: var(--kcm-radius-tile);
+}
+.kcm .kcm-row[data-kind="heading"][data-expanded] {
+  margin-bottom: calc(var(--kcm-heading-gap) - var(--kcm-row-gap));
+}
+
+.kcm .kcm-row:focus-visible, .kcm .kcm-close:focus-visible, .kcm-trigger:focus-visible {
+  outline: var(--kcm-focus-width) solid var(--kcm-accent);
+  outline-offset: var(--kcm-focus-offset); box-shadow: none;
+}
+.kcm .kcm-row:focus:not(:focus-visible), .kcm .kcm-close:focus:not(:focus-visible) { outline: none; }
+
+.kcm .kcm-tile {
+  display: flex; flex: 0 0 auto; align-items: center; justify-content: center;
+  width: var(--kcm-tile-size); height: var(--kcm-tile-size);
+  border-radius: var(--kcm-radius-tile); background: var(--kcm-tint); color: var(--kcm-text-secondary);
+}
+.kcm .kcm-label { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: var(--kcm-detail-gap); }
+.kcm .kcm-text, .kcm .kcm-detail { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.kcm .kcm-text { flex: 0 1 auto; }
+.kcm .kcm-detail { flex: 0 1 auto; color: var(--kcm-text-light); }
+.kcm .kcm-dot { flex: 0 0 auto; color: var(--kcm-text-light); }
+.kcm .kcm-hint {
+  display: flex; flex: 0 0 auto; align-items: center; gap: var(--kcm-detail-gap);
+  margin-left: auto; padding-right: var(--kcm-row-padding-x);
+  font-size: var(--kcm-font-size-hint); font-weight: var(--kcm-font-weight);
+  color: var(--kcm-text-light); white-space: nowrap;
+}
+.kcm .kcm-kbd {
+  margin: 0; padding: 0; border: 0; background: none; box-shadow: none;
+  font: inherit; color: inherit;
+}
+.kcm .kcm-sub {
+  flex: 0 0 auto; width: var(--kcm-chevron-size); height: var(--kcm-chevron-size);
+  color: var(--kcm-text-light);
+}
+.kcm .kcm-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kcm-dock, .kcm, .kcm .kcm-row, .kcm .kcm-close, .kcm-trigger { transition: none; }
+}
+`;
+
+/** Injected once per document (React 19 hoists and de-duplicates by href). */
+function KitStyles() {
+  return (
+    <style href="kesai-twenty-command-menu" precedence="medium">
+      {KIT_CSS}
+    </style>
+  );
+}
+
+function renderIcon(icon: CommandMenuIcon | undefined) {
   if (!icon) return null;
   if (React.isValidElement(icon)) return icon;
   const Icon = icon as React.ComponentType<{
@@ -83,7 +454,7 @@ function renderIcon(icon: CommandMenuIcon | undefined, className = "size-4") {
     strokeWidth?: number;
     "aria-hidden"?: boolean;
   }>;
-  return <Icon className={className} strokeWidth={1.6} aria-hidden />;
+  return <Icon className="kcm-icon" strokeWidth={1.6} aria-hidden />;
 }
 
 function prefersReducedMotion() {
@@ -98,15 +469,11 @@ function prefersReducedMotion() {
 
 function ShortcutHint({ steps }: { steps: string[] }) {
   return (
-    <span
-      role="img"
-      aria-label={spellShortcut(steps)}
-      className="ml-auto flex shrink-0 items-center gap-1 pr-1 text-[11.96px] whitespace-nowrap text-(--cm-light)"
-    >
+    <span role="img" aria-label={spellShortcut(steps)} className="kcm-hint">
       {steps.map((step, i) => (
         <React.Fragment key={i}>
           {i > 0 && <span>then</span>}
-          <kbd className="font-[inherit] text-[inherit]">{step}</kbd>
+          <kbd className="kcm-kbd">{step}</kbd>
         </React.Fragment>
       ))}
     </span>
@@ -115,14 +482,7 @@ function ShortcutHint({ steps }: { steps: string[] }) {
 
 function IconTile({ icon }: { icon?: CommandMenuIcon }) {
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-[4px] bg-(--cm-tint) p-1 text-(--cm-secondary)",
-        "supports-[corner-shape:squircle]:rounded-[8px]",
-        SQUIRCLE,
-      )}
-    >
+    <span aria-hidden className="kcm-tile">
       {renderIcon(icon)}
     </span>
   );
@@ -193,9 +553,9 @@ function ActiveDescendantSync({
 /* -------------------------------------------------------------------------- */
 
 export function CommandMenu({
-  groups,
-  items,
-  prompt,
+  groups: groupsProp,
+  items: itemsProp,
+  prompt: promptProp,
   open: openProp,
   defaultOpen = false,
   onOpenChange,
@@ -204,8 +564,14 @@ export function CommandMenu({
   label = "Command menu",
   hotkey = true,
   onRun,
+  theme = "twenty",
   className,
 }: CommandMenuProps) {
+  const usingDefaults = groupsProp === undefined && itemsProp === undefined;
+  const groups = groupsProp ?? defaultCommandMenuGroups;
+  const items = itemsProp ?? defaultCommandMenuItems;
+  const prompt = promptProp ?? (usingDefaults ? defaultCommandMenuPrompt : undefined);
+
   const panelWidth = Math.min(600, Math.max(320, width));
   const isMac = React.useMemo(isMacPlatform, []);
 
@@ -347,11 +713,12 @@ export function CommandMenu({
   );
 
   const dispatchRun = React.useCallback(
-    (value: string) => {
+    (value: string, item: CommandMenuItem | undefined) => {
+      const q = query.trim();
       panelRef.current?.dispatchEvent(
-        new CustomEvent("kesai:run", { bubbles: true, detail: { value, query: query.trim() } }),
+        new CustomEvent("kesai:run", { bubbles: true, detail: { value, query: q } }),
       );
-      onRun?.(value, { query: query.trim() });
+      onRun?.(value, item, { query: q });
     },
     [onRun, query],
   );
@@ -359,16 +726,16 @@ export function CommandMenu({
   const runEntry = React.useCallback(
     (entry: CommandMenuEntry) => {
       if (entry.type === "prompt") {
-        if (!prompt) return;
-        dispatchRun(PROMPT_VALUE);
-        prompt.run(entry.query);
+        dispatchRun(PROMPT_VALUE, undefined);
+        prompt?.run?.(entry.query);
         close();
         return;
       }
       const { item } = entry;
-      if (item.disabled || !item.run) return;
-      dispatchRun(item.key);
-      item.run();
+      if (item.disabled) return;
+      // No handler is fine: the event and onRun are the contract.
+      dispatchRun(item.key, item);
+      item.run?.();
       if (!item.opensSubpage && item.closeOnRun !== false) close();
     },
     [prompt, dispatchRun, close],
@@ -449,110 +816,91 @@ export function CommandMenu({
     }
   };
 
-  if (!mounted) return null;
+  if (!mounted) return <KitStyles />;
 
   const cmdkValue = highlight + (nonce % 2 ? " " : "");
   const submitHint = isMac ? "⌘↵" : "Ctrl↵";
 
   return (
-    <div
-      data-state={shown ? "open" : "closed"}
-      style={{ "--cm-w": `${panelWidth}px` } as React.CSSProperties}
-      className={cn(
-        THEME,
-        "group/cm shrink-0",
-        // desktop: docked in the flex row, width animates 0 ↔ panel width
-        "md:relative md:h-full md:w-0 md:overflow-hidden md:transition-[width] md:duration-300 md:ease-[ease] md:data-[state=open]:w-(--cm-w)",
-        // phone: full-screen layer
-        "max-md:pointer-events-none max-md:fixed max-md:inset-0 max-md:z-50 max-md:data-[state=open]:pointer-events-auto",
-        "motion-reduce:transition-none",
-        className,
-      )}
-    >
-      <aside
-        ref={panelRef}
-        aria-label={label}
-        data-kesai-part={isOpen ? "command-menu" : undefined}
-        onKeyDownCapture={onPanelKeyDownCapture}
-        className={cn(
-          "flex h-full w-(--cm-w) flex-col border-l border-(--cm-border) bg-(--cm-bg) text-[13px] leading-normal text-(--cm-secondary)",
-          "font-[Inter,ui-sans-serif,system-ui,sans-serif]",
-          "max-md:w-full max-md:translate-x-full max-md:shadow-[2px_4px_16px_rgba(0,0,0,0.161),0_2px_4px_rgba(0,0,0,0.078)]",
-          "max-md:transition-transform max-md:duration-300 max-md:ease-out max-md:group-data-[state=open]/cm:translate-x-0",
-          "motion-reduce:transition-none",
-        )}
+    <>
+      <KitStyles />
+      <div
+        data-state={shown ? "open" : "closed"}
+        style={{ "--kcm-panel-width": `${panelWidth}px` } as React.CSSProperties}
+        className={cn("kcm-dock", className)}
       >
-        <Command
-          shouldFilter={false}
-          loop={false}
-          vimBindings={false}
-          disablePointerSelection
-          value={cmdkValue}
-          onValueChange={handleValueChange}
-          onKeyDown={onCommandKeyDown}
-          label="Search"
-          className="flex min-h-0 flex-1 flex-col rounded-none! bg-transparent p-0 text-inherit outline-none"
+        <aside
+          ref={panelRef}
+          aria-label={label}
+          data-kesai-part={isOpen ? "command-menu" : undefined}
+          data-kesai-cm=""
+          data-kesai-theme={theme}
+          onKeyDownCapture={onPanelKeyDownCapture}
+          className="kcm"
         >
-          {/* Top bar */}
-          <div className="flex h-12 shrink-0 items-center gap-4 border-b border-(--cm-border) bg-(--cm-bg2) px-2 max-md:h-[52px]">
-            <CommandPrimitive.Input
-              ref={inputRef}
-              value={query}
-              onValueChange={applyQuery}
-              placeholder={placeholder}
-              aria-label="Search"
-              data-kesai-input=""
-              className="h-full min-w-0 flex-1 border-none bg-transparent text-[13px] font-normal text-(--cm-primary) outline-none placeholder:text-(--cm-light) focus-visible:outline-none"
-            />
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close side panel"
-              title="Close side panel"
-              className={cn(
-                "flex size-6 shrink-0 items-center justify-center rounded-[8px] border border-(--cm-tint) bg-(--cm-tint-lighter) text-(--cm-secondary)",
-                "transition-[background-color] duration-100 ease-[ease] hover:bg-(--cm-bg3) active:bg-(--cm-bg4)",
-                "supports-[corner-shape:squircle]:rounded-[16px]",
-                SQUIRCLE,
-                FOCUS_RING,
-              )}
-            >
-              <X className="size-4" strokeWidth={1.6} aria-hidden />
-            </button>
-          </div>
-
-          {/* List */}
-          <CommandList
-            ref={listRef}
-            label="Commands"
-            onClickCapture={markUserNav}
-            className={cn(
-              "max-h-none min-h-0 flex-1 scroll-py-0 overflow-y-auto p-2",
-              "*:[[cmdk-list-sizer]]:flex *:[[cmdk-list-sizer]]:flex-col *:[[cmdk-list-sizer]]:gap-3",
-            )}
+          <CommandPrimitive
+            shouldFilter={false}
+            loop={false}
+            vimBindings={false}
+            disablePointerSelection
+            value={cmdkValue}
+            onValueChange={handleValueChange}
+            onKeyDown={onCommandKeyDown}
+            label="Search"
+            className="kcm-cmd"
           >
-            {view.sections.map((section) => (
-              <Section
-                key={section.group.key}
-                section={section}
-                submitHint={submitHint}
-                promptLabel={prompt?.label ?? "Ask AI"}
-                promptIcon={prompt?.icon ?? MessageCirclePlus}
-                onRun={runEntry}
-                onToggle={toggleGroup}
-                onRowFocus={setHighlight}
+            {/* Top bar */}
+            <div className="kcm-top">
+              <CommandPrimitive.Input
+                ref={inputRef}
+                value={query}
+                onValueChange={applyQuery}
+                placeholder={placeholder}
+                aria-label="Search"
+                data-kesai-input=""
+                className="kcm-input"
               />
-            ))}
-          </CommandList>
-          <ActiveDescendantSync inputRef={inputRef} listRef={listRef} />
-        </Command>
-        <div aria-live="polite" className="sr-only">
-          {query.trim()
-            ? `${view.resultCount} ${view.resultCount === 1 ? "result" : "results"}`
-            : ""}
-        </div>
-      </aside>
-    </div>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close side panel"
+                title="Close side panel"
+                className="kcm-close"
+              >
+                <X className="kcm-icon" strokeWidth={1.6} aria-hidden />
+              </button>
+            </div>
+
+            {/* List */}
+            <CommandList
+              ref={listRef}
+              label="Commands"
+              onClickCapture={markUserNav}
+              className="kcm-list"
+            >
+              {view.sections.map((section) => (
+                <Section
+                  key={section.group.key}
+                  section={section}
+                  submitHint={submitHint}
+                  promptLabel={prompt?.label ?? "Ask AI"}
+                  promptIcon={prompt?.icon ?? MessageCirclePlus}
+                  onRun={runEntry}
+                  onToggle={toggleGroup}
+                  onRowFocus={setHighlight}
+                />
+              ))}
+            </CommandList>
+            <ActiveDescendantSync inputRef={inputRef} listRef={listRef} />
+          </CommandPrimitive>
+          <div aria-live="polite" className="kcm-sr">
+            {query.trim()
+              ? `${view.resultCount} ${view.resultCount === 1 ? "result" : "results"}`
+              : ""}
+          </div>
+        </aside>
+      </div>
+    </>
   );
 }
 
@@ -563,16 +911,10 @@ export function CommandMenu({
 function HeadingContent({ group }: { group: CommandMenuGroup }) {
   return (
     <>
-      <span
-        aria-hidden
-        className="flex w-6 shrink-0 items-center justify-center text-(--cm-secondary)"
-      >
+      <span aria-hidden className="kcm-heading-icon">
         {renderIcon(group.icon)}
       </span>
-      <span
-        className="truncate text-[13px] font-medium text-(--cm-primary)"
-        title={headingText(group)}
-      >
+      <span className="kcm-heading-text" title={headingText(group)}>
         {headingText(group)}
       </span>
     </>
@@ -581,22 +923,6 @@ function HeadingContent({ group }: { group: CommandMenuGroup }) {
 
 const headingText = (group: CommandMenuGroup) =>
   group.context ? `${group.title}: ${group.context}` : group.title;
-
-// shadcn's item uses presence variants (`data-selected:`) that match every cmdk row,
-// so the row paints from two variables that only our state rules change.
-const ROW = cn(
-  "group/row relative flex min-h-8 w-full cursor-pointer items-center gap-2 rounded-[4px] px-1 py-0 text-[13px] font-normal select-none",
-  "[--row-bg:transparent] [--row-fg:var(--cm-secondary)] bg-(--row-bg) text-(--row-fg)",
-  "data-selected:bg-(--row-bg) data-selected:text-(--row-fg) data-selected:*:[svg]:text-(--cm-light)",
-  "hover:[--row-bg:var(--cm-tint)] data-[selected=true]:[--row-bg:var(--cm-tint)]",
-  "data-[disabled=true]:cursor-default data-[disabled=true]:opacity-100 data-[disabled=true]:[--row-fg:var(--cm-tertiary)]",
-  "transition-[background-color] duration-75 ease-[ease]",
-  "supports-[corner-shape:squircle]:rounded-[12px]",
-  SQUIRCLE,
-  "outline-none",
-  FOCUS_RING,
-  "[&>svg:last-child]:hidden", // shadcn's built-in check mark
-);
 
 function Section({
   section,
@@ -622,22 +948,17 @@ function Section({
   return (
     <CommandGroup
       value={group.key}
+      data-collapsible={collapsible ? "" : undefined}
       heading={
         collapsible ? (
-          <span className="sr-only">{text}</span>
+          <span className="kcm-sr">{text}</span>
         ) : (
-          <div className="flex h-8 items-center gap-2 border-b border-(--cm-border) pl-1 select-none">
+          <div className="kcm-heading">
             <HeadingContent group={group} />
           </div>
         )
       }
-      className={cn(
-        "overflow-visible p-0 text-inherit",
-        "**:[[cmdk-group-items]]:flex **:[[cmdk-group-items]]:flex-col **:[[cmdk-group-items]]:gap-0.5",
-        collapsible
-          ? "**:[[cmdk-group-heading]]:p-0"
-          : "**:[[cmdk-group-heading]]:mb-2 **:[[cmdk-group-heading]]:p-0",
-      )}
+      className="kcm-group"
     >
       {collapsible && (
         <CommandItem
@@ -646,19 +967,12 @@ function Section({
           aria-label={expanded ? `${text}, expanded` : `${text}, collapsed: ${section.preview}`}
           tabIndex={-1}
           data-kesai-group={group.key}
-          className={cn(
-            ROW,
-            "h-8 rounded-none border-b border-(--cm-border) pl-1 hover:[--row-bg:transparent] data-[selected=true]:[--row-bg:var(--cm-tint)]",
-            "data-[selected=true]:rounded-[4px] supports-[corner-shape:squircle]:data-[selected=true]:rounded-[8px]",
-            expanded && "mb-1.5",
-          )}
+          data-kind="heading"
+          data-expanded={expanded ? "" : undefined}
+          className="kcm-row"
         >
           <HeadingContent group={group} />
-          {section.preview && (
-            <span className="min-w-0 flex-1 truncate text-[13px] font-normal text-(--cm-light)">
-              {section.preview}
-            </span>
-          )}
+          {section.preview && <span className="kcm-preview">{section.preview}</span>}
           <button
             type="button"
             tabIndex={-1}
@@ -671,16 +985,12 @@ function Section({
               e.stopPropagation();
               onToggle(section);
             }}
-            className={cn(
-              "ml-auto flex size-6 shrink-0 items-center justify-center rounded-[4px] text-(--cm-secondary) hover:bg-(--cm-tint)",
-              "supports-[corner-shape:squircle]:rounded-[8px]",
-              SQUIRCLE,
-            )}
+            className="kcm-toggle"
           >
             {expanded ? (
-              <ChevronUp className="size-4" strokeWidth={1.6} aria-hidden />
+              <ChevronUp className="kcm-icon" strokeWidth={1.6} aria-hidden />
             ) : (
-              <ChevronDown className="size-4" strokeWidth={1.6} aria-hidden />
+              <ChevronDown className="kcm-icon" strokeWidth={1.6} aria-hidden />
             )}
           </button>
         </CommandItem>
@@ -722,7 +1032,7 @@ function Row({
 }) {
   const isPrompt = entry.type === "prompt";
   const item = isPrompt ? undefined : entry.item;
-  const runnable = isPrompt || (!!item && !item.disabled && typeof item.run === "function");
+  const runnable = isPrompt || (!!item && !item.disabled);
   const title = isPrompt ? promptLabel : item?.title;
   const detail = isPrompt ? `“${entry.query}”` : item?.detail;
   const icon = isPrompt ? promptIcon : item?.icon;
@@ -736,30 +1046,25 @@ function Row({
       onFocus={runnable ? () => onRowFocus(entry.value) : undefined}
       tabIndex={runnable ? 0 : undefined}
       data-kesai-item={runnable ? "" : undefined}
-      className={cn(ROW, first && "scroll-mt-12")}
+      data-first={first ? "" : undefined}
+      className="kcm-row"
     >
       <IconTile icon={icon} />
-      <span className="flex min-w-0 flex-1 items-center gap-1">
-        <span className="truncate" title={title}>
+      <span className="kcm-label">
+        <span className="kcm-text" title={title}>
           {title}
         </span>
         {detail && (
           <>
-            <span aria-hidden className="shrink-0 text-(--cm-light)">
+            <span aria-hidden className="kcm-dot">
               ·
             </span>
-            <span className="truncate text-(--cm-light)">{detail}</span>
+            <span className="kcm-detail">{detail}</span>
           </>
         )}
       </span>
       {keys && keys.length > 0 && <ShortcutHint steps={keys} />}
-      {item?.opensSubpage && (
-        <ChevronRight
-          aria-hidden
-          className="size-3.5 shrink-0 text-(--cm-light)"
-          strokeWidth={1.6}
-        />
-      )}
+      {item?.opensSubpage && <ChevronRight aria-hidden className="kcm-sub" strokeWidth={1.6} />}
     </CommandItem>
   );
 }
@@ -771,35 +1076,36 @@ function Row({
 export interface CommandMenuTriggerProps extends React.ComponentProps<"button"> {
   /** Current open state, reflected as aria-expanded. */
   open?: boolean;
+  /** Same as CommandMenu's `theme`. */
+  theme?: CommandMenuTheme;
 }
 
 /** 24×24 outline icon button marked with `data-kesai-trigger`. Focus returns here on close. */
 export function CommandMenuTrigger({
   open,
+  theme = "twenty",
   className,
   children,
   ...props
 }: CommandMenuTriggerProps) {
   const shortcut = isMacPlatform() ? "⌘K" : "Ctrl+K";
   return (
-    <button
-      type="button"
-      data-kesai-trigger=""
-      data-kesai-open-key="ControlOrMeta+k"
-      aria-label="Command Menu"
-      aria-expanded={open}
-      aria-keyshortcuts={isMacPlatform() ? "Meta+K" : "Control+K"}
-      title={`Command menu (${shortcut})`}
-      className={cn(
-        THEME,
-        "flex size-6 shrink-0 items-center justify-center rounded-[8px] border border-(--cm-border) bg-(--cm-bg) text-(--cm-secondary)",
-        "transition-[background-color] duration-100 ease-[ease] hover:bg-(--cm-bg3) active:bg-(--cm-bg4)",
-        FOCUS_RING,
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <EllipsisVertical className="size-4" strokeWidth={1.6} aria-hidden />}
-    </button>
+    <>
+      <KitStyles />
+      <button
+        type="button"
+        data-kesai-trigger=""
+        data-kesai-open-key="ControlOrMeta+k"
+        data-kesai-theme={theme}
+        aria-label="Command Menu"
+        aria-expanded={open}
+        aria-keyshortcuts={isMacPlatform() ? "Meta+K" : "Control+K"}
+        title={`Command menu (${shortcut})`}
+        className={cn("kcm-trigger", className)}
+        {...props}
+      >
+        {children ?? <EllipsisVertical className="kcm-icon" strokeWidth={1.6} aria-hidden />}
+      </button>
+    </>
   );
 }

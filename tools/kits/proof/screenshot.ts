@@ -1,5 +1,5 @@
 /**
- * Screenshot every kit's demo page in light and dark from the proof app.
+ * Screenshot every kit's demo page in light, dark and phone (390×844 @2x) from the proof app.
  *
  *   bun run proof/screenshot.ts <out-dir> [origin=http://localhost:3421]
  */
@@ -15,15 +15,18 @@ fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 try {
   for (const { manifest: m } of loadKits()) {
-    for (const theme of ["light", "dark"] as const) {
+    for (const variant of ["light", "dark", "phone"] as const) {
+      const theme = variant === "dark" ? "dark" : "light";
+      const phone = variant === "phone";
       const page = await browser.newPage({
-        viewport: { width: 1440, height: 900 },
+        viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+        deviceScaleFactor: phone ? 2 : 1,
         colorScheme: theme,
       });
       await page.goto(`${origin}/demo/?part=${m.site}/${m.part}&theme=${theme}`);
       await page.locator(`[data-kesai-part="${m.part}"]`).first().waitFor({ state: "visible" });
       await page.waitForTimeout(600); // let open animations finish
-      const file = path.join(out, `${m.site}-${m.part}-${theme}.png`);
+      const file = path.join(out, `${m.site}-${m.part}-${variant}.png`);
       await page.screenshot({ path: file });
       console.log(file);
       await page.close();

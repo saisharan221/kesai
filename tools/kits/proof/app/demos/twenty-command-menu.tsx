@@ -412,6 +412,20 @@ export default function TwentyCommandMenuDemo() {
     [log],
   );
 
+  // Twenty's phone layout has no "Collapse sidebar" item and no Developer group (spec, phone).
+  const [phone, setPhone] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setPhone(mq.matches);
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const shownItems = useMemo(
+    () =>
+      phone ? items.filter((i) => i.key !== "collapse-sidebar" && i.group !== "developer") : items,
+    [items, phone],
+  );
+
   const prompt = useMemo<CommandMenuPrompt>(
     () => ({ group: "ask-ai", run: (q) => console.log("[command-menu] ask AI:", q) }),
     [],
@@ -602,7 +616,7 @@ export default function TwentyCommandMenuDemo() {
         open={open}
         onOpenChange={setOpen}
         groups={groups}
-        items={items}
+        items={shownItems}
         prompt={prompt}
         onRun={(value) => setLastRun(value)}
       />

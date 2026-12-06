@@ -4,7 +4,42 @@
 // Data model and pure helpers for the docked command menu: filtering,
 // collapsed-group previews, display order and the default-highlight rule.
 
-import type * as React from "react";
+import {
+  ArrowUpRight,
+  Blocks,
+  Bot,
+  Building2,
+  Calendar,
+  CircleUserRound,
+  Columns2,
+  Command,
+  Copy,
+  FileInput,
+  FileOutput,
+  History,
+  LayoutDashboard,
+  List,
+  Mail,
+  MessageCircle,
+  MessageCirclePlus,
+  MessagesSquare,
+  Moon,
+  PanelLeft,
+  Pencil,
+  Plus,
+  Search,
+  Send,
+  Settings,
+  Sparkles,
+  SquareCheck,
+  StickyNote,
+  Sun,
+  Table2,
+  Terminal,
+  UserRoundPlus,
+  Workflow,
+} from "lucide-react";
+import * as React from "react";
 
 /** A lucide-style icon component, or any ready-made element (e.g. an avatar). */
 export type CommandMenuIcon =
@@ -52,7 +87,10 @@ export interface CommandMenuItem {
   disabled?: boolean;
   /** Close the panel after running (default true, false for sub-pages). */
   closeOnRun?: boolean;
-  /** Action. Rows without one are inert status rows. */
+  /**
+   * Optional action. Without one the row still runs: it fires the bubbling
+   * `kesai:run` event, calls `onRun`, and closes the menu.
+   */
   run?: () => void;
 }
 
@@ -66,7 +104,8 @@ export interface CommandMenuPrompt {
   label?: string;
   icon?: CommandMenuIcon;
   enabled?: boolean;
-  run: (query: string) => void;
+  /** Optional: the row still fires `kesai:run` and closes the menu without it. */
+  run?: (query: string) => void;
 }
 
 export const PROMPT_VALUE = "__prompt";
@@ -131,7 +170,8 @@ export function buildPreview(items: CommandMenuItem[], groupTitle: string, max =
   return labels.join(", ") + (items.length > max ? "…" : "");
 }
 
-const isRunnable = (item: CommandMenuItem) => !item.disabled && typeof item.run === "function";
+/** Every row runs unless it is a disabled status row; `run` is optional. */
+const isRunnable = (item: CommandMenuItem) => !item.disabled;
 
 export interface BuildViewOptions {
   groups: CommandMenuGroup[];
@@ -264,3 +304,109 @@ export function isMacPlatform(): boolean {
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
   return /mac|iphone|ipad|ipod/i.test(nav.userAgentData?.platform ?? nav.platform ?? nav.userAgent);
 }
+
+/* -------------------------------------------------------------------------- */
+/* Default content: the menu works out of the box with no props and no `run`.  */
+/* Labels follow the spec's example page; replace them with your own.          */
+/* -------------------------------------------------------------------------- */
+
+const WorkspaceAvatar = React.createElement(
+  "span",
+  { className: "kcm-avatar", "aria-hidden": true },
+  "W",
+);
+
+export const defaultCommandMenuGroups: CommandMenuGroup[] = [
+  { key: "view", title: "View", context: "All Records", icon: Table2 },
+  { key: "object", title: "Object", context: "Records", icon: Building2 },
+  { key: "workspace", title: "Workspace", icon: WorkspaceAvatar },
+  { key: "goto", title: "Go to", icon: ArrowUpRight, collapsible: true },
+  { key: "create", title: "Create record", icon: Plus, collapsible: true },
+  { key: "developer", title: "Developer", icon: Command },
+  { key: "ask-ai", title: "Ask AI", icon: Sparkles },
+  { key: "search", title: "Search", icon: Search },
+];
+
+export const defaultCommandMenuItems: CommandMenuItem[] = [
+  { key: "export-view", group: "view", title: "Export View", icon: FileOutput },
+  { key: "see-deleted", group: "view", title: "See deleted Records", icon: History },
+  { key: "create-record", group: "object", title: "Create Record", icon: Plus },
+  { key: "import-records", group: "object", title: "Import Records", icon: FileInput },
+  { key: "create-view", group: "object", title: "Create View", icon: Columns2 },
+  { key: "edit-layout", group: "object", title: "Edit Layout", icon: Pencil },
+  { key: "compose-email", group: "workspace", title: "Compose Email", icon: Mail },
+  { key: "compose-campaign", group: "workspace", title: "Compose Campaign", icon: Send },
+  { key: "quick-lead", group: "workspace", title: "Quick Lead", icon: UserRoundPlus },
+  { key: "collapse-sidebar", group: "workspace", title: "Collapse sidebar", icon: PanelLeft },
+  { key: "copy-link", group: "workspace", title: "Copy link to page", icon: Copy },
+  { key: "theme-dark", group: "workspace", title: "Change theme to dark", icon: Moon },
+  { key: "theme-light", group: "workspace", title: "Change theme to light", icon: Sun },
+  {
+    key: "go-workflows",
+    group: "goto",
+    title: "Go to Workflows",
+    icon: Workflow,
+    keys: ["G", "W"],
+  },
+  { key: "go-agents", group: "goto", title: "Go to Agents", icon: Bot, keys: ["G", "A"] },
+  { key: "go-settings", group: "goto", title: "Go to Settings", icon: Settings, keys: ["G", "S"] },
+  { key: "go-records", group: "goto", title: "Go to Records", icon: Building2, keys: ["G", "R"] },
+  {
+    key: "go-experience",
+    group: "goto",
+    title: "Go to Experience",
+    detail: "Settings",
+    icon: CircleUserRound,
+  },
+  {
+    key: "go-apps",
+    group: "goto",
+    title: "Go to Apps preferences",
+    detail: "Settings",
+    icon: Blocks,
+  },
+  {
+    key: "create-dashboard",
+    group: "create",
+    title: "Create Dashboard",
+    previewLabel: "Dashboard",
+    icon: LayoutDashboard,
+  },
+  { key: "create-list", group: "create", title: "Create List", previewLabel: "List", icon: List },
+  {
+    key: "create-note",
+    group: "create",
+    title: "Create Note",
+    previewLabel: "Note",
+    icon: StickyNote,
+  },
+  {
+    key: "create-task",
+    group: "create",
+    title: "Create Task",
+    previewLabel: "Task",
+    icon: SquareCheck,
+  },
+  {
+    key: "create-event",
+    group: "create",
+    title: "Create Event",
+    previewLabel: "Event",
+    icon: Calendar,
+  },
+  { key: "show-logs", group: "developer", title: "Show logs", icon: Terminal },
+  {
+    key: "ask-ai",
+    group: "ask-ai",
+    title: "Ask AI",
+    icon: MessageCirclePlus,
+    keys: ["@"],
+    opensSubpage: true,
+  },
+  { key: "new-chat", group: "ask-ai", title: "New chat", icon: MessageCircle },
+  { key: "open-chat", group: "ask-ai", title: "Open chat", icon: MessagesSquare },
+  { key: "search", group: "search", title: "Search", icon: Search, keys: ["/"], kind: "fallback" },
+];
+
+/** Adds the "Ask AI · “query”" row to the Ask AI group; no handler needed. */
+export const defaultCommandMenuPrompt: CommandMenuPrompt = { group: "ask-ai" };
