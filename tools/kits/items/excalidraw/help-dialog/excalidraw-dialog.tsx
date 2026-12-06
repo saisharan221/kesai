@@ -1,3 +1,12 @@
+import {
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useState,
+} from "react";
+
 // SPDX-License-Identifier: MIT
 // From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns
 //
@@ -30,14 +39,7 @@
 // - open-focuses-first: opening focuses the first control (see the effect below).
 // Line heights are "normal" and the close button keeps the browser's default padding, as in the
 // original (which sets neither); Tailwind's preflight and text-* utilities would change both.
-import {
-  type CSSProperties,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type ReactNode,
-  useEffect,
-  useId,
-  useState,
-} from "react";
+
 import { createPortal } from "react-dom";
 import { CloseIcon } from "./excalidraw-icons";
 

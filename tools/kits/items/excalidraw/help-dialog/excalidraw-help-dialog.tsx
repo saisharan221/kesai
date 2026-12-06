@@ -1,3 +1,5 @@
+import { type JSX, type ReactNode, useCallback, useEffect } from "react";
+
 // SPDX-License-Identifier: MIT
 // From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns
 //
@@ -23,7 +25,7 @@
 // Made standalone: English strings from locales/en.json inlined in place of t(), Tailwind
 // classes over CSS variables in place of the SCSS, platform checks evaluated in the browser.
 // Added for standalone use: useHelpDialogShortcut, the "?" key the editor itself listens for.
-import { type JSX, type ReactNode, useCallback, useEffect } from "react";
+
 import { Dialog } from "./excalidraw-dialog";
 import { ExternalLinkIcon, GithubIcon, HelpIcon, youtubeIcon } from "./excalidraw-icons";
 

@@ -1,3 +1,5 @@
+import { Command as CommandPrimitive, useCommandState } from "cmdk";
+
 // SPDX-License-Identifier: MIT
 // Behaviour modelled on Twenty (AGPL-3.0); no Twenty code
 //
@@ -26,7 +28,6 @@
 // looks the same in any host app. Pass theme="host" to map it onto the host's
 // shadcn tokens instead.
 
-import { Command as CommandPrimitive, useCommandState } from "cmdk";
 import {
   ChevronDown,
   ChevronRight,
