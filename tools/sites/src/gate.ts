@@ -2,6 +2,9 @@
 // review checklist (CHECKLIST.md, ticked in `review.checklist`); the machine half is below.
 // `check` enforces it on source-traced sites (repo/licence/version declared, or self-hosted) and
 // reports it on the rest; `audit` prints the per-site table.
+
+import fs from "node:fs";
+import path from "node:path";
 import {
   baseSpdx,
   checklistGaps,
@@ -16,6 +19,10 @@ import {
 } from "@cc/core/sites";
 import { isSourceTraced, type Part, type Screen, type Site } from "./content.ts";
 import { fileProblem, type LicenceRecord, readLicenceRecord } from "./licences.ts";
+import { REPO_ROOT } from "./paths.ts";
+
+/** A registry URL or install command on this machine: fine for a draft, never for approval. */
+const LOCAL_HOST = /\b(localhost|127\.0\.0\.1|0\.0\.0\.0)\b/;
 
 /** Stable failure codes, so audits can count them. */
 export const GATE_RULES = {
@@ -29,6 +36,7 @@ export const GATE_RULES = {
   kit: "kit does not fit the site's licence or lacks verification",
   verification: "verification missing, failing, or not covering the kit's fixes",
   licence: "a touched file is not under the site's licence (or is commercial)",
+  "kit-host": "the kit's registry URL or install command points at localhost",
   deep: "a screen-reader step does not name the key that was pressed",
   ungraded: "a match without grade and diff",
   specs: "screen specs fail the sanity check",
@@ -98,6 +106,27 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
   const kit = part.kit;
   const siteLicence = ctx.site.licence;
   if (kit) {
+    // The kind is declared by the kit author; what it contains decides. Any product file in a kit
+    // must be copyable into closed source, whatever the kit says it is.
+    for (const file of kit.sourceFiles ?? []) {
+      const entry = ctx.licences?.files[file];
+      if (
+        entry &&
+        (entry.excluded || !entry.licence || !copyVerdict(entry.licence).canCopyIntoClosedSource)
+      ) {
+        fail(
+          "kit",
+          `kit contains ${file} (${entry.licence ?? "no licence"}): not copyable into closed source`,
+        );
+      }
+    }
+    if (kit.cleanRoom && !fs.existsSync(path.join(REPO_ROOT, kit.cleanRoom.specPath))) {
+      fail("kit", `clean-room spec ${kit.cleanRoom.specPath} does not exist`);
+    }
+    if (LOCAL_HOST.test(kit.registryUrl) || LOCAL_HOST.test(kit.installCmd)) {
+      fail("kit-host", "the kit installs from localhost: publish the registry item first");
+    }
+    if (!kit.hash) fail("kit", "the kit's files were not found under tools/kits/items");
     if (!siteLicence) fail("kit", "a kit needs the site's licence");
     else if (kit.kind === "extracted") {
       if (!copyVerdict(siteLicence).canCopyIntoClosedSource) {
@@ -115,12 +144,19 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
           `kit passes ${v.behaviour.passed}/${v.behaviour.total} behaviour checks`,
         );
       }
+      if (!v.kitHash) {
+        fail("verification", "the verification does not say which kit it measured (no kitHash)");
+      } else if (kit.hash && v.kitHash !== kit.hash) {
+        fail("verification", "the verification measured a different version of the kit: rerun it");
+      }
       const kitChecks = new Map(v.behaviour.checks.map((c) => [c.id, c.pass]));
       const original = new Map(v.original?.behaviour.checks.map((c) => [c.id, c.pass]) ?? []);
       for (const fix of kit.fixes) {
         if (kitChecks.get(fix.check) !== true) {
           fail("verification", `fix "${fix.check}" is not a passing kit check`);
-        } else if (v.original && original.get(fix.check) !== false) {
+        } else if (!v.original) {
+          fail("verification", `fix "${fix.check}" claimed without a run on the original`);
+        } else if (original.get(fix.check) !== false) {
           fail("verification", `fix "${fix.check}" does not fail on the original`);
         }
       }

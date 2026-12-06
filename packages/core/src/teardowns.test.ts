@@ -289,3 +289,51 @@ describe("toolbar and color-picker types", () => {
     expect(classifyType({ name: "colour-picker-with-swatches" })).toBe("color-picker");
   });
 });
+
+describe("review fixes", () => {
+  it("refuses product files in a clean-room rebuild", () => {
+    expect(
+      ok(partKitSchema, { ...rebuild, sourceFiles: ["packages/twenty-front/src/x.tsx"] }),
+    ).toBe(false);
+  });
+
+  it("marks an original transcribed from the capture as recorded", async () => {
+    const { verificationFileSchema: file } = await import("./sites.ts");
+    const checks = [{ id: "escape-closes", pass: true }];
+    const run = {
+      behaviour: { passed: 1, total: 1, checks },
+      checkedAt: "2026-12-06T10:00:00.000Z",
+    };
+    const parsed = file.parse({
+      ...run,
+      against: "kit",
+      visual: { score: 0.9, perState: [] },
+      original: { ...run, against: "original" },
+      runs: [{ against: "original", url: "recorded in tools/sites/content/excalidraw/site.json" }],
+    });
+    expect(parsed.original?.origin).toBe("recorded");
+    const live = file.parse({
+      ...run,
+      against: "kit",
+      visual: { score: 0.9, perState: [] },
+      original: { ...run, against: "original" },
+      runs: [{ against: "original", url: "http://localhost:3020/objects/companies" }],
+    });
+    expect(live.original?.origin).toBeUndefined();
+  });
+
+  it("hashes a kit the same way whatever the file order, and changes with any byte", async () => {
+    const { kitHash, KIT_HASH_RE } = await import("./kit-hash.ts");
+    const a = {
+      path: "components/a.tsx",
+      bytes: new TextEncoder().encode("export const a = 1;\n"),
+    };
+    const b = { path: "tests/a.kesai.spec.ts", bytes: new TextEncoder().encode("test\n") };
+    expect(kitHash([a, b])).toBe(kitHash([b, a]));
+    expect(kitHash([a, b])).toMatch(KIT_HASH_RE);
+    expect(kitHash([a, { ...b, bytes: new TextEncoder().encode("test \n") }])).not.toBe(
+      kitHash([a, b]),
+    );
+    expect(() => kitHash([a, a])).toThrow(/twice/);
+  });
+});
