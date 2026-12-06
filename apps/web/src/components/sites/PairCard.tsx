@@ -59,7 +59,7 @@ export function PairCard({
             <Icon name="arrowRight" size={13} />
           </span>
         </span>
-        <span className="mt-2.5 grid grid-cols-2 gap-2 px-2 pb-1.5 text-meta">
+        <span className="mt-3 grid grid-cols-2 gap-2 px-2 pb-2 text-meta">
           <span className="min-w-0">
             <span className="block truncate font-medium text-fg">{part.label}</span>
             <span className="block truncate text-fg-subtle">

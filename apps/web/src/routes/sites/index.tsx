@@ -4,6 +4,7 @@ import { button, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { CropStage } from "../../components/sites/Crop.tsx";
+import { EarlierToggle } from "../../components/sites/EarlierToggle.tsx";
 import { PairCard } from "../../components/sites/PairCard.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
@@ -17,10 +18,12 @@ interface SitesSearch {
   type?: string;
   /** A screen pattern: products with a reviewed screen of that kind. */
   pattern?: string;
+  /** Also list earlier (legacy) captures, which are hidden by default. */
+  earlier?: true;
 }
 
 const DESCRIPTION =
-  "Real product UI, part by part: Grafana's time range picker, Plausible's range calendar and more, each next to the closest open-source component you can install, with what the product builds it with.";
+  "Open-source product UI taken apart, part by part: Twenty's command menu, Excalidraw's help dialog and more, each with its source, states and behaviour checks, and a licence-safe kit you can install.";
 
 export const Route = createFileRoute("/sites/")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SitesSearch =>
@@ -29,7 +32,9 @@ export const Route = createFileRoute("/sites/")({
       : typeof search.pattern === "string" &&
           (SCREEN_PATTERNS as readonly string[]).includes(search.pattern)
         ? { pattern: search.pattern }
-        : {},
+        : search.earlier === true || search.earlier === 1 || search.earlier === "1"
+          ? { earlier: true }
+          : {},
   loader: () => fetchSites(),
   head: ({ loaderData }) => {
     const list = loaderData?.sites ?? [];
@@ -60,20 +65,18 @@ export const Route = createFileRoute("/sites/")({
   component: SitesIndex,
 });
 
-/** Component types with enough real parts to be worth browsing (3 or more). */
-const MIN_TYPE_PARTS = 3;
-
+/** Component types with a teardown, each linking to its pattern page (every product's version). */
 function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
   if (!types.length) return null;
   return (
-    <nav aria-labelledby="by-component" className="mt-20">
+    <nav aria-labelledby="by-component" className="mt-16">
       <h2 id="by-component" className="text-xl font-semibold tracking-[-0.025em]">
         Parts by component
       </h2>
       <ul className="mt-4 flex flex-wrap gap-2">
         {types.map((t) => (
           <li key={t.type}>
-            <Link to="/sites" search={{ type: t.type }} className={chip(false)}>
+            <Link to="/sites/patterns/$type" params={{ type: t.type }} className={chip(false)}>
               {typeLabel(t.type)}
               <span className={chipCount(false)}>{t.count}</span>
             </Link>
@@ -84,15 +87,21 @@ function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
   );
 }
 
-/** "Command menu: source traced, 6 states, keyboard checks 7 of 9, 3 graded matches." */
+/**
+ * "Command menu: 1 kit, source traced, 6 states, keyboard checks 7 of 9, 3 graded matches."
+ * Counted over teardowns only (legacy parts are hidden); zero counts are left out.
+ */
 function totalsLine(s: SiteSummary, parts: readonly GalleryPart[]): string {
-  const t = teardownTotals(parts);
+  const shown = parts.filter((p) => !p.legacy);
+  const t = teardownTotals(shown);
+  const kits = shown.filter((p) => p.teardown?.kit).length;
   const lead = t.parts === 1 && s.hero ? s.hero.label : `${t.parts} parts`;
   const facts = [
+    kits ? `${kits} ${kits === 1 ? "kit" : "kits"}` : null,
     t.traced === t.parts ? "source traced" : `source traced for ${t.traced} of ${t.parts}`,
-    `${t.states} ${t.states === 1 ? "state" : "states"}`,
+    t.states ? `${t.states} ${t.states === 1 ? "state" : "states"}` : null,
     t.keyboard ? `keyboard checks ${t.keyboard.pass} of ${t.keyboard.total}` : null,
-    `${t.graded} graded ${t.graded === 1 ? "match" : "matches"}`,
+    t.graded ? `${t.graded} graded ${t.graded === 1 ? "match" : "matches"}` : null,
   ].filter(Boolean);
   return `${lead}: ${facts.join(", ")}.`;
 }
@@ -124,6 +133,7 @@ function TeardownCard({
         alt={`${s.name}: ${s.hero.label}`}
         eager={eager}
         pad="p-6"
+        fit
         className="aspect-[16/10] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
       />
       <span className="min-w-0 px-1">
@@ -159,7 +169,7 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
       <span className="min-w-0 px-1">
         <span className="flex min-w-0 items-center gap-2">
           <SiteLogo name={s.name} logo={s.logo} size={16} />
-          <span className="truncate text-sm font-medium text-fg">{s.name}</span>
+          <span className="truncate text-caption font-medium text-fg">{s.name}</span>
         </span>
         <span className="block truncate text-meta text-fg-muted">
           {s.partCount} {s.partCount === 1 ? "part" : "parts"},{" "}
@@ -172,18 +182,20 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
 
 function SitesIndex() {
   const { sites, parts, dbConfigured } = Route.useLoaderData();
-  const { type, pattern } = Route.useSearch();
+  const { type, pattern, earlier: showEarlier } = Route.useSearch();
+  // Only component types with a teardown; the count is how many products show one.
   const types = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const p of parts) counts.set(p.type, (counts.get(p.type) ?? 0) + 1);
+    const counts = new Map<string, Set<string>>();
+    for (const p of parts) {
+      if (!p.legacy) counts.set(p.type, (counts.get(p.type) ?? new Set()).add(p.site));
+    }
     return [...counts]
-      .map(([t, count]) => ({ type: t, count }))
-      .filter((t) => t.count >= MIN_TYPE_PARTS)
+      .map(([t, sites]) => ({ type: t, count: sites.size }))
       .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
   }, [parts]);
-  // Teardowns lead (reviewed first, then in review); public-page captures follow.
+  // Teardowns only (reviewed first, then in review); legacy captures wait behind a link.
   const deep = sites
-    .filter((s) => s.teardown && s.hero)
+    .filter((s) => !s.legacy && s.hero)
     .sort((a, b) => Number(isVerified(b.teardown?.gate)) - Number(isVerified(a.teardown?.gate)));
   const earlier = sites.filter((s) => !deep.includes(s));
   // ?type= and ?pattern= still work as links (search, screen notes): a flat list of real parts.
@@ -227,7 +239,7 @@ function SitesIndex() {
                 <Link
                   to="/sites"
                   search={{}}
-                  className="inline-flex items-center gap-1.5 text-meta font-medium text-fg-muted hover:text-fg"
+                  className="inline-flex items-center gap-2 text-meta font-medium text-fg-muted hover:text-fg"
                 >
                   All products
                   <Icon name="arrowRight" size={13} />
@@ -265,12 +277,18 @@ function SitesIndex() {
                   </ul>
                 </section>
               )}
+              <TypeLinks types={types} />
               {earlier.length > 0 && (
-                <section aria-labelledby="earlier" className={deep.length ? "mt-24" : "mt-12"}>
+                <div className="mt-16">
+                  <EarlierToggle shown={Boolean(showEarlier)} count={earlier.length} />
+                </div>
+              )}
+              {showEarlier && earlier.length > 0 && (
+                <section aria-labelledby="earlier" className="mt-8">
                   <h2 id="earlier" className="text-xl font-semibold tracking-[-0.025em]">
                     Earlier captures
                   </h2>
-                  <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+                  <p className="mt-2 max-w-2xl text-caption text-fg-muted">
                     Public-page captures from before teardowns: no source links, states or graded
                     matches yet.
                   </p>
@@ -283,19 +301,17 @@ function SitesIndex() {
                   </ul>
                 </section>
               )}
-              <TypeLinks types={types} />
             </>
           )}
 
-          <p className="mt-20 max-w-2xl text-meta text-fg-muted">
-            Teardowns are captured from a self-hosted build of each product's own source at a pinned
-            commit; earlier captures from public pages. Every product is credited and linked, with
-            personal details blurred. Every Confirmed or Likely claim links to its source. Products
-            can ask for removal through{" "}
-            <Link to="/submit" className="underline decoration-line-strong underline-offset-4">
-              Submit
+          <p className="mt-20 max-w-xl text-meta text-fg-muted">
+            Each teardown is captured from the product's own source at a pinned commit.{" "}
+            <Link
+              to="/about/methodology"
+              className="inline-flex min-h-6 items-center underline decoration-line-strong underline-offset-4 hover:text-fg"
+            >
+              How we capture and credit
             </Link>
-            .
           </p>
         </>
       )}

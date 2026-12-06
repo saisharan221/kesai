@@ -183,7 +183,7 @@ export function SpotlightViewer({
           })}
         </div>
 
-        <span className="pointer-events-none absolute bottom-3 left-3 max-w-[60%] truncate rounded-full bg-bg/80 px-3 py-1.5 text-meta text-fg-muted backdrop-blur-md">
+        <span className="pointer-events-none absolute bottom-3 left-3 max-w-[60%] truncate rounded-full bg-bg/80 px-3 text-meta leading-8 text-fg-muted backdrop-blur-md">
           {screen.title}
         </span>
         {selected && (
@@ -192,7 +192,7 @@ export function SpotlightViewer({
             onClick={() => setWhole((v) => !v)}
             aria-pressed={whole}
             title={whole ? "Zoom back to the part" : "Show the whole screen"}
-            className="absolute right-3 bottom-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-bg/80 px-3 text-meta font-medium text-fg backdrop-blur-md transition-colors hover:bg-bg"
+            className="absolute right-3 bottom-3 inline-flex h-8 items-center gap-2 rounded-full bg-bg/80 px-3 text-meta font-medium text-fg backdrop-blur-md transition-colors hover:bg-bg"
           >
             <Icon name={whole ? "collapse" : "expand"} size={13} />
             {whole ? "Zoom in" : "Whole screen"}

@@ -492,8 +492,13 @@ const PARTS: FixturePart[] = [
       },
       notes:
         "A typed date field that opens a month grid under it. Monday-first weeks, today outlined, the chosen day filled in the accent, and Clear in the footer. 32px field, 4px radius.",
+      summary: null,
+      legacy: false,
       matches: [COSS, INTENT, BALLMAC],
       teardown: {
+        kit: null,
+        verification: null,
+        kitRenders: [],
         source: {
           path: DATE_PATH,
           line: 287,
@@ -604,6 +609,7 @@ const PARTS: FixturePart[] = [
         noMatch: null,
         review: REVIEW,
         gate: GATE,
+        deep: null,
       },
     },
   },
@@ -626,8 +632,13 @@ const PARTS: FixturePart[] = [
       },
       notes:
         "Picks one company for a record. Search sits in the menu, each result has a colour square, the current one is ticked, and an empty search offers Add new.",
+      summary: null,
+      legacy: false,
       matches: [DICE, HEXTA],
       teardown: {
+        kit: null,
+        verification: null,
+        kitRenders: [],
         source: {
           path: RELATION_PATH,
           line: 41,
@@ -702,6 +713,7 @@ const PARTS: FixturePart[] = [
         noMatch: null,
         review: REVIEW,
         gate: GATE,
+        deep: null,
       },
     },
   },
@@ -724,8 +736,13 @@ const PARTS: FixturePart[] = [
       },
       notes:
         "Opportunities grouped by stage. Each column is a value of the record's Stage field with its own tint and count; cards show the record's key fields and drag between columns.",
+      summary: null,
+      legacy: false,
       matches: [],
       teardown: {
+        kit: null,
+        verification: null,
+        kitRenders: [],
         source: { path: BOARD_PATH, line: 64, component: "RecordBoard", url: blob(BOARD_PATH, 64) },
         states: states(
           [
@@ -791,6 +808,7 @@ const PARTS: FixturePart[] = [
         },
         review: REVIEW,
         gate: GATE,
+        deep: null,
       },
     },
   },
@@ -841,7 +859,9 @@ function galleryPart(p: PartView): GalleryPart {
           }
         : null,
       graded: p.teardown?.grades.length ?? 0,
+      kit: null,
     },
+    legacy: false,
   };
 }
 
@@ -861,6 +881,7 @@ const TWENTY_SUMMARY: SiteSummary = {
   hero: twentyGallery[0] ?? null,
   patterns: ["table"],
   teardown: TWENTY,
+  legacy: false,
   showcase: twentyGallery,
   stateCount: twentyParts.reduce((n, p) => n + (p.teardown?.states.length ?? 0), 0),
 };
@@ -898,6 +919,8 @@ const GRAFANA_PART: PartView = {
   },
   notes:
     "Two-column popover: absolute From and To fields with calendar buttons on the left, a searchable list of relative ranges on the right, time zone row in the footer. Compact 32px controls, 2px radius, orange accent on the selected range.",
+  summary: null,
+  legacy: true,
   matches: [BALLMAC_REAL],
   teardown: null,
 };
@@ -914,6 +937,7 @@ const GRAFANA_GALLERY: GalleryPart = {
   match: BALLMAC_REAL,
   builtWith: GRAFANA_PART.builtWith,
   teardown: null,
+  legacy: true,
 };
 const GRAFANA_SUMMARY: SiteSummary = {
   slug: "grafana",
@@ -928,6 +952,7 @@ const GRAFANA_SUMMARY: SiteSummary = {
   hero: GRAFANA_GALLERY,
   patterns: ["dashboard"],
   teardown: null,
+  legacy: true,
   showcase: [GRAFANA_GALLERY],
   stateCount: 0,
 };
@@ -958,6 +983,7 @@ function twentyPage(more: SiteSummary[]): SitePage {
       ],
       captureMethod: "self-hosted",
       hero: "twenty/opportunities/close-date-picker",
+      designMd: false,
       logo: null,
       teardown: TWENTY,
     },
@@ -1015,6 +1041,7 @@ function grafanaPage(more: SiteSummary[]): SitePage {
       ],
       captureMethod: "public",
       hero: "grafana/dashboard/time-range-picker",
+      designMd: false,
       logo: GRAFANA_LOGO,
       teardown: null,
     },

@@ -11,6 +11,9 @@
 // - Matches resolve against the database catalogue when one is configured (DATABASE_URL), as in
 //   production; only without a database do they fall back to LOCAL_PREVIEWS, a small copy of
 //   live catalogue entries.
+// - KIT_FIXTURES fills what a row lacks (kit, verification, placeholder renders, summary), field
+//   by field, until D, E and A's records land.
+import { KIT_FIXTURES } from "./sites.kits.fixture.ts";
 import { LOCAL_PREVIEWS } from "./sites.local-previews.ts";
 import {
   type AssetUrl,
@@ -26,6 +29,7 @@ import {
   type SitesGallery,
   sitePageOf,
 } from "./sites.server.ts";
+import type { KitRenderRow } from "./teardown.ts";
 
 export const LOCAL_ON: boolean = Boolean(import.meta.env?.DEV);
 
@@ -44,6 +48,27 @@ const IMAGES: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
       import: "default",
     })
   : {};
+/** E's kit renders, one per state and variant, cropped to the part's box. */
+const RENDERS: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
+  ? import.meta.glob("../../../../tools/verify/results/*/*/kit-*.webp", {
+      query: "?url",
+      import: "default",
+    })
+  : {};
+const RESULTS = "../../../../tools/verify/results/";
+/** A's deep-capture evidence per part, and the keyboard recordings it points at. */
+const EVIDENCE: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
+  ? import.meta.glob("../../../../tools/sites/content/*/evidence/*.json", { import: "default" })
+  : {};
+const RECORDINGS: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
+  ? import.meta.glob("../../../../tools/sites/content/*/recordings/*.webm", {
+      query: "?url",
+      import: "default",
+    })
+  : {};
+const CONTENT_DIR = "../../../../tools/sites/content/";
+const EVIDENCE_FILE = /^([a-z0-9-]+)\/evidence\/([a-z0-9-]+)\.json$/;
+const RENDER_FILE = /^([a-z0-9-]+)\/([a-z0-9-]+)\/kit-([a-z]+)-([a-z]+)\.webp$/;
 /** The reviewed site JSON, for what the rows don't carry yet (a self-hosted screen's route). */
 const CONTENT: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
   ? import.meta.glob("../../../../tools/sites/content/*/site.json", { import: "default" })
@@ -70,6 +95,38 @@ async function load() {
         urls.set(file.slice(DIST.length), String(await url()));
       }),
     );
+    // `<site>/<part>` → its renders, keyed `verify:<path>` so they resolve through `asset`.
+    const renders = new Map<string, KitRenderRow[]>();
+    await Promise.all(
+      Object.entries(RENDERS).map(async ([file, url]) => {
+        const rel = file.slice(RESULTS.length);
+        const m = RENDER_FILE.exec(rel);
+        if (!m) return;
+        const [, site, part, state, variant] = m;
+        urls.set(`verify:${rel}`, String(await url()));
+        const list = renders.get(`${site}/${part}`) ?? [];
+        list.push({
+          state: state as KitRenderRow["state"],
+          variant: variant as KitRenderRow["variant"],
+          key: `verify:${rel}`,
+        });
+        renders.set(`${site}/${part}`, list);
+      }),
+    );
+    // Recordings resolve as `evidence:<site>/recordings/<file>`; evidence attaches by part.
+    await Promise.all(
+      Object.entries(RECORDINGS).map(async ([file, url]) => {
+        const rel = file.slice(CONTENT_DIR.length);
+        urls.set(`evidence:${rel}`, String(await url()));
+      }),
+    );
+    const evidence = new Map<string, unknown>();
+    await Promise.all(
+      Object.entries(EVIDENCE).map(async ([file, read]) => {
+        const m = EVIDENCE_FILE.exec(file.slice(CONTENT_DIR.length));
+        if (m) evidence.set(`${m[1]}/${m[2]}`, await read());
+      }),
+    );
     const routes = new Map<string, string>();
     for (const read of Object.values(CONTENT)) {
       const site = (await read()) as {
@@ -90,11 +147,38 @@ async function load() {
         const row = s as ScreenRow;
         return { ...row, capturedAt: date(row.capturedAt) };
       }),
-      parts: ((raw?.parts ?? []) as PartRow[]).filter((p) => SHOWN.has(p.status)),
+      // Kits and verification come from D and E; until a row carries them, use the fixture.
+      // E's renders attach whenever they exist on disk.
+      parts: ((raw?.parts ?? []) as PartRow[])
+        .filter((p) => SHOWN.has(p.status))
+        .map((p) => {
+          // The fixture fills only what the row lacks: real kits (D), verification (E) and
+          // summaries (A) win field by field as they land.
+          const f = KIT_FIXTURES[p.id];
+          if (!f) return p;
+          return {
+            ...p,
+            kit: p.kit ?? f.kit,
+            verification: p.verification ?? f.verification,
+            kitRenders: p.verification ? undefined : f.kitRenders,
+            summary: p.summary ?? f.summary ?? null,
+          };
+        })
+        .map((p) => {
+          const real = renders.get(`${p.siteSlug}/${p.slug}`);
+          const ev = evidence.get(`${p.siteSlug}/${p.slug}`);
+          return { ...p, ...(real ? { kitRenders: real } : {}), ...(ev ? { evidence: ev } : {}) };
+        }),
     };
     const asset: AssetUrl = (key) => (key ? (urls.get(key) ?? "") : "");
     const ids = [...new Set(bundle.parts.flatMap((p) => (p.matches ?? []).map((m) => m.id)))];
-    const byId = (await catalogEntries(ids)) ?? BY_ID;
+    // Only a missing or unreadable database falls back to the local copies. A reachable one with
+    // none of these ids is a real gap (an un-ingested catalogue), so say so instead of hiding it.
+    const fromDb = await catalogEntries(ids);
+    if (fromDb && fromDb.size === 0 && ids.length) {
+      console.warn("[sites.local] the database catalogue has none of these match ids:", ids);
+    }
+    const byId = fromDb ?? BY_ID;
     return { bundle, asset, routes, byId };
   })();
   return loaded;
@@ -136,6 +220,11 @@ export async function localGallery(): Promise<SitesGallery> {
     counts.set(part.siteSlug, (counts.get(part.siteSlug) ?? 0) + (part.states?.length ?? 0));
   }
   return galleryOf(live, galleryPartsOf(rows, byId, asset), bundle.screens, counts, asset);
+}
+
+export async function localDesignMd(slug: string): Promise<string | null> {
+  const { bundle } = await load();
+  return bundle.sites.find((s) => s.slug === slug && !s.archived)?.designMd ?? null;
 }
 
 export async function localSitePage(slug: string): Promise<SitePage | null> {
