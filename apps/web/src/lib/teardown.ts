@@ -11,6 +11,7 @@ import {
   type MatchGrade,
   type NoMatch,
   type PartA11y,
+  type PartDeep,
   type PartKit,
   type PartMatch,
   type PartReview,
@@ -18,6 +19,7 @@ import {
   type PartState,
   type PartVerification,
   type PublishedPartState,
+  type ScreenReaderRun,
   type ScreenVariant,
   type SiteSeed,
   type SiteVersion,
@@ -164,7 +166,7 @@ export interface TeardownPart {
   /** The stored quality gate result for this part. */
   gate: GateOutcome | null;
   /** A's deep capture (screen reader, recording, measured values); null until captured. */
-  deep: PartDeep | null;
+  deep: DeepView | null;
 }
 
 /**
@@ -340,9 +342,8 @@ export function pickVariant(
 }
 
 // ---------------------------------------------------------------------------------------------
-// Deep capture (A): what a screen reader said per key, a keyboard recording, measured values.
-// Not in B's contract yet; read from `content/<site>/evidence/<part>.json` and parsed leniently,
-// so a missing or partial file just hides the row.
+// Deep capture (A, in B's contract): measured values, keyboard recordings (`part.deep`) and the
+// screen-reader transcript (`part.a11y.screenReader`), shaped for the page.
 
 export interface SpokenStep {
   key: string;
@@ -358,7 +359,7 @@ export interface PartRecording {
 
 export type MeasuredGroup = "Spacing" | "Radius" | "Type" | "Colour" | "Size" | "Motion";
 
-export interface MeasuredValue {
+export interface MeasuredView {
   group: MeasuredGroup;
   element: string;
   property: string;
@@ -367,10 +368,10 @@ export interface MeasuredValue {
   source: { path: string; line: number } | null;
 }
 
-export interface PartDeep {
+export interface DeepView {
   screenReader: SpokenStep[] | null;
   recording: PartRecording | null;
-  measured: { values: MeasuredValue[]; total: number; linked: number } | null;
+  measured: { values: MeasuredView[]; total: number; linked: number } | null;
 }
 
 const GROUP_OF: Record<string, MeasuredGroup> = {
@@ -399,87 +400,52 @@ export const MEASURED_ORDER: MeasuredGroup[] = [
   "Motion",
 ];
 
-const obj = (v: unknown): Record<string, unknown> | null =>
-  v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
-const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-const str = (v: unknown): string | null => (typeof v === "string" ? v : null);
-function sourceOf(v: unknown): MeasuredValue["source"] {
-  const s = obj(v);
-  const path = str(s?.path);
-  return path && typeof s?.line === "number" ? { path, line: s.line } : null;
-}
+const lineOf = (s: { path: string; line: number } | undefined) =>
+  s ? { path: s.path, line: s.line } : null;
 
-/** Parses A's evidence file; `url` resolves a recording's file (null when it isn't served). */
-export function deepOf(evidence: unknown, url: (file: string) => string | null): PartDeep | null {
-  const e = obj(evidence);
-  if (!e) return null;
-  const sr = obj(e.screenReader);
-  const screenReader = sr
-    ? arr(sr.steps).flatMap((s) => {
-        const o = obj(s);
-        const key = str(o?.key);
-        return key ? [{ key, spoken: arr(o?.spoken).flatMap((x) => str(x) ?? []) }] : [];
-      })
-    : [];
-  const rec = arr(e.recordings)
-    .map(obj)
-    .find((r) => r && str(r.file) && (r.variant ?? "light") === "light");
-  const src = rec ? url(String(rec.file)) : null;
-  const recording =
-    rec && src
-      ? {
-          src,
-          steps: arr(rec.steps).flatMap((s) => {
-            const o = obj(s);
-            const key = str(o?.key);
-            return key ? [{ key, note: str(o?.note) ?? "" }] : [];
-          }),
-        }
-      : null;
-  const m = obj(e.measured);
-  const values: MeasuredValue[] = m
-    ? arr(m.values).flatMap((v) => {
-        const o = obj(v);
-        const property = str(o?.property);
-        const value = str(o?.value);
-        const element = str(o?.element) ?? "";
-        if (!property || !value) return [];
-        return [
-          {
-            group: GROUP_OF[property] ?? "Size",
-            element,
-            property,
-            value,
-            source: sourceOf(o?.source),
-          },
-        ];
-      })
-    : [];
-  const motion: MeasuredValue[] = m
-    ? arr(m.motion).flatMap((v) => {
-        const o = obj(v);
-        const property = str(o?.property);
-        if (!property || typeof o?.durationMs !== "number") return [];
-        const trigger = str(o.trigger);
-        return [
-          {
-            group: "Motion" as const,
-            element: str(o.element) ?? "",
-            property: trigger ? `${property} on ${trigger}` : property,
-            value: `${o.durationMs}ms ${str(o.easing) ?? ""}`.trim(),
-            source: sourceOf(o.source),
-          },
-        ];
-      })
-    : [];
-  const all = [...values, ...motion].sort(
-    (a, b) => MEASURED_ORDER.indexOf(a.group) - MEASURED_ORDER.indexOf(b.group),
-  );
-  const out: PartDeep = {
-    screenReader: screenReader.length ? screenReader : null,
-    recording,
+/**
+ * The part's deep capture as the page shows it. `asset` resolves a stored recording key (the
+ * same helper as crops); a recording whose file doesn't resolve is left out.
+ */
+export function deepOf(
+  deep: PartDeep | null | undefined,
+  screenReader: ScreenReaderRun | null | undefined,
+  asset: (key: string) => string,
+): DeepView | null {
+  const spoken = screenReader?.steps.filter((s) => s.key.trim()) ?? [];
+  const rec = deep?.recordings.find((r) => r.variant === "light") ?? null;
+  const src = rec ? asset(rec.file) : "";
+  const values: MeasuredView[] = (deep?.measured?.values ?? [])
+    // The default state only: a hover or open value would read as a second, conflicting value.
+    .filter((v) => !v.state)
+    .map((v) => ({
+      group: GROUP_OF[v.property] ?? "Size",
+      element: v.element,
+      property: v.property,
+      value: v.value,
+      source: lineOf(v.source),
+    }));
+  const motion: MeasuredView[] = (deep?.measured?.motion ?? []).map((m) => ({
+    group: "Motion",
+    element: m.element,
+    property: `${m.property} on ${m.trigger}`,
+    value: `${m.durationMs}ms ${m.easing}${m.delayMs ? `, ${m.delayMs}ms delay` : ""}`,
+    source: lineOf(m.source),
+  }));
+  const out: DeepView = {
+    screenReader: spoken.length ? spoken.map((s) => ({ key: s.key, spoken: [...s.spoken] })) : null,
+    recording:
+      rec && src
+        ? { src, steps: rec.steps.map((s) => ({ key: s.key, note: s.note ?? "" })) }
+        : null,
     measured: values.length
-      ? { values: all, total: values.length, linked: values.filter((v) => v.source).length }
+      ? {
+          values: [...values, ...motion].sort(
+            (a, b) => MEASURED_ORDER.indexOf(a.group) - MEASURED_ORDER.indexOf(b.group),
+          ),
+          total: values.length,
+          linked: values.filter((v) => v.source).length,
+        }
       : null,
   };
   return out.screenReader || out.recording || out.measured ? out : null;

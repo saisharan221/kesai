@@ -362,11 +362,7 @@ function teardownOf(
     noMatch: part.noMatch ?? null,
     review: typeof review === "string" ? { note: review } : review,
     gate: part.gate ?? null,
-    // Not in the contract yet: A's evidence file, attached by the local bundle.
-    deep: deepOf(
-      (part as PartRow & { evidence?: unknown }).evidence,
-      (file) => asset(`evidence:${part.siteSlug}/${file}`) || null,
-    ),
+    deep: deepOf(part.deep, part.a11y?.screenReader, (key) => asset(key)),
   };
 }
 
