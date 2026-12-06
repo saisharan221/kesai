@@ -467,7 +467,17 @@ function InspectCapture({
       }
       return;
     }
-    const next = selected?.name === name ? null : name;
+    // An element its children cover is never on top. Each click at the same spot steps out one
+    // level, innermost first, then clears: every element under the pointer can be reached.
+    const { clientX: x, clientY: y } = event;
+    const under = onCapture
+      .filter((e) => {
+        const r = hits.current.get(e.name)?.getBoundingClientRect();
+        return r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      })
+      .sort((a, b) => b.depth - a.depth);
+    const level = selected ? under.findIndex((e) => e.name === selected.name) : -1;
+    const next = level === -1 ? name : (under[level + 1]?.name ?? null);
     setSelected(next);
     setHovered(null);
     if (next) {
@@ -651,7 +661,8 @@ function InspectCapture({
             </section>
           ) : (
             <p className="text-caption text-fg-muted">
-              {onCapture.length} measured elements. Pick one on the capture.
+              {onCapture.length} measured elements. Pick one on the capture; click again for the one
+              around it.
             </p>
           )}
         </div>

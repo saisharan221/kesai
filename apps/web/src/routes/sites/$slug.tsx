@@ -528,6 +528,11 @@ function SitePageView() {
                     current={state}
                     onCurrent={setState}
                     live={kit && demo && source === "kit" ? kit : null}
+                    source={
+                      s.teardown?.version.commit
+                        ? { repo: s.teardown.repo, commit: s.teardown.version.commit }
+                        : null
+                    }
                   />
                 </Section>
                 {(selected.teardown || selected.builtWith) && (

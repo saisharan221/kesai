@@ -5,9 +5,8 @@
 // the same checks on your own page. Both render only when the part has a kit.
 import { humanizeSlug } from "@cc/core";
 import { copyVerdict } from "@cc/core/sites";
-import { button, cn, Icon, SegmentedControl } from "@cc/ui";
+import { cn, Icon, SegmentedControl } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { type CSSProperties, type ReactNode, useState } from "react";
 import type { PartView } from "../../lib/sites.server.ts";
 import { captureDate } from "../../lib/sites.ts";
 import {
@@ -16,12 +15,12 @@ import {
   licenceShort,
   type PartKit,
   type PartState,
-  type StateImage,
   stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
+import { CompareSlider } from "./CompareSlider.tsx";
 import { CopyCommand } from "./CopyCommand.tsx";
-import { CAPTURE_SCALE, MAT, MAT_PX, MAX_REAL_SCALE, matStyle, SPECIMEN } from "./Crop.tsx";
+import { CAPTURE_SCALE, PHONE_CAPTURE_SCALE } from "./Crop.tsx";
 import { behaviourLine, Diff, DisclosureRow, Row, Rows, SameScale } from "./Inspector.tsx";
 import { More } from "./More.tsx";
 import { PassMark } from "./Teardown.tsx";
@@ -177,157 +176,6 @@ function pct(score: number): string {
   return `${Math.round(score * 100)}%`;
 }
 
-/**
- * Side by side, both images sit at real scale, top-aligned, in the same window this tall
- * (≈520px panes with their 24px padding), so the same rows line up; "Show full height"
- * lifts the window on both at once.
- */
-const PAIR_WINDOW_H = 472;
-
-/**
- * One side of the proof pair: a label, then the image on the stage colour, at the shared scale.
- * Each image is laid out at its own size, so a render a few pixels off the original's shows as it
- * is rather than stretched to match.
- */
-function ProofPane({
-  label,
-  image,
-  alt,
-  scale,
-  clip,
-  className,
-  children,
-}: {
-  label: string;
-  image: StateImage | null;
-  alt: string;
-  /** Real-size scale shared by both panes, so they compare at the same scale. */
-  scale: number;
-  /** Clip to the shared window (top-aligned) instead of full height. */
-  clip: boolean;
-  className?: string;
-  children?: ReactNode;
-}) {
-  const real = image ? (image.width / CAPTURE_SCALE) * scale : 0;
-  const width = {
-    "--real": `${Math.round(real) + MAT_PX}px`,
-    "--window": `${PAIR_WINDOW_H}px`,
-  } as CSSProperties;
-  return (
-    <figure className={cn("flex min-w-0 flex-col gap-3", className)}>
-      <figcaption className="text-ui font-medium text-fg">{label}</figcaption>
-      <div className="flex min-h-80 flex-1 justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile">
-        <div
-          className={cn(
-            "flex min-w-0 flex-1 items-start justify-center overflow-hidden",
-            clip && "max-h-(--window)",
-          )}
-          style={width}
-        >
-          {image ? (
-            <img
-              key={image.image}
-              src={image.image}
-              alt={alt}
-              width={image.width}
-              height={image.height}
-              decoding="async"
-              {...SPECIMEN}
-              className={`h-auto w-[min(100%,var(--real))] min-w-0 rounded-item shadow-tile ${MAT}`}
-              style={matStyle(image.tone)}
-            />
-          ) : null}
-          {children}
-        </div>
-      </div>
-    </figure>
-  );
-}
-
-/**
- * The original and the kit in one state, at one scale. Side by side from 768px; below that, one
- * pane with an Original | Kit switch, so the two are compared in the same place, not a screen
- * apart.
- *
- * Mount point: `CompareSlider` (one pane with a divider and a difference view) replaces this
- * component when it lands; it takes the same props.
- */
-function ProofPair({
-  siteName,
-  original,
-  kit,
-  unreached,
-  alt,
-}: {
-  siteName: string;
-  original: StateImage | null;
-  kit: KitRender | null;
-  /** The kit couldn't be driven into this state: its pane says so instead of an image. */
-  unreached: { note: string | null } | null;
-  /** "<part>, <state>", for both images' alt text. */
-  alt: { original: string; kit: string };
-}) {
-  const [fullHeight, setFullHeight] = useState(false);
-  const [side, setSide] = useState<"original" | "kit">("kit");
-  // Same scale for both: tall parts at 1×, small ones up to the stage's real-size cap.
-  const scale = original && original.height > original.width * 1.3 ? 1 : MAX_REAL_SCALE;
-  // A part taller than the window is clipped until expanded, on both at once.
-  const realH = (img: StateImage | null) =>
-    img ? (img.height / CAPTURE_SCALE) * scale + MAT_PX : 0;
-  const tall = Math.max(realH(original), realH(kit)) > PAIR_WINDOW_H;
-  const clip = tall && !fullHeight;
-  return (
-    <div className="flex flex-col gap-4">
-      <SegmentedControl
-        label="Show"
-        value={side}
-        onChange={setSide}
-        options={[
-          { value: "original", label: siteName },
-          { value: "kit", label: "Kit" },
-        ]}
-        className="self-start md:hidden"
-      />
-      <div className="grid gap-4 md:grid-cols-2">
-        <ProofPane
-          label={siteName}
-          image={original}
-          alt={alt.original}
-          scale={scale}
-          clip={clip}
-          className={side === "original" ? "" : "max-md:hidden"}
-        />
-        <ProofPane
-          label="Kit"
-          image={unreached ? null : kit}
-          alt={alt.kit}
-          scale={scale}
-          clip={clip}
-          className={side === "kit" ? "" : "max-md:hidden"}
-        >
-          {unreached && (
-            <div className="flex max-w-sm flex-col gap-2 self-center text-center">
-              <p className="text-ui font-medium text-fg">Not reached</p>
-              {unreached.note && <p className="text-ui text-fg-muted">{unreached.note}</p>}
-            </div>
-          )}
-        </ProofPane>
-      </div>
-      {tall && (
-        <button
-          type="button"
-          aria-expanded={fullHeight}
-          onClick={() => setFullHeight((x) => !x)}
-          className={button("ghost", "sm", "self-start text-fg")}
-        >
-          <Icon name="chevronDown" size={14} className={fullHeight ? "rotate-180" : ""} />
-          {fullHeight ? "Show less" : "Show full height"}
-        </button>
-      )}
-    </div>
-  );
-}
-
 /** A pass or a fail in a table cell, said in words for screen readers. */
 function Verdict({ pass }: { pass: boolean | null }) {
   if (pass === null) return <span className="text-fg-muted">Not run</span>;
@@ -472,26 +320,41 @@ export function CheckIt({
     <div className="flex max-w-5xl flex-col gap-10">
       {pick && (
         <div className="flex flex-col gap-4">
-          {keys.length > 1 && (
-            <SegmentedControl
-              label="State checked"
-              value={pick.state}
-              onChange={onCurrent}
-              options={keys.map((k) => ({ value: k, label: stateLabel(k as PartState) }))}
-              className="max-w-full self-start overflow-x-auto [scrollbar-width:none]"
-            />
+          {originalImage && (
+            // One instance across states, so the mode and divider position carry over.
+            <CompareSlider
+              productName={siteName}
+              original={{
+                src: originalImage.image,
+                alt: `${siteName} ${part.label}, ${stateName}`,
+                width: originalImage.width,
+                height: originalImage.height,
+                tone: originalImage.tone,
+              }}
+              kit={
+                render && !unreached
+                  ? {
+                      src: render.image,
+                      alt: `The kit's ${part.label.toLowerCase()}, ${stateName}`,
+                      width: render.width,
+                      height: render.height,
+                    }
+                  : null
+              }
+              notReached={unreached?.note ?? null}
+              captureScale={pick.variant === "phone" ? PHONE_CAPTURE_SCALE : CAPTURE_SCALE}
+            >
+              {keys.length > 1 && (
+                <SegmentedControl
+                  label="State checked"
+                  value={pick.state}
+                  onChange={onCurrent}
+                  options={keys.map((k) => ({ value: k, label: stateLabel(k as PartState) }))}
+                  className="max-w-full self-start overflow-x-auto [scrollbar-width:none]"
+                />
+              )}
+            </CompareSlider>
           )}
-          <ProofPair
-            key={`${pick.state}.${pick.variant}`}
-            siteName={siteName}
-            original={originalImage}
-            kit={render}
-            unreached={unreached}
-            alt={{
-              original: `${siteName} ${part.label}, ${stateName}`,
-              kit: `The kit's ${part.label.toLowerCase()}, ${stateName}`,
-            }}
-          />
           <p className="text-ui text-fg" aria-live="polite">
             {/* Every rendered variant of this state, as measured: low phone scores are shown
                 as they are. The overall figure is in the scorecard. */}

@@ -288,7 +288,7 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part, demo }: Par
           <>
             <button
               type="button"
-              className={button("accent", "md")}
+              className={button("accent", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
               data-tip="Copies the shadcn command that adds this kit to your project"
               onClick={() => copyText(kit.installCmd, "Install command copied")}
             >
@@ -311,7 +311,7 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part, demo }: Par
           <>
             <button
               type="button"
-              className={button("accent", "md")}
+              className={button("accent", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
               data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
               onClick={() => copyText(prompt(), "Prompt copied")}
             >
@@ -452,11 +452,15 @@ export function SourceRows({
             <BehaviourDetail a11y={t.a11y} />
           </DisclosureRow>
         ))}
-      {t.deep?.screenReader && (
-        <DisclosureRow label="Screen reader" summary={screenReaderLine(t.deep.screenReader)}>
-          <ScreenReaderSteps steps={t.deep.screenReader} />
-        </DisclosureRow>
-      )}
+      {t.deep?.screenReader &&
+        (t.deep.recording ? (
+          // Key by key, with the recording, in the stage's Keyboard replay: here only the gist.
+          <Row label="Screen reader">{screenReaderLine(t.deep.screenReader)}</Row>
+        ) : (
+          <DisclosureRow label="Screen reader" summary={screenReaderLine(t.deep.screenReader)}>
+            <ScreenReaderSteps steps={t.deep.screenReader} />
+          </DisclosureRow>
+        ))}
       {t.deep?.measured && (
         <DisclosureRow
           label="Measured"
