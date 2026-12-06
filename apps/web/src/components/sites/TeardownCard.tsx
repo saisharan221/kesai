@@ -37,7 +37,7 @@ export function TeardownCard({
   /** The part shown on a dark page (`darkPartFor`). */
   darkPart?: GalleryPart;
   reviewed: boolean;
-  /** "3 parts · 1 kit ready" */
+  /** "3 parts, 1 kit ready" */
   lead: string;
   /** A muted second line, when there is one. */
   detail?: string | null;

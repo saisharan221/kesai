@@ -669,6 +669,7 @@ export function LiveCue({
       onClick={live ? undefined : onActivate}
       tabIndex={live ? -1 : 0}
       data-state={state}
+      aria-busy={state === "loading"}
       className={cn(
         "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center gap-1.5 rounded-full bg-bg/85 px-3 text-meta font-medium text-fg shadow-tile backdrop-blur-md transition-opacity duration-200",
         state === "idle" &&
@@ -898,7 +899,8 @@ function Tile({
             params={{ slug: e.lib }}
             className={cn(
               "block truncate font-semibold tracking-[-0.01em] text-fg transition-colors hover:text-accent-ink",
-              compact ? "text-sm" : "text-ui leading-6",
+              // 24px tall at least, the WCAG 2.2 minimum target.
+              compact ? "text-sm leading-6" : "text-ui leading-6",
             )}
           >
             {e.library}
@@ -907,7 +909,7 @@ function Tile({
             <Link
               to="/c/$lib/$"
               params={{ lib: e.lib, _splat: e.item }}
-              className="block truncate text-meta text-fg-subtle transition-colors hover:text-fg-muted"
+              className="block truncate text-meta leading-6 text-fg-subtle transition-colors hover:text-fg-muted"
             >
               {e.title}
             </Link>

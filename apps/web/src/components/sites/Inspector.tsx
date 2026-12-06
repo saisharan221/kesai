@@ -323,7 +323,7 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part, demo }: Par
                 No kit yet
                 {closest && (
                   <>
-                    {" · Closest match: "}
+                    {". Closest match: "}
                     <span className="font-medium text-fg">{closest.library}</span>
                   </>
                 )}

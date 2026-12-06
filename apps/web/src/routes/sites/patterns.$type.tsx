@@ -81,7 +81,7 @@ function ProductCard({ p, eager }: { p: GalleryPart; eager: boolean }) {
     t ? `${licenceShort(t.licence)} licence` : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
   return (
     <TeardownCard
       slug={p.site}

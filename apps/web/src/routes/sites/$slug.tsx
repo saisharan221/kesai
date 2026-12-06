@@ -102,7 +102,6 @@ function PartTabs({
   if (parts.length < 2) return <h2 className={cn(name, "text-fg")}>{selected.label}</h2>;
   return (
     <div>
-      <h2 className="sr-only">{selected.label}</h2>
       <nav aria-label="Parts">
         <ul className="-mx-(--frame-x) flex gap-x-8 overflow-x-auto px-(--frame-x) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-y-3 sm:overflow-visible sm:px-0">
           {parts.map((p) => {
@@ -124,7 +123,8 @@ function PartTabs({
                       : "text-fg-muted hover:text-fg",
                   )}
                 >
-                  {p.label}
+                  {/* The selected part's name is the page body's heading, inside its own link. */}
+                  {on ? <h2>{p.label}</h2> : p.label}
                 </Link>
               </li>
             );

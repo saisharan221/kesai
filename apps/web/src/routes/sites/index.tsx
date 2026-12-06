@@ -91,7 +91,7 @@ function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
 
 /**
  * A product's card lines, counted over its teardown parts (legacy parts are hidden):
- * "3 parts · 1 kit ready" and, muted, "23 of 29 keyboard checks pass". Zero counts are left out.
+ * "3 parts, 1 kit ready" and, muted, "23 of 29 keyboard checks pass". Zero counts are left out.
  */
 function cardLines(
   s: SiteSummary,
@@ -101,7 +101,7 @@ function cardLines(
   const t = teardownTotals(shown);
   const kits = shown.filter((p) => p.teardown?.kit).length;
   const count = t.parts === 1 && s.hero ? s.hero.label : `${t.parts} parts`;
-  const lead = kits ? `${count} · ${kits} ${kits === 1 ? "kit" : "kits"} ready` : count;
+  const lead = kits ? `${count}, ${kits} ${kits === 1 ? "kit" : "kits"} ready` : count;
   const detail = t.keyboard
     ? `${t.keyboard.pass} of ${t.keyboard.total} keyboard checks pass`
     : null;
