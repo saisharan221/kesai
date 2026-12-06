@@ -1,0 +1,67 @@
+{
+  "site": "excalidraw",
+  "screen": "canvas",
+  "part": "toolbar",
+  "title": "Excalidraw toolbar",
+  "description": "Excalidraw's shape toolbar: the lock, the hand and ten drawing tools, one per number key, with the More tools button. Standalone: no editor state, English inlined, Tailwind over CSS variables set on the toolbar itself.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "arrow-moves",
+      "note": "An arrow key moves to the next tool, selects it and keeps focus there; the editor sent focus to the canvas after every tool change."
+    },
+    {
+      "check": "group-named",
+      "note": "The tools sit in a radiogroup named \"Shapes\"; in the editor the radios share only a name attribute inside a plain div."
+    }
+  ],
+  "sourceFiles": [
+    "packages/excalidraw/components/Actions.tsx",
+    "packages/excalidraw/components/LayerUI.tsx",
+    "packages/excalidraw/components/MobileMenu.tsx",
+    "packages/excalidraw/components/ToolButton.tsx",
+    "packages/excalidraw/components/ToolIcon.scss",
+    "packages/excalidraw/components/LockButton.tsx",
+    "packages/excalidraw/components/HandButton.tsx",
+    "packages/excalidraw/components/Toolbar.scss",
+    "packages/excalidraw/components/Island.tsx",
+    "packages/excalidraw/components/Island.scss",
+    "packages/excalidraw/components/Stack.tsx",
+    "packages/excalidraw/components/Stack.scss",
+    "packages/excalidraw/components/dropdownMenu/DropdownMenuTrigger.tsx",
+    "packages/excalidraw/components/dropdownMenu/DropdownMenu.scss",
+    "packages/excalidraw/components/icons.tsx",
+    "packages/excalidraw/components/App.tsx",
+    "packages/excalidraw/actions/actionCanvas.tsx",
+    "packages/excalidraw/shapes.tsx",
+    "packages/excalidraw/keys.ts",
+    "packages/excalidraw/utils.ts",
+    "packages/excalidraw/constants.ts",
+    "packages/excalidraw/css/theme.scss",
+    "packages/excalidraw/css/variables.module.scss",
+    "packages/excalidraw/css/styles.scss",
+    "packages/excalidraw/locales/en.json"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "excalidraw-toolbar.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "excalidraw-toolbar-icons.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "toolbar.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/toolbar.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <Toolbar />: it keeps the active tool and the lock itself. Pass activeTool and onActiveToolChange to own them, and onExtraToolsToggle to open your own More tools menu.",
+  "theme": "Excalidraw's own colours as --excalidraw-* variables set on the toolbar itself (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens instead.",
+  "devDependencies": ["@playwright/test"]
+}
