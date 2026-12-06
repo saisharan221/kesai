@@ -4,7 +4,7 @@
 // registry URL, files and every score below are placeholders, not results. The local loader
 // attaches them only to parts whose rows carry no kit; production never imports this module.
 // Delete an entry once its real record lands.
-import type { KitRenderRow, PartKit, PartVerification } from "./teardown.ts";
+import type { PartKit, PartVerification } from "./teardown.ts";
 
 const CHECK_IDS = [
   "open-focuses-input",
@@ -26,11 +26,9 @@ const ORIGINAL_FAILS: Record<string, string> = {
 
 const at = "2026-12-07T10:00:00.000Z";
 
-const STATES = ["default", "selected", "hover", "focus", "open", "filled"] as const;
-
 export const KIT_FIXTURES: Record<
   string,
-  { kit: PartKit; verification: PartVerification; kitRenders: KitRenderRow[]; summary?: string }
+  { kit: PartKit; verification: PartVerification; summary?: string }
 > = {
   "twenty/companies/command-menu": {
     kit: {
@@ -87,7 +85,5 @@ export const KIT_FIXTURES: Record<
     },
     // The part line in plain words. Not in the contract yet (asked of B/A); copy from the coordinator.
     summary: "A search-and-run panel docked to the right edge.",
-    // No kit renders yet: placeholders reuse Twenty's own captures and say so on the page.
-    kitRenders: STATES.map((state) => ({ state, variant: "light", placeholder: true })),
   },
 };
