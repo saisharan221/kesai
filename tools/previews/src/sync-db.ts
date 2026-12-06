@@ -3,7 +3,11 @@
  *
  *   bun run sync-db             upsert (idempotent: ON CONFLICT (id) DO UPDATE)
  *   bun run sync-db --dry-run   map and validate the manifest without touching the database
+ *   bun run sync-db --allow-shrink   accept a manifest that would leave far fewer previews
  *
+ * Refuses a manifest with no passing previews, and one that passes less than half of what the
+ * database already has (the December 4 build passed 0 of 3620 because of a bridge bug; syncing
+ * it would have left `/sites` with no matches). Fix the build, or pass --allow-shrink.
  * Rows whose library is not in `app.libraries` are skipped (foreign key), with a warning.
  */
 import fs from "node:fs";
@@ -104,10 +108,38 @@ export function completeLibrarySlugs(manifest: PreviewManifest): string[] {
     .map(([slug]) => slug);
 }
 
-async function sync(databaseUrl: string, manifest: PreviewManifest, rows: NewPreview[]) {
+/** Below this share of the current previews, a sync is refused without --allow-shrink. */
+export const SHRINK_FLOOR = 0.5;
+
+/** Why a manifest must not be synced, or null when it is safe. */
+export function refuseManifest(
+  manifest: Pick<PreviewManifest, "totals">,
+  passing: number,
+  existing: number,
+  allowShrink = false,
+): string | null {
+  const failed = manifest.totals?.failed ?? 0;
+  if (passing === 0) {
+    return `Refusing to sync: the manifest has no passing previews (${failed} failed). The build is broken; app.previews is left as it is.`;
+  }
+  if (!allowShrink && existing > 0 && passing < existing * SHRINK_FLOOR) {
+    return `Refusing to sync: ${passing} passing previews against ${existing} in app.previews (${failed} failed in the build). Fix the build, or pass --allow-shrink.`;
+  }
+  return null;
+}
+
+async function sync(
+  databaseUrl: string,
+  manifest: PreviewManifest,
+  rows: NewPreview[],
+  allowShrink = false,
+) {
   return withDbClient(
     databaseUrl,
     async (db) => {
+      const [current] = await db.select({ n: sql<number>`count(*)::int` }).from(previews);
+      const refusal = refuseManifest(manifest, rows.length, current?.n ?? 0, allowShrink);
+      if (refusal) throw new Error(refusal);
       const completeSlugs = completeLibrarySlugs(manifest);
       const slugs = [...new Set([...rows.map((r) => r.librarySlug), ...completeSlugs])];
       const knownLibs = slugs.length
@@ -210,6 +242,9 @@ async function main() {
   const rows = manifestToPreviews(manifest, readSidecars(manifest));
   const libs = new Set(rows.map((r) => r.librarySlug)).size;
   console.log(`[sync-db] ${rows.length} passing previews across ${libs} libraries`);
+  // Without a database the shrink check cannot run, but an empty manifest is never valid.
+  const empty = refuseManifest(manifest, rows.length, 0);
+  if (empty) throw new Error(empty);
   if (dryRun) {
     if (rows[0]) console.log(JSON.stringify(rows[0], null, 2));
     console.log("[sync-db] dry run: database not touched");
@@ -218,7 +253,7 @@ async function main() {
   const env = getServerEnv();
   const databaseUrl = env.DATABASE_URL ?? env.DIRECT_DATABASE_URL;
   if (!databaseUrl) throw new Error("DATABASE_URL (or DIRECT_DATABASE_URL) is not set");
-  const result = await sync(databaseUrl, manifest, rows);
+  const result = await sync(databaseUrl, manifest, rows, hasFlag(process.argv, "allow-shrink"));
   console.log(
     `[sync-db] upserted ${result.upserted}, deleted ${result.deleted}, skipped ${result.skipped}`,
   );

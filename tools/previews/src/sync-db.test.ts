@@ -325,3 +325,21 @@ describe("sync-db reconciliation & selection eligibility", () => {
     ).toEqual(["magicui"]);
   });
 });
+
+describe("refusing a broken manifest", () => {
+  it("never syncs a manifest with no passing previews", async () => {
+    const { refuseManifest } = await import("./sync-db.ts");
+    const broken = { totals: { passed: 0, failed: 3620, libraries: 0 } };
+    expect(refuseManifest(broken, 0, 0)).toContain("no passing previews (3620 failed)");
+    expect(refuseManifest(broken, 0, 5000, true)).toContain("no passing previews");
+  });
+
+  it("refuses to shrink app.previews below half unless asked", async () => {
+    const { refuseManifest } = await import("./sync-db.ts");
+    const m = { totals: { passed: 87, failed: 3533, libraries: 4 } };
+    expect(refuseManifest(m, 87, 3000)).toContain("--allow-shrink");
+    expect(refuseManifest(m, 87, 3000, true)).toBeNull();
+    expect(refuseManifest(m, 2000, 3000)).toBeNull();
+    expect(refuseManifest(m, 87, 0)).toBeNull();
+  });
+});

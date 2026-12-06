@@ -1,5 +1,7 @@
 // Runs inside every preview. Talks to the compare page over postMessage only, because previews
 // are sandboxed cross-origin iframes. Messages out: cmp:height, cmp:ready. In: cmp:open, cmp:close.
+import { targetOrigin } from "./origin.ts";
+
 declare global {
   interface Window {
     __CMP_TRIGGER__?: string;
@@ -89,24 +91,8 @@ function clippedBottom(el: Element, bottom: number): number {
   return bottom;
 }
 
-const ALLOWED_PARENT_ORIGINS = new Set([
-  "https://kesai.dev",
-  "https://www.kesai.dev",
-  "http://localhost:3000",
-]);
-
 function parentOrigin(): string {
-  try {
-    if (document.referrer) {
-      const origin = new URL(document.referrer).origin;
-      if (ALLOWED_PARENT_ORIGINS.has(origin) || origin === window.location.origin) {
-        return origin;
-      }
-    }
-  } catch {
-    // Ignore malformed referrer; fall back to canonical Kesai origin.
-  }
-  return "https://kesai.dev";
+  return targetOrigin(document.referrer, window.location.origin, window.parent === window);
 }
 
 // Report the real content height (portals included) so the compare tile can fit it.

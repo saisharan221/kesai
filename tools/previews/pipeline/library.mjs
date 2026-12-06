@@ -145,11 +145,15 @@ export class LibraryProject {
         config.registries = { [this.lib.namespace]: url };
       }
       fs.writeFileSync(path.join(this.dir, "components.json"), JSON.stringify(config, null, 2));
-      fs.copyFileSync(path.join(RUNTIME, "bridge.ts"), path.join(this.dir, "src/bridge.ts"));
       this.basePkg = readJson(path.join(this.dir, "package.json"));
       fs.writeFileSync(path.join(this.dir, ".base-package.json"), JSON.stringify(this.basePkg));
     } else {
       this.basePkg = readJson(path.join(this.dir, ".base-package.json"));
+    }
+    // The bridge and the pure origin rule it imports, refreshed on cached projects too: a stale
+    // bridge is how every preview reported a height of 0 to the gate.
+    for (const file of ["bridge.ts", "origin.ts"]) {
+      fs.copyFileSync(path.join(RUNTIME, file), path.join(this.dir, "src", file));
     }
     return fresh;
   }
