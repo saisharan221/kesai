@@ -121,9 +121,17 @@ describe("kit and verification records", () => {
         },
       }),
     );
-    const out = attachRecords(site(), { ...d, content });
-    expect(parts(out)[0]?.deep?.screenReader?.steps[0]?.key).toBe("Enter");
-    expect(parts(out)[1]?.deep).toBeUndefined();
+    expect(() => attachRecords(site(), { ...d, content })).toThrow(
+      /screen reader run, but no a11y/,
+    );
+    const withA11y = site();
+    const sort = parts(withA11y)[0];
+    if (!sort) throw new Error("no part");
+    sort.a11y = { role: "listbox", keyboard: [] };
+    const out = attachRecords(withA11y, { ...d, content });
+    expect(parts(out)[0]?.a11y?.screenReader?.steps[0]?.key).toBe("Enter");
+    expect(parts(out)[0]?.a11y?.role).toBe("listbox");
+    expect(parts(out)[1]?.a11y).toBeUndefined();
     fs.writeFileSync(
       path.join(content, "twenty", "evidence", "sort.json"),
       JSON.stringify({ measured: { values: "nope" } }),

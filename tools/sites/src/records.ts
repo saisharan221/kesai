@@ -8,7 +8,7 @@
 // does not exist is an error, so a renamed part cannot silently lose its kit.
 import fs from "node:fs";
 import path from "node:path";
-import { deepFromEvidence, partKitSchema, verificationFileSchema } from "@cc/core/sites";
+import { evidenceOf, partKitSchema, verificationFileSchema } from "@cc/core/sites";
 import { loadSites, type Site } from "./content.ts";
 import { CONTENT_DIR, REPO_ROOT } from "./paths.ts";
 
@@ -116,16 +116,29 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
           next.verification = parsed.data;
         }
         if (evidence.has(part.slug)) {
-          if (part.deep) throw new Error(`${where("evidence", part.slug)}: the part also has deep`);
+          let found: ReturnType<typeof evidenceOf>;
           try {
-            const deep = deepFromEvidence(evidence.get(part.slug));
-            if (deep) next.deep = deep;
+            found = evidenceOf(evidence.get(part.slug));
           } catch (error) {
             const detail =
               error && typeof error === "object" && "issues" in error
                 ? issues(error as Parameters<typeof issues>[0])
                 : String(error);
             throw new Error(`${where("evidence", part.slug)} is invalid:\n${detail}`);
+          }
+          if (found.deep) {
+            if (part.deep)
+              throw new Error(`${where("evidence", part.slug)}: the part also has deep`);
+            next.deep = found.deep;
+          }
+          if (found.screenReader) {
+            if (!part.a11y) {
+              throw new Error(`${where("evidence", part.slug)}: a screen reader run, but no a11y`);
+            }
+            if (part.a11y.screenReader) {
+              throw new Error(`${where("evidence", part.slug)}: a11y.screenReader is also inline`);
+            }
+            next.a11y = { ...part.a11y, screenReader: found.screenReader };
           }
         }
         return next;
