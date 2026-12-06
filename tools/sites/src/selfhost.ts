@@ -7,6 +7,7 @@
  *   anything on the internet, so the public rules (no logins, robots.txt, politeness) are not
  *   weakened for any real host.
  * - The only credentials are the ones `selfhost/<slug>/` seeded into its own local instance.
+ * - Nothing leaves the machine: requests to any non-loopback host are aborted (`loopbackOnly`).
  * - The session is created once per run and handed to fresh contexts as storage state; nothing is
  *   written to disk here.
  */
@@ -44,6 +45,28 @@ export async function selfHostedGoto(page: Page, url: string): Promise<void> {
   assertLoopback(page.url());
 }
 
+/** Hosts a self-hosted context refused, per context (for the evidence log). */
+export const refusedHosts = new WeakMap<BrowserContext, Set<string>>();
+
+/**
+ * Keep a self-hosted context on this machine: every request that is not to loopback (fonts,
+ * analytics, hosted backends the product would call) is aborted before it leaves. A capture of a
+ * self-hosted product can then never contact a real service, whatever the build was told.
+ */
+export async function loopbackOnly(context: BrowserContext): Promise<BrowserContext> {
+  const refused = new Set<string>();
+  refusedHosts.set(context, refused);
+  await context.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.protocol === "data:" || url.protocol === "blob:" || LOOPBACK.has(url.hostname)) {
+      return route.continue();
+    }
+    refused.add(url.host);
+    return route.abort("blockedbyclient");
+  });
+  return context;
+}
+
 /** What `selfhost/<slug>/session.ts` exports. */
 export interface SelfHostSession {
   /** e.g. http://localhost:3020 */
@@ -71,7 +94,7 @@ export function selfHostedSession(browser: Browser, slug: string): Promise<Stora
   if (!state) {
     state = (async () => {
       const session = await loadSession(slug);
-      const context = await browser.newContext({ serviceWorkers: "block" });
+      const context = await loopbackOnly(await browser.newContext({ serviceWorkers: "block" }));
       try {
         const page = await context.newPage();
         await session.login(page);

@@ -24,7 +24,13 @@
 import fs from "node:fs";
 import type { PartBox, ScreenSpecs, ScreenVariant } from "@cc/core/sites";
 import { normalizeBox } from "@cc/core/sites";
-import { type Browser, type BrowserContext, chromium, type Page } from "playwright";
+import {
+  type Browser,
+  type BrowserContext,
+  type BrowserContextOptions,
+  chromium,
+  type Page,
+} from "playwright";
 import sharp from "sharp";
 import {
   type CaptureConfig,
@@ -38,7 +44,13 @@ import {
 } from "./content.ts";
 import { flagValue, onlyList } from "./paths.ts";
 import { allowedForCapture, crawlDelayFor, parseRobots, type RobotsGroup } from "./robots.ts";
-import { isSelfHosted, loadSession, selfHostedGoto, selfHostedSession } from "./selfhost.ts";
+import {
+  isSelfHosted,
+  loadSession,
+  loopbackOnly,
+  selfHostedGoto,
+  selfHostedSession,
+} from "./selfhost.ts";
 import { collectStyleSamples, summarizeSamples } from "./specs.ts";
 
 export const AGENT_TOKEN = "KesaiSites";
@@ -200,9 +212,11 @@ export async function newCaptureContext(
   site: Pick<Site, "slug" | "captureMethod">,
   variant: ScreenVariant,
   viewport: { width: number; height: number },
+  /** Extra context options for teardown scripts (video recording, reduced motion off). */
+  extra: Pick<BrowserContextOptions, "recordVideo" | "reducedMotion"> = {},
 ): Promise<BrowserContext> {
   const phone = variant === "phone";
-  return browser.newContext({
+  const context = await browser.newContext({
     viewport,
     deviceScaleFactor: phone ? 2 : DESKTOP_SCALE,
     isMobile: phone,
@@ -215,7 +229,9 @@ export async function newCaptureContext(
     serviceWorkers: "block",
     javaScriptEnabled: true,
     ...(isSelfHosted(site) ? { storageState: await selfHostedSession(browser, site.slug) } : {}),
+    ...extra,
   });
+  return isSelfHosted(site) ? loopbackOnly(context) : context;
 }
 
 /** Public: the screen's url (or its dark url). Self-hosted: its route on the local instance. */
