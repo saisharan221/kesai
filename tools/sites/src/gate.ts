@@ -109,6 +109,14 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
   if (kit) {
     // The kind is declared by the kit author; what it contains decides. Any product file in a kit
     // must be copyable into closed source, whatever the kit says it is.
+    for (const dep of kit.thirdParty ?? []) {
+      if (!copyVerdict(dep.licence).canCopyIntoClosedSource) {
+        fail(
+          "kit",
+          `kit copies ${dep.package}@${dep.version} (${dep.licence}): not copyable into closed source`,
+        );
+      }
+    }
     for (const file of kit.sourceFiles ?? []) {
       const entry = ctx.licences?.files[file];
       if (
