@@ -1188,6 +1188,27 @@ export const partKitSchema = z
      */
     sourceFiles: z.array(repoRelative).max(60).optional(),
     /**
+     * Code from outside the product's repo that the kit copies or adapts (e.g. a design-system
+     * package's calendar styles), with its own licence. The site's licence scan cannot see it, so
+     * it is declared here and the gate checks each licence.
+     */
+    thirdParty: z
+      .array(
+        z
+          .object({
+            /** npm package name, e.g. `@umami/react-zen`. */
+            package: z.string().trim().min(1).max(214),
+            /** The exact version copied from. */
+            version: z.string().trim().min(1).max(60),
+            licence: spdxSchema,
+            /** What was taken: "Calendar, CalendarDayButton, button and toggle styles". */
+            note: z.string().trim().min(6).max(200).optional(),
+          })
+          .strict(),
+      )
+      .max(20)
+      .optional(),
+    /**
      * The kit's hash (`@cc/core/kit-hash`, recipe kh1), computed by build-sites from the current
      * item files; never authored. The gate compares it with the verification's `kitHash`.
      */
