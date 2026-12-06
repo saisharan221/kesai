@@ -1,0 +1,15 @@
+# Excalidraw, built from source by up.sh, served as static files the way upstream's Dockerfile
+# does (nginx:1.27-alpine). Loopback only. No database: the scene lives in the browser.
+name: kesai-excalidraw
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:${EXCALIDRAW_PORT:-3030}:80"
+    volumes:
+      - ${EXCALIDRAW_BUILD:?run up.sh}:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
