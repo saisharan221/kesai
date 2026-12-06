@@ -147,6 +147,21 @@
         "typescript": "catalog:",
       },
     },
+    "tools/kits": {
+      "name": "@cc/kits-tool",
+      "version": "0.1.0",
+      "dependencies": {
+        "@cc/core": "workspace:*",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@cc/tsconfig": "workspace:*",
+        "@types/bun": "catalog:",
+        "@types/node": "catalog:",
+        "playwright": "^1.56.0",
+        "typescript": "catalog:",
+      },
+    },
     "tools/previews": {
       "name": "@cc/previews-tool",
       "version": "0.1.0",
@@ -337,6 +352,8 @@
     "@cc/db": ["@cc/db@workspace:packages/db"],
 
     "@cc/design-tool": ["@cc/design-tool@workspace:tools/design"],
+
+    "@cc/kits-tool": ["@cc/kits-tool@workspace:tools/kits"],
 
     "@cc/mcp": ["@cc/mcp@workspace:apps/mcp"],
 
