@@ -46,6 +46,12 @@ If something is false, don't tick it to get through. Fix it, or leave the part a
   the product is only allowed when the product's licence can be copied into closed source, and
   keeps that licence. A copyleft product only gets clean-room rebuilds. A verification without a
   kit fails.
+- **Kit, measured and hosted**: the verification names the kit it measured (`kitHash`, recipe
+  `kh1` in `@cc/core/kit-hash`), and it must equal the hash of the kit's current files under
+  `tools/kits/items/<site>/<part>/`. A claimed fix needs a run on the original that fails it. A
+  rebuild's clean-room spec must exist and it contains no product files; any product file in any
+  kit must be copyable into closed source, whatever the kit's `kind`. A kit that installs from
+  localhost (`kit-host`) can't be approved.
 - **Grades**: `exact` has an empty `missing`. `close` and `adapt` name at least one `missing` or
   `differs`. Every graded diff has at least one `same`.
 - **Source**: the URL is `github.com/<owner>/<repo>/blob/<40-char SHA>/<path>#L<line>`, in the

@@ -19,6 +19,7 @@ import {
   type PartBox,
   type PartCrop,
   type PartDeep,
+  type PartVerification,
   type PublishedPartState,
   type ScreenTheme,
   type ScreenVariant,
@@ -37,7 +38,7 @@ import {
 } from "./content.ts";
 import { type GateResult, gateEnforced, gateSite, partOutcome, siteOutcome } from "./gate.ts";
 import { licencesDirFor, readLicenceRecord } from "./licences.ts";
-import { CONTENT_DIR, DIST_DIR, onlyList } from "./paths.ts";
+import { CONTENT_DIR, DIST_DIR, onlyList, REPO_ROOT } from "./paths.ts";
 import { loadTeardowns } from "./records.ts";
 
 export const THUMB_WIDTH = 960;
@@ -45,6 +46,8 @@ export const THUMB_WIDTH = 960;
 /** JSON-safe rows (dates as ISO strings), exactly what publish writes. */
 export interface Rows {
   generatedAt: string;
+  /** The sites a `--only` build covered; publish deletes nothing outside them. Absent: all. */
+  only?: string[];
   sites: Omit<NewSite, "updatedAt">[];
   screens: (Omit<NewSiteScreen, "updatedAt" | "capturedAt"> & { capturedAt: string })[];
   parts: Omit<NewSitePart, "updatedAt">[];
@@ -168,6 +171,36 @@ export function deepAssets(
         store(f, `${r.flow}-${String(i + 1).padStart(2, "0")}-${r.variant}`, "webp"),
       ),
     })),
+  };
+}
+
+/**
+ * The part's verification with each kit render stored under a content-hashed key,
+ * `sites/<site>/<screen>-<part>-kit-<state>-<variant>-<hash>.webp`. A render listed but missing on
+ * disk fails the build.
+ */
+export function verificationAssets(
+  site: Site,
+  screen: Screen,
+  part: Part,
+  files: Files,
+  repoRoot = REPO_ROOT,
+): PartVerification | null {
+  const v = part.verification;
+  if (!v) return null;
+  if (!v.renders?.length) return v;
+  return {
+    ...v,
+    renders: v.renders.map((r) => {
+      const file = path.join(repoRoot, r.key);
+      if (!fs.existsSync(file)) {
+        throw new Error(`${site.slug}/${screen.slug}/${part.slug}: kit render ${r.key} is missing`);
+      }
+      const data = fs.readFileSync(file);
+      const key = `sites/${site.slug}/${screen.slug}-${part.slug}-kit-${r.state}-${r.variant}-${shortHash(data)}.webp`;
+      files.put(key, data);
+      return { ...r, key };
+    }),
   };
 }
 
@@ -439,7 +472,8 @@ export async function buildSite(
         // "No match" is said only after a reviewer signed it off, never by default.
         noMatch: part.noMatch && part.review?.by && part.review.at ? part.noMatch : null,
         kit: part.kit ?? null,
-        verification: part.verification ?? null,
+        verification:
+          part.status === "hidden" ? null : verificationAssets(site, screen, part, files),
         summary: part.summary ?? null,
         deep: part.status === "hidden" ? null : deepAssets(site, screen, part, files, contentDir),
         legacy: isLegacyPart(part),
@@ -483,7 +517,11 @@ export async function buildSite(
   };
 }
 
-export async function buildAll(sites: readonly Site[], outDir = DIST_DIR): Promise<Rows> {
+export async function buildAll(
+  sites: readonly Site[],
+  outDir = DIST_DIR,
+  only?: readonly string[],
+): Promise<Rows> {
   fs.rmSync(outDir, { recursive: true, force: true });
   const files: Files = {
     put(key, data) {
@@ -492,7 +530,13 @@ export async function buildAll(sites: readonly Site[], outDir = DIST_DIR): Promi
       fs.writeFileSync(file, data);
     },
   };
-  const rows: Rows = { generatedAt: new Date().toISOString(), sites: [], screens: [], parts: [] };
+  const rows: Rows = {
+    generatedAt: new Date().toISOString(),
+    ...(only?.length ? { only: [...only] } : {}),
+    sites: [],
+    screens: [],
+    parts: [],
+  };
   for (const site of sites) {
     const built = await buildSite(site, files);
     rows.sites.push(...built.sites);
@@ -506,7 +550,8 @@ export async function buildAll(sites: readonly Site[], outDir = DIST_DIR): Promi
 
 if (import.meta.main) {
   try {
-    const rows = await buildAll(loadTeardowns(onlyList(process.argv)));
+    const only = onlyList(process.argv);
+    const rows = await buildAll(loadTeardowns(only), DIST_DIR, only);
     const bytes = fs
       .readdirSync(path.join(DIST_DIR, "sites"), { recursive: true })
       .map((f) => path.join(DIST_DIR, "sites", String(f)))

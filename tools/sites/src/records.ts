@@ -8,16 +8,27 @@
 // does not exist is an error, so a renamed part cannot silently lose its kit.
 import fs from "node:fs";
 import path from "node:path";
-import { evidenceOf, partKitSchema, verificationFileSchema } from "@cc/core/sites";
+import { kitHashFromDir } from "@cc/core/kit-hash";
+import {
+  evidenceOf,
+  type KitRender,
+  kitRenderSchema,
+  partKitSchema,
+  verificationFileSchema,
+} from "@cc/core/sites";
 import { loadSites, type Site } from "./content.ts";
 import { CONTENT_DIR, REPO_ROOT } from "./paths.ts";
 
 export const KITS_DIR = path.join(REPO_ROOT, "tools/kits/records");
 export const VERIFY_DIR = path.join(REPO_ROOT, "tools/verify/results");
+/** Kit item sources, `<site>/<part>/<file>`: the files the kit hash is computed from. */
+export const KIT_ITEMS_DIR = path.join(REPO_ROOT, "tools/kits/items");
 
 export interface RecordDirs {
   kits?: string;
   verify?: string;
+  /** Kit item sources (`<items>/<site>/<part>/`), hashed into `kit.hash`. */
+  items?: string;
   /** The content folder; evidence is read from `<content>/<site>/evidence/`. */
   content?: string;
 }
@@ -58,6 +69,29 @@ function pendingResult(value: unknown): boolean {
   );
 }
 
+const RENDER_FILE = /^kit-([a-z]+)-([a-z]+)\.webp$/;
+
+/**
+ * E's kit renders, `<verify>/<site>/<part>/kit-<state>-<variant>.webp`, as `renders` with each key
+ * the file's path relative to the repo; build-sites stores them under content-hashed keys.
+ */
+function rendersOf(dir: string, site: string, part: string): { renders?: KitRender[] } {
+  const folder = path.join(dir, site, part);
+  if (!fs.existsSync(folder)) return {};
+  const renders: KitRender[] = [];
+  for (const file of fs.readdirSync(folder).sort()) {
+    const m = RENDER_FILE.exec(file);
+    if (!m) continue;
+    const parsed = kitRenderSchema.safeParse({
+      state: m[1],
+      variant: m[2],
+      key: path.relative(REPO_ROOT, path.join(folder, file)),
+    });
+    if (parsed.success) renders.push(parsed.data);
+  }
+  return renders.length ? { renders } : {};
+}
+
 /**
  * A copy of the site with each part's kit and verification attached from their record files.
  * Throws on an invalid record, a record for an unknown or ambiguous part, or a part that also
@@ -67,7 +101,8 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
   const kits = readRecords(dirs.kits ?? KITS_DIR, site.slug);
   const results = readRecords(dirs.verify ?? VERIFY_DIR, site.slug);
   const evidence = readRecords(path.join(dirs.content ?? CONTENT_DIR, site.slug, "evidence"), "");
-  if (!kits.size && !results.size && !evidence.size) return site;
+  const inlineKits = site.screens.some((sc) => sc.parts.some((p) => p.kit && !p.kit.hash));
+  if (!kits.size && !results.size && !evidence.size && !inlineKits) return site;
   const bySlug = new Map<string, number>();
   for (const screen of site.screens) {
     for (const part of screen.parts) bySlug.set(part.slug, (bySlug.get(part.slug) ?? 0) + 1);
@@ -113,7 +148,10 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
               `${where("verification", part.slug)} is invalid:\n${issues(parsed.error)}`,
             );
           }
-          next.verification = parsed.data;
+          next.verification = {
+            ...parsed.data,
+            ...rendersOf(dirs.verify ?? VERIFY_DIR, site.slug, part.slug),
+          };
         }
         if (evidence.has(part.slug)) {
           let found: ReturnType<typeof evidenceOf>;
@@ -140,6 +178,11 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
             }
             next.a11y = { ...part.a11y, screenReader: found.screenReader };
           }
+        }
+        if (next.kit && !next.kit.hash) {
+          const itemDir = path.join(dirs.items ?? KIT_ITEMS_DIR, site.slug, part.slug);
+          const hash = kitHashFromDir(next.kit.files, itemDir);
+          if (hash) next.kit = { ...next.kit, hash };
         }
         return next;
       }),
