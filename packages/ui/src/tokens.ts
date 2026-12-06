@@ -20,3 +20,14 @@ export const OG = {
  * like 14 / 15 / 16 count as roles, not near-duplicates. Keep in sync with tokens.css.
  */
 export const TYPE_SCALE_PX = [11, 12, 13, 14, 15, 16, 18, 20, 24, 30, 36, 48] as const;
+
+/**
+ * Spacing the primitives use, in px: the 4px grid plus a 2px half-step kept on purpose inside
+ * controls, where optical balance beats the grid. Pill padding scales with height (sm h-8 → 14,
+ * md h-10 → 18, lg h-12 → 24, xl h-14 → 28) and icon-to-label gaps are 6 or 10 (gap-1.5 / 2.5 in
+ * button(), chip(), toggle(), keycaps). Layout between blocks stays on the 4px grid. Design checks
+ * read this as the declared spacing scale (--ui-tokens), so only values outside it count as strays.
+ */
+export const SPACING_SCALE_PX = [
+  2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 128,
+] as const;
