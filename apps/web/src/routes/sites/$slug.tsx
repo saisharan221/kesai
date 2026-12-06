@@ -1,18 +1,20 @@
 import { humanizeSlug } from "@cc/core";
-import { button, chip, cn, Icon } from "@cc/ui";
+import { button, buttonRow, chip, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound, type SearchSchemaInput } from "@tanstack/react-router";
-import { type KeyboardEvent, useCallback, useEffect, useRef } from "react";
+import { type ReactNode, useCallback } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { CropStage } from "../../components/sites/Crop.tsx";
-import { Claim, Inspector } from "../../components/sites/Inspector.tsx";
-import { ScreenNotes } from "../../components/sites/ScreenNotes.tsx";
+import { Claim, MatchSection, PartDetails } from "../../components/sites/Inspector.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
-import { SpotlightViewer } from "../../components/sites/SpotlightViewer.tsx";
+import { StateStage } from "../../components/sites/StateStage.tsx";
+import { LicenceNote } from "../../components/sites/Teardown.tsx";
+import { useRovingRow } from "../../components/sites/useRovingRow.ts";
 import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSitePage } from "../../lib/sites.functions.ts";
-import type { PartView, SiteSummary } from "../../lib/sites.server.ts";
+import type { PartView, SitePage, SiteSummary } from "../../lib/sites.server.ts";
 import { captureDate, shortUrl, sitePath } from "../../lib/sites.ts";
+import { captureLine, repoLabel } from "../../lib/teardown.ts";
 
 interface SiteSearch {
   /** `<screen>/<part>`: the selected part, shareable. */
@@ -88,31 +90,11 @@ function PartChips({
   selected: string;
   onSelect: (key: string) => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const rail = ref.current;
-    const on = rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!rail || !on) return;
-    const left = on.offsetLeft - rail.offsetLeft;
-    if (left < rail.scrollLeft || left + on.offsetWidth > rail.scrollLeft + rail.clientWidth) {
-      rail.scrollLeft = left - rail.clientWidth / 2 + on.offsetWidth / 2;
-    }
-  }, [selected]);
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const step =
-      event.key === "ArrowRight" || event.key === "ArrowDown"
-        ? 1
-        : event.key === "ArrowLeft" || event.key === "ArrowUp"
-          ? -1
-          : 0;
-    if (!step) return;
-    event.preventDefault();
-    const at = parts.findIndex((p) => p.key === selected);
-    const next = parts[(at + step + parts.length) % parts.length];
-    if (!next) return;
-    onSelect(next.key);
-    ref.current?.querySelector<HTMLElement>(`[data-part="${next.key}"]`)?.focus();
-  };
+  const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(
+    parts.map((p) => p.key),
+    selected,
+    onSelect,
+  );
   return (
     <div
       ref={ref}
@@ -127,20 +109,115 @@ function PartChips({
           <button
             key={p.key}
             type="button"
-            data-part={p.key}
+            data-key={p.key}
             aria-pressed={on}
+            title={p.typeLabel}
             tabIndex={on ? 0 : -1}
             onClick={() => onSelect(p.key)}
             className={chip(on)}
           >
             {p.label}
-            <span className={cn("font-normal", on ? "opacity-60" : "text-fg-subtle")}>
-              {p.typeLabel}
-            </span>
           </button>
         );
       })}
     </div>
+  );
+}
+
+/** One fact in the product header: a quiet label over its value. */
+function Fact({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
+  return (
+    <div className={cn("min-w-0", wide && "col-span-2 lg:col-span-1")}>
+      <dt className="text-meta text-fg-subtle">{label}</dt>
+      <dd className="mt-1 min-w-0 text-sm text-fg">{children}</dd>
+    </div>
+  );
+}
+
+/**
+ * Product, version, licence, how it was captured and what it's built with: the facts that decide
+ * how far you can trust and reuse what's below, as one calm row instead of a wall of badges.
+ */
+function ProductHeader({ page }: { page: SitePage }) {
+  const { site: s, parts, screens } = page;
+  const t = s.teardown;
+  const states = parts.reduce((n, p) => n + (p.teardown?.states.length ?? 0), 0);
+  const firstCapture = screens
+    .map((x) => x.capturedAt)
+    .sort()
+    .at(0);
+  return (
+    <header>
+      <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+        <div className="min-w-0 max-w-3xl">
+          <div className="flex items-center gap-3">
+            <SiteLogo name={s.name} logo={s.logo} size={24} />
+            <h1 className="text-4xl leading-none font-medium tracking-[-0.04em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
+              {s.name}
+            </h1>
+          </div>
+          <p className="mt-3 text-ui text-fg-muted sm:text-lg lg:text-ui">{s.summary}</p>
+        </div>
+        <div className={buttonRow}>
+          {t && (
+            <a
+              href={t.repo}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={button("secondary", "sm")}
+              data-tip="The source this teardown was read from"
+            >
+              <Icon name="github" size={14} />
+              {repoLabel(t.repo)}
+            </a>
+          )}
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={button("secondary", "sm", "tip-end")}
+            data-tip={`Open ${s.name} in a new tab`}
+          >
+            {shortUrl(s.url)}
+            <Icon name="arrowUpRight" size={13} />
+          </a>
+        </div>
+      </div>
+      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-10 lg:mt-7 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
+        <Fact label="Captured">
+          {t ? (
+            <a
+              href={`${t.repo}/tree/${t.version.commit}`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+            >
+              {captureLine(t)}
+            </a>
+          ) : (
+            <>Public pages{firstCapture ? `, ${captureDate(firstCapture)}` : ""}</>
+          )}
+          <span className="block text-meta text-fg-subtle">
+            {parts.length} {parts.length === 1 ? "part" : "parts"}
+            {states > 0 ? `, ${states} states` : ""}
+          </span>
+        </Fact>
+        {t && (
+          <Fact label="Licence">
+            <LicenceNote licence={t.licence} canCopy={t.canCopyIntoClosedSource} />
+          </Fact>
+        )}
+        {s.builtWith.length > 0 && (
+          <Fact label="Built with" wide>
+            <span className="flex flex-wrap gap-x-5 gap-y-1">
+              {s.builtWith.map((c) => (
+                <Claim key={c.name} claim={c} />
+              ))}
+            </span>
+          </Fact>
+        )}
+      </dl>
+    </header>
   );
 }
 
@@ -153,7 +230,11 @@ function MoreSites({ sites }: { sites: readonly SiteSummary[] }) {
         <h2 id="more-sites" className="text-xl font-semibold tracking-[-0.025em]">
           More sites
         </h2>
-        <Link to="/sites" search={{}} className="text-meta font-medium text-fg-muted hover:text-fg">
+        <Link
+          to="/sites"
+          search={{}}
+          className="inline-flex min-h-6 items-center text-meta font-medium text-fg-muted hover:text-fg"
+        >
           All sites
         </Link>
       </div>
@@ -238,78 +319,42 @@ function SitePageView() {
         ]}
         current={s.name}
       />
-      <header className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-        <div className="min-w-0 max-w-3xl">
-          <div className="flex items-center gap-3">
-            <SiteLogo name={s.name} logo={s.logo} size={24} />
-            <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-              {s.name}
-            </h1>
-          </div>
-          <p className="mt-3 text-lg text-fg-muted lg:text-ui">{s.summary}</p>
-          {s.builtWith.length > 0 && (
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-              <span className="text-meta text-fg-subtle">Built with</span>
-              {s.builtWith.map((c) => (
-                <Claim key={c.name} claim={c} size="meta" />
-              ))}
-            </p>
-          )}
-        </div>
-        <a
-          href={s.url}
-          target="_blank"
-          rel="noreferrer noopener"
-          className={button("secondary", "sm")}
-          title={`Open ${s.name} in a new tab`}
-        >
-          {shortUrl(s.url)}
-          <Icon name="arrowUpRight" size={13} />
-        </a>
-      </header>
+      <ProductHeader page={page} />
 
       {parts.length === 0 || !selected ? (
         <p className="mt-10 text-fg-muted">No reviewed parts yet.</p>
       ) : (
         <>
           {parts.length > 1 && (
-            <div className="mt-8">
+            <div className="mt-10">
               <PartChips parts={parts} selected={selected.key} onSelect={select} />
             </div>
           )}
 
-          <div className="mt-5 grid items-start gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(19rem,1fr)]">
-            <div className="min-w-0 lg:sticky lg:top-6">
-              <SpotlightViewer
-                siteName={s.name}
-                screen={screen}
-                parts={screenParts}
-                selected={selected}
-                onSelect={select}
-              />
-              <p className="mt-3 text-meta text-fg-subtle">
-                {s.name}, {screen.title.toLowerCase()}, captured {captureDate(screen.capturedAt)}{" "}
-                from{" "}
-                <a
-                  href={screen.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
-                >
-                  {shortUrl(screen.sourceUrl)}
-                </a>
-                .
-              </p>
-            </div>
-            <Inspector
+          <div className="mt-6 grid items-start gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,1fr)]">
+            <PartDetails
               key={selected.key}
               siteSlug={s.slug}
               siteName={s.name}
               siteUrl={s.url}
+              site={s.teardown}
               part={selected}
             />
+            <div className="min-w-0 lg:sticky lg:top-6 lg:order-first">
+              <StateStage
+                key={selected.key}
+                siteName={s.name}
+                screen={screen}
+                screenParts={screenParts}
+                part={selected}
+                onSelectPart={select}
+              />
+            </div>
           </div>
-          <ScreenNotes screens={page.screens} current={screen.slug} className="mt-20" />
+
+          <div className="mt-16">
+            <MatchSection key={selected.key} siteName={s.name} part={selected} />
+          </div>
         </>
       )}
 

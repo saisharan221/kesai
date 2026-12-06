@@ -30,7 +30,9 @@ import {
 } from "@cc/db";
 import { openThumbPath, previewAsset, toEntry } from "./catalog.server.ts";
 import { isDbConfigured, withDb } from "./db.server.ts";
+import { FIXTURES_ON, fixtureGallery, fixtureSeenIn, fixtureSitePage } from "./sites.fixture.ts";
 import { sitePath } from "./sites.ts";
+import type { TeardownPart, TeardownSite, TeardownSummary } from "./teardown.ts";
 import { TtlCache } from "./ttl-cache.ts";
 
 const SITES_TTL_MS = 60 * 60_000;
@@ -89,6 +91,10 @@ export interface GalleryPart {
   typeLabel: string;
   crop: CropView;
   match: MatchEntry | null;
+  /** How the product builds it (the v1 claim), for "How real products build it". */
+  builtWith: BuiltWithClaim | null;
+  /** Teardown facts (v2 only): grade of `match`, pinned source and the product's licence. */
+  teardown: TeardownSummary | null;
 }
 
 export interface SiteSummary {
@@ -105,6 +111,12 @@ export interface SiteSummary {
   hero: GalleryPart | null;
   /** Screen patterns of its approved reference screens (gallery filter). */
   patterns: string[];
+  /** v2 teardown facts; null for sites captured before teardowns. */
+  teardown: TeardownSite | null;
+  /** The parts to show on the index, best first (teardowns show several, v1 sites their hero). */
+  showcase: GalleryPart[];
+  /** Captured states across all parts (0 for v1 sites). */
+  stateCount: number;
 }
 
 export interface SitesGallery {
@@ -150,6 +162,8 @@ export interface PartView {
   notes: string | null;
   /** Up to three closest live previews of the same type, best first. */
   matches: MatchEntry[];
+  /** v2 teardown of this part; null for parts captured before teardowns. */
+  teardown: TeardownPart | null;
 }
 
 export interface SitePage {
@@ -165,6 +179,7 @@ export interface SitePage {
     captureMethod: string;
     hero: string | null;
     logo: LogoView | null;
+    teardown: TeardownSite | null;
   };
   screens: ScreenView[];
   parts: PartView[];
@@ -286,6 +301,8 @@ async function galleryParts(db: Database, type?: string, limit = 200): Promise<G
         typeLabel: typeLabel(part.componentType),
         crop,
         match: bestMatch(part.matches, byId),
+        builtWith: claimOf(part),
+        teardown: null,
       },
     ];
   });
@@ -324,20 +341,31 @@ async function gallery(db: Database): Promise<SitesGallery> {
         logo: logoOf(s.logo),
         hero,
         patterns: patternsOf(s.slug),
+        teardown: null,
+        showcase: hero ? [hero] : [],
+        stateCount: 0,
       },
     ];
   });
   return { sites: summaries, parts };
 }
 
-export function listSites(): Promise<SitesGallery> {
-  if (!isDbConfigured()) return Promise.resolve({ sites: [], parts: [] });
-  return sitesGalleryCache.getOrLoad("gallery", () =>
-    safe("listSites", { sites: [], parts: [] }, (db) => gallery(db)),
-  );
+export async function listSites(): Promise<SitesGallery> {
+  const live = isDbConfigured()
+    ? await sitesGalleryCache.getOrLoad("gallery", () =>
+        safe("listSites", { sites: [], parts: [] }, (db) => gallery(db)),
+      )
+    : { sites: [], parts: [] };
+  return FIXTURES_ON ? fixtureGallery(live) : live;
 }
 
-export function getSitePage(slug: string): Promise<SitePage | null> {
+export async function getSitePage(slug: string): Promise<SitePage | null> {
+  const page = await getLiveSitePage(slug);
+  if (!FIXTURES_ON) return page;
+  return page ?? fixtureSitePage(slug, (await listSites()).sites);
+}
+
+function getLiveSitePage(slug: string): Promise<SitePage | null> {
   if (!isDbConfigured()) return Promise.resolve(null);
   return sitePageCache.getOrLoad(slug, () =>
     safe("getSitePage", null, async (db) => {
@@ -380,6 +408,7 @@ export function getSitePage(slug: string): Promise<SitePage | null> {
           const e = byId.get(m.id);
           return e ? [e] : [];
         }),
+        teardown: null,
       }));
       const others = (await gallery(db)).sites;
       return {
@@ -395,6 +424,7 @@ export function getSitePage(slug: string): Promise<SitePage | null> {
           captureMethod: site.captureMethod,
           hero: site.hero,
           logo: logoOf(site.logo),
+          teardown: null,
         },
         screens: screenRows.map((s) => ({
           slug: s.slug,
@@ -495,13 +525,18 @@ export function getDesignReferences(
 }
 
 /** Approved parts of one component type, for the "Seen in" strip on /compare/$type. */
-export function getSeenIn(type: string, limit = 8): Promise<SeenInPart[]> {
-  if (!isDbConfigured()) return Promise.resolve([]);
-  return seenInCache.getOrLoad(`${type}:${limit}`, () =>
-    safe("getSeenIn", [], async (db) =>
-      (await galleryParts(db, type, limit)).map((p) => ({ ...p, url: sitePath(p.site, p.key) })),
-    ),
-  );
+export async function getSeenIn(type: string, limit = 8): Promise<SeenInPart[]> {
+  const live = isDbConfigured()
+    ? await seenInCache.getOrLoad(`${type}:${limit}`, () =>
+        safe("getSeenIn", [], async (db) =>
+          (await galleryParts(db, type, limit)).map((p) => ({
+            ...p,
+            url: sitePath(p.site, p.key),
+          })),
+        ),
+      )
+    : [];
+  return FIXTURES_ON ? fixtureSeenIn(type, live).slice(0, limit) : live;
 }
 
 export interface SiteSearchHit {

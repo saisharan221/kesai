@@ -1,12 +1,16 @@
 import { typeLabel } from "@cc/core";
 import { patternLabel, SCREEN_PATTERNS } from "@cc/core/sites";
-import { button, chip, chipCount } from "@cc/ui";
+import { button, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
+import { CropStage } from "../../components/sites/Crop.tsx";
 import { PairCard } from "../../components/sites/PairCard.tsx";
+import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
+import { GradeBadge, LicenceNote } from "../../components/sites/Teardown.tsx";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
+import type { GalleryPart, SiteSummary } from "../../lib/sites.server.ts";
 
 interface SitesSearch {
   /** A component type: browse real parts of that type instead of products. */
@@ -56,121 +60,170 @@ export const Route = createFileRoute("/sites/")({
   component: SitesIndex,
 });
 
-/** One row of filters; scrolls sideways when it doesn't fit, and keeps the active one in view. */
-function TypeFilter({
-  current,
-  types,
-  total,
-  filtered = false,
-}: {
-  current?: string;
-  types: { type: string; count: number }[];
-  total: number;
-  /** Another filter (a screen pattern) is on, so "All products" is not the current view. */
-  filtered?: boolean;
-}) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const rail = ref.current;
-    const on = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!rail || !on) return;
-    rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2;
-  }, [current]);
+/** Component types with enough real parts to be worth browsing (3 or more). */
+const MIN_TYPE_PARTS = 3;
+
+function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
+  if (!types.length) return null;
   return (
-    <nav
-      ref={ref}
-      aria-label="Browse by"
-      className="-mx-[var(--frame-x)] mt-8 flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
-    >
-      <Link
-        to="/sites"
-        search={{}}
-        replace
-        resetScroll={false}
-        aria-current={!current && !filtered ? "page" : undefined}
-        className={chip(!current && !filtered)}
-      >
-        All products
-        <span className={chipCount(!current && !filtered)}>{total}</span>
-      </Link>
-      {types.map((t) => {
-        const on = t.type === current;
-        return (
-          <Link
-            key={t.type}
-            to="/sites"
-            search={{ type: t.type }}
-            replace
-            resetScroll={false}
-            aria-current={on ? "page" : undefined}
-            className={chip(on)}
-          >
-            {typeLabel(t.type)}
-            <span className={chipCount(on)}>{t.count}</span>
-          </Link>
-        );
-      })}
+    <nav aria-labelledby="by-component" className="mt-20">
+      <h2 id="by-component" className="text-xl font-semibold tracking-[-0.025em]">
+        Parts by component
+      </h2>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {types.map((t) => (
+          <li key={t.type}>
+            <Link to="/sites" search={{ type: t.type }} className={chip(false)}>
+              {typeLabel(t.type)}
+              <span className={chipCount(false)}>{t.count}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
 
-/** Screen patterns with reviewed screens, as a second row: products by the kind of screen. */
-function PatternFilter({
-  current,
-  patterns,
-}: {
-  current?: string;
-  patterns: { pattern: string; count: number }[];
-}) {
-  if (!patterns.length) return null;
+/** One real part on the index: its crop, its name and how well the catalogue covers it. */
+function PartTile({ part, eager }: { part: GalleryPart; eager: boolean }) {
+  const grade = part.teardown?.grade ?? null;
   return (
-    <nav
-      aria-label="Screens"
-      className="-mx-[var(--frame-x)] mt-3 flex items-center gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
+    <Link
+      to="/sites/$slug"
+      params={{ slug: part.site }}
+      search={{ part: part.key }}
+      className="group flex min-w-0 flex-col gap-2.5 rounded-card outline-offset-4"
     >
-      <span className="shrink-0 pr-1 text-meta text-fg-subtle">Screens</span>
-      {patterns.map((p) => {
-        const on = p.pattern === current;
-        return (
-          <Link
-            key={p.pattern}
-            to="/sites"
-            search={on ? {} : { pattern: p.pattern }}
-            replace
-            resetScroll={false}
-            aria-current={on ? "page" : undefined}
-            className={chip(on)}
+      <CropStage
+        crop={part.crop}
+        alt={`${part.siteName}: ${part.label}`}
+        eager={eager}
+        pad="p-5"
+        className="aspect-[4/3] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
+      />
+      <span className="flex min-w-0 items-start justify-between gap-3 px-1">
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-medium text-fg">{part.label}</span>
+          <span
+            className="block truncate text-meta text-fg-subtle"
+            title={part.match ? `Closest: ${part.match.library} ${part.match.title}` : undefined}
           >
-            {patternLabel(p.pattern)}
-            <span className={chipCount(on)}>{p.count}</span>
-          </Link>
-        );
-      })}
-    </nav>
+            {part.match
+              ? `${part.typeLabel}, closest: ${part.match.library}`
+              : `${part.typeLabel}, no match`}
+          </span>
+        </span>
+        {grade && <GradeBadge grade={grade} className="mt-0.5" />}
+      </span>
+    </Link>
+  );
+}
+
+/** A teardown: the product, what was captured and under which licence, then its parts. */
+function Teardown({ site: s, first }: { site: SiteSummary; first: boolean }) {
+  const t = s.teardown;
+  if (!t) return null;
+  return (
+    <article aria-labelledby={`site-${s.slug}`} className="min-w-0">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div className="min-w-0 max-w-2xl">
+          <h2 id={`site-${s.slug}`} className="flex items-center gap-2.5">
+            <SiteLogo name={s.name} logo={s.logo} size={24} />
+            <Link
+              to="/sites/$slug"
+              params={{ slug: s.slug }}
+              search={{}}
+              className="text-2xl font-medium tracking-[-0.03em] text-fg hover:underline hover:decoration-line-strong hover:underline-offset-4"
+            >
+              {s.name}
+            </Link>
+          </h2>
+          <p className="mt-2 text-sm text-fg-muted">{s.summary}</p>
+        </div>
+        <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
+          <div>
+            <dt className="text-meta text-fg-subtle">Captured</dt>
+            <dd className="text-fg tabular-nums">
+              {t.version.tag}, {t.captureMethod === "self-hosted" ? "self-hosted" : "public"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-meta text-fg-subtle">Depth</dt>
+            <dd className="text-fg tabular-nums">
+              {s.partCount} parts, {s.stateCount} states
+            </dd>
+          </div>
+          <div>
+            <dt className="text-meta text-fg-subtle">Licence</dt>
+            <dd>
+              <LicenceNote licence={t.licence} canCopy={t.canCopyIntoClosedSource} />
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <ul className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {s.showcase.map((p, i) => (
+          <li key={p.key} className="min-w-0">
+            <PartTile part={p} eager={first && i < 3} />
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/** A site captured before teardowns: public pages, one representative part. */
+function EarlierCapture({ site: s }: { site: SiteSummary }) {
+  if (!s.hero) return null;
+  return (
+    <Link
+      to="/sites/$slug"
+      params={{ slug: s.slug }}
+      search={{ part: s.hero.key }}
+      className="group flex min-w-0 flex-col gap-2.5 rounded-card outline-offset-4"
+    >
+      <CropStage
+        crop={s.hero.crop}
+        alt={`${s.name}: ${s.hero.label}`}
+        pad="p-3"
+        className="aspect-[4/3] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
+      />
+      <span className="min-w-0 px-1">
+        <span className="flex min-w-0 items-center gap-2">
+          <SiteLogo name={s.name} logo={s.logo} size={16} />
+          <span className="truncate text-sm font-medium text-fg">{s.name}</span>
+        </span>
+        <span className="block truncate text-meta text-fg-subtle">
+          {s.partCount} {s.partCount === 1 ? "part" : "parts"}, {s.categoryLabel.toLowerCase()}
+        </span>
+      </span>
+    </Link>
   );
 }
 
 function SitesIndex() {
   const { sites, parts, dbConfigured } = Route.useLoaderData();
   const { type, pattern } = Route.useSearch();
-  const patterns = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of sites) for (const p of s.patterns) counts.set(p, (counts.get(p) ?? 0) + 1);
-    return SCREEN_PATTERNS.filter((p) => counts.has(p)).map((p) => ({
-      pattern: p,
-      count: counts.get(p) ?? 0,
-    }));
-  }, [sites]);
-  const shownSites = pattern ? sites.filter((s) => s.patterns.includes(pattern)) : sites;
-
   const types = useMemo(() => {
     const counts = new Map<string, number>();
     for (const p of parts) counts.set(p.type, (counts.get(p.type) ?? 0) + 1);
     return [...counts]
       .map(([t, count]) => ({ type: t, count }))
+      .filter((t) => t.count >= MIN_TYPE_PARTS)
       .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
   }, [parts]);
-  const ofType = type ? parts.filter((p) => p.type === type) : [];
+  // Teardowns lead; earlier (v1) captures follow, compact.
+  const deep = sites.filter((s) => s.teardown);
+  const earlier = sites.filter((s) => !s.teardown);
+  // ?type= and ?pattern= still work as links (search, screen notes): a flat list of real parts.
+  const filter = type
+    ? { label: `${typeLabel(type)} in real products`, parts: parts.filter((p) => p.type === type) }
+    : pattern
+      ? {
+          label: `${patternLabel(pattern)} screens`,
+          parts: sites.filter((s) => s.patterns.includes(pattern)).flatMap((s) => s.hero ?? []),
+        }
+      : null;
 
   return (
     <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
@@ -178,7 +231,8 @@ function SitesIndex() {
         Sites
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
-        Real product UI, part by part, next to the open-source component that builds it.
+        Open-source products taken apart: each part's source, states and behaviour, next to the
+        component you can install to build it.
       </p>
 
       {sites.length === 0 ? (
@@ -195,48 +249,56 @@ function SitesIndex() {
         </div>
       ) : (
         <>
-          <TypeFilter
-            current={type}
-            types={types}
-            total={sites.length}
-            filtered={Boolean(pattern)}
-          />
-          <PatternFilter current={pattern} patterns={patterns} />
-
-          {type ? (
-            ofType.length ? (
-              <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
-                {ofType.map((p, i) => (
-                  <li key={`${p.site}/${p.key}`} className="min-w-0">
-                    <PairCard part={p} title={p.siteName} eager={i < 2} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="mt-10 flex flex-col items-start gap-3">
-                <p className="text-fg-muted">
-                  No reviewed {typeLabel(type).toLowerCase()} parts yet.
-                </p>
-                <Link to="/sites" search={{}} className={button("secondary", "sm")}>
+          {filter ? (
+            <>
+              <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3">
+                <h2 className="text-xl font-semibold tracking-[-0.025em]">{filter.label}</h2>
+                <Link
+                  to="/sites"
+                  search={{}}
+                  className="inline-flex items-center gap-1.5 text-meta font-medium text-fg-muted hover:text-fg"
+                >
                   All products
+                  <Icon name="arrowRight" size={13} />
                 </Link>
               </div>
-            )
-          ) : (
-            <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
-              {shownSites.map((s, i) =>
-                s.hero ? (
-                  <li key={s.slug} className="min-w-0">
-                    <PairCard
-                      part={s.hero}
-                      title={s.name}
-                      aside={`${s.partCount} ${s.partCount === 1 ? "part" : "parts"}`}
-                      eager={i < 2}
-                    />
-                  </li>
-                ) : null,
+              {filter.parts.length ? (
+                <ul className="mt-6 grid gap-x-8 gap-y-14 md:grid-cols-2">
+                  {filter.parts.map((p, i) => (
+                    <li key={`${p.site}/${p.key}`} className="min-w-0">
+                      <PairCard part={p} title={p.siteName} eager={i < 2} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-6 text-fg-muted">Nothing reviewed here yet.</p>
               )}
-            </ul>
+            </>
+          ) : (
+            <>
+              {deep.length > 0 && (
+                <div className="mt-12 flex flex-col gap-20">
+                  {deep.map((s, i) => (
+                    <Teardown key={s.slug} site={s} first={i === 0} />
+                  ))}
+                </div>
+              )}
+              {earlier.length > 0 && (
+                <section aria-labelledby="earlier" className={deep.length ? "mt-24" : "mt-12"}>
+                  <h2 id="earlier" className="text-xl font-semibold tracking-[-0.025em]">
+                    {deep.length ? "From public pages" : "Products"}
+                  </h2>
+                  <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+                    {earlier.map((s) => (
+                      <li key={s.slug} className="min-w-0">
+                        <EarlierCapture site={s} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <TypeLinks types={types} />
+            </>
           )}
 
           <p className="mt-20 max-w-2xl text-meta text-fg-subtle">

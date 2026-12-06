@@ -459,7 +459,8 @@ export function LibMark({
 }
 
 /** Class for a link inside `Breadcrumbs`. */
-export const crumbLink = "shrink-0 transition-colors hover:text-fg";
+export const crumbLink =
+  "inline-flex min-h-6 shrink-0 items-center transition-colors hover:text-fg";
 
 /** "Compare / Dialog" trail: `trail` is the linked ancestors, `current` the page itself. */
 export function Breadcrumbs({
@@ -477,7 +478,7 @@ export function Breadcrumbs({
         {Children.map(trail, (node) => (
           <li className="flex shrink-0 items-center gap-2">
             {node}
-            <span aria-hidden="true" className="text-fg-subtle/60">
+            <span aria-hidden="true" className="text-fg-subtle">
               /
             </span>
           </li>
