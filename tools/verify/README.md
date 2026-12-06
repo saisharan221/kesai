@@ -178,6 +178,82 @@ With `--no-visual` the file has `"visual": null`: it is not a verification build
 
 Scores in the JSON are 0–1. The printed result shows them out of 100.
 
+## A toolbar's checks
+
+A toolbar is a standing part: it's on the page from the start, and nothing opens it. The suite treats a part as standing when the page has no `data-kesai-trigger`. It then opens nothing, and every check starts from the page start.
+
+The hooks are `data-kesai-part` on the toolbar and `data-kesai-item` on every tool. When the item wraps its control (a `<label>` around a visually hidden radio, as in the Excalidraw kit), the checks read focus, the checked state and ARIA from the control inside it. The active tool is the one that's `:checked`, `aria-checked="true"` or `aria-pressed="true"`. A tool's number key is read from its `aria-keyshortcuts`, or from the digit shown on the tool.
+
+| id                        | Passes when                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| `number-key-selects`      | A tool's number key, pressed with focus on nothing, makes that tool the only active one |
+| `tab-reaches-active-tool` | The first tool Tab reaches from the page start is the active one                        |
+| `one-tab-stop`            | Tab from that tool leaves the tools                                                     |
+| `arrow-moves`             | Arrow Right moves focus to another tool and makes it the active one                     |
+| `group-named`             | The tools share one `toolbar`, `radiogroup`, `group` or `fieldset`, and it has a name   |
+| `tools-named`             | Every tool has an accessible name                                                       |
+| `shortcuts-exposed`       | Every tool has `aria-keyshortcuts`                                                      |
+
+On a standing part, `focus-visible` Tabs from the page start into the part and checks every Tab stop there.
+
+The checks are in `src/toolbar.ts`, which adds them to the suite's registry. A portable spec carries them only when its part records one of them.
+
+Excalidraw's toolbar passes 6 of 8 (`bun run src/original.ts excalidraw/toolbar`, with Excalidraw on :3030). Arrow Right selects the next tool but drops focus out of the tools, and nothing groups the tools. The tests run the checks on `fixtures/toolbar.html` (`?wrapped` puts each tool in a label).
+
+A standing part gets a visual score too. It isn't opened: each state follows the capture's note. `selected` presses the key the note quotes (on a phone, taps the named tool), `hover` points at the named tool, and `focus` Tabs from the page start to a tool. The kit is cropped with the capture's `pad`. Where the capture's box met the viewport edge, the pad lost there is unknown, so the original's size on that axis is a range and the kit is compared with the nearest size in it.
+
+## A date picker's checks
+
+Umami's custom range adds five checks, in `src/datepicker.ts`. They use the suite's hooks: the trigger opens the dialog. The calendar is found by ARIA, as a `role="grid"` whose days carry their date in `data-day` or their name.
+
+| Check                   | Passes when                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| `open-with-keyboard`    | Enter on the focused trigger opens the part                                    |
+| `mode-arrows`           | Arrow Right moves focus to the other button of the mode toggle                 |
+| `grid-arrows`           | In the calendar, Arrow Right moves one day and Arrow Down one week             |
+| `range-with-keyboard`   | Enter on a day, three Arrow Rights, Enter: both days are selected, Apply is on |
+| `cancel-restores-focus` | Cancel, pressed with Enter, closes the part and focus returns to the trigger   |
+
+## Screen-reader transcript
+
+Each run also records what a screen reader says after every key of the part's keyboard flow. The capture did this for the original; the CLI does it for the kit with the same keys, so the two read side by side:
+
+```
+Screen reader
+  ⌘K         original  textbox, Search, placeholder Type anything...
+             kit       combobox, Search, has popup listbox, expanded, …
+  ArrowDown  original  (nothing)
+             kit       option, See deleted Companies, selected, not disabled
+  …
+```
+
+**The reader.** It's `@guidepup/virtual-screen-reader`, injected into the page under test. It's the copy `tools/sites` installs, started and read the way the capture does it (`tools/sites/src/screenreader.ts`). It reads the accessibility tree and follows focus and live regions. It isn't VoiceOver or NVDA, so quote it as "a virtual screen reader announces".
+
+**The keys.** The flow is the capture's own (`screenReader` in `tools/sites/content/<site>/evidence/<part>.json`). Without one, the keys come from the part's checks: open, arrows, Enter and Escape for a menu; open, Tab and Escape for a dialog. The flow starts where the capture's did, at the page start with focus on nothing. Only a part with no shortcut starts on its trigger, where Enter opens it.
+
+**One added rule.** The virtual reader speaks when focus moves. It says nothing when a key moves `aria-activedescendant` on the element that keeps focus, which is how a combobox tells a real screen reader which option is active. So when a key changes that attribute and focus stays put, the option it now points at is read with the same reader, and the step is marked `via: "aria-activedescendant"`. A part that moves its highlight without the attribute stays silent, as it does for a real screen reader.
+
+**Where it goes.** The transcript has the contract's shape (`screenReaderSchema` in `@cc/core/sites`), and sits on each raw run in `runs`:
+
+```jsonc
+"screenReader": {
+  "tool": "@guidepup/virtual-screen-reader@0.33.0",
+  "flow": "open-arrow-enter-escape",
+  "steps": [
+    { "key": "⌘K", "spoken": ["combobox, Search, …"] },
+    { "key": "ArrowDown", "spoken": ["option, See deleted Companies, …"], "via": "aria-activedescendant" }
+  ],
+  "checkedAt": "2026-12-06T22:06:15.284Z"
+}
+```
+
+The original's run carries the capture's transcript, or its own when `src/original.ts` ran live. The published verification doesn't change.
+
+| Flag                   | Does                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `--no-screen-reader`   | Skips the transcript                                                                  |
+| `--screen-reader-only` | Records only the transcript and adds it to the stored results; nothing else is re-run |
+
 ## Results for the site
 
 **Where the part data comes from.** `--content <url|dir>` (default: this repo's `tools/sites/content`, or `KESAI_CONTENT_DIR`). A URL must serve the content layout, `<url>/<site>/site.json` and `<url>/<site>/<screen>.<part>.<state>.<variant>.webp`; the files are cached beside the output in `.content/`. A screenshot the server doesn't have is reported missing.
@@ -189,6 +265,9 @@ Run the kit first after a kit change (it records the new `kitHash`), then the or
 ```sh
 node src/cli.ts twenty/command-menu --url <kit demo> --write-results
 bun run src/original.ts twenty/command-menu            # live original (needs Twenty on :3020); --recorded to use site.json
+bun run src/original.ts excalidraw/toolbar             # live original (needs Excalidraw on :3030)
 ```
 
 This writes `results/<site>/<part>.json`, which build-sites reads, plus `results/<site>/<part>/kit-<state>-<variant>.webp`, the renders that sit beside the original crops.
+
+A live original run stays on this machine: every request to another host goes to a proxy that isn't there. Excalidraw, for one, asks its vendor's CDN for fonts and loads an analytics script.

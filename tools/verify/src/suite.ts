@@ -228,7 +228,16 @@ const ringStyles = (page: Page, part: string, id: string) =>
           cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0
             ? `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`
             : "none";
-        return { outline, boxShadow: cs.boxShadow || "none" };
+        // A ring on an element nobody can see (a radio at opacity 0, a 1 px visually hidden
+        // input) is no indicator: it must be painted, at least 4×4 px.
+        let opacity = 1;
+        for (let x: Element | null = n; x; x = x.parentElement) {
+          opacity *= Number.parseFloat(getComputedStyle(x).opacity || "1");
+        }
+        const r = n.getBoundingClientRect();
+        const painted =
+          opacity > 0.05 && cs.visibility !== "hidden" && r.width >= 4 && r.height >= 4;
+        return { outline, boxShadow: cs.boxShadow || "none", painted };
       });
     },
     { part, id },
@@ -236,10 +245,14 @@ const ringStyles = (page: Page, part: string, id: string) =>
 
 type RingStyles = NonNullable<Awaited<ReturnType<typeof ringStyles>>>;
 
-/** A visible indicator appears on focus: an outline or box-shadow that differs from at rest. */
+/**
+ * A visible indicator appears on focus: an outline or box-shadow that differs from at rest, on an
+ * element that is painted (not transparent, hidden or under 4×4 px).
+ */
 function ringAppears(rest: RingStyles | null, focused: RingStyles | null): boolean {
   if (!rest || !focused) return false;
   return focused.some((f, i) => {
+    if (!f.painted) return false;
     const r = rest[i];
     const outline = f.outline !== "none" && f.outline !== r?.outline;
     const shadow = f.boxShadow !== "none" && f.boxShadow !== r?.boxShadow;

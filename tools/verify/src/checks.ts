@@ -7,6 +7,9 @@
  * silently dropped.
  */
 import { CHECKS } from "./suite.ts";
+// Loaded for what it adds to CHECKS: a toolbar's checks.
+import "./datepicker.ts";
+import "./toolbar.ts";
 
 export interface RecordedCheck {
   id?: string;
@@ -42,6 +45,14 @@ const MATCHERS: [id: string, re: RegExp][] = [
     /open(s|ing)?\b.*\bfocus.*\b(inside|into|in the) (the )?(dialog|panel|part|menu)/i,
   ],
   ["open-with-shortcut", /^\S{1,14} (on the [a-z]+ )?opens? the (dialog|menu|panel|part)$/i],
+  // A toolbar's checks. "Every tool has an accessible name" must not read as the dialog's name.
+  ["number-key-selects", /^\S{1,5} (on the [a-z]+ )?makes\b.*\bactive (tool|item|option)/i],
+  ["tab-reaches-active-tool", /\btab\b.*\breach(es)?\b.*\bactive (tool|item|option)/i],
+  ["one-tab-stop", /\b(one|a single) tab stop\b/i],
+  ["arrow-moves", /arrow\s*(right|left)\b.*\bmoves?\b/i],
+  ["group-named", /\bnamed (group|toolbar|radio ?group)\b/i],
+  ["tools-named", /\b(every|each) (tool|item|option)\b.*\baccessible name/i],
+  ["shortcuts-exposed", /shortcuts?\b.*\bexposed|aria-keyshortcuts/i],
   ["dialog-named", /accessible name/i],
   ["shift-tab-wraps", /shift\+tab\b.*\bfirst\b.*\bwraps?/i],
   ["focus-trapped", /focus.*\btrapp|\btab\b.*\b(keep|stays|never leaves|doesn.t leave)/i],

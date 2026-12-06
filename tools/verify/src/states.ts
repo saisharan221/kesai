@@ -8,10 +8,19 @@
  *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
  *   open      the first collapsed section's toggle (aria-expanded="false") clicked
  *   filled    the capture's query typed into the search field
+ *
+ * A standing part (a toolbar: on the page from load, no trigger) isn't opened; its states follow
+ * its own notes:
+ *
+ *   default   as loaded
+ *   selected  the key in the note pressed on the page ("2"), or on a phone the named tool tapped
+ *   hover     pointer over the tool the note names ("Pointer over the Ellipse tool")
+ *   focus     Tab from the page start until a tool has keyboard focus
  */
 import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
 import { type Adapter, ensureClosed, openPart } from "./suite.ts";
+import { standing } from "./toolbar.ts";
 
 export const FREEZE_CSS =
   "*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}";
@@ -37,6 +46,96 @@ async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
   await page.waitForTimeout(500);
 }
 
+/** The tool a note names: `Pointer over the Ellipse tool`, `Rectangle made the active tool`. */
+export function toolOf(note: string | undefined): string | null {
+  const n = note ?? "";
+  return (
+    /over the ([\w-]+(?: [\w-]+)?) tool/i.exec(n)?.[1] ??
+    /^([\w-]+(?: [\w-]+)?) made the active tool/i.exec(n)?.[1] ??
+    null
+  );
+}
+
+/** The key a note says was pressed: `("2" on desktop …)`. */
+export function keyOf(note: string | undefined): string | null {
+  return /"([^"]{1,12})"/.exec(note ?? "")?.[1] ?? null;
+}
+
+/**
+ * The part's item named `name` (its aria-label, title, its label's, or its text), as a target to
+ * point at: a visually hidden radio is pointed at through its label.
+ */
+async function itemNamed(page: Page, a: Adapter, name: string) {
+  const index = await page.evaluate(
+    ({ p, item, name }) => {
+      const want = name.toLowerCase();
+      const items = [...(document.querySelector(p)?.querySelectorAll(item) ?? [])];
+      const label = (el: Element) => {
+        const host = el.closest("label") ?? el;
+        return [
+          el.getAttribute("aria-label"),
+          el.getAttribute("title"),
+          host.getAttribute("aria-label"),
+          host.getAttribute("title"),
+          host.textContent,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+      };
+      return items.findIndex((el) => label(el).includes(want));
+    },
+    { p: a.part, item: a.item, name },
+  );
+  if (index < 0) return null;
+  const item = page.locator(a.part).first().locator(a.item).nth(index);
+  // A hidden radio sits under its label's icon: point at the label.
+  const label = item.locator("xpath=ancestor::label[1]");
+  return (await label.count()) ? label : item;
+}
+
+async function standingState(page: Page, a: Adapter, state: OriginalState): Promise<string | null> {
+  const phone = state.variant === "phone";
+  switch (state.state) {
+    case "default":
+      return null;
+    case "selected": {
+      const key = keyOf(state.note);
+      if (!phone && key) {
+        await page.mouse.move(2, 2);
+        await page.keyboard.press(key);
+        return null;
+      }
+      const name = toolOf(state.note);
+      const tool = name ? await itemNamed(page, a, name) : null;
+      if (!tool) return `no tool named "${name ?? "?"}" to select`;
+      await tool.click();
+      return null;
+    }
+    case "hover": {
+      const name = toolOf(state.note);
+      const tool = name ? await itemNamed(page, a, name) : null;
+      if (!tool) return `no tool named "${name ?? "?"}" to point at`;
+      await tool.hover();
+      return null;
+    }
+    case "focus": {
+      await page.mouse.move(2, 2);
+      for (let i = 0; i < 12; i++) {
+        await page.keyboard.press("Tab");
+        const on = await page.evaluate(
+          ({ p, item }) => !!document.activeElement?.closest(`${p} ${item}`),
+          { p: a.part, item: a.item },
+        );
+        if (on) return null;
+      }
+      return "Tab from the page start never put keyboard focus on a tool";
+    }
+    default:
+      return `no recipe for the "${state.state}" state of a standing part`;
+  }
+}
+
 /** Put the part in `state`. Returns why it couldn't, or null when it is there. */
 export async function driveState(
   page: Page,
@@ -45,6 +144,13 @@ export async function driveState(
 ): Promise<string | null> {
   const phone = state.variant === "phone";
   if (phone && a.phonePart) a = { ...a, part: a.phonePart };
+  if (await standing(page, a)) {
+    const why = await standingState(page, a, state);
+    if (why) return why;
+    await page.addStyleTag({ content: FREEZE_CSS });
+    await page.waitForTimeout(600);
+    return null;
+  }
   await open(page, a, phone);
   const part = page.locator(a.part).first();
   switch (state.state) {

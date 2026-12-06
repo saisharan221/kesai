@@ -15,15 +15,37 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
+import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { TOOLBAR_CHECKS } from "./toolbar.ts";
 
 const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
+/** Checks kept beside the suite, each inlined only into the spec of a part that has one. */
+const EXTRA_CHECKS = [
+  { file: path.join(VERIFY_DIR, "src", "toolbar.ts"), checks: TOOLBAR_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "datepicker.ts"), checks: DATEPICKER_CHECKS },
+];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 
 export const generatedPath = (site: string, part: string) =>
   path.join(GENERATED_DIR, site, `${part}.kesai.spec.ts`);
 
+/**
+ * The extra checks a part has (a toolbar's, a date picker's): each module without its header and
+ * its imports, so it follows the suite in the same module. Other parts' specs don't carry them.
+ */
+function extraSource(part: PartData): string {
+  return EXTRA_CHECKS.filter(({ checks }) => part.checks.some((c) => c.id in checks))
+    .map(({ file }) =>
+      fs
+        .readFileSync(file, "utf8")
+        .replace(/^\/\*\*[\s\S]*?\*\/\n/, "")
+        .replace(/^import [\s\S]*?;\n/gm, ""),
+    )
+    .join("");
+}
+
 export function generateSpec(part: PartData): string {
-  const suite = fs.readFileSync(SUITE, "utf8");
+  const suite = fs.readFileSync(SUITE, "utf8") + extraSource(part);
   const importLine = 'import type { Page } from "playwright";';
   if (!suite.includes(importLine))
     throw new Error("suite.ts must import only Playwright's Page type");
