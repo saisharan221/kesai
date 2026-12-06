@@ -6,12 +6,11 @@ import { useMemo } from "react";
 import { CropStage } from "../../components/sites/Crop.tsx";
 import { PairCard } from "../../components/sites/PairCard.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
-import { GradeBadge } from "../../components/sites/Teardown.tsx";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
 import type { GalleryPart, SiteSummary } from "../../lib/sites.server.ts";
-import { isVerified, licenceShort } from "../../lib/teardown.ts";
+import { isVerified, teardownTotals } from "../../lib/teardown.ts";
 
 interface SitesSearch {
   /** A component type: browse real parts of that type instead of products. */
@@ -85,78 +84,59 @@ function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
   );
 }
 
-/** One real part on the index: its crop, its name and how well the catalogue covers it. */
-function PartTile({ part, eager }: { part: GalleryPart; eager: boolean }) {
-  const grade = part.teardown?.grade ?? null;
+/** "Command menu: source traced, 6 states, keyboard checks 7 of 9, 3 graded matches." */
+function totalsLine(s: SiteSummary, parts: readonly GalleryPart[]): string {
+  const t = teardownTotals(parts);
+  const lead = t.parts === 1 && s.hero ? s.hero.label : `${t.parts} parts`;
+  const facts = [
+    t.traced === t.parts ? "source traced" : `source traced for ${t.traced} of ${t.parts}`,
+    `${t.states} ${t.states === 1 ? "state" : "states"}`,
+    t.keyboard ? `keyboard checks ${t.keyboard.pass} of ${t.keyboard.total}` : null,
+    `${t.graded} graded ${t.graded === 1 ? "match" : "matches"}`,
+  ].filter(Boolean);
+  return `${lead}: ${facts.join(", ")}.`;
+}
+
+/**
+ * A teardown on the index: the product's lead part, large, and one line of what's inside,
+ * counted from its parts. "In review" until the stored gate passes.
+ */
+function TeardownCard({
+  site: s,
+  parts,
+  eager,
+}: {
+  site: SiteSummary;
+  parts: readonly GalleryPart[];
+  eager: boolean;
+}) {
+  const t = s.teardown;
+  if (!t || !s.hero) return null;
   return (
     <Link
       to="/sites/$slug"
-      params={{ slug: part.site }}
-      search={{ part: part.key }}
+      params={{ slug: s.slug }}
+      search={{ part: s.hero.key }}
       className="group flex min-w-0 flex-col gap-3 rounded-card outline-offset-4"
     >
       <CropStage
-        crop={part.crop}
-        alt={`${part.siteName}: ${part.label}`}
+        crop={s.hero.crop}
+        alt={`${s.name}: ${s.hero.label}`}
         eager={eager}
         pad="p-6"
-        className="aspect-[4/3] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
+        className="aspect-[16/10] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
       />
-      <span className="flex min-w-0 items-start justify-between gap-3 px-1">
-        <span className="min-w-0">
-          <span className="block truncate text-ui font-medium text-fg">{part.label}</span>
-          <span
-            className="mt-0.5 block truncate text-meta text-fg-muted"
-            title={part.match ? `Closest: ${part.match.library} ${part.match.title}` : undefined}
-          >
-            {part.match
-              ? `${part.typeLabel}, closest: ${part.match.library}`
-              : `${part.typeLabel}, no match`}
+      <span className="min-w-0 px-1">
+        <span className="flex min-w-0 items-center gap-2">
+          <SiteLogo name={s.name} logo={s.logo} size={16} />
+          <span className="truncate text-ui font-medium text-fg">{s.name}</span>
+          <span className="shrink-0 text-meta text-fg-muted">
+            {isVerified(t.gate) ? "Reviewed" : "In review"}
           </span>
         </span>
-        {grade && <GradeBadge grade={grade} className="mt-0.5" />}
+        <span className="mt-1 block text-ui text-fg-muted">{totalsLine(s, parts)}</span>
       </span>
     </Link>
-  );
-}
-
-/** A teardown: the product, what was captured and under which licence, then its parts. */
-function Teardown({ site: s, first }: { site: SiteSummary; first: boolean }) {
-  const t = s.teardown;
-  if (!t) return null;
-  return (
-    <article aria-labelledby={`site-${s.slug}`} className="min-w-0">
-      <div>
-        <div className="min-w-0 max-w-2xl">
-          <h2 id={`site-${s.slug}`} className="flex items-center gap-3">
-            <SiteLogo name={s.name} logo={s.logo} size={24} />
-            <Link
-              to="/sites/$slug"
-              params={{ slug: s.slug }}
-              search={{}}
-              className="text-2xl font-medium tracking-[-0.03em] text-fg hover:underline hover:decoration-line-strong hover:underline-offset-4"
-            >
-              {s.name}
-            </Link>
-          </h2>
-          <p className="mt-3 text-ui leading-relaxed text-fg">
-            {s.summary}{" "}
-            <span className="text-fg-muted" title={t.copy.reason}>
-              {t.captureMethod === "self-hosted" ? "Self-hosted" : "Public pages"} at{" "}
-              {t.version.tag}, {s.partCount} parts, {s.stateCount} states, {licenceShort(t.licence)}
-              .
-            </span>
-          </p>
-        </div>
-      </div>
-      <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {s.showcase.map((p, i) => (
-          <li key={p.key} className="min-w-0">
-            <PartTile part={p} eager={first && i < 3} />
-          </li>
-        ))}
-      </ul>
-    </article>
   );
 }
 
@@ -201,9 +181,11 @@ function SitesIndex() {
       .filter((t) => t.count >= MIN_TYPE_PARTS)
       .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
   }, [parts]);
-  // Verified teardowns (stored gate passed) lead; everything else follows, compact.
-  const deep = sites.filter((s) => isVerified(s.teardown?.gate));
-  const earlier = sites.filter((s) => !isVerified(s.teardown?.gate));
+  // Teardowns lead (reviewed first, then in review); public-page captures follow.
+  const deep = sites
+    .filter((s) => s.teardown && s.hero)
+    .sort((a, b) => Number(isVerified(b.teardown?.gate)) - Number(isVerified(a.teardown?.gate)));
+  const earlier = sites.filter((s) => !deep.includes(s));
   // ?type= and ?pattern= still work as links (search, screen notes): a flat list of real parts.
   const filter = type
     ? { label: `${typeLabel(type)} in real products`, parts: parts.filter((p) => p.type === type) }
@@ -266,11 +248,22 @@ function SitesIndex() {
           ) : (
             <>
               {deep.length > 0 && (
-                <div className="mt-12 flex flex-col gap-20">
-                  {deep.map((s, i) => (
-                    <Teardown key={s.slug} site={s} first={i === 0} />
-                  ))}
-                </div>
+                <section aria-labelledby="teardowns" className="mt-12">
+                  <h2 id="teardowns" className="text-xl font-semibold tracking-[-0.025em]">
+                    Teardowns
+                  </h2>
+                  <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+                    {deep.map((s, i) => (
+                      <li key={s.slug} className="col-span-2 min-w-0">
+                        <TeardownCard
+                          site={s}
+                          parts={parts.filter((p) => p.site === s.slug)}
+                          eager={i === 0}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               )}
               {earlier.length > 0 && (
                 <section aria-labelledby="earlier" className={deep.length ? "mt-24" : "mt-12"}>
@@ -278,9 +271,8 @@ function SitesIndex() {
                     Earlier captures
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm text-fg-muted">
-                    Public-page captures from before teardowns, and teardowns still in review. None
-                    pass the teardown gate yet, so source links, states or graded matches may be
-                    missing.
+                    Public-page captures from before teardowns: no source links, states or graded
+                    matches yet.
                   </p>
                   <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
                     {earlier.map((s) => (

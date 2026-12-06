@@ -833,6 +833,14 @@ function galleryPart(p: PartView): GalleryPart {
       licence: TWENTY.licence,
       copy: TWENTY.copy,
       version: TWENTY.version.tag,
+      states: p.teardown?.states.length ?? 0,
+      keyboard: p.teardown?.a11y?.keyboard.length
+        ? {
+            pass: p.teardown.a11y.keyboard.filter((k) => k.pass).length,
+            total: p.teardown.a11y.keyboard.length,
+          }
+        : null,
+      graded: p.teardown?.grades.length ?? 0,
     },
   };
 }

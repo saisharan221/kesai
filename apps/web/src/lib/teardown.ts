@@ -113,13 +113,51 @@ export interface TeardownPart {
   gate: GateOutcome | null;
 }
 
-/** What /compare/$type needs about one real part to list it under "How real products build it". */
+/**
+ * What /compare/$type needs about one real part to list it under "How real products build it",
+ * plus the counts /sites sums per product (states, keyboard checks, graded live matches).
+ */
 export interface TeardownSummary {
   grade: MatchGrade | null;
   source: PartSource | null;
   licence: string;
   copy: CopyVerdict;
   version: string;
+  states: number;
+  /** Keyboard checks that pass, of those run; null when none were run. */
+  keyboard: { pass: number; total: number } | null;
+  /** Live matches with a reviewer's grade. */
+  graded: number;
+}
+
+/** A product's teardown counts, summed over its parts. */
+export interface TeardownTotals {
+  parts: number;
+  traced: number;
+  states: number;
+  keyboard: { pass: number; total: number } | null;
+  graded: number;
+}
+
+export function teardownTotals(
+  parts: readonly { teardown: TeardownSummary | null }[],
+): TeardownTotals {
+  let traced = 0;
+  let states = 0;
+  let graded = 0;
+  let pass = 0;
+  let total = 0;
+  for (const { teardown: t } of parts) {
+    if (!t) continue;
+    if (t.source) traced++;
+    states += t.states;
+    graded += t.graded;
+    if (t.keyboard) {
+      pass += t.keyboard.pass;
+      total += t.keyboard.total;
+    }
+  }
+  return { parts: parts.length, traced, states, keyboard: total ? { pass, total } : null, graded };
 }
 
 /**

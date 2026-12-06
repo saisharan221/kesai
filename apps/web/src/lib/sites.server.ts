@@ -334,13 +334,20 @@ function summaryOf(
   live: (id: string) => boolean,
 ): TeardownSummary | null {
   if (!site || !part.source) return null;
-  const [top] = liveMatches(part.matches ?? [], live, 1);
+  const kept = liveMatches(part.matches ?? [], live);
+  const top = kept[0];
+  const checks = part.a11y?.keyboard ?? [];
   return {
     grade: top?.grade ? shownGrade(top.grade, top.diff) : null,
     source: part.source,
     licence: site.licence,
     copy: site.copy,
     version: site.version.tag,
+    states: part.states?.length ?? 0,
+    keyboard: checks.length
+      ? { pass: checks.filter((c) => c.pass).length, total: checks.length }
+      : null,
+    graded: kept.filter((m) => m.grade && m.diff).length,
   };
 }
 
