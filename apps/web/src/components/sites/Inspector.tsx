@@ -288,7 +288,7 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part, demo }: Par
           <>
             <button
               type="button"
-              className={button("accent", "md")}
+              className={button("accent", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
               data-tip="Copies the shadcn command that adds this kit to your project"
               onClick={() => copyText(kit.installCmd, "Install command copied")}
             >
@@ -311,7 +311,7 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part, demo }: Par
           <>
             <button
               type="button"
-              className={button("accent", "md")}
+              className={button("accent", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
               data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
               onClick={() => copyText(prompt(), "Prompt copied")}
             >
