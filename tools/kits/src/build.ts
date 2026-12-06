@@ -79,6 +79,7 @@ export function registryItem(kit: LoadedKit) {
       content: kit.contents.get(f.path) ?? "",
     })),
     ...(m.cssVars ? { cssVars: m.cssVars } : {}),
+    ...(m.css ? { css: m.css } : {}),
     meta: {
       kesai: {
         site: m.site,
