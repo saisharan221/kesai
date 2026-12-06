@@ -46,47 +46,47 @@
     ]
   },
   "visual": {
-    "score": 0.71,
+    "score": 0.98,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.76
+        "score": 0.98
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.76
+        "score": 0.98
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.42
+        "score": 0.99
       },
       {
         "state": "focus",
         "variant": "light",
-        "score": 0.76
+        "score": 0.98
       },
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.76
+        "score": 0.98
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.76
+        "score": 0.98
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.76
+        "score": 0.98
       }
     ]
   },
   "against": "kit",
-  "checkedAt": "2026-12-06T21:14:48.190Z",
+  "checkedAt": "2026-12-06T21:26:54.882Z",
   "original": {
     "behaviour": {
       "passed": 8,
@@ -143,7 +143,7 @@
     {
       "against": "kit",
       "url": "http://localhost:3421/demo/?part=excalidraw/help-dialog",
-      "checkedAt": "2026-12-06T21:14:48.190Z",
+      "checkedAt": "2026-12-06T21:26:54.882Z",
       "behaviour": {
         "passed": 10,
         "total": 10,
@@ -240,62 +240,62 @@
         ]
       },
       "visual": {
-        "score": 71,
+        "score": 98,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 76,
-            "structure": 0.84,
-            "colour": 0.996,
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.998,
             "render": "kit-default-light.webp"
           },
           {
             "state": "default",
             "variant": "dark",
-            "score": 76,
-            "structure": 0.842,
-            "colour": 0.994,
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.996,
             "render": "kit-default-dark.webp"
           },
           {
             "state": "default",
             "variant": "phone",
-            "score": 42,
-            "structure": 0.568,
-            "colour": 0.987,
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
             "render": "kit-default-phone.webp"
           },
           {
             "state": "focus",
             "variant": "light",
-            "score": 76,
-            "structure": 0.84,
-            "colour": 0.996,
+            "score": 98,
+            "structure": 0.986,
+            "colour": 0.998,
             "render": "kit-focus-light.webp"
           },
           {
             "state": "focus",
             "variant": "dark",
-            "score": 76,
-            "structure": 0.842,
-            "colour": 0.994,
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.996,
             "render": "kit-focus-dark.webp"
           },
           {
             "state": "hover",
             "variant": "light",
-            "score": 76,
-            "structure": 0.84,
-            "colour": 0.996,
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.998,
             "render": "kit-hover-light.webp"
           },
           {
             "state": "hover",
             "variant": "dark",
-            "score": 76,
-            "structure": 0.842,
-            "colour": 0.994,
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.996,
             "render": "kit-hover-dark.webp"
           }
         ]
