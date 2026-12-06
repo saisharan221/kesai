@@ -1327,7 +1327,8 @@ export const measuredValueSchema = z
   .object({
     element: z.string().trim().min(1).max(80),
     property: z.string().trim().min(1).max(80),
-    value: z.string().trim().min(1).max(200),
+    /** Computed value as read; layered shadows and font stacks run long. */
+    value: z.string().trim().min(1).max(1000),
     variant: z.enum(SCREEN_VARIANTS).optional(),
     source: sourceLineSchema.optional(),
     /** The design token it comes from (`--tw-list-item-color`). */
