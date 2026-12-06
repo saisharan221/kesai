@@ -452,11 +452,15 @@ export function SourceRows({
             <BehaviourDetail a11y={t.a11y} />
           </DisclosureRow>
         ))}
-      {t.deep?.screenReader && (
-        <DisclosureRow label="Screen reader" summary={screenReaderLine(t.deep.screenReader)}>
-          <ScreenReaderSteps steps={t.deep.screenReader} />
-        </DisclosureRow>
-      )}
+      {t.deep?.screenReader &&
+        (t.deep.recording ? (
+          // Key by key, with the recording, in the stage's Keyboard replay: here only the gist.
+          <Row label="Screen reader">{screenReaderLine(t.deep.screenReader)}</Row>
+        ) : (
+          <DisclosureRow label="Screen reader" summary={screenReaderLine(t.deep.screenReader)}>
+            <ScreenReaderSteps steps={t.deep.screenReader} />
+          </DisclosureRow>
+        ))}
       {t.deep?.measured && (
         <DisclosureRow
           label="Measured"

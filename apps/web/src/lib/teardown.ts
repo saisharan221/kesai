@@ -24,6 +24,8 @@ import {
   type SiteSeed,
   type SiteVersion,
 } from "@cc/core/sites";
+import type { InspectMeasured } from "../components/sites/inspect.ts";
+import { type ReplayRecording, replayOf } from "../components/sites/replay.ts";
 
 export type {
   GateOutcome,
@@ -349,12 +351,6 @@ export interface SpokenStep {
   spoken: string[];
 }
 
-export interface PartRecording {
-  /** A resolved URL for the webm. */
-  src: string;
-  steps: { key: string; note: string }[];
-}
-
 export type MeasuredGroup = "Spacing" | "Radius" | "Type" | "Colour" | "Size" | "Motion";
 
 export interface MeasuredView {
@@ -368,8 +364,11 @@ export interface MeasuredView {
 
 export interface DeepView {
   screenReader: SpokenStep[] | null;
-  recording: PartRecording | null;
+  /** The keyboard recording, its file and stills resolved to URLs, for `KeyboardReplay`. */
+  recording: ReplayRecording | null;
   measured: { values: MeasuredView[]; total: number; linked: number } | null;
+  /** The measured values as the contract has them, element boxes included, for `InspectOverlay`. */
+  inspect: InspectMeasured | null;
 }
 
 const GROUP_OF: Record<string, MeasuredGroup> = {
@@ -411,8 +410,17 @@ export function deepOf(
   asset: (key: string) => string,
 ): DeepView | null {
   const spoken = screenReader?.steps.filter((s) => s.key.trim()) ?? [];
-  const rec = deep?.recordings.find((r) => r.variant === "light") ?? null;
-  const src = rec ? asset(rec.file) : "";
+  // The flow the screen reader ran, so keys and transcript line up; else the light recording.
+  const recs = deep?.recordings ?? [];
+  const rec =
+    recs.find((r) => r.flow === screenReader?.flow && r.variant === "light") ??
+    recs.find((r) => r.variant === "light") ??
+    recs[0] ??
+    null;
+  const replay = rec ? replayOf(rec, asset) : null;
+  const playable = Boolean(
+    replay && (replay.src || (replay.frames?.length && replay.frames.every(Boolean))),
+  );
   const values: MeasuredView[] = (deep?.measured?.values ?? [])
     // The default state only: a hover or open value would read as a second, conflicting value.
     .filter((v) => !v.state)
@@ -432,10 +440,7 @@ export function deepOf(
   }));
   const out: DeepView = {
     screenReader: spoken.length ? spoken.map((s) => ({ key: s.key, spoken: [...s.spoken] })) : null,
-    recording:
-      rec && src
-        ? { src, steps: rec.steps.map((s) => ({ key: s.key, note: s.note ?? "" })) }
-        : null,
+    recording: playable ? replay : null,
     measured: values.length
       ? {
           values: [...values, ...motion].sort(
@@ -443,6 +448,13 @@ export function deepOf(
           ),
           total: values.length,
           linked: values.filter((v) => v.source).length,
+        }
+      : null,
+    inspect: deep?.measured?.elements?.length
+      ? {
+          values: deep.measured.values,
+          motion: deep.measured.motion,
+          elements: deep.measured.elements,
         }
       : null,
   };

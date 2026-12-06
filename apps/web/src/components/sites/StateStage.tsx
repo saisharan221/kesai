@@ -3,13 +3,14 @@
 // right. The stage shows the selected state at real size (small parts up to 1.25× so they stay
 // crisp, tall ones at exactly 1×), and its caption is said once below it. "On screen" swaps the
 // stage for the whole screenshot zoomed to the part. With the kit live, the same tabs drive the
-// kit's running demo instead of the stills. v1 parts (no teardown) get "On screen" plus one crop.
-import { button, chip, cn, Icon, kbd, segment, segmented } from "@cc/ui";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+// kit's running demo instead of the stills. "Keyboard" replays the recording key by key with what
+// the screen reader said; "Inspect" draws the measured values over the default capture. v1 parts
+// (no teardown) get "On screen" plus one crop.
+import { chip, cn, segment, segmented } from "@cc/ui";
+import { useId, useMemo, useState } from "react";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
 import {
   type PartKit,
-  type PartRecording,
   pickVariant,
   type StateImage,
   type StateView,
@@ -23,6 +24,9 @@ import {
   matStyle,
   PHONE_CAPTURE_SCALE,
 } from "./Crop.tsx";
+import { InspectOverlay } from "./InspectOverlay.tsx";
+import { type InspectSource, inspectCapture } from "./inspect.ts";
+import { KeyboardReplay } from "./KeyboardReplay.tsx";
 import { SpotlightViewer } from "./SpotlightViewer.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { kitDemoUrl } from "./useKitDemo.ts";
@@ -33,74 +37,6 @@ export const SCREEN = "on-screen";
 export const KEYBOARD = "keyboard";
 
 type Look = "light" | "dark" | "phone";
-
-const KEY_GLYPH: Record<string, string> = {
-  ArrowDown: "↓",
-  ArrowUp: "↑",
-  ArrowLeft: "←",
-  ArrowRight: "→",
-};
-
-/**
- * The keyboard recording, muted and looping in the stage, with the keys it presses under it.
- * It plays by itself only on a wide screen without reduced motion; it can always be paused
- * (WCAG 2.2.2). The light recording keeps its light mat on a dark page.
- *
- * Mount point: `KeyboardReplay` (keys synced to frames and the screen-reader transcript)
- * replaces this component when it lands.
- */
-function KeyboardStage({ rec, alt, tone }: { rec: PartRecording; alt: string; tone?: string }) {
-  const [playing, setPlaying] = useState(false);
-  const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    const wide = window.matchMedia("(min-width: 768px)").matches;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!wide || calm) return;
-    // React sets `muted` as a property, not the attribute autoplay looks for: start it ourselves.
-    v.muted = true;
-    v.play().catch(() => setPlaying(false));
-  }, []);
-  const toggle = () => {
-    const v = video.current;
-    if (!v) return;
-    if (v.paused) v.play().catch(() => setPlaying(false));
-    else v.pause();
-  };
-  return (
-    <div className="flex w-full flex-col items-center gap-5">
-      <video
-        ref={video}
-        key={rec.src}
-        src={rec.src}
-        aria-label={alt}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        className={`h-auto w-full max-w-3xl min-w-0 rounded-item shadow-tile ${MAT}`}
-        style={matStyle(tone)}
-      />
-      <div className="flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <p className="flex flex-wrap items-center gap-1.5 text-caption text-fg-muted">
-          <span className="mr-1">Keys pressed</span>
-          {rec.steps.map((s, i) => (
-            <kbd key={i} className={kbd} title={s.note}>
-              {KEY_GLYPH[s.key] ?? s.key}
-            </kbd>
-          ))}
-        </p>
-        <button type="button" onClick={toggle} className={button("secondary", "sm")}>
-          {!playing && <Icon name="play" size={13} />}
-          {playing ? "Pause" : "Play"}
-        </button>
-      </div>
-    </div>
-  );
-}
 
 /** v1 crop as a one-state list, so both kinds of part switch the same way. */
 function statesOf(part: PartView): StateView[] {
@@ -120,10 +56,7 @@ export function initialState(part: PartView): string {
   return list.find((s) => s.state === "open")?.state ?? list[0]?.state ?? SCREEN;
 }
 
-/**
- * One capture at real size on its mat. The wrapper is the mount point for `InspectOverlay`
- * (measured values drawn as redlines over the capture).
- */
+/** One capture at real size on its mat. */
 function StageImage({ v, alt }: { v: StateImage; alt: string }) {
   const real = v.width / (v.variant === "phone" ? PHONE_CAPTURE_SCALE : CAPTURE_SCALE);
   // A tall part (a docked panel, a phone screen) already fills the stage at real size.
@@ -194,6 +127,7 @@ export function StateStage({
   current,
   onCurrent: setCurrent,
   live,
+  source,
 }: {
   siteName: string;
   screen: ScreenView;
@@ -205,12 +139,15 @@ export function StateStage({
   onCurrent: (state: string) => void;
   /** Show the kit running instead of the original's stills. */
   live?: PartKit | null;
+  /** The product's repository at the captured commit, for Inspect's source links. */
+  source?: InspectSource | null;
 }) {
   const list = useMemo(() => statesOf(part), [part]);
   const stageId = useId();
 
   const pageTheme = useDocumentTheme();
   const [lookPick, setLookPick] = useState<Look | null>(null);
+  const [inspecting, setInspecting] = useState(false);
 
   const hasDark = list.some((s) => s.variants.some((v) => v.variant === "dark"));
   const hasPhone = list.some((s) => s.variants.some((v) => v.variant === "phone"));
@@ -233,7 +170,6 @@ export function StateStage({
   const shown = state
     ? pickVariant(state, { dark: look === "dark", phone: look === "phone" })
     : null;
-  const lightTone = list.flatMap((s) => s.variants).find((v) => v.variant === "light")?.tone;
   const caption = live
     ? null
     : shownKey === SCREEN
@@ -242,6 +178,19 @@ export function StateStage({
         ? null
         : (state?.note ?? null);
   const showLook = shownKey !== SCREEN && shownKey !== KEYBOARD && (live || hasDark || hasPhone);
+  // Inspect draws the measured boxes, which were taken on the default state's light or dark
+  // capture: turning it on goes there.
+  const measured = part.teardown?.deep?.inspect ?? null;
+  const canInspect = Boolean(!live && measured && list.some((s) => s.state === "default"));
+  const inspectOn = canInspect && inspecting && shownKey === "default" && look !== "phone";
+  const inspectImage =
+    inspectOn && part.teardown ? inspectCapture(part.teardown.states, look === "dark") : null;
+  const toggleInspect = () => {
+    if (inspectOn) return setInspecting(false);
+    setInspecting(true);
+    if (shownKey !== "default") setCurrent("default");
+    if (look === "phone") setLookPick(pageTheme === "dark" ? "dark" : "light");
+  };
 
   const tab = (key: string, label: string) => {
     const on = key === shownKey;
@@ -299,33 +248,45 @@ export function StateStage({
           {!live && recording && tab(KEYBOARD, "Keyboard")}
           {!live && tab(SCREEN, "On screen")}
         </div>
-        {showLook && looks.length > 1 && (
-          <fieldset className={cn(segmented, "shrink-0 self-start")}>
-            <legend className="sr-only">Look</legend>
-            {looks.map((l) => (
-              <label
-                key={l.key}
-                className={cn(
-                  segment(look === l.key),
-                  "cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg",
-                  !l.on && "cursor-not-allowed opacity-40",
-                )}
-                data-tip={l.on ? undefined : l.tip}
-              >
-                <input
-                  type="radio"
-                  name={`look-${stageId}`}
-                  value={l.key}
-                  checked={look === l.key}
-                  disabled={!l.on}
-                  onChange={() => setLookPick(l.key)}
-                  className="sr-only"
-                />
-                {l.label}
-              </label>
-            ))}
-          </fieldset>
-        )}
+        <div className="flex shrink-0 flex-wrap items-center gap-3 self-start">
+          {canInspect && shownKey !== SCREEN && shownKey !== KEYBOARD && (
+            <button
+              type="button"
+              aria-pressed={inspectOn}
+              onClick={toggleInspect}
+              className={chip(inspectOn)}
+            >
+              Inspect
+            </button>
+          )}
+          {showLook && looks.length > 1 && (
+            <fieldset className={cn(segmented, "shrink-0")}>
+              <legend className="sr-only">Look</legend>
+              {looks.map((l) => (
+                <label
+                  key={l.key}
+                  className={cn(
+                    segment(look === l.key),
+                    "cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg",
+                    !l.on && "cursor-not-allowed opacity-40",
+                  )}
+                  data-tip={l.on ? undefined : l.tip}
+                >
+                  <input
+                    type="radio"
+                    name={`look-${stageId}`}
+                    value={l.key}
+                    checked={look === l.key}
+                    disabled={!l.on}
+                    onChange={() => setLookPick(l.key)}
+                    className="sr-only"
+                  />
+                  {l.label}
+                </label>
+              ))}
+            </fieldset>
+          )}
+        </div>
       </div>
 
       <div id={stageId} role="tabpanel" aria-label={stateLabel(shownKey)}>
@@ -337,6 +298,20 @@ export function StateStage({
             selected={part}
             onSelect={onSelectPart}
           />
+        ) : !live && shownKey === KEYBOARD && recording ? (
+          <KeyboardReplay
+            label={`${siteName} ${part.label}`}
+            recording={recording}
+            screenReader={part.teardown?.a11y?.screenReader ?? null}
+            autoPlay
+          />
+        ) : inspectOn && measured ? (
+          <InspectOverlay
+            image={inspectImage}
+            alt={`${siteName} ${part.label}, default state${look === "dark" ? ", dark" : ""}`}
+            measured={measured}
+            source={source ?? null}
+          />
         ) : (
           <div
             className="flex min-h-80 items-center justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile sm:p-8"
@@ -344,12 +319,6 @@ export function StateStage({
           >
             {live ? (
               <KitLive kit={live} state={shownKey} look={look} label={part.label} />
-            ) : shownKey === KEYBOARD && recording ? (
-              <KeyboardStage
-                rec={recording}
-                tone={lightTone}
-                alt={`${siteName} ${part.label}, operated with the keyboard`}
-              />
             ) : shown ? (
               <StageImage
                 key={shown.image}
