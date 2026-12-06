@@ -13,10 +13,17 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { boxToPixels, type PartBox, type PartCrop, type ScreenVariant } from "@cc/core/sites";
+import {
+  boxToPixels,
+  type PartBox,
+  type PartCrop,
+  type ScreenTheme,
+  type ScreenVariant,
+} from "@cc/core/sites";
 import type { NewSite, NewSitePart, NewSiteScreen } from "@cc/db";
 import sharp, { type Sharp } from "sharp";
 import { imageFile, loadSites, logoFile, type Site } from "./content.ts";
+import { gateEnforced, gateSite } from "./gate.ts";
 import { CONTENT_DIR, DIST_DIR, onlyList } from "./paths.ts";
 
 export const THUMB_WIDTH = 960;
@@ -169,6 +176,33 @@ export async function screenThemes(light: Buffer, hasDark: boolean): Promise<("l
   return hasDark && base === "light" ? ["light", "dark"] : [base];
 }
 
+/**
+ * The measured theme of each screen's light capture (what its specs were measured on), for the
+ * quality gate's spec sanity check. Screens without a light screenshot map to null.
+ */
+export async function siteThemes(
+  site: Site,
+  contentDir = CONTENT_DIR,
+): Promise<Map<string, ScreenTheme | null>> {
+  const themes = new Map<string, ScreenTheme | null>();
+  for (const screen of site.screens) {
+    const file = imageFile(site.slug, screen.slug, "light", contentDir);
+    themes.set(
+      screen.slug,
+      fs.existsSync(file) ? ((await screenThemes(fs.readFileSync(file), false))[0] ?? null) : null,
+    );
+  }
+  return themes;
+}
+
+/** Approved parts of a source-traced site that fail the quality gate: the build refuses them. */
+export async function gateBlockers(site: Site, contentDir = CONTENT_DIR): Promise<string[]> {
+  if (!gateEnforced(site)) return [];
+  return gateSite(site, await siteThemes(site, contentDir))
+    .filter((r) => r.part.status === "approved" && r.failures.length)
+    .map((r) => `${site.slug}/${r.id}: ${r.failures.map((f) => f.message).join("; ")}`);
+}
+
 export async function buildSite(
   site: Site,
   files: Files,
@@ -181,6 +215,10 @@ export async function buildSite(
     const key = `sites/${site.slug}/logo-${shortHash(data)}.png`;
     files.put(key, data);
     logo = { key, tone: await logoTone(data) };
+  }
+  const blockers = await gateBlockers(site, contentDir);
+  if (blockers.length) {
+    throw new Error(`Approved parts fail the quality gate:\n  ${blockers.join("\n  ")}`);
   }
   const screens: Rows["screens"] = [];
   const parts: Rows["parts"] = [];
@@ -281,8 +319,18 @@ export async function buildSite(
         builtWithUrl: part.builtWith?.url ?? null,
         builtWithNote: part.builtWith?.note ?? null,
         notes: part.notes,
-        matches: part.matches,
+        // An honest "no match" publishes no machine suggestions next to it.
+        matches: part.noMatch ? [] : part.matches,
         status: part.status,
+        source: part.source ?? null,
+        states: part.states ?? [],
+        a11y: part.a11y ?? null,
+        noMatch: part.noMatch ?? null,
+        // Only a completed review is public (who approved it and when); notes stay in git.
+        review:
+          part.review?.checklist && part.review.by && part.review.at
+            ? { checklist: part.review.checklist, by: part.review.by, at: part.review.at }
+            : null,
       });
     }
   }
@@ -296,6 +344,9 @@ export async function buildSite(
         summary: site.summary,
         ossAlternativeTo: site.ossAlternativeTo,
         captureMethod: site.captureMethod,
+        licence: site.licence ?? null,
+        repo: site.repo ?? null,
+        version: site.version ?? null,
         builtWith: site.builtWith,
         position: site.position,
         hero: site.hero ? `${site.slug}/${site.hero}` : null,

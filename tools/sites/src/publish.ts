@@ -9,7 +9,8 @@
  * by id, and rows for screens/parts/sites no longer in git are deleted in the same transaction.
  * Takedowns stay down: publishing never clears `archived` on a site someone archived by hand.
  * Matches are filtered to previews that exist in `app.previews`; an approved part with no live
- * match is published as a draft, so a page never shows a part without components to offer.
+ * match (and no reviewed `noMatch`) is published as a draft, so a page never shows a part with
+ * neither components to offer nor an honest reason why there are none.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -41,7 +42,8 @@ export function planPublish(rows: Rows, previewExists: (id: string) => boolean):
     const kept = liveMatches(all, previewExists, all.length);
     droppedMatches += all.length - kept.length;
     let status = part.status;
-    if (status === "approved" && kept.length === 0) {
+    // A reviewed "no match" is a complete answer; otherwise approved needs a live match.
+    if (status === "approved" && kept.length === 0 && !part.noMatch) {
       status = "draft";
       demoted.push(part.id);
     }
@@ -143,6 +145,9 @@ async function writeRows(databaseUrl: string, plan: Plan) {
             summary: excluded("summary"),
             ossAlternativeTo: excluded("oss_alternative_to"),
             captureMethod: excluded("capture_method"),
+            licence: excluded("licence"),
+            repo: excluded("repo"),
+            version: excluded("version"),
             builtWith: excluded("built_with"),
             position: excluded("position"),
             hero: excluded("hero"),
@@ -214,6 +219,11 @@ async function writeRows(databaseUrl: string, plan: Plan) {
                 "notes",
                 "matches",
                 "status",
+                "source",
+                "states",
+                "a11y",
+                "no_match",
+                "review",
               ].map((c) => [
                 c.replace(/_([a-z])/g, (_, l: string) => l.toUpperCase()),
                 excluded(c),

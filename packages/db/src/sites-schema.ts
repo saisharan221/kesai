@@ -6,9 +6,14 @@ import type {
   BuiltWithClaim,
   BuiltWithTag,
   CaptureMethod,
+  NoMatch,
+  PartA11y,
   PartBox,
   PartCrop,
   PartMatch,
+  PartReview,
+  PartSource,
+  PartStateCapture,
   PartStatus,
   ScreenDensity,
   ScreenMode,
@@ -17,6 +22,7 @@ import type {
   ScreenTheme,
   SiteCategory,
   SiteLogo,
+  SiteVersion,
 } from "@cc/core/sites";
 import { sql } from "drizzle-orm";
 import {
@@ -51,6 +57,13 @@ export const sites = appSchema.table(
     /** The proprietary product this one is an open-source alternative to, if any. */
     ossAlternativeTo: text("oss_alternative_to"),
     captureMethod: text("capture_method").$type<CaptureMethod>().notNull().default("public"),
+    /**
+     * Sites v2 (0006_sites_v2): the product's licence (SPDX id), its repository and the exact
+     * version captured. `canCopyIntoClosedSource` is derived from the licence, never stored.
+     */
+    licence: text("licence"),
+    repo: text("repo"),
+    version: jsonb("version").$type<SiteVersion>(),
     /** Site-wide "built with" evidence; every confirmed/likely claim carries a source URL. */
     builtWith: jsonb("built_with").$type<BuiltWithClaim[]>().notNull().default([]),
     position: integer("position").notNull().default(0),
@@ -136,6 +149,16 @@ export const siteParts = appSchema.table(
     /** Closest previews of the same type, best first. */
     matches: jsonb("matches").$type<PartMatch[]>().notNull().default([]),
     status: text("status").$type<PartStatus>().notNull().default("draft"),
+    // Sites v2 (0006_sites_v2), reviewed in git like everything else here.
+    /** Where the part lives in the product's source, pinned to the captured commit. */
+    source: jsonb("source").$type<PartSource>(),
+    /** Interaction states the part was captured in. */
+    states: jsonb("states").$type<PartStateCapture[]>().notNull().default([]),
+    a11y: jsonb("a11y").$type<PartA11y>(),
+    /** Set instead of matches when no installable component is close enough. */
+    noMatch: jsonb("no_match").$type<NoMatch>(),
+    /** Who approved the part, when, and the checklist they ticked. */
+    review: jsonb("review").$type<PartReview>(),
     updatedAt: updatedAt(),
   },
   (t) => [

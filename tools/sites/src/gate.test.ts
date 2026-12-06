@@ -1,0 +1,285 @@
+// Sites v2 in tools/sites: site-level refinements, the quality gate, and the round trip from
+// site.json through build to the rows publish writes.
+import { describe, expect, it } from "bun:test";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { REVIEW_CHECKLIST_KEYS } from "@cc/core/sites";
+import sharp from "sharp";
+import { buildSite, gateBlockers } from "./build.ts";
+import { formatSite, imageFile, parseSite, type Site } from "./content.ts";
+import { gatePart, gateSite } from "./gate.ts";
+import { planPublish } from "./publish.ts";
+
+const SHA = "0123456789abcdef0123456789abcdef01234567";
+const REPO = "https://github.com/twentyhq/twenty";
+const FILE = "packages/twenty-front/src/modules/ui/input/components/Select.tsx";
+const checklist = Object.fromEntries(REVIEW_CHECKLIST_KEYS.map((k) => [k, true]));
+
+function raw(): Record<string, unknown> & { screens: { parts: Record<string, unknown>[] }[] } {
+  return {
+    slug: "twenty",
+    name: "Twenty",
+    url: "https://twenty.com",
+    category: "productivity",
+    summary: "Open-source CRM, captured self-hosted at a pinned release.",
+    captureMethod: "self-hosted",
+    licence: "AGPL-3.0",
+    repo: REPO,
+    version: { tag: "v0.40.0", commit: SHA },
+    screens: [
+      {
+        slug: "people",
+        title: "People",
+        url: "http://localhost:3000/objects/people",
+        capturedAt: "2026-12-01T00:00:00.000Z",
+        width: 1440,
+        height: 900,
+        variants: ["light"],
+        specs: {
+          spacing: [4, 8, 12, 16],
+          palette: { background: "#ffffff", text: "#333333" },
+          method: { spacing: "dom", palette: "dom" },
+        },
+        parts: [
+          {
+            slug: "sort",
+            label: "Sort",
+            type: "select",
+            box: { x: 0.1, y: 0.1, w: 0.2, h: 0.05 },
+            status: "approved",
+            notes: "28px trigger, 4px radius, chevron right; menu opens below with a check.",
+            source: {
+              path: FILE,
+              line: 42,
+              component: "Select",
+              url: `${REPO}/blob/${SHA}/${FILE}#L42`,
+            },
+            states: [
+              { state: "default", variants: ["light"] },
+              { state: "open", variants: ["light"], note: "Click the trigger" },
+            ],
+            a11y: {
+              role: "combobox",
+              keyboard: [{ check: "Enter opens the menu", pass: true }],
+              axe: { violations: 0, checkedAt: "2026-12-01T00:00:00.000Z" },
+            },
+            matches: [
+              {
+                id: "shadcn/select",
+                score: 0.7,
+                grade: "close",
+                diff: {
+                  same: ["Popover listbox under a trigger"],
+                  missing: ["Search field at the top of the menu"],
+                  differs: [],
+                },
+              },
+            ],
+            review: { checklist, by: "keenan", at: "2026-12-06T09:00:00.000Z" },
+          },
+        ],
+      },
+    ],
+  };
+}
+
+const parsed = (mutate?: (r: ReturnType<typeof raw>) => void): Site => {
+  const r = raw();
+  mutate?.(r);
+  return parseSite(r);
+};
+const part0 = (r: ReturnType<typeof raw>) => r.screens[0]?.parts[0] as Record<string, unknown>;
+const failuresOf = (site: Site, theme: "light" | "dark" | null = "light") =>
+  gateSite(site, new Map([["people", theme]]))[0]?.failures.map((f) => f.rule) ?? [];
+
+describe("site-level contract", () => {
+  it("parses a complete v2 site and round-trips the canonical format", () => {
+    const site = parsed();
+    const text = formatSite(site);
+    expect(formatSite(parseSite(JSON.parse(text)))).toBe(text);
+  });
+
+  it("requires repo, licence and version on a self-hosted site", () => {
+    for (const key of ["repo", "licence", "version"]) {
+      expect(() => parsed((r) => delete r[key]), key).toThrow(new RegExp(key));
+    }
+  });
+
+  it("requires licence and version once a repo is declared, even when captured publicly", () => {
+    expect(() =>
+      parsed((r) => {
+        r.captureMethod = "public";
+        delete r.version;
+      }),
+    ).toThrow(/version/);
+  });
+
+  it("pins every part source to the site's repo and captured commit", () => {
+    const other = "fedcba9876543210fedcba9876543210fedcba98";
+    expect(() =>
+      parsed((r) => {
+        (part0(r).source as { url: string }).url = `${REPO}/blob/${other}/${FILE}#L42`;
+      }),
+    ).toThrow(/pinned to fedcba9/);
+    expect(() =>
+      parsed((r) => {
+        (part0(r).source as { url: string }).url =
+          `https://github.com/someone/fork/blob/${SHA}/${FILE}#L42`;
+      }),
+    ).toThrow(/not https:\/\/github.com\/twentyhq\/twenty/);
+  });
+
+  it("refuses noMatch next to graded matches", () => {
+    expect(() =>
+      parsed((r) => {
+        part0(r).noMatch = { reason: "No catalogued select has a search field in the menu." };
+      }),
+    ).toThrow(/noMatch/);
+  });
+
+  it("keeps old content valid: no v2 fields, a string review note", () => {
+    const site = parsed((r) => {
+      for (const key of ["captureMethod", "licence", "repo", "version"]) delete r[key];
+      const p = part0(r);
+      for (const key of ["source", "states", "a11y"]) delete p[key];
+      p.matches = [{ id: "shadcn/select", score: 0.7 }];
+      p.review = "Waiting for a second look";
+    });
+    expect(site.captureMethod).toBe("public");
+    expect(site.screens[0]?.parts[0]?.review).toEqual({ note: "Waiting for a second look" });
+  });
+});
+
+describe("quality gate", () => {
+  it("passes a fully reviewed self-hosted part", () => {
+    expect(failuresOf(parsed())).toEqual([]);
+  });
+
+  it("needs the whole checklist, by and at", () => {
+    expect(
+      failuresOf(
+        parsed((r) => {
+          part0(r).review = {
+            checklist: { ...checklist, "box-tight": false },
+            by: "keenan",
+            at: "2026-12-06T09:00:00.000Z",
+          };
+        }),
+      ),
+    ).toEqual(["review"]);
+    expect(failuresOf(parsed((r) => delete part0(r).review))).toEqual(["review"]);
+  });
+
+  it("needs source, default + interactive states and a11y on self-hosted parts", () => {
+    expect(failuresOf(parsed((r) => delete part0(r).source))).toEqual(["source"]);
+    expect(
+      failuresOf(parsed((r) => (part0(r).states = [{ state: "default", variants: ["light"] }]))),
+    ).toEqual(["states"]);
+    expect(
+      failuresOf(
+        parsed(
+          (r) =>
+            (part0(r).states = [
+              { state: "hover", variants: ["light"] },
+              { state: "loading", variants: ["light"] },
+            ]),
+        ),
+      ),
+    ).toEqual(["states"]);
+    expect(failuresOf(parsed((r) => delete part0(r).a11y))).toEqual(["a11y"]);
+  });
+
+  it("needs every match graded, or an honest noMatch", () => {
+    expect(
+      failuresOf(parsed((r) => (part0(r).matches = [{ id: "shadcn/select", score: 0.7 }]))),
+    ).toEqual(["ungraded"]);
+    expect(failuresOf(parsed((r) => (part0(r).matches = [])))).toEqual(["no-match-decision"]);
+    expect(
+      failuresOf(
+        parsed((r) => {
+          part0(r).matches = [];
+          part0(r).noMatch = { reason: "No catalogued select has a search field in the menu." };
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("fails specs that contradict the capture: a light palette on a dark screenshot, 59px steps", () => {
+    expect(failuresOf(parsed(), "dark")).toEqual(["specs"]);
+    const site = parsed((r) => {
+      (r.screens[0] as { specs: { spacing: number[] } }).specs.spacing = [4, 8, 16, 59];
+    });
+    expect(failuresOf(site)).toEqual(["specs", "specs"]);
+  });
+
+  it("fails praise in style notes", () => {
+    const site = parsed((r) => (part0(r).notes = "A sleek select with a clean menu."));
+    const part = site.screens[0]?.parts[0];
+    if (!part) throw new Error("no part");
+    const out = gatePart(part, {
+      site,
+      screen: site.screens[0] ?? { specs: undefined },
+      theme: "light",
+    });
+    expect(out.map((f) => f.rule)).toEqual(["notes"]);
+    expect(out[0]?.message).toContain("sleek");
+  });
+
+  it("does not ask public parts for source or states", () => {
+    const site = parsed((r) => {
+      for (const key of ["captureMethod", "licence", "repo", "version"]) delete r[key];
+      for (const key of ["source", "states", "a11y"]) delete part0(r)[key];
+    });
+    expect(failuresOf(site)).toEqual([]);
+  });
+});
+
+describe("v2 build and publish", () => {
+  async function dir(): Promise<string> {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), "sites-v2-"));
+    fs.mkdirSync(path.join(d, "twenty"), { recursive: true });
+    await sharp({ create: { width: 300, height: 200, channels: 3, background: "#fafafa" } })
+      .webp()
+      .toFile(imageFile("twenty", "people", "light", d));
+    return d;
+  }
+
+  it("carries licence, repo, version, source, states, a11y, grades and the review into rows", async () => {
+    const rows = await buildSite(parsed(), { put: () => {} }, await dir());
+    expect(rows.sites[0]).toMatchObject({
+      captureMethod: "self-hosted",
+      licence: "AGPL-3.0",
+      repo: REPO,
+      version: { tag: "v0.40.0", commit: SHA },
+    });
+    const part = rows.parts[0];
+    expect(part?.source?.component).toBe("Select");
+    expect(part?.states?.map((s) => s.state)).toEqual(["default", "open"]);
+    expect(part?.a11y?.role).toBe("combobox");
+    expect(part?.matches?.[0]).toMatchObject({ grade: "close" });
+    expect(part?.review).toMatchObject({ by: "keenan" });
+    expect(part?.noMatch).toBeNull();
+  });
+
+  it("refuses to build an approved part that fails the gate", async () => {
+    const site = parsed((r) => delete part0(r).source);
+    const d = await dir();
+    expect(await gateBlockers(site, d)).toEqual([
+      "twenty/people/sort: self-hosted part without source",
+    ]);
+    await expect(buildSite(site, { put: () => {} }, d)).rejects.toThrow(/quality gate/);
+  });
+
+  it("publishes an approved noMatch part without matches, and keeps it approved", async () => {
+    const site = parsed((r) => {
+      part0(r).matches = [];
+      part0(r).noMatch = { reason: "No catalogued select has a search field in the menu." };
+    });
+    const rows = await buildSite(site, { put: () => {} }, await dir());
+    const plan = planPublish({ generatedAt: "", ...rows }, () => false);
+    expect(plan.demoted).toEqual([]);
+    expect(plan.rows.parts[0]).toMatchObject({ status: "approved", matches: [] });
+    expect(plan.rows.parts[0]?.noMatch?.reason).toContain("search field");
+  });
+});

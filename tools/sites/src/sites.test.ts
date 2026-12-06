@@ -508,3 +508,42 @@ describe("logos", () => {
     }
   });
 });
+
+describe("re-matching reviewed parts", () => {
+  const diff = { same: ["Popover under a trigger"], missing: ["Relative presets"], differs: [] };
+  const ranked = [
+    { id: "ballmac/delivery-date-picker", score: 0.9 },
+    { id: "mui/date-picker", score: 0.7 },
+  ];
+
+  it("replaces matches on unreviewed drafts", async () => {
+    const { rematch } = await import("./match.ts");
+    const out = rematch({ status: "draft", matches: [{ id: "x/y", score: 0.1 }] }, ranked);
+    expect(out.map((m) => m.id)).toContain("ballmac/delivery-date-picker");
+  });
+
+  it("keeps approved and graded matches, refreshing only their scores", async () => {
+    const { rematch } = await import("./match.ts");
+    const graded = { id: "mui/date-picker", score: 0.5, grade: "close" as const, diff };
+    expect(rematch({ status: "draft", matches: [graded] }, ranked)).toEqual([
+      { ...graded, score: 0.7 },
+    ]);
+    expect(
+      rematch({ status: "approved", matches: [{ id: "gone/x", score: 0.4 }] }, ranked),
+    ).toEqual([{ id: "gone/x", score: 0.4 }]);
+  });
+
+  it("never adds suggestions to a part marked no match", async () => {
+    const { rematch } = await import("./match.ts");
+    expect(
+      rematch(
+        {
+          status: "draft",
+          matches: [],
+          noMatch: { reason: "No catalogued picker combines presets and an absolute range." },
+        },
+        ranked,
+      ),
+    ).toEqual([]);
+  });
+});

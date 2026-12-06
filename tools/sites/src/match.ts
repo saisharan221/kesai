@@ -127,6 +127,25 @@ export function diversify(ranked: readonly PartMatch[], keep = KEEP): PartMatch[
   return [...first, ...rest].slice(0, keep);
 }
 
+/**
+ * A part someone has approved, graded or marked "no match" keeps the matches they reviewed:
+ * re-matching only refreshes their scores (publish drops previews that are gone). Swapping in
+ * a new top match after approval is how unreviewed matches reached the public pages.
+ */
+export function isFrozen(part: Pick<Part, "status" | "matches" | "noMatch">): boolean {
+  return part.status === "approved" || Boolean(part.noMatch) || part.matches.some((m) => m.grade);
+}
+
+/** The matches to store for a part after ranking: fresh for unreviewed parts, kept otherwise. */
+export function rematch(
+  part: Pick<Part, "status" | "matches" | "noMatch">,
+  ranked: readonly PartMatch[],
+): PartMatch[] {
+  if (!isFrozen(part)) return diversify(ranked);
+  const scores = new Map(ranked.map((m) => [m.id, m.score]));
+  return part.matches.map((m) => ({ ...m, score: scores.get(m.id) ?? m.score }));
+}
+
 async function writeSheet(
   site: Site,
   screen: Screen,
@@ -198,8 +217,14 @@ async function main() {
         const pool = byType.get(part.type) ?? [];
         const features = pool.length ? await partFeatures(site, screen, part) : null;
         const ranked = features ? await rankCandidates(features, pool, thumbs) : [];
-        const matches = diversify(ranked);
         const before = JSON.stringify(part.matches);
+        const matches = rematch(part, ranked);
+        const fresh = diversify(ranked).filter((m) => !matches.some((k) => k.id === m.id));
+        if (isFrozen(part) && fresh[0] && fresh[0].score > (matches[0]?.score ?? 0)) {
+          console.log(
+            `[match] ${site.slug}/${screen.slug}/${part.slug}: reviewed, not replaced; new candidate to review: ${fresh[0].id} ${fresh[0].score}`,
+          );
+        }
         part.matches = matches;
         if (JSON.stringify(matches) !== before) changed++;
         const top = matches

@@ -6,6 +6,7 @@
   "scripts": {
     "capture": "bun run src/capture.ts",
     "check": "bun run src/check.ts",
+    "audit": "bun run src/audit.ts",
     "candidates": "bun run src/candidates.ts",
     "match": "bun run src/match.ts",
     "build-sites": "bun run src/build.ts",
