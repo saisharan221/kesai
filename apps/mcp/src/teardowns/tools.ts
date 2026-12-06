@@ -97,6 +97,25 @@ export function verificationSummary(v: PartVerification | null | undefined) {
 
 const ref = (p: PartRecord) => `${p.screenSlug}/${p.slug}`;
 
+/**
+ * The two things an agent gets wrong after install: how to wire the component and whose look it
+ * carries. Read from the kit record when it says (`wiring`, `theme`); otherwise say it doesn't.
+ */
+export function kitUsage(kit: PartKit): { wiring: string; theme: string } {
+  const extra = kit as PartKit & { wiring?: unknown; theme?: unknown };
+  const main = kit.files.find((f) => !/\.(spec|test)\.[jt]sx?$/.test(f)) ?? kit.files[0];
+  return {
+    wiring:
+      typeof extra.wiring === "string" && extra.wiring.trim()
+        ? extra.wiring.trim()
+        : `the kit record doesn't say; follow the usage example in \`${main}\` and pass every prop it marks required before you verify (a missing handler fails behaviour checks).`,
+    theme:
+      typeof extra.theme === "string" && extra.theme.trim()
+        ? extra.theme.trim()
+        : "the kit record doesn't say whether it carries the original's look or takes your theme; get_design_md has the original's tokens to compare.",
+  };
+}
+
 /** What the original's licence means for a closed-source app, and the default route. */
 export function licenceRoute(owner: SiteRecord) {
   const v = copyVerdict(owner.licence);
@@ -377,6 +396,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         return ok(md, data, provider.configured);
       }
       const meaning = kitLicenceMeaning(kit, detail.site);
+      const { wiring, theme } = kitUsage(kit);
       const data = {
         site: detail.site.slug,
         part: ref(part),
@@ -392,6 +412,8 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           basis: kit.basis ?? null,
           cleanRoom: kit.cleanRoom ?? null,
         },
+        wiring,
+        theme,
         original: route,
         verification: part.verification ?? null,
         next: verifyCommand(detail.site.slug, part.slug),
@@ -406,6 +428,8 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         kit.installCmd,
         "```",
         kit.files.length ? `Files: ${kit.files.map((f) => `\`${f}\``).join(", ")}` : null,
+        `Wire: ${wiring}`,
+        `Theme: ${theme}`,
         specCommand(kit.files)
           ? `Ships a portable behaviour spec: \`${specCommand(kit.files)}\``
           : null,
