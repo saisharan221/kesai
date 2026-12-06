@@ -182,7 +182,7 @@ Scores in the JSON are 0–1. The printed result shows them out of 100.
 
 A toolbar is a standing part: it's on the page from the start, and nothing opens it. The suite treats a part as standing when the page has no `data-kesai-trigger`. It then opens nothing, and every check starts from the page start.
 
-The hooks are `data-kesai-part` on the toolbar and `data-kesai-item` on every tool. The active tool is the one that's `:checked`, `aria-checked="true"` or `aria-pressed="true"`. A tool's number key is read from its `aria-keyshortcuts`, or from the digit shown on the tool.
+The hooks are `data-kesai-part` on the toolbar and `data-kesai-item` on every tool. When the item wraps its control (a `<label>` around a visually hidden radio, as in the Excalidraw kit), the checks read focus, the checked state and ARIA from the control inside it. The active tool is the one that's `:checked`, `aria-checked="true"` or `aria-pressed="true"`. A tool's number key is read from its `aria-keyshortcuts`, or from the digit shown on the tool.
 
 | id                        | Passes when                                                                             |
 | ------------------------- | --------------------------------------------------------------------------------------- |
@@ -198,7 +198,21 @@ On a standing part, `focus-visible` Tabs from the page start into the part and c
 
 The checks are in `src/toolbar.ts`, which adds them to the suite's registry. A portable spec carries them only when its part records one of them.
 
-Excalidraw's toolbar passes 6 of 8 (`bun run src/original.ts excalidraw/toolbar`, with Excalidraw on :3030). Arrow Right selects the next tool but drops focus out of the tools, and nothing groups the tools. There's no toolbar kit yet, so the tests run the checks on `fixtures/toolbar.html`. A standing part has no visual score yet, because the state recipes open a part from its trigger.
+Excalidraw's toolbar passes 6 of 8 (`bun run src/original.ts excalidraw/toolbar`, with Excalidraw on :3030). Arrow Right selects the next tool but drops focus out of the tools, and nothing groups the tools. The tests run the checks on `fixtures/toolbar.html` (`?wrapped` puts each tool in a label).
+
+A standing part gets a visual score too. It isn't opened: each state follows the capture's note. `selected` presses the key the note quotes (on a phone, taps the named tool), `hover` points at the named tool, and `focus` Tabs from the page start to a tool. The kit is cropped with the capture's `pad`. Where the capture's box met the viewport edge, the pad lost there is unknown, so the original's size on that axis is a range and the kit is compared with the nearest size in it.
+
+## A date picker's checks
+
+Umami's custom range adds five checks, in `src/datepicker.ts`. They use the suite's hooks: the trigger opens the dialog. The calendar is found by ARIA, as a `role="grid"` whose days carry their date in `data-day` or their name.
+
+| Check                   | Passes when                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| `open-with-keyboard`    | Enter on the focused trigger opens the part                                    |
+| `mode-arrows`           | Arrow Right moves focus to the other button of the mode toggle                 |
+| `grid-arrows`           | In the calendar, Arrow Right moves one day and Arrow Down one week             |
+| `range-with-keyboard`   | Enter on a day, three Arrow Rights, Enter: both days are selected, Apply is on |
+| `cancel-restores-focus` | Cancel, pressed with Enter, closes the part and focus returns to the trigger   |
 
 ## Screen-reader transcript
 
