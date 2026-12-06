@@ -4,9 +4,9 @@
 import { button } from "@cc/ui";
 import { useState } from "react";
 import {
+  type DeepView,
   MEASURED_ORDER,
-  type MeasuredValue,
-  type PartDeep,
+  type MeasuredView,
   type SpokenStep,
   type TeardownSite,
 } from "../../lib/teardown.ts";
@@ -49,7 +49,7 @@ export function Measured({
   measured,
   site,
 }: {
-  measured: NonNullable<PartDeep["measured"]>;
+  measured: NonNullable<DeepView["measured"]>;
   site: TeardownSite | null;
 }) {
   const [all, setAll] = useState(false);
@@ -58,7 +58,7 @@ export function Measured({
     const rows = shown.filter((v) => v.group === g);
     return rows.length ? [{ group: g, rows }] : [];
   });
-  const href = (v: MeasuredValue) =>
+  const href = (v: MeasuredView) =>
     v.source && site
       ? `${site.repo}/blob/${site.version.commit}/${v.source.path}#L${v.source.line}`
       : null;

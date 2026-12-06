@@ -43,7 +43,7 @@ const ROWS: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
   ? import.meta.glob("../../../../tools/sites/dist/rows.json", { import: "default" })
   : {};
 const IMAGES: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
-  ? import.meta.glob("../../../../tools/sites/dist/sites/**/*.{webp,png}", {
+  ? import.meta.glob("../../../../tools/sites/dist/sites/**/*.{webp,png,webm}", {
       query: "?url",
       import: "default",
     })
@@ -56,18 +56,6 @@ const RENDERS: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
     })
   : {};
 const RESULTS = "../../../../tools/verify/results/";
-/** A's deep-capture evidence per part, and the keyboard recordings it points at. */
-const EVIDENCE: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
-  ? import.meta.glob("../../../../tools/sites/content/*/evidence/*.json", { import: "default" })
-  : {};
-const RECORDINGS: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
-  ? import.meta.glob("../../../../tools/sites/content/*/recordings/*.webm", {
-      query: "?url",
-      import: "default",
-    })
-  : {};
-const CONTENT_DIR = "../../../../tools/sites/content/";
-const EVIDENCE_FILE = /^([a-z0-9-]+)\/evidence\/([a-z0-9-]+)\.json$/;
 const RENDER_FILE = /^([a-z0-9-]+)\/([a-z0-9-]+)\/kit-([a-z]+)-([a-z]+)\.webp$/;
 /** The reviewed site JSON, for what the rows don't carry yet (a self-hosted screen's route). */
 const CONTENT: Record<string, () => Promise<unknown>> = import.meta.env?.DEV
@@ -113,20 +101,6 @@ async function load() {
         renders.set(`${site}/${part}`, list);
       }),
     );
-    // Recordings resolve as `evidence:<site>/recordings/<file>`; evidence attaches by part.
-    await Promise.all(
-      Object.entries(RECORDINGS).map(async ([file, url]) => {
-        const rel = file.slice(CONTENT_DIR.length);
-        urls.set(`evidence:${rel}`, String(await url()));
-      }),
-    );
-    const evidence = new Map<string, unknown>();
-    await Promise.all(
-      Object.entries(EVIDENCE).map(async ([file, read]) => {
-        const m = EVIDENCE_FILE.exec(file.slice(CONTENT_DIR.length));
-        if (m) evidence.set(`${m[1]}/${m[2]}`, await read());
-      }),
-    );
     const routes = new Map<string, string>();
     for (const read of Object.values(CONTENT)) {
       const site = (await read()) as {
@@ -166,8 +140,7 @@ async function load() {
         })
         .map((p) => {
           const real = renders.get(`${p.siteSlug}/${p.slug}`);
-          const ev = evidence.get(`${p.siteSlug}/${p.slug}`);
-          return { ...p, ...(real ? { kitRenders: real } : {}), ...(ev ? { evidence: ev } : {}) };
+          return real ? { ...p, kitRenders: real } : p;
         }),
     };
     const asset: AssetUrl = (key) => (key ? (urls.get(key) ?? "") : "");
