@@ -31,6 +31,9 @@ export const itemName = (m: KitManifest) => `${m.site}-${m.part}`;
 export const registryUrl = (m: KitManifest, origin = DEFAULT_ORIGIN) =>
   `${origin.replace(/\/$/, "")}/r/${m.site}/${m.part}.json`;
 
+/** Module specifiers of import/export statements (not `from` inside strings or templates). */
+const IMPORT_RE = /^\s*(?:import|export)\b[^"'`;]*?\bfrom\s+["']([^"']+)["']/gm;
+
 /** Problems that make a kit unfit to publish, beyond the manifest schema. */
 export function lintKit(kit: LoadedKit): string[] {
   const m = kit.manifest;
@@ -45,7 +48,7 @@ export function lintKit(kit: LoadedKit): string[] {
       problems.push(`${file}: the header must say SPDX-License-Identifier: ${m.licence}`);
     }
     // Imports resolve in the user's app: shadcn aliases, the kit's own files, or declared deps.
-    for (const [, spec] of content.matchAll(/from\s+["']([^"']+)["']/g)) {
+    for (const [, spec] of content.matchAll(IMPORT_RE)) {
       if (!spec || spec.startsWith("@/") || spec.startsWith("./")) continue;
       const pkg = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
       if (pkg === "react" || pkg === "react-dom") continue;
@@ -54,7 +57,9 @@ export function lintKit(kit: LoadedKit): string[] {
         problems.push(`${file}: imports ${spec} but ${pkg} is not in dependencies`);
       }
     }
-    for (const [, rel] of content.matchAll(/from\s+["']\.\/([^"']+)["']/g)) {
+    for (const [, spec] of content.matchAll(IMPORT_RE)) {
+      if (!spec?.startsWith("./")) continue;
+      const rel = spec.slice(2);
       if (!m.files.some((f) => path.basename(f.path).replace(/\.tsx?$/, "") === rel)) {
         problems.push(`${file}: imports ./${rel}, which the kit does not ship`);
       }

@@ -28,6 +28,8 @@
 //   aria-labelledby points at it. In the original they don't match ("dialog-title" vs
 //   "<editor id>-dialog-title"), so the dialog has no accessible name.
 // - open-focuses-first: opening focuses the first control (see the effect below).
+// Line heights are "normal" and the close button keeps the browser's default padding, as in the
+// original (which sets neither); Tailwind's preflight and text-* utilities would change both.
 import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -151,14 +153,14 @@ export const Dialog = (props: DialogProps) => {
         {props.title && (
           <h2
             id={titleId}
-            className="m-0 mb-6 border-b border-(--excalidraw-dialog-border) pb-3 text-left text-xl font-bold"
+            className="m-0 mb-6 border-b border-(--excalidraw-dialog-border) pb-3 text-left text-xl/[normal] font-bold"
           >
             <span>{props.title}</span>
           </h2>
         )}
         {isFullscreen && (
           <button
-            className="absolute top-5 right-5 m-0 cursor-pointer border-0 bg-transparent leading-none text-(--excalidraw-gray-40) hover:text-(--excalidraw-gray-60) active:text-(--excalidraw-gray-40) [&_svg]:size-6"
+            className="absolute top-5 right-5 m-0 cursor-pointer border-0 px-1.5 py-px bg-transparent leading-none text-(--excalidraw-gray-40) hover:text-(--excalidraw-gray-60) active:text-(--excalidraw-gray-40) [&_svg]:size-6"
             onClick={onClose}
             title="Close"
             aria-label="Close"
@@ -200,7 +202,7 @@ const Modal = (props: {
   return createPortal(
     <div
       className={[
-        "excalidraw-ui fixed inset-0 z-[1000] flex flex-col items-center justify-center overflow-auto font-(family-name:--excalidraw-ui-font) text-(--excalidraw-text) select-text",
+        "excalidraw-ui fixed inset-0 z-[1000] flex flex-col items-center justify-center overflow-auto font-(family-name:--excalidraw-ui-font) leading-[normal] text-(--excalidraw-text) select-text",
         props.fullscreen ? "p-0" : "p-10",
         props.className ?? "",
       ].join(" ")}

@@ -74,6 +74,13 @@ describe("lint", () => {
     expect(problems.join("\n")).toContain("motion is not in dependencies");
     expect(problems.join("\n")).toContain("./nope");
   });
+  test("from inside a string or template is not an import", () => {
+    const files = {
+      "acme-menu.tsx": `${header}import { items } from "./acme-menu-data";\nconst s = \`from "\${x}"\`;\n`,
+      "acme-menu-data.ts": header,
+    };
+    expect(lintKit(kit({}, files))).toEqual([]);
+  });
   test("extracted files keep the copyright notice", () => {
     const k = kit({ kind: "extracted", cleanRoom: undefined, basis: undefined });
     expect(lintKit(k).some((p) => p.includes("copyright"))).toBe(true);

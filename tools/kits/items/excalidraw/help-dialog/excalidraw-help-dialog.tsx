@@ -52,7 +52,7 @@ export const getShortcutKey = (shortcut: string): string => {
 };
 
 const linkButton =
-  "flex items-center gap-x-2 rounded-lg border border-(--excalidraw-link-bg) bg-(--excalidraw-link-bg) px-4 py-2.5 text-xs font-semibold tracking-[0.4px] text-(--excalidraw-text) no-underline hover:border-(--excalidraw-link-hover-bg) hover:bg-(--excalidraw-link-hover-bg) active:border-(--excalidraw-primary)";
+  "flex items-center gap-x-2 rounded-lg border border-(--excalidraw-link-bg) bg-(--excalidraw-link-bg) px-4 py-2.5 text-xs/[normal] font-semibold tracking-[0.4px] text-(--excalidraw-text) no-underline hover:border-(--excalidraw-link-hover-bg) hover:bg-(--excalidraw-link-hover-bg) active:border-(--excalidraw-primary)";
 
 const HeaderLink = ({
   href,
@@ -88,14 +88,14 @@ const Header = () => (
 
 const Section = (props: { title: string; children: ReactNode }) => (
   <>
-    <h3 className="my-6 text-lg font-bold">{props.title}</h3>
+    <h3 className="my-6 text-lg/[normal] font-bold">{props.title}</h3>
     <div className="grid gap-x-6 gap-y-8 min-[1024px]:grid-cols-2">{props.children}</div>
   </>
 );
 
 const ShortcutIsland = (props: { caption: string; children: ReactNode; className?: string }) => (
   <div className={props.className}>
-    <h4 className="m-0 mb-2.5 text-base font-bold">{props.caption}</h4>
+    <h4 className="m-0 mb-2.5 text-base/[normal] font-bold">{props.caption}</h4>
     <div className="rounded-lg border border-(--excalidraw-dialog-border)">{props.children}</div>
   </div>
 );
@@ -135,7 +135,7 @@ const Shortcut = ({
   });
 
   return (
-    <div className="flex items-center justify-between gap-x-2 border-b border-(--excalidraw-dialog-border) px-3 py-1.5 text-sm last:border-b-0">
+    <div className="flex items-center justify-between gap-x-2 border-b border-(--excalidraw-dialog-border) px-3 py-1.5 text-sm/[normal] last:border-b-0">
       <div>{label}</div>
       <div className="flex shrink-0 items-center gap-x-1">
         {[...intersperse(splitShortcutKeys, isOr ? "or" : null)]}

@@ -6,7 +6,8 @@
   "files": [
     "components/excalidraw-help-dialog.tsx",
     "components/excalidraw-dialog.tsx",
-    "components/excalidraw-icons.tsx"
+    "components/excalidraw-icons.tsx",
+    "tests/help-dialog.kesai.spec.ts"
   ],
   "fixes": [
     {
