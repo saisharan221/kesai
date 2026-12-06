@@ -919,7 +919,169 @@
         }
       }
     ],
-    "checkedAt": "2026-12-06T21:30:59.029Z"
+    "checkedAt": "2026-12-06T21:30:59.029Z",
+    "elements": [
+      {
+        "element": "backdrop",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0225,
+          "y": 0.0262,
+          "w": 0.9549,
+          "h": 0.9476
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.0736,
+          "w": 0.8733,
+          "h": 0.0416
+        },
+        "variant": "light"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.1429,
+          "w": 0.1527,
+          "h": 0.0439
+        },
+        "variant": "light"
+      },
+      {
+        "element": "section-title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.0208
+        },
+        "variant": "light"
+      },
+      {
+        "element": "group",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.7061
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0643,
+          "y": 0.3001,
+          "w": 0.4227,
+          "h": 0.0451
+        },
+        "variant": "light"
+      },
+      {
+        "element": "key",
+        "rect": {
+          "x": 0.4517,
+          "y": 0.307,
+          "w": 0.0234,
+          "h": 0.03
+        },
+        "variant": "light"
+      },
+      {
+        "element": "backdrop",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0225,
+          "y": 0.0262,
+          "w": 0.9549,
+          "h": 0.9476
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.0736,
+          "w": 0.8733,
+          "h": 0.0416
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.1429,
+          "w": 0.1527,
+          "h": 0.0439
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "section-title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.0208
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "group",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.7061
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0643,
+          "y": 0.3001,
+          "w": 0.4227,
+          "h": 0.0451
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "key",
+        "rect": {
+          "x": 0.4517,
+          "y": 0.307,
+          "w": 0.0234,
+          "h": 0.03
+        },
+        "variant": "dark"
+      }
+    ]
   },
   "recordings": [
     {
