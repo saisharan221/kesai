@@ -1514,10 +1514,27 @@ export const measuredMotionSchema = z
   })
   .strip();
 
+/**
+ * Where a measured element sits on the part's capture: its box inside the part's crop in the
+ * default state, 0–1 of that crop image (`PartBox` on the crop, not on the screenshot). It is the
+ * element the values were read from, so a value can be drawn where it applies. Elements the crop
+ * does not show are left out.
+ */
+export const measuredElementSchema = z
+  .object({
+    element: z.string().trim().min(1).max(80),
+    rect: partBoxSchema,
+    variant: z.enum(SCREEN_VARIANTS),
+  })
+  .strip();
+export type MeasuredElement = z.infer<typeof measuredElementSchema>;
+
 export const measuredSchema = z
   .object({
     values: z.array(measuredValueSchema).max(400),
     motion: z.array(measuredMotionSchema).max(60).default([]),
+    /** Optional: captures taken before element boxes were recorded have none. */
+    elements: z.array(measuredElementSchema).max(240).optional(),
     checkedAt: isoDateTime,
   })
   .strip();
