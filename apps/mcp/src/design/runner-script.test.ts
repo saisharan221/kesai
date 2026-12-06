@@ -1,0 +1,45 @@
+import { describe, expect, test } from "bun:test";
+import { buildRunnerScript, RUNNER_PATH, runnerScriptResponse } from "./runner-script.ts";
+
+describe("hosted design runner script", () => {
+  test("exports the canonical runner path", () => {
+    expect(RUNNER_PATH).toBe("/design/run.mjs");
+  });
+
+  test("substitutes the MCP origin, strips trailing slashes, and stays compact (<12 KB)", () => {
+    const script = buildRunnerScript("https://mcp.kesai.dev/");
+    expect(script).toContain('const DEFAULT_MCP_URL = "https://mcp.kesai.dev";');
+    expect(script).not.toContain("__KESAI_DEFAULT_MCP_URL__");
+    expect(Buffer.byteLength(script, "utf8")).toBeLessThan(12 * 1024);
+
+    const localScript = buildRunnerScript("http://localhost:8787/");
+    expect(localScript).toContain('const DEFAULT_MCP_URL = "http://localhost:8787";');
+
+    const fallbackScript = buildRunnerScript("not a valid url");
+    expect(fallbackScript).toContain('const DEFAULT_MCP_URL = "https://mcp.kesai.dev";');
+  });
+
+  test("produces syntactically valid JavaScript with no unescaped template bugs", () => {
+    const script = buildRunnerScript("https://mcp.kesai.dev");
+    expect(() => new Function(script)).not.toThrow();
+    expect(script).not.toContain("${");
+
+    // Also verify special/adversarial origin input cannot break syntax.
+    const tricky = buildRunnerScript('https://example.com/a"b');
+    expect(() => new Function(tricky)).not.toThrow();
+  });
+
+  test("runnerScriptResponse sets JS content-type, wildcard CORS, and 5-minute cache", async () => {
+    const res = runnerScriptResponse("https://mcp.kesai.dev");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("text/javascript; charset=utf-8");
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=300");
+
+    const body = await res.text();
+    expect(body).toContain('const DEFAULT_MCP_URL = "https://mcp.kesai.dev";');
+    expect(body).toContain("/design/audits");
+    expect(body).toContain("__kesaiAuditRoot");
+    expect(body).toContain("__kesaiAuditMaxExamples");
+  });
+});
