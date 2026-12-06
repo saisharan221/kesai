@@ -45,6 +45,19 @@ describe("visual score calibration", () => {
     );
   });
 
+  test("the same picture moved by up to ~4% of its width is aligned and scores 90+", async () => {
+    const s = state("default", "light");
+    const meta = await sharp(s.file).metadata();
+    const left = Math.round(s.box.x * (meta.width ?? 0));
+    const cut = (dx: number, dy: number) =>
+      sharp(s.file)
+        .extract({ left: left - dx, top: 30 - dy, width: 600, height: 1200 })
+        .toBuffer()
+        .then((b) => rasterOf(b));
+    const base = await cut(0, 0);
+    expect((await compare(base, await cut(24, 24))).score).toBeGreaterThanOrEqual(90);
+  });
+
   test("states of the same part that look alike score high; a different layout drops", async () => {
     const d = await crop("default", "light");
     expect((await compare(d, await crop("selected", "light"))).score).toBeGreaterThanOrEqual(90);

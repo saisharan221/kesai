@@ -4,14 +4,14 @@
  *
  *   default   opened from the trigger
  *   selected  Arrow Down ×3
- *   hover     pointer over the 4th row
- *   focus     Tab from the search field until a row has keyboard focus
+ *   hover     pointer over the 4th row (a dialog: its first link or button)
+ *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
  *   open      the first collapsed section's toggle (aria-expanded="false") clicked
  *   filled    the capture's query typed into the search field
  */
 import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
-import { type Adapter, openPart } from "./suite.ts";
+import { type Adapter, ensureClosed, openPart } from "./suite.ts";
 
 export const FREEZE_CSS =
   "*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}";
@@ -28,6 +28,7 @@ async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
   }
   // No keyboard shortcut on a phone: tap the trigger.
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  await ensureClosed(page, a);
   await page
     .locator(a.phoneTrigger ?? a.trigger)
     .first()
@@ -53,12 +54,20 @@ export async function driveState(
       for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
       break;
     case "hover": {
-      const row = part.locator(a.item).nth(3);
-      if (!(await row.count())) return "the part has fewer than 4 rows to hover";
+      // A list part: the 4th row, as captured. A dialog (no rows): its first link or button.
+      const rows = part.locator(a.item);
+      const row = (await rows.count()) ? rows.nth(3) : part.locator("a[href], button").first();
+      if (!(await row.count())) return "the part has nothing to hover";
       await row.hover();
       break;
     }
     case "focus": {
+      if (!(await part.locator(a.item).count())) {
+        // No rows (a dialog): Tab once from where opening put focus, as captured.
+        await page.keyboard.press("Tab");
+        await page.mouse.move(2, 2);
+        break;
+      }
       let onRow = false;
       for (let i = 0; i < 6 && !onRow; i++) {
         await page.keyboard.press("Tab");

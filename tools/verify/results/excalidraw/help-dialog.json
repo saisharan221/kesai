@@ -1,0 +1,358 @@
+{
+  "behaviour": {
+    "passed": 10,
+    "total": 10,
+    "checks": [
+      {
+        "id": "open-with-shortcut",
+        "pass": true
+      },
+      {
+        "id": "open-moves-focus",
+        "pass": true
+      },
+      {
+        "id": "open-focuses-first",
+        "pass": true
+      },
+      {
+        "id": "dialog-named",
+        "pass": true
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true
+      },
+      {
+        "id": "shift-tab-wraps",
+        "pass": true
+      },
+      {
+        "id": "page-down-scrolls",
+        "pass": true
+      },
+      {
+        "id": "escape-closes",
+        "pass": true
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true
+      },
+      {
+        "id": "focus-visible",
+        "pass": true
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.71,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.76
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.76
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.42
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.76
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.76
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.76
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.76
+      }
+    ]
+  },
+  "against": "kit",
+  "checkedAt": "2026-12-06T21:14:48.190Z",
+  "original": {
+    "behaviour": {
+      "passed": 8,
+      "total": 10,
+      "checks": [
+        {
+          "id": "open-with-shortcut",
+          "pass": true
+        },
+        {
+          "id": "open-moves-focus",
+          "pass": true
+        },
+        {
+          "id": "open-focuses-first",
+          "pass": false,
+          "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
+        },
+        {
+          "id": "dialog-named",
+          "pass": false,
+          "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true
+        },
+        {
+          "id": "shift-tab-wraps",
+          "pass": true
+        },
+        {
+          "id": "page-down-scrolls",
+          "pass": true
+        },
+        {
+          "id": "escape-closes",
+          "pass": true
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true
+        },
+        {
+          "id": "focus-visible",
+          "pass": true
+        }
+      ]
+    },
+    "against": "original",
+    "checkedAt": "2026-12-06T20:59:17.981Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "url": "http://localhost:3421/demo/?part=excalidraw/help-dialog",
+      "checkedAt": "2026-12-06T21:14:48.190Z",
+      "behaviour": {
+        "passed": 10,
+        "total": 10,
+        "checks": [
+          {
+            "id": "open-with-shortcut",
+            "pass": true,
+            "observed": {
+              "key": "Shift+?"
+            }
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "a",
+              "name": "Documentation",
+              "inPart": true,
+              "isTrigger": false
+            }
+          },
+          {
+            "id": "open-focuses-first",
+            "pass": true,
+            "observed": {
+              "first": "Documentation"
+            }
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Help",
+              "labelledby": "_r_1_"
+            }
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true
+          },
+          {
+            "id": "shift-tab-wraps",
+            "pass": true,
+            "observed": {
+              "from": "Documentation",
+              "to": "YouTube"
+            }
+          },
+          {
+            "id": "page-down-scrolls",
+            "pass": true,
+            "observed": {
+              "before": 0,
+              "after": 778
+            }
+          },
+          {
+            "id": "escape-closes",
+            "pass": true
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Help",
+              "inPart": false,
+              "isTrigger": true
+            }
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "a \"Read our blog\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Found an issue? Submit\"",
+                "visible": true
+              },
+              {
+                "name": "a \"YouTube\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Documentation\"",
+                "visible": true
+              }
+            ]
+          }
+        ]
+      },
+      "visual": {
+        "score": 71,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 76,
+            "structure": 0.84,
+            "colour": 0.996,
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 76,
+            "structure": 0.842,
+            "colour": 0.994,
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 42,
+            "structure": 0.568,
+            "colour": 0.987,
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 76,
+            "structure": 0.84,
+            "colour": 0.996,
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 76,
+            "structure": 0.842,
+            "colour": 0.994,
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 76,
+            "structure": 0.84,
+            "colour": 0.996,
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 76,
+            "structure": 0.842,
+            "colour": 0.994,
+            "render": "kit-hover-dark.webp"
+          }
+        ]
+      }
+    },
+    {
+      "against": "original",
+      "url": "recorded in tools/sites/content/excalidraw/site.json",
+      "checkedAt": "2026-12-06T20:59:17.981Z",
+      "behaviour": {
+        "passed": 8,
+        "total": 10,
+        "checks": [
+          {
+            "id": "open-with-shortcut",
+            "pass": true
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true
+          },
+          {
+            "id": "open-focuses-first",
+            "pass": false,
+            "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen"
+          },
+          {
+            "id": "dialog-named",
+            "pass": false,
+            "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"beLB_QKZkxAbL4spY9ECX-dialog-title\", so the dialog has no name"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true
+          },
+          {
+            "id": "shift-tab-wraps",
+            "pass": true
+          },
+          {
+            "id": "page-down-scrolls",
+            "pass": true
+          },
+          {
+            "id": "escape-closes",
+            "pass": true
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true
+          },
+          {
+            "id": "focus-visible",
+            "pass": true
+          }
+        ]
+      }
+    }
+  ]
+}

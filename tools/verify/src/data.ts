@@ -12,7 +12,9 @@ import { fileURLToPath } from "node:url";
 import { type RecordedCheck, type SuiteCheck, suiteFor } from "./checks.ts";
 
 export const VERIFY_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const CONTENT_DIR = path.resolve(VERIFY_DIR, "..", "sites", "content");
+/** Sites content; `KESAI_CONTENT_DIR` points at another checkout (e.g. an integration branch). */
+export const CONTENT_DIR =
+  process.env.KESAI_CONTENT_DIR ?? path.resolve(VERIFY_DIR, "..", "sites", "content");
 export const RESULTS_DIR = path.join(VERIFY_DIR, "results");
 
 export type Variant = "light" | "dark" | "phone";

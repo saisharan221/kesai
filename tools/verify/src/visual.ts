@@ -11,6 +11,10 @@
  *   detail it holds, so the empty background two panels share can't carry the score.
  * - colour: 1 minus the mean colour distance over 8×8 px blocks, which catches a theme mismatch.
  *
+ * Before scoring, the render is aligned on the original: the shift within ±MAX_SHIFT px (≈5% of
+ * the width) that lines their structure up best. Placement a few pixels off is not a different
+ * look; a different layout finds no shift that fits.
+ *
  * score = 100 × structure^STRUCTURE_POWER × colour^COLOUR_POWER, clamped to 0–100.
  *
  * `visual.test.ts` holds the calibration: identical images score 100; the same image re-encoded
@@ -197,10 +201,60 @@ export interface VisualScore {
   colour: number;
 }
 
+/** Largest shift tried when aligning, in px at NORMAL_WIDTH (≈5% of the width). */
+export const MAX_SHIFT = 6;
+
+/** `r` moved by (dx, dy), the uncovered edge filled with its own edge tone. */
+export function shift(r: Raster, dx: number, dy: number): Raster {
+  if (!dx && !dy) return r;
+  const out = new Uint8Array(r.data.length);
+  const [cr, cg, cb] = edgeTone(r);
+  for (let y = 0; y < r.height; y++) {
+    for (let x = 0; x < r.width; x++) {
+      const sx = x - dx;
+      const sy = y - dy;
+      const o = (y * r.width + x) * 3;
+      if (sx < 0 || sy < 0 || sx >= r.width || sy >= r.height) {
+        out[o] = cr;
+        out[o + 1] = cg;
+        out[o + 2] = cb;
+      } else {
+        const i = (sy * r.width + sx) * 3;
+        out[o] = r.data[i] ?? 0;
+        out[o + 1] = r.data[i + 1] ?? 0;
+        out[o + 2] = r.data[i + 2] ?? 0;
+      }
+    }
+  }
+  return { data: out, width: r.width, height: r.height };
+}
+
+/**
+ * Align `b` on `a`: the shift within ±MAX_SHIFT that maximises structure. A rebuild placed a few
+ * pixels lower than the original is the same picture; a different layout finds no shift that
+ * lines its rows up, so it stays low. Coarse pass on even shifts, then refined around the best.
+ */
+export function align(a: Raster, b: Raster): { dx: number; dy: number; structure: number } {
+  let best = { dx: 0, dy: 0, structure: structure(a, b) };
+  const tryAt = (dx: number, dy: number) => {
+    if (Math.abs(dx) > MAX_SHIFT || Math.abs(dy) > MAX_SHIFT) return;
+    const v = structure(a, shift(b, dx, dy));
+    if (v > best.structure) best = { dx, dy, structure: v };
+  };
+  for (let dy = -MAX_SHIFT; dy <= MAX_SHIFT; dy += 2) {
+    for (let dx = -MAX_SHIFT; dx <= MAX_SHIFT; dx += 2) tryAt(dx, dy);
+  }
+  const { dx: cx, dy: cy } = best;
+  for (let dy = cy - 1; dy <= cy + 1; dy++) {
+    for (let dx = cx - 1; dx <= cx + 1; dx++) tryAt(dx, dy);
+  }
+  return best;
+}
+
 export async function compare(a: Raster, b: Raster): Promise<VisualScore> {
   const [na, nb] = await normalise(a, b);
-  const s = structure(na, nb);
-  const c = colour(na, nb);
+  const { dx, dy, structure: s } = align(na, nb);
+  const c = colour(na, shift(nb, dx, dy));
   const raw = Math.max(0, s) ** STRUCTURE_POWER * Math.max(0, c) ** COLOUR_POWER;
   return {
     score: Math.round(Math.min(100, Math.max(0, raw * 100))),

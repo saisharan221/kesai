@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { type Browser, type BrowserContextOptions, chromium } from "playwright";
+import { type Browser, type BrowserContextOptions, chromium, type Page } from "playwright";
 import sharp from "sharp";
 import type { OriginalState, PartData } from "./data.ts";
 import { applyTheme, driveState } from "./states.ts";
@@ -72,8 +72,13 @@ async function visual(browser: Browser, part: PartData, o: RunOptions) {
   }
   for (const st of part.states) {
     const phone = st.variant === "phone";
+    const viewport = phone ? PHONE : part.viewport;
+    // Render at the original's pixel density (desktop 1.5×, phone 2×), so the kit's render and
+    // the original crop are the same size for the same CSS box.
+    const shotWidth = (await sharp(st.file).metadata()).width ?? viewport.width;
     const ctx = await browser.newContext({
-      viewport: phone ? PHONE : part.viewport,
+      viewport,
+      deviceScaleFactor: Math.round((shotWidth / viewport.width) * 100) / 100,
       isMobile: phone,
       hasTouch: phone,
       colorScheme: st.variant === "dark" ? "dark" : "light",
@@ -91,7 +96,7 @@ async function visual(browser: Browser, part: PartData, o: RunOptions) {
         continue;
       }
       const root = phone ? (o.adapter.phonePart ?? o.adapter.part) : o.adapter.part;
-      const shot = await page.locator(root).first().screenshot({ animations: "disabled" });
+      const shot = await renderPart(page, root, st);
       let render: string | undefined;
       if (o.rendersDir) {
         render = `${o.against}-${st.state}-${st.variant}.webp`;
@@ -110,6 +115,29 @@ async function visual(browser: Browser, part: PartData, o: RunOptions) {
     ? Math.round(perState.reduce((s, p) => s + p.score, 0) / perState.length)
     : 0;
   return { score, perState };
+}
+
+/**
+ * The part's render. Normally its element; but a part whose root is a full-screen overlay (a
+ * modal's backdrop) would compare the whole viewport with a crop of the dialog, so then the page
+ * is cut to the original's measured box instead, the same crop the original got.
+ */
+async function renderPart(page: Page, root: string, st: OriginalState): Promise<Buffer> {
+  const el = page.locator(root).first();
+  const bb = await el.boundingBox();
+  const vp = page.viewportSize();
+  if (bb && vp && bb.width * bb.height >= 0.9 * vp.width * vp.height) {
+    return page.screenshot({
+      animations: "disabled",
+      clip: {
+        x: st.box.x * vp.width,
+        y: st.box.y * vp.height,
+        width: st.box.w * vp.width,
+        height: st.box.h * vp.height,
+      },
+    });
+  }
+  return el.screenshot({ animations: "disabled" });
 }
 
 export async function run(part: PartData, o: RunOptions): Promise<Run> {

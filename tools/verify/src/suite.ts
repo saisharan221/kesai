@@ -32,6 +32,8 @@ export interface Adapter {
   /** On a phone, when it differs: what to tap to open the part, and the part's root. */
   phoneTrigger?: string;
   phonePart?: string;
+  /** The part stays mounted (and visible to Playwright) while closed; judge open by its contents. */
+  mountedWhenClosed?: boolean;
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -72,18 +74,38 @@ export interface Opened {
   hasInput: boolean;
 }
 
-/** Focus the trigger and open the part with the keyboard. */
-export async function openPart(page: Page, a: Adapter): Promise<Opened> {
-  if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
-  const trigger = page.locator(a.trigger).first();
-  await trigger.waitFor({ state: "visible", timeout: 30_000 });
-  // Open = its search field or its rows are showing (some products keep a closed panel mounted).
-  if ((await visible(page, a.input)) || (await visible(page, `${a.part} ${a.item}`))) {
-    throw new Error("The part is already open on load; give a URL where it starts closed");
+/** Is the part showing right now, before anything was opened? */
+async function showing(page: Page, a: Adapter): Promise<boolean> {
+  if (await visible(page, a.input)) return true;
+  if (a.mountedWhenClosed) return visible(page, `${a.part} ${a.item}`);
+  return visible(page, a.part);
+}
+
+/**
+ * A page may load with the part already open (a demo that shows it straight away). Close it the
+ * way a user would, Escape first, then the trigger's toggle, so every check starts from closed.
+ */
+export async function ensureClosed(page: Page, a: Adapter): Promise<void> {
+  if (!(await showing(page, a))) return;
+  await page.keyboard.press("Escape");
+  await wait(page, 600);
+  if (!(await showing(page, a))) return;
+  await page.locator(a.trigger).first().click();
+  await wait(page, 600);
+  if (await showing(page, a)) {
+    throw new Error(
+      "The part is open on load and neither Escape nor its trigger closed it; give a URL where it starts closed",
+    );
   }
-  await trigger.focus();
-  const key = a.openKey || (await trigger.getAttribute("data-kesai-open-key")) || "Enter";
-  await page.keyboard.press(key);
+}
+
+/** The keys that open the part: the adapter's, the trigger's data-kesai-open-key, or Enter. */
+async function openKeyOf(page: Page, a: Adapter): Promise<string> {
+  const attr = await page.locator(a.trigger).first().getAttribute("data-kesai-open-key");
+  return a.openKey || attr || "Enter";
+}
+
+async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
   await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
   const hasInput = await page
     .locator(a.input)
@@ -94,6 +116,54 @@ export async function openPart(page: Page, a: Adapter): Promise<Opened> {
   await wait(page, 500);
   return { key, hasInput };
 }
+
+/** Make sure the page is ready and the part closed, with the trigger on screen. */
+async function prepare(page: Page, a: Adapter) {
+  if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  const trigger = page.locator(a.trigger).first();
+  await trigger.waitFor({ state: "visible", timeout: 30_000 });
+  await ensureClosed(page, a);
+  return trigger;
+}
+
+/** Focus the trigger and open the part with the keyboard. */
+export async function openPart(page: Page, a: Adapter): Promise<Opened> {
+  const trigger = await prepare(page, a);
+  await trigger.focus();
+  const key = await openKeyOf(page, a);
+  await page.keyboard.press(key);
+  return afterOpen(page, a, key);
+}
+
+/** Tabbable controls inside the part, in DOM order (ids written to data-kesai-verify-id). */
+const tabbables = (page: Page, a: Adapter) =>
+  page.evaluate((part) => {
+    const root = document.querySelector(part);
+    if (!root) return [] as { id: string; name: string }[];
+    const els = [
+      ...root.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter(
+      (el) =>
+        el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled && el.getClientRects().length > 0,
+    );
+    // Controls, not containers: a wrapper made focusable (a scroll area, a focus sink) that
+    // holds other controls is not "the first control".
+    const controls = els.filter((el) => !els.some((other) => other !== el && el.contains(other)));
+    return controls.map((el) => {
+      if (!el.dataset.kesaiVerifyId) el.dataset.kesaiVerifyId = Math.random().toString(36).slice(2);
+      const name = (el.getAttribute("aria-label") ?? el.textContent ?? "")
+        .trim()
+        .replace(/\s+/g, " ");
+      return { id: el.dataset.kesaiVerifyId, name: name.slice(0, 60) };
+    });
+  }, a.part);
+
+const focusedId = (page: Page) =>
+  page.evaluate(
+    () => (document.activeElement as HTMLElement | null)?.dataset.kesaiVerifyId ?? null,
+  );
 
 /** Open: the search field is showing, or (no search field) the part is. */
 const isOpen = (page: Page, a: Adapter, o: Opened) => visible(page, o.hasInput ? a.input : a.part);
@@ -333,6 +403,144 @@ export const CHECKS: Record<string, Check> = {
           pass,
           note: `Tab left the part after ${reached} of ${tabbable} focusable controls`,
           observed,
+        };
+  },
+
+  async "open-with-shortcut"(page, a) {
+    await prepare(page, a);
+    const key = await openKeyOf(page, a);
+    if (key === "Enter") {
+      return { pass: false, note: "The part declares no keyboard shortcut (data-kesai-open-key)" };
+    }
+    // From the page, not the trigger: a shortcut works wherever focus is.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press(key);
+    const opened = await page
+      .locator(a.part)
+      .first()
+      .waitFor({ state: "visible", timeout: 5_000 })
+      .then(() => true)
+      .catch(() => false);
+    return opened
+      ? { pass: true, observed: { key } }
+      : {
+          pass: false,
+          note: `${key} with focus on the page did not open the part`,
+          observed: { key },
+        };
+  },
+
+  async "open-focuses-first"(page, a) {
+    await openPart(page, a);
+    const stops = await tabbables(page, a);
+    const now = await focusedId(page);
+    const f = await describeFocus(page, a);
+    const first = stops[0];
+    const pass = !!first && now === first.id;
+    return pass
+      ? { pass, observed: { first: first?.name } }
+      : {
+          pass,
+          note: first
+            ? `Focus landed on ${f.tag} "${f.name}", not the first control "${first.name}"`
+            : "The part has no focusable control",
+          observed: { first: first?.name, focused: f },
+        };
+  },
+
+  async "dialog-named"(page, a) {
+    await openPart(page, a);
+    const o = await page.evaluate((part) => {
+      const el = document.querySelector(part);
+      const dlg =
+        el?.closest('[role="dialog"], [role="alertdialog"], dialog') ??
+        el?.querySelector('[role="dialog"], [role="alertdialog"], dialog') ??
+        null;
+      if (!dlg) return { role: null, name: "", labelledby: null };
+      const labelledby = dlg.getAttribute("aria-labelledby");
+      const fromIds = (labelledby ?? "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((id) => document.getElementById(id)?.textContent?.trim() ?? "")
+        .join(" ")
+        .trim();
+      const name =
+        fromIds || dlg.getAttribute("aria-label")?.trim() || dlg.getAttribute("title") || "";
+      return { role: dlg.getAttribute("role") ?? dlg.tagName.toLowerCase(), name, labelledby };
+    }, a.part);
+    if (!o.role)
+      return {
+        pass: false,
+        note: "No element with role dialog in or around the part",
+        observed: o,
+      };
+    return o.name
+      ? { pass: true, observed: o }
+      : {
+          pass: false,
+          note: o.labelledby
+            ? `aria-labelledby="${o.labelledby}" points at no element with text, so the dialog has no name`
+            : "The dialog has no aria-labelledby, aria-label or title, so it has no name",
+          observed: o,
+        };
+  },
+
+  async "shift-tab-wraps"(page, a) {
+    await openPart(page, a);
+    const stops = await tabbables(page, a);
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    if (!first || !last || stops.length < 2) {
+      return { pass: false, note: "The part has fewer than two focusable controls" };
+    }
+    await page.locator(`[data-kesai-verify-id="${first.id}"]`).focus();
+    await page.keyboard.press("Shift+Tab");
+    await wait(page, 150);
+    const now = await focusedId(page);
+    const f = await describeFocus(page, a);
+    return now === last.id
+      ? { pass: true, observed: { from: first.name, to: last.name } }
+      : {
+          pass: false,
+          note: `Shift+Tab from "${first.name}" went to ${f.tag} "${f.name}", not the last control "${last.name}"`,
+          observed: { focused: f },
+        };
+  },
+
+  async "page-down-scrolls"(page, a) {
+    await openPart(page, a);
+    const o = await page.evaluate((part) => {
+      const root = document.querySelector(part);
+      if (!root) return null;
+      const all = [root, ...root.querySelectorAll<HTMLElement>("*")] as HTMLElement[];
+      const scroller = all.find((el) => {
+        const cs = getComputedStyle(el);
+        return /(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 4;
+      });
+      if (!scroller) return { scrollable: false, id: null };
+      if (!scroller.dataset.kesaiVerifyId) scroller.dataset.kesaiVerifyId = "scroller";
+      return { scrollable: true, id: scroller.dataset.kesaiVerifyId };
+    }, a.part);
+    if (!o?.scrollable) {
+      return {
+        pass: false,
+        note: "Nothing in the part scrolls at this size, so Page Down has nothing to do",
+      };
+    }
+    // From a link or button inside the part, as the original was tried.
+    const link = page.locator(`${a.part} a[href], ${a.part} button`).first();
+    if (await link.count()) await link.focus();
+    const scroller = page.locator(`[data-kesai-verify-id="${o.id}"]`);
+    const before = await scroller.evaluate((el) => el.scrollTop);
+    await page.keyboard.press("PageDown");
+    await wait(page, 400);
+    const after = await scroller.evaluate((el) => el.scrollTop);
+    return after > before
+      ? { pass: true, observed: { before, after } }
+      : {
+          pass: false,
+          note: "Page Down did not scroll the part's content",
+          observed: { before, after },
         };
   },
 

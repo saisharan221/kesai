@@ -27,17 +27,23 @@ describe("check ids", () => {
     expect(part.checks.filter((c) => c.original.pass).length).toBe(7);
   });
 
-  test("dialog sentences map to the dialog checks", () => {
-    expect(
-      checkId({
-        check: "Enter on the Help button opens it and moves focus into the dialog",
-        pass: true,
-      }),
-    ).toBe("open-moves-focus");
-    expect(checkId({ check: "Focus is trapped while the dialog is open", pass: true })).toBe(
-      "focus-trapped",
-    );
-    expect(checkId({ check: "Escape closes the dialog", pass: true })).toBe("escape-closes");
+  test("Excalidraw's help-dialog sentences map to A's recorded ids", () => {
+    const ids = [
+      ['"?" on the canvas opens the dialog', "open-with-shortcut"],
+      ["Opening moves focus into the dialog", "open-moves-focus"],
+      ["Opening moves focus to the dialog's first control", "open-focuses-first"],
+      ['The dialog has an accessible name ("Help")', "dialog-named"],
+      ["Tab and Shift+Tab keep focus inside the dialog, wrapping at each end", "focus-trapped"],
+      ["Shift+Tab from the first control wraps to the last", "shift-tab-wraps"],
+      ["Page Down scrolls the shortcut list while a link has focus", "page-down-scrolls"],
+      ["Escape closes the dialog", "escape-closes"],
+      ["Escape returns focus to the Help button that opened it", "escape-restores-focus"],
+      ["Every control shows a visible focus indicator", "focus-visible"],
+    ] as const;
+    for (const [check, id] of ids) {
+      expect(checkId({ check, pass: true })).toBe(id);
+      expect(id in CHECKS).toBe(true);
+    }
   });
 
   test("a stored id wins; an unknown sentence keeps a slug and is marked not automated", () => {
