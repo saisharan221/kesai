@@ -299,7 +299,7 @@ function CompareType() {
               </h2>
               <p className="max-w-2xl text-fg-muted">
                 {dbConfigured
-                  ? `If you maintain a library with a ${label.toLowerCase()}, submit it and its previews will appear here once they're built.`
+                  ? "If you maintain a library that has one, submit it: it appears here after its first build."
                   : "This deployment has no database configured, so there's nothing to compare yet."}
               </p>
               <div className="flex flex-wrap gap-3">
