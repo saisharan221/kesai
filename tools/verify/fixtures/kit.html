@@ -13,8 +13,8 @@
   .dark { --bg: #171717; --panel: #1b1b1b; --text: #ebebeb; --muted: #999; --hl: rgba(255,255,255,.06); }
   body { margin: 0; font: 13px/1.2 system-ui, sans-serif; background: var(--bg); color: var(--text); }
   main { padding: 16px; }
-  aside { position: fixed; top: 0; right: 0; width: 400px; height: 100vh; background: var(--panel); border-left: 1px solid rgba(127,127,127,.2); display: flex; flex-direction: column; }
-  aside[hidden] { display: none; }
+  .panel { position: fixed; top: 0; right: 0; width: 400px; height: 100vh; background: var(--panel); border-left: 1px solid rgba(127,127,127,.2); display: flex; flex-direction: column; }
+  .panel[hidden] { display: none; }
   .bar { height: 48px; display: flex; align-items: center; padding: 0 8px; gap: 8px; }
   input { flex: 1; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
   #list { margin: 0; padding: 0 8px; overflow: auto; }
@@ -29,18 +29,20 @@
   <button data-kesai-trigger data-kesai-open-key="ControlOrMeta+k" type="button">Open menu</button>
   <p id="log">Nothing run yet</p>
 </main>
-<aside data-kesai-part="command-menu" role="dialog" aria-label="Command menu" hidden>
+<div data-kesai-part="command-menu" role="dialog" aria-label="Command menu" class="panel" hidden>
   <div class="bar">
     <input data-kesai-input role="combobox" aria-expanded="true" aria-controls="list" aria-label="Search" placeholder="Search">
     <button type="button" id="close" aria-label="Close">×</button>
   </div>
   <div id="list" role="listbox" aria-label="Commands"></div>
-</aside>
+</div>
 <script>
   const broken = new URLSearchParams(location.search).has("broken");
   const ROWS = ["Create Company", "Export View", "See deleted Companies", "Import Companies", "Hide Deleted", "Go to People", "Go to Opportunities", "Go to Tasks", "Go to Notes", "Go to Settings"];
   const MORE = ["Go to Workflows", "Go to Dashboards", "Go to Calendar", "Go to Inbox"];
   const part = document.querySelector("[data-kesai-part]");
+  // Broken: plain rows, like Twenty's buttons, so no listbox to fill with options.
+  if (broken) document.getElementById("list").removeAttribute("role");
   const input = part.querySelector("[data-kesai-input]");
   const list = part.querySelector("#list");
   const trigger = document.querySelector("[data-kesai-trigger]");
@@ -50,11 +52,12 @@
     const q = input.value.toLowerCase();
     const names = [...ROWS, ...(expanded ? MORE : [])].filter((n) => n.toLowerCase().includes(q));
     list.innerHTML = "";
+    part.querySelector(".head")?.remove();
     const head = document.createElement("div");
     head.className = "head";
     head.innerHTML = `<span>Actions</span><button type="button" data-kesai-expand aria-expanded="${expanded}" aria-label="Show all">${expanded ? "−" : "+"}</button>`;
     head.querySelector("button").onclick = () => { expanded = !expanded; render(); };
-    list.appendChild(head);
+    list.before(head);
     rows = names.map((n, i) => {
       const li = document.createElement("div");
       li.textContent = n;

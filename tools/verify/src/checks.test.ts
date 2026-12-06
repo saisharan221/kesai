@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { checkId, suiteFor } from "./checks.ts";
 import { loadPart } from "./data.ts";
-import { CHECKS } from "./suite.ts";
+import { axeChecks, CHECKS } from "./suite.ts";
 
 describe("check ids", () => {
   test("Twenty's recorded sentences map to the suite's ids without their stored id", () => {
@@ -52,5 +52,37 @@ describe("check ids", () => {
     );
     const [c] = suiteFor([{ check: "Space toggles the checkbox", pass: true }]);
     expect(c).toMatchObject({ id: "space-toggles-the-checkbox", automated: false });
+  });
+});
+
+describe("axe checks", () => {
+  const dialogName = { id: "aria-dialog-name", impact: "serious", help: "Dialogs need a name" };
+  const v = (id: string) => ({ id, impact: "serious", help: `help for ${id}`, nodes: 1 });
+
+  test("a rule the original violated passes when no rendered state violates it", () => {
+    const out = axeChecks(
+      [
+        { state: "default.light", violations: [] },
+        { state: "default.dark", violations: [] },
+      ],
+      [dialogName],
+    );
+    expect(out).toMatchObject([{ id: "aria-dialog-name", pass: true }]);
+  });
+
+  test("still violated fails with where; a rule the kit adds fails as new", () => {
+    const out = axeChecks(
+      [
+        { state: "default.light", violations: [v("aria-dialog-name"), v("color-contrast")] },
+        { state: "hover.dark", violations: [v("color-contrast")] },
+      ],
+      [dialogName],
+    );
+    expect(out.map((c) => [c.id, c.pass])).toEqual([
+      ["aria-dialog-name", false],
+      ["color-contrast", false],
+    ]);
+    expect(out[0]?.note).toContain("Still violated");
+    expect(out[1]?.note).toMatch(/^New: .*in default\.light, hover\.dark$/);
   });
 });

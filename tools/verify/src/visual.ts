@@ -43,16 +43,19 @@ export interface Raster {
   height: number;
 }
 
-export async function rasterOf(input: Buffer | string, box?: Box): Promise<Raster> {
+/** `input`, cut to `box` (relative) plus `margin` image px around it when given. */
+export async function rasterOf(input: Buffer | string, box?: Box, margin = 0): Promise<Raster> {
   let img = sharp(input).removeAlpha();
   if (box) {
     const meta = await sharp(input).metadata();
     const W = meta.width ?? 1;
     const H = meta.height ?? 1;
-    const left = Math.max(0, Math.round(box.x * W));
-    const top = Math.max(0, Math.round(box.y * H));
-    const width = Math.min(W - left, Math.max(1, Math.round(box.w * W)));
-    const height = Math.min(H - top, Math.max(1, Math.round(box.h * H)));
+    const left = Math.max(0, Math.round(box.x * W) - margin);
+    const top = Math.max(0, Math.round(box.y * H) - margin);
+    const right = Math.min(W, Math.round((box.x + box.w) * W) + margin);
+    const bottom = Math.min(H, Math.round((box.y + box.h) * H) + margin);
+    const width = Math.max(1, right - left);
+    const height = Math.max(1, bottom - top);
     img = sharp(input).removeAlpha().extract({ left, top, width, height });
   }
   const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
