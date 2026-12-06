@@ -10,7 +10,7 @@ export function EarlierToggle({ shown, count }: { shown: boolean; count: number 
       search={(prev: Record<string, unknown>) => ({ ...prev, earlier: shown ? undefined : true })}
       resetScroll={false}
       replace
-      className="inline-flex min-h-6 items-center gap-1.5 text-ui text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-fg"
+      className="inline-flex min-h-6 items-center gap-2 text-ui text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-fg"
     >
       {shown ? "Hide earlier captures" : `Show earlier captures (${count})`}
     </Link>

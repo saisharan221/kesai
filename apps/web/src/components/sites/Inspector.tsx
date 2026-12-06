@@ -42,7 +42,7 @@ const EVIDENCE_TIP: Record<BuiltWithClaim["tag"], string> = {
 export function Claim({ claim }: { claim: BuiltWithClaim }) {
   const name = <span className="font-medium text-fg">{claim.name}</span>;
   return (
-    <span className="inline-flex min-w-0 items-baseline gap-1.5" title={EVIDENCE_TIP[claim.tag]}>
+    <span className="inline-flex min-w-0 items-baseline gap-2" title={EVIDENCE_TIP[claim.tag]}>
       {claim.url ? (
         <a
           href={claim.url}

@@ -260,7 +260,7 @@ function CompareType() {
         </h1>
         {libCount > 0 && (
           <dl className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-meta">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <span className="flex -space-x-2" aria-hidden="true">
                 {marks.map((e) => (
                   <img
@@ -333,7 +333,7 @@ function CompareType() {
             <h2 id="about" className="text-xl font-semibold tracking-[-0.025em]">
               About this comparison
             </h2>
-            <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-fg-muted">
+            <div className="max-w-2xl space-y-3 text-caption leading-relaxed text-fg-muted">
               <p>
                 {entries.length} {label.toLowerCase()} entries from {libCount} libraries, each
                 rendered from its own source in its own default styling.
@@ -356,7 +356,7 @@ function CompareType() {
           <h2 id="more" className="text-xl font-semibold tracking-[-0.025em]">
             More {group.label.toLowerCase()}
           </h2>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {siblings.map((s) => (
               <Link
                 key={s.type}

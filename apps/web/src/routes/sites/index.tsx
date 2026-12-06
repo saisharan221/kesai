@@ -169,7 +169,7 @@ function EarlierCapture({ site: s }: { site: SiteSummary }) {
       <span className="min-w-0 px-1">
         <span className="flex min-w-0 items-center gap-2">
           <SiteLogo name={s.name} logo={s.logo} size={16} />
-          <span className="truncate text-sm font-medium text-fg">{s.name}</span>
+          <span className="truncate text-caption font-medium text-fg">{s.name}</span>
         </span>
         <span className="block truncate text-meta text-fg-muted">
           {s.partCount} {s.partCount === 1 ? "part" : "parts"},{" "}
@@ -239,7 +239,7 @@ function SitesIndex() {
                 <Link
                   to="/sites"
                   search={{}}
-                  className="inline-flex items-center gap-1.5 text-meta font-medium text-fg-muted hover:text-fg"
+                  className="inline-flex items-center gap-2 text-meta font-medium text-fg-muted hover:text-fg"
                 >
                   All products
                   <Icon name="arrowRight" size={13} />
@@ -288,7 +288,7 @@ function SitesIndex() {
                   <h2 id="earlier" className="text-xl font-semibold tracking-[-0.025em]">
                     Earlier captures
                   </h2>
-                  <p className="mt-2 max-w-2xl text-sm text-fg-muted">
+                  <p className="mt-2 max-w-2xl text-caption text-fg-muted">
                     Public-page captures from before teardowns: no source links, states or graded
                     matches yet.
                   </p>

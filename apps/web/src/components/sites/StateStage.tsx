@@ -206,7 +206,10 @@ export function StateStage({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-3 max-w-prose truncate text-sm text-fg-muted" title={caption}>
+        <figcaption
+          className="mt-3 max-w-prose truncate text-caption text-fg-muted"
+          title={caption}
+        >
           {caption}
         </figcaption>
       )}
