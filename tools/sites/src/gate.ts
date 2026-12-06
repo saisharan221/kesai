@@ -141,7 +141,7 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
   if (ctx.screen.specs) {
     for (const problem of specsSanity(ctx.screen.specs, ctx.theme)) fail("specs", problem);
   }
-  const unnamed = unnamedScreenReaderSteps(part.deep);
+  const unnamed = unnamedScreenReaderSteps(part.a11y);
   if (unnamed.length) {
     fail("deep", `screen-reader step ${unnamed.join(", ")} does not name its key`);
   }

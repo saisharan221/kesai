@@ -2,8 +2,8 @@
 // keyboard check ids.
 import { describe, expect, it } from "bun:test";
 import {
-  deepFromEvidence,
   designMdPathSchema,
+  evidenceOf,
   isLegacyPart,
   keyboardCheckSchema,
   partKitSchema,
@@ -232,26 +232,51 @@ describe("deep capture", () => {
     },
   };
 
-  it("reads A's evidence file into the part's deep, keeping only deep fields", () => {
-    const deep = deepFromEvidence(evidence);
+  it("reads A's evidence file: deep keeps measured and recordings, screen reader apart", () => {
+    const { deep, screenReader } = evidenceOf(evidence);
     expect(deep?.capturedAt).toBe("2026-12-06T21:07:20.893Z");
     expect(deep?.measured?.values[0]?.token).toBe("--font-size-md");
     expect(deep?.recordings[0]?.frames).toHaveLength(1);
-    expect(deep?.screenReader?.steps[1]?.spoken).toEqual([]);
-    expect(deep && "states" in deep).toBe(false);
-    expect(deepFromEvidence({ capturedAt: "2026-12-06T18:52:29.964Z", states: [] })).toBeNull();
+    expect(deep && ("states" in deep || "screenReader" in deep)).toBe(false);
+    expect(screenReader?.steps[1]?.spoken).toEqual([]);
+    expect(evidenceOf({ capturedAt: "2026-12-06T18:52:29.964Z", states: [] })).toEqual({
+      deep: null,
+      screenReader: null,
+    });
+  });
+
+  it("keeps a value's state, a motion's delay and long layered shadows", () => {
+    const shadow = Array.from({ length: 6 }, (_, i) => `rgba(0, 0, 0, 0.0${i}) 0px ${i}px 8px 0px`)
+      .join(", ")
+      .padEnd(284, " ");
+    const { deep } = evidenceOf({
+      ...evidence,
+      measured: {
+        ...evidence.measured,
+        values: [{ element: "dialog", property: "shadow", value: shadow.trim(), state: "open" }],
+        motion: [{ ...evidence.measured.motion[0], delayMs: 50 }],
+      },
+    });
+    expect(deep?.measured?.values[0]?.state).toBe("open");
+    expect(deep?.measured?.motion[0]?.delayMs).toBe(50);
   });
 
   it("rejects a malformed capture and finds unnamed screen-reader steps", () => {
     expect(() =>
-      deepFromEvidence({ ...evidence, recordings: [{ ...evidence.recordings[0], variant: "x" }] }),
+      evidenceOf({ ...evidence, recordings: [{ ...evidence.recordings[0], variant: "x" }] }),
     ).toThrow();
-    const deep = deepFromEvidence({
+    const { screenReader } = evidenceOf({
       ...evidence,
       screenReader: { ...evidence.screenReader, steps: [{ key: " ", spoken: ["button"] }] },
     });
-    expect(unnamedScreenReaderSteps(deep)).toEqual([1]);
-    expect(unnamedScreenReaderSteps(deepFromEvidence(evidence))).toEqual([]);
+    const a11y = { role: "dialog", keyboard: [], screenReader: screenReader ?? undefined };
+    expect(unnamedScreenReaderSteps(a11y)).toEqual([1]);
+    expect(
+      unnamedScreenReaderSteps({
+        ...a11y,
+        screenReader: evidenceOf(evidence).screenReader ?? undefined,
+      }),
+    ).toEqual([]);
   });
 });
 

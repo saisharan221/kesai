@@ -590,6 +590,12 @@ describe("teardowns build", () => {
     fs.writeFileSync(path.join(d, "twenty", "recordings", "sort.01.webp"), "webp bytes");
     const deep = (key: string) =>
       parsed((r) => {
+        (part0(r).a11y as Record<string, unknown>).screenReader = {
+          tool: "@guidepup/virtual-screen-reader@0.33.0",
+          flow: "open-escape",
+          steps: [{ key, spoken: ["combobox, Sort"] }],
+          checkedAt: "2026-12-06T10:00:00.000Z",
+        };
         part0(r).deep = {
           recordings: [
             {
@@ -600,12 +606,6 @@ describe("teardowns build", () => {
               variant: "light",
             },
           ],
-          screenReader: {
-            tool: "@guidepup/virtual-screen-reader@0.33.0",
-            flow: "open-escape",
-            steps: [{ key, spoken: ["combobox, Sort"] }],
-            checkedAt: "2026-12-06T10:00:00.000Z",
-          },
         };
       });
     const put: string[] = [];
@@ -617,7 +617,7 @@ describe("teardowns build", () => {
     );
     expect(put).toContain(rec?.file ?? "-");
     const plan = planPublish({ generatedAt: "", ...rows }, () => false);
-    expect(plan.rows.parts[0]?.deep?.screenReader?.steps[0]?.key).toBe("Enter");
+    expect(plan.rows.parts[0]?.a11y?.screenReader?.steps[0]?.key).toBe("Enter");
     expect(failuresOf(deep(""))).toEqual(["deep"]);
     fs.rmSync(path.join(d, "twenty", "recordings", "sort.webm"));
     await expect(buildSite(deep("Enter"), { put: () => {} }, d)).rejects.toThrow(/missing/);

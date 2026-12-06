@@ -848,6 +848,20 @@ export const axeRuleSchema = z
   .strict();
 export type AxeRule = z.output<typeof axeRuleSchema>;
 
+/** What a screen reader says after each key. `spoken: []` means it said nothing. */
+export const screenReaderSchema = z
+  .object({
+    /** The reader and its version (`@guidepup/virtual-screen-reader@0.33.0`). */
+    tool: z.string().trim().min(1).max(120),
+    flow: z.string().trim().min(1).max(60),
+    steps: z
+      .array(z.object({ key: z.string(), spoken: z.array(z.string()).max(20) }).strip())
+      .max(40),
+    checkedAt: z.string().datetime(),
+  })
+  .strip();
+export type ScreenReaderRun = z.infer<typeof screenReaderSchema>;
+
 export const partA11ySchema = z
   .object({
     /** The ARIA role the part exposes (computed), e.g. `combobox`, `grid`, `tablist`. */
@@ -871,6 +885,11 @@ export const partA11ySchema = z
         path: ["rules"],
       })
       .optional(),
+    /**
+     * A virtual screen reader run through a keyboard flow: what it said after each key. Folded in
+     * at build from A's evidence file (`content/<site>/evidence/<part>.json`).
+     */
+    screenReader: screenReaderSchema.optional(),
   })
   .strict();
 export type PartA11y = z.output<typeof partA11ySchema>;
@@ -1307,9 +1326,10 @@ export const partSummarySchema = z
   .refine((s) => !s.includes("\n"), "A summary is one line");
 
 // ---------------------------------------------------------------------------------------------
-// Deep capture (A): measured values with their source, keyboard recordings and a screen-reader
-// transcript. Captured into `content/<site>/evidence/<part>.json`; build-sites attaches it to the
-// part as `deep` and stores the recordings (webm + frames) under content-hashed keys.
+// Deep capture (A): measured values with their source and keyboard recordings (the screen-reader
+// transcript lives on `a11y.screenReader`). Captured into `content/<site>/evidence/<part>.json`;
+// build-sites attaches it to the part as `deep` and stores the recordings (webm + frames) under
+// content-hashed keys.
 // ---------------------------------------------------------------------------------------------
 
 const isoDateTime = z.string().datetime();
@@ -1329,6 +1349,8 @@ export const measuredValueSchema = z
     property: z.string().trim().min(1).max(80),
     /** Computed value as read; layered shadows and font stacks run long. */
     value: z.string().trim().min(1).max(1000),
+    /** The part state it was read in (`open`, `hover`), when not the default. */
+    state: z.string().trim().min(1).max(40).optional(),
     variant: z.enum(SCREEN_VARIANTS).optional(),
     source: sourceLineSchema.optional(),
     /** The design token it comes from (`--tw-list-item-color`). */
@@ -1344,6 +1366,7 @@ export const measuredMotionSchema = z
     property: z.string().trim().min(1).max(120),
     durationMs: z.number().min(0).max(10_000),
     easing: z.string().trim().min(1).max(120),
+    delayMs: z.number().min(0).max(10_000).optional(),
     trigger: z.string().trim().min(1).max(40),
     source: sourceLineSchema.optional(),
   })
@@ -1374,52 +1397,46 @@ export const recordingSchema = z
   .strip();
 export type Recording = z.infer<typeof recordingSchema>;
 
-/** What a screen reader says after each key. `spoken: []` means it said nothing. */
-export const screenReaderSchema = z
-  .object({
-    /** The reader and its version (`@guidepup/virtual-screen-reader@0.33.0`). */
-    tool: z.string().trim().min(1).max(120),
-    flow: z.string().trim().min(1).max(60),
-    steps: z
-      .array(z.object({ key: z.string(), spoken: z.array(z.string()).max(20) }).strip())
-      .max(40),
-    checkedAt: isoDateTime,
-  })
-  .strip();
-export type ScreenReaderRun = z.infer<typeof screenReaderSchema>;
-
 export const partDeepSchema = z
   .object({
     capturedAt: isoDateTime.optional(),
     measured: measuredSchema.optional(),
     recordings: z.array(recordingSchema).max(10).default([]),
-    screenReader: screenReaderSchema.optional(),
   })
   .strip();
 /** Deep capture on a part. In the database `file` and `frames` are storage keys. */
 export type PartDeep = z.infer<typeof partDeepSchema>;
 
+export interface PartEvidence {
+  /** Measured values and recordings; null when the file has none. */
+  deep: PartDeep | null;
+  /** Goes on the part's `a11y.screenReader`; null when the file has none. */
+  screenReader: ScreenReaderRun | null;
+}
+
 /**
- * A's evidence file (`content/<site>/evidence/<part>.json`) → the part's `deep`, or null when it
- * holds no deep capture. The file carries more (states, keyboard, axe) that has its own fields.
+ * A's evidence file (`content/<site>/evidence/<part>.json`) → what the contract keeps of it. The
+ * file carries more (states, keyboard, axe) that already has its own fields.
  */
-export function deepFromEvidence(raw: unknown): PartDeep | null {
-  if (typeof raw !== "object" || raw === null) return null;
+export function evidenceOf(raw: unknown): PartEvidence {
+  if (typeof raw !== "object" || raw === null) return { deep: null, screenReader: null };
   const e = raw as Record<string, unknown>;
-  if (!e.measured && !e.screenReader && !(Array.isArray(e.recordings) && e.recordings.length)) {
-    return null;
-  }
-  return partDeepSchema.parse({
-    capturedAt: e.deepCapturedAt ?? e.capturedAt,
-    measured: e.measured,
-    recordings: e.recordings ?? [],
-    screenReader: e.screenReader,
-  });
+  const hasDeep = Boolean(e.measured) || (Array.isArray(e.recordings) && e.recordings.length > 0);
+  return {
+    deep: hasDeep
+      ? partDeepSchema.parse({
+          capturedAt: e.deepCapturedAt ?? e.capturedAt,
+          measured: e.measured,
+          recordings: e.recordings ?? [],
+        })
+      : null,
+    screenReader: e.screenReader ? screenReaderSchema.parse(e.screenReader) : null,
+  };
 }
 
 /** Screen-reader steps that do not say which key was pressed (their transcript is unreadable). */
-export function unnamedScreenReaderSteps(deep: PartDeep | null | undefined): number[] {
-  return (deep?.screenReader?.steps ?? []).flatMap((s, i) => (s.key.trim() ? [] : [i + 1]));
+export function unnamedScreenReaderSteps(a11y: PartA11y | null | undefined): number[] {
+  return (a11y?.screenReader?.steps ?? []).flatMap((s, i) => (s.key.trim() ? [] : [i + 1]));
 }
 
 /**
