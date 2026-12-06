@@ -2,6 +2,7 @@
   "kind": "extracted",
   "licence": "MIT",
   "registryUrl": "http://localhost:3421/r/excalidraw/help-dialog.json",
+  "registryPath": "r/excalidraw/help-dialog.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/help-dialog.json",
   "files": [
     "components/excalidraw-help-dialog.tsx",
@@ -45,5 +46,6 @@
     "packages/excalidraw/css/variables.module.scss",
     "packages/excalidraw/css/styles.scss",
     "packages/excalidraw/locales/en.json"
-  ]
+  ],
+  "hash": "kh1:sha256:02c5df37f2a5c488fbb224812736abc84d9774066d9ee24405f94aa776ac6518"
 }
