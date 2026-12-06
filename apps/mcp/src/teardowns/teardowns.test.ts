@@ -383,7 +383,30 @@ describe("verify_build", () => {
     expect(r.visual.worseStates).toEqual([
       { state: "filled", variant: "light", yours: 0.7, published: 0.91 },
     ]);
-    expect(res.content[0]?.text).toContain("the kit ships this fix");
+    // A kit-fixed check failing doesn't mean the agent edited the kit: it may be wiring.
+    expect(res.content[0]?.text).toContain("The kit's code handles this");
+    expect(res.content[0]?.text).toContain("or the wiring is off");
+  });
+
+  test("many weak states collapse to one line; the rerun reuses the page that was checked", async () => {
+    const { call } = setup();
+    const states = ["default", "hover", "focus", "open", "filled"].map((state, i) => ({
+      state,
+      variant: "dark",
+      score: 0.1 * i,
+    }));
+    const result = JSON.stringify({
+      behaviour: VERIFICATION.behaviour,
+      visual: { score: 0.2, perState: states },
+      runs: [{ against: "kit", url: "http://localhost:4000/" }],
+    });
+    const res = await call("verify_build", { site: "twenty", part: "command-menu", result });
+    const text = res.content[0]?.text ?? "";
+    expect(res.structuredContent.visual.worseStates).toHaveLength(5);
+    expect(text).toContain("5 states look different, worst default (dark) 0.00, hover (dark) 0.10");
+    expect(text).toContain("and 1 more");
+    expect(text.match(/looks different|look different/g)).toHaveLength(1);
+    expect(text).toContain("--url http://localhost:4000/ --json");
   });
 
   test("a matching result passes; garbage is unreadable", async () => {

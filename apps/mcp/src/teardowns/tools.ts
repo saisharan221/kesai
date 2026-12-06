@@ -115,8 +115,8 @@ function kitLicenceMeaning(kit: PartKit, owner: SiteRecord): string {
   if (kit.kind === "rebuild") {
     const why = orig.canCopyIntoClosedSource
       ? `The original (${orig.original ?? "no licence"}) could be copied, but this part is rebuilt (e.g. to drop product-only dependencies).`
-      : `The original is ${orig.original ?? "unlicensed"}: ${orig.meaning} So the default is a rebuild: written from a behaviour spec by someone who never saw the source.`;
-    return `${why} The kit's own code is ${kit.licence}: ${kitVerdict.reason}`;
+      : `The original is ${orig.original ?? "unlicensed"}. ${orig.meaning} So the default is a rebuild: written from a behaviour spec by someone who never saw the source.`;
+    return `${why} The kit's own code: ${kitVerdict.reason}`;
   }
   return `Extracted from the original (${kit.licence}). ${kitVerdict.reason} Keep the credit header in every file.`;
 }
@@ -317,10 +317,10 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
                 (x) =>
                   `- ${x.library} ${x.title} (\`${x.id}\`)${x.grade ? ` · ${x.grade}` : ""}${x.diff?.missing.length ? `\n  Lacks: ${x.diff.missing.join("; ")}` : ""}${x.diff?.differs.length ? `\n  Differs: ${x.diff.differs.join("; ")}` : ""}`,
               )
-            : ["None resolved."]),
+            : ["None: no recorded match resolves to a component in this catalogue."]),
         "",
         "**Licence**",
-        `${route.original ?? "No licence stated"}: ${route.meaning} Default route: ${route.defaultRoute}.`,
+        `${route.meaning} Default route: ${route.defaultRoute}.`,
         "",
         `Next: get_build_kit({ site: "${data.site}", part: "${data.part}" }).`,
       ].join("\n");
@@ -364,7 +364,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         };
         const md = [
           `No kit published yet for ${detail.site.name}: ${part.label}.`,
-          `Original: ${route.original ?? "no licence"}. ${route.meaning}`,
+          route.meaning,
           route.canCopyIntoClosedSource
             ? "You may extract it yourself with the credit and licence notice kept."
             : "Do not copy its code. Rebuild from the dossier's states and keyboard checks.",
@@ -489,7 +489,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
               ...reading.fixes.map((f) => `- ${f}`),
               reading.verdict === "pass"
                 ? "Matches the published kit. Report the result."
-                : `Fix these, then rerun \`${command}\`.`,
+                : `Fix these, then rerun \`${reading.url && !args.url ? verifyCommand(detail.site.slug, part.slug, reading.url) : command}\`.`,
             ].join("\n");
       return ok(md, { command, published, ...reading }, provider.configured);
     }),
