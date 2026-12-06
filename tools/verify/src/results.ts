@@ -1,0 +1,90 @@
+/**
+ * The results file build-sites reads: `tools/verify/results/<site>/<part>.json`, validated against
+ * `verificationFileSchema` in @cc/core/sites before it is written. It holds the kit run (top level,
+ * the `verification` the part shows), the same checks on the original (`original`), and the raw
+ * runs with every observation and per-state detail (`runs`, which build ignores).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { verificationFileSchema } from "@cc/core/sites";
+import { type PartData, RESULTS_DIR } from "./data.ts";
+import type { Run } from "./run.ts";
+
+const note = (n: string | undefined) => (n ? { note: n.slice(0, 300) } : {});
+
+function behaviourOf(r: Run) {
+  const checks = r.behaviour.checks.map((c) => ({ id: c.id, pass: c.pass, ...note(c.note) }));
+  return { passed: checks.filter((c) => c.pass).length, total: checks.length, checks };
+}
+
+/** The original's results as the capture recorded them, when the instance can't be run. */
+export function recordedOriginal(part: PartData): Run {
+  const checks = part.checks.map((c) => ({
+    id: c.id,
+    pass: c.original.pass,
+    ...note(c.original.note),
+  }));
+  return {
+    against: "original",
+    url: `recorded in tools/sites/content/${part.site}/site.json`,
+    checkedAt: new Date().toISOString(),
+    behaviour: { passed: checks.filter((c) => c.pass).length, total: checks.length, checks },
+  };
+}
+
+/** The shape build-sites attaches to the part (`verification`), plus `runs`. */
+export function verificationFile(kit: Run, original?: Run) {
+  if (!kit.visual) throw new Error("A kit run needs its visual score");
+  return {
+    behaviour: behaviourOf(kit),
+    visual: {
+      score: kit.visual.score / 100,
+      perState: kit.visual.perState.map((s) => ({
+        state: s.state,
+        variant: s.variant,
+        score: s.score / 100,
+      })),
+    },
+    against: "kit" as const,
+    checkedAt: kit.checkedAt,
+    ...(original
+      ? {
+          original: {
+            behaviour: behaviourOf(original),
+            against: "original" as const,
+            checkedAt: original.checkedAt,
+          },
+        }
+      : {}),
+    runs: [kit, ...(original ? [original] : [])],
+  };
+}
+
+export const resultsPath = (part: PartData, dir = RESULTS_DIR) =>
+  path.join(dir, part.site, `${part.part}.json`);
+
+interface Stored {
+  runs?: Run[];
+}
+
+/** Merge a new kit or original run into the results file. Writes only once it validates. */
+export function writeResults(
+  part: PartData,
+  next: { kit?: Run; original?: Run },
+  dir = RESULTS_DIR,
+): string {
+  const file = resultsPath(part, dir);
+  const prev: Stored = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+  const kit = next.kit ?? prev.runs?.find((r) => r.against === "kit");
+  const original = next.original ?? prev.runs?.find((r) => r.against === "original");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (!kit) {
+    // No kit run yet: keep the original run until there is one to attach it to.
+    fs.writeFileSync(file, `${JSON.stringify({ runs: original ? [original] : [] }, null, 2)}\n`);
+    return file;
+  }
+  const out = verificationFile(kit, original);
+  verificationFileSchema.parse(out);
+  fs.writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
+  return file;
+}

@@ -1,0 +1,210 @@
+/**
+ * Visual score: how close a render is to the original state crop, 0–100.
+ *
+ * Both images are normalised first. Each is cropped to the measured box and scaled to the same
+ * width (128 px, keeping its aspect ratio) and blurred slightly (σ = 1 px). The shorter one is then padded to the taller one's
+ * height with its own edge colour. A kit that is shorter than the original is compared as if it
+ * sat on its own background, so the rows it lacks count against it.
+ *
+ * The score combines two measures:
+ * - structure: SSIM on luminance over 8×8 windows (stride 4). Each window is weighted by how much
+ *   detail it holds, so the empty background two panels share can't carry the score.
+ * - colour: 1 minus the mean colour distance over 8×8 px blocks, which catches a theme mismatch.
+ *
+ * score = 100 × structure^STRUCTURE_POWER × colour^COLOUR_POWER, clamped to 0–100.
+ *
+ * `visual.test.ts` holds the calibration: identical images score 100; the same image re-encoded
+ * or shifted by a pixel stays near the top; light vs dark of the same part and a plain list in
+ * place of the part score low.
+ */
+import sharp from "sharp";
+import type { Box } from "./data.ts";
+
+export const NORMAL_WIDTH = 128;
+/** Gaussian blur (px at NORMAL_WIDTH) before comparing: layout counts, sub-pixel glyph placement does not. */
+export const BLUR = 1;
+const WINDOW = 8;
+const STRIDE = 4;
+/** Detail floor (luma std-dev units): a flat window still counts, just very little. */
+const FLAT_WEIGHT = 1;
+const C1 = (0.01 * 255) ** 2;
+const C2 = (0.03 * 255) ** 2;
+export const STRUCTURE_POWER = 1.5;
+export const COLOUR_POWER = 2;
+
+export interface Raster {
+  /** RGB, 3 bytes per pixel. */
+  data: Uint8Array;
+  width: number;
+  height: number;
+}
+
+export async function rasterOf(input: Buffer | string, box?: Box): Promise<Raster> {
+  let img = sharp(input).removeAlpha();
+  if (box) {
+    const meta = await sharp(input).metadata();
+    const W = meta.width ?? 1;
+    const H = meta.height ?? 1;
+    const left = Math.max(0, Math.round(box.x * W));
+    const top = Math.max(0, Math.round(box.y * H));
+    const width = Math.min(W - left, Math.max(1, Math.round(box.w * W)));
+    const height = Math.min(H - top, Math.max(1, Math.round(box.h * H)));
+    img = sharp(input).removeAlpha().extract({ left, top, width, height });
+  }
+  const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
+  return { data: new Uint8Array(data), width: info.width, height: info.height };
+}
+
+async function scaleTo(r: Raster, width: number): Promise<Raster> {
+  const height = Math.max(WINDOW, Math.round((r.height * width) / r.width));
+  const { data, info } = await sharp(Buffer.from(r.data), {
+    raw: { width: r.width, height: r.height, channels: 3 },
+  })
+    .resize(width, height, { fit: "fill", kernel: "lanczos3" })
+    .blur(BLUR)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  return { data: new Uint8Array(data), width: info.width, height: info.height };
+}
+
+/** The most common colour on the bottom edge (coarse buckets): what the image sits on. */
+export function edgeTone(r: Raster): [number, number, number] {
+  const counts = new Map<number, { n: number; rgb: [number, number, number] }>();
+  const y = r.height - 1;
+  for (let x = 0; x < r.width; x++) {
+    const i = (y * r.width + x) * 3;
+    const rgb: [number, number, number] = [r.data[i] ?? 0, r.data[i + 1] ?? 0, r.data[i + 2] ?? 0];
+    const key = ((rgb[0] >> 3) << 10) | ((rgb[1] >> 3) << 5) | (rgb[2] >> 3);
+    const c = counts.get(key);
+    if (c) c.n++;
+    else counts.set(key, { n: 1, rgb });
+  }
+  let best: { n: number; rgb: [number, number, number] } = { n: 0, rgb: [255, 255, 255] };
+  for (const c of counts.values()) if (c.n > best.n) best = c;
+  return best.rgb;
+}
+
+function padTo(r: Raster, height: number): Raster {
+  if (r.height >= height) return r;
+  const out = new Uint8Array(r.width * height * 3);
+  out.set(r.data);
+  const [cr, cg, cb] = edgeTone(r);
+  for (let i = r.data.length; i < out.length; i += 3) {
+    out[i] = cr;
+    out[i + 1] = cg;
+    out[i + 2] = cb;
+  }
+  return { data: out, width: r.width, height };
+}
+
+/** Same width, same height: ready to compare pixel for pixel. */
+export async function normalise(
+  a: Raster,
+  b: Raster,
+  width = NORMAL_WIDTH,
+): Promise<[Raster, Raster]> {
+  const [sa, sb] = await Promise.all([scaleTo(a, width), scaleTo(b, width)]);
+  const h = Math.max(sa.height, sb.height);
+  return [padTo(sa, h), padTo(sb, h)];
+}
+
+function luma(r: Raster): Float64Array {
+  const out = new Float64Array(r.width * r.height);
+  for (let p = 0; p < out.length; p++) {
+    const i = p * 3;
+    out[p] = 0.299 * (r.data[i] ?? 0) + 0.587 * (r.data[i + 1] ?? 0) + 0.114 * (r.data[i + 2] ?? 0);
+  }
+  return out;
+}
+
+/** Detail-weighted mean SSIM over luminance windows, -1..1. */
+export function structure(a: Raster, b: Raster): number {
+  const la = luma(a);
+  const lb = luma(b);
+  const w = a.width;
+  let sum = 0;
+  let weights = 0;
+  const n = WINDOW * WINDOW;
+  for (let y = 0; y + WINDOW <= a.height; y += STRIDE) {
+    for (let x = 0; x + WINDOW <= w; x += STRIDE) {
+      let ma = 0;
+      let mb = 0;
+      for (let dy = 0; dy < WINDOW; dy++) {
+        for (let dx = 0; dx < WINDOW; dx++) {
+          const p = (y + dy) * w + x + dx;
+          ma += la[p] ?? 0;
+          mb += lb[p] ?? 0;
+        }
+      }
+      ma /= n;
+      mb /= n;
+      let va = 0;
+      let vb = 0;
+      let cov = 0;
+      for (let dy = 0; dy < WINDOW; dy++) {
+        for (let dx = 0; dx < WINDOW; dx++) {
+          const p = (y + dy) * w + x + dx;
+          const da = (la[p] ?? 0) - ma;
+          const db = (lb[p] ?? 0) - mb;
+          va += da * da;
+          vb += db * db;
+          cov += da * db;
+        }
+      }
+      va /= n - 1;
+      vb /= n - 1;
+      cov /= n - 1;
+      const ssim =
+        ((2 * ma * mb + C1) * (2 * cov + C2)) / ((ma * ma + mb * mb + C1) * (va + vb + C2));
+      const weight = Math.sqrt(Math.max(va, vb)) + FLAT_WEIGHT;
+      sum += ssim * weight;
+      weights += weight;
+    }
+  }
+  return weights ? sum / weights : 1;
+}
+
+/** 1 minus the mean RGB distance between 8×8 block averages, 0..1. */
+export function colour(a: Raster, b: Raster): number {
+  const B = 8;
+  let total = 0;
+  let blocks = 0;
+  for (let y = 0; y + B <= a.height; y += B) {
+    for (let x = 0; x + B <= a.width; x += B) {
+      const ma = [0, 0, 0];
+      const mb = [0, 0, 0];
+      for (let dy = 0; dy < B; dy++) {
+        for (let dx = 0; dx < B; dx++) {
+          const i = ((y + dy) * a.width + x + dx) * 3;
+          for (let c = 0; c < 3; c++) {
+            ma[c] = (ma[c] ?? 0) + (a.data[i + c] ?? 0);
+            mb[c] = (mb[c] ?? 0) + (b.data[i + c] ?? 0);
+          }
+        }
+      }
+      let d = 0;
+      for (let c = 0; c < 3; c++) d += (((ma[c] ?? 0) - (mb[c] ?? 0)) / (B * B)) ** 2;
+      total += Math.sqrt(d) / (255 * Math.sqrt(3));
+      blocks++;
+    }
+  }
+  return blocks ? 1 - total / blocks : 1;
+}
+
+export interface VisualScore {
+  score: number;
+  structure: number;
+  colour: number;
+}
+
+export async function compare(a: Raster, b: Raster): Promise<VisualScore> {
+  const [na, nb] = await normalise(a, b);
+  const s = structure(na, nb);
+  const c = colour(na, nb);
+  const raw = Math.max(0, s) ** STRUCTURE_POWER * Math.max(0, c) ** COLOUR_POWER;
+  return {
+    score: Math.round(Math.min(100, Math.max(0, raw * 100))),
+    structure: Math.round(s * 1000) / 1000,
+    colour: Math.round(c * 1000) / 1000,
+  };
+}
