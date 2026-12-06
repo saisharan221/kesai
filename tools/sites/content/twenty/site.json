@@ -114,7 +114,7 @@
           "box": { "x": 0.7222, "y": 0, "w": 0.2778, "h": 1 },
           "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
           "builtWith": null,
-          "notes": "Docked 400px non-modal side panel (role complementary). Rows are buttons; one carries data-highlighted while focus stays in the search field. Go to and Create record collapse to a preview of their items; a chevron with aria-expanded toggles them. Typing filters in the browser; no match still offers Ask AI and Search. Phones open it full screen.",
+          "notes": "Docked 400px non-modal side panel. Rows are buttons; one carries data-highlighted while focus stays in the search field. Go to and Create record collapse to a preview of their items; a chevron with aria-expanded toggles them. Typing filters in the browser; no match still offers Ask AI and Search. Phones open it full screen.",
           "status": "draft",
           "matches": [
             {
