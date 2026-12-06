@@ -114,6 +114,9 @@ export function kitRecord(m: KitManifest, origin = DEFAULT_ORIGIN): PartKit {
     credit: m.credit,
     ...(m.cleanRoom ? { cleanRoom: m.cleanRoom } : {}),
     ...(m.sourceFiles ? { sourceFiles: m.sourceFiles } : {}),
+    // B adds these to the contract; send them only once the schema knows them.
+    ...(m.wiring && "wiring" in partKitSchema.shape ? { wiring: m.wiring } : {}),
+    ...(m.theme && "theme" in partKitSchema.shape ? { theme: m.theme } : {}),
   });
 }
 
