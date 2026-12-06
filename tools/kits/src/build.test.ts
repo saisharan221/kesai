@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { kitHash } from "@cc/core/kit-hash";
 import { checkOrigin, kitRecord, lintKit, registryItem } from "./build.ts";
 import { ITEMS_DIR, kitManifestSchema, type LoadedKit, loadKits } from "./manifest.ts";
 import { type ProvenancePaths, provenanceProblems } from "./provenance.ts";
@@ -38,7 +39,10 @@ function kit(overrides: Record<string, unknown> = {}, files?: Record<string, str
       },
     ),
   );
-  return { dir: "/x", manifest, contents };
+  // Files on disk too: the record's hash reads the shipped bytes.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kit-"));
+  for (const [file, content] of contents) fs.writeFileSync(path.join(dir, file), content);
+  return { dir, manifest, contents };
 }
 
 describe("manifest", () => {
@@ -98,6 +102,21 @@ describe("outputs", () => {
     expect(rec.registryUrl).toBe("https://kits.example/r/acme/menu.json");
     expect(rec.installCmd).toBe("npx shadcn@latest add https://kits.example/r/acme/menu.json");
     expect(rec.files).toEqual(["components/acme-menu.tsx", "lib/acme-menu-data.ts"]);
+  });
+  test("records carry the kh1 hash of the shipped files", () => {
+    const k = kit();
+    const files = [
+      {
+        path: "components/acme-menu.tsx",
+        bytes: Buffer.from(k.contents.get("acme-menu.tsx") ?? ""),
+      },
+      {
+        path: "lib/acme-menu-data.ts",
+        bytes: Buffer.from(k.contents.get("acme-menu-data.ts") ?? ""),
+      },
+    ];
+    expect(kitRecord(k).hash).toBe(kitHash(files));
+    expect(kitRecord(k).hash).toMatch(/^kh1:sha256:[0-9a-f]{64}$/);
   });
   test("records follow the sites contract", () => {
     const extracted = kit({ kind: "extracted", cleanRoom: undefined, basis: undefined });

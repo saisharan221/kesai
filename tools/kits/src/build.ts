@@ -12,7 +12,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import * as sites from "@cc/core/sites";
+import { kitHashFromDir } from "@cc/core/kit-hash";
 import { type PartKit, partKitSchema } from "@cc/core/sites";
 import { ITEMS_DIR, type KitManifest, type LoadedKit, loadKits } from "./manifest.ts";
 import { provenanceProblems } from "./provenance.ts";
@@ -53,13 +53,6 @@ export function checkOrigin(origin: string): string | null {
   }
   return null;
 }
-
-/**
- * The contract's kit hash (B's recipe in @cc/core), over the registry item's files, so a
- * verification result can be tied to the exact kit. Undefined until @cc/core exports it.
- */
-type KitHashFn = (files: { path: string; content: string }[]) => string;
-const contractKitHash = (sites as unknown as { kitHash?: KitHashFn }).kitHash;
 
 /** Module specifiers of import/export statements (not `from` inside strings or templates). */
 const IMPORT_RE = /^\s*(?:import|export)\b[^"'`;]*?\bfrom\s+["']([^"']+)["']/gm;
@@ -138,26 +131,28 @@ export function kitRecord(kit: LoadedKit, origin = DEFAULT_ORIGIN): PartKit {
   const m = kit.manifest;
   const url = registryUrl(m, origin);
   const has = (key: string) => key in partKitSchema.shape;
+  const files = m.files.map(
+    (f) => f.target?.replace(/^~\//, "") ?? `${INSTALL_DIR[f.type]}/${path.basename(f.path)}`,
+  );
+  // kh1 (@cc/core/kit-hash): the same recipe the sites gate and verify use, over the shipped bytes.
+  const hash = kitHashFromDir(files, kit.dir);
+  if (!hash) throw new Error(`${m.site}/${m.part}: a kit file is missing, cannot hash`);
   return partKitSchema.parse({
     kind: m.kind,
     licence: m.licence,
     ...(m.basis ? { basis: m.basis } : {}),
     registryUrl: url,
     installCmd: `npx shadcn@latest add ${url}`,
-    files: m.files.map(
-      (f) => f.target?.replace(/^~\//, "") ?? `${INSTALL_DIR[f.type]}/${path.basename(f.path)}`,
-    ),
+    files,
     fixes: m.fixes,
     credit: m.credit,
     ...(m.cleanRoom ? { cleanRoom: m.cleanRoom } : {}),
     ...(m.sourceFiles ? { sourceFiles: m.sourceFiles } : {}),
-    // B adds these to the contract; send them only once the schema knows them.
     ...(m.wiring && has("wiring") ? { wiring: m.wiring } : {}),
     ...(m.theme && has("theme") ? { theme: m.theme } : {}),
+    // Written once the contract has the field.
     ...(has("registryPath") ? { registryPath: registryPath(m) } : {}),
-    ...(contractKitHash && has("kitHash")
-      ? { kitHash: contractKitHash(registryItem(kit).files) }
-      : {}),
+    hash,
   });
 }
 
