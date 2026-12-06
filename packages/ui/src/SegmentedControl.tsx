@@ -65,7 +65,8 @@ export function SegmentedControl<T extends string>({
             className={segment(active)}
           >
             {option.icon && <Icon name={option.icon} size={14} />}
-            <span className="max-sm:sr-only">{option.label}</span>
+            {/* An icon can stand alone on a phone; a text-only segment always shows its label. */}
+            <span className={option.icon ? "max-sm:sr-only" : undefined}>{option.label}</span>
           </button>
         );
       })}

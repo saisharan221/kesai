@@ -107,33 +107,24 @@ export interface GradedMatch {
   diff: MatchDiff;
 }
 
-/**
- * The kit rendered in one state, to set beside the original's capture. E writes these (paths to
- * be agreed); until then a dev fixture can mark a state `placeholder`, which reuses the
- * original's image and is labelled as a placeholder on the page.
- */
+/** The kit rendered in one state, set beside the original's capture in "Check it". */
 export interface KitRender extends StateImage {
   state: PartState;
-  placeholder: boolean;
-}
-
-/** A kit render as a row may carry it: an asset key, or a placeholder (dev fixture only). */
-export interface KitRenderRow {
-  state: PartState;
-  variant: ScreenVariant;
-  key?: string;
-  width?: number;
-  height?: number;
-  placeholder?: true;
 }
 
 /**
- * Kit renders with their image URLs. A render is cropped to the part's own box, like the
- * original's crop, so it takes the original state's size when the row doesn't give one.
- * Placeholders (dev fixture) borrow the original state's capture.
+ * Kit renders from the verification (`renders[]`, stored keys like crops) with their image URLs.
+ * A render is cropped to the part's own box, so it takes the original state's size; one whose
+ * key doesn't resolve is left out.
  */
 export function kitRendersOf(
-  rows: readonly KitRenderRow[],
+  rows: readonly {
+    state: PartState;
+    variant: ScreenVariant;
+    key: string;
+    width?: number;
+    height?: number;
+  }[],
   states: readonly StateView[],
   url: (key: string) => string,
 ): KitRender[] {
@@ -141,12 +132,19 @@ export function kitRendersOf(
     const original = states
       .find((s) => s.state === r.state)
       ?.variants.find((x) => x.variant === r.variant);
-    if (r.placeholder) return original ? [{ ...original, state: r.state, placeholder: true }] : [];
-    const image = r.key ? url(r.key) : "";
-    const width = r.width ?? original?.width;
-    const height = r.height ?? original?.height;
-    return image && width && height
-      ? [{ state: r.state, variant: r.variant, image, width, height, placeholder: false }]
+    const image = url(r.key);
+    return image && original
+      ? [
+          {
+            state: r.state,
+            variant: r.variant,
+            image,
+            // The render's own size when the build recorded it, so it's laid out as it is;
+            // older records fall back to the original's.
+            width: r.width ?? original.width,
+            height: r.height ?? original.height,
+          },
+        ]
       : [];
   });
 }
@@ -155,7 +153,7 @@ export interface TeardownPart {
   source: PartSource;
   kit: PartKit | null;
   verification: PartVerification | null;
-  /** The kit in each state, for "Check it"; empty until E's renders land. */
+  /** The kit in each state, for "Check it" (the verification's renders). */
   kitRenders: KitRender[];
   states: StateView[];
   a11y: PartA11y | null;

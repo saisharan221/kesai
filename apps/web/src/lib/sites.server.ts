@@ -38,7 +38,6 @@ import { sitePath } from "./sites.ts";
 import {
   deepOf,
   gradesOf,
-  type KitRenderRow,
   kitRendersOf,
   type PartKit,
   shownGrade,
@@ -349,13 +348,11 @@ function teardownOf(
   if (!part.source) return null;
   const review = part.review as PartReview | string | null;
   const states = stateViews(part.states ?? [], asset, cropOf(part.crop, asset));
-  // Not in the contract yet: E's per-state kit renders (or the dev fixture's placeholders).
-  const renders = (part as PartRow & { kitRenders?: KitRenderRow[] }).kitRenders ?? [];
   return {
     source: part.source,
     kit: part.kit ?? null,
     verification: part.verification ?? null,
-    kitRenders: part.kit ? kitRendersOf(renders, states, asset) : [],
+    kitRenders: part.kit ? kitRendersOf(part.verification?.renders ?? [], states, asset) : [],
     states,
     a11y: part.a11y ?? null,
     grades: gradesOf(liveMatches(part.matches ?? [], live)),

@@ -6,7 +6,14 @@ import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@c
 import { BUILT_WITH_LABELS, type BuiltWithClaim, buildPartPrompt } from "@cc/core/sites";
 import { button, chip, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { PREVIEW_SANDBOX } from "../../lib/preview-sandbox.ts";
 import { canonicalUrl } from "../../lib/seo.ts";
 import { site as siteConfig } from "../../lib/site.ts";
@@ -25,10 +32,12 @@ import {
   type TeardownSite,
 } from "../../lib/teardown.ts";
 import { previewSrc } from "../CompareGrid.tsx";
+import { CopyCommand } from "./CopyCommand.tsx";
 import { CAPTURE_SCALE } from "./Crop.tsx";
-import { Measured, ScreenReader } from "./Deep.tsx";
+import { MeasuredTable, ScreenReaderSteps, screenReaderLine } from "./Deep.tsx";
 import { GradeBadge, PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
+import { kitDemoUrl } from "./useKitDemo.ts";
 
 const EVIDENCE_TIP: Record<BuiltWithClaim["tag"], string> = {
   confirmed: "Confirmed from a primary source: the product's own code, design system or blog",
@@ -49,7 +58,7 @@ export function Claim({ claim }: { claim: BuiltWithClaim }) {
           href={claim.url}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex min-h-6 min-w-0 items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
+          className="inline-flex min-h-6 pointer-coarse:min-h-11 min-w-0 items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
         >
           {name}
           <Icon name="arrowUpRight" size={12} className="shrink-0 self-center text-fg-muted" />
@@ -64,31 +73,69 @@ export function Claim({ claim }: { claim: BuiltWithClaim }) {
   );
 }
 
-/** One aligned label/value row; labels are readable, not a grey whisper. */
 /**
- * Label/value rows as one grid: the label column is as wide as the longest label, then a 20px
- * gap, so short labels sit next to their values instead of across a fixed-width gutter.
+ * Label/value rows as one grid. Every section uses the same label column, so values start at the
+ * same x down the page; on a phone the label sits above its value instead.
  */
 export function Rows({ children }: { children: ReactNode }) {
   return (
-    <dl className="grid max-w-2xl grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-5 gap-y-3">
+    <dl className="grid max-w-5xl grid-cols-1 items-baseline gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-3 max-sm:[&>div+div>dt]:mt-5">
       {children}
     </dl>
   );
 }
 
+const ROW_LABEL = "text-meta text-fg-muted sm:text-ui";
+const ROW_VALUE = "min-w-0 max-w-prose text-ui text-fg";
+
 /** One row of `Rows`; its cells join the parent grid. */
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="contents">
-      <dt className="text-ui text-fg-muted">{label}</dt>
-      <dd className="min-w-0 text-ui text-fg">{children}</dd>
+      <dt className={ROW_LABEL}>{label}</dt>
+      <dd className={ROW_VALUE}>{children}</dd>
+    </div>
+  );
+}
+
+/**
+ * A row whose value is one line that opens to its detail: the whole line is the target (44px on
+ * touch), and the detail opens under it in the value column, at that column's full width rather
+ * than the line's measure.
+ */
+export function DisclosureRow({
+  label,
+  summary,
+  children,
+  defaultOpen = false,
+}: {
+  label: string;
+  summary: ReactNode;
+  children: ReactNode;
+  defaultOpen?: boolean;
+}) {
+  return (
+    <div className="contents">
+      <dt className={ROW_LABEL}>{label}</dt>
+      <dd className="min-w-0 text-ui text-fg">
+        <details className="group/row" open={defaultOpen}>
+          <summary className="-mx-3 flex min-h-8 w-[calc(100%+1.5rem)] max-w-xl cursor-pointer list-none items-center justify-between gap-4 rounded-item px-3 transition-colors hover:bg-surface pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0">{summary}</span>
+            <Icon
+              name="chevronDown"
+              size={16}
+              className="shrink-0 text-fg-muted transition-transform duration-150 group-open/row:rotate-180"
+            />
+          </summary>
+          <div className="pt-3 pb-2">{children}</div>
+        </details>
+      </dd>
     </div>
   );
 }
 
 const linkClass =
-  "inline-flex min-h-6 max-w-full items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg";
+  "inline-flex min-h-6 pointer-coarse:min-h-11 max-w-full items-center gap-1 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg";
 
 /** The first sentence: the one line that says what the part is. The rest goes into the prompt. */
 function firstSentence(text: string): string {
@@ -129,9 +176,52 @@ export interface PartIntroProps {
   siteUrl: string;
   site: TeardownSite | null;
   part: PartView;
+  /** The kit's running demo can load here (so "Open live demo" is offered). */
+  demo: boolean;
 }
 
-export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntroProps) {
+/** "9/9": a pass count as the scorecard says it. */
+function score(b: { passed: number; total: number }): string {
+  return `${b.passed}/${b.total}`;
+}
+
+/**
+ * The verdict, in numbers, under the part's name: the kit's checks, the original's on the same
+ * checks, and how alike they look. The detail behind each is in "Check it".
+ */
+function Scorecard({ part }: { part: PartView }) {
+  const t = part.teardown;
+  const v = t?.verification;
+  if (!t || !v) return null;
+  const keyboard = t.a11y?.keyboard ?? [];
+  const original = v.original?.behaviour ?? {
+    passed: keyboard.filter((k) => k.pass).length,
+    total: keyboard.length,
+  };
+  const stats = [
+    { value: score(v.behaviour), label: "Kit checks pass" },
+    ...(original.total ? [{ value: score(original), label: "Original checks pass" }] : []),
+    ...(v.visual ? [{ value: `${Math.round(v.visual.score * 100)}%`, label: "Looks alike" }] : []),
+    // How close its rendered size is, apart from the look (the gate wants 95% or more).
+    ...(v.visual?.size
+      ? [{ value: `${Math.round(v.visual.size.score * 100)}%`, label: "Same size" }]
+      : []),
+  ];
+  return (
+    <dl className="grid w-full grid-cols-2 gap-x-6 gap-y-6 sm:flex sm:gap-x-12">
+      {stats.map((s) => (
+        <div key={s.label} className="flex min-w-0 flex-col-reverse gap-1">
+          <dt className="text-caption text-fg-muted">{s.label}</dt>
+          <dd className="text-3xl leading-none font-medium tracking-[-0.03em] text-fg tabular-nums">
+            {s.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function PartIntro({ siteSlug, siteName, siteUrl, site, part, demo }: PartIntroProps) {
   const t = part.teardown;
   const prompt = () =>
     teardownPrompt(
@@ -158,57 +248,90 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntro
   // "in review" only when the header hasn't already said it for the whole site.
   const showType = part.typeLabel.toLowerCase() !== part.label.toLowerCase();
   const status = t?.gate?.pass
-    ? `reviewed ${captureDate(t.review?.at ?? t.gate.checkedAt)}`
+    ? `Reviewed ${captureDate(t.review?.at ?? t.gate.checkedAt)}`
     : t && isVerified(site?.gate)
-      ? "in review"
+      ? "In review"
       : "";
+  const kit = t?.kit ?? null;
+  const closest = part.matches[0] ?? null;
   return (
-    <div className="flex flex-col items-start gap-4">
-      {(showType || status) && (
-        <p className="text-ui text-fg-muted">
-          {showType && (
-            <Link
-              to="/compare/$type"
-              params={{ type: part.type }}
-              className="inline-flex min-h-6 items-center text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
-              data-tip={`Every ${part.typeLabel.toLowerCase()} compared`}
-            >
-              {part.typeLabel}
-            </Link>
+    <div className="flex flex-col items-start gap-6">
+      {(part.summary ?? (t ? null : part.notes)) || showType || status ? (
+        <div className="flex flex-col items-start gap-3">
+          {/* Plain words up top; the technical note is in "How it's built". Older parts have
+              only the note, so it stays here for them. */}
+          {(part.summary ?? (t ? null : part.notes)) && (
+            <p className="max-w-prose text-ui leading-relaxed text-fg">
+              {part.summary ?? firstSentence(part.notes ?? "")}
+            </p>
           )}
-          {showType && status
-            ? `, ${status}`
-            : status && status[0]?.toUpperCase() + status.slice(1)}
-        </p>
-      )}
-      {/* Plain words up top; the technical note is in "How it's built". Older parts have
-          only the note, so it stays here for them. */}
-      {(part.summary ?? (t ? null : part.notes)) && (
-        <p className="max-w-prose text-ui leading-relaxed text-fg">
-          {part.summary ?? firstSentence(part.notes ?? "")}
-        </p>
-      )}
-      {t?.kit ? (
-        // The primary action, at the top: jump to the install command in "Get it".
-        <a
-          href="#get-it"
-          className={button("accent", "md", "mt-2")}
-          data-tip="The install command, its licence and what it fixes"
-        >
-          <Icon name="chevronDown" size={15} />
-          Get it
-        </a>
-      ) : (
-        <button
-          type="button"
-          className={button("accent", "md", "mt-2")}
-          data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
-          onClick={() => copyText(prompt(), "Prompt copied")}
-        >
-          <Icon name="copy" size={15} />
-          Build it like this
-        </button>
-      )}
+          {(showType || status) && (
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-caption text-fg-muted">
+              {showType && (
+                <Link
+                  to="/compare/$type"
+                  params={{ type: part.type }}
+                  className={chip(false, "text-fg")}
+                  data-tip={`Every ${part.typeLabel.toLowerCase()} compared`}
+                >
+                  {part.typeLabel}
+                </Link>
+              )}
+              {status && <span>{status}</span>}
+            </p>
+          )}
+        </div>
+      ) : null}
+      <Scorecard part={part} />
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        {kit ? (
+          <>
+            <button
+              type="button"
+              className={button("accent", "md")}
+              data-tip="Copies the shadcn command that adds this kit to your project"
+              onClick={() => copyText(kit.installCmd, "Install command copied")}
+            >
+              <Icon name="copy" size={15} />
+              Copy install command
+            </button>
+            {demo && (
+              <a
+                href={kitDemoUrl(kit) ?? undefined}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={linkClass}
+              >
+                Open live demo
+                <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-muted" />
+              </a>
+            )}
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              className={button("accent", "md")}
+              data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
+              onClick={() => copyText(prompt(), "Prompt copied")}
+            >
+              <Icon name="copy" size={15} />
+              Copy build prompt
+            </button>
+            {t && (
+              <p className="text-ui text-fg-muted">
+                No kit yet
+                {closest && (
+                  <>
+                    {". Closest match: "}
+                    <span className="font-medium text-fg">{closest.library}</span>
+                  </>
+                )}
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -237,37 +360,34 @@ export function SourceRows({
     ) : null;
   }
   const file = t.source.path.split("/").pop() ?? t.source.path;
+  // The component and its file:line said once: the file alone when it's named after the component.
+  const sourceName =
+    file.replace(/\.[^.]+$/, "") === t.source.component
+      ? `${file}:${t.source.line}`
+      : `${t.source.component}, ${file}:${t.source.line}`;
   // With a kit, the licence is said in "Get it"; a copyleft original's code sits behind its
   // disclosure there, so it isn't one click away here.
   const gated = Boolean(t.kit && site && !site.copy.canCopyIntoClosedSource);
+  // With a kit check, each keyboard check is listed in "Check it" beside the kit's result.
+  const checked = Boolean(t.kit && t.verification);
   return (
     <Rows>
       {part.notes && <Row label="Structure">{firstSentence(part.notes)}</Row>}
-      <Row label="Component">
+      <Row label="Source">
         {gated ? (
-          <span className="font-medium [overflow-wrap:anywhere]">{t.source.component}</span>
+          <span className="font-medium [overflow-wrap:anywhere]">{sourceName}</span>
         ) : (
           <a
             href={t.source.url}
             target="_blank"
             rel="noreferrer noopener"
             className={linkClass}
-            title={`${t.source.path}:${t.source.line}`}
+            title={t.source.path}
           >
-            <span className="min-w-0 font-medium [overflow-wrap:anywhere]">
-              {t.source.component}
-            </span>
+            <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{sourceName}</span>
             <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-muted" />
           </a>
         )}
-      </Row>
-      <Row label="File">
-        <code
-          className="block font-mono text-meta text-fg [overflow-wrap:anywhere]"
-          title={t.source.path}
-        >
-          {file}:{t.source.line}
-        </code>
       </Row>
       {site && (
         <>
@@ -320,20 +440,30 @@ export function SourceRows({
           )}
         </>
       )}
-      {t.a11y && (
-        <Row label="Behaviour">
-          <Behaviour a11y={t.a11y} />
-        </Row>
-      )}
+      {t.a11y &&
+        (checked ? (
+          // Each check, original against kit, is in "Check it"; here, what the checks don't say.
+          <Row label="Behaviour">
+            Role <code className="font-mono text-meta">{t.a11y.role}</code>, {axeLine(t.a11y)}
+            <AxeRules a11y={t.a11y} />
+          </Row>
+        ) : (
+          <DisclosureRow label="Behaviour" summary={behaviourLine(t.a11y)} defaultOpen>
+            <BehaviourDetail a11y={t.a11y} />
+          </DisclosureRow>
+        ))}
       {t.deep?.screenReader && (
-        <Row label="Screen reader">
-          <ScreenReader steps={t.deep.screenReader} />
-        </Row>
+        <DisclosureRow label="Screen reader" summary={screenReaderLine(t.deep.screenReader)}>
+          <ScreenReaderSteps steps={t.deep.screenReader} />
+        </DisclosureRow>
       )}
       {t.deep?.measured && (
-        <Row label="Measured">
-          <Measured measured={t.deep.measured} site={site} />
-        </Row>
+        <DisclosureRow
+          label="Measured"
+          summary={`${t.deep.measured.total} values, ${t.deep.measured.linked} linked to source`}
+        >
+          <MeasuredTable measured={t.deep.measured} site={site} />
+        </DisclosureRow>
       )}
     </Rows>
   );
@@ -342,69 +472,73 @@ export function SourceRows({
 // ---------------------------------------------------------------------------------------------
 // Behaviour: keyboard checks, then axe collapsed underneath.
 
+/** "no axe issues", "2 axe issues", "axe not run". */
+function axeLine(a11y: PartA11y): string {
+  const count = a11y.axe?.violations ?? null;
+  return count === null
+    ? "axe not run"
+    : count === 0
+      ? "no axe issues"
+      : `${count} axe ${count === 1 ? "issue" : "issues"}`;
+}
+
 /** "7 of 9 keyboard checks pass, no axe issues": the one line that summarises behaviour. */
 export function behaviourLine(a11y: PartA11y): string {
   const pass = a11y.keyboard.filter((k) => k.pass).length;
-  const count = a11y.axe?.violations ?? null;
-  const axe =
-    count === null
-      ? "axe not run"
-      : count === 0
-        ? "no axe issues"
-        : `${count} axe ${count === 1 ? "issue" : "issues"}`;
+  const axe = axeLine(a11y);
   return a11y.keyboard.length
     ? `${pass} of ${a11y.keyboard.length} keyboard checks pass, ${axe}`
     : axe.charAt(0).toUpperCase() + axe.slice(1);
 }
 
-/** Behaviour as one line that opens to the role, every check and the axe rules. */
-export function Behaviour({ a11y }: { a11y: PartA11y }) {
+/** The axe rules the original breaks, each with its impact and rule page. */
+function AxeRules({ a11y }: { a11y: PartA11y }) {
   const rules = a11y.axe?.rules ?? [];
+  if (!rules.length) return null;
   return (
-    <details className="group/b">
-      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini outline-offset-2 [&::-webkit-details-marker]:hidden">
-        <span>{behaviourLine(a11y)}</span>
-        <Icon
-          name="chevronDown"
-          size={14}
-          className="shrink-0 text-fg-muted transition-transform duration-150 group-open/b:rotate-180"
-        />
-      </summary>
-      <div className="mt-4 flex max-w-prose flex-col gap-4">
-        <p className="text-fg-muted">
-          Role <code className="font-mono text-meta text-fg">{a11y.role}</code>
-          {a11y.axe && <>, axe run {captureDate(a11y.axe.checkedAt)}</>}
-        </p>
-        <ul className="flex flex-col gap-3">
-          {a11y.keyboard.map((k) => (
-            <li key={k.check}>
-              <PassMark pass={k.pass}>
-                {k.check}
-                {k.note && <span className="mt-1 block text-fg-muted">{k.note}</span>}
-              </PassMark>
-            </li>
-          ))}
-          {rules.map((r) => (
-            <li key={r.id}>
-              <PassMark pass={false}>
-                {r.help ?? r.id}
-                <span className="mt-1 block text-fg-muted">
-                  Axe, {r.impact}, {r.nodes} {r.nodes === 1 ? "element" : "elements"},{" "}
-                  <a
-                    href={`https://dequeuniversity.com/rules/axe/latest/${r.id}`}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="font-mono text-meta underline decoration-line-strong underline-offset-4 hover:text-fg"
-                  >
-                    {r.id}
-                  </a>
-                </span>
-              </PassMark>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </details>
+    <ul className="mt-3 flex flex-col gap-3">
+      {rules.map((r) => (
+        <li key={r.id}>
+          <PassMark pass={false}>
+            {r.help ?? r.id}
+            <span className="mt-1 block text-fg-muted">
+              Axe, {r.impact}, {r.nodes} {r.nodes === 1 ? "element" : "elements"},{" "}
+              <a
+                href={`https://dequeuniversity.com/rules/axe/latest/${r.id}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="font-mono text-meta underline decoration-line-strong underline-offset-4 hover:text-fg"
+              >
+                {r.id}
+              </a>
+            </span>
+          </PassMark>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The role, every keyboard check and the axe rules. */
+export function BehaviourDetail({ a11y }: { a11y: PartA11y }) {
+  return (
+    <div className="flex max-w-prose flex-col gap-4">
+      <p className="text-fg-muted">
+        Role <code className="font-mono text-meta text-fg">{a11y.role}</code>
+        {a11y.axe && <>, axe run {captureDate(a11y.axe.checkedAt)}</>}
+      </p>
+      <ul className="flex flex-col gap-3">
+        {a11y.keyboard.map((k) => (
+          <li key={k.check}>
+            <PassMark pass={k.pass}>
+              {k.check}
+              {k.note && <span className="mt-1 block text-fg-muted">{k.note}</span>}
+            </PassMark>
+          </li>
+        ))}
+      </ul>
+      <AxeRules a11y={a11y} />
+    </div>
   );
 }
 
@@ -435,6 +569,7 @@ export function SameScale({
   siteName,
   grade,
   right,
+  onBroken,
 }: {
   part: PartView;
   entry: MatchEntry | null;
@@ -442,6 +577,8 @@ export function SameScale({
   grade?: GradedMatch | null;
   /** Replaces the match pane (the "no match" state). */
   right?: ReactNode;
+  /** The match's still failed to load (so the picker can open on another). */
+  onBroken?: (id: string) => void;
 }) {
   const paneRef = useRef<HTMLDivElement>(null);
   const matchRef = useRef<HTMLDivElement>(null);
@@ -513,6 +650,11 @@ export function SameScale({
     };
     if (acquire(slot, el, evict, true)) setLive(true);
   };
+  // No still to compare (none captured, or it failed to load): a short pane with "Try live".
+  const noStill = Boolean(e) && (!thumb || broken);
+  useEffect(() => {
+    if (broken && e) onBroken?.(e.id);
+  }, [broken, e, onBroken]);
   // Where the match goes. With a measured box on a tall part, the component itself starts at the
   // top like the real part beside it, and everything above it (a blurred page trigger) is cut off.
   const box = tall && e?.cardBox ? (dark ? e.cardBox.dark : e.cardBox.light) : null;
@@ -602,16 +744,19 @@ export function SameScale({
               <span className="truncate font-medium text-fg">{e?.library}</span>
               <span className="flex shrink-0 items-baseline gap-3">
                 {grade && <GradeBadge grade={grade.grade} />}
-                <span className="text-meta text-fg-muted">
-                  {live ? "Live" : fitted ? "Scaled to fit" : "Same scale"}
-                </span>
+                {(live || !noStill) && (
+                  <span className="text-meta text-fg-muted">
+                    {live ? "Live" : fitted ? "Scaled to fit" : "Same scale"}
+                  </span>
+                )}
               </span>
             </figcaption>
             <div
               ref={matchRef}
               className={cn(
                 "tone-stage relative overflow-hidden rounded-card bg-stage shadow-tile",
-                tall ? "aspect-[3/4]" : "aspect-[4/3]",
+                // Nothing to show and nothing to load: a short pane, not a tall empty one.
+                noStill && !live ? "min-h-40" : tall ? "aspect-[3/4]" : "aspect-[4/3]",
               )}
               style={tone}
             >
@@ -659,16 +804,22 @@ export function SameScale({
                   }
                 />
               )}
-              {broken && !live && (
+              {noStill && !live && !src && (
                 <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-ui text-fg-muted">
-                  {src ? "No still of this one yet: try it live." : "No still of this one yet."}
+                  No still of this one yet
                 </p>
               )}
               {src && !live && (
                 <button
                   type="button"
                   onClick={goLive}
-                  className={button("primary", "sm", "absolute right-3 bottom-3 shadow-tile")}
+                  className={button(
+                    noStill ? "secondary" : "primary",
+                    noStill ? "md" : "sm",
+                    noStill
+                      ? "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                      : "absolute right-3 bottom-3 shadow-tile",
+                  )}
                   data-tip="Load the real component here and try it"
                 >
                   <Icon name="play" size={12} />
@@ -731,28 +882,13 @@ function Install({ entry: e }: { entry: CompareEntry }) {
         <Link
           to="/c/$lib/$"
           params={{ lib: e.lib, _splat: e.item }}
-          className="inline-flex min-h-6 items-center font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+          className="inline-flex min-h-6 pointer-coarse:min-h-11 items-center font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
         >
           {e.library} {e.title.toLowerCase()}
         </Link>
         , {e.licence}
       </p>
-      {e.install && (
-        <div className="flex h-10 w-full max-w-2xl min-w-0 items-center gap-2 rounded-full bg-surface-2 pr-1 pl-4">
-          <code className="min-w-0 flex-1 truncate font-mono text-meta text-fg" title={e.install}>
-            {e.install}
-          </code>
-          <button
-            type="button"
-            onClick={() => copyText(e.install, "Install command copied")}
-            className={button("ghost", "sm", "shrink-0 text-fg")}
-            data-tip="Copy the install command"
-          >
-            <Icon name="copy" size={14} />
-            Copy
-          </button>
-        </div>
-      )}
+      {e.install && <CopyCommand cmd={e.install} what="Install command" />}
     </div>
   );
 }
@@ -765,7 +901,19 @@ export function matchHeading(part: PartView): string {
 export function MatchSection({ siteName, part }: { siteName: string; part: PartView }) {
   const t = part.teardown;
   const [pickedId, setPickedId] = useState<string | null>(null);
-  const picked = part.matches.find((m) => m.id === pickedId) ?? part.matches[0] ?? null;
+  // Stills that failed to load here, so the default moves on to one that shows.
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  const markBroken = useCallback(
+    (id: string) => setBroken((b) => (b.has(id) ? b : new Set(b).add(id))),
+    [],
+  );
+  // Open on the first match with a still to compare, so the pane never opens empty; a match the
+  // reader picked stays picked.
+  const picked =
+    part.matches.find((m) => m.id === pickedId) ??
+    part.matches.find((m) => m.card.light && !broken.has(m.id)) ??
+    part.matches[0] ??
+    null;
   const graded = picked ? gradeOf(t, picked.id) : null;
   const typeLower = part.typeLabel.toLowerCase();
 
@@ -823,7 +971,14 @@ export function MatchSection({ siteName, part }: { siteName: string; part: PartV
           })}
         </fieldset>
       )}
-      <SameScale key={picked.id} part={part} entry={picked} siteName={siteName} grade={graded} />
+      <SameScale
+        key={picked.id}
+        part={part}
+        entry={picked}
+        siteName={siteName}
+        grade={graded}
+        onBroken={markBroken}
+      />
       {graded ? (
         <Diff graded={graded} />
       ) : (

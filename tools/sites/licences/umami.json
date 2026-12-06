@@ -1,0 +1,20 @@
+{
+  "site": "umami",
+  "repo": "https://github.com/umami-software/umami",
+  "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
+  "generatedAt": "2026-12-06T22:18:52.778Z",
+  "files": {
+    "src/components/input/WebsiteSelect.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/DatePickerForm.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/ListTable.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

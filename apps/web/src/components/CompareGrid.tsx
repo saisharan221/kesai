@@ -295,7 +295,7 @@ export function CompareGrid({
       )}
 
       {!stage && (
-        <div className="tips-below sticky top-[var(--header-h)] z-30 -mx-[var(--frame-x)] mb-8 bg-bg/85 px-[var(--frame-x)] py-3 backdrop-blur-xl">
+        <div className="tips-below top-[var(--header-h)] max-sm:static sm:sticky z-30 -mx-[var(--frame-x)] mb-8 bg-bg/85 px-[var(--frame-x)] py-3 backdrop-blur-xl">
           <div className="flex flex-wrap items-center gap-3">
             {openToggle}
             {phoneToggle}
@@ -588,7 +588,7 @@ export function creditOf(e: CompareEntry) {
 
 const OPEN_LICENCE = /MIT|Apache|BSD|ISC|MPL/i;
 const factPill =
-  "inline-block h-6 max-w-[12rem] truncate rounded-full bg-surface px-2.5 text-2xs leading-6";
+  "inline-block h-6 max-w-[12rem] truncate rounded-full bg-surface px-2.5 text-meta leading-6";
 
 /**
  * Status cue on a live-capable stage: "Interact live" before the frame loads (a button, for touch
@@ -632,7 +632,7 @@ export function LiveCue({
       <div
         role="status"
         className={cn(
-          "absolute bottom-3 left-3 z-10 inline-flex h-8 items-center gap-1 rounded-full bg-bg/90 pr-1 pl-3 text-2xs font-medium text-fg-muted shadow-tile backdrop-blur-md",
+          "absolute bottom-3 left-3 z-10 inline-flex h-8 items-center gap-1 rounded-full bg-bg/90 pr-1 pl-3 text-meta font-medium text-fg-muted shadow-tile backdrop-blur-md",
           className,
         )}
       >
@@ -669,8 +669,9 @@ export function LiveCue({
       onClick={live ? undefined : onActivate}
       tabIndex={live ? -1 : 0}
       data-state={state}
+      aria-busy={state === "loading"}
       className={cn(
-        "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center gap-1.5 rounded-full bg-bg/85 px-3 text-2xs font-medium text-fg shadow-tile backdrop-blur-md transition-opacity duration-200",
+        "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center gap-1.5 rounded-full bg-bg/85 px-3 text-meta font-medium text-fg shadow-tile backdrop-blur-md transition-opacity duration-200",
         state === "idle" &&
           "opacity-0 group-hover/tile:opacity-100 group-hover/stage:opacity-100 focus-visible:opacity-100 max-md:opacity-100",
         state === "loading" && "pointer-events-none text-fg-muted",
@@ -898,7 +899,8 @@ function Tile({
             params={{ slug: e.lib }}
             className={cn(
               "block truncate font-semibold tracking-[-0.01em] text-fg transition-colors hover:text-accent-ink",
-              compact ? "text-sm" : "text-ui leading-6",
+              // 24px tall at least, the WCAG 2.2 minimum target.
+              compact ? "text-sm leading-6" : "text-ui leading-6",
             )}
           >
             {e.library}
@@ -907,7 +909,7 @@ function Tile({
             <Link
               to="/c/$lib/$"
               params={{ lib: e.lib, _splat: e.item }}
-              className="block truncate text-meta text-fg-subtle transition-colors hover:text-fg-muted"
+              className="block truncate text-meta leading-6 text-fg-subtle transition-colors hover:text-fg-muted"
             >
               {e.title}
             </Link>
@@ -919,7 +921,9 @@ function Tile({
       <div
         ref={stageRef}
         className={cn(
-          "relative overflow-hidden bg-stage shadow-tile ring-1 ring-transparent transition-[height,box-shadow] duration-300 ease-out group-hover/tile:shadow-lift group-hover/tile:ring-line-strong group-focus-within/tile:ring-line-strong motion-reduce:transition-none",
+          "relative overflow-hidden shadow-tile ring-1 ring-transparent transition-[height,box-shadow] duration-300 ease-out group-hover/tile:shadow-lift group-hover/tile:ring-line-strong group-focus-within/tile:ring-line-strong motion-reduce:transition-none",
+          // A light capture with no recorded tone sits on white, not letterboxed on the dark stage.
+          mode === "light" ? "bg-white" : "bg-stage",
           compact ? "rounded-tile" : "rounded-card",
         )}
         // Painted in the preview's own background so the thumbnail and frame blend into the stage.
@@ -978,7 +982,7 @@ function Tile({
           />
         )}
         {!compact && (
-          <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-bg/75 px-2.5 py-1 font-mono text-2xs text-fg-muted opacity-0 backdrop-blur-md transition-opacity group-hover/tile:opacity-100">
+          <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-bg/75 px-2.5 py-1 font-mono text-meta text-fg-muted opacity-0 backdrop-blur-md transition-opacity group-hover/tile:opacity-100">
             {logical}px{scale < 1 ? `  ${Math.round(scale * 100)}%` : ""}
           </span>
         )}
@@ -996,7 +1000,7 @@ function Tile({
           />
         )}
         {themeOn && e.adapter !== "registry" && (
-          <span className="absolute top-3 left-3 rounded-full bg-bg/80 px-2.5 py-1 text-2xs text-fg-muted backdrop-blur-md">
+          <span className="absolute top-3 left-3 rounded-full bg-bg/80 px-2.5 py-1 text-meta text-fg-muted backdrop-blur-md">
             Theme not available
           </span>
         )}

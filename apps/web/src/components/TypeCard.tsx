@@ -45,7 +45,8 @@ function Tile({
 }) {
   return (
     <div
-      className={cn("relative overflow-hidden rounded-[0.625rem]", className)}
+      // Light captures sit on white when their tone is unknown, never on the dark stage.
+      className={cn("relative overflow-hidden rounded-[0.625rem] bg-white", className)}
       style={{ backgroundColor: tile.toneLight } satisfies CSSProperties}
     >
       <img
@@ -77,7 +78,11 @@ export function TypeCard({
   const layout = LAYOUT[shown.length];
   const stage = (
     <div
-      className="relative aspect-[16/10] overflow-hidden rounded-card bg-stage p-1.5 shadow-tile transition-[box-shadow,translate] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:shadow-lift motion-reduce:group-hover:translate-y-0"
+      className={cn(
+        "relative aspect-[16/10] overflow-hidden rounded-card p-1.5 shadow-tile transition-[box-shadow,translate] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:shadow-lift motion-reduce:group-hover:translate-y-0",
+        // Light captures sit on white in dark too, not letterboxed on the dark stage.
+        shown.length ? "bg-white" : "bg-stage",
+      )}
       style={shown[0] ? { backgroundColor: shown[0].toneLight } : undefined}
     >
       {layout ? (
@@ -92,7 +97,7 @@ export function TypeCard({
         </span>
       )}
       {shown.length > 0 && (
-        <span className="pointer-events-none absolute bottom-3 left-3 inline-flex h-7 translate-y-1 items-center rounded-full bg-bg/80 px-3 text-xs font-medium text-fg opacity-0 backdrop-blur-md transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+        <span className="pointer-events-none absolute bottom-3 left-3 inline-flex h-7 translate-y-1 items-center rounded-full bg-bg/80 px-3 text-meta font-medium text-fg opacity-0 backdrop-blur-md transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
           {shown.map((t) => t.library).join(" · ")}
         </span>
       )}
@@ -105,7 +110,7 @@ export function TypeCard({
         <h3 className="min-w-0 flex-1 truncate text-sm font-medium text-fg-muted transition-colors group-hover:text-fg sm:text-ui">
           {label}
         </h3>
-        <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-0.5 font-mono text-2xs text-fg-muted tabular-nums">
+        <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-0.5 font-mono text-meta text-fg-muted tabular-nums">
           {count.toLocaleString("en")} {countLabel}
         </span>
       </div>

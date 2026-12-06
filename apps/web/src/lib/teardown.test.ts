@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { gradesOf, shownGrade } from "./teardown.ts";
+import { kitDemoUrl } from "../components/sites/useKitDemo.ts";
+import { gradesOf, kitRendersOf, type StateView, shownGrade } from "./teardown.ts";
 
 const diff = (missing: string[] = [], differs: string[] = []) => ({
   same: ["a"],
@@ -49,5 +50,56 @@ describe("Twenty fixture", () => {
     ]);
     expect(text?.join("\n")).not.toMatch(REAL_BRANDS);
     expect(page?.site.teardown?.seed?.fictional).toBe(true);
+  });
+});
+
+describe("kitRendersOf", () => {
+  const states: StateView[] = [
+    {
+      state: "open",
+      variants: [{ variant: "light", image: "o.webp", width: 1316, height: 1127 }],
+      captured: ["light"],
+    },
+  ];
+  const url = (key: string) => `https://cdn.example/${key}`;
+  test("lays a render out at its own size when the build recorded it", () => {
+    const [r] = kitRendersOf(
+      [{ state: "open", variant: "light", key: "k.webp", width: 1296, height: 1107 }],
+      states,
+      url,
+    );
+    expect(r).toMatchObject({ image: "https://cdn.example/k.webp", width: 1296, height: 1107 });
+  });
+  test("falls back to the original's size for older records", () => {
+    const [r] = kitRendersOf([{ state: "open", variant: "light", key: "k.webp" }], states, url);
+    expect(r).toMatchObject({ width: 1316, height: 1127 });
+  });
+  test("drops a render with no original state to sit beside", () => {
+    expect(
+      kitRendersOf([{ state: "hover", variant: "light", key: "k.webp" }], states, url),
+    ).toEqual([]);
+  });
+});
+
+describe("kitDemoUrl", () => {
+  test("serves the demo beside the registry, the part from its path", () => {
+    expect(
+      kitDemoUrl(
+        { registryUrl: "http://localhost:3421/r/twenty/command-menu.json" },
+        { theme: "dark", state: "open" },
+      ),
+    ).toBe("http://localhost:3421/demo/?part=twenty/command-menu&theme=dark&state=open");
+  });
+  test("prefers registryPath over parsing the URL", () => {
+    expect(
+      kitDemoUrl({
+        registryUrl: "https://kits.example/items/help.json",
+        registryPath: "r/excalidraw/help-dialog.json",
+      }),
+    ).toBe("https://kits.example/demo/?part=excalidraw/help-dialog");
+  });
+  test("is null for a registry URL it can't place", () => {
+    expect(kitDemoUrl({ registryUrl: "https://kits.example/items/help.json" })).toBeNull();
+    expect(kitDemoUrl({ registryUrl: "not a url" })).toBeNull();
   });
 });

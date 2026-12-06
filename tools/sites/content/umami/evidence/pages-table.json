@@ -1,0 +1,1361 @@
+{
+  "capturedAt": "2026-12-06T22:15:27.498Z",
+  "instance": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "source": {
+    "chosen": {
+      "path": "src/components/metrics/ListTable.tsx",
+      "line": 33,
+      "component": "ListTable",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/ListTable.tsx#L33",
+      "text": "export function ListTable({"
+    },
+    "tagged": {
+      "path": "src/components/metrics/ListTable.tsx",
+      "line": 72,
+      "component": "ListTable",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/ListTable.tsx#L72",
+      "element": "Column",
+      "text": "<Column gap>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "overview.pages-table.default.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.973,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "overview.pages-table.default.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.972,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "overview.pages-table.default.phone.webp",
+      "box": {
+        "x": 0.0103,
+        "y": 0.2358,
+        "w": 0.9795,
+        "h": 0.5983
+      },
+      "rect": {
+        "x": 12,
+        "y": 207,
+        "width": 366,
+        "height": 489
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.949,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "overview.pages-table.hover.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.973,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "overview.pages-table.hover.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.925,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "overview.pages-table.focus.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.971,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "overview.pages-table.focus.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.971,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "overview.pages-table.selected.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.973,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "overview.pages-table.selected.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.972,
+        "distance": 0
+      }
+    },
+    {
+      "state": "loading",
+      "variant": "light",
+      "file": "overview.pages-table.loading.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.988,
+        "distance": 0
+      }
+    },
+    {
+      "state": "loading",
+      "variant": "dark",
+      "file": "overview.pages-table.loading.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.5276,
+        "w": 0.4014,
+        "h": 0.3447
+      },
+      "rect": {
+        "x": 280,
+        "y": 905,
+        "width": 562,
+        "height": 570
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.988,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the panel is always shown",
+    "filled": "not applicable: there is no input",
+    "empty": "not captured: the seed has visits on every tab; a website with none shows the shared Empty component",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not applicable: nothing in the panel is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "tabs-exposed",
+      "check": "The tabs are a tablist with the current tab selected and its panel labelled",
+      "pass": true,
+      "observed": {
+        "tablist": true,
+        "tabs": 4,
+        "selected": "Path",
+        "controls": true,
+        "labelledby": true
+      }
+    },
+    {
+      "id": "tab-arrows",
+      "check": "Arrow Right and Left move between tabs, wrapping at the ends",
+      "pass": true,
+      "observed": {
+        "right": {
+          "tag": "button",
+          "name": "URL",
+          "src": "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx:29"
+        },
+        "wrapped": {
+          "tag": "button",
+          "name": "Exit page",
+          "src": "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx:31"
+        }
+      }
+    },
+    {
+      "id": "tab-enter-activates",
+      "check": "Enter on a focused tab shows its table",
+      "pass": true,
+      "observed": {
+        "before": "Path",
+        "after": "URL",
+        "header": "URL",
+        "activation": "manual: arrows move focus only"
+      }
+    },
+    {
+      "id": "rows-are-a-table",
+      "check": "The ranked rows expose table semantics (rows, cells, column headers)",
+      "pass": false,
+      "note": "the rows are plain divs (zen Grid): a screen reader hears a link, then a bare count and percentage, with no row or column header to say they are visitors",
+      "observed": {
+        "roles": [],
+        "tree": "- text: Path Visitors\n- link \"/\":\n  - /url: /websites/00000000-0000-4000-8000-00000000a002?path=eq.%2F\n- text: 34 31%\n- link \"/getting-started\":\n  - /url: /websites/00000000-0000-4000-8000-00000000a002?path=eq.%2Fgetting-started\n- text: 16 15%\n- link \"/reference/cli\":\n  - /url: /websites/00000000-0000-4000-8000-00000000a002?path=eq.%2Freference%2Fcli\n- text: 14 13%\n- link \"/guides/sync\":\n  - /url: /websites/00000000-0000-4000-8000-00000000a002?path=eq.%2Fguides%2Fsync\n- text: 13 12%\n- link \"/changelog\":\n  - /url: /websites/00000000-0000-4000-8000-00000000a002?path=eq.%2Fchangelog\n- text: 12 11"
+      }
+    },
+    {
+      "id": "row-links-reachable",
+      "check": "Tab reaches each row's filter link",
+      "pass": true,
+      "observed": {
+        "seen": [
+          "div \"PathVisitors/3431%/g\"",
+          "a \"/\"",
+          "a \"/getting-started\"",
+          "a \"/reference/cli\""
+        ]
+      }
+    },
+    {
+      "id": "row-link-purpose",
+      "check": "A row's link says what it does (filter the dashboard by that page)",
+      "pass": false,
+      "note": "the link is named only \"/\"; it filters the whole dashboard to that path (?path=eq.%2F), which nothing tells a screen reader",
+      "observed": {
+        "text": "/",
+        "label": null,
+        "title": "/",
+        "href": "/websites/00000000-0000-4000-8000-00000000a002?path=eq.%2F"
+      }
+    },
+    {
+      "id": "more-activates",
+      "check": "Enter and Space on More open the full list",
+      "pass": true,
+      "observed": {
+        "role": "button",
+        "url": "?view=path"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Tabs, row links and More show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "tab": true,
+        "link": true,
+        "linkOn": {
+          "tag": "a",
+          "name": "/",
+          "src": null
+        },
+        "more": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 21,
+    "incomplete": 0,
+    "checkedAt": "2026-12-06T22:15:11.502Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "panel",
+        "property": "padding",
+        "value": "24px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 53
+        }
+      },
+      {
+        "element": "panel",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 59
+        }
+      },
+      {
+        "element": "panel",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 56
+        }
+      },
+      {
+        "element": "panel",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "panel",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "panel",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "panel",
+        "property": "border",
+        "value": "1px solid #d4d4d4",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "panel",
+        "property": "height",
+        "value": "570px"
+      },
+      {
+        "element": "panel",
+        "property": "width",
+        "value": "562px"
+      },
+      {
+        "element": "heading",
+        "property": "fontSize",
+        "value": "24px",
+        "source": {
+          "path": "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx",
+          "line": 25
+        }
+      },
+      {
+        "element": "heading",
+        "property": "fontWeight",
+        "value": "600"
+      },
+      {
+        "element": "heading",
+        "property": "lineHeight",
+        "value": "32px"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "heading",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "heading",
+        "property": "width",
+        "value": "512px"
+      },
+      {
+        "element": "tablist",
+        "property": "gap",
+        "value": "24px"
+      },
+      {
+        "element": "tablist",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "tablist",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "tablist",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "tablist",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "tablist",
+        "property": "height",
+        "value": "37px"
+      },
+      {
+        "element": "tablist",
+        "property": "width",
+        "value": "512px"
+      },
+      {
+        "element": "tab-active",
+        "property": "padding",
+        "value": "8px 0px"
+      },
+      {
+        "element": "tab-active",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "tab-active",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "tab-active",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "tab-active",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "tab-active",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "tab-active",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "tab-active",
+        "property": "width",
+        "value": "29.7px"
+      },
+      {
+        "element": "tab",
+        "property": "padding",
+        "value": "8px 0px"
+      },
+      {
+        "element": "tab",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "tab",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "tab",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "tab",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "tab",
+        "property": "color",
+        "value": "#737373"
+      },
+      {
+        "element": "tab",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "tab",
+        "property": "width",
+        "value": "27.3px"
+      },
+      {
+        "element": "table",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 72
+        }
+      },
+      {
+        "element": "table",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "table",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "table",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "table",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "table",
+        "property": "height",
+        "value": "266px"
+      },
+      {
+        "element": "table",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "header-row",
+        "property": "padding",
+        "value": "0px 0px 0px 8px",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 76
+        }
+      },
+      {
+        "element": "header-row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "header-row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "header-row",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "header-row",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "header-row",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "header-row",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "header-label",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "header-label",
+        "property": "fontWeight",
+        "value": "700",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 79
+        }
+      },
+      {
+        "element": "header-label",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "header-label",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "header-label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "header-label",
+        "property": "width",
+        "value": "388px"
+      },
+      {
+        "element": "rows",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 84
+        }
+      },
+      {
+        "element": "rows",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "rows",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "rows",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "rows",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "rows",
+        "property": "height",
+        "value": "234px"
+      },
+      {
+        "element": "rows",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "0px 0px 0px 8px",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 132
+        }
+      },
+      {
+        "element": "row",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 135
+        }
+      },
+      {
+        "element": "row",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 134
+        }
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "30px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "row-link",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row-link",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row-link",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row-link",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "row-link",
+        "property": "height",
+        "value": "17px"
+      },
+      {
+        "element": "row-link",
+        "property": "width",
+        "value": "5px"
+      },
+      {
+        "element": "count",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "count",
+        "property": "fontWeight",
+        "value": "700",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 149
+        }
+      },
+      {
+        "element": "count",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "count",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "count",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "count",
+        "property": "width",
+        "value": "18.5px"
+      },
+      {
+        "element": "share",
+        "property": "padding",
+        "value": "0px 0px 0px 12px",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 163
+        }
+      },
+      {
+        "element": "share",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "share",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "share",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "share",
+        "property": "color",
+        "value": "#737373",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 162
+        }
+      },
+      {
+        "element": "share",
+        "property": "height",
+        "value": "21px"
+      },
+      {
+        "element": "share",
+        "property": "width",
+        "value": "50px"
+      },
+      {
+        "element": "more",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "more",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "more",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "more",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "more",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "more",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "more",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "more",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "more",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "more",
+        "property": "width",
+        "value": "92.6px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "panel",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "tablist",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "tab-active",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "tab",
+        "property": "color",
+        "value": "#a1a1a1",
+        "variant": "dark"
+      },
+      {
+        "element": "table",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "header-row",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "header-label",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "rows",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "row-link",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "count",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "share",
+        "property": "color",
+        "value": "#a1a1a1",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/metrics/ListTable.tsx",
+          "line": 162
+        }
+      },
+      {
+        "element": "more",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "tab-active",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab-active",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "tab",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "more",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-06T22:15:11.688Z"
+  },
+  "recordings": [
+    {
+      "flow": "tabs-then-rows",
+      "file": "recordings/overview.pages-table.tabs-then-rows.light.webm",
+      "frames": [
+        "recordings/overview.pages-table.tabs-then-rows.01.light.webp",
+        "recordings/overview.pages-table.tabs-then-rows.02.light.webp",
+        "recordings/overview.pages-table.tabs-then-rows.03.light.webp",
+        "recordings/overview.pages-table.tabs-then-rows.04.light.webp",
+        "recordings/overview.pages-table.tabs-then-rows.05.light.webp",
+        "recordings/overview.pages-table.tabs-then-rows.06.light.webp",
+        "recordings/overview.pages-table.tabs-then-rows.07.light.webp",
+        "recordings/overview.pages-table.tabs-then-rows.08.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the Path tab"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "URL tab focused, not yet shown"
+        },
+        {
+          "key": "Enter",
+          "note": "Show URL"
+        },
+        {
+          "key": "ArrowLeft",
+          "note": "Back to Path"
+        },
+        {
+          "key": "Enter",
+          "note": "Show Path"
+        },
+        {
+          "key": "Tab",
+          "note": "Into the panel"
+        },
+        {
+          "key": "Tab",
+          "note": "First row: only its path is read"
+        },
+        {
+          "key": "Tab",
+          "note": "Second row"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 12255
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tabs-then-rows",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "tab, Path, selected, 1 control, not disabled, position 1, set size 4"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": [
+          "tab, URL, not selected, not disabled, position 2, set size 4"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "ArrowLeft",
+        "spoken": [
+          "tab, Path, not selected, not disabled, position 1, set size 4"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "tabpanel, Path"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, /"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, /getting-started"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-06T22:15:27.497Z"
+  },
+  "refusedHosts": []
+}

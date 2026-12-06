@@ -1,15 +1,15 @@
 // The part page's last two steps. "Get it": the kit's install command, what it is and what its
 // licence means for your app, what it fixes, and the catalogue component it's built on (the full
 // comparison with that component waits behind a disclosure). "Check it": the original and the
-// kit side by side in the selected state, at the same scale, with that state's score, then the
-// totals and the command to check it yourself. Both render only when the part has a kit; a part
-// without one shows no placeholder.
+// kit in the selected state at the same scale, then every check on both, and the command to run
+// the same checks on your own page. Both render only when the part has a kit.
+import { humanizeSlug } from "@cc/core";
 import { copyVerdict } from "@cc/core/sites";
-import { button, chip, Icon } from "@cc/ui";
+import { button, cn, Icon, SegmentedControl } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import type { PartView } from "../../lib/sites.server.ts";
-import { copyText } from "../../lib/store.ts";
+import { captureDate } from "../../lib/sites.ts";
 import {
   gradeOf,
   type KitRender,
@@ -20,32 +20,15 @@ import {
   stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
+import { CopyCommand } from "./CopyCommand.tsx";
 import { CAPTURE_SCALE, MAT, MAT_PX, MAX_REAL_SCALE, matStyle, SPECIMEN } from "./Crop.tsx";
-import { behaviourLine, Diff, Row, Rows, SameScale } from "./Inspector.tsx";
+import { behaviourLine, Diff, DisclosureRow, Row, Rows, SameScale } from "./Inspector.tsx";
 import { More } from "./More.tsx";
 import { PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
-import { useRovingRow } from "./useRovingRow.ts";
 
-/** A command in a pill with a Copy button: the thing to paste into a terminal. */
-export function CopyCommand({ cmd, what }: { cmd: string; what: string }) {
-  return (
-    <div className="flex h-10 w-full max-w-2xl min-w-0 items-center gap-2 rounded-full bg-surface-2 pr-1 pl-4">
-      <code className="min-w-0 flex-1 truncate font-mono text-meta text-fg" title={cmd}>
-        {cmd}
-      </code>
-      <button
-        type="button"
-        onClick={() => copyText(cmd, `${what} copied`)}
-        className={button("ghost", "sm", "shrink-0 text-fg")}
-        data-tip={`Copy the ${what.toLowerCase()}`}
-      >
-        <Icon name="copy" size={14} />
-        Copy
-      </button>
-    </div>
-  );
-}
+/** An install command that points at a kit server on this machine, not a public registry. */
+const LOCAL_REGISTRY = /\/\/(localhost|127\.0\.0\.1)[:/]/;
 
 /**
  * What the kit is, said so the two kinds can't be confused: the product's own code, or new code
@@ -97,14 +80,22 @@ export function GetIt({
   const basis = basisId ? (part.matches.find((m) => m.id === basisId) ?? null) : null;
   const graded = basis ? gradeOf(t, basis.id) : null;
   const basisName = basis
-    ? `${basis.library} ${basis.title.toLowerCase()}`
+    ? `${basis.library} ${basis.title}`
     : kit.basis
-      ? `${kit.basis.library} ${kit.basis.item}`
+      ? `${kit.basis.library} ${humanizeSlug(kit.basis.item)}`
       : null;
   const copyleft = site && !site.copy.canCopyIntoClosedSource && site.copy.policy !== "unknown";
+  const n = kit.fixes.length;
   return (
-    <div className="flex flex-col gap-4">
-      <CopyCommand cmd={kit.installCmd} what="Install command" />
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-2">
+        <CopyCommand cmd={kit.installCmd} what="Install command" />
+        {LOCAL_REGISTRY.test(kit.installCmd) && (
+          <p className="text-caption text-fg-muted">
+            Local dev registry: works only while Kesai's kit server runs on this machine.
+          </p>
+        )}
+      </div>
       <Rows>
         <Row label="What it is">
           {kindLine(kit, siteName, site)}
@@ -115,70 +106,66 @@ export function GetIt({
             <Link
               to="/compare/$type"
               params={{ type: part.type }}
-              className={`inline-flex min-h-6 items-center ${inlineLink}`}
+              className={`inline-flex min-h-6 pointer-coarse:min-h-11 items-center ${inlineLink}`}
               data-tip={`Every library's ${part.typeLabel.toLowerCase()}, compared`}
             >
               {basisName}
             </Link>
           </Row>
         )}
-        {kit.fixes.length === 0 && kit.kind === "extracted" && t.a11y && (
+        {n === 0 && kit.kind === "extracted" && t.a11y && (
           // The original's code, so the original's behaviour, gaps included.
           <Row label="Behaviour">Same as the original: {behaviourLine(t.a11y)}</Row>
         )}
-        {kit.fixes.length > 0 && (
-          <Row label="Fixes">
-            <More
-              summary={`Fixes ${kit.fixes.length} ${kit.fixes.length === 1 ? "issue" : "issues"} in the original`}
-            >
-              <ul className="flex flex-col gap-3">
-                {kit.fixes.map((f) => (
-                  <li key={f.check}>
-                    <PassMark pass>
-                      {checkLabel(t, f.check)}
-                      <span className="mt-1 block text-fg-muted">{f.note}</span>
-                    </PassMark>
-                  </li>
-                ))}
-              </ul>
-            </More>
-          </Row>
+        {n > 0 && (
+          <DisclosureRow
+            label="Fixes"
+            summary={`${n} ${n === 1 ? "issue" : "issues"} in the original`}
+          >
+            <ul className="flex max-w-prose flex-col gap-3">
+              {kit.fixes.map((f) => (
+                <li key={f.check}>
+                  <PassMark pass>
+                    {checkLabel(t, f.check)}
+                    <span className="mt-1 block text-fg-muted">{f.note}</span>
+                  </PassMark>
+                </li>
+              ))}
+            </ul>
+          </DisclosureRow>
         )}
         {copyleft && site && (
-          <Row label="Original">
-            <More
-              summary={`${licenceShort(site.licence)}: your app must be ${licenceShort(site.licence).split("-")[0]} too`}
+          <DisclosureRow
+            label="Original"
+            summary={`${licenceShort(site.licence)}: your app must be ${licenceShort(site.licence).split("-")[0]} too`}
+          >
+            <p className="max-w-prose text-fg-muted">
+              {siteName}'s own code is {licenceShort(site.licence)}. Copy it and your app must be
+              released under the same licence.{" "}
+              {kit.cleanRoom
+                ? `This kit was written from a spec without that code, so it's ${licenceShort(kit.licence)}.`
+                : ""}
+            </p>
+            <a
+              href={t.source.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={`mt-3 inline-flex min-h-11 items-center gap-1 ${inlineLink}`}
             >
-              <p className="text-fg-muted">
-                {siteName}'s own code is {licenceShort(site.licence)}. Copy it and your app must be
-                released under the same licence.{" "}
-                {kit.cleanRoom
-                  ? `This kit was written from a spec without that code, so it's ${licenceShort(kit.licence)}.`
-                  : ""}
-              </p>
-              <a
-                href={t.source.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className={`mt-3 inline-flex min-h-6 items-center gap-1 ${inlineLink}`}
-              >
-                Open the original source
-                <Icon name="arrowUpRight" size={12} className="text-fg-muted" />
-              </a>
-            </More>
-          </Row>
+              Open the original source
+              <Icon name="arrowUpRight" size={12} className="text-fg-muted" />
+            </a>
+          </DisclosureRow>
         )}
       </Rows>
       {basis && (
         // For someone weighing the plain component instead of the kit: worth a screen, so asked for.
-        <div className="mt-4">
-          <More summary={`Compare with plain ${basis.library}`} wide>
-            <div className="flex flex-col gap-6">
-              <SameScale part={part} entry={basis} siteName={siteName} grade={graded} />
-              {graded && <Diff graded={graded} />}
-            </div>
-          </More>
-        </div>
+        <More summary={`Compare with plain ${basis.library}`} wide>
+          <div className="flex flex-col gap-6">
+            <SameScale part={part} entry={basis} siteName={siteName} grade={graded} />
+            {graded && <Diff graded={graded} />}
+          </div>
+        </More>
       )}
     </div>
   );
@@ -191,34 +178,34 @@ function pct(score: number): string {
 }
 
 /**
- * Side by side, both images sit at 100% scale, top-aligned, in the same window this tall
+ * Side by side, both images sit at real scale, top-aligned, in the same window this tall
  * (≈520px panes with their 24px padding), so the same rows line up; "Show full height"
  * lifts the window on both at once.
  */
 const PAIR_WINDOW_H = 472;
 
 /**
- * One side of the proof pair: a label, then the image on the stage colour. Stacked on phones,
- * each image scales to the column; side by side, both are at real size in a shared window.
+ * One side of the proof pair: a label, then the image on the stage colour, at the shared scale.
+ * Each image is laid out at its own size, so a render a few pixels off the original's shows as it
+ * is rather than stretched to match.
  */
 function ProofPane({
   label,
-  note,
   image,
   alt,
   scale,
   clip,
+  className,
   children,
 }: {
   label: string;
-  /** Said beside the label, muted (a placeholder image says so here). */
-  note?: string;
   image: StateImage | null;
   alt: string;
   /** Real-size scale shared by both panes, so they compare at the same scale. */
   scale: number;
-  /** Side by side, clip both to the shared window (top-aligned) instead of full height. */
+  /** Clip to the shared window (top-aligned) instead of full height. */
   clip: boolean;
+  className?: string;
   children?: ReactNode;
 }) {
   const real = image ? (image.width / CAPTURE_SCALE) * scale : 0;
@@ -227,16 +214,14 @@ function ProofPane({
     "--window": `${PAIR_WINDOW_H}px`,
   } as CSSProperties;
   return (
-    <figure className="flex min-w-0 flex-col gap-3">
-      <figcaption className="flex min-w-0 items-baseline justify-between gap-4 text-ui">
-        <span className="min-w-0 truncate text-fg" title={note ? `${label}, ${note}` : label}>
-          {label}
-          {note && <span className="text-fg-muted">, {note}</span>}
-        </span>
-      </figcaption>
+    <figure className={cn("flex min-w-0 flex-col gap-3", className)}>
+      <figcaption className="text-ui font-medium text-fg">{label}</figcaption>
       <div className="flex min-h-80 flex-1 justify-center overflow-hidden rounded-card bg-stage p-6 shadow-tile">
         <div
-          className={`flex min-w-0 flex-1 items-start justify-center overflow-hidden ${clip ? "md:max-h-(--window)" : ""}`}
+          className={cn(
+            "flex min-w-0 flex-1 items-start justify-center overflow-hidden",
+            clip && "max-h-(--window)",
+          )}
           style={width}
         >
           {image ? (
@@ -259,14 +244,182 @@ function ProofPane({
   );
 }
 
+/**
+ * The original and the kit in one state, at one scale. Side by side from 768px; below that, one
+ * pane with an Original | Kit switch, so the two are compared in the same place, not a screen
+ * apart.
+ *
+ * Mount point: `CompareSlider` (one pane with a divider and a difference view) replaces this
+ * component when it lands; it takes the same props.
+ */
+function ProofPair({
+  siteName,
+  original,
+  kit,
+  unreached,
+  alt,
+}: {
+  siteName: string;
+  original: StateImage | null;
+  kit: KitRender | null;
+  /** The kit couldn't be driven into this state: its pane says so instead of an image. */
+  unreached: { note: string | null } | null;
+  /** "<part>, <state>", for both images' alt text. */
+  alt: { original: string; kit: string };
+}) {
+  const [fullHeight, setFullHeight] = useState(false);
+  const [side, setSide] = useState<"original" | "kit">("kit");
+  // Same scale for both: tall parts at 1×, small ones up to the stage's real-size cap.
+  const scale = original && original.height > original.width * 1.3 ? 1 : MAX_REAL_SCALE;
+  // A part taller than the window is clipped until expanded, on both at once.
+  const realH = (img: StateImage | null) =>
+    img ? (img.height / CAPTURE_SCALE) * scale + MAT_PX : 0;
+  const tall = Math.max(realH(original), realH(kit)) > PAIR_WINDOW_H;
+  const clip = tall && !fullHeight;
+  return (
+    <div className="flex flex-col gap-4">
+      <SegmentedControl
+        label="Show"
+        value={side}
+        onChange={setSide}
+        options={[
+          { value: "original", label: siteName },
+          { value: "kit", label: "Kit" },
+        ]}
+        className="self-start md:hidden"
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        <ProofPane
+          label={siteName}
+          image={original}
+          alt={alt.original}
+          scale={scale}
+          clip={clip}
+          className={side === "original" ? "" : "max-md:hidden"}
+        />
+        <ProofPane
+          label="Kit"
+          image={unreached ? null : kit}
+          alt={alt.kit}
+          scale={scale}
+          clip={clip}
+          className={side === "kit" ? "" : "max-md:hidden"}
+        >
+          {unreached && (
+            <div className="flex max-w-sm flex-col gap-2 self-center text-center">
+              <p className="text-ui font-medium text-fg">Not reached</p>
+              {unreached.note && <p className="text-ui text-fg-muted">{unreached.note}</p>}
+            </div>
+          )}
+        </ProofPane>
+      </div>
+      {tall && (
+        <button
+          type="button"
+          aria-expanded={fullHeight}
+          onClick={() => setFullHeight((x) => !x)}
+          className={button("ghost", "sm", "self-start text-fg")}
+        >
+          <Icon name="chevronDown" size={14} className={fullHeight ? "rotate-180" : ""} />
+          {fullHeight ? "Show less" : "Show full height"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** A pass or a fail in a table cell, said in words for screen readers. */
+function Verdict({ pass }: { pass: boolean | null }) {
+  if (pass === null) return <span className="text-fg-muted">Not run</span>;
+  return (
+    <span className={cn("inline-flex items-center", pass ? "text-ok" : "text-warn")}>
+      <Icon name={pass ? "check" : "x"} size={16} />
+      <span className="sr-only">{pass ? "Passes" : "Fails"}</span>
+    </span>
+  );
+}
+
+const KIND_LABEL = { keyboard: "Keyboard", axe: "Axe" } as const;
+
+/**
+ * Every check, the original against the kit, grouped by how it ran (keyboard script or axe rule);
+ * within a group, the original's failures first.
+ */
+function CheckTable({ part, siteName }: { part: PartView; siteName: string }) {
+  const t = part.teardown;
+  const v = t?.verification;
+  if (!t || !v) return null;
+  const originalChecks =
+    v.original?.behaviour.checks ??
+    (t.a11y?.keyboard ?? []).map((k) => ({ id: k.id, pass: k.pass, note: k.note }));
+  const byId = new Map(originalChecks.map((c) => [c.id, c]));
+  const rows = v.behaviour.checks
+    .map((kit) => ({
+      id: kit.id,
+      kind: kit.kind ?? "keyboard",
+      kit,
+      original: byId.get(kit.id) ?? null,
+    }))
+    .sort((a, b) => Number(a.original?.pass ?? true) - Number(b.original?.pass ?? true));
+  const groups = (["keyboard", "axe"] as const)
+    .map((kind) => ({ kind, rows: rows.filter((r) => r.kind === kind) }))
+    .filter((g) => g.rows.length > 0);
+  const col = "w-20 text-center sm:w-32";
+  return (
+    <table className="w-full max-w-3xl text-left text-ui">
+      <caption className="sr-only">Checks, {siteName} against the kit</caption>
+      <thead>
+        <tr className="text-caption text-fg-muted">
+          <th scope="col" className="pb-3 font-normal">
+            Check
+          </th>
+          <th scope="col" className={cn(col, "pb-3 font-normal")}>
+            {siteName}
+          </th>
+          <th scope="col" className={cn(col, "pb-3 font-normal")}>
+            Kit
+          </th>
+        </tr>
+      </thead>
+      {groups.map((g) => (
+        <tbody key={g.kind}>
+          {groups.length > 1 && (
+            <tr>
+              <th scope="colgroup" colSpan={3} className="pt-6 pb-2 font-medium text-fg">
+                {KIND_LABEL[g.kind]}
+              </th>
+            </tr>
+          )}
+          {g.rows.map((r) => {
+            const note =
+              r.original && !r.original.pass ? r.original.note : !r.kit.pass ? r.kit.note : null;
+            return (
+              <tr key={r.id} className="border-t border-line">
+                <th scope="row" className="py-3 pr-4 align-top font-normal text-fg">
+                  {checkLabel(t, r.id)}
+                  {note && <span className="mt-1 block text-caption text-fg-muted">{note}</span>}
+                </th>
+                <td className={cn(col, "py-3 align-top")}>
+                  <Verdict pass={r.original?.pass ?? null} />
+                </td>
+                <td className={cn(col, "py-3 align-top")}>
+                  <Verdict pass={r.kit.pass} />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      ))}
+    </table>
+  );
+}
+
 export function CheckIt({
-  siteSlug,
   siteName,
   part,
   current,
   onCurrent,
 }: {
-  siteSlug: string;
   siteName: string;
   part: PartView;
   /** The state selected in "See it"; picking one here moves both. */
@@ -276,24 +429,23 @@ export function CheckIt({
   const t = part.teardown;
   const v = t?.verification;
   const pageTheme = useDocumentTheme();
-  const [fullHeight, setFullHeight] = useState(false);
-  // Scores per state and variant (light, dark, phone); one chip per state.
-  const scored = (v?.visual?.perState ?? []).filter((s) =>
-    t?.states.some((x) => x.state === s.state),
+  // Scores per state and variant (light, dark, phone) that have a kit render to show. A state
+  // without a render says nothing rather than "not reached".
+  // A state the kit couldn't be driven into is kept and said: "Not reached", with why.
+  const scored = (v?.visual?.perState ?? []).filter(
+    (s) =>
+      t?.states.some((x) => x.state === s.state) &&
+      (s.reached === false ||
+        t.kitRenders.some((r) => r.state === s.state && r.variant === s.variant)),
   );
   const keys: string[] = [...new Set(scored.map((s) => s.state))];
-  const { ref, onKeyDown } = useRovingRow<HTMLDivElement>(
-    keys,
-    keys.includes(current) ? current : (keys[0] ?? ""),
-    onCurrent,
-  );
   if (!t?.kit || !v) return null;
 
-  const keyboard = t.a11y?.keyboard ?? [];
-  const original = v.original?.behaviour ?? {
-    passed: keyboard.filter((k) => k.pass).length,
-    total: keyboard.length,
-  };
+  // The portable behaviour spec the kit installs: the same checks, runnable on your page.
+  const spec = t.kit.files.find((f) => f.endsWith(".kesai.spec.ts")) ?? null;
+  // Transcribed from the capture rather than run now (Excalidraw's keyboard checks).
+  const recorded = v.original?.origin === "recorded";
+  const checked = captureDate(v.checkedAt);
   // The pair follows "See it"; on "On screen" (or a state the check didn't score) it shows the
   // first scored state, in the page's theme when that variant was scored, else light.
   const state = keys.includes(current) ? current : keys[0];
@@ -311,122 +463,81 @@ export function CheckIt({
   const render: KitRender | null = pick
     ? (t.kitRenders.find((r) => r.state === pick.state && r.variant === pick.variant) ?? null)
     : null;
-  // Same scale for both: tall parts at 1×, small ones up to the stage's real-size cap.
-  const scale =
-    originalImage && originalImage.height > originalImage.width * 1.3 ? 1 : MAX_REAL_SCALE;
   const stateName = pick ? stateLabel(pick.state).toLowerCase() : "";
-  // Side by side, both at real size; a part taller than the window is clipped until expanded.
-  const realH = (img: StateImage | null) =>
-    img ? (img.height / CAPTURE_SCALE) * scale + MAT_PX : 0;
-  const tall = Math.max(realH(originalImage), realH(render)) > PAIR_WINDOW_H;
-  const clip = tall && !fullHeight;
+  const unreached = pick?.reached === false ? { note: pick.note ?? null } : null;
+  // States the check lists but couldn't score (no original screenshot): said, not hidden.
+  const missing = v.visual?.missing ?? [];
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex max-w-5xl flex-col gap-10">
       {pick && (
-        <div className="flex max-w-5xl flex-col gap-4">
-          <div className="grid gap-4 md:grid-cols-2">
-            <ProofPane
-              label={siteName}
-              image={originalImage}
-              alt={`${siteName} ${part.label}, ${stateName}`}
-              scale={scale}
-              clip={clip}
+        <div className="flex flex-col gap-4">
+          {keys.length > 1 && (
+            <SegmentedControl
+              label="State checked"
+              value={pick.state}
+              onChange={onCurrent}
+              options={keys.map((k) => ({ value: k, label: stateLabel(k as PartState) }))}
+              className="max-w-full self-start overflow-x-auto [scrollbar-width:none]"
             />
-            <ProofPane
-              label="Kit"
-              note={
-                render?.placeholder
-                  ? `placeholder: ${siteName}'s capture until it's rendered`
-                  : undefined
-              }
-              image={render}
-              alt={`The kit's ${part.label.toLowerCase()}, ${stateName}`}
-              scale={scale}
-              clip={clip}
-            >
-              {!render && (
-                <p className="max-w-xs self-center text-center text-ui text-fg-muted">
-                  Not reached: the check couldn't get the kit to this state.
-                </p>
-              )}
-            </ProofPane>
-          </div>
-          {tall && (
-            <div className="hidden md:block">
-              <button
-                type="button"
-                aria-expanded={fullHeight}
-                onClick={() => setFullHeight((x) => !x)}
-                className={button("ghost", "sm", "text-fg")}
-              >
-                <Icon name="chevronDown" size={14} className={fullHeight ? "rotate-180" : ""} />
-                {fullHeight ? "Show less" : "Show full height"}
-              </button>
-            </div>
           )}
-          <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
-            <div
-              ref={ref}
-              role="toolbar"
-              aria-label="States checked"
-              onKeyDown={onKeyDown}
-              className="flex min-w-0 flex-wrap gap-2"
-            >
-              {keys.map((k) => {
-                const on = k === pick.state;
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    data-key={k}
-                    aria-pressed={on}
-                    tabIndex={on ? 0 : -1}
-                    onClick={() => onCurrent(k)}
-                    className={chip(on)}
-                  >
-                    {stateLabel(k as PartState)}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="text-ui text-fg" aria-live="polite">
-              {/* Every scored variant of this state, as measured: phone scores are low and
-                  shown as they are. */}
-              Like the original:{" "}
-              {variants
-                .map((s) => {
-                  const reached = t.kitRenders.some(
-                    (r) => r.state === s.state && r.variant === s.variant,
-                  );
-                  return `${VARIANT_WORD[s.variant]} ${reached ? pct(s.score) : "not reached"}`;
-                })
-                .join(", ")}
+          <ProofPair
+            key={`${pick.state}.${pick.variant}`}
+            siteName={siteName}
+            original={originalImage}
+            kit={render}
+            unreached={unreached}
+            alt={{
+              original: `${siteName} ${part.label}, ${stateName}`,
+              kit: `The kit's ${part.label.toLowerCase()}, ${stateName}`,
+            }}
+          />
+          <p className="text-ui text-fg" aria-live="polite">
+            {/* Every rendered variant of this state, as measured: low phone scores are shown
+                as they are. The overall figure is in the scorecard. */}
+            Looks alike in this state:{" "}
+            {variants
+              .map((s) =>
+                s.reached === false
+                  ? `${VARIANT_WORD[s.variant]} not reached`
+                  : `${VARIANT_WORD[s.variant]} ${pct(s.score)}`,
+              )
+              .join(", ")}
+          </p>
+          {missing.length > 0 && (
+            <p className="text-caption text-fg-muted">
+              Not scored:{" "}
+              {missing
+                .map(
+                  (m) =>
+                    `${stateLabel(m.state).toLowerCase()} (${VARIANT_WORD[m.variant]}), ${m.why}`,
+                )
+                .join("; ")}
             </p>
-          </div>
+          )}
         </div>
       )}
-      <Rows>
-        <Row label="Behaviour">
-          {original.total > 0 && `Original ${original.passed} of ${original.total}, `}
-          kit {v.behaviour.passed} of {v.behaviour.total} checks pass
-        </Row>
-        {v.visual && (
-          <Row label="Looks">
-            {pct(v.visual.score)} like the original overall
-            {v.original?.visual && (
-              <span className="text-fg-muted">
-                {" "}
-                (the original against its own capture: {pct(v.original.visual.score)})
-              </span>
-            )}
-          </Row>
-        )}
-      </Rows>
-      <CopyCommand
-        cmd={`bunx @kesai/verify ${siteSlug}/${part.slug} --url http://localhost:5173/<your-page>`}
-        what="Verify command"
-      />
+      <div className="flex flex-col gap-3">
+        <CheckTable part={part} siteName={siteName} />
+        <p className="text-caption text-fg-muted">
+          {[
+            checked && `Checked ${checked}`,
+            recorded && `${siteName}'s results recorded from the capture, not re-run`,
+          ]
+            .filter(Boolean)
+            .join(". ")}
+          {(checked || recorded) && "."}
+        </p>
+      </div>
+      {spec && (
+        <div className="flex flex-col gap-3">
+          <p className="text-ui text-fg">Run the same checks on your page</p>
+          <CopyCommand
+            cmd={`KESAI_URL=<your page> npx playwright test ${spec}`}
+            what="Test command"
+          />
+        </div>
+      )}
     </div>
   );
 }

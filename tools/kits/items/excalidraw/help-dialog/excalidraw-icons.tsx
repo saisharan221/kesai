@@ -1,3 +1,5 @@
+import type * as React from "react";
+
 // SPDX-License-Identifier: MIT
 // From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns
 //
@@ -20,7 +22,6 @@
 //
 // Source: packages/excalidraw/components/icons.tsx (createIcon and the four icons the help
 // dialog and its button use), unchanged apart from dropping clsx and the RTL mirror option.
-import type * as React from "react";
 
 type Opts = { width?: number; height?: number } & React.SVGProps<SVGSVGElement>;
 

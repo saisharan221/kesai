@@ -6,6 +6,7 @@
     "item": "command"
   },
   "registryUrl": "http://localhost:3421/r/twenty/command-menu.json",
+  "registryPath": "r/twenty/command-menu.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/command-menu.json",
   "files": [
     "components/twenty-command-menu.tsx",
@@ -28,5 +29,6 @@
   "cleanRoom": {
     "specPath": "tools/kits/specs/twenty/command-menu.md",
     "builderSawSource": false
-  }
+  },
+  "hash": "kh1:sha256:06dbc5461d7857c3ccacf4b800469a1dc431d170d8a1db070b715b9f3d424e38"
 }

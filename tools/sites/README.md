@@ -86,6 +86,12 @@ pages read the result instead of re-deriving it.
   stores each recording's webm and frames under content-hashed keys, and `publish-sites`
   uploads them with the screenshots (`--skip-upload` skips both). The gate fails a
   screen-reader step that doesn't name its key.
+- **Kit renders** (E's `tools/verify/results/<site>/<part>/kit-<state>-<variant>.webp`) attach as
+  `verification.renders` and are stored under content-hashed keys like crops, so production shows
+  them. An original run transcribed from the capture carries `origin: "recorded"`.
+- **Publish guards**: a `build-sites --only X` bundle records `only`, and publish deletes nothing
+  outside those sites. Publish refuses an empty `app.previews`, or one missing more than half the
+  previews the build matches against (`--allow-shrink` to override the second).
 - **Licence per file**: `bun run licences --only <site>` reads every file the site's parts and
   kits touch at the pinned commit (from GitHub, or `--repo <clone>`) and writes
   `licences/<site>.json` with each file's licence and the evidence (SPDX header, `@license`

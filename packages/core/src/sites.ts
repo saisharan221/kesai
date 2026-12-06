@@ -1139,6 +1139,14 @@ export const partKitSchema = z
       .optional(),
     /** The shadcn registry item JSON. */
     registryUrl,
+    /**
+     * The item's path on any registry host, `r/<site>/<part>.json`: compose it with another
+     * origin (a mirror, a local registry) instead of parsing `registryUrl`.
+     */
+    registryPath: z
+      .string()
+      .regex(/^r\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.json$/, "Use r/<site>/<part>.json")
+      .optional(),
     /** e.g. `npx shadcn@latest add https://kits.kesai.dev/twenty/command-menu.json` */
     installCmd: z.string().trim().min(8).max(300),
     /** Files the item installs, relative to the consuming project. */
@@ -1171,6 +1179,14 @@ export const partKitSchema = z
      * site's pinned commit. The per-file licence check reads these.
      */
     sourceFiles: z.array(repoRelative).max(60).optional(),
+    /**
+     * The kit's hash (`@cc/core/kit-hash`, recipe kh1), computed by build-sites from the current
+     * item files; never authored. The gate compares it with the verification's `kitHash`.
+     */
+    hash: z
+      .string()
+      .regex(/^kh1:sha256:[0-9a-f]{64}$/)
+      .optional(),
   })
   .strict()
   .superRefine((k, ctx) => {
@@ -1195,6 +1211,13 @@ export const partKitSchema = z
         message: "An extracted kit lists the product files it came from",
       });
     }
+    if (k.kind === "rebuild" && k.sourceFiles?.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["sourceFiles"],
+        message: "A clean-room rebuild contains none of the product's files",
+      });
+    }
     if (k.kind === "extracted" && k.basis) {
       ctx.addIssue({ code: "custom", path: ["basis"], message: "Only a rebuild has a basis" });
     }
@@ -1213,8 +1236,30 @@ export type PartKit = z.output<typeof partKitSchema>;
 
 const checkId = z.string().regex(CHECK_ID_RE, "Use a kebab-case check id, e.g. escape-closes");
 
+/** How a run's results were obtained: run now, or transcribed from an earlier capture. */
+export const VERIFICATION_ORIGINS = ["live", "recorded"] as const;
+
+/** One kit render per state and variant (E's `kit-<state>-<variant>.webp`); `key` once stored. */
+export const kitRenderSchema = z
+  .object({
+    state: z.enum(PART_STATES),
+    variant: z.enum(SCREEN_VARIANTS),
+    key: z.string().trim().min(1),
+    /** The render's size in px, set by build-sites from the file so a page lays it out as is. */
+    width: z.number().int().positive().optional(),
+    height: z.number().int().positive().optional(),
+  })
+  .strict();
+export type KitRender = z.output<typeof kitRenderSchema>;
+
 /** What a verification run was against: the kit, or the original product (same checks). */
 export const VERIFICATION_TARGETS = ["kit", "original"] as const;
+
+/** How a behaviour check ran. */
+export const CHECK_KINDS = ["keyboard", "axe"] as const;
+/** The lowest size score a kit may have and still count as a match for the original. */
+export const KIT_SIZE_MIN = 0.95;
+const cssSize = z.object({ w: z.number().positive(), h: z.number().positive() }).strict();
 
 const verificationRunSchema = z
   .object({
@@ -1229,6 +1274,8 @@ const verificationRunSchema = z
                 id: checkId,
                 pass: z.boolean(),
                 note: z.string().trim().min(3).max(300).optional(),
+                /** How the check ran: a keyboard script, or an axe rule. */
+                kind: z.enum(CHECK_KINDS).optional(),
               })
               .strict(),
           )
@@ -1266,18 +1313,80 @@ const verificationRunSchema = z
                 state: z.enum(PART_STATES),
                 variant: z.enum(SCREEN_VARIANTS),
                 score: z.number().min(0).max(1),
+                /**
+                 * `false`: the kit could not be driven into this state. It scores 0 (and stays in
+                 * the mean), and `note` says why, so a page can say "Not reached".
+                 */
+                reached: z.literal(false).optional(),
+                note: z.string().trim().min(3).max(300).optional(),
               })
-              .strict(),
+              .strict()
+              .superRefine((x, ctx) => {
+                if (x.reached === false && !x.note) {
+                  ctx.addIssue({
+                    code: "custom",
+                    path: ["note"],
+                    message: "Say why it was not reached",
+                  });
+                }
+                if (x.reached === false && x.score !== 0) {
+                  ctx.addIssue({
+                    code: "custom",
+                    path: ["score"],
+                    message: "An unreached state scores 0",
+                  });
+                }
+              }),
           )
           .max(40)
           .refine(
             (s) => new Set(s.map((x) => `${x.state}.${x.variant}`)).size === s.length,
             "Each state and variant once",
           ),
+        /** States the capture lists that have no original screenshot to compare against. */
+        missing: z
+          .array(
+            z
+              .object({
+                state: z.enum(PART_STATES),
+                variant: z.enum(SCREEN_VARIANTS),
+                why: z.string().trim().min(3).max(300),
+              })
+              .strict(),
+          )
+          .max(40)
+          .optional(),
+        /**
+         * How close the kit's rendered size is to the original's, in CSS px; separate from the
+         * look score. The gate fails a score under KIT_SIZE_MIN.
+         */
+        size: z
+          .object({
+            score: z.number().min(0).max(1),
+            perState: z
+              .array(
+                z
+                  .object({
+                    state: z.enum(PART_STATES),
+                    variant: z.enum(SCREEN_VARIANTS),
+                    kit: cssSize,
+                    original: cssSize,
+                  })
+                  .strict(),
+              )
+              .max(40),
+          })
+          .strict()
+          .optional(),
       })
       .strict()
       .optional(),
     against: z.enum(VERIFICATION_TARGETS),
+    /**
+     * `live` (or absent): the checks were run by tools/verify. `recorded`: transcribed from a capture (the
+     * keyboard checks in site.json), not re-run; pages say which.
+     */
+    origin: z.enum(VERIFICATION_ORIGINS).optional(),
     checkedAt: z.string().datetime(),
   })
   .strict();
@@ -1292,6 +1401,16 @@ export const partVerificationSchema = verificationRunSchema
   .extend({
     against: z.literal("kit"),
     original: verificationRunSchema.extend({ against: z.literal("original") }).optional(),
+    /** The hash of the kit that was measured (`@cc/core/kit-hash`); the gate compares it. */
+    kitHash: z
+      .string()
+      .regex(/^kh1:sha256:[0-9a-f]{64}$/)
+      .optional(),
+    /**
+     * Kit renders per state and variant. Build stores each under a content-hashed key, like crops,
+     * so production shows the kit beside the original.
+     */
+    renders: z.array(kitRenderSchema).max(60).optional(),
   })
   .superRefine((v, ctx) => {
     if (!v.visual) {
@@ -1304,7 +1423,22 @@ export type PartVerification = z.output<typeof partVerificationSchema>;
 export const verificationFileSchema = z
   .object({ runs: z.array(z.unknown()).optional() })
   .passthrough()
-  .transform(({ runs: _runs, ...rest }) => rest)
+  .transform(({ runs, ...rest }) => {
+    // Until tools/verify writes `origin`, a raw original run whose url says "recorded in …" was
+    // transcribed from the capture, not run.
+    const original = rest.original as Record<string, unknown> | undefined;
+    const recorded = (runs ?? []).some(
+      (r) =>
+        typeof r === "object" &&
+        r !== null &&
+        (r as { against?: unknown }).against === "original" &&
+        /^recorded\b/i.test(String((r as { url?: unknown }).url ?? "")),
+    );
+    if (original && original.origin === undefined && recorded) {
+      return { ...rest, original: { ...original, origin: "recorded" } };
+    }
+    return rest;
+  })
   .pipe(partVerificationSchema);
 
 /** `DESIGN.md` path for a site, relative to its content folder (`DESIGN.md`, `design/DESIGN.md`). */
