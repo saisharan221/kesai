@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { type RecordedCheck, type SuiteCheck, suiteFor } from "./checks.ts";
+import type { RecordedAxeRule } from "./suite.ts";
 
 export const VERIFY_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /** Sites content; `KESAI_CONTENT_DIR` points at another checkout (e.g. an integration branch). */
@@ -33,6 +34,11 @@ export interface OriginalState {
   file: string;
   /** The part's box in that screenshot, relative 0–1. */
   box: Box;
+  /**
+   * Image px of margin around the box, as build-sites crops it: none for a part captured flush
+   * (`pad: 0`), else 10. The kit's render gets the same margin.
+   */
+  margin: number;
   note?: string;
 }
 
@@ -42,6 +48,11 @@ export interface PartData {
   label: string;
   type: string;
   role: string;
+  /**
+   * The original's axe run, if the capture made one: the rules it violated (empty when clean).
+   * Absent: axe never ran on the original, so no rule can be called "new".
+   */
+  axe?: { rules: RecordedAxeRule[] };
   checks: SuiteCheck[];
   states: OriginalState[];
   /** Viewport the original was captured at (desktop). */
@@ -54,8 +65,14 @@ interface RawPart {
   type: string;
   box?: Box;
   boxPhone?: Box;
+  /** Capture padding; build-sites crops with no margin only when it is 0 (default 4). */
+  pad?: number;
   states?: { state: string; variants: Variant[]; note?: string; box?: Box; boxPhone?: Box }[];
-  a11y?: { role: string; keyboard?: RecordedCheck[] };
+  a11y?: {
+    role: string;
+    keyboard?: RecordedCheck[];
+    axe?: { violations: number; rules?: RecordedAxeRule[] };
+  };
 }
 
 interface RawScreen {
@@ -95,6 +112,7 @@ export function loadPart(site: string, part: string, contentDir = CONTENT_DIR): 
           variant,
           file: shot,
           box,
+          margin: (p.pad ?? 4) === 0 ? 0 : 10,
           ...(s.note ? { note: s.note } : {}),
         });
       }
@@ -106,6 +124,7 @@ export function loadPart(site: string, part: string, contentDir = CONTENT_DIR): 
       type: p.type,
       role: p.a11y.role,
       checks: suiteFor(p.a11y.keyboard ?? []),
+      ...(p.a11y.axe ? { axe: { rules: p.a11y.axe.rules ?? [] } } : {}),
       states,
       viewport: { width: screen.width ?? 1440, height: screen.height ?? 900 },
     };

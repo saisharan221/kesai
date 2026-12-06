@@ -7,8 +7,12 @@
  * data-kesai-input, data-kesai-item (highlighted row: data-highlighted, aria-selected or
  * data-selected), data-kesai-expand. Override any selector with KESAI_ADAPTER='{"input":"…"}'.
  *
+ * axe runs on the open part through @axe-core/playwright (a devDependency of the kit). Every rule
+ * the original violated must pass, and the kit must add no violation the original didn't have.
+ *
  *   KESAI_URL=http://localhost:5173/command-menu npx playwright test command-menu.kesai.spec.ts
  */
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 /** How the suite finds the part. The defaults are the hook attributes a Kesai kit emits. */
@@ -604,6 +608,76 @@ export const CHECKS: Record<string, Check> = {
 // A part without a search field ("opening moves focus into the dialog") is the same check.
 CHECKS["open-moves-focus"] = CHECKS["open-focuses-input"] as Check;
 
+// ---------------------------------------------------------------------------------------------
+// axe, scoped to the part. The runner is supplied by the caller: the CLI injects axe-core, the
+// portable spec uses @axe-core/playwright. The verdicts are made here, the same for both.
+
+export interface AxeViolation {
+  id: string;
+  impact: string | null;
+  help: string;
+  nodes: number;
+}
+
+export type AxeRunner = (page: Page, include: string) => Promise<AxeViolation[]>;
+
+/** A rule the original violated when it was captured (`a11y.axe.rules`). */
+export interface RecordedAxeRule {
+  id: string;
+  impact: string;
+  help?: string;
+}
+
+/**
+ * Axe checks from the violations found in each rendered state. One check per rule the original
+ * violated (id = the axe rule id), passing when no state violates it; plus one failing check per
+ * rule the kit violates that the original didn't: a kit must not be worse.
+ */
+export function axeChecks(
+  found: { state: string; violations: AxeViolation[] }[],
+  original: RecordedAxeRule[],
+): CheckResult[] {
+  const where = new Map<string, { states: string[]; v: AxeViolation }>();
+  for (const f of found) {
+    for (const v of f.violations) {
+      const w = where.get(v.id) ?? { states: [], v };
+      w.states.push(f.state);
+      where.set(v.id, w);
+    }
+  }
+  const describe = (id: string) => {
+    const w = where.get(id);
+    if (!w) return "";
+    const states = w.states.slice(0, 4).join(", ") + (w.states.length > 4 ? ", …" : "");
+    return `axe ${id} (${w.v.impact ?? "unknown"}, ${w.v.nodes} node${w.v.nodes === 1 ? "" : "s"}): ${w.v.help}; in ${states}`;
+  };
+  const out: CheckResult[] = original.map((r) =>
+    where.has(r.id)
+      ? {
+          id: r.id,
+          pass: false,
+          note: `Still violated, as on the original. ${describe(r.id)}`.slice(0, 300),
+        }
+      : { id: r.id, pass: true, observed: { scanned: found.map((f) => f.state) } },
+  );
+  for (const id of where.keys()) {
+    if (original.some((r) => r.id === id)) continue;
+    out.push({
+      id,
+      pass: false,
+      note: `New: the original did not violate this. ${describe(id)}`.slice(0, 300),
+    });
+  }
+  return out;
+}
+
+/** Open the part and run axe on it: the default state, for runs that render no other states. */
+export async function axeOnOpen(page: Page, url: string, a: Adapter, runAxe: AxeRunner) {
+  await page.goto(url, { waitUntil: "load", timeout: 60_000 });
+  await openPart(page, a);
+  return runAxe(page, a.part);
+}
+
 /** Run one check on a fresh load of `url`. `prepare` runs before each navigation (themes, auth). */
 export async function runCheck(
   page: Page,
@@ -668,6 +742,14 @@ const ADAPTER: Adapter = {
   ...(process.env.KESAI_ADAPTER ? (JSON.parse(process.env.KESAI_ADAPTER) as Partial<Adapter>) : {}),
 };
 
+/** The axe rules the original violated when it was captured. */
+const ORIGINAL_AXE: RecordedAxeRule[] = [];
+
+const runAxe: AxeRunner = async (page, include) => {
+  const r = await new AxeBuilder({ page }).include(include).analyze();
+  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+};
+
 test.describe("Command menu behaviour (kesai twenty/command-menu)", () => {
   for (const c of PART_CHECKS) {
     test(`${c.id}: ${c.check}`, async ({ page }) => {
@@ -675,4 +757,22 @@ test.describe("Command menu behaviour (kesai twenty/command-menu)", () => {
       expect(r.pass, r.note).toBe(true);
     });
   }
+
+  // One test per axe rule the original violated, then one for anything new.
+  for (const rule of ORIGINAL_AXE) {
+    test(`${rule.id}: axe, violated on the original (${rule.impact})`, async ({ page }) => {
+      const violations = await axeOnOpen(page, URL_UNDER_TEST, ADAPTER, runAxe);
+      const c = axeChecks([{ state: "default", violations }], [rule])[0];
+      expect(c?.pass, c?.note).toBe(true);
+    });
+  }
+
+  test("axe: no violation the original didn't have", async ({ page }) => {
+    const violations = await axeOnOpen(page, URL_UNDER_TEST, ADAPTER, runAxe);
+    const known = new Set(ORIGINAL_AXE.map((r) => r.id));
+    const added = axeChecks([{ state: "default", violations }], ORIGINAL_AXE).filter(
+      (c) => !c.pass && !known.has(c.id),
+    );
+    expect(added.map((c) => `${c.id}: ${c.note}`)).toEqual([]);
+  });
 });

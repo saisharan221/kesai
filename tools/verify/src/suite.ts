@@ -601,6 +601,76 @@ export const CHECKS: Record<string, Check> = {
 // A part without a search field ("opening moves focus into the dialog") is the same check.
 CHECKS["open-moves-focus"] = CHECKS["open-focuses-input"] as Check;
 
+// ---------------------------------------------------------------------------------------------
+// axe, scoped to the part. The runner is supplied by the caller: the CLI injects axe-core, the
+// portable spec uses @axe-core/playwright. The verdicts are made here, the same for both.
+
+export interface AxeViolation {
+  id: string;
+  impact: string | null;
+  help: string;
+  nodes: number;
+}
+
+export type AxeRunner = (page: Page, include: string) => Promise<AxeViolation[]>;
+
+/** A rule the original violated when it was captured (`a11y.axe.rules`). */
+export interface RecordedAxeRule {
+  id: string;
+  impact: string;
+  help?: string;
+}
+
+/**
+ * Axe checks from the violations found in each rendered state. One check per rule the original
+ * violated (id = the axe rule id), passing when no state violates it; plus one failing check per
+ * rule the kit violates that the original didn't: a kit must not be worse.
+ */
+export function axeChecks(
+  found: { state: string; violations: AxeViolation[] }[],
+  original: RecordedAxeRule[],
+): CheckResult[] {
+  const where = new Map<string, { states: string[]; v: AxeViolation }>();
+  for (const f of found) {
+    for (const v of f.violations) {
+      const w = where.get(v.id) ?? { states: [], v };
+      w.states.push(f.state);
+      where.set(v.id, w);
+    }
+  }
+  const describe = (id: string) => {
+    const w = where.get(id);
+    if (!w) return "";
+    const states = w.states.slice(0, 4).join(", ") + (w.states.length > 4 ? ", …" : "");
+    return `axe ${id} (${w.v.impact ?? "unknown"}, ${w.v.nodes} node${w.v.nodes === 1 ? "" : "s"}): ${w.v.help}; in ${states}`;
+  };
+  const out: CheckResult[] = original.map((r) =>
+    where.has(r.id)
+      ? {
+          id: r.id,
+          pass: false,
+          note: `Still violated, as on the original. ${describe(r.id)}`.slice(0, 300),
+        }
+      : { id: r.id, pass: true, observed: { scanned: found.map((f) => f.state) } },
+  );
+  for (const id of where.keys()) {
+    if (original.some((r) => r.id === id)) continue;
+    out.push({
+      id,
+      pass: false,
+      note: `New: the original did not violate this. ${describe(id)}`.slice(0, 300),
+    });
+  }
+  return out;
+}
+
+/** Open the part and run axe on it: the default state, for runs that render no other states. */
+export async function axeOnOpen(page: Page, url: string, a: Adapter, runAxe: AxeRunner) {
+  await page.goto(url, { waitUntil: "load", timeout: 60_000 });
+  await openPart(page, a);
+  return runAxe(page, a.part);
+}
+
 /** Run one check on a fresh load of `url`. `prepare` runs before each navigation (themes, auth). */
 export async function runCheck(
   page: Page,

@@ -37,6 +37,29 @@ describe("results file", () => {
     expect("runs" in parsed).toBe(false);
   });
 
+  test("the original's recorded axe rules become failing checks; kit-only axe ids pass on it", () => {
+    const dialog = {
+      ...part,
+      axe: { rules: [{ id: "aria-dialog-name", impact: "serious", help: "Dialogs need a name" }] },
+    };
+    const original = recordedOriginal(dialog);
+    expect(original.behaviour.checks.at(-1)).toMatchObject({ id: "aria-dialog-name", pass: false });
+    const withNew: Run = {
+      ...kit,
+      behaviour: {
+        ...kit.behaviour,
+        passed: 9,
+        total: 10,
+        checks: [...kit.behaviour.checks, { id: "color-contrast", pass: false, note: "New: …" }],
+      },
+    };
+    const file = verificationFileSchema.parse(verificationFile(withNew, original));
+    const o = file.original?.behaviour.checks ?? [];
+    expect(o.find((c) => c.id === "color-contrast")).toMatchObject({ pass: true });
+    expect(o.find((c) => c.id === "aria-dialog-name")).toMatchObject({ pass: false });
+    expect(file.original?.behaviour.total).toBe(11);
+  });
+
   test("an original run alone is kept until a kit run arrives, then merged", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kesai-verify-"));
     const file = writeResults(part, { original: recordedOriginal(part) }, dir);

@@ -51,7 +51,12 @@ describe("behaviour suite on the fixture", () => {
     // Open on load: the suite closes it first, so nothing fails.
     expect(await failed("open")).toEqual([]);
     expect(await failed("trap")).toEqual(["focus-trapped", "shift-tab-wraps"]);
-    expect(await failed("first,name")).toEqual(["open-focuses-first", "dialog-named"]);
+    // A dialog with no name also fails axe's aria-dialog-name: a new violation, reported as such.
+    expect(await failed("first,name")).toEqual([
+      "open-focuses-first",
+      "dialog-named",
+      "aria-dialog-name",
+    ]);
   }, 240_000);
 });
 
