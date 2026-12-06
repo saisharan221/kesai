@@ -155,3 +155,11 @@ Secret scanning on a private repository needs GitHub Advanced Security. If the l
 ## Uptime
 
 `.github/workflows/uptime.yml` requests both health URLs every 15 minutes and fails unless each body contains `"dbConfigured": true`. A failure emails repository watchers who have Actions notifications on. That is the alert.
+
+## MCP Analytics (PostHog)
+
+`apps/mcp` captures server-side MCP usage events (`mcp_initialize`, `mcp_tool_called`, `mcp_resource_read`, `mcp_prompt_used`, `mcp_discovery_called`, `mcp_auth_failed`, `mcp_rate_limited`) to PostHog's HTTP `/capture/` API via `executionCtx.waitUntil()`, adding zero latency to tool responses and failing silently if PostHog is unconfigured or unreachable.
+
+- Set GitHub Actions secret `POSTHOG_API_KEY` (PostHog project API key `phc_...`) and optional variable `POSTHOG_HOST` (defaults to `https://eu.i.posthog.com`; use `https://us.i.posthog.com` for US Cloud).
+- Run **Deploy MCP** (`.github/workflows/deploy-mcp.yml`), then verify `curl -s https://mcp.kesai.dev/health` returns `"analyticsConfigured": true`.
+- Privacy: raw bearer tokens, raw IPs (hashed as `anon:<sha256-16>`), private shortlist slugs, and `check_design` DOM payloads are never sent to PostHog.

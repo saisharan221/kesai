@@ -21,6 +21,15 @@ export interface Env {
   CLERK_SECRET_KEY?: string;
   /** Optional Clerk Backend API base URL override (defaults to `https://api.clerk.com`, used in tests). */
   CLERK_API_URL?: string;
+  /** Optional PostHog project API key (`phc_...`, `wrangler secret put POSTHOG_API_KEY`). */
+  POSTHOG_API_KEY?: string;
+  /** Optional PostHog ingestion host (defaults to `https://eu.i.posthog.com`). */
+  POSTHOG_HOST?: string;
+}
+
+export interface PostHogConfig {
+  apiKey: string;
+  host: string;
 }
 
 export interface ClerkAuthConfig {
@@ -79,6 +88,14 @@ export function clerkAuthConfig(env: Env | undefined): ClerkAuthConfig | null {
   } catch {
     return null;
   }
+}
+
+/** Returns PostHog ingestion config when `POSTHOG_API_KEY` is configured, else null. */
+export function posthogConfig(env: Env | undefined): PostHogConfig | null {
+  const apiKey = env?.POSTHOG_API_KEY?.trim();
+  if (!apiKey) return null;
+  const host = cleanUrl(env?.POSTHOG_HOST, "https://eu.i.posthog.com");
+  return { apiKey, host };
 }
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);

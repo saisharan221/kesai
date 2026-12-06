@@ -95,7 +95,15 @@ describe("HTTP surface", () => {
       service: "kesai-mcp",
       dbConfigured: false,
       authRequired: false,
+      analyticsConfigured: false,
     });
+
+    const withPosthog = await app.request(
+      "/health",
+      {},
+      { ...TEST_ENV, POSTHOG_API_KEY: "phc_test_key" },
+    );
+    expect((await withPosthog.json()).analyticsConfigured).toBe(true);
 
     const prod = await app.request("https://mcp.kesai.dev/health", {}, TEST_ENV);
     expect(prod.headers.get("strict-transport-security")).toBe(
