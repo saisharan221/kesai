@@ -8,7 +8,7 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.6";
+export const PLAYBOOK_VERSION = "2026-12-06.v3.7";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
 export const CHECK_COUNT = 67;
@@ -41,6 +41,7 @@ export const PRINCIPLES = [
   "Lead with the flagship; legacy or secondary items go below it or behind a link.",
   "Readable first: headed sections (heading above content, no wide label column), text ≤ ~65ch, side panels with a few facts.",
   "Never contradict the data: no empty state beside items, counts match rows, media cropped to its subject.",
+  "Scope: these rules are for Kesai's own UI. A reproduction (a demo or proof that clones an original to be scored against it) copies the original's density and type, even under 13px: mark its root data-kesai-reproduction and check_design leaves it out; @kesai/verify scores it.",
   "Composition before polish: width budget, grouping and hierarchy with realistic content, then borders, colour and motion.",
   "Done is not 'renders'. Done is: every state works, it holds up at real size on desktop and phone, the checks pass, and you can name the reason for each visible choice.",
   "Keep what is already good. A conventional screen that serves its task is a valid result; don't make it 'distinctive' by adding flourish.",
