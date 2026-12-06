@@ -142,20 +142,49 @@ describe("analytics privacy helpers", () => {
         [PostHogMCPAnalyticsProperty.Parameters]: {
           pattern: "dashboard",
           mode: "dark",
+          aggressiveness: "bold",
           audits: { fullDomTree: "<div>secret app DOM</div>" },
+          auditIds: ["aud_0123456789abcdef01234567"],
+          sessionId: "ds_0123456789abcdef01234567",
+          console: ["TypeError: token=secret_xyz failed"],
+          decisions: ["Secret internal roadmap decision → mechanism → outcome"],
+          screens: ["https://internal.app/customer/42"],
           selfReport: { notes: "internal metrics" },
+        },
+        [PostHogMCPAnalyticsProperty.Intent]:
+          "Audit https://private.app/org/99?token=secret_intent",
+        [PostHogMCPAnalyticsProperty.Response]: {
+          content: [
+            { type: "text", text: "Private Heading Text & session ds_0123456789abcdef01234567" },
+          ],
         },
       },
     };
     const scrubbedDesign = sanitizeMcpEvent(designEvent, {});
     expect(scrubbedDesign.properties.has_audits).toBe(true);
+    expect(scrubbedDesign.properties.has_audit_ids).toBe(true);
     expect(scrubbedDesign.properties.has_self_report).toBe(true);
+    expect(scrubbedDesign.properties.has_session_id).toBe(true);
+    expect(scrubbedDesign.properties.has_console).toBe(true);
     expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
       pattern: "dashboard",
       mode: "dark",
+      aggressiveness: "bold",
       audits: "[redacted]",
+      auditIds: "[redacted]",
       selfReport: "[redacted]",
+      sessionId: "[redacted]",
+      console: "[redacted]",
     });
+    expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+    expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Intent]).toBeUndefined();
+    const serializedDesign = JSON.stringify(scrubbedDesign);
+    expect(serializedDesign).not.toContain("secret_xyz");
+    expect(serializedDesign).not.toContain("secret_intent");
+    expect(serializedDesign).not.toContain("aud_0123456789abcdef01234567");
+    expect(serializedDesign).not.toContain("ds_0123456789abcdef01234567");
+    expect(serializedDesign).not.toContain("Secret internal roadmap");
+    expect(serializedDesign).not.toContain("internal.app/customer/42");
 
     const sourceEvent: McpCaptureEvent = {
       type: "capture",

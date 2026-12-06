@@ -19,6 +19,7 @@ import {
   searchTokens,
   typeSlug,
 } from "./data.ts";
+import type { DesignStateProvider } from "./design/state.ts";
 import {
   DESIGN_INSTRUCTIONS,
   DESIGN_PROMPT_NAMES,
@@ -68,7 +69,9 @@ export interface ServerDeps {
   sites?: SitesProvider;
   /** Feedback sink (`send_feedback`); no-op when not given. */
   feedback?: FeedbackProvider;
-  /** Authenticated principal context for feedback attribution (never raw tokens). */
+  /** Ephemeral design state store (`auditIds` + `sessionId`); optional. */
+  designState?: DesignStateProvider;
+  /** Authenticated principal context for feedback/design-state attribution (never raw tokens). */
   principalId?: string;
   clientId?: string;
   userAgent?: string;
@@ -77,6 +80,10 @@ export interface ServerDeps {
   site: SiteConfig;
   /** Public URL of the design audit script (defaults to mcp.kesai.dev). */
   auditUrl?: string;
+  /** Public URL of the hosted CLI audit runner (`GET /design/run.mjs`). */
+  runnerUrl?: string;
+  /** Public URL of the audit upload endpoint (`POST /design/audits`). */
+  uploadUrl?: string;
   /** Override `fetch` for source bundles (tests). */
   fetch?: SourceFetchOptions["fetch"];
 }
@@ -775,8 +782,12 @@ export function createMcpServer(deps: ServerDeps): McpServer {
   // Design workflow: get_design_playbook, check_design, design_ui (design/tools.ts) -----------
   registerDesignTools(server, {
     auditUrl: deps.auditUrl,
+    runnerUrl: deps.runnerUrl,
+    uploadUrl: deps.uploadUrl,
     sites: deps.sites ?? emptySites,
     siteUrl: site.siteUrl,
+    designState: deps.designState,
+    principalId: deps.principalId,
   });
 
   // Agent feedback & bottleneck reporting (feedback.ts) ---------------------------------------

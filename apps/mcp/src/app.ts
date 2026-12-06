@@ -2,7 +2,7 @@
 // Every POST builds a fresh McpServer + transport, answers in JSON (no SSE) and closes both, so
 // no state is ever shared between requests or isolates.
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { Hono } from "hono";
+import { Hono, type MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import {
@@ -29,6 +29,14 @@ import {
 } from "./auth.ts";
 import { type CatalogProvider, createDbCatalog } from "./data.ts";
 import { AUDIT_PATH } from "./design/audit.ts";
+import { RUNNER_PATH, runnerScriptResponse } from "./design/runner-script.ts";
+import {
+  createDbDesignState,
+  DesignStateError,
+  type DesignStateProvider,
+  MAX_AUDITS_PER_UPLOAD,
+  safeErrorTag,
+} from "./design/state.ts";
 import { auditScriptResponse } from "./design/tools.ts";
 import {
   clerkAuthConfig,
@@ -56,6 +64,8 @@ export interface AppOptions {
   sites?: (env: Env) => SitesProvider;
   /** Feedback sink factory (defaults to Postgres `app.mcp_feedback`). */
   feedback?: (env: Env) => FeedbackProvider;
+  /** Ephemeral design audit & session state factory (defaults to Postgres). */
+  designState?: (env: Env) => DesignStateProvider;
   /** `fetch` used for source bundles on the preview origin (tests). */
   fetch?: typeof fetch;
   /** `fetch` used for Clerk JWKS / OAuth verification calls (tests). */
@@ -67,6 +77,7 @@ export interface AppOptions {
 }
 
 export const MCP_PATH = "/mcp";
+export const DESIGN_AUDITS_PATH = "/design/audits";
 const MAX_BODY_BYTES = 256 * 1024;
 
 const jsonRpcError = (code: number, message: string) => ({
@@ -161,6 +172,7 @@ export function createApp(options: AppOptions = {}) {
   const makeCatalog = options.catalog ?? createDbCatalog;
   const makeSites = options.sites ?? createDbSites;
   const makeFeedback = options.feedback ?? createDbFeedback;
+  const makeDesignState = options.designState ?? createDbDesignState;
   const makeAgentTokenLookup = options.agentTokenLookup ?? createDbAgentTokenLookup;
   const analyticsFetch = options.analyticsFetch;
   const app = new Hono<{ Bindings: Env; Variables: { principal?: AuthenticatedPrincipal } }>();
@@ -191,36 +203,40 @@ export function createApp(options: AppOptions = {}) {
   app.use("/.well-known/oauth-protected-resource", publicCors);
   app.use("/.well-known/oauth-protected-resource/*", publicCors);
   app.use("/.well-known/oauth-authorization-server", publicCors);
+  app.use(RUNNER_PATH, publicCors);
 
   // Per MCP Streamable HTTP transport spec: validate `Origin` before CORS preflight or routing,
   // returning HTTP 403 for any present, disallowed browser origin while allowing native clients
-  // that omit `Origin`.
-  app.use(MCP_PATH, async (c, next) => {
-    const origin = c.req.header("origin");
-    if (origin !== undefined && !isAllowedOrigin(origin, c.env, c.req.url)) {
-      return c.json(jsonRpcError(-32000, "Forbidden: Origin not allowed."), 403, {
-        Vary: "Origin",
-      });
-    }
-    return next();
-  });
-
-  app.use(
-    MCP_PATH,
-    cors({
-      origin: (origin, c) => (origin && isAllowedOrigin(origin, c.env, c.req.url) ? origin : ""),
-      allowMethods: ["POST", "OPTIONS"],
-      allowHeaders: [
-        "Authorization",
-        "Content-Type",
-        "Accept",
-        "Mcp-Session-Id",
-        "Mcp-Protocol-Version",
-      ],
-      exposeHeaders: ["Mcp-Session-Id", "WWW-Authenticate"],
-      maxAge: 86400,
-    }),
-  );
+  // that omit `Origin`. Applied to both `/mcp` and `/design/audits`.
+  for (const protectedPath of [MCP_PATH, DESIGN_AUDITS_PATH] as const) {
+    app.use(protectedPath, async (c, next) => {
+      const origin = c.req.header("origin");
+      if (origin !== undefined && !isAllowedOrigin(origin, c.env, c.req.url)) {
+        const body =
+          protectedPath === MCP_PATH
+            ? jsonRpcError(-32000, "Forbidden: Origin not allowed.")
+            : { error: "Forbidden: Origin not allowed." };
+        return c.json(body, 403, { Vary: "Origin" });
+      }
+      return next();
+    });
+    app.use(
+      protectedPath,
+      cors({
+        origin: (origin, c) => (origin && isAllowedOrigin(origin, c.env, c.req.url) ? origin : ""),
+        allowMethods: ["POST", "OPTIONS"],
+        allowHeaders: [
+          "Authorization",
+          "Content-Type",
+          "Accept",
+          "Mcp-Session-Id",
+          "Mcp-Protocol-Version",
+        ],
+        exposeHeaders: ["Mcp-Session-Id", "WWW-Authenticate"],
+        maxAge: 86400,
+      }),
+    );
+  }
 
   app.get("/", (c) => {
     const site = siteConfig(c.env);
@@ -307,6 +323,7 @@ export function createApp(options: AppOptions = {}) {
   });
 
   app.get(AUDIT_PATH, () => auditScriptResponse());
+  app.get(RUNNER_PATH, (c) => runnerScriptResponse(new URL(publicEndpoint(c.req.url)).origin));
 
   app.get("/health", (c) =>
     c.json(
@@ -322,20 +339,10 @@ export function createApp(options: AppOptions = {}) {
     ),
   );
 
-  app.on(["GET", "DELETE"], MCP_PATH, (c) =>
-    // Stateless server: no standalone SSE stream (GET) and no sessions to terminate (DELETE).
-    c.json(
-      jsonRpcError(-32000, "Method not allowed: this stateless server only accepts POST."),
-      405,
-      {
-        Allow: "POST, OPTIONS",
-      },
-    ),
-  );
-
-  app.post(
-    MCP_PATH,
-    // Check IP rate limit BEFORE auth verification or reading any request body.
+  type AppEnv = { Bindings: Env; Variables: { principal?: AuthenticatedPrincipal } };
+  // Shared IP rate limit and Bearer auth middleware for `/mcp` (JSON-RPC) and `/design/audits` (REST).
+  const rateLimitMiddleware =
+    (isRpc: boolean): MiddlewareHandler<AppEnv> =>
     async (c, next) => {
       const limiter = c.env?.MCP_RATE_LIMITER;
       if (limiter) {
@@ -362,14 +369,17 @@ export function createApp(options: AppOptions = {}) {
               ),
             );
           }
-          return c.json(jsonRpcError(-32000, "Rate limit exceeded. Retry in 60 seconds."), 429, {
+          const msg = "Rate limit exceeded. Retry in 60 seconds.";
+          return c.json(isRpc ? jsonRpcError(-32000, msg) : { error: msg }, 429, {
             "Retry-After": "60",
           });
         }
       }
       return next();
-    },
-    // Enforce Clerk OAuth 2.1 / Bearer token auth when CLERK_ISSUER is configured.
+    };
+
+  const bearerAuthMiddleware =
+    (isRpc: boolean): MiddlewareHandler<AppEnv> =>
     async (c, next) => {
       const auth = clerkAuthConfig(c.env);
       if (!auth) return next();
@@ -397,17 +407,11 @@ export function createApp(options: AppOptions = {}) {
             ),
           );
         }
-        return c.json(
-          jsonRpcError(
-            -32001,
-            "Unauthorized: Sign in to Kesai via OAuth 2.1 (Bearer token required).",
-          ),
-          401,
-          {
-            "WWW-Authenticate": buildWwwAuthenticateHeader(c.req.url),
-            "Cache-Control": "no-store",
-          },
-        );
+        const msg = "Unauthorized: Sign in to Kesai via OAuth 2.1 (Bearer token required).";
+        return c.json(isRpc ? jsonRpcError(-32001, msg) : { error: msg }, 401, {
+          "WWW-Authenticate": buildWwwAuthenticateHeader(c.req.url),
+          "Cache-Control": "no-store",
+        });
       }
       const site = siteConfig(c.env);
       const tokenKind = isAgentBearerToken(token)
@@ -446,7 +450,8 @@ export function createApp(options: AppOptions = {}) {
             ),
           );
         }
-        return c.json(jsonRpcError(-32001, `Unauthorized: ${verified.description}`), 401, {
+        const msg = `Unauthorized: ${verified.description}`;
+        return c.json(isRpc ? jsonRpcError(-32001, msg) : { error: msg }, 401, {
           "WWW-Authenticate": buildWwwAuthenticateHeader(
             c.req.url,
             verified.error,
@@ -457,7 +462,105 @@ export function createApp(options: AppOptions = {}) {
       }
       c.set("principal", verified.principal);
       return next();
+    };
+
+  app.post(
+    DESIGN_AUDITS_PATH,
+    rateLimitMiddleware(false),
+    bearerAuthMiddleware(false),
+    bodyLimit({
+      maxSize: MAX_BODY_BYTES,
+      onError: (c) => c.json({ error: "Request body too large." }, 413),
+    }),
+    async (c) => {
+      if (!isJsonContentType(c.req.header("content-type"))) {
+        return c.json(
+          { error: "Unsupported Media Type: Content-Type must be application/json" },
+          415,
+        );
+      }
+      let parsedBody: unknown;
+      try {
+        parsedBody = JSON.parse(await c.req.text());
+      } catch {
+        return c.json({ error: "Invalid JSON body." }, 400);
+      }
+      if (!parsedBody || typeof parsedBody !== "object" || Array.isArray(parsedBody)) {
+        return c.json({ error: "Expected a JSON object with an `audits` array." }, 400);
+      }
+      const body = parsedBody as { audits?: unknown; audit?: unknown };
+      let rawAudits: string[];
+      if (Array.isArray(body.audits)) {
+        if (!body.audits.every((item): item is string => typeof item === "string")) {
+          return c.json({ error: "`audits` must be an array of audit JSON strings." }, 400);
+        }
+        rawAudits = body.audits;
+      } else if (typeof body.audit === "string") {
+        rawAudits = [body.audit];
+      } else {
+        return c.json(
+          { error: "Expected `{ audits: string[] }` (1–6 audit JSON strings from audit.js)." },
+          400,
+        );
+      }
+      if (rawAudits.length === 0 || rawAudits.length > MAX_AUDITS_PER_UPLOAD) {
+        return c.json(
+          { error: `Provide between 1 and ${MAX_AUDITS_PER_UPLOAD} audits per upload.` },
+          400,
+        );
+      }
+
+      const designState = makeDesignState(c.env);
+      if (!designState.configured) {
+        return c.json(
+          {
+            error:
+              "Audit storage is not configured on this instance. Pass `audits` inline to check_design.",
+          },
+          503,
+          { "Cache-Control": "no-store" },
+        );
+      }
+
+      const principal = c.get("principal");
+      try {
+        const stored = await designState.putAudits(rawAudits, principal?.userId);
+        return c.json(stored, 201, { "Cache-Control": "no-store" });
+      } catch (err) {
+        if (err instanceof DesignStateError) {
+          const status = err.code === "UNCONFIGURED" ? 503 : err.code === "NOT_FOUND" ? 404 : 400;
+          return c.json({ error: err.message, code: err.code }, status, {
+            "Cache-Control": "no-store",
+          });
+        }
+        // Log only a sanitized error tag (never raw Drizzle errors with bound parameters).
+        console.error("[mcp] design audit upload failed", safeErrorTag(err));
+        return c.json({ error: "Internal server error." }, 500, { "Cache-Control": "no-store" });
+      }
     },
+  );
+
+  app.all(DESIGN_AUDITS_PATH, (c) =>
+    c.json({ error: "Method not allowed." }, 405, { Allow: "POST, OPTIONS" }),
+  );
+
+  app.on(["GET", "DELETE"], MCP_PATH, (c) =>
+    // Stateless server: no standalone SSE stream (GET) and no sessions to terminate (DELETE).
+    c.json(
+      jsonRpcError(-32000, "Method not allowed: this stateless server only accepts POST."),
+      405,
+      {
+        Allow: "POST, OPTIONS",
+      },
+    ),
+  );
+
+  app.post(
+    MCP_PATH,
+    // Check IP rate limit BEFORE auth verification or reading any request body.
+    rateLimitMiddleware(true),
+    // Enforce Clerk OAuth 2.1 / Bearer token auth when CLERK_ISSUER is configured.
+    bearerAuthMiddleware(true),
     bodyLimit({
       maxSize: MAX_BODY_BYTES,
       onError: (c) => c.json(jsonRpcError(-32600, "Request body too large."), 413),
@@ -502,10 +605,12 @@ export function createApp(options: AppOptions = {}) {
       const meta = readRequestMeta((name) => c.req.header(name));
       const ph = posthogConfig(c.env);
       const posthog = ph ? createPostHogClient(ph, analyticsFetch) : null;
+      const endpoint = publicEndpoint(c.req.url);
       const server = createMcpServer({
         catalog: makeCatalog(c.env),
         sites: makeSites(c.env),
         feedback: makeFeedback(c.env),
+        designState: makeDesignState(c.env),
         principalId: principal?.userId,
         clientId: principal?.clientId,
         userAgent: meta.userAgent,
@@ -513,7 +618,9 @@ export function createApp(options: AppOptions = {}) {
           ? (entry) => captureFeedbackEvent(posthog, entry, principal, meta, c.env?.SERVER_BUILD)
           : undefined,
         site: siteConfig(c.env),
-        auditUrl: new URL(AUDIT_PATH, publicEndpoint(c.req.url)).toString(),
+        auditUrl: new URL(AUDIT_PATH, endpoint).toString(),
+        runnerUrl: new URL(RUNNER_PATH, endpoint).toString(),
+        uploadUrl: new URL(DESIGN_AUDITS_PATH, endpoint).toString(),
         fetch: options.fetch,
       });
       const analytics = posthog
@@ -552,7 +659,7 @@ export function createApp(options: AppOptions = {}) {
 
   app.notFound((c) => c.json({ error: "Not found", endpoint: MCP_PATH }, 404));
   app.onError((error, c) => {
-    console.error("[mcp] unhandled error", error);
+    console.error("[mcp] unhandled error", safeErrorTag(error));
     return c.json(jsonRpcError(-32603, "Internal server error."), 500);
   });
 

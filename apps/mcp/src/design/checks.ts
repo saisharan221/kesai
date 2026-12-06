@@ -270,6 +270,10 @@ export interface ShapeSpec {
   style: "sharp" | "middle" | "round";
   /** The radii the style uses, px (pills aside), largest first; checked by spec-radius. */
   radii?: number[];
+  /** Optional per-role radii (px) for controls (buttons, inputs, tabs). */
+  controlRadii?: number[];
+  /** Optional per-role radii (px) for containers (cards, panels, dialogs). */
+  containerRadii?: number[];
   /** Where the style comes from: a named reference (`site/screen`), the user's direction or a product trait. */
   from?: string;
   reason?: string;
@@ -467,6 +471,37 @@ export function hexFamily(hex: string): string | null {
 }
 
 const squash = (t: string) => t.toLowerCase().replace(/[^a-z0-9%.]+/g, "");
+
+type ShapeFamily = "sharp" | "middle" | "round";
+const SHAPE_BAND: Record<ShapeFamily, string> = {
+  sharp: "0–2px",
+  middle: "3–11px",
+  round: "≥12px or pill",
+};
+const radiusBand = (r: number): ShapeFamily => (r <= 2 ? "sharp" : r >= 12 ? "round" : "middle");
+const radiiStyle = (rs: number[] | undefined): ShapeFamily | null => {
+  if (!rs?.length) return null;
+  const fams = new Set(rs.filter((r) => isNum(r) && r >= 0).map(radiusBand));
+  return fams.size === 1 ? ([...fams][0] ?? null) : null;
+};
+
+/** Pick the spec's plausible body size (closest to 14–16px within 12–18px) for phone rem scaling. */
+function pickSpecBody(spec: number[], mode: Mode): number | null {
+  const candidates = [...new Set(spec.filter((x) => isNum(x) && x >= 12 && x <= 18))].sort(
+    (a, b) => a - b,
+  );
+  if (!candidates.length) return null;
+  const target = mode === "website" ? 16 : 14;
+  const dist = (v: number) => (v >= 14 && v <= 16 ? 0 : v < 14 ? 14 - v : v - 16);
+  return (
+    candidates.reduce((best, x) => {
+      const db = dist(best);
+      const dx = dist(x);
+      if (dx !== db) return dx < db ? x : best;
+      return Math.abs(x - target) < Math.abs(best - target) ? x : best;
+    }) ?? null
+  );
+}
 
 // ---------------------------------------------------------------------------------------------
 // Checks
@@ -1114,8 +1149,8 @@ export const CHECKS: CheckDef[] = [
     id: "shape-system",
     title: "One shape style, chosen and applied throughout",
     measures:
-      "Controls (buttons, fields, tabs) and containers (cards, panels; not full-width bars) by family: sharp (≤2px), middle (3–11px), round (pill or ≥12px). Warns on the two safe defaults unless specs.shape declares that style with `from` and a reason: timid (≥85% of 8+ rounded surfaces at 3–8px) and square (≥85% of 8+ controls/containers at ≤3px); on mixed families (2+ sharp and 2+ round, each ≥15%), on a declared specs.shape.style the page doesn't show, and on 2+ children in a parent's corner whose radius isn't concentric (inner > outer − inset + 4px).",
-    fix: "Commit to ONE shape style from the brief and references (very rounded: pill actions, soft cards; sharp: 0–2px everywhere; or a deliberate middle) and apply it to every control and container. Don't mix families (pill buttons on square cards, rounded fields beside a square table). Nested corners may shrink to stay concentric (inner ≈ outer − padding) inside the same style. Record it as specs.shape.",
+      "Controls (buttons, fields, tabs) and containers (cards, panels; not full-width bars) by family: sharp (≤2px), middle (3–11px), round (pill or ≥12px). Warns on the two safe defaults unless specs.shape declares that style with `from` and a reason: timid (≥85% of 8+ rounded surfaces at 3–8px) and square (≥85% of 8+ controls/containers at ≤3px); on mixed families (2+ sharp and 2+ round, each ≥15%), on a declared specs.shape.style (or deliberate per-role controlRadii/containerRadii pair) the page doesn't show, and on 2+ children in a parent's corner whose radius isn't concentric (inner > outer − inset + 4px).",
+    fix: "Commit to ONE shape style from the brief and references (very rounded: pill actions, soft cards; sharp: 0–2px everywhere; or a deliberate middle — or a deliberate middle+round control/container pair with controlRadii + containerRadii, from, and reason) and apply it to every control and container. Don't mix sharp and round families (pill buttons on square cards, rounded fields beside a square table). Nested corners may shrink to stay concentric (inner ≈ outer − padding) inside the same style. Record it as specs.shape.",
     run(a, c) {
       const r0 = a.shape?.roles;
       if (!r0) return null;
@@ -1125,6 +1160,12 @@ export const CHECKS: CheckDef[] = [
       const boxPills = r0.box?.[1] ?? 0;
       const pills = ctlPills + boxPills;
       const sum = (ps: Pair[]) => ps.reduce((n, [, k]) => n + k, 0);
+      const countFamilies = (ps: Pair[], pillCount: number) => {
+        const s = sum(ps.filter(([r]) => r <= 2));
+        const rd = sum(ps.filter(([r]) => r >= 12)) + pillCount;
+        const m = sum(ps.filter(([r]) => r > 2 && r < 12));
+        return { sharp: s, middle: m, round: rd, total: s + m + rd };
+      };
       const roleRadii = [...controls, ...containers];
       const sharp = sum(roleRadii.filter(([r]) => r <= 2));
       const round = sum(roleRadii.filter(([r]) => r >= 12)) + pills;
@@ -1135,9 +1176,23 @@ export const CHECKS: CheckDef[] = [
       const roles = `controls ${list(controls, ctlPills)}; containers ${list(containers, boxPills)}`;
       const sh = c.specs?.shape;
       const declared = sh?.style;
+      const hasReasonAndFrom = (sh?.reason?.trim().length ?? 0) >= 12 && !!sh?.from?.trim();
+      const declaredControlStyle =
+        hasReasonAndFrom && sh?.controlRadii?.length ? radiiStyle(sh.controlRadii) : null;
+      const declaredContainerStyle =
+        hasReasonAndFrom && sh?.containerRadii?.length ? radiiStyle(sh.containerRadii) : null;
+      const isDeliberateRoleSplit =
+        declaredControlStyle !== null &&
+        declaredContainerStyle !== null &&
+        declaredControlStyle !== declaredContainerStyle &&
+        ((declaredControlStyle === "middle" && declaredContainerStyle === "round") ||
+          (declaredControlStyle === "round" && declaredContainerStyle === "middle"));
       // A default is fine when it is a decision: declared, with where it comes from and why.
-      const deliberate = (style: string) =>
-        declared === style && (sh?.reason?.trim().length ?? 0) >= 12 && !!sh?.from?.trim();
+      const deliberate = (style: ShapeFamily) =>
+        hasReasonAndFrom &&
+        (declared === style ||
+          (isDeliberateRoleSplit &&
+            (declaredControlStyle === style || declaredContainerStyle === style)));
       const issues: string[] = [];
       const evidence: string[] = [];
       // The timid default: (nearly) every rounded surface slightly rounded, no decision behind it.
@@ -1165,9 +1220,24 @@ export const CHECKS: CheckDef[] = [
         );
         evidence.push(roles);
       }
-      if (declared && total >= 4) {
+      if (isDeliberateRoleSplit && declaredControlStyle && declaredContainerStyle) {
+        const ctlCounts = countFamilies(controls, ctlPills);
+        const boxCounts = countFamilies(containers, boxPills);
+        if (ctlCounts.total >= 2 && ctlCounts[declaredControlStyle] < 0.6 * ctlCounts.total) {
+          issues.push(
+            `declared ${declaredControlStyle} controls (${SHAPE_BAND[declaredControlStyle]}), but only ${ctlCounts[declaredControlStyle]} of ${ctlCounts.total} controls are ${declaredControlStyle}`,
+          );
+          evidence.push(roles);
+        }
+        if (boxCounts.total >= 2 && boxCounts[declaredContainerStyle] < 0.6 * boxCounts.total) {
+          issues.push(
+            `declared ${declaredContainerStyle} containers (${SHAPE_BAND[declaredContainerStyle]}), but only ${boxCounts[declaredContainerStyle]} of ${boxCounts.total} containers are ${declaredContainerStyle}`,
+          );
+          evidence.push(roles);
+        }
+      } else if (declared && total >= 4) {
         const fam = { sharp, middle, round }[declared];
-        const band = { sharp: "0–2px", middle: "3–11px", round: "≥12px or pill" }[declared];
+        const band = SHAPE_BAND[declared];
         if (fam < 0.6 * total) {
           issues.push(
             `declared ${declared} style (${band}), but only ${fam} of ${total} controls/containers are ${declared}`,
@@ -1182,6 +1252,10 @@ export const CHECKS: CheckDef[] = [
       }
       if (issues.length)
         return { status: "warn", measured: issues.join("; "), evidence: [...new Set(evidence)] };
+      if (isDeliberateRoleSplit)
+        return pass(
+          `per-role shape style: ${declaredControlStyle} controls + ${declaredContainerStyle} containers (${roles})`,
+        );
       const style =
         round >= sharp && round >= middle ? "round" : sharp >= middle ? "sharp" : "middle";
       return pass(`one ${declared ?? style} shape style (${roles})`);
@@ -1852,28 +1926,94 @@ export const CHECKS: CheckDef[] = [
     },
   },
   {
-    id: "polish",
-    title: "Details",
-    measures:
-      "Justified text, cramped filled buttons, bounce easing, wide tracking on lowercase text, organic blob shapes, many distinct shadows, all-caps body.",
-    fix: "Left-align text; ≥8px horizontal button padding (if a cramped element has >4 words like an announcement link, remove its frame/background instead of adding padding so it doesn't trip button-label); ease-out without overshoot; normal tracking; one or two shadow styles; sentence case.",
+    id: "polish-justified",
+    title: "No justified body text",
+    measures: "Blocks using text-align: justify.",
+    fix: "Left-align body text instead of justifying it (avoids uneven word-spacing rivers).",
     run(a) {
-      const p = a.polish;
-      if (!p || !isNum(p.justified)) return null;
-      const shadowsN = a.effects?.distinctShadows ?? 0;
-      const issues = [
-        p.justified ? `${p.justified} justified blocks` : "",
-        (p.cramped ?? 0) >= 1 ? `${p.cramped} cramped buttons` : "",
-        (p.bounce ?? 0) >= 1 ? `${p.bounce} bounce easings` : "",
-        (p.wideTrack ?? 0) >= 2 ? `${p.wideTrack} wide-tracked text blocks` : "",
-        (p.blobShapes ?? 0) >= 1 ? `${p.blobShapes} organic blob shapes` : "",
-        shadowsN > 4 ? `${shadowsN} different shadows` : "",
-        (a.type?.upper ?? 0) > 150
-          ? `${Math.round((a.type?.upper ?? 0) / 10)}% of text in caps`
-          : "",
-      ].filter(Boolean);
-      if (issues.length >= 3) return { status: "fail", measured: issues.join("; ") };
-      return issues.length ? { status: "warn", measured: issues.join("; ") } : pass("details ok");
+      const n = a.polish?.justified;
+      if (!isNum(n)) return null;
+      return n > 0
+        ? { status: "warn", measured: `${n} justified text block${n === 1 ? "" : "s"}` }
+        : pass("no justified text");
+    },
+  },
+  {
+    id: "polish-cramped",
+    title: "Filled buttons have horizontal padding",
+    measures: "Filled buttons with cramped horizontal padding (<8px).",
+    fix: "Give filled buttons ≥8px horizontal padding (if a cramped element has >4 words like an announcement link, remove its frame/background instead of adding padding so it doesn't trip button-label).",
+    run(a) {
+      const n = a.polish?.cramped;
+      if (!isNum(n)) return null;
+      return n >= 1
+        ? { status: "warn", measured: `${n} cramped filled button${n === 1 ? "" : "s"}` }
+        : pass("button padding ok");
+    },
+  },
+  {
+    id: "polish-bounce",
+    title: "No bounce/overshoot easing",
+    measures: "CSS transitions or animations using bounce/overshoot cubic-bezier easing.",
+    fix: "Use ease-out without overshoot (150–250ms).",
+    run(a) {
+      const n = a.polish?.bounce;
+      if (!isNum(n)) return null;
+      return n >= 1
+        ? { status: "warn", measured: `${n} bounce easing${n === 1 ? "" : "s"}` }
+        : pass("no bounce easing");
+    },
+  },
+  {
+    id: "polish-wide-track",
+    title: "No wide tracking on lowercase text",
+    measures: "Lowercase text blocks with wide letter-spacing (≥2 warns).",
+    fix: "Keep normal letter-spacing on lowercase text.",
+    run(a) {
+      const n = a.polish?.wideTrack;
+      if (!isNum(n)) return null;
+      return n >= 2
+        ? { status: "warn", measured: `${n} wide-tracked lowercase text blocks` }
+        : pass("tracking ok");
+    },
+  },
+  {
+    id: "polish-blobs",
+    title: "No organic blob shapes",
+    measures: "Decorative organic/asymmetric blob border-radius shapes.",
+    fix: "Remove decorative blob shapes; use the committed shape style or a real visual.",
+    run(a) {
+      const n = a.polish?.blobShapes;
+      if (!isNum(n)) return null;
+      return n >= 1
+        ? { status: "warn", measured: `${n} organic blob shape${n === 1 ? "" : "s"}` }
+        : pass("no organic blobs");
+    },
+  },
+  {
+    id: "polish-shadows",
+    title: "Consistent shadow vocabulary",
+    measures: "Distinct box-shadow definitions across the page (>4 warns).",
+    fix: "Consolidate to one or two shadow tokens; separate most surfaces with fill or a single border.",
+    run(a) {
+      const n = a.effects?.distinctShadows;
+      if (!isNum(n)) return null;
+      return n > 4
+        ? { status: "warn", measured: `${n} different shadows` }
+        : pass(`${n} distinct shadow${n === 1 ? "" : "s"}`);
+    },
+  },
+  {
+    id: "polish-caps",
+    title: "No excessive all-caps text",
+    measures: "Share of page text rendered in uppercase (>15% warns).",
+    fix: "Use sentence case for headings, labels and body copy; reserve all-caps for short codes or acronyms.",
+    run(a) {
+      const u = a.type?.upper;
+      if (!isNum(u)) return null;
+      return u > 150
+        ? { status: "warn", measured: `${Math.round(u / 10)}% of text in caps` }
+        : pass(`${Math.round(u / 10)}% uppercase`);
     },
   },
   // Spec adherence: the rendered page against the committed / reference specs -----------------
@@ -1881,15 +2021,27 @@ export const CHECKS: CheckDef[] = [
     id: "spec-type",
     title: "Type sizes match the committed spec",
     measures:
-      "Rendered sizes (≥1% of text) not within ±0.5px of specs.typeSizes, weighted by characters.",
+      "Rendered sizes (≥1% of text) not within ±1px of specs.typeSizes (or root-rem scaled spec on phone viewports), weighted by characters.",
     fix: "Map each off-spec size to its role's spec value, or update the spec with a reason.",
     run(a, c) {
       const spec = c.specs?.typeSizes;
       if (!spec?.length || !a.type?.sizes) return null;
       const total = Math.max(1, a.textChars ?? 0);
-      const off = (a.type.sizes as Pair[]).filter(
-        ([s, n]) => n / total >= 0.01 && !spec.some((x) => Math.abs(x - s) <= 0.5),
-      );
+      let phoneScale: number | null = null;
+      if (c.phone && isNum(a.type.bodyPx)) {
+        const specBody = pickSpecBody(spec, c.mode);
+        if (specBody) {
+          const s = a.type.bodyPx / specBody;
+          if (s >= 0.75 && s <= 1.15) phoneScale = s;
+        }
+      }
+      const matches = (rendered: number) =>
+        spec.some(
+          (x) =>
+            Math.abs(x - rendered) <= 1 ||
+            (phoneScale !== null && Math.abs(x * phoneScale - rendered) <= 1),
+        );
+      const off = (a.type.sizes as Pair[]).filter(([s, n]) => n / total >= 0.01 && !matches(s));
       const share = off.reduce((acc, [, n]) => acc + n, 0) / total;
       const m = `${off.length} off-spec sizes (${off.map(([s]) => s).join("/")}px) = ${Math.round(share * 100)}% of text; spec ${spec.join("/")}px`;
       if (share > 0.15) return { status: "fail", measured: m };
@@ -1900,9 +2052,49 @@ export const CHECKS: CheckDef[] = [
   {
     id: "spec-radius",
     title: "Radius matches the spec",
-    measures: "Rendered non-zero, non-pill radii not within ±1px of specs.radius.",
+    measures:
+      "Rendered non-zero, non-pill radii not within ±1px of specs.radius (or per-role against specs.shape.controlRadii / containerRadii).",
     fix: "Use the spec radii (by role); remove one-off values.",
     run(a, c) {
+      const sh = c.specs?.shape;
+      const ctlSpec = sh?.controlRadii?.length ? sh.controlRadii : undefined;
+      const boxSpec = sh?.containerRadii?.length ? sh.containerRadii : undefined;
+      if ((ctlSpec || boxSpec) && a.shape?.roles) {
+        const checkRole = (pairs: Pair[] | undefined, allowed: number[] | undefined) => {
+          if (!allowed?.length || !pairs?.length)
+            return { off: [] as Pair[], offN: 0, nonZeroN: 0, measuredN: 0 };
+          const valid = pairs.filter(([r, n]) => isNum(r) && isNum(n) && n > 0);
+          const measuredN = valid.reduce((acc, [, n]) => acc + n, 0);
+          const nonZero = valid.filter(([r]) => r > 0);
+          const nonZeroN = nonZero.reduce((acc, [, n]) => acc + n, 0);
+          const off = nonZero.filter(
+            ([r, n]) => n >= 2 && !allowed.some((x) => Math.abs(x - r) <= 1),
+          );
+          const offN = off.reduce((acc, [, n]) => acc + n, 0);
+          return { off, offN, nonZeroN, measuredN };
+        };
+        const ctl = checkRole(a.shape.roles.controls as Pair[] | undefined, ctlSpec);
+        const box = checkRole(a.shape.roles.containers as Pair[] | undefined, boxSpec);
+        const pills = (a.shape.roles.ctl?.[1] ?? 0) + (a.shape.roles.box?.[1] ?? 0);
+        if (!ctl.measuredN && !box.measuredN && !pills) return null;
+        const parts: string[] = [];
+        if (ctl.off.length && ctlSpec)
+          parts.push(
+            `controls off-spec ${ctl.off.map(([r]) => r).join("/")}px (spec ${ctlSpec.join("/")}px)`,
+          );
+        if (box.off.length && boxSpec)
+          parts.push(
+            `containers off-spec ${box.off.map(([r]) => r).join("/")}px (spec ${boxSpec.join("/")}px)`,
+          );
+        if (!parts.length) return pass("per-role radii on spec");
+        const offDistinct = ctl.off.length + box.off.length;
+        const ctlMajorityOff = ctl.nonZeroN > 0 && ctl.offN / ctl.nonZeroN >= 0.5;
+        const boxMajorityOff = box.nonZeroN > 0 && box.offN / box.nonZeroN >= 0.5;
+        return {
+          status: offDistinct >= 2 || ctlMajorityOff || boxMajorityOff ? "fail" : "warn",
+          measured: parts.join("; "),
+        };
+      }
       const spec = c.specs?.radius;
       if (!spec?.length || !a.shape?.radius) return null;
       const off = (a.shape.radius as Pair[]).filter(
@@ -2102,11 +2294,19 @@ export function checkDesign(input: CheckInput): CheckResult {
   const committed = Object.values(values).some((v) => v !== undefined);
   const specSource = committed ? null : (resolved.find((r) => r.specs) ?? null);
   const base = committed ? values : (specSource?.specs ?? undefined);
+  const derivedShapeRadius = shape?.radii?.length
+    ? shape.radii
+    : shape?.controlRadii?.length || shape?.containerRadii?.length
+      ? [...new Set([...(shape.controlRadii ?? []), ...(shape.containerRadii ?? [])])]
+      : undefined;
+  const radiusFromRef = specSource !== null && !values.radius && !derivedShapeRadius;
+  const specFromRef = (id: string) =>
+    id.startsWith("spec-") && specSource !== null && (id !== "spec-radius" || radiusFromRef);
   const specs =
     base || character || shape || composition
       ? {
           ...base,
-          ...(shape?.radii?.length && !values.radius ? { radius: shape.radii } : {}),
+          ...(derivedShapeRadius && !values.radius ? { radius: derivedShapeRadius } : {}),
           ...(character ? { character } : {}),
           ...(shape ? { shape } : {}),
           ...(composition ? { composition } : {}),
@@ -2158,7 +2358,7 @@ export function checkDesign(input: CheckInput): CheckResult {
       continue;
     }
     // Committed specs are a contract (fail); a reference's measured specs are a comparison (warn).
-    if (def.id.startsWith("spec-") && specSource && worst.status === "fail") worst.status = "warn";
+    if (specFromRef(def.id) && worst.status === "fail") worst.status = "warn";
     const finding: Finding = {
       id: def.id,
       status: worst.status,
@@ -2189,9 +2389,11 @@ export function checkDesign(input: CheckInput): CheckResult {
           : refs.length
             ? `In ${refs.slice(0, 3).join(", ")}: ${def.lookFor}.`
             : `find_references({ pattern: "${input.pattern ?? "…"}" }): ${def.lookFor}.`;
-      if (def.id.startsWith("spec-") && specSource) finding.measured += ` (vs ${specSource.name})`;
+      if (specFromRef(def.id) && specSource) finding.measured += ` (vs ${specSource.name})`;
       if (def.swap) finding.swap = `compare_components({ type: "${def.swap}" })`;
-      const reason = exceptions.get(def.id);
+      const reason =
+        exceptions.get(def.id) ??
+        (def.id.startsWith("polish-") ? exceptions.get("polish") : undefined);
       if (reason) {
         finding.status = "pass";
         finding.exception = reason;

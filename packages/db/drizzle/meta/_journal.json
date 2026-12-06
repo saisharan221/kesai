@@ -57,6 +57,20 @@
       "when": 1796585074368,
       "tag": "0007_mcp_feedback_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796585456224,
+      "tag": "0008_mcp_design_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796585474685,
+      "tag": "0009_mcp_design_state_grants",
+      "breakpoints": true
     }
   ]
 }

@@ -119,8 +119,9 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "- `get_shortlist`: Load a user-shared Kesai shortlist by share code.",
     "- `get_site`: List real product UI teardowns on `/sites` (omit `slug`) or inspect one site's screens, outlined parts, evidence links, and closest installable components.",
     "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu).",
+    "- `find_references`: Find curated real-product reference screens by pattern, mode, theme, and density with measured specs and matched components.",
     "- `get_design_playbook`: The anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`). Call before building or redesigning UI.",
-    "- `check_design`: Score a rendered page (audit script JSON from your browser) for AI-slop tells, task priority, accessibility basics and drift from your specs.",
+    "- `check_design`: Score a rendered page (inline audit JSON or ephemeral `auditId`) for AI-slop tells, task priority, accessibility basics, and spec drift; pass `sessionId` across rounds to track progress.",
     "- `send_feedback`: Report bottlenecks, missing capabilities, weak UI refactoring results, or tool friction directly to the Kesai team.",
     "",
     "## Workflow",
@@ -322,6 +323,78 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
   const base = normalizeSiteUrl(site.siteUrl);
   const issuer = site.clerkIssuer?.replace(/\/+$/, "") || null;
   const mcpOrigin = new URL(site.mcpUrl).origin;
+  const tools = [
+    {
+      name: "search_components",
+      description:
+        "Search measured UI components and open-source libraries with optional bundle size and licence filters.",
+    },
+    {
+      name: "compare_components",
+      description: "Compare live measured implementations of a component type across UI libraries.",
+    },
+    {
+      name: "get_component_source",
+      description:
+        "Retrieve full TSX/CSS source files for a measured component with attribution and licence notice.",
+    },
+    {
+      name: "list_libraries",
+      description: "List indexed open-source UI component libraries.",
+    },
+    {
+      name: "get_library",
+      description: "Inspect a single UI library's metadata and measured previews.",
+    },
+    {
+      name: "get_shortlist",
+      description: "Fetch a saved Kesai shortlist by share code.",
+    },
+    {
+      name: "get_site",
+      description:
+        "List real product UI teardowns on /sites (omit slug) or inspect one product's parts, evidence, and matched components.",
+    },
+    {
+      name: "find_components_like",
+      description:
+        "Find open-source UI components matching a real product UI reference or component type across teardowns.",
+    },
+    {
+      name: "find_references",
+      description:
+        "Find curated real-product reference screens by pattern, mode, theme and density, with measured specs and dark-mode companions.",
+    },
+    {
+      name: "get_design_playbook",
+      description:
+        "Anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states and checks.",
+    },
+    {
+      name: "check_design",
+      description:
+        "Score a rendered page (via inline audit JSON or ephemeral auditId) for AI-slop tells, task priority, spec drift, and multi-round sessionId progress.",
+    },
+    {
+      name: "send_feedback",
+      description: "Report bottlenecks, missing capabilities, or weak UI outputs to Kesai.",
+    },
+  ] as const;
+  const toolSummaries: Record<string, string> = {
+    search_components: "Search measured UI components & libraries by keyword, size, or licence.",
+    compare_components: "Compare bundle size, primitive, and licence for a component type.",
+    get_component_source: "Fetch full TSX/CSS source with required author & licence attribution.",
+    list_libraries: "Browse indexed open-source UI libraries by framework or preview status.",
+    get_library: "Inspect one library's metadata, stars, licence, and measured previews.",
+    get_shortlist: "Load a shared Kesai shortlist by share code.",
+    get_site: "List or inspect real product UI teardowns and matched OSS components.",
+    find_components_like: "Match a real product UI pattern to installable open-source components.",
+    find_references: "Get diverse real-product reference screens and measured specs by pattern.",
+    get_design_playbook: "Get an anti-slop UI workflow, specs, and checks before building UI.",
+    check_design:
+      "Audit a rendered page via inline JSON or auditId; reuse sessionId across rounds.",
+    send_feedback: "Send tool friction, bug reports, or missing-capability feedback to Kesai.",
+  };
   return {
     $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
     version: "1.0",
@@ -360,67 +433,13 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
       resources: { subscribe: false, listChanged: false },
       prompts: { listChanged: false },
     },
-    tools: [
-      {
-        name: "search_components",
-        description:
-          "Search measured UI components and open-source libraries with optional bundle size and licence filters.",
-      },
-      {
-        name: "compare_components",
-        description:
-          "Compare live measured implementations of a component type across UI libraries.",
-      },
-      {
-        name: "get_component_source",
-        description:
-          "Retrieve full TSX/CSS source files for a measured component with attribution and licence notice.",
-      },
-      {
-        name: "list_libraries",
-        description: "List indexed open-source UI component libraries.",
-      },
-      {
-        name: "get_library",
-        description: "Inspect a single UI library's metadata and measured previews.",
-      },
-      {
-        name: "get_shortlist",
-        description: "Fetch a saved Kesai shortlist by share code.",
-      },
-      {
-        name: "get_site",
-        description:
-          "List real product UI teardowns on /sites (omit slug) or inspect one product's parts, evidence, and matched components.",
-      },
-      {
-        name: "find_components_like",
-        description:
-          "Find open-source UI components matching a real product UI reference or component type across teardowns.",
-      },
-      {
-        name: "find_references",
-        description:
-          "Find curated real-product reference screens by pattern, mode, theme and density, with measured specs.",
-      },
-      {
-        name: "get_design_playbook",
-        description:
-          "Anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states and checks.",
-      },
-      {
-        name: "check_design",
-        description: "Score a rendered page for AI-slop tells, task priority and spec drift.",
-      },
-      {
-        name: "send_feedback",
-        description: "Report bottlenecks, missing capabilities, or weak UI outputs to Kesai.",
-      },
-    ],
+    tools,
+    toolSummaries,
     resources: [
       "kesai://types",
       "kesai://compare/{type}",
       "kesai://component/{lib}/{item}",
+      "kesai://references/{pattern}",
       "kesai://design/playbook",
       "kesai://design/audit.js",
     ],
@@ -685,6 +704,26 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
           "",
         ]
       : []),
+    "## Zero-Token Audit Runner",
+    "",
+    "Run the local DOM audit runner without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`:",
+    "",
+    "```bash",
+    "# CLI package",
+    "npx @kesai/audit http://localhost:3000 --upload",
+    "",
+    "# Or zero-install runner streamed from the MCP origin",
+    `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --upload`,
+    "```",
+    "",
+    "Pass the returned `auditId` to `check_design`. Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.",
+    "",
+    "## Data & Privacy",
+    "",
+    "- **Stays on your machine:** Source code, screenshots, assets, and full local DOM/HTML never leave your machine. Both `npx @kesai/audit` and the streamed `run.mjs` runner execute locally against your browser or dev server.",
+    `- **Reaches \`${mcpOrigin}\`:** Compact audit JSON from \`audit.js\` sent via \`check_design\` or \`POST ${mcpOrigin}/design/audits\` — layout/style metrics, sanitized page origin + pathname (URL query strings and fragments are stripped before upload), document title, visible headings, button labels, and short text excerpts flagged by checks — plus any console error strings or design brief/specs/decisions you submit to \`check_design\` (or \`--check\`), and any optional text sent via \`send_feedback\`.`,
+    "- **24-hour automatic expiry & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, console text, URLs, or IDs.",
+    "",
   ].join("\n");
 }
 

@@ -8,10 +8,10 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.6";
+export const PLAYBOOK_VERSION = "2026-12-06.v3.7";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 59;
+export const CHECK_COUNT = 65;
 
 export const AGGRESSIVENESS_LEVELS = ["subtle", "bold", "overhaul"] as const;
 export type Aggressiveness = (typeof AGGRESSIVENESS_LEVELS)[number];

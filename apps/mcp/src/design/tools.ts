@@ -24,12 +24,24 @@ import {
   type Specs,
 } from "./checks.ts";
 import { renderPlaybook, SECTIONS } from "./render.ts";
+import {
+  AUDIT_ID_RE,
+  type DesignSessionState,
+  type DesignStateProvider,
+  MAX_AUDITS_PER_UPLOAD,
+  MAX_EXCEPTIONS,
+  mergeSessionState,
+  SESSION_ID_RE,
+  safeErrorTag,
+} from "./state.ts";
 
 export const DESIGN_TOOL_NAMES = ["get_design_playbook", "check_design"] as const;
 export const DESIGN_PROMPT_NAMES = ["design_ui"] as const;
 export const DESIGN_RESOURCE_URIS = ["kesai://design/playbook", "kesai://design/audit.js"] as const;
 
 export const DEFAULT_AUDIT_URL = `https://mcp.kesai.dev${AUDIT_PATH}`;
+export const DEFAULT_RUNNER_URL = "https://mcp.kesai.dev/design/run.mjs";
+export const DEFAULT_UPLOAD_URL = "https://mcp.kesai.dev/design/audits";
 
 /** Connect-time instruction line for UI work (covers find_references too). */
 export const DESIGN_INSTRUCTIONS =
@@ -140,6 +152,20 @@ const shapeSchema = z
       .describe(
         "The radii the style uses (px, pills aside), largest first, e.g. outer and nested.",
       ),
+    controlRadii: z
+      .array(z.number().nonnegative().max(100))
+      .max(4)
+      .optional()
+      .describe(
+        "Optional per-role radii (px) for controls (buttons, inputs, tabs), e.g. [10] paired with containerRadii: [16].",
+      ),
+    containerRadii: z
+      .array(z.number().nonnegative().max(100))
+      .max(4)
+      .optional()
+      .describe(
+        "Optional per-role radii (px) for containers (cards, panels, dialogs), e.g. [16] paired with controlRadii: [10].",
+      ),
     from: z
       .string()
       .max(160)
@@ -236,11 +262,38 @@ function result(text: string, data: Record<string, unknown>): CallToolResult {
   };
 }
 
-export function registerDesignTools(
-  server: McpServer,
-  deps: { auditUrl?: string; sites?: SitesProvider; siteUrl?: string } = {},
-): void {
+export interface RegisterDesignDeps {
+  auditUrl?: string;
+  runnerUrl?: string;
+  uploadUrl?: string;
+  sites?: SitesProvider;
+  siteUrl?: string;
+  designState?: DesignStateProvider;
+  principalId?: string;
+}
+
+function extractSessionPatch(
+  input: CheckInput & { specs?: Specs & { fonts?: string[] } },
+): Partial<DesignSessionState> {
+  const patch: Partial<DesignSessionState> = {};
+  if (input.pattern !== undefined) patch.pattern = input.pattern;
+  if (input.mode !== undefined) patch.mode = input.mode;
+  if (input.aggressiveness !== undefined) patch.aggressiveness = input.aggressiveness;
+  if (input.dials !== undefined) patch.dials = input.dials;
+  if (input.specs !== undefined) patch.specs = input.specs;
+  if (input.primaryAction !== undefined) patch.primaryAction = input.primaryAction;
+  if (input.references !== undefined) patch.references = input.references;
+  if (input.states !== undefined) patch.states = input.states;
+  if (input.screens !== undefined) patch.screens = input.screens;
+  if (input.decisions !== undefined) patch.decisions = input.decisions;
+  if (input.exceptions !== undefined) patch.exceptions = input.exceptions;
+  return patch;
+}
+
+export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps = {}): void {
   const auditUrl = deps.auditUrl ?? DEFAULT_AUDIT_URL;
+  const runnerUrl = deps.runnerUrl ?? DEFAULT_RUNNER_URL;
+  const uploadUrl = deps.uploadUrl ?? DEFAULT_UPLOAD_URL;
   const siteUrl = deps.siteUrl ?? "https://kesai.dev";
 
   server.registerTool(
@@ -271,6 +324,8 @@ export function registerDesignTools(
         aggressiveness: args.aggressiveness,
         section: args.section,
         auditUrl,
+        runnerUrl,
+        uploadUrl,
         direction: args.direction,
       });
       return {
@@ -282,6 +337,8 @@ export function registerDesignTools(
           mode: args.mode ?? (args.pattern ? PATTERN_GUIDES[args.pattern].refs.mode : null),
           aggressiveness: args.aggressiveness,
           auditUrl,
+          runnerUrl,
+          uploadUrl,
           auditVersion: AUDIT_VERSION,
           direction: args.direction ?? null,
           // Include full Markdown inside structuredContent too, since clients like Claude Code
@@ -297,11 +354,25 @@ export function registerDesignTools(
     {
       title: "Check rendered design",
       description:
-        "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Run the playbook's audit script in your browser on each viewport × theme (optionally set `window.__kesaiAuditRoot = '#hero'` to scope to one region) and pass the returned JSON strings in `audits` (or `selfReport` without a browser), plus console errors in `console`. Returns verdict fix | incomplete | pass, findings with measured values, fixes, references, component swaps, and inline self-check questions on pass.",
+        "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Pass uploaded `auditIds` from `POST /design/audits` / `@kesai/audit --upload` (or raw `audits` JSON strings, or `selfReport` without a browser), plus `console` errors. Pass `sessionId` from an earlier round so pattern, dials, specs, references, states, decisions and exceptions carry forward automatically.",
       inputSchema: {
+        sessionId: z
+          .string()
+          .regex(SESSION_ID_RE, "Expected a sessionId returned by check_design (`ds_<24hex>`).")
+          .optional()
+          .describe(
+            "Server-side design session ID returned by an earlier check_design call (`ds_...`). Carries forward pattern, dials, specs, references, states, screens, decisions and exceptions; any fields you pass now merge on top.",
+          ),
+        auditIds: z
+          .array(z.string().regex(AUDIT_ID_RE, "Expected an auditId (`aud_<24hex>`)."))
+          .max(MAX_AUDITS_PER_UPLOAD)
+          .optional()
+          .describe(
+            "Short IDs returned by POST /design/audits or `@kesai/audit --upload` (`aud_...`). Avoids re-typing large audit JSON payloads.",
+          ),
         audits: z
           .array(z.string().min(2).max(40_000))
-          .max(6)
+          .max(MAX_AUDITS_PER_UPLOAD)
           .optional()
           .describe(
             "Audit script results, unchanged, one per viewport × theme (desktop, tablet, phone; light/dark).",
@@ -344,7 +415,7 @@ export function registerDesignTools(
           .describe("Your 3 most visible decisions: 'decision → mechanism → what the user gets'."),
         exceptions: z
           .array(z.string().min(1).max(300))
-          .max(6)
+          .max(MAX_EXCEPTIONS)
           .optional()
           .describe("Deliberate keeps as `check-id: reason` (reason ≥3 words)."),
         console: z
@@ -367,22 +438,142 @@ export function registerDesignTools(
           ),
         verbose: z.boolean().default(false).describe("Include passing checks."),
       },
-      annotations: { title: "Check rendered design", ...READ_ONLY, openWorldHint: false },
+      annotations: {
+        title: "Check rendered design",
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async (args) => {
-      const input = args as CheckInput & { specs?: Specs & { fonts?: string[] } };
+      const { sessionId: requestedSessionId, auditIds, ...restArgs } = args;
+      const input = restArgs as CheckInput & { specs?: Specs & { fonts?: string[] } };
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };
       }
+
+      const combinedAuditCount = (auditIds?.length ?? 0) + (input.audits?.length ?? 0);
+      if (combinedAuditCount > MAX_AUDITS_PER_UPLOAD) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Too many audits: combined auditIds (${auditIds?.length ?? 0}) and audits (${input.audits?.length ?? 0}) total ${combinedAuditCount}, exceeding the limit of ${MAX_AUDITS_PER_UPLOAD} per check_design call.`,
+            },
+          ],
+          isError: true,
+        };
+      }
+
+      const stateProvider = deps.designState;
+      const patch = extractSessionPatch(input);
+      const hasSessionPatch = Object.keys(patch).length > 0;
+      const extraMissing: string[] = [];
+
+      // 1. Resolve & persist server-side design session state (if configured).
+      let effectiveState: DesignSessionState = patch;
+      let activeSessionId: string | undefined;
+      let sessionExpiresAt: string | undefined;
+      let sessionReset = false;
+
+      if (stateProvider?.configured && (requestedSessionId || hasSessionPatch)) {
+        try {
+          const saved = await stateProvider.upsertSession(
+            requestedSessionId,
+            patch,
+            deps.principalId,
+          );
+          effectiveState = saved.state;
+          activeSessionId = saved.sessionId;
+          sessionExpiresAt = saved.expiresAt;
+          sessionReset = Boolean(saved.sessionReset);
+          if (sessionReset && requestedSessionId) {
+            extraMissing.push(
+              `sessionId \`${requestedSessionId}\` was not found or expired; started fresh session \`${saved.sessionId}\` (resend pattern/specs/references/decisions).`,
+            );
+          }
+        } catch (err) {
+          console.error("[mcp] design session persistence failed", safeErrorTag(err));
+          if (requestedSessionId) {
+            extraMissing.push(
+              `Could not load sessionId \`${requestedSessionId}\`; pass pattern/specs/references inline.`,
+            );
+          }
+        }
+      } else if (requestedSessionId && !stateProvider?.configured) {
+        extraMissing.push(
+          `sessionId \`${requestedSessionId}\` requires server storage; pass pattern/specs/references inline on this instance.`,
+        );
+      }
+
+      // 2. Resolve uploaded auditIds (if provided) and combine with any inline audits.
+      const resolvedAudits: string[] = [];
+      if (auditIds?.length) {
+        if (!stateProvider?.configured) {
+          extraMissing.push(
+            "`auditIds` requires server storage; pass inline `audits` JSON strings on this instance.",
+          );
+        } else {
+          try {
+            const loaded = await stateProvider.getAudits(auditIds, deps.principalId);
+            for (const id of auditIds) {
+              const raw = loaded.audits.get(id);
+              if (raw) resolvedAudits.push(raw);
+            }
+            if (loaded.missing.length) {
+              extraMissing.push(
+                `auditIds not found or expired: ${loaded.missing.join(", ")} (re-upload via POST /design/audits or pass inline audits).`,
+              );
+            }
+          } catch (err) {
+            console.error("[mcp] design audit fetch failed", safeErrorTag(err));
+            extraMissing.push(
+              "Could not load uploaded `auditIds`; retry or pass inline `audits` JSON strings.",
+            );
+          }
+        }
+      }
+
+      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
+
+      const mergedInput: CheckInput = {
+        ...mergeSessionState(null, effectiveState),
+        audits: combinedAudits.length ? combinedAudits : input.audits,
+        selfReport: input.selfReport,
+        console: input.console,
+        verbose: input.verbose,
+      };
+
       let refs: Awaited<ReturnType<typeof resolveReferences>> = { resolved: [], unknown: [] };
       try {
-        refs = await resolveReferences(deps.sites, input.references ?? [], siteUrl);
+        refs = await resolveReferences(deps.sites, mergedInput.references ?? [], siteUrl);
       } catch {
         // References are optional context: a database hiccup must not block the check.
       }
-      const out = checkDesign({ ...input, resolvedRefs: refs.resolved, unknownRefs: refs.unknown });
-      return result(renderCheckResult(out), out as unknown as Record<string, unknown>);
+      const out = checkDesign({
+        ...mergedInput,
+        resolvedRefs: refs.resolved,
+        unknownRefs: refs.unknown,
+      });
+
+      if (extraMissing.length) {
+        out.missing = [...extraMissing, ...out.missing];
+        if (out.verdict === "pass") out.verdict = "incomplete";
+      }
+
+      const payload: Record<string, unknown> = {
+        ...(out as unknown as Record<string, unknown>),
+        ...(activeSessionId ? { sessionId: activeSessionId } : {}),
+        ...(sessionExpiresAt ? { sessionExpiresAt } : {}),
+        ...(sessionReset ? { sessionReset: true } : {}),
+      };
+      const baseText = renderCheckResult(out);
+      const text = activeSessionId
+        ? `${baseText}\n\nSession: \`${activeSessionId}\` (pass \`sessionId\` next round so pattern, specs, references, states, decisions & exceptions carry forward; expires ${sessionExpiresAt}).`
+        : baseText;
+      return result(text, payload);
     },
   );
 
