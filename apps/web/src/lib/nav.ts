@@ -62,7 +62,7 @@ const ITEMS = {
   },
   sites: {
     key: "sites",
-    label: "Sites",
+    label: "Teardowns",
     to: "/sites",
     icon: "desktop",
     hint: "Real product UI, taken apart",

@@ -1,5 +1,5 @@
 {
-  "v": "kesai-audit/7",
+  "v": "kesai-audit/12",
   "url": "strong-layered.html",
   "title": "Projects — strong layered",
   "vp": { "w": 1440, "h": 900 },
@@ -58,7 +58,8 @@
   "color": {
     "families": [
       { "f": "red", "uses": 1, "area": 0.2, "text": 0 },
-      { "f": "green", "uses": 1, "area": 2.6, "text": 0 }
+      { "f": "green", "uses": 1, "area": 2.6, "text": 0 },
+      { "f": "yellow", "uses": 1, "area": 0.6, "text": 0 }
     ]
   },
   "gradients": { "n": 0, "area": 0, "text": 0, "purple": false, "families": [] },
@@ -90,7 +91,10 @@
   "spacing": {
     "values": [[12, 62], [8, 10], [4, 7], [24, 5], [32, 4], [20, 3], [48, 1]],
     "distinct": 7,
-    "off4": 0
+    "off4": 0,
+    "off": [],
+    "total": 92,
+    "all": [[12, 62], [8, 10], [4, 7], [24, 5], [32, 4], [20, 3], [48, 1]]
   },
   "frames": {
     "n": 3,
@@ -123,8 +127,29 @@
   "deadBand": { "share": 0, "px": 0 },
   "buttons": { "n": 9, "maxWords": 3, "long": [], "unnamed": 0, "genericCtas": 0 },
   "tables": { "numeric": 5, "tabular": 5, "mixedCols": 0 },
-  "contrast": { "checked": 41, "fails": 0, "greyOnTint": 2, "worst": [] },
-  "targets": { "n": 9, "under24": 0, "under44": 9, "examples": [] },
+  "contrast": {
+    "checked": 41,
+    "fails": 0,
+    "greyOnTint": 2,
+    "worst": [],
+    "apca": { "low": 0, "share": 0, "examples": [] }
+  },
+  "targets": {
+    "n": 9,
+    "under24": 0,
+    "under44": 9,
+    "examples": [],
+    "examples44": [
+      "32×32 button.secondary \"3\"",
+      "104×32 button.primary \"New project\"",
+      "93×32 button.secondary \"Region: all\"",
+      "118×32 button.secondary \"Sort: due date\"",
+      "210×32 button \"Due date\"",
+      "210×32 button \"Last updated\"",
+      "210×32 button \"Project name\"",
+      "82×32 button.secondary \"Previous\""
+    ]
+  },
   "focus": { "tested": 9, "none": 0, "fv": true, "examples": [] },
   "fold": {
     "buttons": [
@@ -137,6 +162,7 @@
       "Project name",
       "Previous"
     ],
+    "anchors": [],
     "filled": 6,
     "headings": ["Projects"],
     "firstControlY": 238,
@@ -190,7 +216,7 @@
     "chartOnLine": 0,
     "chartExamples": []
   },
-  "entities": { "unmarked": 0, "same": 0, "colours": 3, "examples": [] },
+  "entities": { "unmarked": 0, "same": 0, "colours": 8, "examples": [] },
   "truncation": { "n": 0, "identity": 0, "examples": [] },
   "prices": [],
   "resources": { "failed": 0, "examples": [] },
@@ -202,5 +228,54 @@
     "wideTrack": 0,
     "halos": 0,
     "blobShapes": 0
-  }
+  },
+  "read": {
+    "measure": { "over": 0, "max": 0, "examples": [] },
+    "labelGap": { "rows": 0, "wide": 0, "max": 0, "examples": [] },
+    "repeats": { "n": 0, "examples": [] },
+    "emptyClaims": { "n": 0, "examples": [] },
+    "media": { "bands": 0, "blur": 0, "examples": [] },
+    "panels": { "crammed": 0, "examples": [] },
+    "disclosure": { "n": 0, "vague": 0, "examples": [] },
+    "commands": { "n": 0, "wraps": 0, "noCopy": 0, "examples": [] }
+  },
+  "gate": {
+    "flatHeads": { "n": 0, "same": 0, "h2": 0, "body": 14, "examples": [] },
+    "sub13": {
+      "chars": 19,
+      "examples": [
+        "12px header.top > button.secondary > span.count-badge [1281,7 16×16] \"3\"",
+        "12px tr:nth-of-type(1) > td:nth-of-type(3) > div.avatars > span:nth-of-type(1) [837,341 28×28] \"AK\"",
+        "12px tr:nth-of-type(1) > td:nth-of-type(3) > div.avatars > span:nth-of-type(2) [857,341 28×28] \"MR\"",
+        "12px tr:nth-of-type(1) > td:nth-of-type(3) > div.avatars > span:nth-of-type(3) [877,341 28×28] \"TS\"",
+        "12px tr:nth-of-type(2) > td:nth-of-type(3) > div.avatars > span:nth-of-type(1) [837,389 28×28] \"JL\"",
+        "12px tr:nth-of-type(2) > td:nth-of-type(3) > div.avatars > span:nth-of-type(2) [857,389 28×28] \"OB\"",
+        "12px tr:nth-of-type(3) > td:nth-of-type(3) > div.avatars > span [837,437 28×28] \"EN\"",
+        "12px tr:nth-of-type(4) > td:nth-of-type(3) > div.avatars > span:nth-of-type(1) [837,485 28×28] \"AK\""
+      ]
+    },
+    "cutCopy": { "n": 0, "examples": [] },
+    "cutCaptions": { "n": 0, "examples": [] },
+    "pairs": { "n": 0, "examples": [] },
+    "surfaces": { "n": 0, "examples": [] },
+    "jumps": [],
+    "filled": 1,
+    "farControls": { "n": 0, "examples": [] },
+    "labelCols": { "lists": 0, "xs": [] },
+    "twice": { "n": 0, "examples": [] },
+    "primary44": { "n": 1, "examples": ["104×32 button.primary \"New project\""] },
+    "claims": { "empty": [], "counts": [], "items": 5 }
+  },
+  "quality": {
+    "ghostBorders": 0,
+    "ghostFields": 0,
+    "ghostExamples": [],
+    "rhythm": { "gaps": [53], "near": 0, "examples": [] },
+    "thumbs": 0,
+    "thumbExamples": [],
+    "align": { "near": 0, "examples": [] },
+    "headings": { "widows": 0, "orphans": 0, "examples": [] },
+    "focusDom": { "positiveTabindex": 0, "reordered": 0, "examples": [] }
+  },
+  "scope": { "reproduction": { "regions": 0, "names": [], "share": 0 } }
 }

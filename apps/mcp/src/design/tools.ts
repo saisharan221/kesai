@@ -442,6 +442,20 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .describe(
             "Console errors captured while rendering (page.on('console') of type error + page.on('pageerror')), as plain strings (`{ type, text }` also accepted). Up to 10; errors fail `console-errors`.",
           ),
+        textFloorPx: z
+          .number()
+          .min(9)
+          .max(16)
+          .optional()
+          .describe(
+            "The project's smallest allowed text size, px (default 13 on websites and Kesai's own UI, 12 in apps). Recorded in the result.",
+          ),
+        house: z
+          .boolean()
+          .optional()
+          .describe(
+            "Kesai's own UI: house rules (13px floor, section headings ≥1.25× body) fail instead of warn.",
+          ),
         verbose: z.boolean().default(false).describe("Include passing checks."),
       },
       annotations: {

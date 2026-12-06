@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { locateRule } from "./deep.ts";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { locateRule, propSource, rectInCrop } from "./deep.ts";
 
 const file = (rel: string, css: string) => ({ rel, lines: css.split("\n") });
 
@@ -57,5 +60,88 @@ describe("locateRule", () => {
     expect(
       locateRule("._root_1bj9c_2", "padding", [LIST_ITEM, OTHER_ROOT], undefined, LIST_ITEM.rel),
     ).toMatchObject({ path: LIST_ITEM.rel, line: 2 });
+  });
+});
+
+describe("propSource", () => {
+  const checkout = fs.mkdtempSync(path.join(os.tmpdir(), "kesai-deep-"));
+  fs.mkdirSync(path.join(checkout, "src"), { recursive: true });
+  fs.writeFileSync(
+    path.join(checkout, "src/Row.tsx"),
+    [
+      "export function Row() {",
+      "  return (",
+      "    <Grid",
+      '      columns="1fr 50px"',
+      '      paddingLeft="2"',
+      "      onClick={() => go()}",
+      "      gap",
+      "    >",
+      '      <Text weight="bold">x</Text>',
+      "    </Grid>",
+      "  );",
+      "}",
+    ].join("\n"),
+  );
+  const at = (line: number) => ({ src: `src/Row.tsx:${line}` });
+
+  it("finds the prop on the element's own multi-line tag", () => {
+    expect(propSource(checkout, at(3), "padding")).toMatchObject({ path: "src/Row.tsx", line: 5 });
+    expect(propSource(checkout, at(3), "gap")).toMatchObject({ line: 7 });
+  });
+
+  it("stops at the end of the opening tag, past an arrow function", () => {
+    expect(propSource(checkout, at(3), "fontWeight")).toBeUndefined();
+    expect(propSource(checkout, at(9), "fontWeight")).toMatchObject({ line: 9 });
+  });
+
+  it("leaves untagged elements and unknown properties alone", () => {
+    expect(propSource(checkout, { src: null }, "padding")).toBeUndefined();
+    expect(propSource(checkout, at(3), "height")).toBeUndefined();
+  });
+});
+
+describe("rectInCrop", () => {
+  // A 400px panel docked right on a 1440×900 viewport, shot at 1.5×: the crop is 600×1350.
+  const frame = { left: 1560, top: 0, width: 600, height: 1350, scale: 1.5 };
+
+  it("places a viewport rect on the crop, 0–1 of the crop", () => {
+    expect(rectInCrop({ x: 1049, y: 96, width: 383, height: 32 }, frame)).toEqual({
+      x: 0.0225,
+      y: 0.1067,
+      w: 0.9575,
+      h: 0.0356,
+    });
+  });
+
+  it("clips an element larger than the crop to it", () => {
+    expect(rectInCrop({ x: 0, y: 0, width: 1440, height: 900 }, frame)).toEqual({
+      x: 0,
+      y: 0,
+      w: 1,
+      h: 1,
+    });
+    expect(rectInCrop({ x: 1000, y: 880, width: 100, height: 40 }, frame)).toEqual({
+      x: 0,
+      y: 0.9778,
+      w: 0.15,
+      h: 0.0222,
+    });
+  });
+
+  it("leaves out an element the crop does not show", () => {
+    expect(rectInCrop({ x: 0, y: 0, width: 1000, height: 900 }, frame)).toBeUndefined();
+    expect(rectInCrop({ x: 1100, y: 100, width: 0, height: 20 }, frame)).toBeUndefined();
+  });
+
+  it("accounts for the crop's margin", () => {
+    // A dialog at 240,40 (960×820) with a 16px pad and build's 10px margin, at 1.5×.
+    const dialog = { left: 326, top: 26, width: 1508, height: 1298, scale: 1.5 };
+    expect(rectInCrop({ x: 240, y: 40, width: 960, height: 820 }, dialog)).toEqual({
+      x: 0.0225,
+      y: 0.0262,
+      w: 0.9549,
+      h: 0.9476,
+    });
   });
 });

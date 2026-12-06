@@ -13,7 +13,7 @@ export function More({
 }) {
   return (
     <details className="group/more">
-      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini text-ui text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-8 cursor-pointer pointer-coarse:min-h-11 list-none items-center gap-2 rounded-mini text-ui text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
         <span>{summary}</span>
         <Icon
           name="chevronDown"

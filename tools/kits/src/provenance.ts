@@ -5,6 +5,7 @@
  * - extracted: every `sourceFiles` entry is in the site's licence scan
  *   (`tools/sites/licences/<site>.json`) under a licence that may be copied into closed source,
  *   and none sits in an excluded (commercial) folder.
+ * - thirdParty: every declared outside package is under a licence that may be copied.
  * - fixes: every `fixes[].check` is a check recorded for that part in the capture
  *   (`a11y.keyboard[].id` plus `a11y.axe.rules[].id` in `tools/sites/content/<site>/site.json`),
  *   so a fix always names something verification runs.
@@ -90,6 +91,12 @@ export function provenanceProblems(m: KitManifest, paths = DEFAULT_PATHS): strin
           problems.push(`sourceFiles ${file} is ${entry.licence ?? "unlicensed"}: not copyable`);
         }
       }
+    }
+  }
+
+  for (const t of m.thirdParty ?? []) {
+    if (!copyVerdict(t.licence).canCopyIntoClosedSource) {
+      problems.push(`thirdParty ${t.package}@${t.version} is ${t.licence}: not copyable`);
     }
   }
 

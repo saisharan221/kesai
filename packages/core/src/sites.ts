@@ -66,7 +66,11 @@ export type PartStatus = (typeof PART_STATUSES)[number];
 export const SCREEN_VARIANTS = ["light", "dark", "phone"] as const;
 export type ScreenVariant = (typeof SCREEN_VARIANTS)[number];
 
-/** A box in relative coordinates (0–1) of the screenshot it sits on. */
+/**
+ * A box in relative coordinates (0–1) of the screenshot it sits on. A captured box already
+ * includes the part's `pad` (default 4 px on every side, clamped to the viewport): compare it
+ * with the element's own size only after taking the pad off.
+ */
 export interface PartBox {
   x: number;
   y: number;
@@ -867,7 +871,11 @@ export const partA11ySchema = z
     /** The ARIA role the part exposes (computed), e.g. `combobox`, `grid`, `tablist`. */
     role: z.string().trim().min(2).max(40),
     keyboard: z.array(keyboardCheckSchema).max(12).default([]),
-    /** axe-core run scoped to the part: how many rules were violated, which, and when. */
+    /**
+     * axe-core run scoped to the part: how many rules were violated, which, and when. The capture
+     * runs it once, on the open part in the light desktop variant; it does not cover phone or
+     * dark (tools/verify runs axe per state and variant on the kit and the original).
+     */
     axe: z
       .object({
         violations: z.number().int().min(0).max(500),
@@ -1179,6 +1187,27 @@ export const partKitSchema = z
      * site's pinned commit. The per-file licence check reads these.
      */
     sourceFiles: z.array(repoRelative).max(60).optional(),
+    /**
+     * Code from outside the product's repo that the kit copies or adapts (e.g. a design-system
+     * package's calendar styles), with its own licence. The site's licence scan cannot see it, so
+     * it is declared here and the gate checks each licence.
+     */
+    thirdParty: z
+      .array(
+        z
+          .object({
+            /** npm package name, e.g. `@umami/react-zen`. */
+            package: z.string().trim().min(1).max(214),
+            /** The exact version copied from. */
+            version: z.string().trim().min(1).max(60),
+            licence: spdxSchema,
+            /** What was taken: "Calendar, CalendarDayButton, button and toggle styles". */
+            note: z.string().trim().min(6).max(200).optional(),
+          })
+          .strict(),
+      )
+      .max(20)
+      .optional(),
     /**
      * The kit's hash (`@cc/core/kit-hash`, recipe kh1), computed by build-sites from the current
      * item files; never authored. The gate compares it with the verification's `kitHash`.
@@ -1506,10 +1535,27 @@ export const measuredMotionSchema = z
   })
   .strip();
 
+/**
+ * Where a measured element sits on the part's capture: its box inside the part's crop in the
+ * default state, 0–1 of that crop image (`PartBox` on the crop, not on the screenshot). It is the
+ * element the values were read from, so a value can be drawn where it applies. Elements the crop
+ * does not show are left out.
+ */
+export const measuredElementSchema = z
+  .object({
+    element: z.string().trim().min(1).max(80),
+    rect: partBoxSchema,
+    variant: z.enum(SCREEN_VARIANTS),
+  })
+  .strip();
+export type MeasuredElement = z.infer<typeof measuredElementSchema>;
+
 export const measuredSchema = z
   .object({
     values: z.array(measuredValueSchema).max(400),
     motion: z.array(measuredMotionSchema).max(60).default([]),
+    /** Optional: captures taken before element boxes were recorded have none. */
+    elements: z.array(measuredElementSchema).max(240).optional(),
     checkedAt: isoDateTime,
   })
   .strip();

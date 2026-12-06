@@ -1,6 +1,6 @@
 // A's deep capture in "How it's built": what a screen reader said per key, and the values
-// measured off the running part with the source line each came from. Each is one line until
-// opened.
+// measured off the running part with the source line each came from. The page shows each as one
+// line that opens to these.
 import { button } from "@cc/ui";
 import { useState } from "react";
 import {
@@ -10,7 +10,6 @@ import {
   type SpokenStep,
   type TeardownSite,
 } from "../../lib/teardown.ts";
-import { More } from "./More.tsx";
 
 const MOVES = /^Arrow(Up|Down|Left|Right)$/;
 
@@ -25,27 +24,27 @@ export function screenReaderLine(steps: readonly SpokenStep[]): string {
   return `Says nothing for ${silent.length} of ${steps.length} keys`;
 }
 
-export function ScreenReader({ steps }: { steps: readonly SpokenStep[] }) {
+/** What was said for each key, in order; silence is said as such. */
+export function ScreenReaderSteps({ steps }: { steps: readonly SpokenStep[] }) {
   return (
-    <More summary={screenReaderLine(steps)}>
-      <ol className="flex flex-col gap-2">
-        {steps.map((s, i) => (
-          <li key={i} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4">
-            <kbd className="font-mono text-meta text-fg">{s.key}</kbd>
-            <span className={s.spoken.length ? "text-fg" : "text-fg-muted"}>
-              {s.spoken.length ? s.spoken.join(" · ") : "(nothing)"}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </More>
+    <ol className="flex max-w-3xl flex-col gap-2">
+      {steps.map((s, i) => (
+        <li key={i} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4">
+          <kbd className="font-mono text-meta text-fg">{s.key}</kbd>
+          <span className={s.spoken.length ? "text-fg" : "text-fg-muted"}>
+            {s.spoken.length ? s.spoken.join(" · ") : "(nothing)"}
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
 /** Rows shown before "Show all". */
 const FIRST = 12;
 
-export function Measured({
+/** The measured values grouped, each linked to its source line; the first dozen until asked. */
+export function MeasuredTable({
   measured,
   site,
 }: {
@@ -63,9 +62,9 @@ export function Measured({
       ? `${site.repo}/blob/${site.version.commit}/${v.source.path}#L${v.source.line}`
       : null;
   return (
-    <More summary={`${measured.total} values, ${measured.linked} linked to source`} wide>
+    <div>
       <div className="max-w-full overflow-x-auto">
-        <table className="w-full max-w-3xl text-left text-ui">
+        <table className="w-full text-left text-ui">
           {groups.map(({ group, rows }) => (
             <tbody key={group}>
               <tr>
@@ -121,6 +120,6 @@ export function Measured({
           {all ? "Show fewer" : "Show all"}
         </button>
       )}
-    </More>
+    </div>
   );
 }

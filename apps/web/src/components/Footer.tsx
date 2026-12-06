@@ -72,11 +72,14 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
         timeZone: "UTC",
       })
     : null;
-  const stats: [number, string][] = [
-    [data.libraryCount, "libraries"],
-    [data.previewCount, "live previews"],
-    [data.compareSetCount, "comparisons"],
-  ];
+  // A stat that is zero says nothing worth a large number: it's left out.
+  const stats = (
+    [
+      [data.libraryCount, "libraries"],
+      [data.previewCount, "live previews"],
+      [data.compareSetCount, "comparisons"],
+    ] as [number, string][]
+  ).filter(([n]) => n > 0);
   // The blog is served natively at /blog (WordPress.com content), so links stay on kesai.dev.
   const blogEnabled = Boolean(data.cmsOrigin);
 

@@ -3,9 +3,12 @@ import { useEffect, useState } from "react";
 
 type SiteTheme = "dark" | "light";
 
-/** Applies the stored theme before first paint (rendered as an inline <head> script). */
+/**
+ * Applies the theme before first paint (rendered as an inline <head> script): the stored choice,
+ * else the system's on a first visit (light when the OS asks for light; dark otherwise).
+ */
 export const THEME_BOOT_SCRIPT =
-  'try{if(localStorage.getItem("cc:theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}';
+  '(function(){var t=null;try{t=localStorage.getItem("cc:theme")}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light"})()';
 
 /** Dark is the default; the choice is stored and re-applied before paint on the next visit. */
 export function ThemeToggle() {

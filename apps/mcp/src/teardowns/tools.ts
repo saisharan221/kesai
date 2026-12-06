@@ -23,9 +23,17 @@ import {
   siteSlugSchema,
   sourceView,
 } from "../sites.ts";
+import { deepLines, measuredByElement, screenReaderView } from "./deep.ts";
 import { type Candidate, parseQuery, rank } from "./rank.ts";
 import { REBUILD_LIKE_SKILL } from "./skills.ts";
-import { readVerifyResult, specCommand, VERIFY_OUTPUT_GUIDE, verifyCommand } from "./verify.ts";
+import {
+  isSafeUrl,
+  readVerifyResult,
+  repoVerifyCommand,
+  SAFE_URL_HINT,
+  specCommand,
+  VERIFY_OUTPUT_GUIDE,
+} from "./verify.ts";
 
 export const TEARDOWN_TOOL_NAMES = [
   "find_teardown",
@@ -83,6 +91,11 @@ export function verificationSummary(v: PartVerification | null | undefined) {
   const original = v.original
     ? `${v.original.behaviour.passed}/${v.original.behaviour.total}`
     : null;
+  // B's contract is adding these; read them when present. A recorded original was transcribed
+  // from an earlier run on the product, not run live this time.
+  const extra = v as { kitHash?: unknown; original?: { recorded?: unknown } };
+  const recorded = extra.original?.recorded === true;
+  const kitHash = typeof extra.kitHash === "string" ? extra.kitHash : null;
   const visual = v.visual?.score ?? null;
   const states = [...(v.visual?.perState ?? [])].sort((a, b) => a.score - b.score);
   const low = states[0];
@@ -106,16 +119,32 @@ export function verificationSummary(v: PartVerification | null | undefined) {
     spread,
     fixed,
     checkedAt: v.checkedAt,
-    line: [original ? `Original ${original}` : null, `Kit ${kit}`, visualText]
+    recorded,
+    kitHash,
+    line: [
+      original ? `Original ${original}${recorded ? " (recorded)" : ""}` : null,
+      `Kit ${kit}${kitHash ? ` (kit ${kitHash.slice(0, 8)})` : ""}`,
+      visualText,
+    ]
       .filter(Boolean)
       .join(" · "),
   };
 }
 
+/** A registry on this machine (localhost, a .local name): a dev build, not something to install. */
+export function isLocalRegistry(url: string): boolean {
+  try {
+    const host = new URL(url).hostname.replace(/^\[|\]$/g, "");
+    return /^(localhost|127(\.\d+){3}|0\.0\.0\.0|::1)$/.test(host) || host.endsWith(".local");
+  } catch {
+    return false;
+  }
+}
+
 /** The dossier's verification section: the summary line, then what the kit fixes. */
 function verificationLines(v: PartVerification | null | undefined): string[] {
   const sum = verificationSummary(v);
-  if (!sum) return ["Not verified yet: no published @kesai/verify run for this part."];
+  if (!sum) return ["Not verified yet: no published verification run for this part."];
   return [
     `${sum.line} (checked ${sum.checkedAt.slice(0, 10)}).`,
     sum.fixed.length ? `The kit passes what the original fails: ${sum.fixed.join(", ")}.` : null,
@@ -276,7 +305,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
     {
       title: "Get part dossier",
       description:
-        "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette), closest installable components with what each lacks, and the licence verdict. Call after find_teardown and before get_build_kit.",
+        "Everything Kesai knows about one part, so you can build it without reading the original's code. Covers: source at the pinned commit, captured states with image URLs, keyboard and axe results, measured values (size, type, spacing, radius, palette; per element with the source line and token they come from), motion timings, keyboard recordings, the screen-reader transcript (what is spoken after each key, silent keys called out), closest installable components with what each lacks, and the licence verdict. Call after find_teardown and before get_build_kit.",
       inputSchema: { site: siteSlugSchema.describe("Site slug, e.g. `twenty`."), part: partSchema },
       annotations: { title: "Get part dossier", ...READ_ONLY, openWorldHint: false },
     },
@@ -310,6 +339,20 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           : null,
         verification: part.verification ?? null,
         verificationSummary: verificationSummary(part.verification),
+        deep: part.deep
+          ? {
+              capturedAt: part.deep.capturedAt ?? null,
+              checkedAt: part.deep.measured?.checkedAt ?? null,
+              measured: measuredByElement(part.deep),
+              motion: part.deep.measured?.motion ?? [],
+              recordings: (part.deep.recordings ?? []).map((r) => ({
+                ...r,
+                url: previewAssetUrl(site.previewOrigin, r.file),
+                frames: r.frames.map((f) => previewAssetUrl(site.previewOrigin, f)),
+              })),
+            }
+          : null,
+        screenReader: screenReaderView(part.a11y),
       };
       const kb = v.a11y?.keyboard ?? [];
       const failsKb = kb.filter((k) => !k.pass);
@@ -354,6 +397,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
               .filter(Boolean)
               .join(" · ")
           : "No measurements.",
+        ...deepLines(part.deep, part.a11y, (key) => previewAssetUrl(site.previewOrigin, key)),
         "",
         "**Closest components**",
         ...(data.noMatch
@@ -445,9 +489,12 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       const inherited = (part.a11y?.keyboard ?? [])
         .filter((k) => !k.pass && !(k.id && fixed.has(k.id)))
         .map((k) => ({ id: k.id ?? null, check: k.check }));
+      const local = isLocalRegistry(kit.registryUrl);
+      const spec = specCommand(kit.files);
       const data = {
         site: detail.site.slug,
         part: ref(part),
+        installable: !local,
         kit: {
           kind: kit.kind,
           licence: kit.licence,
@@ -466,23 +513,27 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         original: route,
         verification: part.verification ?? null,
         verificationSummary: verificationSummary(part.verification),
-        next: verifyCommand(detail.site.slug, part.slug),
-        spec: specCommand(kit.files),
+        next:
+          spec ?? `From a Kesai repo checkout: ${repoVerifyCommand(detail.site.slug, part.slug)}`,
+        spec,
       };
       const md = [
         `**${detail.site.name}: ${part.label}** · ${kit.kind === "rebuild" ? "clean-room rebuild" : "extracted"} · ${kit.licence}`,
         meaning,
         "",
-        "Install (in the project root; needs components.json, else run `npx shadcn init` first):",
+        local
+          ? `Not published: the registry is a local dev build (${kit.registryUrl}), so this command works only on the machine serving it.`
+          : null,
+        local
+          ? "Local dev install (only where that registry runs):"
+          : "Install (in the project root; needs components.json, else run `npx shadcn init` first):",
         "```sh",
         kit.installCmd,
         "```",
         kit.files.length ? `Files: ${kit.files.map((f) => `\`${f}\``).join(", ")}` : null,
         `Wire: ${wiring}`,
         `Theme: ${theme}`,
-        specCommand(kit.files)
-          ? `Ships a portable behaviour spec: \`${specCommand(kit.files)}\``
-          : null,
+        spec ? `Ships a portable behaviour spec: \`${spec}\`` : null,
         kit.basis ? `Built on: ${kit.basis.library} ${kit.basis.item}` : null,
         kit.fixes.length
           ? `Fixes the original's failures:\n${kit.fixes.map((f) => `- ${f.check}: ${f.note}`).join("\n")}`
@@ -495,7 +546,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           : null,
         `Credit to keep: ${kit.credit || "none stated"}`,
         part.verification
-          ? `Published verification: ${verificationSummary(part.verification)?.line}.`
+          ? `Published verification: ${verificationSummary(part.verification)?.line} (checked ${part.verification.checkedAt.slice(0, 10)}).`
           : "Not verified yet.",
         "",
         `Next: install, render it, then verify_build({ site: "${data.site}", part: "${data.part}" }).`,
@@ -512,14 +563,14 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
     {
       title: "Verify your build",
       description:
-        "Checks that the part you installed behaves like the published kit. Call it without `result` to get the exact `@kesai/verify` command to run against your dev server. Then call it again with the command's JSON output as `result`. It compares that output with the published verification and lists what to fix. Repeat until the verdict is pass.",
+        "Checks that the part you installed behaves like the published kit. Call it without `result` to get the command to run against your dev server: the behaviour spec the kit installs (`tests/<part>.kesai.spec.ts`, run with Playwright). Then call it again with the command's output as `result`. It compares that with the published verification and lists what to fix. Repeat until the verdict is pass. The spec checks behaviour only; the visual score needs the verifier from a Kesai repo checkout.",
       inputSchema: {
         site: siteSlugSchema.describe("Site slug, e.g. `twenty`."),
         part: partSchema,
         url: z
           .string()
-          .url()
           .max(300)
+          .refine(isSafeUrl, `Expected ${SAFE_URL_HINT}.`)
           .optional()
           .describe("Where the part renders in your app, e.g. `http://localhost:5173/demo`."),
         result: z
@@ -527,7 +578,9 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           .min(2)
           .max(60_000)
           .optional()
-          .describe("The JSON @kesai/verify printed, unchanged."),
+          .describe(
+            "The output unchanged: the spec's Playwright JSON report, or the repo verifier's JSON.",
+          ),
       },
       annotations: { title: "Verify your build", ...READ_ONLY, openWorldHint: false },
     },
@@ -536,20 +589,27 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       if (typeof found === "string")
         return provider.configured ? fail(found) : ok(found, { site: args.site }, false);
       const { detail, part } = found;
-      const command = verifyCommand(detail.site.slug, part.slug, args.url);
-      const spec = specCommand(part.kit?.files ?? [], args.url);
+      const files = part.kit?.files ?? [];
+      const spec = specCommand(files, args.url);
+      const repoCommand = repoVerifyCommand(detail.site.slug, part.slug, args.url);
+      // @kesai/verify is unpublished: the spec is the command that works outside the repo.
+      const command = spec ?? repoCommand;
       const published = part.verification ?? null;
+      const publishedSum = verificationSummary(published);
+      const publishedLine = publishedSum
+        ? `Published: ${publishedSum.line} (checked ${publishedSum.checkedAt.slice(0, 10)}${publishedSum.recorded ? "; the original's result is recorded, not rerun" : ""}).`
+        : "No published verification yet: your result is read against a 0.9 visual floor and all-pass behaviour.";
       if (!args.result) {
         const md = [
-          "Run this with your dev server up:",
+          spec
+            ? "Run the kit's behaviour spec (it installs with the kit) with your dev server up:"
+            : "This part's kit ships no behaviour spec. The verifier runs from a Kesai repo checkout:",
           "```sh",
           command,
           "```",
-          spec ? `No install: \`${spec}\` runs the same behaviour checks.` : null,
+          spec ? `Visual score, from a Kesai repo checkout only: \`${repoCommand}\`` : null,
           ...VERIFY_OUTPUT_GUIDE.map((l) => `- ${l}`),
-          published
-            ? `Published: ${verificationSummary(published)?.line} (${published.checkedAt}).`
-            : "No published verification yet: your result is read against a 0.9 visual floor and all-pass behaviour.",
+          publishedLine,
         ]
           .filter((l) => l !== null)
           .join("\n");
@@ -558,25 +618,38 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           {
             command,
             spec,
+            repoCommand,
             howToRead: VERIFY_OUTPUT_GUIDE,
             published,
-            publishedSummary: verificationSummary(published),
+            publishedSummary: publishedSum,
           },
           provider.configured,
         );
       }
       const reading = readVerifyResult(args.result, published, part.kit ?? null);
+      const rerunUrl = args.url ?? reading.url;
+      const rerun =
+        reading.source === "verifier" || !spec
+          ? repoVerifyCommand(detail.site.slug, part.slug, rerunUrl)
+          : (specCommand(files, rerunUrl) ?? command);
+      const match =
+        reading.verdict !== "pass" ? "none" : reading.visualRun ? "full" : "behaviour-only";
       const md =
         reading.verdict === "unreadable"
-          ? `Couldn't read the result: ${reading.error}\nRun \`${command}\` and pass its JSON unchanged.`
+          ? `Couldn't read the result: ${reading.error}\nRun \`${command}\` and pass its output unchanged.`
           : [
-              `**${reading.verdict === "pass" ? "Pass" : "Fix"}** · behaviour ${reading.behaviour.passed}/${reading.behaviour.total}${reading.unchecked.length ? ` (${reading.unchecked.length} not automated)` : ""}${reading.visual.yours !== null ? ` · visual ${reading.visual.yours.toFixed(2)}${reading.visual.published !== null ? ` (published ${reading.visual.published.toFixed(2)})` : ""}` : ""}`,
+              `**${match === "full" ? "Pass" : match === "behaviour-only" ? "Pass (behaviour only, visual not run)" : "Fix"}** · behaviour ${reading.behaviour.passed}/${reading.behaviour.total}${reading.unchecked.length ? ` (${reading.unchecked.length} not automated)` : ""}${reading.visual.yours !== null ? ` · visual ${reading.visual.yours.toFixed(2)}${reading.visual.published !== null ? ` (published ${reading.visual.published.toFixed(2)})` : ""}` : " · visual not run"}`,
               ...reading.fixes.map((f) => `- ${f}`),
-              reading.verdict === "pass"
-                ? "Matches the published kit. Report the result."
-                : `Fix these, then rerun \`${reading.url && !args.url ? verifyCommand(detail.site.slug, part.slug, reading.url) : command}\`.`,
-            ].join("\n");
-      return ok(md, { command, published, ...reading }, provider.configured);
+              match === "full"
+                ? "Matches the published kit in behaviour and visual score. Report the result."
+                : match === "behaviour-only"
+                  ? `Behaviour matches the published kit. The visual comparison didn't run, so this isn't a full match: report it as behaviour only. The visual score comes from a Kesai repo checkout: \`${repoVerifyCommand(detail.site.slug, part.slug, rerunUrl)}\`.`
+                  : `Fix these, then rerun \`${rerun}\`.`,
+              publishedSum ? publishedLine : null,
+            ]
+              .filter((l) => l !== null)
+              .join("\n");
+      return ok(md, { command, repoCommand, published, match, ...reading }, provider.configured);
     }),
   );
 

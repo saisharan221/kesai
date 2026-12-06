@@ -120,7 +120,13 @@ const VARS_LIGHT = `
   --kcm-text-primary: #333333;
   --kcm-text-secondary: #666666;
   --kcm-text-tertiary: #999999;
+  /* --kcm-text-light is the captures' grey (2.09:1 on white); it is kept for icons
+     only. Every muted *text* (placeholder, collapsed preview, detail, shortcut
+     hint) uses --kcm-text-muted instead, a deliberate departure from the captures
+     to meet WCAG 4.5:1 on the panel and on the highlight tint
+     (light #6e6e6e: 5.10 / 4.68; dark #8f8f8f: 5.54 / 4.74). */
   --kcm-text-light: #b3b3b3;
+  --kcm-text-muted: #6e6e6e;
   --kcm-tint: rgba(0, 0, 0, 0.039);
   --kcm-tint-lighter: rgba(0, 0, 0, 0.02);
   --kcm-accent: #3e63dd;
@@ -138,6 +144,7 @@ const VARS_DARK = `
   --kcm-text-secondary: #b3b3b3;
   --kcm-text-tertiary: #818181;
   --kcm-text-light: #666666;
+  --kcm-text-muted: #8f8f8f;
   --kcm-tint: rgba(255, 255, 255, 0.059);
   --kcm-tint-lighter: rgba(255, 255, 255, 0.031);
   --kcm-accent: #3e63dd;
@@ -212,9 +219,11 @@ const VARS_HOST = `
   --kcm-bg-quaternary: var(--muted, #f5f5f5);
   --kcm-border: var(--border, #e5e5e5);
   --kcm-text-primary: var(--foreground, #0a0a0a);
-  --kcm-text-secondary: var(--muted-foreground, #737373);
+  /* nudged toward the foreground so rows keep 4.5:1 on the host's accent tint */
+  --kcm-text-secondary: color-mix(in oklab, var(--muted-foreground, #737373) 88%, var(--foreground, #0a0a0a));
   --kcm-text-tertiary: color-mix(in oklab, var(--muted-foreground, #737373) 75%, var(--background, #fff));
   --kcm-text-light: color-mix(in oklab, var(--muted-foreground, #737373) 55%, var(--background, #fff));
+  --kcm-text-muted: color-mix(in oklab, var(--muted-foreground, #737373) 85%, var(--foreground, #0a0a0a));
   --kcm-tint: var(--accent, #f5f5f5);
   --kcm-tint-lighter: color-mix(in oklab, var(--accent, #f5f5f5) 50%, transparent);
   --kcm-accent: var(--ring, #a1a1a1);
@@ -302,7 +311,7 @@ ${PHONE} {
   font-family: inherit; font-size: var(--kcm-font-size); font-weight: var(--kcm-font-weight);
   line-height: var(--kcm-line-height); letter-spacing: normal;
 }
-.kcm .kcm-input::placeholder { color: var(--kcm-text-light); opacity: 1; }
+.kcm .kcm-input::placeholder { color: var(--kcm-text-muted); opacity: 1; }
 .kcm .kcm-input:focus, .kcm .kcm-input:focus-visible { outline: none; box-shadow: none; }
 
 .kcm .kcm-close, .kcm-trigger {
@@ -352,7 +361,9 @@ ${PHONE} {
 }
 .kcm .kcm-preview {
   flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  font-size: var(--kcm-font-size); font-weight: var(--kcm-font-weight); color: var(--kcm-text-light);
+  font-size: var(--kcm-font-size); font-weight: var(--kcm-font-weight);
+  /* See --kcm-text-muted: deliberately darker than the captures. */
+  color: var(--kcm-text-muted);
 }
 .kcm .kcm-toggle {
   display: flex; flex: 0 0 auto; align-items: center; justify-content: center;
@@ -412,13 +423,13 @@ ${PHONE} {
 .kcm .kcm-label { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: var(--kcm-detail-gap); }
 .kcm .kcm-text, .kcm .kcm-detail { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .kcm .kcm-text { flex: 0 1 auto; }
-.kcm .kcm-detail { flex: 0 1 auto; color: var(--kcm-text-light); }
-.kcm .kcm-dot { flex: 0 0 auto; color: var(--kcm-text-light); }
+.kcm .kcm-detail { flex: 0 1 auto; color: var(--kcm-text-muted); }
+.kcm .kcm-dot { flex: 0 0 auto; color: var(--kcm-text-muted); }
 .kcm .kcm-hint {
   display: flex; flex: 0 0 auto; align-items: center; gap: var(--kcm-detail-gap);
   margin-left: auto; padding-right: var(--kcm-row-padding-x);
   font-size: var(--kcm-font-size-hint); font-weight: var(--kcm-font-weight);
-  color: var(--kcm-text-light); white-space: nowrap;
+  color: var(--kcm-text-muted); white-space: nowrap;
 }
 .kcm .kcm-kbd {
   margin: 0; padding: 0; border: 0; background: none; box-shadow: none;
@@ -965,7 +976,8 @@ function Section({
         <CommandItem
           value={section.headingValue}
           onSelect={() => onToggle(section)}
-          aria-label={expanded ? `${text}, expanded` : `${text}, collapsed: ${section.preview}`}
+          // Visible text first (label-in-name), then the state.
+          aria-label={expanded ? `${text}, expanded` : `${text} ${section.preview}, collapsed`}
           tabIndex={-1}
           data-kesai-group={group.key}
           data-kind="heading"
@@ -973,13 +985,21 @@ function Section({
           className="kcm-row"
         >
           <HeadingContent group={group} />
+          {/* the space keeps title and preview apart in the text content (label-in-name);
+              flex drops whitespace-only text, so the layout is unchanged */}
+          {section.preview && " "}
           {section.preview && <span className="kcm-preview">{section.preview}</span>}
-          <button
-            type="button"
-            tabIndex={-1}
+          {/* Pointer-only chevron. Not focusable and aria-hidden, so the option has no
+              interactive descendant; the row itself (Enter / click) is the control and
+              announces its state through aria-label. role="button" only makes
+              aria-expanded a permitted attribute for the test hook. */}
+          {/* biome-ignore lint/a11y/useSemanticElements: decorative and aria-hidden; a <button> would be the nested interactive control axe rejects */}
+          {/* biome-ignore lint/a11y/useFocusableInteractive: deliberately not focusable (see above) */}
+          <span
+            role="button"
+            aria-hidden="true"
             data-kesai-expand=""
             aria-expanded={expanded}
-            aria-label={toggleLabel}
             title={toggleLabel}
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => {
@@ -993,7 +1013,7 @@ function Section({
             ) : (
               <ChevronDown className="kcm-icon" strokeWidth={1.6} aria-hidden />
             )}
-          </button>
+          </span>
         </CommandItem>
       )}
 

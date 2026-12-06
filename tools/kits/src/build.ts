@@ -162,6 +162,7 @@ export function kitRecord(kit: LoadedKit, origin = DEFAULT_ORIGIN): PartKit {
     credit: m.credit,
     ...(m.cleanRoom ? { cleanRoom: m.cleanRoom } : {}),
     ...(m.sourceFiles ? { sourceFiles: m.sourceFiles } : {}),
+    ...(m.thirdParty && has("thirdParty") ? { thirdParty: m.thirdParty } : {}),
     ...(m.wiring && has("wiring") ? { wiring: m.wiring } : {}),
     ...(m.theme && has("theme") ? { theme: m.theme } : {}),
     // Written once the contract has the field.

@@ -7,6 +7,7 @@ import { CropStage } from "../../components/sites/Crop.tsx";
 import { EarlierToggle } from "../../components/sites/EarlierToggle.tsx";
 import { PairCard } from "../../components/sites/PairCard.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
+import { darkPartFor, TeardownCard } from "../../components/sites/TeardownCard.tsx";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
@@ -42,12 +43,12 @@ export const Route = createFileRoute("/sites/")({
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: "Sites: real product UI, part by part",
+        title: "Teardowns: real product UI, part by part",
         description: DESCRIPTION,
         path: "/sites",
       }),
       scripts: [
-        jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Sites", path: "/sites" }])),
+        jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Teardowns", path: "/sites" }])),
         ...(list.length
           ? [
               jsonLdScript(
@@ -67,7 +68,8 @@ export const Route = createFileRoute("/sites/")({
 
 /** Component types with a teardown, each linking to its pattern page (every product's version). */
 function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
-  if (!types.length) return null;
+  // Chips of "1" add nothing: they wait until a component has two or more products.
+  if (!types.some((t) => t.count >= 2)) return null;
   return (
     <nav aria-labelledby="by-component" className="mt-16">
       <h2 id="by-component" className="text-xl font-semibold tracking-[-0.025em]">
@@ -88,66 +90,22 @@ function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
 }
 
 /**
- * "Command menu: 1 kit, source traced, 6 states, keyboard checks 7 of 9, 3 graded matches."
- * Counted over teardowns only (legacy parts are hidden); zero counts are left out.
+ * A product's card lines, counted over its teardown parts (legacy parts are hidden):
+ * "3 parts, 1 kit ready" and, muted, "23 of 29 keyboard checks pass". Zero counts are left out.
  */
-function totalsLine(s: SiteSummary, parts: readonly GalleryPart[]): string {
+function cardLines(
+  s: SiteSummary,
+  parts: readonly GalleryPart[],
+): { lead: string; detail: string | null } {
   const shown = parts.filter((p) => !p.legacy);
   const t = teardownTotals(shown);
   const kits = shown.filter((p) => p.teardown?.kit).length;
-  const lead = t.parts === 1 && s.hero ? s.hero.label : `${t.parts} parts`;
-  const facts = [
-    kits ? `${kits} ${kits === 1 ? "kit" : "kits"}` : null,
-    t.traced === t.parts ? "source traced" : `source traced for ${t.traced} of ${t.parts}`,
-    t.states ? `${t.states} ${t.states === 1 ? "state" : "states"}` : null,
-    t.keyboard ? `keyboard checks ${t.keyboard.pass} of ${t.keyboard.total}` : null,
-    t.graded ? `${t.graded} graded ${t.graded === 1 ? "match" : "matches"}` : null,
-  ].filter(Boolean);
-  return `${lead}: ${facts.join(", ")}.`;
-}
-
-/**
- * A teardown on the index: the product's lead part, large, and one line of what's inside,
- * counted from its parts. "In review" until the stored gate passes.
- */
-function TeardownCard({
-  site: s,
-  parts,
-  eager,
-}: {
-  site: SiteSummary;
-  parts: readonly GalleryPart[];
-  eager: boolean;
-}) {
-  const t = s.teardown;
-  if (!t || !s.hero) return null;
-  return (
-    <Link
-      to="/sites/$slug"
-      params={{ slug: s.slug }}
-      search={{ part: s.hero.key }}
-      className="group flex min-w-0 flex-col gap-3 rounded-card outline-offset-4"
-    >
-      <CropStage
-        crop={s.hero.crop}
-        alt={`${s.name}: ${s.hero.label}`}
-        eager={eager}
-        pad="p-6"
-        fit
-        className="aspect-[16/10] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
-      />
-      <span className="min-w-0 px-1">
-        <span className="flex min-w-0 items-center gap-2">
-          <SiteLogo name={s.name} logo={s.logo} size={16} />
-          <span className="truncate text-ui font-medium text-fg">{s.name}</span>
-          <span className="shrink-0 text-meta text-fg-muted">
-            {isVerified(t.gate) ? "Reviewed" : "In review"}
-          </span>
-        </span>
-        <span className="mt-1 block text-ui text-fg-muted">{totalsLine(s, parts)}</span>
-      </span>
-    </Link>
-  );
+  const count = t.parts === 1 && s.hero ? s.hero.label : `${t.parts} parts`;
+  const lead = kits ? `${count}, ${kits} ${kits === 1 ? "kit" : "kits"} ready` : count;
+  const detail = t.keyboard
+    ? `${t.keyboard.pass} of ${t.keyboard.total} keyboard checks pass`
+    : null;
+  return { lead, detail };
 }
 
 /** A site captured before teardowns: public pages, one representative part. */
@@ -211,7 +169,7 @@ function SitesIndex() {
   return (
     <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
       <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-        Sites
+        Teardowns
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
         Open-source products taken apart: each part's source, states and behaviour, next to the
@@ -260,22 +218,26 @@ function SitesIndex() {
           ) : (
             <>
               {deep.length > 0 && (
-                <section aria-labelledby="teardowns" className="mt-12">
-                  <h2 id="teardowns" className="text-xl font-semibold tracking-[-0.025em]">
-                    Teardowns
-                  </h2>
-                  <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-                    {deep.map((s, i) => (
-                      <li key={s.slug} className="col-span-2 min-w-0">
+                <ul aria-label="Teardowns" className="mt-12 grid gap-x-5 gap-y-12 md:grid-cols-2">
+                  {deep.map((s, i) => {
+                    const own = parts.filter((p) => p.site === s.slug);
+                    return s.hero && s.teardown ? (
+                      <li key={s.slug} className="min-w-0">
                         <TeardownCard
-                          site={s}
-                          parts={parts.filter((p) => p.site === s.slug)}
+                          slug={s.slug}
+                          name={s.name}
+                          logo={s.logo}
+                          part={s.hero}
+                          darkPart={darkPartFor(s.hero, own)}
+                          reviewed={isVerified(s.teardown.gate)}
+                          {...cardLines(s, own)}
                           eager={i === 0}
+                          heading="h2"
                         />
                       </li>
-                    ))}
-                  </ul>
-                </section>
+                    ) : null;
+                  })}
+                </ul>
               )}
               <TypeLinks types={types} />
               {earlier.length > 0 && (
@@ -304,7 +266,7 @@ function SitesIndex() {
             </>
           )}
 
-          <p className="mt-20 max-w-xl text-meta text-fg-muted">
+          <p className="mt-16 max-w-xl text-caption text-fg-muted">
             Each teardown is captured from the product's own source at a pinned commit.{" "}
             <Link
               to="/about/methodology"

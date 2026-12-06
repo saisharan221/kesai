@@ -3,6 +3,7 @@
 //
 //   bun run src/design-md.ts twenty      → content/twenty/DESIGN.md
 //   bun run src/design-md.ts excalidraw  → content/excalidraw/DESIGN.md
+//   bun run src/design-md.ts umami       → content/umami/DESIGN.md
 //   KESAI_SOURCES=~/.cache/kesai-sites (default) holds the product clones; files are read with
 //   `git show <commit>:<path>`, so the working tree's state never matters.
 //
@@ -11,7 +12,7 @@
 // and SCSS `#{$var}` interpolations resolved from a named palette file.
 
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -86,7 +87,14 @@ export function parseCustomProperties(file: SourceFile, darkBlock?: RegExp): Tok
   while (i < lines.length) {
     const raw = lines[i] ?? "";
     // SCSS `//` comments only at line start or after whitespace (base64 and URLs contain `//`).
-    const line = /^\s*\/\//.test(raw) ? "" : raw.replace(/\s\/\/\s.*$/, "");
+    // Block comments after a value (`0.375rem; /* 6px */`) go too: left in, the `;` isn't last,
+    // so the value never ends and swallows the lines after it. An unclosed `/*` ends the line.
+    const line = /^\s*\/\//.test(raw)
+      ? ""
+      : raw
+          .replace(/\/\*.*?\*\//g, "")
+          .replace(/\/\*.*$/, "")
+          .replace(/\s\/\/\s.*$/, "");
     if (darkBlock && darkDepth === null && darkBlock.test(line)) darkDepth = depth;
     const decl = /^\s*(--[A-Za-z0-9_-]+)\s*:\s*(.*)$/.exec(line);
     if (decl?.[1]) {
@@ -95,7 +103,7 @@ export function parseCustomProperties(file: SourceFile, darkBlock?: RegExp): Tok
       let end = i;
       while (!endsDeclaration(value) && end + 1 < lines.length) {
         end++;
-        value += ` ${(lines[end] ?? "").trim()}`;
+        value += ` ${(lines[end] ?? "").replace(/\/\*.*?\*\//g, "").trim()}`;
       }
       out.push({
         name: decl[1],
@@ -486,9 +494,83 @@ function buildExcalidraw(root: string): Built {
   };
 }
 
+/** The one installed copy of a pnpm dependency, e.g. `@umami/react-zen`; throws if 0 or 2+. */
+function pnpmPackage(dir: string, name: string): string {
+  const prefix = `${name.replace("/", "+")}@`;
+  const hits = readdirSync(join(dir, "node_modules/.pnpm")).filter((d) => d.startsWith(prefix));
+  const versions = [...new Set(hits.map((d) => d.slice(prefix.length).split("_")[0]))];
+  if (versions.length !== 1)
+    throw new Error(
+      `${name}: expected one installed version in ${dir}, found ${versions.join(", ") || "none"} (run pnpm install at the pinned commit)`,
+    );
+  return join(dir, "node_modules/.pnpm", hits[0] ?? "", "node_modules", name);
+}
+
+function buildUmami(root: string): Built {
+  const dir = join(root, "umami");
+  const product: Product = {
+    slug: "umami",
+    name: "Umami",
+    repo: "https://github.com/umami-software/umami",
+    commit: "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
+    tag: "v3.5.1",
+    licence: "MIT",
+    prefix: "--zen-",
+    darkBlock: /^\s*(\[data-theme="dark"\]|\.dark)\s*[,{]/,
+    origin:
+      "Tokens are the `--zen-*` CSS custom properties of @umami/react-zen (Umami's own component library, a dependency), with Umami's `src/app/global.css` overriding the brand primary for both themes.",
+  };
+  // Umami's override comes first: the first definition per theme wins. Its primary pair sits
+  // under `:root, [data-theme=light], [data-theme=dark], .dark`, so it holds in both themes;
+  // its font family is set once on :root.
+  const globalPath = "src/app/global.css";
+  const global: SourceFile = {
+    path: globalPath,
+    theme: "light",
+    text: git(dir, ["show", `${product.commit}:${globalPath}`]),
+    url: blob(product.repo, product.commit, globalPath),
+  };
+  const overrides = parseCustomProperties(global).flatMap((t) =>
+    t.name === "--zen-font-family" ? [t] : [t, { ...t, theme: "dark" as const }],
+  );
+  // react-zen is installed, not in the repo: read the installed copy and link its exact version.
+  const zenDir = pnpmPackage(dir, "@umami/react-zen");
+  const zenPkg = JSON.parse(readFileSync(join(zenDir, "package.json"), "utf8")) as {
+    version: string;
+    license: string;
+  };
+  const zenPath = `@umami/react-zen@${zenPkg.version}/styles.css`;
+  const zen: SourceFile = {
+    path: zenPath,
+    text: readFileSync(join(zenDir, "styles.css"), "utf8"),
+    url: `https://unpkg.com/${zenPath}`,
+  };
+  const tokens = resolveTokens([...overrides, ...parseCustomProperties(zen, product.darkBlock)]);
+  const paths = git(dir, ["ls-tree", "-r", "--name-only", product.commit, "src/components"])
+    .split("\n")
+    .filter((p) => /\/[A-Z][A-Za-z0-9]*\.tsx$/.test(p) && !/\.test\.tsx$/.test(p));
+  const components = componentsIn(dir, product, paths, (p) => p.split("/")[2] ?? "components");
+  return {
+    input: {
+      product,
+      tokens,
+      components,
+      paletteNotes: [
+        `Base values come from [@umami/react-zen ${zenPkg.version}](https://www.npmjs.com/package/@umami/react-zen/v/${zenPkg.version}) (${zenPkg.license}), \`styles.css\`; Umami overrides only the primary pair and the font family.`,
+      ],
+      generatedAt: new Date().toISOString(),
+    },
+    urls: new Map([
+      [global.path, global.url],
+      [zen.path, zen.url],
+    ]),
+  };
+}
+
 const PRODUCTS: Record<string, (root: string) => Built> = {
   twenty: buildTwenty,
   excalidraw: buildExcalidraw,
+  umami: buildUmami,
 };
 
 if (import.meta.main) {

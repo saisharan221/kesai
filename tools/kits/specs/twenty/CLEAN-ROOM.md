@@ -77,3 +77,28 @@ The builder:
 It again read only `builder-in/` (the spec, catalogue and captures) and `builder-app/`. Outside those, it only listed the Playwright browser cache and wrote a preview log to the scratchpad. D copied the files in unchanged.
 
 In the proof demo, D removed "Collapse sidebar" and the Developer group on phone to match the phone capture, which the spec also notes.
+
+## Demo host edits by D (not the kit)
+
+- 2026-12-06: in `proof/app/demos/twenty-command-menu.tsx` (the host page around the kit, not a
+  kit file), D changed the table's "Created by" text from "Demo seed" to "Kesai seed", the
+  fictional seed's name as shown in the capture screenshot, and hid the demo's theme button and
+  "Last run" line under `?embed`. Both are host chrome and observed text; no Twenty source was
+  involved, and the kit files are unchanged.
+
+## Round 3: axe fixes (2026-12-06)
+
+The verifier found two axe rules the kit broke and the original did not: `color-contrast` (light
+grey #b3b3b3 text at 2.09:1) and `nested-interactive` (a tabIndex=-1 button inside the option).
+D sent the builder the rule names, the failing selectors and the target ratio, and no Twenty
+source. The builder:
+
+- moved every muted text (previews, shortcut hints, the quoted query, the placeholder) to
+  `--kcm-text-muted`: #6e6e6e light, #8f8f8f dark, and a darker mix of the host's muted foreground
+  under theme="host". This deliberately departs from the captures, as the variable's comment says.
+- made the chevron a non-focusable, aria-hidden span (it keeps the `data-kesai-expand` hook);
+  the row itself is the control.
+- fixed two more axe findings on the way: label-content-name-mismatch on collapsed headings, and
+  host-theme contrast on highlighted rows.
+
+D's edits: two `biome-ignore` comments on the chevron span (lint only) and the record's theme note.

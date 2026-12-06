@@ -11,7 +11,9 @@ export function useRovingRow<T extends HTMLElement>(
   const ref = useRef<T>(null);
   useEffect(() => {
     const rail = ref.current;
-    const on = rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    const on = rail?.querySelector<HTMLElement>(
+      '[aria-pressed="true"],[aria-selected="true"],[aria-current="page"]',
+    );
     if (!rail || !on) return;
     const left = on.offsetLeft - rail.offsetLeft;
     if (left < rail.scrollLeft || left + on.offsetWidth > rail.scrollLeft + rail.clientWidth) {
