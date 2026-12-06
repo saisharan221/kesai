@@ -9,12 +9,16 @@ import {
   buildPartPrompt,
   copyVerdict,
   type GateOutcome,
+  isLegacyPart,
   liveMatches,
   type NoMatch,
   type PartA11y,
+  type PartBox,
+  type PartKit,
   type PartMatch,
   type PartSource,
   type PartStateCapture,
+  type PartVerification,
   type PublishedPartState,
   type ScreenDensity,
   type ScreenMode,
@@ -54,6 +58,8 @@ export interface SiteRecord {
   licence?: string | null;
   repo?: string | null;
   version?: SiteVersion | null;
+  /** Teardowns: the product's DESIGN.md generated from source (inline markdown or a preview key). */
+  designMd?: string | null;
 }
 
 export interface ScreenRecord {
@@ -65,6 +71,13 @@ export interface ScreenRecord {
   sourceUrl: string;
   capturedAt: string;
 }
+
+/** A screen in a site detail: plus its size in px and measured specs, when captured. */
+export type DetailScreenRecord = ScreenRecord & {
+  width?: number | null;
+  height?: number | null;
+  specs?: ScreenSpecs | null;
+};
 
 export interface PartRecord {
   id: string;
@@ -90,6 +103,18 @@ export interface PartRecord {
   /** When and by whom the part was reviewed (the checklist itself stays internal). */
   reviewedBy?: string | null;
   reviewedAt?: string | null;
+  /** Where the part sits on its screen (0–1 fractions), for measured sizes. */
+  box?: PartBox | null;
+  /** Teardowns: the installable kit and its published verification. */
+  kit?: PartKit | null;
+  verification?: PartVerification | null;
+  /** A public capture without source, states or a11y (not a teardown); hidden unless asked. */
+  legacy?: boolean;
+}
+
+/** Legacy per the stored flag, or derived from the record when the flag is absent. */
+export function partIsLegacy(p: PartRecord): boolean {
+  return p.legacy ?? isLegacyPart(p);
 }
 
 /** A whole screen offered as a design reference: approved, with patterns, notes and specs. */
@@ -109,7 +134,7 @@ export interface ReferenceRecord {
 
 export interface SiteDetailRecord {
   site: SiteRecord;
-  screens: ScreenRecord[];
+  screens: DetailScreenRecord[];
   parts: PartRecord[];
 }
 
@@ -159,6 +184,7 @@ function toSite(row: typeof sites.$inferSelect): SiteRecord {
     licence: row.licence ?? null,
     repo: row.repo ?? null,
     version: row.version ?? null,
+    designMd: row.designMd ?? null,
   };
 }
 
@@ -182,6 +208,10 @@ function toPart(row: typeof siteParts.$inferSelect, screenSlug: string): PartRec
     reviewedBy: row.review?.by ?? null,
     reviewedAt: row.review?.at ?? null,
     gate: row.gate ?? null,
+    box: row.box ?? null,
+    kit: row.kit ?? null,
+    verification: row.verification ?? null,
+    legacy: row.legacy,
   };
 }
 
@@ -305,6 +335,9 @@ export function createDbSites(env: Env | undefined): SitesProvider {
               imageDark: s.imageDark,
               sourceUrl: s.sourceUrl,
               capturedAt: s.capturedAt.toISOString(),
+              width: s.width ?? null,
+              height: s.height ?? null,
+              specs: s.specs ?? null,
             })),
             parts: parts.map((r) => toPart(r.part, r.screenSlug)),
           };
@@ -454,7 +487,7 @@ function matchView(m: PartMatch, c: ComponentRecord, site: SiteConfig) {
   };
 }
 
-async function resolveMatches(
+export async function resolveMatches(
   part: PartRecord,
   catalog: CatalogProvider,
   site: SiteConfig,
@@ -474,7 +507,7 @@ async function resolveMatches(
   });
 }
 
-async function partView(
+export async function partView(
   part: PartRecord,
   owner: SiteRecord,
   catalog: CatalogProvider,
@@ -540,13 +573,17 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: 
 const NOT_CONFIGURED =
   "The Kesai database is not configured on this server (dbConfigured: false), so there are no sites.";
 
-const siteSlugSchema = z
+export const siteSlugSchema = z
   .string()
   .min(1)
   .max(60)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Site slugs are lower-case-kebab, e.g. `grafana`");
 
-function ok(markdown: string, data: Record<string, unknown>, configured: boolean): CallToolResult {
+export function ok(
+  markdown: string,
+  data: Record<string, unknown>,
+  configured: boolean,
+): CallToolResult {
   const payload = configured ? data : { ...data, dbConfigured: false, note: NOT_CONFIGURED };
   const text = configured ? markdown : `${markdown}\n\n> ${NOT_CONFIGURED}`;
   return {
@@ -558,11 +595,11 @@ function ok(markdown: string, data: Record<string, unknown>, configured: boolean
   };
 }
 
-function fail(message: string): CallToolResult {
+export function fail(message: string): CallToolResult {
   return { content: [{ type: "text", text: message }], isError: true };
 }
 
-function guard<A>(fn: (args: A) => Promise<CallToolResult>) {
+export function guard<A>(fn: (args: A) => Promise<CallToolResult>) {
   return async (args: A): Promise<CallToolResult> => {
     try {
       return await fn(args);
@@ -621,6 +658,10 @@ export function registerSiteTools(
         "Real product UI broken into parts (Kesai Sites): a product's public screens, each outlined part with its component type, what the product builds it with (Confirmed / Likely / Own design, always with a source) and the closest installable components. Omit `slug` to list every site.",
       inputSchema: {
         slug: siteSlugSchema.optional().describe("Site slug, e.g. `grafana`, `plausible`."),
+        includeLegacy: z
+          .boolean()
+          .default(false)
+          .describe("Also show old public captures without source, states or a11y records."),
       },
       annotations: { title: "Get site teardown", ...READ_ONLY, openWorldHint: false },
     },
@@ -649,9 +690,9 @@ export function registerSiteTools(
           `No site \`${args.slug}\` on Kesai. Call get_site without a slug to list sites.`,
         );
       }
-      const parts = await Promise.all(
-        detail.parts.map((p) => partView(p, detail.site, catalog, site)),
-      );
+      const shown = detail.parts.filter((p) => args.includeLegacy || !partIsLegacy(p));
+      const hiddenLegacy = detail.parts.length - shown.length;
+      const parts = await Promise.all(shown.map((p) => partView(p, detail.site, catalog, site)));
       const data = {
         slug: detail.site.slug,
         name: detail.site.name,
@@ -670,6 +711,7 @@ export function registerSiteTools(
           capturedAt: s.capturedAt,
         })),
         parts: parts.map(({ prompt: _prompt, ...p }) => p),
+        hiddenLegacy,
         kesaiUrl: `${site.siteUrl}/sites/${detail.site.slug}`,
         credit: `Screenshots of ${detail.site.name} (${detail.site.url}), cropped and credited. Use them for reference only.`,
       };
@@ -685,6 +727,9 @@ export function registerSiteTools(
           ...sourceLine(p),
           ...p.matches.map(matchLine),
         ]),
+        hiddenLegacy
+          ? `${hiddenLegacy} legacy part${hiddenLegacy === 1 ? "" : "s"} (public capture, no source) hidden; pass includeLegacy: true to see them.`
+          : null,
       ]
         .filter((l) => l !== null)
         .join("\n");
@@ -713,6 +758,10 @@ export function registerSiteTools(
           .optional()
           .describe("Component type slug, e.g. `date-picker`, `data-table`."),
         limit: z.number().int().min(1).max(10).default(5),
+        includeLegacy: z
+          .boolean()
+          .default(false)
+          .describe("Also show old public captures without source, states or a11y records."),
       },
       annotations: { title: "Find components like", ...READ_ONLY, openWorldHint: false },
     },
@@ -727,12 +776,13 @@ export function registerSiteTools(
           );
         }
         const type = args.type ? typeSlug(args.type) : undefined;
-        let parts = type ? detail.parts.filter((p) => p.componentType === type) : detail.parts;
+        const visibleParts = detail.parts.filter((p) => args.includeLegacy || !partIsLegacy(p));
+        let parts = type ? visibleParts.filter((p) => p.componentType === type) : visibleParts;
         if (args.part) {
           const found = findPart(parts, args.part);
           if (!found) {
             return fail(
-              `No part "${args.part}" on ${detail.site.name}. Parts: ${detail.parts.map((p) => `${p.screenSlug}/${p.slug} (${p.label})`).join(", ") || "none yet"}.`,
+              `No part "${args.part}" on ${detail.site.name}${args.includeLegacy ? "" : " (legacy parts hidden; pass includeLegacy: true)"}. Parts: ${visibleParts.map((p) => `${p.screenSlug}/${p.slug} (${p.label})`).join(", ") || "none yet"}.`,
             );
           }
           parts = [found];
@@ -772,7 +822,9 @@ export function registerSiteTools(
       if (!args.type) return fail("Give `site` (optionally with `part`), or a component `type`.");
       const type = typeSlug(args.type);
       if (!type) return fail("type must be a component type slug, e.g. `date-picker`.");
-      const found = await provider.partsOfType(type, args.limit);
+      const found = (await provider.partsOfType(type, args.includeLegacy ? args.limit : 50))
+        .filter(({ part }) => args.includeLegacy || !partIsLegacy(part))
+        .slice(0, args.limit);
       const views = await Promise.all(
         found.map(({ site: s, part }) => partView(part, s, catalog, site)),
       );
