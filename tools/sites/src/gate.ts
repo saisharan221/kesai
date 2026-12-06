@@ -3,7 +3,9 @@
 // `check` enforces it on source-traced sites (repo/licence/version declared, or self-hosted) and
 // reports it on the rest; `audit` prints the per-site table.
 import {
+  baseSpdx,
   checklistGaps,
+  copyVerdict,
   type GateOutcome,
   GENERIC_PRAISE,
   INTERACTIVE_STATES,
@@ -12,6 +14,7 @@ import {
   specsSanity,
 } from "@cc/core/sites";
 import { isSourceTraced, type Part, type Screen, type Site } from "./content.ts";
+import { fileProblem, type LicenceRecord, readLicenceRecord } from "./licences.ts";
 
 /** Stable failure codes, so audits can count them. */
 export const GATE_RULES = {
@@ -21,6 +24,10 @@ export const GATE_RULES = {
   a11y: "self-hosted part without a role and keyboard checks",
   seed: "self-hosted seed data not declared fictional, or a real brand in the part's text",
   "no-match-decision": "no matches and no noMatch reason",
+  "no-match-review": "noMatch without a completed review: a part never says no match by default",
+  kit: "kit does not fit the site's licence or lacks verification",
+  verification: "verification missing, failing, or not covering the kit's fixes",
+  licence: "a touched file is not under the site's licence (or is commercial)",
   ungraded: "a match without grade and diff",
   specs: "screen specs fail the sanity check",
   notes: "style notes praise instead of naming a mechanism",
@@ -33,10 +40,12 @@ export interface GateFailure {
 }
 
 export interface GateContext {
-  site: Pick<Site, "captureMethod" | "repo" | "seed">;
+  site: Pick<Site, "captureMethod" | "repo" | "seed" | "licence" | "version">;
   screen: Pick<Screen, "specs">;
   /** The measured theme of the screen's light capture (what specs were measured on). */
   theme: ScreenTheme | null;
+  /** The per-file licence scan at the pinned commit (`licences/<site>.json`), if any. */
+  licences?: LicenceRecord | null;
 }
 
 /** Every reason this part may not be approved. Empty means it passes. */
@@ -69,6 +78,7 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
     if (brand) fail("seed", `"${brand}" is a real brand: seed records must be fictional`);
   }
 
+  if (part.noMatch && (!part.review?.by || !part.review.at)) fail("no-match-review");
   if (!part.noMatch) {
     if (!part.matches.length) fail("no-match-decision");
     const ungraded = part.matches.filter((m) => !m.grade || !m.diff);
@@ -80,6 +90,49 @@ export function gatePart(part: Part, ctx: GateContext): GateFailure[] {
           .map((m) => m.id)
           .join(", ")}${ungraded.length > 3 ? ", …" : ""}`,
       );
+    }
+  }
+
+  const kit = part.kit;
+  const siteLicence = ctx.site.licence;
+  if (kit) {
+    if (!siteLicence) fail("kit", "a kit needs the site's licence");
+    else if (kit.kind === "extracted") {
+      if (!copyVerdict(siteLicence).canCopyIntoClosedSource) {
+        fail("kit", `extracted from ${siteLicence} code: only a clean-room rebuild is allowed`);
+      } else if (baseSpdx(kit.licence) !== baseSpdx(siteLicence)) {
+        fail("kit", `extracted code keeps ${siteLicence}, not ${kit.licence}`);
+      }
+    }
+    const v = part.verification;
+    if (!v) fail("verification", "a kit needs a verification run");
+    else {
+      if (v.behaviour.passed !== v.behaviour.total || v.behaviour.total === 0) {
+        fail(
+          "verification",
+          `kit passes ${v.behaviour.passed}/${v.behaviour.total} behaviour checks`,
+        );
+      }
+      const kitChecks = new Map(v.behaviour.checks.map((c) => [c.id, c.pass]));
+      const original = new Map(v.original?.behaviour.checks.map((c) => [c.id, c.pass]) ?? []);
+      for (const fix of kit.fixes) {
+        if (kitChecks.get(fix.check) !== true) {
+          fail("verification", `fix "${fix.check}" is not a passing kit check`);
+        } else if (v.original && original.get(fix.check) !== false) {
+          fail("verification", `fix "${fix.check}" does not fail on the original`);
+        }
+      }
+    }
+  } else if (part.verification) {
+    fail("verification", "verification without a kit");
+  }
+  if (siteLicence && ctx.site.version && (part.source || kit?.sourceFiles?.length)) {
+    const files = [part.source?.path, ...(kit?.sourceFiles ?? [])].filter((f): f is string =>
+      Boolean(f),
+    );
+    for (const file of new Set(files)) {
+      const problem = fileProblem(file, siteLicence, ctx.licences ?? null, ctx.site.version.commit);
+      if (problem) fail("licence", problem);
     }
   }
 
@@ -102,12 +155,18 @@ export interface GateResult {
 export function gateSite(
   site: Site,
   themes: ReadonlyMap<string, ScreenTheme | null> = new Map(),
+  licences: LicenceRecord | null = readLicenceRecord(site.slug),
 ): GateResult[] {
   return site.screens.flatMap((screen) =>
     screen.parts.map((part) => ({
       id: `${screen.slug}/${part.slug}`,
       part,
-      failures: gatePart(part, { site, screen, theme: themes.get(screen.slug) ?? null }),
+      failures: gatePart(part, {
+        site,
+        screen,
+        theme: themes.get(screen.slug) ?? null,
+        licences,
+      }),
     })),
   );
 }

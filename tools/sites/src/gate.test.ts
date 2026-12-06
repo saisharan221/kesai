@@ -16,6 +16,7 @@ import {
   stateImageFile,
 } from "./content.ts";
 import { gatePart, gateSite, siteOutcome } from "./gate.ts";
+import type { FileLicence, LicenceRecord } from "./licences.ts";
 import { planPublish } from "./publish.ts";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
@@ -111,8 +112,20 @@ const parsed = (mutate?: (r: ReturnType<typeof raw>) => void): Site => {
   return parseSite(r);
 };
 const part0 = (r: ReturnType<typeof raw>) => r.screens[0]?.parts[0] as Record<string, unknown>;
-const failuresOf = (site: Site, theme: "light" | "dark" | null = "light") =>
-  gateSite(site, new Map([["people", theme]]))[0]?.failures.map((f) => f.rule) ?? [];
+/** The per-file licence scan for the fixture: Select.tsx under the repo's AGPL LICENSE. */
+const scan = (licence = "AGPL-3.0", extra: Partial<FileLicence> = {}): LicenceRecord => ({
+  site: "twenty",
+  repo: REPO,
+  commit: SHA,
+  generatedAt: "2026-12-06T00:00:00.000Z",
+  files: { [FILE]: { licence, evidence: "LICENSE at /", ...extra } },
+});
+
+const failuresOf = (
+  site: Site,
+  theme: "light" | "dark" | null = "light",
+  licences: LicenceRecord | null = scan(),
+) => gateSite(site, new Map([["people", theme]]), licences)[0]?.failures.map((f) => f.rule) ?? [];
 
 describe("site-level contract", () => {
   it("parses a complete v2 site and round-trips the canonical format", () => {
@@ -276,7 +289,7 @@ describe("quality gate", () => {
 
   it("rolls approved failures up to the site", () => {
     const site = parsed((r) => delete part0(r).source);
-    expect(siteOutcome(gateSite(site), "2026-12-06T00:00:00.000Z")).toEqual({
+    expect(siteOutcome(gateSite(site, new Map(), scan()), "2026-12-06T00:00:00.000Z")).toEqual({
       pass: false,
       failures: ["people/sort source: self-hosted part without source"],
       checkedAt: "2026-12-06T00:00:00.000Z",
@@ -291,6 +304,7 @@ describe("quality gate", () => {
       site,
       screen: site.screens[0] ?? { specs: undefined },
       theme: "light",
+      licences: scan(),
     });
     expect(out.map((f) => f.rule)).toEqual(["notes"]);
     expect(out[0]?.message).toContain("sleek");
@@ -307,8 +321,12 @@ describe("quality gate", () => {
 
 describe("v2 build and publish", () => {
   async function dir(): Promise<string> {
-    const d = fs.mkdtempSync(path.join(os.tmpdir(), "sites-v2-"));
+    // <tmp>/content holds the site; <tmp>/licences its per-file scan, as in tools/sites.
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "sites-v2-"));
+    const d = path.join(root, "content");
     fs.mkdirSync(path.join(d, "twenty"), { recursive: true });
+    fs.mkdirSync(path.join(root, "licences"));
+    fs.writeFileSync(path.join(root, "licences", "twenty.json"), JSON.stringify(scan()));
     await sharp({ create: { width: 300, height: 200, channels: 3, background: "#fafafa" } })
       .webp()
       .toFile(imageFile("twenty", "people", "light", d));
@@ -405,5 +423,162 @@ describe("v2 build and publish", () => {
     expect(plan.demoted).toEqual([]);
     expect(plan.rows.parts[0]).toMatchObject({ status: "approved", matches: [] });
     expect(plan.rows.parts[0]?.noMatch?.reason).toContain("search field");
+  });
+});
+
+// Teardowns phase 0: kit + verification records, reviewed no-match, per-file licences, legacy.
+const KIT = {
+  kind: "rebuild",
+  licence: "MIT",
+  basis: { library: "shadcn", item: "select" },
+  registryUrl: "http://localhost:3421/r/twenty-sort.json",
+  installCmd: "npx shadcn@latest add http://localhost:3421/r/twenty-sort.json",
+  files: ["components/kesai/sort.tsx"],
+  fixes: [{ check: "escape-restores-focus", note: "Focus returns to the trigger" }],
+  credit: "Clean-room rebuild of Twenty's sort menu (AGPL-3.0), behaviour only.",
+  cleanRoom: { specPath: "tools/kits/specs/twenty/sort.md", builderSawSource: false },
+};
+const run = (against: "kit" | "original", restores: boolean) => ({
+  behaviour: {
+    passed: restores ? 2 : 1,
+    total: 2,
+    checks: [
+      { id: "escape-closes", pass: true },
+      restores
+        ? { id: "escape-restores-focus", pass: true }
+        : { id: "escape-restores-focus", pass: false, note: "Focus goes to body" },
+    ],
+  },
+  ...(against === "kit" ? { visual: { score: 0.9, perState: [] } } : {}),
+  against,
+  checkedAt: "2026-12-06T10:00:00.000Z",
+});
+const withKit = (mutate?: (p: Record<string, unknown>) => void) =>
+  parsed((r) => {
+    part0(r).kit = structuredClone(KIT);
+    part0(r).verification = { ...run("kit", true), original: run("original", false) };
+    mutate?.(part0(r));
+  });
+
+describe("teardowns gate", () => {
+  it("only says no match after a review", () => {
+    const noMatch = (review: boolean) =>
+      parsed((r) => {
+        part0(r).matches = [];
+        part0(r).noMatch = { reason: "No catalogued select has a search field in the menu." };
+        part0(r).status = "draft";
+        if (!review) delete part0(r).review;
+      });
+    expect(failuresOf(noMatch(true))).toEqual([]);
+    expect(failuresOf(noMatch(false))).toContain("no-match-review");
+  });
+
+  it("passes a clean-room kit whose fix passes on the kit and fails on the original", () => {
+    expect(failuresOf(withKit())).toEqual([]);
+  });
+
+  it("needs a full verification behind every kit", () => {
+    expect(failuresOf(withKit((p) => delete p.verification))).toEqual(["verification"]);
+    const partial = withKit((p) => {
+      p.verification = { ...run("kit", false), original: run("original", false) };
+    });
+    // 1/2 on the kit, and the claimed fix is not a passing kit check.
+    expect(failuresOf(partial)).toEqual(["verification", "verification"]);
+  });
+
+  it("refuses a fix the original never needed", () => {
+    const site = withKit((p) => {
+      p.verification = { ...run("kit", true), original: run("original", true) };
+    });
+    expect(failuresOf(site)).toEqual(["verification"]);
+  });
+
+  it("refuses a verification without a kit", () => {
+    const site = parsed((r) => {
+      part0(r).verification = run("kit", true);
+    });
+    expect(failuresOf(site)).toEqual(["verification"]);
+  });
+
+  it("refuses code extracted from a copyleft site", () => {
+    const site = withKit((p) => {
+      const { cleanRoom: _c, basis: _b, ...rest } = KIT;
+      p.kit = { ...rest, kind: "extracted", sourceFiles: [FILE] };
+    });
+    expect(failuresOf(site)).toContain("kit");
+  });
+
+  it("checks every touched file against the site licence at the pinned commit", () => {
+    expect(failuresOf(parsed(), "light", null)).toEqual(["licence"]);
+    expect(failuresOf(parsed(), "light", { ...scan(), commit: "f".repeat(40) })).toEqual([
+      "licence",
+    ]);
+    expect(failuresOf(parsed(), "light", { ...scan(), files: {} })).toEqual(["licence"]);
+    expect(failuresOf(parsed(), "light", scan("MIT"))).toEqual(["licence"]);
+    expect(failuresOf(parsed(), "light", scan("AGPL-3.0-only"))).toEqual([]);
+    const ee = scan("LicenseRef-commercial", { excluded: true, evidence: "@license header" });
+    expect(failuresOf(parsed(), "light", ee)).toEqual(["licence"]);
+  });
+
+  it("does not ask public parts for a licence scan", () => {
+    const site = parsed((r) => {
+      makePublic(r);
+      for (const key of ["source", "states", "a11y"]) delete part0(r)[key];
+    });
+    expect(failuresOf(site, "light", null)).toEqual([]);
+  });
+});
+
+describe("teardowns build", () => {
+  async function content(): Promise<string> {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "teardowns-"));
+    const d = path.join(root, "content");
+    fs.mkdirSync(path.join(d, "twenty"), { recursive: true });
+    fs.mkdirSync(path.join(root, "licences"));
+    fs.writeFileSync(path.join(root, "licences", "twenty.json"), JSON.stringify(scan()));
+    await sharp({ create: { width: 300, height: 200, channels: 3, background: "#fafafa" } })
+      .webp()
+      .toFile(imageFile("twenty", "people", "light", d));
+    await sharp({ create: { width: 300, height: 200, channels: 3, background: "#202020" } })
+      .webp()
+      .toFile(stateImageFile("twenty", "people", "sort", "open", "light", d));
+    fs.writeFileSync(path.join(d, "twenty", "DESIGN.md"), "# Twenty\n\nDense, quiet CRM.\n");
+    return d;
+  }
+
+  it("carries kit, verification, route, DESIGN.md and legacy into rows and publish", async () => {
+    const site = withKit();
+    site.designMd = "DESIGN.md";
+    const rows = await buildSite(site, { put: () => {} }, await content());
+    expect(rows.sites[0]).toMatchObject({
+      designMd: "# Twenty\n\nDense, quiet CRM.\n",
+      legacy: false,
+    });
+    expect(rows.screens[0]?.route).toBe("/objects/people");
+    expect(rows.parts[0]).toMatchObject({ legacy: false, kit: { kind: "rebuild" } });
+    expect(rows.parts[0]?.verification?.original?.behaviour.passed).toBe(1);
+    const plan = planPublish({ generatedAt: "", ...rows }, () => false);
+    expect(plan.rows.parts[0]?.kit?.fixes[0]?.check).toBe("escape-restores-focus");
+  });
+
+  it("flags parts without source, states or a11y as legacy, and a site of only those", async () => {
+    const site = parsed((r) => {
+      makePublic(r);
+      for (const key of ["source", "states", "a11y"]) delete part0(r)[key];
+    });
+    const rows = await buildSite(site, { put: () => {} }, await content());
+    expect(rows.parts[0]?.legacy).toBe(true);
+    expect(rows.sites[0]?.legacy).toBe(true);
+  });
+
+  it("never publishes an unreviewed no-match", async () => {
+    const site = parsed((r) => {
+      part0(r).matches = [];
+      part0(r).noMatch = { reason: "Nothing in the catalogue comes close." };
+      part0(r).status = "draft";
+      delete part0(r).review;
+    });
+    const rows = await buildSite(site, { put: () => {} }, await content());
+    expect(rows.parts[0]?.noMatch).toBeNull();
   });
 });

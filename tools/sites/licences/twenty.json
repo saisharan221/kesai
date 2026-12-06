@@ -1,0 +1,12 @@
+{
+  "site": "twenty",
+  "repo": "https://github.com/twentyhq/twenty",
+  "commit": "39f1800726f42361ac719098c9e96965cf490047",
+  "generatedAt": "2026-12-06T19:33:11.452Z",
+  "files": {
+    "packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

@@ -12,6 +12,7 @@ import { siteThemes } from "./build.ts";
 import { loadSites } from "./content.ts";
 import { type GateResult, type GateRule, gateSite } from "./gate.ts";
 import { onlyList } from "./paths.ts";
+import { attachRecords } from "./records.ts";
 
 /** Below this, the top visual match is weak enough to flag for a no-match decision. */
 export const WEAK_SCORE = 0.6;
@@ -60,7 +61,7 @@ export function summarise(site: string, results: GateResult[], total: number): S
 async function main() {
   const audits: SiteAudit[] = [];
   for (const site of loadSites(undefined, onlyList(process.argv))) {
-    const results = gateSite(site, await siteThemes(site));
+    const results = gateSite(attachRecords(site), await siteThemes(site));
     audits.push(summarise(site.slug, results, results.length));
   }
   console.log(

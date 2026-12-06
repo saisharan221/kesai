@@ -441,6 +441,9 @@ export interface ContentProblem {
 export function checkSite(site: Site, contentDir = CONTENT_DIR): ContentProblem[] {
   const problems: ContentProblem[] = [];
   const add = (message: string) => problems.push({ site: site.slug, message });
+  if (site.designMd && !fs.existsSync(path.join(siteDir(site.slug, contentDir), site.designMd))) {
+    add(`designMd ${site.designMd} does not exist`);
+  }
   for (const screen of site.screens) {
     if (!screen.variants.includes("light"))
       add(`${screen.slug}: not captured yet (no light image)`);

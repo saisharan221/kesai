@@ -33,6 +33,19 @@ If something is false, don't tick it to get through. Fix it, or leave the part a
 - **Matches**: every listed match has a `grade` and a `diff`, or the part has `noMatch` and no
   graded matches. Delete matches you didn't grade. Don't leave machine suggestions next to reviewed
   ones.
+- **No match is a reviewed claim**: `noMatch.reason` only counts once the part has a review with
+  `by` and `at`. An unreviewed `noMatch` fails the gate, on drafts too, and the build drops it, so
+  the page never says "no match" by default.
+- **Licence per file**: every file the part touches (`source.path`, and an extracted kit's
+  `sourceFiles`) is in `licences/<site>.json`, scanned at the site's pinned commit, and under the
+  site's SPDX licence. Files in `ee/`, `enterprise/` or `commercial/` folders, or headed
+  `@license Enterprise`, always fail. Rescan with `bun run licences --only <site>` after a version
+  bump.
+- **Kit**: a kit needs a verification where the kit passes every behaviour check. Each `fixes[]`
+  check passes on the kit and, when the original was run too, fails on it. A kit extracted from
+  the product is only allowed when the product's licence can be copied into closed source, and
+  keeps that licence. A copyleft product only gets clean-room rebuilds. A verification without a
+  kit fails.
 - **Grades**: `exact` has an empty `missing`. `close` and `adapt` name at least one `missing` or
   `differs`. Every graded diff has at least one `same`.
 - **Source**: the URL is `github.com/<owner>/<repo>/blob/<40-char SHA>/<path>#L<line>`, in the

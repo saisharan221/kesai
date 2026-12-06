@@ -1063,7 +1063,12 @@ export function specsSanity(specs: ScreenSpecs, theme: ScreenTheme | null): stri
   return problems;
 }
 
-export { type CopyVerdict, canCopyIntoClosedSource, copyVerdict } from "./licence.ts";
+export {
+  baseSpdx,
+  type CopyVerdict,
+  canCopyIntoClosedSource,
+  copyVerdict,
+} from "./licence.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Teardowns phase 0: kits (installable code), verification (behaviour + visual results against

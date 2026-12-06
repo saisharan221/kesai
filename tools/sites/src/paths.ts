@@ -33,3 +33,9 @@ export function onlyList(argv: readonly string[]): string[] {
 
 /** Self-hosting kits for open-source products we capture from source (`selfhost/<slug>/`). */
 export const SELFHOST_DIR = path.join(SITES_DIR, "selfhost");
+
+/** The monorepo root (records from tools/kits and tools/verify live beside tools/sites). */
+export const REPO_ROOT = path.resolve(SITES_DIR, "../..");
+
+/** Per-file licence scans of each source-traced site at its pinned commit (`<site>.json`). */
+export const LICENCES_DIR = path.join(SITES_DIR, "licences");

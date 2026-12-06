@@ -74,6 +74,25 @@ up, company names and logos included. `build-sites` writes the gate result,
 `gate: { pass, failures, checkedAt }`, for each part and for the site, and publish stores it, so
 pages read the result instead of re-deriving it.
 
+### Teardowns: kits, verification, licences, legacy
+
+- **Kit records** (D) live at `tools/kits/records/<site>/<part>.json` (`partKitSchema`) and
+  **verification results** (E) at `tools/verify/results/<site>/<part>.json` (the kit run, an
+  optional `original` run in the same shape, and raw `runs`, which are dropped). `check`, `audit`
+  and `build-sites` attach both to the part named by the file (`src/records.ts`); a record for an
+  unknown part, or one that duplicates an inline field, is an error.
+- **Licence per file**: `bun run licences --only <site>` reads every file the site's parts and
+  kits touch at the pinned commit (from GitHub, or `--repo <clone>`) and writes
+  `licences/<site>.json` with each file's licence and the evidence (SPDX header, `@license`
+  header, nearest LICENSE, package.json). The gate fails files that are missing from the scan,
+  scanned at another commit, commercial (`ee/` and friends) or under another licence.
+- **DESIGN.md**: a site may set `designMd` to a markdown file in its content folder; the build
+  stores its text on the site row.
+- **Screen route**: self-hosted screens keep their `route`, stored on the screen row.
+- **Legacy**: a part without `source`, `states` or `a11y` is `legacy` (`isLegacyPart`), and a
+  site is legacy when all its parts are. Both are stored, so the gallery and MCP can hide legacy
+  captures by default.
+
 Whether the product's code may be copied into closed source (`canCopyIntoClosedSource`) is
 derived from the licence in `@cc/core` and never stored.
 

@@ -1,0 +1,221 @@
+// Teardowns phase 0 in tools/sites: kit and verification records merged into parts, and the
+// per-file licence scan at the pinned commit.
+import { describe, expect, it } from "bun:test";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { parseSite, type Site } from "./content.ts";
+import {
+  classifyLicenceFile,
+  fileLicence,
+  fileProblem,
+  type LicenceRecord,
+  type ReadAt,
+  touchedFiles,
+} from "./licences.ts";
+import { attachRecords } from "./records.ts";
+
+const SHA = "0123456789abcdef0123456789abcdef01234567";
+
+function site(slugs = ["sort", "filter"]): Site {
+  return parseSite({
+    slug: "twenty",
+    name: "Twenty",
+    url: "https://twenty.com",
+    category: "productivity",
+    summary: "Open-source CRM, captured self-hosted at a pinned release.",
+    screens: [
+      {
+        slug: "people",
+        title: "People",
+        url: "https://demo.twenty.com/objects/people",
+        capturedAt: "2026-12-01T00:00:00.000Z",
+        width: 1440,
+        height: 900,
+        variants: ["light"],
+        parts: slugs.map((slug) => ({
+          slug,
+          label: slug,
+          type: "select",
+          box: { x: 0.1, y: 0.1, w: 0.2, h: 0.05 },
+          status: "draft",
+          matches: [],
+        })),
+      },
+    ],
+  });
+}
+
+const KIT = {
+  kind: "rebuild",
+  licence: "MIT",
+  registryUrl: "http://localhost:3421/r/twenty-sort.json",
+  installCmd: "npx shadcn@latest add http://localhost:3421/r/twenty-sort.json",
+  files: ["components/kesai/sort.tsx"],
+  credit: "Clean-room rebuild of Twenty's sort menu (AGPL-3.0), behaviour only.",
+  cleanRoom: { specPath: "tools/kits/specs/twenty/sort.md", builderSawSource: false },
+};
+const RESULT = {
+  behaviour: { passed: 1, total: 1, checks: [{ id: "escape-closes", pass: true }] },
+  visual: { score: 0.9, perState: [] },
+  against: "kit",
+  checkedAt: "2026-12-06T10:00:00.000Z",
+  original: {
+    behaviour: { passed: 1, total: 1, checks: [{ id: "escape-closes", pass: true }] },
+    against: "original",
+    checkedAt: "2026-12-06T10:00:00.000Z",
+  },
+  runs: [{ raw: "playwright output" }],
+};
+
+function dirs(kits: Record<string, unknown> = {}, results: Record<string, unknown> = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "records-"));
+  const write = (base: string, files: Record<string, unknown>) => {
+    fs.mkdirSync(path.join(root, base, "twenty"), { recursive: true });
+    for (const [slug, body] of Object.entries(files)) {
+      const text = typeof body === "string" ? body : JSON.stringify(body);
+      fs.writeFileSync(path.join(root, base, "twenty", `${slug}.json`), text);
+    }
+  };
+  write("kits", kits);
+  write("verify", results);
+  return { kits: path.join(root, "kits"), verify: path.join(root, "verify") };
+}
+
+const parts = (s: Site) => s.screens.flatMap((sc) => sc.parts);
+
+describe("kit and verification records", () => {
+  it("attaches each record to its part and drops the raw runs", () => {
+    const out = attachRecords(site(), dirs({ sort: KIT }, { sort: RESULT }));
+    const [sort, filter] = parts(out);
+    expect(sort?.kit?.kind).toBe("rebuild");
+    expect(sort?.verification?.original?.against).toBe("original");
+    expect(sort?.verification && "runs" in sort.verification).toBe(false);
+    expect(filter?.kit).toBeUndefined();
+  });
+
+  it("leaves a site without records untouched", () => {
+    const s = site();
+    expect(attachRecords(s, dirs())).toBe(s);
+  });
+
+  it("refuses a record for a part that does not exist, or is on several screens", () => {
+    expect(() => attachRecords(site(), dirs({ gone: KIT }))).toThrow(/no part "gone"/);
+    const twice = site();
+    const screen = twice.screens[0];
+    if (!screen) throw new Error("no screen");
+    twice.screens.push({ ...screen, slug: "companies" });
+    expect(() => attachRecords(twice, dirs({ sort: KIT }))).toThrow(/several screens/);
+  });
+
+  it("refuses invalid JSON, an invalid record, or a record that duplicates an inline one", () => {
+    expect(() => attachRecords(site(), dirs({ sort: "{" }))).toThrow(/not valid JSON/);
+    expect(() => attachRecords(site(), dirs({ sort: { ...KIT, licence: "AGPL-3.0" } }))).toThrow(
+      /kit record twenty\/sort.json is invalid/,
+    );
+    const once = attachRecords(site(), dirs({ sort: KIT }));
+    expect(() => attachRecords(once, dirs({ sort: KIT }))).toThrow(/also has one inline/);
+  });
+});
+
+/** A repo at one commit, as a path → text map. */
+const repo =
+  (files: Record<string, string>): ReadAt =>
+  async (p) =>
+    files[p] ?? null;
+
+const AGPL = "GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3, 19 November 2007";
+const MIT =
+  "MIT License\n\nPermission is hereby granted, free of charge, to any person obtaining a copy";
+
+describe("licence per file", () => {
+  it("classifies the common licence files", () => {
+    expect(classifyLicenceFile(AGPL)).toBe("AGPL-3.0");
+    expect(classifyLicenceFile("GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007")).toBe(
+      "GPL-3.0",
+    );
+    expect(classifyLicenceFile("GNU GENERAL PUBLIC LICENSE\nVersion 2, June 1991")).toBe("GPL-2.0");
+    expect(classifyLicenceFile("Apache License\nVersion 2.0, January 2004")).toBe("Apache-2.0");
+    expect(classifyLicenceFile(MIT)).toBe("MIT");
+    expect(classifyLicenceFile("Twenty Enterprise License. All rights reserved.")).toBe(
+      "LicenseRef-commercial",
+    );
+    expect(classifyLicenceFile("Do what you like.")).toBeNull();
+  });
+
+  it("takes the nearest evidence: header, @license, LICENSE, package.json", async () => {
+    const read = repo({
+      LICENSE: AGPL,
+      "packages/ui/package.json": JSON.stringify({ license: "MIT" }),
+      "packages/ui/src/Button.tsx": "export const Button = 1;",
+      "packages/front/src/Select.tsx": "export const Select = 1;",
+      "packages/front/src/Header.tsx": "// SPDX-License-Identifier: Apache-2.0\nexport {};",
+      "packages/front/src/Billing.tsx": "/* @license Enterprise */\nexport {};",
+      "packages/front/src/Docs.tsx": "/** @license MIT */\nexport {};",
+    });
+    expect(await fileLicence("packages/front/src/Select.tsx", read)).toEqual({
+      licence: "AGPL-3.0",
+      evidence: "LICENSE at /",
+    });
+    expect(await fileLicence("packages/ui/src/Button.tsx", read)).toEqual({
+      licence: "MIT",
+      evidence: "package.json at packages/ui",
+    });
+    expect(await fileLicence("packages/front/src/Header.tsx", read)).toMatchObject({
+      licence: "Apache-2.0",
+      evidence: "header",
+    });
+    expect(await fileLicence("packages/front/src/Billing.tsx", read)).toMatchObject({
+      licence: "LicenseRef-commercial",
+      excluded: true,
+    });
+    expect(await fileLicence("packages/front/src/Docs.tsx", read)).toMatchObject({
+      licence: "MIT",
+    });
+    expect(await fileLicence("packages/front/src/Gone.tsx", read)).toMatchObject({
+      licence: null,
+    });
+  });
+
+  it("excludes ee/, enterprise/ and commercial/ folders outright", async () => {
+    const read = repo({ LICENSE: AGPL, "packages/front/src/ee/Sso.tsx": "export {};" });
+    expect(await fileLicence("packages/front/src/ee/Sso.tsx", read)).toMatchObject({
+      excluded: true,
+    });
+  });
+
+  it("explains every reason a file may not be used", () => {
+    const record: LicenceRecord = {
+      site: "twenty",
+      repo: "https://github.com/twentyhq/twenty",
+      commit: SHA,
+      generatedAt: "2026-12-06T00:00:00.000Z",
+      files: {
+        "a.tsx": { licence: "AGPL-3.0-only", evidence: "header" },
+        "b.tsx": { licence: "MIT", evidence: "package.json at packages/ui" },
+        "c.tsx": { licence: "LicenseRef-commercial", evidence: "excluded folder", excluded: true },
+        "d.tsx": { licence: null, evidence: "no licence header, LICENSE or package.json found" },
+      },
+    };
+    expect(fileProblem("a.tsx", "AGPL-3.0", record, SHA)).toBeNull();
+    expect(fileProblem("a.tsx", "AGPL-3.0", null, SHA)).toMatch(/no licence scan/);
+    expect(fileProblem("a.tsx", "AGPL-3.0", record, "f".repeat(40))).toMatch(/not the pinned/);
+    expect(fileProblem("b.tsx", "AGPL-3.0", record, SHA)).toMatch(/is MIT/);
+    expect(fileProblem("c.tsx", "AGPL-3.0", record, SHA)).toMatch(/commercially licensed/);
+    expect(fileProblem("d.tsx", "AGPL-3.0", record, SHA)).toMatch(/no licence header/);
+    expect(fileProblem("e.tsx", "AGPL-3.0", record, SHA)).toMatch(/not in the licence scan/);
+  });
+
+  it("lists every file a site's parts and kits touch", () => {
+    const s = site(["sort"]);
+    const part = parts(s)[0];
+    if (!part) throw new Error("no part");
+    part.source = {
+      path: "packages/front/src/Select.tsx",
+      line: 1,
+      component: "Select",
+      url: `https://github.com/twentyhq/twenty/blob/${SHA}/packages/front/src/Select.tsx#L1`,
+    };
+    expect(touchedFiles(s)).toEqual(["packages/front/src/Select.tsx"]);
+  });
+});

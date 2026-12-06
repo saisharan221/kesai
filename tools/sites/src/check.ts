@@ -14,6 +14,7 @@ import { checkSite, formatSite, imageFile, listSiteSlugs, loadSite, siteFile } f
 import { crossCheckBackground } from "./crosscheck.ts";
 import { gateEnforced, gateSite } from "./gate.ts";
 import { hasFlag } from "./paths.ts";
+import { attachRecords } from "./records.ts";
 
 const fix = hasFlag(process.argv, "fix");
 let problems = 0;
@@ -46,7 +47,7 @@ for (const slug of listSiteSlugs()) {
       );
     }
   }
-  const approved = gateSite(site, await siteThemes(site)).filter(
+  const approved = gateSite(attachRecords(site), await siteThemes(site)).filter(
     (r) => r.part.status === "approved",
   );
   const failing = approved.filter((r) => r.failures.length);

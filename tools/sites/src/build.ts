@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   boxToPixels,
+  isLegacyPart,
   type PartBox,
   type PartCrop,
   type PublishedPartState,
@@ -29,10 +30,13 @@ import {
   logoFile,
   type Site,
   screenSourceUrl,
+  siteDir,
   stateSourceFile,
 } from "./content.ts";
 import { type GateResult, gateEnforced, gateSite, partOutcome, siteOutcome } from "./gate.ts";
+import { licencesDirFor, readLicenceRecord } from "./licences.ts";
 import { CONTENT_DIR, DIST_DIR, onlyList } from "./paths.ts";
+import { loadTeardowns } from "./records.ts";
 
 export const THUMB_WIDTH = 960;
 
@@ -219,7 +223,14 @@ function blockersOf(site: Site, results: readonly GateResult[]): string[] {
 
 /** Approved parts of a source-traced site that fail the quality gate: the build refuses them. */
 export async function gateBlockers(site: Site, contentDir = CONTENT_DIR): Promise<string[]> {
-  return blockersOf(site, gateSite(site, await siteThemes(site, contentDir)));
+  return blockersOf(
+    site,
+    gateSite(
+      site,
+      await siteThemes(site, contentDir),
+      readLicenceRecord(site.slug, licencesDirFor(contentDir)),
+    ),
+  );
 }
 
 /** Crop every captured state of a part, per variant, from its own screenshot. */
@@ -270,7 +281,11 @@ export async function buildSite(
     logo = { key, tone: await logoTone(data) };
   }
   const checkedAt = new Date().toISOString();
-  const results = gateSite(site, await siteThemes(site, contentDir));
+  const results = gateSite(
+    site,
+    await siteThemes(site, contentDir),
+    readLicenceRecord(site.slug, licencesDirFor(contentDir)),
+  );
   const gateById = new Map(results.map((r) => [r.id, partOutcome(r.failures, checkedAt)]));
   const blockers = blockersOf(site, results);
   if (blockers.length) {
@@ -323,6 +338,7 @@ export async function buildSite(
       phoneHeight: keys.phone ? (screen.phoneHeight ?? null) : null,
       capturedAt: screen.capturedAt,
       sourceUrl: screenSourceUrl(site, screen),
+      route: screen.route ?? null,
       patterns: screen.patterns,
       mode: screen.mode ?? null,
       density: screen.density ?? null,
@@ -382,7 +398,11 @@ export async function buildSite(
         states:
           part.status === "hidden" ? [] : await stateCrops(site, screen, part, files, contentDir),
         a11y: part.a11y ?? null,
-        noMatch: part.noMatch ?? null,
+        // "No match" is said only after a reviewer signed it off, never by default.
+        noMatch: part.noMatch && part.review?.by && part.review.at ? part.noMatch : null,
+        kit: part.kit ?? null,
+        verification: part.verification ?? null,
+        legacy: isLegacyPart(part),
         // Only a completed review is public (who approved it and when); notes stay in git.
         review:
           part.review?.checklist && part.review.by && part.review.at
@@ -407,6 +427,10 @@ export async function buildSite(
         version: site.version ?? null,
         seed: site.seed ?? null,
         gate: siteOutcome(results, checkedAt),
+        designMd: site.designMd
+          ? fs.readFileSync(path.join(siteDir(site.slug, contentDir), site.designMd), "utf8")
+          : null,
+        legacy: site.screens.every((sc) => sc.parts.every((p) => isLegacyPart(p))),
         builtWith: site.builtWith,
         position: site.position,
         hero: site.hero ? `${site.slug}/${site.hero}` : null,
@@ -442,7 +466,7 @@ export async function buildAll(sites: readonly Site[], outDir = DIST_DIR): Promi
 
 if (import.meta.main) {
   try {
-    const rows = await buildAll(loadSites(undefined, onlyList(process.argv)));
+    const rows = await buildAll(loadTeardowns(onlyList(process.argv)));
     const bytes = fs
       .readdirSync(path.join(DIST_DIR, "sites"), { recursive: true })
       .map((f) => path.join(DIST_DIR, "sites", String(f)))
