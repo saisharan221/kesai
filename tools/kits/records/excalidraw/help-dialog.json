@@ -1,0 +1,51 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/excalidraw/help-dialog.json",
+  "registryPath": "r/excalidraw/help-dialog.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/excalidraw/help-dialog.json",
+  "files": [
+    "components/excalidraw-help-dialog.tsx",
+    "components/excalidraw-dialog.tsx",
+    "components/excalidraw-icons.tsx",
+    "tests/help-dialog.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its \"Help\" title (useId), so it has an accessible name."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "open-focuses-first",
+      "note": "Opening focuses the first control (Documentation), skipping only the full-screen close button."
+    }
+  ],
+  "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <HelpDialog onClose> when open; <HelpButton onClick> and useHelpDialogShortcut(toggle) give the button and the ? key.",
+  "theme": "Excalidraw's own colours as --excalidraw-* CSS variables (light, and .dark) merged into your stylesheet; the host's shadcn tokens are not used.",
+  "sourceFiles": [
+    "packages/excalidraw/components/HelpDialog.tsx",
+    "packages/excalidraw/components/HelpDialog.scss",
+    "packages/excalidraw/components/HelpButton.tsx",
+    "packages/excalidraw/components/Dialog.tsx",
+    "packages/excalidraw/components/Dialog.scss",
+    "packages/excalidraw/components/Modal.tsx",
+    "packages/excalidraw/components/Modal.scss",
+    "packages/excalidraw/components/Island.tsx",
+    "packages/excalidraw/components/Island.scss",
+    "packages/excalidraw/components/icons.tsx",
+    "packages/excalidraw/utils.ts",
+    "packages/excalidraw/actions/shortcuts.ts",
+    "packages/excalidraw/constants.ts",
+    "packages/excalidraw/clipboard.ts",
+    "packages/excalidraw/css/theme.scss",
+    "packages/excalidraw/css/variables.module.scss",
+    "packages/excalidraw/css/styles.scss",
+    "packages/excalidraw/locales/en.json"
+  ],
+  "hash": "kh1:sha256:35f210770e5169c287351b8bbad0cd586ca3f7bbb9d22b8fa23e26b57e64315c"
+}

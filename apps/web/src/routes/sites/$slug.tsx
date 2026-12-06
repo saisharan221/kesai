@@ -1,10 +1,9 @@
 import { humanizeSlug } from "@cc/core";
 import { button, buttonRow, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound, type SearchSchemaInput } from "@tanstack/react-router";
-import { type ReactNode, useCallback } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import {
-  Behaviour,
   Claim,
   MatchSection,
   matchHeading,
@@ -12,7 +11,8 @@ import {
   SourceRows,
 } from "../../components/sites/Inspector.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
-import { StateStage } from "../../components/sites/StateStage.tsx";
+import { initialState, StateStage } from "../../components/sites/StateStage.tsx";
+import { CheckIt, GetIt } from "../../components/sites/Steps.tsx";
 import { useRovingRow } from "../../components/sites/useRovingRow.ts";
 import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
@@ -195,6 +195,17 @@ function ProductHeader({ page }: { page: SitePage }) {
               {repoLabel(t.repo)}
             </a>
           )}
+          {s.designMd && (
+            <a
+              href={`${sitePath(s.slug)}/design.md`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={button("secondary", "sm")}
+              data-tip={`${s.name}'s design system, generated from its source`}
+            >
+              DESIGN.md
+            </a>
+          )}
           <a
             href={s.url}
             target="_blank"
@@ -225,6 +236,8 @@ function ProductHeader({ page }: { page: SitePage }) {
             )}
             {!isVerified(t.gate) && ", in review"}.
           </>
+        ) : page.parts.every((p) => p.legacy) ? (
+          "Earlier capture: not traced to source, no kit."
         ) : (
           <>
             Public pages{firstCapture ? `, captured ${captureDate(firstCapture)}` : ""}, not traced
@@ -248,7 +261,11 @@ function SitePageView() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
 
-  const parts = page?.parts ?? [];
+  const all = page?.parts ?? [];
+  // On a site with teardowns, legacy parts stay out of the tabs (a direct ?part= link still
+  // opens one, and then it's listed so the tab row shows what's on screen).
+  const linked = all.find((p) => p.key === search.part);
+  const parts = all.some((p) => !p.legacy) ? all.filter((p) => !p.legacy || p === linked) : all;
   const hero = parts.find((p) => `${slug}/${p.key}` === page?.site.hero);
   // Something is always selected, so the answer is on screen before any click.
   const selected = parts.find((p) => p.key === search.part) ?? hero ?? parts[0] ?? null;
@@ -258,6 +275,10 @@ function SitePageView() {
     (key: string) => navigate({ search: { part: key }, replace: true, resetScroll: false }),
     [navigate],
   );
+  // One selected state for the part, shared by "See it" and "Check it".
+  const first = selected ? initialState(selected) : "";
+  const [state, setState] = useState(first);
+  useEffect(() => setState(first), [first]);
 
   if (!page || !screen) {
     return (
@@ -297,20 +318,20 @@ function SitePageView() {
         <p className="mt-16 text-ui text-fg-muted">No reviewed parts yet.</p>
       ) : (
         <div className="mt-16 flex flex-col gap-16">
-          <Section id="part" title="Part">
-            <div className="flex flex-col gap-6">
-              <PartTabs parts={parts} selected={selected} onSelect={select} />
-              <PartIntro
-                key={selected.key}
-                siteSlug={s.slug}
-                siteName={s.name}
-                siteUrl={s.url}
-                site={s.teardown}
-                part={selected}
-              />
-            </div>
-          </Section>
-          <Section id="states" title="States">
+          {/* The part's name and one line, then its story in four steps: see it, how it's
+              built, get it, check it. A part without a kit keeps its closest match instead. */}
+          <div className="flex flex-col gap-6">
+            <PartTabs parts={parts} selected={selected} onSelect={select} />
+            <PartIntro
+              key={selected.key}
+              siteSlug={s.slug}
+              siteName={s.name}
+              siteUrl={s.url}
+              site={s.teardown}
+              part={selected}
+            />
+          </div>
+          <Section id="see-it" title="See it">
             <StateStage
               key={selected.key}
               siteName={s.name}
@@ -318,19 +339,49 @@ function SitePageView() {
               screenParts={screenParts}
               part={selected}
               onSelectPart={select}
+              current={state}
+              onCurrent={setState}
             />
           </Section>
-          <Section id="source" title="Source">
-            <SourceRows site={s.teardown} part={selected} screen={screen} />
-          </Section>
-          {selected.teardown?.a11y && (
-            <Section id="behaviour" title="Behaviour">
-              <Behaviour a11y={selected.teardown.a11y} />
+          {(selected.teardown || selected.builtWith) && (
+            <Section id="how-its-built" title="How it's built">
+              <SourceRows site={s.teardown} part={selected} screen={screen} />
             </Section>
           )}
-          <Section id="match" title={matchHeading(selected)}>
-            <MatchSection key={selected.key} siteName={s.name} part={selected} />
-          </Section>
+          {selected.teardown?.kit ? (
+            <Section id="get-it" title="Get it">
+              <GetIt key={selected.key} siteName={s.name} site={s.teardown} part={selected} />
+            </Section>
+          ) : selected.teardown && !selected.legacy ? (
+            // A teardown without a kit keeps its "Get it" step and says so in one line; the
+            // closest match follows only when there is one or a reviewed no-match.
+            <Section id="get-it" title="Get it">
+              <p className="text-ui text-fg-muted">
+                {selected.matches.length > 0
+                  ? "No kit for this part yet: start from the closest open-source match."
+                  : "No kit for this part yet."}
+              </p>
+              {(selected.matches.length > 0 || selected.teardown.noMatch) && (
+                <div className="mt-4">
+                  <MatchSection key={selected.key} siteName={s.name} part={selected} />
+                </div>
+              )}
+            </Section>
+          ) : (
+            // No unreviewed claims: a legacy capture makes none, and a part shows this only
+            // with a match or a reviewed no-match (an empty search isn't "no match").
+            !selected.legacy &&
+            (selected.matches.length > 0 || selected.teardown?.noMatch) && (
+              <Section id="match" title={matchHeading(selected)}>
+                <MatchSection key={selected.key} siteName={s.name} part={selected} />
+              </Section>
+            )
+          )}
+          {selected.teardown?.kit && selected.teardown.verification && (
+            <Section id="check-it" title="Check it">
+              <CheckIt siteName={s.name} part={selected} current={state} onCurrent={setState} />
+            </Section>
+          )}
         </div>
       )}
     </div>

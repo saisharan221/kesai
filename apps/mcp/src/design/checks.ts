@@ -3,10 +3,12 @@
 // cheap enough to run on every call inside the Worker.
 
 import {
+  type Aggressiveness,
   type Mode,
   PATTERN_GUIDES,
   type Pattern,
   PLAYBOOK_VERSION,
+  SELF_CHECK,
 } from "@cc/core/design-playbook";
 import { AUDIT_VERSION } from "./audit.ts";
 
@@ -18,6 +20,8 @@ type Pair = [number, number];
 /** Shape of the JSON string returned by AUDIT_SCRIPT. Every field may be missing (self-report). */
 export interface AuditReport {
   v: string;
+  /** Reproduction surfaces ([data-kesai-reproduction]) the audit left out; share in ‰ of text. */
+  scope?: { reproduction?: { regions: number; names: string[]; share: number } };
   url: string;
   title: string;
   vp: { w: number; h: number };
@@ -96,7 +100,8 @@ export interface AuditReport {
     offCorner?: number;
     cornerEx?: string[];
   };
-  spacing: { values: Pair[]; distinct: number; off4: number };
+  /** `off`: the most-used values off the 4px grid, [px, uses]; `total`: all uses (audit/10). */
+  spacing: { values: Pair[]; distinct: number; off4: number; off?: Pair[]; total?: number };
   frames: {
     n: number;
     nested: number;
@@ -138,6 +143,8 @@ export interface AuditReport {
   focus: { tested: number; none: number; fv: boolean; examples: string[] };
   fold: {
     buttons: string[];
+    /** First-viewport `#section` links: [label, buttons in the section it jumps to] (audit v8). */
+    anchors: [string, string][];
     filled: number;
     headings: string[];
     firstControlY: number;
@@ -205,6 +212,17 @@ export interface AuditReport {
   truncation: { n: number; identity: number; examples: string[] };
   resources: { failed: number; examples: string[] };
   headings: { skipped: number; rhythm: number; stragglers: number };
+  /** Readability (audit v8): measure, label columns, repeats, empty-state truth, media, panels. */
+  read: {
+    measure: { over: number; max: number; examples: string[] };
+    labelGap: { rows: number; wide: number; max: number; examples: string[] };
+    repeats: { n: number; examples: string[] };
+    emptyClaims: { n: number; examples: string[] };
+    media: { bands: number; blur: number; examples: string[] };
+    panels: { crammed: number; examples: string[] };
+    disclosure: { n: number; vague: number; examples: string[] };
+    commands: { n: number; wraps: number; noCopy: number; examples: string[] };
+  };
   polish: {
     justified: number;
     cramped: number;
@@ -268,6 +286,10 @@ export interface ShapeSpec {
   style: "sharp" | "middle" | "round";
   /** The radii the style uses, px (pills aside), largest first; checked by spec-radius. */
   radii?: number[];
+  /** Optional per-role radii (px) for controls (buttons, inputs, tabs). */
+  controlRadii?: number[];
+  /** Optional per-role radii (px) for containers (cards, panels, dialogs). */
+  containerRadii?: number[];
   /** Where the style comes from: a named reference (`site/screen`), the user's direction or a product trait. */
   from?: string;
   reason?: string;
@@ -299,10 +321,17 @@ export interface Dials {
 }
 
 export interface CheckInput {
+  /**
+   * `design` (default): an agent designing a screen, so the process inputs (references,
+   * character, shape, composition, decisions) are required. `page`: auditing an existing page
+   * (CI, a route sweep), where only the measurements decide the verdict.
+   */
+  review?: "design" | "page";
   audits?: string[];
   selfReport?: SelfReport;
   pattern?: Pattern;
   mode?: Mode;
+  aggressiveness?: Aggressiveness;
   dials?: Dials;
   specs?: Specs;
   primaryAction?: string;
@@ -372,12 +401,19 @@ export interface Finding {
 export interface CheckResult {
   playbook: string;
   audit: string;
+  aggressiveness?: Aggressiveness;
   verdict: "fix" | "incomplete" | "pass";
   confidence: "measured" | "self-reported";
   summary: { fail: number; warn: number; pass: number; skipped: number; exitCode: 0 | 1 };
+  /** Worth adding, but not withholding a pass (tablet audit; design inputs in a page review). */
+  suggested?: string[];
+  /** What the checks didn't judge, and why (reproduction surfaces). */
+  scope?: string;
   findings: Finding[];
   missing: string[];
   next: string[];
+  aggressivenessGuidance?: string;
+  selfCheck?: string[];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -462,6 +498,37 @@ export function hexFamily(hex: string): string | null {
 
 const squash = (t: string) => t.toLowerCase().replace(/[^a-z0-9%.]+/g, "");
 
+type ShapeFamily = "sharp" | "middle" | "round";
+const SHAPE_BAND: Record<ShapeFamily, string> = {
+  sharp: "0–2px",
+  middle: "3–11px",
+  round: "≥12px or pill",
+};
+const radiusBand = (r: number): ShapeFamily => (r <= 2 ? "sharp" : r >= 12 ? "round" : "middle");
+const radiiStyle = (rs: number[] | undefined): ShapeFamily | null => {
+  if (!rs?.length) return null;
+  const fams = new Set(rs.filter((r) => isNum(r) && r >= 0).map(radiusBand));
+  return fams.size === 1 ? ([...fams][0] ?? null) : null;
+};
+
+/** Pick the spec's plausible body size (closest to 14–16px within 12–18px) for phone rem scaling. */
+function pickSpecBody(spec: number[], mode: Mode): number | null {
+  const candidates = [...new Set(spec.filter((x) => isNum(x) && x >= 12 && x <= 18))].sort(
+    (a, b) => a - b,
+  );
+  if (!candidates.length) return null;
+  const target = mode === "website" ? 16 : 14;
+  const dist = (v: number) => (v >= 14 && v <= 16 ? 0 : v < 14 ? 14 - v : v - 16);
+  return (
+    candidates.reduce((best, x) => {
+      const db = dist(best);
+      const dx = dist(x);
+      if (dx !== db) return dx < db ? x : best;
+      return Math.abs(x - target) < Math.abs(best - target) ? x : best;
+    }) ?? null
+  );
+}
+
 // ---------------------------------------------------------------------------------------------
 // Checks
 
@@ -532,8 +599,15 @@ export const CHECKS: CheckDef[] = [
       if (c.primaryAction) {
         const want = c.primaryAction.trim().toLowerCase();
         const hit = labels.some((l) => (l ?? "").toLowerCase().includes(want));
-        return hit
-          ? pass(`"${c.primaryAction}" visible above the fold`)
+        if (hit) return pass(`"${c.primaryAction}" visible above the fold`);
+        // Anchor-to-action: a step-ordered page may put a jump link at the top instead.
+        const anchor = (a.fold?.anchors ?? []).find(
+          (x) =>
+            (x?.[0] ?? "").toLowerCase().includes(want) ||
+            (x?.[1] ?? "").toLowerCase().includes(want),
+        );
+        return anchor
+          ? pass(`"${anchor[0]}" in the first viewport jumps to "${c.primaryAction}"`)
           : {
               status: "fail",
               measured: `"${c.primaryAction}" not among first-viewport buttons [${list(labels as string[], 6)}]`,
@@ -1108,8 +1182,8 @@ export const CHECKS: CheckDef[] = [
     id: "shape-system",
     title: "One shape style, chosen and applied throughout",
     measures:
-      "Controls (buttons, fields, tabs) and containers (cards, panels; not full-width bars) by family: sharp (≤2px), middle (3–11px), round (pill or ≥12px). Warns on the two safe defaults unless specs.shape declares that style with `from` and a reason: timid (≥85% of 8+ rounded surfaces at 3–8px) and square (≥85% of 8+ controls/containers at ≤3px); on mixed families (2+ sharp and 2+ round, each ≥15%), on a declared specs.shape.style the page doesn't show, and on 2+ children in a parent's corner whose radius isn't concentric (inner > outer − inset + 4px).",
-    fix: "Commit to ONE shape style from the brief and references (very rounded: pill actions, soft cards; sharp: 0–2px everywhere; or a deliberate middle) and apply it to every control and container. Don't mix families (pill buttons on square cards, rounded fields beside a square table). Nested corners may shrink to stay concentric (inner ≈ outer − padding) inside the same style. Record it as specs.shape.",
+      "Controls (buttons, fields, tabs) and containers (cards, panels; not full-width bars) by family: sharp (≤2px), middle (3–11px), round (pill or ≥12px). Warns on the two safe defaults unless specs.shape declares that style with `from` and a reason: timid (≥85% of 8+ rounded surfaces at 3–8px) and square (≥85% of 8+ controls/containers at ≤3px); on mixed families (2+ sharp and 2+ round, each ≥15%), on a declared specs.shape.style (or deliberate per-role controlRadii/containerRadii pair) the page doesn't show, and on 2+ children in a parent's corner whose radius isn't concentric (inner > outer − inset + 4px).",
+    fix: "Commit to ONE shape style from the brief and references (very rounded: pill actions, soft cards; sharp: 0–2px everywhere; or a deliberate middle — or a deliberate middle+round control/container pair with controlRadii + containerRadii, from, and reason) and apply it to every control and container. Don't mix sharp and round families (pill buttons on square cards, rounded fields beside a square table). Nested corners may shrink to stay concentric (inner ≈ outer − padding) inside the same style. Record it as specs.shape.",
     run(a, c) {
       const r0 = a.shape?.roles;
       if (!r0) return null;
@@ -1119,6 +1193,12 @@ export const CHECKS: CheckDef[] = [
       const boxPills = r0.box?.[1] ?? 0;
       const pills = ctlPills + boxPills;
       const sum = (ps: Pair[]) => ps.reduce((n, [, k]) => n + k, 0);
+      const countFamilies = (ps: Pair[], pillCount: number) => {
+        const s = sum(ps.filter(([r]) => r <= 2));
+        const rd = sum(ps.filter(([r]) => r >= 12)) + pillCount;
+        const m = sum(ps.filter(([r]) => r > 2 && r < 12));
+        return { sharp: s, middle: m, round: rd, total: s + m + rd };
+      };
       const roleRadii = [...controls, ...containers];
       const sharp = sum(roleRadii.filter(([r]) => r <= 2));
       const round = sum(roleRadii.filter(([r]) => r >= 12)) + pills;
@@ -1129,9 +1209,23 @@ export const CHECKS: CheckDef[] = [
       const roles = `controls ${list(controls, ctlPills)}; containers ${list(containers, boxPills)}`;
       const sh = c.specs?.shape;
       const declared = sh?.style;
+      const hasReasonAndFrom = (sh?.reason?.trim().length ?? 0) >= 12 && !!sh?.from?.trim();
+      const declaredControlStyle =
+        hasReasonAndFrom && sh?.controlRadii?.length ? radiiStyle(sh.controlRadii) : null;
+      const declaredContainerStyle =
+        hasReasonAndFrom && sh?.containerRadii?.length ? radiiStyle(sh.containerRadii) : null;
+      const isDeliberateRoleSplit =
+        declaredControlStyle !== null &&
+        declaredContainerStyle !== null &&
+        declaredControlStyle !== declaredContainerStyle &&
+        ((declaredControlStyle === "middle" && declaredContainerStyle === "round") ||
+          (declaredControlStyle === "round" && declaredContainerStyle === "middle"));
       // A default is fine when it is a decision: declared, with where it comes from and why.
-      const deliberate = (style: string) =>
-        declared === style && (sh?.reason?.trim().length ?? 0) >= 12 && !!sh?.from?.trim();
+      const deliberate = (style: ShapeFamily) =>
+        hasReasonAndFrom &&
+        (declared === style ||
+          (isDeliberateRoleSplit &&
+            (declaredControlStyle === style || declaredContainerStyle === style)));
       const issues: string[] = [];
       const evidence: string[] = [];
       // The timid default: (nearly) every rounded surface slightly rounded, no decision behind it.
@@ -1140,7 +1234,7 @@ export const CHECKS: CheckDef[] = [
       const timidN = sum(rounded.filter(([r]) => r >= 3 && r <= 8));
       if (roundedN >= 8 && timidN >= 0.85 * roundedN && !deliberate("middle")) {
         issues.push(
-          `${timidN} of ${roundedN} rounded surfaces at a timid 3–8px with no product-specific reason`,
+          `${timidN} of ${roundedN} rounded surfaces at a timid 3–8px with no product-specific reason (middle band is 3–11px; use 9–11px, sharp 0–2px, round ≥12px, or record specs.shape.{style:"middle",from,reason})`,
         );
         evidence.push(roles);
       }
@@ -1149,20 +1243,40 @@ export const CHECKS: CheckDef[] = [
       const squareN = sum(roleRadii.filter(([r]) => r <= 3));
       if (roleN >= 8 && squareN >= 0.85 * roleN && !deliberate("sharp")) {
         issues.push(
-          `${squareN} of ${roleN} controls/containers square (≤3px) with no product-specific reason`,
+          `${squareN} of ${roleN} controls/containers square (≤3px) with no product-specific reason (sharp band is 0–2px; record specs.shape.{style:"sharp",from,reason} if intentional)`,
         );
         evidence.push(roles);
       }
       if (sharp >= 2 && round >= 2 && Math.min(sharp, round) >= 0.15 * total) {
-        issues.push(`mixed shape families: ${sharp} sharp and ${round} round controls/containers`);
+        issues.push(
+          `mixed shape families: ${sharp} sharp (0–2px) and ${round} round (≥12px/pill) controls/containers`,
+        );
         evidence.push(roles);
       }
-      if (declared && total >= 4) {
-        const fam = { sharp, middle, round }[declared];
-        if (fam < 0.6 * total)
+      if (isDeliberateRoleSplit && declaredControlStyle && declaredContainerStyle) {
+        const ctlCounts = countFamilies(controls, ctlPills);
+        const boxCounts = countFamilies(containers, boxPills);
+        if (ctlCounts.total >= 2 && ctlCounts[declaredControlStyle] < 0.6 * ctlCounts.total) {
           issues.push(
-            `declared ${declared} style, but only ${fam} of ${total} controls/containers are ${declared}`,
+            `declared ${declaredControlStyle} controls (${SHAPE_BAND[declaredControlStyle]}), but only ${ctlCounts[declaredControlStyle]} of ${ctlCounts.total} controls are ${declaredControlStyle}`,
           );
+          evidence.push(roles);
+        }
+        if (boxCounts.total >= 2 && boxCounts[declaredContainerStyle] < 0.6 * boxCounts.total) {
+          issues.push(
+            `declared ${declaredContainerStyle} containers (${SHAPE_BAND[declaredContainerStyle]}), but only ${boxCounts[declaredContainerStyle]} of ${boxCounts.total} containers are ${declaredContainerStyle}`,
+          );
+          evidence.push(roles);
+        }
+      } else if (declared && total >= 4) {
+        const fam = { sharp, middle, round }[declared];
+        const band = SHAPE_BAND[declared];
+        if (fam < 0.6 * total) {
+          issues.push(
+            `declared ${declared} style (${band}), but only ${fam} of ${total} controls/containers are ${declared}`,
+          );
+          evidence.push(roles);
+        }
       }
       const offCorner = a.shape?.offCorner ?? 0;
       if (offCorner >= 2) {
@@ -1171,6 +1285,10 @@ export const CHECKS: CheckDef[] = [
       }
       if (issues.length)
         return { status: "warn", measured: issues.join("; "), evidence: [...new Set(evidence)] };
+      if (isDeliberateRoleSplit)
+        return pass(
+          `per-role shape style: ${declaredControlStyle} controls + ${declaredContainerStyle} containers (${roles})`,
+        );
       const style =
         round >= sharp && round >= middle ? "round" : sharp >= middle ? "sharp" : "middle";
       return pass(`one ${declared ?? style} shape style (${roles})`);
@@ -1179,23 +1297,36 @@ export const CHECKS: CheckDef[] = [
   {
     id: "spacing-scale",
     title: "Spacing has a scale and a rhythm",
-    measures: "Distinct padding/margin/gap values; share not on a 4px grid.",
+    measures:
+      "Distinct padding/margin/gap values (borders, sizes and sub-pixel values aren't spacing); share off a 4px grid, values on your declared `specs.spacing` exempt; the top 5 offenders.",
     fix: "Use a 4px-based scale with 5–8 steps: tight inside groups, looser between groups, headings closer to their section.",
-    run(a) {
+    run(a, c) {
       const d = a.spacing?.distinct;
       if (!isNum(d)) return null;
-      const off = a.spacing?.off4 ?? 0;
+      const declared = c.specs?.spacing ?? [];
+      const offPairs = (a.spacing?.off ?? []).filter(
+        (p): p is Pair => !!p && isNum(p[0]) && isNum(p[1]) && !declared.includes(p[0]),
+      );
+      const total = a.spacing?.total;
+      // audit/10 lists the offenders; older audits only have the share.
+      const off =
+        a.spacing?.off && isNum(total) && total > 0
+          ? Math.round((offPairs.reduce((n, p) => n + p[1], 0) / total) * 1000)
+          : (a.spacing?.off4 ?? 0);
+      const top = offPairs.length
+        ? `; top off-grid: ${offPairs.map(([v, n]) => `${v}px ×${n}`).join(", ")}`
+        : "";
       if (d > 16 || off > 600)
         return {
           status: "warn",
-          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid`,
+          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid${top}`,
         };
       if (d <= 3 && (a.textChars ?? 0) > 400)
         return {
           status: "warn",
           measured: `only ${d} spacing values: no rhythm between and within groups`,
         };
-      return pass(`${d} spacing values`);
+      return pass(`${d} spacing values, ${fmt(off / 10)}% off the 4px grid${top}`);
     },
   },
   // Templates --------------------------------------------------------------------------------
@@ -1287,16 +1418,25 @@ export const CHECKS: CheckDef[] = [
     id: "type-scale",
     title: "Type has roles",
     measures:
-      "Font sizes carrying ≥1% of text (limit 6 app / 8 website, +1 dense), 3+ steps closer than 1.08×, weights, families (excl. mono).",
+      "Font sizes carrying ≥1% of text (limit 6 app / 8 website, +1 dense), 3+ steps closer than 1.08× (steps on your declared `specs.typeSizes` scale are exempt; sizes off it count), weights, families (excl. mono).",
     fix: "4–6 sizes with named roles (≥1.125× apart), 2–3 weights, 1–2 families.",
     lookFor: "the reference's measured type sizes (specs.typeSizes)",
     run(a, c) {
       const sizes = usedSizes(a);
       if (!sizes.length) return null;
       const limit = (c.mode === "website" ? 8 : 6) + (c.dials.density === "dense" ? 1 : 0);
+      // A declared token scale (specs.typeSizes) is a decision: steps on it are never "near
+      // duplicates" (e.g. 14 / 15 / 16 as text-sm, text-ui, body). Only off-scale sizes count.
+      const declared = c.specs?.typeSizes ?? [];
+      const onScale = (x: number) => declared.some((d) => Math.abs(d - x) <= 0.5);
       const close = sizes.filter(
-        (s, i) => i > 0 && s / (sizes[i - 1] ?? s) < 1.08 && s - (sizes[i - 1] ?? s) >= 0.5,
+        (s, i) =>
+          i > 0 &&
+          s / (sizes[i - 1] ?? s) < 1.08 &&
+          s - (sizes[i - 1] ?? s) >= 0.5 &&
+          !(onScale(s) && onScale(sizes[i - 1] ?? s)),
       );
+      const off = declared.length ? sizes.filter((x) => !onScale(x)) : [];
       const weights = (a.type?.weights ?? []).filter(
         (w) => (w?.[1] ?? 0) / Math.max(1, a.textChars ?? 1) >= 0.01,
       ).length;
@@ -1306,9 +1446,12 @@ export const CHECKS: CheckDef[] = [
           !/mono|menlo|consolas|courier/i.test(String(f[0])) &&
           (Number(f[1]) || 0) / Math.max(1, a.textChars ?? 1) >= 0.02,
       ).length;
-      const m = `${sizes.length} sizes (${sizes.join("/")}px), ${weights} weights, ${fams} families`;
-      if (sizes.length > limit + 2 || fams >= 4) return { status: "fail", measured: m };
-      if (sizes.length > limit || close.length >= 3 || weights >= 5 || fams >= 3)
+      const m = `${sizes.length} sizes (${sizes.join("/")}px), ${weights} weights, ${fams} families${off.length ? `; off your scale: ${off.join("/")}px` : ""}`;
+      const count = declared.length
+        ? off.length + Math.min(sizes.length - off.length, limit)
+        : sizes.length;
+      if (count > limit + 2 || fams >= 4) return { status: "fail", measured: m };
+      if (count > limit || off.length >= 2 || close.length >= 3 || weights >= 5 || fams >= 3)
         return {
           status: "warn",
           measured: close.length >= 3 ? `${m}; near-duplicate steps ${close.join("/")}px` : m,
@@ -1425,7 +1568,7 @@ export const CHECKS: CheckDef[] = [
     id: "targets",
     title: "Tap targets",
     measures:
-      "Interactive elements under 24×24px (fail) and under 44×44px on phone widths (warn); inline text links excluded.",
+      "Interactive elements under 24×24px whose 24px circle hits another target (fail, WCAG 2.2 spacing exception applies), and controls (buttons, inputs, tabs) under 44×44px on phone widths (warn); inline text links and chips follow the 24px rule only.",
     fix: "Min 24×24px everywhere (WCAG 2.2), 44×44px on touch; grow the hit area with padding, not the icon.",
     run(a, c) {
       const u = a.targets?.under24;
@@ -1841,28 +1984,236 @@ export const CHECKS: CheckDef[] = [
     },
   },
   {
-    id: "polish",
-    title: "Details",
-    measures:
-      "Justified text, cramped filled buttons, bounce easing, wide tracking on lowercase text, organic blob shapes, many distinct shadows, all-caps body.",
-    fix: "Left-align text; ≥8px horizontal button padding; ease-out without overshoot; normal tracking; one or two shadow styles; sentence case.",
+    id: "polish-justified",
+    title: "No justified body text",
+    measures: "Blocks using text-align: justify.",
+    fix: "Left-align body text instead of justifying it (avoids uneven word-spacing rivers).",
     run(a) {
-      const p = a.polish;
-      if (!p || !isNum(p.justified)) return null;
-      const shadowsN = a.effects?.distinctShadows ?? 0;
-      const issues = [
-        p.justified ? `${p.justified} justified blocks` : "",
-        (p.cramped ?? 0) >= 1 ? `${p.cramped} cramped buttons` : "",
-        (p.bounce ?? 0) >= 1 ? `${p.bounce} bounce easings` : "",
-        (p.wideTrack ?? 0) >= 2 ? `${p.wideTrack} wide-tracked text blocks` : "",
-        (p.blobShapes ?? 0) >= 1 ? `${p.blobShapes} organic blob shapes` : "",
-        shadowsN > 4 ? `${shadowsN} different shadows` : "",
-        (a.type?.upper ?? 0) > 150
-          ? `${Math.round((a.type?.upper ?? 0) / 10)}% of text in caps`
-          : "",
-      ].filter(Boolean);
-      if (issues.length >= 3) return { status: "fail", measured: issues.join("; ") };
-      return issues.length ? { status: "warn", measured: issues.join("; ") } : pass("details ok");
+      const n = a.polish?.justified;
+      if (!isNum(n)) return null;
+      return n > 0
+        ? { status: "warn", measured: `${n} justified text block${n === 1 ? "" : "s"}` }
+        : pass("no justified text");
+    },
+  },
+  {
+    id: "polish-cramped",
+    title: "Filled buttons have horizontal padding",
+    measures: "Filled buttons with cramped horizontal padding (<8px).",
+    fix: "Give filled buttons ≥8px horizontal padding (if a cramped element has >4 words like an announcement link, remove its frame/background instead of adding padding so it doesn't trip button-label).",
+    run(a) {
+      const n = a.polish?.cramped;
+      if (!isNum(n)) return null;
+      return n >= 1
+        ? { status: "warn", measured: `${n} cramped filled button${n === 1 ? "" : "s"}` }
+        : pass("button padding ok");
+    },
+  },
+  {
+    id: "polish-bounce",
+    title: "No bounce/overshoot easing",
+    measures: "CSS transitions or animations using bounce/overshoot cubic-bezier easing.",
+    fix: "Use ease-out without overshoot (150–250ms).",
+    run(a) {
+      const n = a.polish?.bounce;
+      if (!isNum(n)) return null;
+      return n >= 1
+        ? { status: "warn", measured: `${n} bounce easing${n === 1 ? "" : "s"}` }
+        : pass("no bounce easing");
+    },
+  },
+  {
+    id: "polish-wide-track",
+    title: "No wide tracking on lowercase text",
+    measures: "Lowercase text blocks with wide letter-spacing (≥2 warns).",
+    fix: "Keep normal letter-spacing on lowercase text.",
+    run(a) {
+      const n = a.polish?.wideTrack;
+      if (!isNum(n)) return null;
+      return n >= 2
+        ? { status: "warn", measured: `${n} wide-tracked lowercase text blocks` }
+        : pass("tracking ok");
+    },
+  },
+  {
+    id: "polish-blobs",
+    title: "No organic blob shapes",
+    measures: "Decorative organic/asymmetric blob border-radius shapes.",
+    fix: "Remove decorative blob shapes; use the committed shape style or a real visual.",
+    run(a) {
+      const n = a.polish?.blobShapes;
+      if (!isNum(n)) return null;
+      return n >= 1
+        ? { status: "warn", measured: `${n} organic blob shape${n === 1 ? "" : "s"}` }
+        : pass("no organic blobs");
+    },
+  },
+  {
+    id: "polish-shadows",
+    title: "Consistent shadow vocabulary",
+    measures: "Distinct box-shadow definitions across the page (>4 warns).",
+    fix: "Consolidate to one or two shadow tokens; separate most surfaces with fill or a single border.",
+    run(a) {
+      const n = a.effects?.distinctShadows;
+      if (!isNum(n)) return null;
+      return n > 4
+        ? { status: "warn", measured: `${n} different shadows` }
+        : pass(`${n} distinct shadow${n === 1 ? "" : "s"}`);
+    },
+  },
+  {
+    id: "polish-caps",
+    title: "No excessive all-caps text",
+    measures: "Share of page text rendered in uppercase (>15% warns).",
+    fix: "Use sentence case for headings, labels and body copy; reserve all-caps for short codes or acronyms.",
+    run(a) {
+      const u = a.type?.upper;
+      if (!isNum(u)) return null;
+      return u > 150
+        ? { status: "warn", measured: `${Math.round(u / 10)}% of text in caps` }
+        : pass(`${Math.round(u / 10)}% uppercase`);
+    },
+  },
+  // Readability ------------------------------------------------------------------------------
+  {
+    id: "line-length",
+    title: "Readable line length",
+    measures: "Reading text (≥120 characters) wider than 75ch, measured in the element's own font.",
+    fix: "Cap reading text at ~65ch (`max-width: 65ch`); let tables and code use the width instead.",
+    run(a) {
+      const m = a.read?.measure;
+      if (!m || !isNum(m.over)) return null;
+      if (m.over === 0) return pass(`widest reading line ${m.max ?? 0}ch`);
+      return {
+        status: m.over >= 3 || (m.max ?? 0) > 100 ? "fail" : "warn",
+        measured: `${m.over} text blocks over 75ch, widest ${m.max}ch`,
+        evidence: strs(m.examples),
+      };
+    },
+  },
+  {
+    id: "label-gap",
+    title: "Headings above content, not a wide label column",
+    measures:
+      "Aligned label/value rows (2+) where the gap from the label's text to its value is ≥80px and >12% of the row.",
+    fix: "Put each label as a heading above its content, or set the label column to its content width (`grid-template-columns: max-content 1fr`, gap 16–24px).",
+    lookFor: "how the reference groups properties: headed sections or tight label/value pairs",
+    run(a) {
+      const g = a.read?.labelGap;
+      if (!g || !isNum(g.wide)) return null;
+      if (g.wide === 0) return pass(`${g.rows ?? 0} label rows, widest gap ${g.max ?? 0}px`);
+      return {
+        status: g.wide >= 4 ? "fail" : "warn",
+        measured: `${g.wide} of ${g.rows} label rows with a gap up to ${g.max}px before the value`,
+        evidence: strs(g.examples),
+      };
+    },
+  },
+  {
+    id: "repeated-text",
+    title: "Each fact once",
+    measures:
+      "The same sentence (≥4 words) shown in two places on one page; navigation, tables, buttons and comparisons (before/after, x of y vs x of y) are exempt.",
+    fix: "Keep the fact where it is used and delete the copy; link to it if another section needs it.",
+    run(a) {
+      const r = a.read?.repeats;
+      if (!r || !isNum(r.n)) return null;
+      if (r.n === 0) return pass("no repeated text");
+      return {
+        status: r.n >= 3 ? "fail" : "warn",
+        measured: `${r.n} texts shown more than once`,
+        evidence: strs(r.examples),
+      };
+    },
+  },
+  {
+    id: "empty-truth",
+    title: "The page doesn't contradict its data",
+    measures:
+      "An empty-state message (“No matches yet”, “Nothing here”, “0 results”) in a section that shows rows or list items.",
+    fix: "Render the empty state only when the data is empty; derive the message and every count from the same data the list uses.",
+    run(a) {
+      const e = a.read?.emptyClaims;
+      if (!e || !isNum(e.n)) return null;
+      if (e.n === 0) return pass("no contradicted empty states");
+      return {
+        status: "fail",
+        measured: `${e.n} empty-state messages next to items`,
+        evidence: strs(e.examples),
+      };
+    },
+  },
+  {
+    id: "media-crop",
+    title: "Media cropped to the subject",
+    measures:
+      "Images/video letterboxed (object-fit: contain with a different aspect ratio) or filled with a blurred copy / blurred backdrop. Specimens ([data-kesai-specimen]: a whole part on a mat) are exempt.",
+    fix: "Crop the asset to its subject and size the pane to its aspect ratio; no blurred bands or backdrop slivers around it. If showing it whole is the point (a specimen on a mat), mark it data-kesai-specimen.",
+    run(a) {
+      const m = a.read?.media;
+      if (!m || !isNum(m.bands)) return null;
+      const n = m.bands + (m.blur ?? 0);
+      if (!n) return pass("media fills its panes");
+      return {
+        status: "warn",
+        measured: `${m.bands} letterboxed, ${m.blur ?? 0} blurred fills`,
+        evidence: strs(m.examples),
+      };
+    },
+  },
+  {
+    id: "side-panel",
+    title: "Side panels stay light",
+    measures: "Narrow side columns (200–360px on desktop) holding 14+ separate text facts.",
+    fix: "Keep a side panel to a few facts and actions; move the rest into a headed section of the main column.",
+    run(a, c) {
+      const p = a.read?.panels;
+      if (!p || !isNum(p.crammed) || c.phone) return null;
+      if (p.crammed === 0) return pass("no crammed side panels");
+      return {
+        status: "warn",
+        measured: `${p.crammed} narrow panels crammed with facts`,
+        evidence: strs(p.examples),
+      };
+    },
+  },
+  {
+    id: "disclosure-summary",
+    title: "Disclosures state their conclusion",
+    measures:
+      "`<details>` summaries that say “Details”, “More”, “Show more” instead of what is inside.",
+    fix: "Write the conclusion in the summary (“7 of 9 keyboard checks pass”) so most readers never need to open it.",
+    run(a) {
+      const d = a.read?.disclosure;
+      if (!d || !isNum(d.n) || d.n === 0) return null;
+      if (!d.vague) return pass(`${d.n} disclosures, all state a conclusion`);
+      return {
+        status: "warn",
+        measured: `${d.vague} of ${d.n} summaries are generic`,
+        evidence: strs(d.examples),
+      };
+    },
+  },
+  {
+    id: "copy-command",
+    title: "Commands are one line with Copy",
+    measures:
+      "Shell commands (npx, bunx, npm, curl…) in code that wrap onto a second line, or have no Copy button beside them.",
+    fix: "One monospace line with a Copy button; `white-space: nowrap` with truncation in the middle on phone; Copy copies the full command.",
+    run(a) {
+      const k = a.read?.commands;
+      if (!k || !isNum(k.n) || k.n === 0) return null;
+      if (!k.wraps && !k.noCopy) return pass(`${k.n} commands, one line with Copy`);
+      return {
+        status: "warn",
+        measured: [
+          k.wraps ? `${k.wraps} wrap` : "",
+          k.noCopy ? `${k.noCopy} without a Copy button` : "",
+        ]
+          .filter(Boolean)
+          .join("; "),
+        evidence: strs(k.examples),
+      };
     },
   },
   // Spec adherence: the rendered page against the committed / reference specs -----------------
@@ -1870,15 +2221,27 @@ export const CHECKS: CheckDef[] = [
     id: "spec-type",
     title: "Type sizes match the committed spec",
     measures:
-      "Rendered sizes (≥1% of text) not within ±0.5px of specs.typeSizes, weighted by characters.",
+      "Rendered sizes (≥1% of text) not within ±1px of specs.typeSizes (or root-rem scaled spec on phone viewports), weighted by characters.",
     fix: "Map each off-spec size to its role's spec value, or update the spec with a reason.",
     run(a, c) {
       const spec = c.specs?.typeSizes;
       if (!spec?.length || !a.type?.sizes) return null;
       const total = Math.max(1, a.textChars ?? 0);
-      const off = (a.type.sizes as Pair[]).filter(
-        ([s, n]) => n / total >= 0.01 && !spec.some((x) => Math.abs(x - s) <= 0.5),
-      );
+      let phoneScale: number | null = null;
+      if (c.phone && isNum(a.type.bodyPx)) {
+        const specBody = pickSpecBody(spec, c.mode);
+        if (specBody) {
+          const s = a.type.bodyPx / specBody;
+          if (s >= 0.75 && s <= 1.15) phoneScale = s;
+        }
+      }
+      const matches = (rendered: number) =>
+        spec.some(
+          (x) =>
+            Math.abs(x - rendered) <= 1 ||
+            (phoneScale !== null && Math.abs(x * phoneScale - rendered) <= 1),
+        );
+      const off = (a.type.sizes as Pair[]).filter(([s, n]) => n / total >= 0.01 && !matches(s));
       const share = off.reduce((acc, [, n]) => acc + n, 0) / total;
       const m = `${off.length} off-spec sizes (${off.map(([s]) => s).join("/")}px) = ${Math.round(share * 100)}% of text; spec ${spec.join("/")}px`;
       if (share > 0.15) return { status: "fail", measured: m };
@@ -1889,9 +2252,49 @@ export const CHECKS: CheckDef[] = [
   {
     id: "spec-radius",
     title: "Radius matches the spec",
-    measures: "Rendered non-zero, non-pill radii not within ±1px of specs.radius.",
+    measures:
+      "Rendered non-zero, non-pill radii not within ±1px of specs.radius (or per-role against specs.shape.controlRadii / containerRadii).",
     fix: "Use the spec radii (by role); remove one-off values.",
     run(a, c) {
+      const sh = c.specs?.shape;
+      const ctlSpec = sh?.controlRadii?.length ? sh.controlRadii : undefined;
+      const boxSpec = sh?.containerRadii?.length ? sh.containerRadii : undefined;
+      if ((ctlSpec || boxSpec) && a.shape?.roles) {
+        const checkRole = (pairs: Pair[] | undefined, allowed: number[] | undefined) => {
+          if (!allowed?.length || !pairs?.length)
+            return { off: [] as Pair[], offN: 0, nonZeroN: 0, measuredN: 0 };
+          const valid = pairs.filter(([r, n]) => isNum(r) && isNum(n) && n > 0);
+          const measuredN = valid.reduce((acc, [, n]) => acc + n, 0);
+          const nonZero = valid.filter(([r]) => r > 0);
+          const nonZeroN = nonZero.reduce((acc, [, n]) => acc + n, 0);
+          const off = nonZero.filter(
+            ([r, n]) => n >= 2 && !allowed.some((x) => Math.abs(x - r) <= 1),
+          );
+          const offN = off.reduce((acc, [, n]) => acc + n, 0);
+          return { off, offN, nonZeroN, measuredN };
+        };
+        const ctl = checkRole(a.shape.roles.controls as Pair[] | undefined, ctlSpec);
+        const box = checkRole(a.shape.roles.containers as Pair[] | undefined, boxSpec);
+        const pills = (a.shape.roles.ctl?.[1] ?? 0) + (a.shape.roles.box?.[1] ?? 0);
+        if (!ctl.measuredN && !box.measuredN && !pills) return null;
+        const parts: string[] = [];
+        if (ctl.off.length && ctlSpec)
+          parts.push(
+            `controls off-spec ${ctl.off.map(([r]) => r).join("/")}px (spec ${ctlSpec.join("/")}px)`,
+          );
+        if (box.off.length && boxSpec)
+          parts.push(
+            `containers off-spec ${box.off.map(([r]) => r).join("/")}px (spec ${boxSpec.join("/")}px)`,
+          );
+        if (!parts.length) return pass("per-role radii on spec");
+        const offDistinct = ctl.off.length + box.off.length;
+        const ctlMajorityOff = ctl.nonZeroN > 0 && ctl.offN / ctl.nonZeroN >= 0.5;
+        const boxMajorityOff = box.nonZeroN > 0 && box.offN / box.nonZeroN >= 0.5;
+        return {
+          status: offDistinct >= 2 || ctlMajorityOff || boxMajorityOff ? "fail" : "warn",
+          measured: parts.join("; "),
+        };
+      }
       const spec = c.specs?.radius;
       if (!spec?.length || !a.shape?.radius) return null;
       const off = (a.shape.radius as Pair[]).filter(
@@ -1960,9 +2363,9 @@ export const CHECKS: CheckDef[] = [
       const d = c.specs?.density ?? c.dials.density;
       const body = a.type?.bodyPx;
       if (!d || !isNum(body)) return null;
-      if (d === "dense" && body > 15)
+      if (d === "dense" && body > 15.5)
         return { status: "warn", measured: `dense brief but body ${body}px` };
-      if (d === "airy" && body < 15)
+      if (d === "airy" && body < 14.5)
         return { status: "warn", measured: `airy brief but body ${body}px` };
       return pass(`${d}: body ${body}px`);
     },
@@ -2091,11 +2494,19 @@ export function checkDesign(input: CheckInput): CheckResult {
   const committed = Object.values(values).some((v) => v !== undefined);
   const specSource = committed ? null : (resolved.find((r) => r.specs) ?? null);
   const base = committed ? values : (specSource?.specs ?? undefined);
+  const derivedShapeRadius = shape?.radii?.length
+    ? shape.radii
+    : shape?.controlRadii?.length || shape?.containerRadii?.length
+      ? [...new Set([...(shape.controlRadii ?? []), ...(shape.containerRadii ?? [])])]
+      : undefined;
+  const radiusFromRef = specSource !== null && !values.radius && !derivedShapeRadius;
+  const specFromRef = (id: string) =>
+    id.startsWith("spec-") && specSource !== null && (id !== "spec-radius" || radiusFromRef);
   const specs =
     base || character || shape || composition
       ? {
           ...base,
-          ...(shape?.radii?.length && !values.radius ? { radius: shape.radii } : {}),
+          ...(derivedShapeRadius && !values.radius ? { radius: derivedShapeRadius } : {}),
           ...(character ? { character } : {}),
           ...(shape ? { shape } : {}),
           ...(composition ? { composition } : {}),
@@ -2147,7 +2558,7 @@ export function checkDesign(input: CheckInput): CheckResult {
       continue;
     }
     // Committed specs are a contract (fail); a reference's measured specs are a comparison (warn).
-    if (def.id.startsWith("spec-") && specSource && worst.status === "fail") worst.status = "warn";
+    if (specFromRef(def.id) && worst.status === "fail") worst.status = "warn";
     const finding: Finding = {
       id: def.id,
       status: worst.status,
@@ -2157,7 +2568,7 @@ export function checkDesign(input: CheckInput): CheckResult {
     };
     if (worst.where.length && parsed.length > 1) finding.where = worst.where;
     if (worst.status !== "pass" && worst.ev.length)
-      finding.evidence = [...new Set(worst.ev)].slice(0, 6);
+      finding.evidence = [...new Set(worst.ev)].slice(0, 12);
     if (worst.status !== "pass") {
       const detail = REF_DETAIL[def.id];
       const measuredThere = resolved
@@ -2178,9 +2589,11 @@ export function checkDesign(input: CheckInput): CheckResult {
           : refs.length
             ? `In ${refs.slice(0, 3).join(", ")}: ${def.lookFor}.`
             : `find_references({ pattern: "${input.pattern ?? "…"}" }): ${def.lookFor}.`;
-      if (def.id.startsWith("spec-") && specSource) finding.measured += ` (vs ${specSource.name})`;
+      if (specFromRef(def.id) && specSource) finding.measured += ` (vs ${specSource.name})`;
       if (def.swap) finding.swap = `compare_components({ type: "${def.swap}" })`;
-      const reason = exceptions.get(def.id);
+      const reason =
+        exceptions.get(def.id) ??
+        (def.id.startsWith("polish-") ? exceptions.get("polish") : undefined);
       if (reason) {
         finding.status = "pass";
         finding.exception = reason;
@@ -2192,6 +2605,8 @@ export function checkDesign(input: CheckInput): CheckResult {
 
   // Coverage: what the agent hasn't shown yet.
   const missing: string[] = [...errors];
+  // Worth doing, but not a reason to withhold a pass.
+  const suggested: string[] = [];
   if (!parsed.length)
     missing.push(
       "No audit: run the audit script on the rendered page (or send `selfReport` if no browser is available).",
@@ -2201,8 +2616,7 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (!widths.some((w) => w >= 1100))
       missing.push("Desktop audit (≥1280px wide, e.g. 1440×900).");
     if (!widths.some((w) => w <= 480)) missing.push("Phone audit (390×844).");
-    if (!widths.some((w) => w > 480 && w < 1100))
-      missing.push("Tablet audit (820×1180) recommended.");
+    if (!widths.some((w) => w > 480 && w < 1100)) suggested.push("Tablet audit (820×1180).");
     const themes = new Set(parsed.map((p) => p.audit.theme));
     if (dials.theme === "both" && themes.size < 2)
       missing.push(
@@ -2211,7 +2625,16 @@ export function checkDesign(input: CheckInput): CheckResult {
   }
   if (input.pattern) {
     const want = PATTERN_GUIDES[input.pattern].states;
-    const have = new Set((input.states ?? []).map((s) => s.toLowerCase()));
+    const have = new Set(
+      (input.states ?? []).map((s) => s.split(":", 1)[0]?.trim().toLowerCase() ?? ""),
+    );
+    // If every rendered audit is already dark or light (or dials.theme fixes it), satisfy that state.
+    if (
+      dials.theme === "dark" ||
+      (parsed.length > 0 && parsed.every((p) => p.audit.theme === "dark"))
+    ) {
+      have.add("dark");
+    }
     const absent = want.filter((s) => !have.has(s));
     if (absent.length) missing.push(`States not reported as checked: ${absent.join(", ")}.`);
   }
@@ -2221,8 +2644,10 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (unaudited.length)
       missing.push(`Changed screens without an audit: ${unaudited.join(", ")}.`);
   }
+  // Process inputs: required while designing, noted (not blocking) when auditing a page.
+  const process: string[] = [];
   if (!refs.length)
-    missing.push(
+    process.push(
       "References: pass the find_references results you used as `site/screen` (or site teardowns when a pattern has none).",
     );
   if (input.unknownRefs?.length)
@@ -2230,20 +2655,28 @@ export function checkDesign(input: CheckInput): CheckResult {
       `Not find_references results: ${input.unknownRefs.join(", ")}. Pass \`site/screen\` exactly as returned so their measured specs can be compared.`,
     );
   if (!input.specs?.character?.decision)
-    missing.push(
+    process.push(
       "Character: one distinctive decision for this screen in specs.character ({ decision, reason, hero?, accent? }); see the playbook's Character step.",
     );
   if (!input.specs?.shape?.style)
-    missing.push(
+    process.push(
       "Shape: the design's one shape style in specs.shape ({ style: sharp | middle | round, radii?, from, reason }); see the playbook's Shape step.",
     );
   if ((input.specs?.composition ?? []).filter((d) => d?.decision).length < 2)
-    missing.push(
+    process.push(
       "Composition: 2–3 placement decisions with their references in specs.composition ([{ decision, from }]); see the playbook's Composition step.",
     );
   if ((input.decisions ?? []).length < 3)
-    missing.push(
+    process.push(
       "Decisions: your 3 most visible decisions as 'decision → mechanism → what the user gets'.",
+    );
+
+  const scope = reproductionScope(parsed.map((p) => p.audit));
+  const pageReview = input.review === "page";
+  if (!pageReview) missing.push(...process);
+  else if (process.length)
+    suggested.push(
+      `Design inputs (not needed for a page review): ${process.map((m) => m.split(":")[0]).join(", ")}.`,
     );
 
   const fail = findings.filter((f) => f.status === "fail").length;
@@ -2261,16 +2694,47 @@ export function checkDesign(input: CheckInput): CheckResult {
         : [
             "Run the self-check questions on your screenshot, then report references, decisions and what you couldn't verify.",
           ];
+  const aggressivenessGuidance =
+    fail === 0 && warn > 0
+      ? (input.aggressiveness ?? "bold") === "subtle"
+        ? `Note (\`subtle\`): ${warn} warning${warn === 1 ? "" : "s"} remain; fix any that improve clarity without disturbing the layout.`
+        : `Action required (\`${input.aggressiveness ?? "bold"}\`): ${warn} warning${warn === 1 ? "" : "s"} remain. Do NOT stop on \`0 fail, ${warn} warn\` — warnings flag the exact slop tells (card rows, uniform radii, explainers, default kits, missing character) that make refactors look too subtle. Fix them (or pass explicit reasoned exceptions) and verify Before vs After is unmistakable at 50% zoom.`
+      : undefined;
+
   return {
     playbook: PLAYBOOK_VERSION,
     audit: AUDIT_VERSION,
+    ...(input.aggressiveness ? { aggressiveness: input.aggressiveness } : {}),
     verdict,
     confidence: selfReported ? "self-reported" : "measured",
     summary: { fail, warn, pass: passN, skipped, exitCode: fail ? 1 : 0 },
+    ...(suggested.length ? { suggested } : {}),
+    ...(scope ? { scope } : {}),
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
+    ...(aggressivenessGuidance ? { aggressivenessGuidance } : {}),
+    ...(verdict === "pass" ? { selfCheck: SELF_CHECK } : {}),
   };
+}
+
+/**
+ * The playbook's rules are for Kesai's own UI. A reproduction surface (a demo or proof page that
+ * clones an original, to be scored against it) copies the original's density and type, even under
+ * 13px, so the audit leaves `[data-kesai-reproduction]` out and this says so.
+ */
+export function reproductionScope(audits: Audit[]): string | null {
+  const seen = audits.map((a) => a.scope?.reproduction).filter((r) => (r?.regions ?? 0) > 0);
+  if (!seen.length) return null;
+  const names = [...new Set(seen.flatMap((r) => r?.names ?? []))].slice(0, 4);
+  const share = Math.max(...seen.map((r) => r?.share ?? 0));
+  const n = Math.max(...seen.map((r) => r?.regions ?? 0));
+  const what = `${n} reproduction region${n === 1 ? "" : "s"} (${names.join(", ")}; ${Math.round(share / 10)}% of the text)`;
+  const verify =
+    "Its fidelity is scored against the original by `bunx @kesai/verify <site>/<part> --url <page>`, not by these rules.";
+  return share >= 900
+    ? `the page is almost all reproduction: ${what} was left out, so these findings cover only the chrome around it. ${verify}`
+    : `${what} left out: a copy of an original keeps the original's density and type. ${verify}`;
 }
 
 /** Compact Markdown for the tool's text content. */
@@ -2278,9 +2742,10 @@ export function renderCheckResult(r: CheckResult): string {
   const icon: Record<Status, string> = { fail: "✗", warn: "!", pass: "✓" };
   const head =
     r.verdict === "incomplete"
-      ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass); ${r.missing.length} input${r.missing.length === 1 ? "" : "s"} still missing, see Missing (${r.confidence}; playbook ${r.playbook})`
+      ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass) but missing: ${r.missing.map((m) => m.split(/[:(.]/)[0]?.trim()).join(", ")} (${r.confidence}; playbook ${r.playbook})`
       : `**${r.verdict.toUpperCase()}** — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
+  if (r.scope) lines.push(`Scope: ${r.scope}`);
   for (const f of r.findings) {
     lines.push(
       `${icon[f.status]} **${f.id}** — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,
@@ -2293,6 +2758,11 @@ export function renderCheckResult(r: CheckResult): string {
     }
   }
   if (r.missing.length) lines.push("", "Missing:", ...r.missing.map((m) => `- ${m}`));
+  if (r.suggested?.length) lines.push("", "Suggested:", ...r.suggested.map((m) => `- ${m}`));
+  if (r.aggressivenessGuidance) lines.push("", r.aggressivenessGuidance);
+  if (r.selfCheck?.length) {
+    lines.push("", "Self-check on your screenshots:", ...r.selfCheck.map((q) => `- ${q}`));
+  }
   return lines.join("\n");
 }
 

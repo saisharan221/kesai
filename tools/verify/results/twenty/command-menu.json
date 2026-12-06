@@ -1,0 +1,819 @@
+{
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "open-focuses-input",
+        "pass": true
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true
+      },
+      {
+        "id": "enter-runs",
+        "pass": true
+      },
+      {
+        "id": "escape-closes",
+        "pass": true
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true
+      },
+      {
+        "id": "tab-reaches-all",
+        "pass": true
+      },
+      {
+        "id": "focus-visible",
+        "pass": true
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.94,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.82
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.91
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.88
+      },
+      {
+        "state": "open",
+        "variant": "phone",
+        "score": 0.8
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "phone",
+        "score": 0.95
+      }
+    ]
+  },
+  "against": "kit",
+  "checkedAt": "2026-12-06T21:27:48.722Z",
+  "original": {
+    "behaviour": {
+      "passed": 7,
+      "total": 9,
+      "checks": [
+        {
+          "id": "open-focuses-input",
+          "pass": true
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": true
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true
+        },
+        {
+          "id": "highlight-announced",
+          "pass": false,
+          "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only"
+        },
+        {
+          "id": "enter-runs",
+          "pass": true
+        },
+        {
+          "id": "escape-closes",
+          "pass": true
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body"
+        },
+        {
+          "id": "tab-reaches-all",
+          "pass": true
+        },
+        {
+          "id": "focus-visible",
+          "pass": true
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.99,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.97
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.94
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "open",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "filled",
+          "variant": "phone",
+          "score": 1
+        }
+      ]
+    },
+    "against": "original",
+    "checkedAt": "2026-12-06T21:12:08.395Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "url": "http://localhost:3421/demo/?part=twenty/command-menu",
+      "checkedAt": "2026-12-06T21:27:48.722Z",
+      "behaviour": {
+        "passed": 9,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search",
+              "inPart": true,
+              "isTrigger": false
+            }
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Export View",
+              "to": "See deleted Companies"
+            }
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Export View"
+            }
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": "radix-_r_1d_",
+              "highlightedId": "radix-_r_1d_",
+              "highlightedRole": "option",
+              "highlightedAriaSelected": "true",
+              "focusOnHighlighted": false
+            }
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "See deleted Companies",
+              "runs": [
+                "see-deleted"
+              ],
+              "urlBefore": "http://localhost:3421/demo/?part=twenty/command-menu",
+              "urlAfter": "http://localhost:3421/demo/?part=twenty/command-menu",
+              "pageChanged": true
+            }
+          },
+          {
+            "id": "escape-closes",
+            "pass": true
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Command Menu",
+              "inPart": false,
+              "isTrigger": true
+            }
+          },
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "tabbable": 20,
+              "reached": 19
+            }
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Close side panel\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Export View\"",
+                "visible": true
+              },
+              {
+                "name": "div \"See deleted Companies\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Create Company\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Import Companies\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Create View\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Edit Layout\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Compose Email\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Compose Campaign\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Quick Lead\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Collapse sidebar\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Copy link to page\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Change theme to dark\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Change theme to light\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Show logs\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Ask AI@\"",
+                "visible": true
+              },
+              {
+                "name": "div \"New chat\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Open chat\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Search/\"",
+                "visible": true
+              }
+            ]
+          }
+        ]
+      },
+      "visual": {
+        "score": 94,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.981,
+            "colour": 0.998,
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.98,
+            "colour": 0.998,
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 82,
+            "structure": 0.879,
+            "colour": 0.995,
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.981,
+            "colour": 0.998,
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.98,
+            "colour": 0.998,
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.982,
+            "colour": 0.998,
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.98,
+            "colour": 0.998,
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.983,
+            "colour": 0.998,
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.98,
+            "colour": 0.998,
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.943,
+            "colour": 0.995,
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 88,
+            "structure": 0.925,
+            "colour": 0.994,
+            "render": "kit-open-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "phone",
+            "score": 80,
+            "structure": 0.869,
+            "colour": 0.994,
+            "render": "kit-open-phone.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.999,
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.999,
+            "render": "kit-filled-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "phone",
+            "score": 95,
+            "structure": 0.966,
+            "colour": 0.998,
+            "render": "kit-filled-phone.webp"
+          }
+        ]
+      }
+    },
+    {
+      "against": "original",
+      "url": "http://localhost:3020/objects/companies",
+      "checkedAt": "2026-12-06T21:12:08.395Z",
+      "behaviour": {
+        "passed": 7,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search",
+              "inPart": true,
+              "isTrigger": false
+            }
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Export View",
+              "to": "See deleted Companies"
+            }
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Export View"
+            }
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+            "observed": {
+              "activeDescendant": null,
+              "highlightedId": null,
+              "highlightedRole": null,
+              "highlightedAriaSelected": null,
+              "focusOnHighlighted": false
+            }
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "See deleted Companies",
+              "runs": [],
+              "urlBefore": "http://localhost:3020/objects/companies",
+              "urlAfter": "http://localhost:3020/objects/companies",
+              "pageChanged": true
+            }
+          },
+          {
+            "id": "escape-closes",
+            "pass": true
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body",
+            "observed": {
+              "tag": "body",
+              "name": "",
+              "inPart": false,
+              "isTrigger": false
+            }
+          },
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "tabbable": 20,
+              "reached": 19
+            }
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Close side panel\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Export View\"",
+                "visible": true
+              },
+              {
+                "name": "button \"See deleted Companies\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Create Company\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Import Companies\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Create View\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Edit Layout\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Compose Email\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Compose Campaign\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Quick Lead\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Collapse sidebar\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy link to page\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Change theme to dark\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Change theme to light\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Show logs\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Ask AI@\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New chat\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Open chat\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Search/\"",
+                "visible": true
+              }
+            ]
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.997
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.996
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "open",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1
+          },
+          {
+            "state": "filled",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999
+          }
+        ]
+      }
+    }
+  ]
+}

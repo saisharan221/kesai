@@ -12,6 +12,7 @@ import {
   checkDesign,
   renderCheckResult,
 } from "../../../apps/mcp/src/design/checks.ts";
+import { SPACING_SCALE_PX, TYPE_SCALE_PX } from "../../../packages/ui/src/tokens.ts";
 import { capture, type Theme, type ViewportName } from "./render.ts";
 
 const { values, positionals } = parseArgs({
@@ -31,8 +32,22 @@ const { values, positionals } = parseArgs({
     shots: { type: "string" },
     "theme-key": { type: "string" },
     "full-page": { type: "boolean", default: false },
+    /** Audit an existing page: the design-process inputs don't withhold a pass. */
+    page: { type: "boolean", default: false },
+    /** Read the declared type and spacing scales from @cc/ui's tokens (Kesai's own pages). */
+    "ui-tokens": { type: "boolean", default: false },
   },
 });
+
+function specsFrom(file: string | undefined, uiTokens: boolean | undefined): CheckInput["specs"] {
+  const specs = file ? JSON.parse(readFileSync(file, "utf8")) : undefined;
+  if (!uiTokens) return specs;
+  return {
+    ...specs,
+    typeSizes: specs?.typeSizes ?? [...TYPE_SCALE_PX],
+    spacing: specs?.spacing ?? [...SPACING_SCALE_PX],
+  };
+}
 
 const target = positionals[0];
 if (!target) {
@@ -52,7 +67,8 @@ const input: CheckInput = {
   console: [...new Set(caps.flatMap((c) => c.console))].slice(0, 10),
   pattern: values.pattern as CheckInput["pattern"],
   mode: values.mode as CheckInput["mode"],
-  specs: values.specs ? JSON.parse(readFileSync(values.specs, "utf8")) : undefined,
+  specs: specsFrom(values.specs, values["ui-tokens"]),
+  review: values.page ? "page" : undefined,
   exceptions: values.exception,
   primaryAction: values.primary,
   states: values.state,

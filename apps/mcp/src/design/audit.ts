@@ -7,15 +7,18 @@
 // template literals, no `${`. Bump AUDIT_VERSION whenever the output shape changes; checks.ts
 // reads the same shape (AuditReport).
 
-export const AUDIT_VERSION = "kesai-audit/7";
+export const AUDIT_VERSION = "kesai-audit/11";
 
 const SOURCE = String.raw`(() => {
-  const VERSION = "kesai-audit/7";
+  const VERSION = "kesai-audit/11";
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
+  const scopeSel = typeof globalThis.__kesaiAuditRoot === "string" && globalThis.__kesaiAuditRoot.trim() ? globalThis.__kesaiAuditRoot.trim() : null;
+  const scopeEl = (scopeSel && document.querySelector(scopeSel)) || document.body;
+  const MAX_EX = Math.min(20, Math.max(3, Number(globalThis.__kesaiAuditMaxExamples) || 8));
   const pageW = Math.max(root.scrollWidth, W), pageH = Math.max(root.scrollHeight, H);
   const pageArea = pageW * pageH;
-  const all = Array.from(document.body ? document.body.getElementsByTagName("*") : []);
+  const all = Array.from(scopeEl ? scopeEl.getElementsByTagName("*") : []);
   const MAX = 8000;
   const styles = new Map();
   const st = (el) => { let s = styles.get(el); if (!s) { s = getComputedStyle(el); styles.set(el, s); } return s; };
@@ -31,7 +34,7 @@ const SOURCE = String.raw`(() => {
     const cls = typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/)[0].slice(0, 24) : "";
     return el.tagName.toLowerCase() + (el.id ? "#" + el.id : cls) + (t ? " " + JSON.stringify(t) : "");
   };
-  const ex = (arr, el) => { if (arr.length < 3) arr.push(typeof el === "string" ? el : desc(el)); };
+  const ex = (arr, el) => { if (arr.length < MAX_EX) arr.push(typeof el === "string" ? el : desc(el)); };
 
   // Colour: normalise any CSS colour syntax (oklch, color-mix, hsl...) through a 1px canvas.
   const cv = document.createElement("canvas"); cv.width = cv.height = 1;
@@ -83,10 +86,18 @@ const SOURCE = String.raw`(() => {
   const QUOTED = "code,pre,samp,kbd,q";
   const visible = [], rects = new Map();
   let revealHidden = 0;
+  // Reproduction surfaces (a demo or proof that clones an original to be scored against it) copy
+  // the original's density and type on purpose: they're left out of every check, and reported.
+  const REPRO = "[data-kesai-reproduction]";
+  const reproRoots = Array.from(document.querySelectorAll(REPRO)).filter((el) => !el.parentElement?.closest(REPRO) && el.getBoundingClientRect().width >= 1);
+  let reproChars = 0;
+  const mine = (sel) => Array.from((scopeEl || document).querySelectorAll(sel)).filter((el) => !reproRoots.length || !el.closest(REPRO));
   for (const el of all.slice(0, MAX)) {
     if (skipTag.test(el.tagName) || el instanceof SVGElement) continue;
+    if (el.closest("[data-kesai-ignore]")) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
+    if (reproRoots.length && el.closest(REPRO)) { for (const n of el.childNodes) if (n.nodeType === 3) reproChars += n.nodeValue.trim().length; continue; }
     // Visually hidden (sr-only: a skip link, a table caption): read by assistive tech, not seen.
     if (r.width <= 1 && r.height <= 1) continue;
     // Inside a closed <details> (but not its summary): laid out by Chrome, never shown.
@@ -98,6 +109,18 @@ const SOURCE = String.raw`(() => {
   }
   const absTop = (el) => rects.get(el).top + scrollY;
   const inFold = (el) => { const r = rects.get(el); return r && r.top + scrollY < H && r.bottom + scrollY > 0; };
+  // An element's own content width: an absolutely/fixed positioned ::before/::after (a tooltip)
+  // is out of flow, so it can't overflow the element; page-level widening is measured separately.
+  const PSEUDO_OFF = "data-kesai-measure";
+  const pseudoOff = document.createElement("style");
+  pseudoOff.textContent = "[" + PSEUDO_OFF + "]::before,[" + PSEUDO_OFF + "]::after{display:none!important}";
+  const floatsPseudo = (el) => ["::before", "::after"].some((p) => { const ps = getComputedStyle(el, p); return ps.content !== "none" && ps.display !== "none" && /absolute|fixed/.test(ps.position); });
+  const ownScrollW = (el) => {
+    if (!floatsPseudo(el)) return el.scrollWidth;
+    if (!pseudoOff.isConnected) (document.head || root).appendChild(pseudoOff);
+    el.setAttribute(PSEUDO_OFF, ""); const w = el.scrollWidth; el.removeAttribute(PSEUDO_OFF);
+    return w;
+  };
   const directText = (el) => { let t = ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.nodeValue; return t.replace(/\s+/g, " ").trim(); };
   const isHeading = (el) => el && (/^H[1-3]$/.test(el.tagName) || (rects.has(el) && px(st(el).fontSize) >= 24 && px(st(el).fontWeight) >= 500));
   const inTabs = (el) => !!el.closest("[role=tab],[role=tablist],[aria-selected=true],[aria-current],progress,meter,[role=progressbar],[role=slider],nav");
@@ -150,7 +173,7 @@ const SOURCE = String.raw`(() => {
     }
     if (isHeading(el) && /^[A-Z][\w' ]{2,24}\.\s+[A-Z][\w' ]{2,24}\.?$/.test(t)) slogans++;
     if (el.closest("a,button") && /(→|›|»|->)\s*$/.test(t)) arrowLinks++;
-    if ((el.tagName === "P" || el.tagName === "LI") && n >= 120 && rects.get(el).width / (px(s.fontSize) * 0.5) > 90) longLines++;
+    if ((el.tagName === "P" || el.tagName === "LI") && !/flex|grid/.test(s.display) && n >= 120 && rects.get(el).width / (px(s.fontSize) * 0.5) > 90) longLines++;
     if (fg && !el.closest("[disabled],[aria-disabled=true]")) {
       const bg = effBg(el);
       if (bg) {
@@ -351,7 +374,7 @@ const SOURCE = String.raw`(() => {
   // Numeric table cells -------------------------------------------------------------------------
   let numeric = 0, tabular = 0, mixedCols = 0;
   const numRe = /^[-+−]?[$€£¥]?\s?\d[\d,.\s]*\s?(?:%|[kKmMbB]|ms|s|x)?$/;
-  for (const t of document.querySelectorAll("table,[role=table],[role=grid]")) {
+  for (const t of mine("table,[role=table],[role=grid]")) {
     const cols = new Map();
     const rows = t.matches("table") ? t.querySelectorAll("tr") : t.querySelectorAll("[role=row]");
     for (const row of rows) {
@@ -376,15 +399,18 @@ const SOURCE = String.raw`(() => {
     const r = rects.get(el), s = st(el);
     const inline = el.tagName === "A" && s.display === "inline" && clip(el.parentElement && el.parentElement.innerText, 400).length > clip(el.innerText, 400).length + 10;
     if (inline || ((el.type === "checkbox" || el.type === "radio") && el.closest("label"))) continue;
-    if (r.width < 24 || r.height < 24) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); }
-    else if (r.width < 44 || r.height < 44) under44++;
+    // WCAG 2.2 target size (minimum): an undersized target passes when its 24px circle clears every other target.
+    const cxy = (q) => [q.left + q.width / 2, q.top + q.height / 2];
+    if (r.width < 24 || r.height < 24) { const [x, y] = cxy(r); if (interactive.some((o) => o !== el && !o.contains(el) && !el.contains(o) && Math.hypot(cxy(rects.get(o))[0] - x, cxy(rects.get(o))[1] - y) < 24)) { under24++; ex(targetEx, Math.round(r.width) + "×" + Math.round(r.height) + " " + desc(el)); } }
+    // The 44px touch size is for controls; links and chips in running content follow the 24px rule.
+    else if ((r.width < 44 || r.height < 44) && el.matches("button,input,select,textarea,summary,[role=button],[role=checkbox],[role=switch],[role=tab],[role=menuitem]")) under44++;
   }
 
   // Copy ----------------------------------------------------------------------------------------
   // The page's own voice: quoted or literal text (q, code, samp, kbd, pre) is left out, so a page
   // that quotes examples of generated copy isn't scored as writing it.
-  let text = (document.body ? document.body.innerText : "").slice(0, 200000);
-  for (const q of document.querySelectorAll(QUOTED)) {
+  let text = (scopeEl ? scopeEl.innerText : "").slice(0, 200000);
+  for (const q of mine(QUOTED)) {
     if (q.parentElement && q.parentElement.closest(QUOTED)) continue;
     const qt = q.innerText;
     if (qt) text = text.replace(qt, " ");
@@ -393,30 +419,39 @@ const SOURCE = String.raw`(() => {
   const HYPEW = ["unlock", "supercharge", "seamless", "effortless", "elevate", "revolutioniz", "game-changer", "game changer", "all-in-one", "next-level", "streamline", "empower", "cutting-edge", "harness the power", "to the next level", "blazing fast", "lightning fast", "transform your", "robust", "delve", "world-class", "reimagin", "in today's", "fast-paced", "not just", "look no further", "say goodbye to"];
   const FAKE = ["lorem ipsum", "john doe", "jane doe", "acme", "your company", "company name", "$xx", "xx%", "welcome back", "trusted by", "loved by", "join thousands", "10,000+", "10k+", "99.9%"];
   const wordCount = Math.max(1, (low.match(/[a-z]+/g) || []).length);
+  // Ignore decorative aria-hidden em-dashes and lone table-cell placeholder dashes ("—").
+  let ignoredDashes = 0;
+  for (const d of (scopeEl || document).querySelectorAll("[aria-hidden=true],td,th,[role=cell],[role=gridcell]")) {
+    const dt = (d.innerText || "").trim();
+    if (dt === "—") ignoredDashes++;
+    else if (d.getAttribute("aria-hidden") === "true" && dt.indexOf("—") >= 0) ignoredDashes += (dt.match(/—/g) || []).length;
+  }
+  const emDashCount = Math.max(0, (text.match(/—/g) || []).length - ignoredDashes);
   const copy = {
     hype: HYPEW.filter((p) => low.indexOf(p) >= 0),
     fake: FAKE.filter((p) => low.indexOf(p) >= 0),
-    emDash: per((text.match(/—/g) || []).length, wordCount),
+    emDash: per(emDashCount, wordCount),
     words: wordCount,
   };
 
   // Icons, imagery, page templates --------------------------------------------------------------
-  const svgs = Array.from(document.querySelectorAll("svg")).filter((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.width <= 40; });
+  const svgs = Array.from(mine("svg")).filter((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.width <= 40; });
   const cls = (g) => (g.getAttribute("class") || "") + " " + (g.getAttribute("data-icon") || "");
   const sparkles = svgs.filter((g) => /sparkle|wand|magic/i.test(cls(g))).length + (text.match(/✨|🪄/g) || []).length;
-  const bigImages = Array.from(document.querySelectorAll("img,picture,video")).filter((m) => { const r = m.getBoundingClientRect(); return r.width * r.height >= 0.15 * W * H; }).length;
+  const bigImages = Array.from(mine("img,picture,video")).filter((m) => { const r = m.getBoundingClientRect(); return r.width * r.height >= 0.15 * W * H; }).length;
   const bodyBg = effBg(document.body) || { r: 255, g: 255, b: 255, a: 1 };
   const bx = hsl(bodyBg);
   const warmNeutral = bx.h >= 20 && bx.h <= 60 && bx.s >= 0.12 && bx.l >= 0.84 && bx.l <= 0.97;
-  const heads = Array.from(document.querySelectorAll("h1,h2,h3")).map((h) => h.innerText.toLowerCase());
+  const heads = Array.from(mine("h1,h2,h3")).map((h) => h.innerText.toLowerCase());
   const has = (re) => re.test(low);
   const logoStrip = visible.some((p) => { const k = Array.from(p.children).filter((c) => rects.has(c) || c.tagName === "IMG" || c.tagName === "svg"); return k.length >= 5 && k.every((c) => c.tagName === "IMG" || c.tagName === "svg" || c.querySelector("img,svg")) && k.every((c) => !clip(c.innerText, 2)); });
   const firstFold = visible.filter(inFold);
   const pillEl = firstFold.find((el) => { const r = rects.get(el), s = st(el); return r.height <= 34 && px(s.borderTopLeftRadius) >= r.height / 2 - 1 && (rgba(s.backgroundColor) || px(s.borderTopWidth) >= 1) && clip(el.innerText, 80).length > 6 && !el.matches("button,a,[role=button],input"); }), heroPill = !!pillEl;
   const landing = [
     heroPill, btns.filter(inFold).length >= 2, logoStrip, grids.some((g) => g.kind === "feature"),
-    has(/most popular|per month|\/mo\b/), !!document.querySelector("details,summary") || heads.some((h) => /faq|frequently asked/.test(h)),
-    has(/testimonial|what (our )?(customers|users) say|“/), gradText > 0 || gradPurple,
+    has(/most popular|best value/) || (has(/per month|\/mo\b/) && grids.some((g) => g.n >= 3)),
+    heads.some((h) => /\bfaq\b|frequently asked/.test(h)),
+    has(/testimonial|what (our )?(customers|users) say|trusted by \d/), gradText > 0 || gradPurple,
   ].filter(Boolean).length;
   const dashboard = [
     has(/welcome back/), grids.some((g) => g.kind === "kpi" && g.n === 4), iconTiles >= 3 && grids.some((g) => g.kind === "kpi"),
@@ -425,10 +460,21 @@ const SOURCE = String.raw`(() => {
 
   // First viewport: does the main job show up before decoration? ---------------------------------
   const foldBtns = btns.filter(inFold);
+  // Anchor-to-action: a first-viewport "#section" link and the buttons in the section it jumps to.
+  const anchors = visible.filter((a) => a.matches("a[href^='#']") && inFold(a) && a.getAttribute("href").length > 1).slice(0, 6).map((a) => { const tg = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); return [clip(a.innerText, 40), tg ? Array.from(tg.querySelectorAll("button,a,[role=button]")).slice(0, 6).map((b) => clip(b.innerText || b.getAttribute("aria-label"), 40)).join(" | ") : ""]; });
   const filled = foldBtns.filter((b) => { const c = rgba(st(b).backgroundColor); return c && c.a > 0.5 && !!(family(c) || lum(c) < 0.06 || lum(c) > 0.9); });
   let summaryH = 0, gradFold = 0;
   for (const g of grids) if (g.fold && g.kind !== "card") { const r = rects.get(g.el); summaryH = Math.max(summaryH, Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)); }
-  for (const el of firstFold) { if (st(el).backgroundImage.indexOf("gradient(") >= 0) { const r = rects.get(el); gradFold = Math.max(gradFold, (Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)) * Math.min(r.width, W)); } }
+  const foldMedia = Array.from((scopeEl || document).querySelectorAll("video,img,picture")).map((m) => m.getBoundingClientRect()).filter((r) => r.width >= W * 0.35 && r.height >= H * 0.25 && r.top + scrollY < H && r.bottom + scrollY > 0);
+  for (const el of firstFold) {
+    if (st(el).backgroundImage.indexOf("gradient(") >= 0) {
+      const r = rects.get(el);
+      // Discount contrast scrims that sit directly over fold video/hero media.
+      const isMediaScrim = foldMedia.some((m) => Math.min(r.right, m.right) - Math.max(r.left, m.left) > r.width * 0.5 && Math.min(r.bottom, m.bottom) - Math.max(r.top, m.top) > r.height * 0.5);
+      if (isMediaScrim) continue;
+      gradFold = Math.max(gradFold, (Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)) * Math.min(r.width, W));
+    }
+  }
   const work = interactive.filter((el) => !el.closest("nav,header,footer,aside,[role=navigation],[role=banner],[role=complementary]"));
   const firstControlY = Math.round(Math.min(pageH, ...work.map(absTop)));
 
@@ -468,7 +514,7 @@ const SOURCE = String.raw`(() => {
   const ex2 = (arr, s) => { if (arr.length < 3) arr.push(s.slice(0, 220)); };
   const LAYER = "dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true],[role=menu],[role=menubar] [aria-expanded=true]+*,[role=listbox],[role=tooltip],[popover],[data-state=open],[data-open],[data-headlessui-state~=open],[class*=dropdown],[class*=popover],[class*=tooltip],[class*=toast],[class*=menu-panel]";
   const layerSet = new Set();
-  for (const t of document.querySelectorAll("[aria-expanded=true]")) {
+  for (const t of mine("[aria-expanded=true]")) {
     for (const id of ((t.getAttribute("aria-controls") || "") + " " + (t.getAttribute("aria-owns") || "")).split(/\s+/)) { const n = id && document.getElementById(id); if (n) layerSet.add(n); }
     const sib = t.nextElementSibling; if (sib && /absolute|fixed/.test(st(sib).position)) layerSet.add(sib);
   }
@@ -518,8 +564,10 @@ const SOURCE = String.raw`(() => {
   let sampled = 0;
   const shown = (el) => !el.checkVisibility || el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   const textEls = visible.filter((el) => directText(el).length >= 2 && shown(el) && visRect(el) && !pinned(el) && !layered(el)).slice(0, 1500);
-  const maxY = Math.max(0, Math.min(pageH - H, H * 8));
+  const trueEndY = Math.max(0, pageH - H);
+  const maxY = Math.max(0, Math.min(trueEndY, H * 8));
   const steps = []; for (let y = 0; y < maxY; y += Math.round(H / 2)) steps.push(y); steps.push(maxY);
+  if (trueEndY > maxY) steps.push(trueEndY);
   const stepOf = (el) => { const y = absTop(el); let best = 0, d = Infinity; steps.forEach((s, i) => { const k = y - s; if (k >= 0 && k < H) { const dd = Math.abs(k - H * 0.4); if (dd < d) { d = dd; best = i; } } }); return d === Infinity ? -1 : best; };
   const byStep = steps.map(() => []);
   for (const el of textEls) { const i = stepOf(el); if (i >= 0) byStep[i].push(el); }
@@ -562,7 +610,8 @@ const SOURCE = String.raw`(() => {
               // A bar anchored to a viewport edge only hides what can never scroll out from under it
               // (first or last screen); a bar floating mid-screen covers whatever passes under it.
               const anchored = pr.top <= 8 || pr.bottom >= H - 8 || pr.height >= H * 0.6;
-              if (anchored && !((i === 0 && mid < H / 2) || (i === steps.length - 1 && mid >= H / 2))) continue;
+              const atTrueBottom = y >= trueEndY - 2;
+              if (anchored && !((i === 0 && mid < H / 2) || (atTrueBottom && mid >= H / 2))) continue;
               if (!anchored) floatingBars.add(pin);
             }
             let host = el; while (host && !paints(host)) host = host.parentElement;
@@ -707,8 +756,13 @@ const SOURCE = String.raw`(() => {
     const par = el.parentElement;
     const sibs = par ? Array.from(par.children).filter((k) => k !== el) : [];
     const overlay = sibs.some((k) => /absolute|sticky/.test(st(k).position) && (/gradient/.test(st(k).backgroundImage) || st(k).boxShadow !== "none"));
-    const hint = [...sibs, ...(par && par.parentElement ? Array.from(par.parentElement.children).filter((k) => k !== par) : [])].some((k) => { const t = clip(k.innerText || k.getAttribute("aria-label"), 90); return t && t.length <= 80 && HINT.test(t); }) || !!el.querySelector("[aria-label*=scroll i]") || HINT.test(el.getAttribute("aria-label") || "");
-    if (bar || fade(el) || fade(par) || overlay || hint) { scrollCued++; continue; }
+    const stickyCol = Array.from(el.querySelectorAll("th,td,[role=rowheader],[role=cell]")).some((c) => st(c).position === "sticky");
+    const nearby = [...sibs];
+    for (let anc = par, depth = 0; anc && anc.parentElement && depth < 3; anc = anc.parentElement, depth++) {
+      for (const k of Array.from(anc.parentElement.children)) if (k !== anc) nearby.push(k);
+    }
+    const hint = nearby.some((k) => { const t = clip(k.innerText || k.getAttribute("aria-label"), 90); return t && t.length <= 80 && HINT.test(t); }) || !!el.querySelector("[aria-label*=scroll i]") || HINT.test(el.getAttribute("aria-label") || "");
+    if (bar || fade(el) || fade(par) || overlay || stickyCol || hint) { scrollCued++; continue; }
     scrollNoCue++;
     const r = rects.get(el), edge = r.right - px(s.borderRightWidth);
     const cell = Array.from(el.querySelectorAll("th,td,[role=cell],[role=gridcell],[role=columnheader]")).find((c) => { const q = c.getBoundingClientRect(); return q.left < edge - 4 && q.right > edge + 2 && clip(c.innerText, 2); });
@@ -740,7 +794,7 @@ const SOURCE = String.raw`(() => {
   }
   // Chart labels: SVG text cut by the chart's bounds (fails) or within 2px of its edge (warns).
   let chartCut = 0, chartEdge = 0; const chartEx = [];
-  for (const t of document.querySelectorAll("svg text")) {
+  for (const t of mine("svg text")) {
     if (!clip(t.textContent, 1)) continue;
     const r = t.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) continue;
@@ -752,7 +806,7 @@ const SOURCE = String.raw`(() => {
   }
   // Chart labels that collide: two labels overlapping, or a label sitting on a plotted data line.
   let chartCollide = 0, chartOnLine = 0;
-  for (const svg of document.querySelectorAll("svg")) {
+  for (const svg of mine("svg")) {
     const ts = Array.from(svg.querySelectorAll("text")).filter((t) => clip(t.textContent, 1)).map((t) => [t, t.getBoundingClientRect()]).filter(([, r]) => r.width > 2);
     for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) {
       const a = ts[i][1], b = ts[j][1], w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
@@ -771,7 +825,7 @@ const SOURCE = String.raw`(() => {
   // Chart graphics (bars, axes, labels) drawn past their card: an SVG or canvas wider than the
   // box that holds it. Measured on what shows: SVG shapes clipped to the SVG unless it overflows.
   let chartSpill = 0;
-  for (const g of document.querySelectorAll("svg,canvas")) {
+  for (const g of mine("svg,canvas")) {
     const gr = g.getBoundingClientRect();
     if (gr.width < 40 || gr.height < 24 || g.parentElement.closest("svg")) continue;
     let p = g.parentElement;
@@ -793,9 +847,11 @@ const SOURCE = String.raw`(() => {
   const allBadges = visible.filter(isBadge), badgeCols = new Set(allBadges.map((k) => st(k).backgroundColor));
   const sameMarks = allBadges.length >= 6 && badgeCols.size <= 2 ? allBadges.length : 0;
   let unmarked = 0; const unmarkedEx = [];
-  for (const box of visible.filter((el) => el.matches("table,ul,ol,[role=list],[role=table],[role=grid]"))) {
+  for (const box of visible.filter((el) => el.matches("table,ul,ol,[role=list],[role=table],[role=grid]") && !el.closest("footer,nav,[role=navigation],[role=contentinfo]"))) {
     const rows = Array.from(box.querySelectorAll("tbody > tr, :scope > li, [role=row], [role=listitem]")).filter((r) => rects.has(r) && !r.querySelector("th"));
     if (rows.length < 4) continue;
+    // Skip plain navigation/link lists where every item is just an anchor.
+    if (box.matches("ul,ol,[role=list]") && rows.every((r) => { const a = r.querySelector("a[href]"); return a && clip(r.innerText, 80) === clip(a.innerText, 80); })) continue;
     let h = box, head = "";
     for (let i = 0; i < 4 && h && !head; i++, h = h.parentElement) { const x = h.querySelector("h1,h2,h3,h4,caption,thead"); head = x ? x.innerText : ""; }
     if (!ENT.test((box.getAttribute("aria-label") || "") + " " + head)) continue;
@@ -831,13 +887,20 @@ const SOURCE = String.raw`(() => {
       if (inScroller) continue;
       ex2(overXEx, at(el) + " ends at x=" + Math.round(r.right) + " (viewport " + W + ")");
     }
+    // A shown tooltip (positioned ::before/::after) can widen the page too: name its owner.
+    if (!overXEx.length) for (const el of visible.filter(floatsPseudo).slice(0, 200)) {
+      const before = root.scrollWidth;
+      if (!pseudoOff.isConnected) (document.head || root).appendChild(pseudoOff);
+      el.setAttribute(PSEUDO_OFF, ""); const after = root.scrollWidth; el.removeAttribute(PSEUDO_OFF);
+      if (after < before) ex2(overXEx, at(el) + "::after/::before (tooltip) widens the page by " + (before - after) + "px");
+    }
   }
   const overTextEx = [];
-  for (const el of visible) { const s = st(el); if (directText(el) && s.overflow === "visible" && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) ex2(overTextEx, at(el) + " content " + el.scrollWidth + "px in " + el.clientWidth + "px"); }
+  for (const el of visible) { const s = st(el); if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) ex2(overTextEx, at(el) + " content " + ownScrollW(el) + "px in " + el.clientWidth + "px"); }
   const tail = (u) => (u || "").split(/[?#]/)[0].split("/").slice(-2).join("/").slice(-60);
   const brokenEx = [], distortEx = [], cropEx = [];
   let distorted = 0, cropped = 0;
-  for (const im of Array.from(document.images)) {
+  for (const im of mine("img")) {
     const r = im.getBoundingClientRect();
     if (r.width < 1 || st(im).visibility === "hidden") continue;
     if (im.complete && im.naturalWidth === 0) { ex2(brokenEx, sel(im) + " " + box(r) + " src " + tail(im.currentSrc || im.src)); continue; }
@@ -895,18 +958,84 @@ const SOURCE = String.raw`(() => {
     if (/^(BUTTON|A)$/.test(el.tagName) && rgba(s.backgroundColor) && (px(s.paddingLeft) < 8 || r.height < 26) && clip(el.innerText, 2) && !(el.querySelector("svg,img") && /^\d{1,3}\+?$/.test(clip(el.innerText, 8)))) cramped++; // icon buttons with a count badge aren't cramped text
     if (/cubic-bezier\([^)]*,\s*(1\.[1-9]|[2-9])/.test(s.transitionTimingFunction + s.animationTimingFunction)) bounce++;
     if (s.textTransform !== "uppercase" && px(s.letterSpacing) > 0.1 * px(s.fontSize) && directText(el).length > 12) wideTrack++;
-    if (directText(el) && s.overflow === "visible" && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) overflowText++;
+    if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) overflowText++;
     if (/radial-gradient/.test(s.backgroundImage) && r.width * r.height >= 40000 && (s.backgroundImage.match(colorRe) || []).some((m) => family(rgba(m)))) halos++;
     if (/path\(|polygon\(.{40,}/.test(s.clipPath) || /%.*%.*\/.*%/.test(s.borderRadius)) blobShapes++;
     if (frames.has(el) && (r.left < 2 || r.right > W - 2) && r.width < W - 4) flushCards++;
   }
-  const brokenImages = Array.from(document.images).filter((im) => im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 0).length;
+  const brokenImages = mine("img").filter((im) => im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 0).length;
+
+  // Readability (v8): line length, label columns, repeated text, contradicted empty states, media fill, crammed side panels.
+  let measOver = 0, measMax = 0, nMeas = 0, gapRows = 0, gapWide = 0, gapMax = 0, emptyLies = 0, bands = 0, blurFill = 0, crammed = 0;
+  const measEx = [], gapEx = [], repEx = [], emptyEx = [], mediaEx = [], panelEx = [], reps = new Map(), panelSet = new Set();
+  // Measure in ch, as CSS does: the widest line over the width of "0" in the element's font.
+  const measureCh = (el, s) => { const rg = document.createRange(); rg.selectNodeContents(el); let w = 0; const tops = new Set(); for (const q of rg.getClientRects()) if (q.width > 2) { tops.add(Math.round(q.top)); w = Math.max(w, q.width); } cx.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily; const ch = cx.measureText("0").width; return tops.size >= 2 && ch ? Math.round(w / ch) : 0; };
+  const COMPARE = /\b(vs\.?|versus|before|after|compared|was|now)\b|→|\d+\s*(of|\/)\s*\d+\D+\d+\s*(of|\/)\s*\d+/i;
+  const EMPTY = /^(no\s+(\w+\s+){0,3}(yet|found|results?|matches?|items?|data|parts?)|nothing\s+(here|yet|to show|found)|0\s+(results|items|matches)|none\s+yet)\b/i;
+  for (const el of visible) {
+    const t = directText(el); if (!t) continue;
+    if (t.length >= 120 && nMeas < 300 && !el.closest("pre,code,table,[role=grid]")) { nMeas++; const cpl = measureCh(el, st(el)); measMax = Math.max(measMax, cpl); if (cpl > 75) { measOver++; ex(measEx, cpl + "ch " + desc(el)); } }
+    if (t.length >= 24 && words(t).length >= 4 && !COMPARE.test(t) && !el.closest("nav,header,footer,table,[role=grid],[role=navigation],button,a,option,select,code,pre,[aria-hidden=true]")) { const k = t.toLowerCase(), prev = reps.get(k); if (!prev) reps.set(k, [el]); else if (!prev.some((q) => q.contains(el) || el.contains(q))) prev.push(el); }
+    if (t.length <= 80 && EMPTY.test(t)) {
+      const box = el.closest("section,article,[role=region],[role=tabpanel],dialog,aside") || (el.parentElement && el.parentElement.parentElement);
+      const rows = box ? Array.from(box.querySelectorAll("tbody tr,li,[role=row],[role=listitem],[role=option]")).filter((q) => rects.has(q) && !q.contains(el) && clip(q.innerText, 4)).length : 0;
+      if (rows) { emptyLies++; ex(emptyEx, desc(el) + " beside " + rows + " items"); }
+    }
+    if (/blur\(/.test(st(el).filter) && st(el).backgroundImage !== "none" && rects.get(el).width >= 80) { blurFill++; ex(mediaEx, "blurred backdrop " + desc(el)); }
+  }
+  const repeated = Array.from(reps.entries()).filter((e) => e[1].length >= 2);
+  for (const [k, els] of repeated) ex(repEx, els.length + "x " + JSON.stringify(k.slice(0, 50)));
+  // Label columns: rows of label + value whose columns line up (2+ rows), with a wide gap between.
+  const gapCands = [], gapCols = new Map();
+  for (const row of visible) {
+    const kids = Array.from(row.children).filter((c) => rects.has(c));
+    if (kids.length !== 2 || !(row.tagName === "TR" || /flex|grid/.test(st(row).display))) continue;
+    const a = kids[0], b = kids[1], ra = rects.get(a), rb = rects.get(b), lt = clip(a.innerText, 40);
+    if (!lt || lt.length > 32 || a.querySelector("img,svg,input,button,select") || rb.left <= ra.right - 1 || Math.abs(ra.top - rb.top) > 12 || !clip(b.innerText, 2) || b.querySelector("input,select,textarea,button,[role=switch]")) continue;
+    const rg = document.createRange(); rg.selectNodeContents(a);
+    const key = Math.round(ra.left) + ":" + Math.round(rb.left);
+    gapCands.push({ gap: Math.round(rb.left - rg.getBoundingClientRect().right), w: rects.get(row).width, lt, key }); bump(gapCols, key);
+  }
+  for (const g of gapCands) {
+    if (gapCols.get(g.key) < 2) continue;
+    gapRows++; gapMax = Math.max(gapMax, g.gap);
+    if (g.gap >= 80 && g.gap > 0.12 * g.w) { gapWide++; ex(gapEx, g.gap + "px after " + JSON.stringify(g.lt)); }
+  }
+  for (const m of Array.from(mine("img,video")).slice(0, 300)) {
+    const r = m.getBoundingClientRect(); if (r.width < 80 || r.height < 60) continue;
+    // A specimen (a whole part shown on a mat) is fitted uncropped on purpose.
+    if (m.closest("[data-kesai-specimen]")) continue;
+    const s = st(m), nw = m.naturalWidth || m.videoWidth, nh = m.naturalHeight || m.videoHeight, bl = /blur\(([\d.]+)px/.exec(s.filter);
+    if (nw && nh && /contain|scale-down/.test(s.objectFit) && Math.abs(nw / nh - r.width / r.height) / (r.width / r.height) > 0.06) { bands++; ex(mediaEx, "letterboxed " + desc(m)); }
+    if (bl && px(bl[1]) >= 6) { blurFill++; ex(mediaEx, "blurred " + desc(m)); }
+  }
+  if (W >= 1000) for (const p of visible) {
+    const r = rects.get(p), par = p.parentElement;
+    if (r.width < 200 || r.width > 360 || r.height < 300 || p.closest("nav,[role=navigation]")) continue;
+    if (!(p.matches("aside,[role=complementary]") || (par && rects.has(par) && rects.get(par).width >= 2.2 * r.width && /flex|grid/.test(st(par).display)))) continue;
+    if (Array.from(panelSet).some((q) => q.contains(p))) continue;
+    let facts = 0; for (const el of p.getElementsByTagName("*")) if (rects.has(el) && directText(el) && !el.closest("a,button,nav,[role=navigation],option,label")) facts++;
+    if (facts >= 14) { panelSet.add(p); crammed++; ex(panelEx, facts + " facts in " + Math.round(r.width) + "px " + desc(p)); }
+  }
+
+  // Disclosures whose summary doesn't state the conclusion; command pills that wrap or can't be copied.
+  let discN = 0, discVague = 0, cmdN = 0, cmdWrap = 0, cmdNoCopy = 0; const discEx = [], cmdEx = [];
+  for (const sm of visible.filter((el) => el.tagName === "SUMMARY")) { discN++; const t = clip(sm.innerText, 60); if (/^(details?|more|show (more|all|details)|see more|advanced|expand|info|more info|read more|other)$/i.test(t.replace(/[▸▾›»]/g, "").trim())) { discVague++; ex(discEx, t); } }
+  for (const el of visible.filter((q) => q.matches("code,pre,kbd,samp,[class*=mono]") && /^\s*(\$\s*)?(npx|bunx|npm|pnpm|yarn|bun|curl|git|brew|pip|uv|cargo|go)\s+\S/.test(q.innerText || "")).slice(0, 40)) {
+    if (el.parentElement && el.parentElement.closest("code,pre,kbd,samp,[class*=mono]") && el.parentElement.closest("code,pre,kbd,samp,[class*=mono]") !== el) continue;
+    cmdN++; const rg = document.createRange(); rg.selectNodeContents(el); const tops = new Set(Array.from(rg.getClientRects()).filter((q) => q.width > 2).map((q) => Math.round(q.top)));
+    if (tops.size >= 2 && !/\n/.test((el.innerText || "").trim())) { cmdWrap++; ex(cmdEx, "wraps: " + desc(el)); }
+    let box = el; for (let i = 0; i < 2 && box.parentElement && box.parentElement.getBoundingClientRect().height <= rects.get(el).height + 80; i++) box = box.parentElement;
+    if (!Array.from(box.querySelectorAll("button,[role=button]")).some((b) => /copy/i.test((b.innerText || "") + (b.getAttribute("aria-label") || "") + (b.getAttribute("title") || "")))) { cmdNoCopy++; ex(cmdEx, "no copy: " + desc(el)); }
+  }
 
   const h1 = document.querySelector("h1");
   const h1Share = h1 && rects.has(h1) ? per(rects.get(h1).height, H) : 0;
   const pillText = pillEl ? clip(pillEl.innerText, 40) : null;
+  pseudoOff.remove();
+  const cleanUrl = ((location.origin && location.origin !== "null" ? location.origin : "") + (location.pathname || "")).slice(0, 160);
   return JSON.stringify({
-    v: VERSION, url: location.href.slice(0, 160), title: document.title.slice(0, 80),
+    v: VERSION, url: cleanUrl, title: document.title.slice(0, 80),
     vp: { w: W, h: H }, page: { h: pageH }, theme: lum(bodyBg) < 0.18 ? "dark" : "light",
     elements: all.length, truncated: all.length > MAX, textChars,
     type: { sizes: top(sizes, 16), weights: top(weights, 6), families: top(fams, 5), bodyPx: (top(sizes, 1)[0] || [null])[0], h1Px: h1 && rects.has(h1) ? r1(px(st(h1).fontSize)) : null,
@@ -917,7 +1046,7 @@ const SOURCE = String.raw`(() => {
     effects: { borderShadow, hardShadows, loops, shadows, distinctShadows: shadowSet.size, glows, glass, textGlow, blobs, patternBg, infinite, entrance, revealHidden, slowTransitions: slowT },
     shape: { surfaces, pills, radius: radiusTop, topRadiusShare: surfaces ? per(radiusTop.length ? radiusTop[0][1] : 0, surfaces - pills) : 0,
       roles: { controls: top(roleR.control, 5), containers: top(roleR.container, 5), ctl: roleN.control, box: roleN.container }, offCorner, cornerEx },
-    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp) },
+    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp), off: Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).sort((a, b) => b[1] - a[1]).slice(0, 5), total: sumSp },
     frames: { n: frames.size, nested, nestedData, examples: nestedEx, cardedShare: per(cardedArea, Math.max(mr.width * Math.max(mr.height, H), 1)), fieldCards },
     marks: { sepDots, statusDots, bareDots, dotExamples: dotEx, stripes, stripeExamples: stripeEx, hairlines, iconTiles, tileExamples: tileEx, bulletIcons, steppers, bareDeltas, deltaExamples: deltaEx, emoji, emojiExamples: emojiEx, sparkles },
     badges: { n: badges, hues: badgeFams.size, inRows: rowBadges, hype: hypePills, examples: badgeEx },
@@ -927,7 +1056,7 @@ const SOURCE = String.raw`(() => {
     contrast: { checked, fails, greyOnTint, worst: worst.slice(0, 4) },
     targets: { n: interactive.length, under24, under44, examples: targetEx },
     focus: { tested, none: noRing, fv, examples: focusEx },
-    fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
+    fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), anchors, filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
     style: { warmNeutralBg: warmNeutral, bigImages, lucide: svgs.filter((g) => /lucide/.test(cls(g))).length, svgIcons: svgs.length, landingTemplate: landing, dashboardTemplate: dashboard },
     layout: { overflowX: root.scrollWidth > W + 1, overflowXBy: Math.max(0, root.scrollWidth - W), overflowXExamples: overXEx, overflowText, overflowTextExamples: overTextEx, flushCards, brokenImages, brokenImageExamples: brokenEx, distorted, distortedExamples: distortEx, cropped, croppedExamples: cropEx, crushed, crushedExamples: crushedEx },
     overlap: { sampled, text: occl.size, textExamples: occlEx, floatingBars: floatingBars.size, boxes: collisions, boxExamples: collEx, seams, seamExamples: seamEx },
@@ -938,6 +1067,10 @@ const SOURCE = String.raw`(() => {
     resources: { failed: failedRes.length, examples: resEx },
     headings: { skipped, rhythm, stragglers },
     polish: { justified, cramped, bounce, wideTrack, halos, blobShapes },
+    read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: gapEx }, repeats: { n: repeated.length, examples: repEx },
+      emptyClaims: { n: emptyLies, examples: emptyEx }, media: { bands, blur: blurFill, examples: mediaEx }, panels: { crammed, examples: panelEx },
+      disclosure: { n: discN, vague: discVague, examples: discEx }, commands: { n: cmdN, wraps: cmdWrap, noCopy: cmdNoCopy, examples: cmdEx } },
+    scope: { reproduction: { regions: reproRoots.length, names: reproRoots.slice(0, 4).map((el) => clip(el.getAttribute("data-kesai-reproduction") || el.getAttribute("aria-label") || el.id || el.tagName.toLowerCase(), 40)), share: per(reproChars, reproChars + textChars) } },
   });
 })()`;
 

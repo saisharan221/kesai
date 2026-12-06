@@ -255,7 +255,7 @@ function CompareType() {
           ]}
           current={label}
         />
-        <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-7xl lg:text-4xl lg:tracking-[-0.035em]">
+        <h1 className="text-4xl leading-none font-medium tracking-[-0.035em] sm:text-5xl lg:text-4xl">
           {label}
         </h1>
         {libCount > 0 && (
@@ -299,7 +299,7 @@ function CompareType() {
               </h2>
               <p className="max-w-2xl text-fg-muted">
                 {dbConfigured
-                  ? `Nothing has been published for this type. If you maintain a library with a ${label.toLowerCase()}, submit it and it will show up here once previews are built.`
+                  ? "If you maintain a library that has one, submit it: it appears here after its first build."
                   : "This deployment has no database configured, so there's nothing to compare yet."}
               </p>
               <div className="flex flex-wrap gap-3">

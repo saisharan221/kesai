@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  Test fixture: a modal help dialog with the Kesai hooks; no search field.
+  ?broken=<flags> turns behaviours off, comma separated:
+    trap   Tab escapes the dialog          first  focus opens on the second control
+    name   aria-labelledby points nowhere  open   the dialog is open on load
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture dialog</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; }
+  [data-kesai-part] { position: fixed; inset: 10% 20%; background: #fff; border: 1px solid #ccc; padding: 16px; display: flex; flex-direction: column; }
+  [data-kesai-part][hidden] { display: none; }
+  .list { overflow: auto; flex: 1; }
+  .list p { margin: 0; padding: 8px 0; border-bottom: 1px solid #eee; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #6965db; }
+</style></head>
+<body>
+<button type="button" data-kesai-trigger data-kesai-open-key="Shift+?">Help</button>
+<a href="#after">A link after</a>
+<div data-kesai-part="help-dialog" role="dialog" aria-modal="true" aria-labelledby="title" hidden>
+  <h2 id="title">Help</h2>
+  <div><a href="#docs">Documentation</a> <a href="#blog">Blog</a> <button type="button" id="close" aria-label="Close">×</button></div>
+  <div class="list"></div>
+</div>
+<script>
+  const flags = new Set((new URLSearchParams(location.search).get("broken") ?? "").split(",").filter(Boolean));
+  const part = document.querySelector("[data-kesai-part]");
+  const trigger = document.querySelector("[data-kesai-trigger]");
+  const list = part.querySelector(".list");
+  for (let i = 1; i <= 60; i++) list.insertAdjacentHTML("beforeend", `<p>Shortcut ${i} <kbd>Ctrl</kbd>+<kbd>${i}</kbd></p>`);
+  if (flags.has("name")) part.setAttribute("aria-labelledby", "missing-title");
+  let before = null;
+  const focusables = () => [...part.querySelectorAll("a, button")];
+  const open = () => { before = document.activeElement; part.hidden = false; focusables()[flags.has("first") ? 1 : 0].focus(); };
+  const close = () => { part.hidden = true; before?.focus(); };
+  trigger.onclick = () => (part.hidden ? open() : close());
+  part.querySelector("#close").onclick = close;
+  document.addEventListener("keydown", (e) => {
+    if (part.hidden) { if (e.key === "?") { e.preventDefault(); open(); } return; }
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "PageDown") { e.preventDefault(); list.scrollTop += list.clientHeight * 0.9; }
+    if (e.key === "Tab" && !flags.has("trap")) {
+      const f = focusables(); const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  if (flags.has("open")) { part.hidden = false; }
+</script>
+</body></html>

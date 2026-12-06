@@ -49,7 +49,7 @@ export function SourceLink({
       )}
       title={`${source.path}:${source.line}`}
     >
-      <span className="inline-flex min-w-0 items-center gap-1.5 text-sm font-medium text-fg">
+      <span className="inline-flex min-w-0 items-center gap-2 text-caption font-medium text-fg">
         <Icon name="code" size={14} className="shrink-0 text-fg-subtle" />
         <span className="min-w-0 [overflow-wrap:anywhere] underline decoration-transparent underline-offset-4 transition-colors group-hover/src:decoration-line-strong">
           {source.component}
@@ -72,7 +72,7 @@ export function PassMark({ pass, children }: { pass: boolean; children: React.Re
       <Icon
         name={pass ? "check" : "x"}
         size={14}
-        className={cn("mt-[3px] shrink-0", pass ? "text-ok" : "text-warn")}
+        className={cn("mt-1 shrink-0", pass ? "text-ok" : "text-warn")}
       />
       <span className="sr-only">{pass ? "Passes:" : "Fails:"}</span>
       <span className={cn("min-w-0", pass ? "text-fg-muted" : "text-fg")}>{children}</span>

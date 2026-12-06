@@ -15,15 +15,14 @@ const COLS =
   "sm:grid-cols-[8rem_minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]";
 
 /** A cell's label: visible on phones (stacked rows), read by screen readers everywhere. */
-function CellLabel({ children }: { children: string }) {
+export function CellLabel({ children }: { children: string }) {
   return <span className="mb-1 block text-meta text-fg-muted lg:sr-only">{children}</span>;
 }
 
 export function SeenIn({ parts, typeLabel }: { parts: readonly SeenInPart[]; typeLabel: string }) {
-  if (!parts.length) return null;
-  const lower = typeLabel.toLowerCase();
-  // Teardowns (traced to source) first: they answer more.
-  const rows = [...parts].sort((a, b) => Number(Boolean(b.teardown)) - Number(Boolean(a.teardown)));
+  // Teardowns only: earlier public-page captures are behind a link on the pattern page.
+  const rows = parts.filter((p) => !p.legacy);
+  if (!rows.length) return null;
   return (
     <section aria-labelledby="seen-in" className="frame mt-24">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -31,11 +30,12 @@ export function SeenIn({ parts, typeLabel }: { parts: readonly SeenInPart[]; typ
           How real products build it
         </h2>
         <Link
-          to="/sites"
-          search={{ type: rows[0]?.type }}
-          className="inline-flex min-h-6 items-center gap-1.5 text-meta font-medium text-fg-muted hover:text-fg"
+          to="/sites/patterns/$type"
+          params={{ type: rows[0]?.type ?? "" }}
+          className="tip-end inline-flex min-h-6 items-center gap-2 text-ui text-fg-muted hover:text-fg"
+          data-tip={`Every product's ${typeLabel.toLowerCase()}, side by side`}
         >
-          Every real {lower}
+          See it in real products
           <Icon name="arrowRight" size={13} />
         </Link>
       </div>

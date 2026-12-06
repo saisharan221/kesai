@@ -148,6 +148,52 @@ describe("verification", () => {
     );
   });
 
+  it("takes unreached states with a reason, missing originals, a size score and check kinds", () => {
+    const visual = (extra: Record<string, unknown>, state: Record<string, unknown> = {}) => ({
+      ...kit,
+      visual: {
+        score: 0.5,
+        perState: [{ state: "open", variant: "light", score: 0, ...state }],
+        ...extra,
+      },
+    });
+    const note = "Hover needs a pointer the runner lacks";
+    expect(ok(partVerificationSchema, visual({}, { reached: false, note }))).toBe(true);
+    expect(ok(partVerificationSchema, visual({}, { reached: false }))).toBe(false);
+    expect(ok(partVerificationSchema, visual({}, { reached: false, note, score: 0.4 }))).toBe(
+      false,
+    );
+    expect(ok(partVerificationSchema, visual({}, { reached: true, note }))).toBe(false);
+    const missing = [{ state: "hover", variant: "dark", why: "No dark hover capture" }];
+    expect(ok(partVerificationSchema, visual({ missing }))).toBe(true);
+    expect(
+      ok(partVerificationSchema, visual({ missing: [{ state: "hover", variant: "dark" }] })),
+    ).toBe(false);
+    const per = {
+      state: "open",
+      variant: "light",
+      kit: { w: 1296, h: 1107 },
+      original: { w: 1400, h: 1196 },
+    };
+    expect(ok(partVerificationSchema, visual({ size: { score: 0.93, perState: [per] } }))).toBe(
+      true,
+    );
+    expect(ok(partVerificationSchema, visual({ size: { score: 1.2, perState: [] } }))).toBe(false);
+    expect(
+      ok(
+        partVerificationSchema,
+        visual({ size: { score: 1, perState: [{ ...per, kit: { w: 0, h: 1 } }] } }),
+      ),
+    ).toBe(false);
+    const checks = (kind: string) => ({
+      ...kit,
+      behaviour: { passed: 1, total: 1, checks: [{ id: "escape-closes", pass: true, kind }] },
+    });
+    expect(ok(partVerificationSchema, checks("axe"))).toBe(true);
+    expect(ok(partVerificationSchema, checks("keyboard"))).toBe(true);
+    expect(ok(partVerificationSchema, checks("mouse"))).toBe(false);
+  });
+
   it("reads the results file and drops its raw runs", () => {
     const parsed = verificationFileSchema.parse({ ...kit, original, runs: [{ any: "thing" }] });
     expect("runs" in parsed).toBe(false);
@@ -287,5 +333,53 @@ describe("toolbar and color-picker types", () => {
     expect(classifyType({ name: "toggle-group" })).toBe("toolbar");
     expect(classifyType({ name: "color-picker" })).toBe("color-picker");
     expect(classifyType({ name: "colour-picker-with-swatches" })).toBe("color-picker");
+  });
+});
+
+describe("review fixes", () => {
+  it("refuses product files in a clean-room rebuild", () => {
+    expect(
+      ok(partKitSchema, { ...rebuild, sourceFiles: ["packages/twenty-front/src/x.tsx"] }),
+    ).toBe(false);
+  });
+
+  it("marks an original transcribed from the capture as recorded", async () => {
+    const { verificationFileSchema: file } = await import("./sites.ts");
+    const checks = [{ id: "escape-closes", pass: true }];
+    const run = {
+      behaviour: { passed: 1, total: 1, checks },
+      checkedAt: "2026-12-06T10:00:00.000Z",
+    };
+    const parsed = file.parse({
+      ...run,
+      against: "kit",
+      visual: { score: 0.9, perState: [] },
+      original: { ...run, against: "original" },
+      runs: [{ against: "original", url: "recorded in tools/sites/content/excalidraw/site.json" }],
+    });
+    expect(parsed.original?.origin).toBe("recorded");
+    const live = file.parse({
+      ...run,
+      against: "kit",
+      visual: { score: 0.9, perState: [] },
+      original: { ...run, against: "original" },
+      runs: [{ against: "original", url: "http://localhost:3020/objects/companies" }],
+    });
+    expect(live.original?.origin).toBeUndefined();
+  });
+
+  it("hashes a kit the same way whatever the file order, and changes with any byte", async () => {
+    const { kitHash, KIT_HASH_RE } = await import("./kit-hash.ts");
+    const a = {
+      path: "components/a.tsx",
+      bytes: new TextEncoder().encode("export const a = 1;\n"),
+    };
+    const b = { path: "tests/a.kesai.spec.ts", bytes: new TextEncoder().encode("test\n") };
+    expect(kitHash([a, b])).toBe(kitHash([b, a]));
+    expect(kitHash([a, b])).toMatch(KIT_HASH_RE);
+    expect(kitHash([a, { ...b, bytes: new TextEncoder().encode("test \n") }])).not.toBe(
+      kitHash([a, b]),
+    );
+    expect(() => kitHash([a, a])).toThrow(/twice/);
   });
 });

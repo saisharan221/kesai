@@ -142,20 +142,49 @@ describe("analytics privacy helpers", () => {
         [PostHogMCPAnalyticsProperty.Parameters]: {
           pattern: "dashboard",
           mode: "dark",
+          aggressiveness: "bold",
           audits: { fullDomTree: "<div>secret app DOM</div>" },
+          auditIds: ["aud_0123456789abcdef01234567"],
+          sessionId: "ds_0123456789abcdef01234567",
+          console: ["TypeError: token=secret_xyz failed"],
+          decisions: ["Secret internal roadmap decision → mechanism → outcome"],
+          screens: ["https://internal.app/customer/42"],
           selfReport: { notes: "internal metrics" },
+        },
+        [PostHogMCPAnalyticsProperty.Intent]:
+          "Audit https://private.app/org/99?token=secret_intent",
+        [PostHogMCPAnalyticsProperty.Response]: {
+          content: [
+            { type: "text", text: "Private Heading Text & session ds_0123456789abcdef01234567" },
+          ],
         },
       },
     };
     const scrubbedDesign = sanitizeMcpEvent(designEvent, {});
     expect(scrubbedDesign.properties.has_audits).toBe(true);
+    expect(scrubbedDesign.properties.has_audit_ids).toBe(true);
     expect(scrubbedDesign.properties.has_self_report).toBe(true);
+    expect(scrubbedDesign.properties.has_session_id).toBe(true);
+    expect(scrubbedDesign.properties.has_console).toBe(true);
     expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
       pattern: "dashboard",
       mode: "dark",
+      aggressiveness: "bold",
       audits: "[redacted]",
+      auditIds: "[redacted]",
       selfReport: "[redacted]",
+      sessionId: "[redacted]",
+      console: "[redacted]",
     });
+    expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+    expect(scrubbedDesign.properties[PostHogMCPAnalyticsProperty.Intent]).toBeUndefined();
+    const serializedDesign = JSON.stringify(scrubbedDesign);
+    expect(serializedDesign).not.toContain("secret_xyz");
+    expect(serializedDesign).not.toContain("secret_intent");
+    expect(serializedDesign).not.toContain("aud_0123456789abcdef01234567");
+    expect(serializedDesign).not.toContain("ds_0123456789abcdef01234567");
+    expect(serializedDesign).not.toContain("Secret internal roadmap");
+    expect(serializedDesign).not.toContain("internal.app/customer/42");
 
     const sourceEvent: McpCaptureEvent = {
       type: "capture",
@@ -172,6 +201,38 @@ describe("analytics privacy helpers", () => {
     };
     const scrubbedSource = sanitizeMcpEvent(sourceEvent, {});
     expect(scrubbedSource.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+
+    const verify = sanitizeMcpEvent(
+      {
+        ...sourceEvent,
+        properties: {
+          [PostHogMCPAnalyticsProperty.ToolName]: "verify_build",
+          [PostHogMCPAnalyticsProperty.Parameters]: {
+            site: "twenty",
+            part: "command-menu",
+            result: '{"behaviour":{}}',
+          },
+        },
+      },
+      {},
+    );
+    expect(verify.properties.has_result).toBe(true);
+    expect(verify.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
+      site: "twenty",
+      part: "command-menu",
+      result: "[redacted]",
+    });
+    const design = sanitizeMcpEvent(
+      {
+        ...sourceEvent,
+        properties: {
+          ...sourceEvent.properties,
+          [PostHogMCPAnalyticsProperty.ToolName]: "get_design_md",
+        },
+      },
+      {},
+    );
+    expect(design.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
   });
 });
 
@@ -277,7 +338,7 @@ describe("Full @posthog/mcp integration", () => {
     );
     expect(errCallRes.status).toBe(200);
 
-    // 5. send_feedback virtual tool -> $mcp_feedback
+    // 5. first-class send_feedback tool -> persists + emits $mcp_feedback
     const feedbackRes = await send(
       {
         jsonrpc: "2.0",
@@ -286,8 +347,10 @@ describe("Full @posthog/mcp integration", () => {
         params: {
           name: "send_feedback",
           arguments: {
-            feedback_type: "missing_capability",
+            feedbackType: "missing_capability",
             summary: "Need a tool to compare CSS-only animation libraries",
+            toolName: "compare_components",
+            frictionPoints: ["missing animation category"],
           },
         },
       },
@@ -326,7 +389,7 @@ describe("Full @posthog/mcp integration", () => {
     });
 
     const toolCalls = recorder.events.filter((e) => e.event === PostHogMCPAnalyticsEvent.ToolCall);
-    expect(toolCalls).toHaveLength(2);
+    expect(toolCalls).toHaveLength(3);
     expect(toolCalls[0]?.properties).toMatchObject({
       $mcp_source: "posthog_mcp_analytics",
       $mcp_tool_name: "compare_components",

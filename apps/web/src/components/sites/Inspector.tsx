@@ -22,11 +22,11 @@ import {
   type PartA11y,
   pickVariant,
   shortCommit,
-  stateLabel,
   type TeardownSite,
 } from "../../lib/teardown.ts";
 import { previewSrc } from "../CompareGrid.tsx";
 import { CAPTURE_SCALE } from "./Crop.tsx";
+import { Measured, ScreenReader } from "./Deep.tsx";
 import { GradeBadge, PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 
@@ -43,7 +43,7 @@ const EVIDENCE_TIP: Record<BuiltWithClaim["tag"], string> = {
 export function Claim({ claim }: { claim: BuiltWithClaim }) {
   const name = <span className="font-medium text-fg">{claim.name}</span>;
   return (
-    <span className="inline-flex min-w-0 items-baseline gap-1.5" title={EVIDENCE_TIP[claim.tag]}>
+    <span className="inline-flex min-w-0 items-baseline gap-2" title={EVIDENCE_TIP[claim.tag]}>
       {claim.url ? (
         <a
           href={claim.url}
@@ -65,9 +65,22 @@ export function Claim({ claim }: { claim: BuiltWithClaim }) {
 }
 
 /** One aligned label/value row; labels are readable, not a grey whisper. */
+/**
+ * Label/value rows as one grid: the label column is as wide as the longest label, then a 20px
+ * gap, so short labels sit next to their values instead of across a fixed-width gutter.
+ */
+export function Rows({ children }: { children: ReactNode }) {
+  return (
+    <dl className="grid max-w-2xl grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-5 gap-y-3">
+      {children}
+    </dl>
+  );
+}
+
+/** One row of `Rows`; its cells join the parent grid. */
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+    <div className="contents">
       <dt className="text-ui text-fg-muted">{label}</dt>
       <dd className="min-w-0 text-ui text-fg">{children}</dd>
     </div>
@@ -168,18 +181,34 @@ export function PartIntro({ siteSlug, siteName, siteUrl, site, part }: PartIntro
             : status && status[0]?.toUpperCase() + status.slice(1)}
         </p>
       )}
-      {part.notes && (
-        <p className="max-w-prose text-ui leading-relaxed text-fg">{firstSentence(part.notes)}</p>
+      {/* Plain words up top; the technical note is in "How it's built". Older parts have
+          only the note, so it stays here for them. */}
+      {(part.summary ?? (t ? null : part.notes)) && (
+        <p className="max-w-prose text-ui leading-relaxed text-fg">
+          {part.summary ?? firstSentence(part.notes ?? "")}
+        </p>
       )}
-      <button
-        type="button"
-        className={button("accent", "md", "mt-2")}
-        data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
-        onClick={() => copyText(prompt(), "Prompt copied")}
-      >
-        <Icon name="copy" size={15} />
-        Build it like this
-      </button>
+      {t?.kit ? (
+        // The primary action, at the top: jump to the install command in "Get it".
+        <a
+          href="#get-it"
+          className={button("accent", "md", "mt-2")}
+          data-tip="The install command, its licence and what it fixes"
+        >
+          <Icon name="chevronDown" size={15} />
+          Get it
+        </a>
+      ) : (
+        <button
+          type="button"
+          className={button("accent", "md", "mt-2")}
+          data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
+          onClick={() => copyText(prompt(), "Prompt copied")}
+        >
+          <Icon name="copy" size={15} />
+          Build it like this
+        </button>
+      )}
     </div>
   );
 }
@@ -198,33 +227,39 @@ export function SourceRows({
 }) {
   const t = part.teardown;
   if (!t) {
+    // The header already says an earlier capture isn't traced to source; don't say it twice.
     return part.builtWith ? (
-      <dl className="flex max-w-2xl flex-col gap-3">
+      <Rows>
         <Row label="Built with">
           <Claim claim={part.builtWith} />
         </Row>
-        <Row label="Source">
-          <span className="text-fg-muted">Not traced to its source yet</span>
-        </Row>
-      </dl>
-    ) : (
-      <p className="text-ui text-fg-muted">Not traced to its source yet.</p>
-    );
+      </Rows>
+    ) : null;
   }
   const file = t.source.path.split("/").pop() ?? t.source.path;
+  // With a kit, the licence is said in "Get it"; a copyleft original's code sits behind its
+  // disclosure there, so it isn't one click away here.
+  const gated = Boolean(t.kit && site && !site.copy.canCopyIntoClosedSource);
   return (
-    <dl className="flex max-w-2xl flex-col gap-3">
+    <Rows>
+      {part.notes && <Row label="Structure">{firstSentence(part.notes)}</Row>}
       <Row label="Component">
-        <a
-          href={t.source.url}
-          target="_blank"
-          rel="noreferrer noopener"
-          className={linkClass}
-          title={`${t.source.path}:${t.source.line}`}
-        >
-          <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{t.source.component}</span>
-          <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-muted" />
-        </a>
+        {gated ? (
+          <span className="font-medium [overflow-wrap:anywhere]">{t.source.component}</span>
+        ) : (
+          <a
+            href={t.source.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={linkClass}
+            title={`${t.source.path}:${t.source.line}`}
+          >
+            <span className="min-w-0 font-medium [overflow-wrap:anywhere]">
+              {t.source.component}
+            </span>
+            <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-muted" />
+          </a>
+        )}
       </Row>
       <Row label="File">
         <code
@@ -263,79 +298,98 @@ export function SourceRows({
             )}
             {captureDate(screen.capturedAt) && `, ${captureDate(screen.capturedAt)}`}
           </Row>
-          <Row label="Licence">
-            <a
-              href={licenceUrl(site.licence)}
-              target="_blank"
-              rel="noreferrer noopener"
-              className={linkClass}
-              title={site.copy.reason}
-            >
-              {licenceShort(site.licence)}
-            </a>
-            <span className="block text-fg-muted">
-              {site.copy.canCopyIntoClosedSource
-                ? "Can be copied with its notice"
-                : site.copy.policy === "unknown"
-                  ? "No licence stated: don't copy it"
-                  : "Can't be copied into closed source: rebuild it"}
-            </span>
-          </Row>
+          {!t.kit && (
+            <Row label="Licence">
+              <a
+                href={licenceUrl(site.licence)}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={linkClass}
+                title={site.copy.reason}
+              >
+                {licenceShort(site.licence)}
+              </a>
+              <span className="block text-fg-muted">
+                {site.copy.canCopyIntoClosedSource
+                  ? "Can be copied with its notice"
+                  : site.copy.policy === "unknown"
+                    ? "No licence stated: don't copy it"
+                    : "Can't be copied into closed source: rebuild it"}
+              </span>
+            </Row>
+          )}
         </>
       )}
-    </dl>
+      {t.a11y && (
+        <Row label="Behaviour">
+          <Behaviour a11y={t.a11y} />
+        </Row>
+      )}
+      {t.deep?.screenReader && (
+        <Row label="Screen reader">
+          <ScreenReader steps={t.deep.screenReader} />
+        </Row>
+      )}
+      {t.deep?.measured && (
+        <Row label="Measured">
+          <Measured measured={t.deep.measured} site={site} />
+        </Row>
+      )}
+    </Rows>
   );
 }
 
 // ---------------------------------------------------------------------------------------------
 // Behaviour: keyboard checks, then axe collapsed underneath.
 
-export function Behaviour({ a11y }: { a11y: PartA11y }) {
-  const axe = a11y.axe;
-  const count = axe?.violations ?? null;
-  const rules = axe?.rules ?? [];
-  const headline =
+/** "7 of 9 keyboard checks pass, no axe issues": the one line that summarises behaviour. */
+export function behaviourLine(a11y: PartA11y): string {
+  const pass = a11y.keyboard.filter((k) => k.pass).length;
+  const count = a11y.axe?.violations ?? null;
+  const axe =
     count === null
-      ? "Axe not run yet"
+      ? "axe not run"
       : count === 0
-        ? "No axe violations"
-        : `${count} axe ${count === 1 ? "violation" : "violations"}`;
+        ? "no axe issues"
+        : `${count} axe ${count === 1 ? "issue" : "issues"}`;
+  return a11y.keyboard.length
+    ? `${pass} of ${a11y.keyboard.length} keyboard checks pass, ${axe}`
+    : axe.charAt(0).toUpperCase() + axe.slice(1);
+}
+
+/** Behaviour as one line that opens to the role, every check and the axe rules. */
+export function Behaviour({ a11y }: { a11y: PartA11y }) {
+  const rules = a11y.axe?.rules ?? [];
   return (
-    <div className="flex max-w-prose flex-col gap-6">
-      <p className="text-ui text-fg-muted">
-        Role <code className="font-mono text-meta text-fg">{a11y.role}</code>
-      </p>
-      <ul className="flex flex-col gap-3 text-ui">
-        {a11y.keyboard.map((k) => (
-          <li key={k.check}>
-            <PassMark pass={k.pass}>
-              {k.check}
-              {k.note && <span className="mt-1 block text-fg-muted">{k.note}</span>}
-            </PassMark>
-          </li>
-        ))}
-      </ul>
-      {rules.length ? (
-        <details className="group/axe">
-          <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini text-ui font-medium text-fg outline-offset-2 [&::-webkit-details-marker]:hidden">
-            <Icon
-              name="chevronRight"
-              size={14}
-              className="shrink-0 text-fg-muted transition-transform duration-150 group-open/axe:rotate-90"
-            />
-            <span>
-              {headline}
-              {axe && (
-                <span className="font-normal text-fg-muted">, {captureDate(axe.checkedAt)}</span>
-              )}
-            </span>
-          </summary>
-          <ul className="mt-3 flex flex-col gap-3 pl-6 text-ui">
-            {rules.map((r) => (
-              <li key={r.id}>
-                <span className="text-fg">{r.help ?? r.id}</span>
+    <details className="group/b">
+      <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-2 rounded-mini outline-offset-2 [&::-webkit-details-marker]:hidden">
+        <span>{behaviourLine(a11y)}</span>
+        <Icon
+          name="chevronDown"
+          size={14}
+          className="shrink-0 text-fg-muted transition-transform duration-150 group-open/b:rotate-180"
+        />
+      </summary>
+      <div className="mt-4 flex max-w-prose flex-col gap-4">
+        <p className="text-fg-muted">
+          Role <code className="font-mono text-meta text-fg">{a11y.role}</code>
+          {a11y.axe && <>, axe run {captureDate(a11y.axe.checkedAt)}</>}
+        </p>
+        <ul className="flex flex-col gap-3">
+          {a11y.keyboard.map((k) => (
+            <li key={k.check}>
+              <PassMark pass={k.pass}>
+                {k.check}
+                {k.note && <span className="mt-1 block text-fg-muted">{k.note}</span>}
+              </PassMark>
+            </li>
+          ))}
+          {rules.map((r) => (
+            <li key={r.id}>
+              <PassMark pass={false}>
+                {r.help ?? r.id}
                 <span className="mt-1 block text-fg-muted">
-                  {stateLabel(r.impact)}, {r.nodes} {r.nodes === 1 ? "element" : "elements"},{" "}
+                  Axe, {r.impact}, {r.nodes} {r.nodes === 1 ? "element" : "elements"},{" "}
                   <a
                     href={`https://dequeuniversity.com/rules/axe/latest/${r.id}`}
                     target="_blank"
@@ -345,17 +399,12 @@ export function Behaviour({ a11y }: { a11y: PartA11y }) {
                     {r.id}
                   </a>
                 </span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : (
-        <p className="text-ui text-fg">
-          {headline}
-          {axe && <span className="text-fg-muted">, {captureDate(axe.checkedAt)}</span>}
-        </p>
-      )}
-    </div>
+              </PassMark>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   );
 }
 
@@ -380,7 +429,7 @@ const BOTTOM_FADE: CSSProperties = {
  * real size, and the preview is drawn at that same scale, centred, so sizes compare honestly.
  * Thumbnail first; the live preview loads only when asked, inside the live-frame budget.
  */
-function SameScale({
+export function SameScale({
   part,
   entry: e,
   siteName,
@@ -399,6 +448,9 @@ function SameScale({
   const [pane, setPane] = useState({ w: 0, h: 0 });
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
+  // The still that failed to load (a preview not yet uploaded), so the pane says so instead
+  // of showing a broken image; keyed by URL so another match retries.
+  const [failed, setBroken] = useState<string | null>(null);
   const theme = useDocumentTheme();
   const dark = theme === "dark";
   const slot = e ? `site:${part.key}:${e.id}` : "";
@@ -446,6 +498,7 @@ function SameScale({
 
   const src = e ? previewSrc(e.path, { mode: theme }) : "";
   const thumb = e ? (dark ? e.card.dark || e.card.light : e.card.light) : "";
+  const broken = failed !== null && failed === thumb;
   const tone = e?.tone
     ? ({ "--tone-dark": e.tone.dark, "--tone-light": e.tone.light } as CSSProperties)
     : undefined;
@@ -562,7 +615,7 @@ function SameScale({
               )}
               style={tone}
             >
-              {e && thumb && k > 0 && (
+              {e && thumb && k > 0 && !broken && (
                 <div
                   className={cn(
                     "absolute inset-0 transition-opacity duration-300",
@@ -571,6 +624,11 @@ function SameScale({
                   style={boxMask ?? EDGE_FADE}
                 >
                   <img
+                    ref={(img) => {
+                      // An SSR'd image can fail before hydration, when onError isn't attached.
+                      if (img?.complete && img.naturalWidth === 0) setBroken(thumb);
+                    }}
+                    onError={() => setBroken(thumb)}
                     src={thumb}
                     alt={`${e.library} ${e.title}`}
                     decoding="async"
@@ -600,6 +658,11 @@ function SameScale({
                       : centred(frameW, frameH)
                   }
                 />
+              )}
+              {broken && !live && (
+                <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-ui text-fg-muted">
+                  {src ? "No still of this one yet: try it live." : "No still of this one yet."}
+                </p>
               )}
               {src && !live && (
                 <button
@@ -631,7 +694,7 @@ const DIFF_COLUMNS = [
   { key: "differs", label: "Differs", icon: "arrowRight" },
 ] as const;
 
-function Diff({ graded }: { graded: GradedMatch }) {
+export function Diff({ graded }: { graded: GradedMatch }) {
   return (
     <dl className="grid max-w-5xl gap-x-8 gap-y-8 sm:grid-cols-3">
       {DIFF_COLUMNS.map((c) => {

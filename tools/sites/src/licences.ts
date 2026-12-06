@@ -42,6 +42,19 @@ export interface LicenceRecord {
 export type ReadAt = (repoPath: string) => Promise<string | null>;
 
 export const EXCLUDED_SEGMENT = /^(ee|enterprise|commercial)$/i;
+/** Commercial markers inside a file or folder name: `x.ee.tsx`, `(ee)`, `ee-billing`, `enterprise-sso`. */
+export const EXCLUDED_INFIX = /(^|[.(_-])(ee|enterprise|commercial)([.)_-]|$)/i;
+
+/** True when any folder, or the file name, marks the path as commercially licensed. */
+export function isExcludedPath(file: string): boolean {
+  const segments = file.split("/");
+  const name = segments.at(-1) ?? "";
+  const stem = name.replace(/\.[^.]+$/, "");
+  return (
+    segments.some((s) => EXCLUDED_SEGMENT.test(s) || EXCLUDED_INFIX.test(s)) ||
+    EXCLUDED_INFIX.test(stem)
+  );
+}
 const LICENCE_FILES = ["LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "LICENCE.md", "COPYING"];
 
 /** A licence file's text → SPDX id (or LicenseRef-commercial), null when unrecognised. */
@@ -49,6 +62,26 @@ export function classifyLicenceFile(text: string): string | null {
   const t = text.replace(/\s+/g, " ");
   const spdx = /SPDX-License-Identifier:\s*([A-Za-z0-9.+-]+)/.exec(t)?.[1];
   if (spdx) return spdx;
+  // Source-available and commercial first: these texts often quote Apache or MIT terms (BSL's
+  // change licence, FSL's future licence) and must not be read as them.
+  if (/Business Source License/i.test(t)) return "BUSL-1.1";
+  if (/Functional Source License/i.test(t)) {
+    return /FSL-1\.1-MIT|MIT Future License|Future License[^.]*MIT/i.test(t)
+      ? "FSL-1.1-MIT"
+      : "FSL-1.1-Apache-2.0";
+  }
+  if (/Elastic License/i.test(t)) return "Elastic-2.0";
+  if (/Server Side Public License/i.test(t)) return "SSPL-1.0";
+  const grants =
+    /Permission is hereby granted|Redistribution and use|Licensed under the Apache|GNU (AFFERO |LESSER )?GENERAL PUBLIC|Mozilla Public License|Permission to use, copy/i.test(
+      t,
+    );
+  if (
+    /commercial licen[cs]e|enterprise licen[cs]e/i.test(t) ||
+    (/all rights reserved/i.test(t) && !grants)
+  ) {
+    return "LicenseRef-commercial";
+  }
   if (/GNU AFFERO GENERAL PUBLIC LICENSE/i.test(t)) return "AGPL-3.0";
   if (/GNU LESSER GENERAL PUBLIC LICENSE/i.test(t)) {
     return /Version 2\.1/i.test(t) ? "LGPL-2.1" : "LGPL-3.0";
@@ -63,17 +96,14 @@ export function classifyLicenceFile(text: string): string | null {
     return /Neither the name/i.test(t) ? "BSD-3-Clause" : "BSD-2-Clause";
   }
   if (/Permission to use, copy, modify, and\/or distribute this software/i.test(t)) return "ISC";
-  if (/commercial licen[cs]e|enterprise licen[cs]e|all rights reserved/i.test(t)) {
-    return "LicenseRef-commercial";
-  }
   return null;
 }
 
 /** The licence of one file at the pinned commit. */
 export async function fileLicence(file: string, read: ReadAt): Promise<FileLicence> {
   const segments = file.split("/");
-  if (segments.slice(0, -1).some((s) => EXCLUDED_SEGMENT.test(s))) {
-    return { licence: "LicenseRef-commercial", evidence: "excluded folder", excluded: true };
+  if (isExcludedPath(file)) {
+    return { licence: "LicenseRef-commercial", evidence: "excluded path", excluded: true };
   }
   const text = await read(file);
   if (text === null) return { licence: null, evidence: "file not found at the pinned commit" };

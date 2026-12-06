@@ -82,7 +82,7 @@ function CompareIndex() {
           {TYPE_GROUPS.map((group) => (
             <div key={group.id}>
               <h2 className="meta-label mb-3">{group.label}</h2>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {group.types.map((type) => (
                   <Link key={type} to="/compare/$type" params={{ type }} className={chip(false)}>
                     {typeLabel(type)}

@@ -5,6 +5,7 @@ import { type CompareEntry, typeLabel } from "@cc/core";
 import {
   type BuiltWithClaim,
   type BuiltWithTag,
+  isLegacyPart,
   liveMatches,
   type PartBox,
   type PartCrop,
@@ -32,10 +33,13 @@ import {
 } from "@cc/db";
 import { openThumbPath, previewAsset, toEntry } from "./catalog.server.ts";
 import { isDbConfigured, withDb } from "./db.server.ts";
-import { LOCAL_ON, localGallery, localSitePage } from "./sites.local.ts";
+import { LOCAL_ON, localDesignMd, localGallery, localSitePage } from "./sites.local.ts";
 import { sitePath } from "./sites.ts";
 import {
+  deepOf,
   gradesOf,
+  kitRendersOf,
+  type PartKit,
   shownGrade,
   stateViews,
   type TeardownPart,
@@ -120,6 +124,8 @@ export interface GalleryPart {
   builtWith: BuiltWithClaim | null;
   /** Teardown facts (v2 only): grade of `match`, pinned source and the product's licence. */
   teardown: TeardownSummary | null;
+  /** A public capture without source, states or a11y (`isLegacyPart`): hidden unless asked. */
+  legacy: boolean;
 }
 
 export interface SiteSummary {
@@ -138,6 +144,8 @@ export interface SiteSummary {
   patterns: string[];
   /** v2 teardown facts; null for sites captured before teardowns. */
   teardown: TeardownSite | null;
+  /** Every part is legacy: listed under "Earlier captures", hidden by default. */
+  legacy: boolean;
   /** The parts to show on the index, best first (teardowns show several, v1 sites their hero). */
   showcase: GalleryPart[];
   /** Captured states across all parts (0 for v1 sites). */
@@ -187,7 +195,12 @@ export interface PartView {
   boxPhone: PartBox | null;
   crop: CropView | null;
   builtWith: BuiltWithClaim | null;
+  /** Technical notes from the capture (role, structure); How it's built shows them. */
   notes: string | null;
+  /** One plain sentence on what the part is, for the part line (B's `partSummarySchema`). */
+  summary: string | null;
+  /** A public capture without source, states or a11y: the page says so and claims no match. */
+  legacy: boolean;
   /** Up to three closest live previews of the same type, best first. */
   matches: MatchEntry[];
   /** v2 teardown of this part; null for parts captured before teardowns. */
@@ -208,6 +221,8 @@ export interface SitePage {
     hero: string | null;
     logo: LogoView | null;
     teardown: TeardownSite | null;
+    /** A DESIGN.md generated from the product's source exists (served at `<site>/design.md`). */
+    designMd: boolean;
   };
   screens: ScreenView[];
   parts: PartView[];
@@ -281,11 +296,15 @@ function cropOf(crop: PartCrop | null | undefined, asset: AssetUrl): CropView | 
  * Catalogue entries for these preview ids from the database, or null when no database is
  * configured. Local dev uses this so a local bundle matches against the real catalogue.
  */
+/**
+ * Previews by id from the database catalogue: null when there's no database or it can't be read
+ * (callers fall back), an empty map when it's reachable and has none of these ids.
+ */
 export async function catalogEntries(
   ids: readonly string[],
 ): Promise<Map<string, MatchEntry> | null> {
   if (!isDbConfigured()) return null;
-  return safe("catalogEntries", new Map<string, MatchEntry>(), (db) => entries(db, ids));
+  return safe<Map<string, MatchEntry> | null>("catalogEntries", null, (db) => entries(db, ids));
 }
 
 /** Previews by id as compare entries with card images (gone or archived ones dropped). */
@@ -328,15 +347,30 @@ function teardownOf(
 ): TeardownPart | null {
   if (!part.source) return null;
   const review = part.review as PartReview | string | null;
+  const states = stateViews(part.states ?? [], asset, cropOf(part.crop, asset));
   return {
     source: part.source,
-    states: stateViews(part.states ?? [], asset, cropOf(part.crop, asset)),
+    kit: part.kit ?? null,
+    verification: part.verification ?? null,
+    kitRenders: part.kit ? kitRendersOf(part.verification?.renders ?? [], states, asset) : [],
+    states,
     a11y: part.a11y ?? null,
     grades: gradesOf(liveMatches(part.matches ?? [], live)),
     noMatch: part.noMatch ?? null,
     review: typeof review === "string" ? { note: review } : review,
     gate: part.gate ?? null,
+    deep: deepOf(part.deep, part.a11y?.screenReader, (key) => asset(key)),
   };
+}
+
+/** B's stored flag; bundles built before it existed fall back to the same rule. */
+function legacyOf(part: PartRow): boolean {
+  return typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part);
+}
+
+function kitOf(part: PartRow): Pick<PartKit, "kind" | "licence"> | null {
+  const kit = part.kit;
+  return kit ? { kind: kit.kind, licence: kit.licence } : null;
 }
 
 function summaryOf(
@@ -359,6 +393,7 @@ function summaryOf(
       ? { pass: checks.filter((c) => c.pass).length, total: checks.length }
       : null,
     graded: kept.filter((m) => m.grade && m.diff).length,
+    kit: kitOf(part),
   };
 }
 
@@ -393,6 +428,8 @@ export function galleryPartsOf(
         match: bestMatch(part.matches, byId),
         builtWith: claimOf(part),
         teardown: summaryOf(part, teardownSite(site), live),
+        // B's rule, the one build-sites writes to `legacy`; computed so older bundles agree.
+        legacy: legacyOf(part),
       },
     ];
   });
@@ -463,6 +500,7 @@ export function galleryOf(
         hero,
         patterns: patternsOf(s.slug),
         teardown,
+        legacy: own.every((p) => p.legacy),
         showcase: teardown ? own.filter((p) => p.teardown).slice(0, 6) : hero ? [hero] : [],
         stateCount: stateCounts.get(s.slug) ?? 0,
       },
@@ -516,6 +554,21 @@ export async function listSites(): Promise<SitesGallery> {
   };
 }
 
+/** The site's generated DESIGN.md (markdown), from the database or, in dev, the local bundle. */
+export async function getSiteDesignMd(slug: string): Promise<string | null> {
+  const fromDb = isDbConfigured()
+    ? await safe("getSiteDesignMd", null, async (db) => {
+        const [row] = await db
+          .select({ designMd: sites.designMd })
+          .from(sites)
+          .where(and(eq(sites.slug, slug), eq(sites.archived, false)))
+          .limit(1);
+        return row?.designMd ?? null;
+      })
+    : null;
+  return fromDb ?? (LOCAL_ON ? localDesignMd(slug) : null);
+}
+
 export async function getSitePage(slug: string): Promise<SitePage | null> {
   const page = isDbConfigured() ? await getLiveSitePage(slug) : null;
   return page ?? (LOCAL_ON ? localSitePage(slug) : null);
@@ -544,6 +597,8 @@ export function sitePageOf(
     crop: cropOf(part.crop, asset),
     builtWith: claimOf(part),
     notes: part.notes,
+    summary: part.summary ?? null,
+    legacy: legacyOf(part),
     matches: liveMatches(part.matches ?? [], live).flatMap((m) => {
       const e = byId.get(m.id);
       return e ? [e] : [];
@@ -562,6 +617,7 @@ export function sitePageOf(
       builtWith: site.builtWith ?? [],
       captureMethod: site.captureMethod,
       hero: site.hero,
+      designMd: Boolean(site.designMd),
       logo: logoOf(site.logo, asset),
       teardown: teardownSite(site),
     },

@@ -4,6 +4,7 @@ import { describe, expect, it } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { kitHashFromDir } from "@cc/core/kit-hash";
 import { parseSite, type Site } from "./content.ts";
 import {
   classifyLicenceFile,
@@ -161,6 +162,25 @@ describe("kit and verification records", () => {
     const once = attachRecords(site(), dirs({ sort: KIT }));
     expect(() => attachRecords(once, dirs({ sort: KIT }))).toThrow(/also has one inline/);
   });
+
+  it("recomputes the kit hash from the item files and refuses a stale declared one", () => {
+    const items = fs.mkdtempSync(path.join(os.tmpdir(), "items-"));
+    fs.mkdirSync(path.join(items, "twenty", "sort"), { recursive: true });
+    fs.writeFileSync(path.join(items, "twenty", "sort", "sort.tsx"), "export const Sort = 1;\n");
+    const hash = kitHashFromDir(KIT.files, path.join(items, "twenty", "sort"));
+    const fresh = dirs({ sort: { ...KIT, hash, registryPath: "r/twenty/sort.json" } });
+    const kit = parts(attachRecords(site(), { ...fresh, items }))[0]?.kit;
+    expect(kit?.hash).toBe(hash ?? "-");
+    expect(kit?.registryPath).toBe("r/twenty/sort.json");
+    const stale = dirs({ sort: { ...KIT, hash: `kh1:sha256:${"0".repeat(64)}` } });
+    expect(() => attachRecords(site(), { ...stale, items })).toThrow(/is not the kit files'/);
+    expect(parts(attachRecords(site(), { ...dirs({ sort: KIT }), items }))[0]?.kit?.hash).toBe(
+      hash ?? "-",
+    );
+    expect(() =>
+      attachRecords(site(), { ...dirs({ sort: { ...KIT, registryPath: "/r/x.json" } }), items }),
+    ).toThrow(/invalid/);
+  });
 });
 
 /** A repo at one commit, as a path → text map. */
@@ -262,5 +282,59 @@ describe("licence per file", () => {
       url: `https://github.com/twentyhq/twenty/blob/${SHA}/packages/front/src/Select.tsx#L1`,
     };
     expect(touchedFiles(s)).toEqual(["packages/front/src/Select.tsx"]);
+  });
+});
+
+describe("review fixes: licences and publish guards", () => {
+  it("excludes commercial paths by folder and by name", async () => {
+    const { isExcludedPath } = await import("./licences.ts");
+    for (const f of [
+      "packages/ee/Sso.tsx",
+      "src/enterprise/billing/x.ts",
+      "src/billing/Plan.ee.tsx",
+      "src/(ee)/page.tsx",
+      "src/ee-billing/Plan.tsx",
+      "src/billing/enterprise-sso.ts",
+    ]) {
+      expect(isExcludedPath(f)).toBe(true);
+    }
+    for (const f of [
+      "src/free/see.tsx",
+      "src/components/Tree.tsx",
+      "src/agree-terms.ts",
+      "lib/feed.ts",
+    ]) {
+      expect(isExcludedPath(f)).toBe(false);
+    }
+  });
+
+  it("reads source-available licences before the permissive ones they quote", () => {
+    expect(
+      classifyLicenceFile(
+        "Business Source License 1.1\nChange License: Apache License, Version 2.0",
+      ),
+    ).toBe("BUSL-1.1");
+    expect(classifyLicenceFile("Functional Source License, Version 1.1, MIT Future License")).toBe(
+      "FSL-1.1-MIT",
+    );
+    expect(
+      classifyLicenceFile(
+        "Copyright (c) 2024 Someone. All rights reserved.\nRedistribution and use in source and binary forms, with or without modification, are permitted. Neither the name",
+      ),
+    ).toBe("BSD-3-Clause");
+    expect(classifyLicenceFile("Copyright Acme Inc. All rights reserved.")).toBe(
+      "LicenseRef-commercial",
+    );
+  });
+
+  it("refuses to publish against an empty or halved catalogue", async () => {
+    const { refusePreviews } = await import("./publish.ts");
+    const parts = [
+      { matches: [{ id: "shadcn/select" }, { id: "shadcn/command" }, { id: "radix/dialog" }] },
+    ] as unknown as Parameters<typeof refusePreviews>[0]["parts"];
+    expect(refusePreviews({ parts }, new Set())).toMatch(/empty/);
+    expect(refusePreviews({ parts }, new Set(["shadcn/select"]))).toMatch(/only 1 of 3/);
+    expect(refusePreviews({ parts }, new Set(["shadcn/select"]), true)).toBeNull();
+    expect(refusePreviews({ parts }, new Set(["shadcn/select", "shadcn/command"]))).toBeNull();
   });
 });

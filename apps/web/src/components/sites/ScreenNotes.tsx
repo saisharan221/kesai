@@ -23,7 +23,7 @@ const SWATCHES: { key: keyof NonNullable<ScreenSpecs["palette"]>; label: string 
 
 export function Palette({ palette }: { palette: NonNullable<ScreenSpecs["palette"]> }) {
   return (
-    <span className="flex flex-wrap items-center gap-1.5">
+    <span className="flex flex-wrap items-center gap-2">
       {SWATCHES.map(({ key, label }) => {
         const hex = palette[key];
         return hex ? (
@@ -68,7 +68,7 @@ function ScreenNote({ screen, titled }: { screen: ScreenView; titled: boolean })
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {titled && <h3 className="text-base font-semibold tracking-[-0.015em]">{screen.title}</h3>}
         {screen.patterns.length > 0 && (
-          <span className="flex flex-wrap gap-1.5">
+          <span className="flex flex-wrap gap-2">
             {screen.patterns.map((p) => (
               <Link
                 key={p}
@@ -85,7 +85,7 @@ function ScreenNote({ screen, titled }: { screen: ScreenView; titled: boolean })
       </div>
       <ul className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
         {screen.why.map((note) => (
-          <li key={note} className="text-sm leading-relaxed text-fg">
+          <li key={note} className="text-caption leading-relaxed text-fg">
             {note}
           </li>
         ))}
@@ -98,7 +98,7 @@ function ScreenNote({ screen, titled }: { screen: ScreenView; titled: boolean })
                 <dt className="text-meta text-fg-subtle">{f.label}</dt>
                 <dd
                   className={cn(
-                    "mt-0.5 text-sm text-fg [overflow-wrap:anywhere]",
+                    "mt-0.5 text-caption text-fg [overflow-wrap:anywhere]",
                     f.label !== "Density" && "font-mono tabular-nums",
                   )}
                 >

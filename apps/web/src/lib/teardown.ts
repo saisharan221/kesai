@@ -11,11 +11,15 @@ import {
   type MatchGrade,
   type NoMatch,
   type PartA11y,
+  type PartDeep,
+  type PartKit,
   type PartMatch,
   type PartReview,
   type PartSource,
   type PartState,
+  type PartVerification,
   type PublishedPartState,
+  type ScreenReaderRun,
   type ScreenVariant,
   type SiteSeed,
   type SiteVersion,
@@ -26,9 +30,11 @@ export type {
   MatchDiff,
   MatchGrade,
   PartA11y,
+  PartKit,
   PartReview,
   PartSource,
   PartState,
+  PartVerification,
   SiteVersion,
 };
 
@@ -101,8 +107,46 @@ export interface GradedMatch {
   diff: MatchDiff;
 }
 
+/** The kit rendered in one state, set beside the original's capture in "Check it". */
+export interface KitRender extends StateImage {
+  state: PartState;
+}
+
+/**
+ * Kit renders from the verification (`renders[]`, stored keys like crops) with their image URLs.
+ * A render is cropped to the part's own box, so it takes the original state's size; one whose
+ * key doesn't resolve is left out.
+ */
+export function kitRendersOf(
+  rows: readonly { state: PartState; variant: ScreenVariant; key: string }[],
+  states: readonly StateView[],
+  url: (key: string) => string,
+): KitRender[] {
+  return rows.flatMap((r): KitRender[] => {
+    const original = states
+      .find((s) => s.state === r.state)
+      ?.variants.find((x) => x.variant === r.variant);
+    const image = url(r.key);
+    return image && original
+      ? [
+          {
+            state: r.state,
+            variant: r.variant,
+            image,
+            width: original.width,
+            height: original.height,
+          },
+        ]
+      : [];
+  });
+}
+
 export interface TeardownPart {
   source: PartSource;
+  kit: PartKit | null;
+  verification: PartVerification | null;
+  /** The kit in each state, for "Check it" (the verification's renders). */
+  kitRenders: KitRender[];
   states: StateView[];
   a11y: PartA11y | null;
   /** Grades for `PartView.matches`, by preview id, in the order the matches are ranked. */
@@ -111,6 +155,8 @@ export interface TeardownPart {
   review: PartReview | null;
   /** The stored quality gate result for this part. */
   gate: GateOutcome | null;
+  /** A's deep capture (screen reader, recording, measured values); null until captured. */
+  deep: DeepView | null;
 }
 
 /**
@@ -128,6 +174,8 @@ export interface TeardownSummary {
   keyboard: { pass: number; total: number } | null;
   /** Live matches with a reviewer's grade. */
   graded: number;
+  /** The kit, when there is one: what it is and its licence. */
+  kit: Pick<PartKit, "kind" | "licence"> | null;
 }
 
 /** A product's teardown counts, summed over its parts. */
@@ -281,4 +329,114 @@ export function pickVariant(
     if (hit) return hit;
   }
   return state.variants[0] ?? null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Deep capture (A, in B's contract): measured values, keyboard recordings (`part.deep`) and the
+// screen-reader transcript (`part.a11y.screenReader`), shaped for the page.
+
+export interface SpokenStep {
+  key: string;
+  /** What was announced after the key; empty when nothing was. */
+  spoken: string[];
+}
+
+export interface PartRecording {
+  /** A resolved URL for the webm. */
+  src: string;
+  steps: { key: string; note: string }[];
+}
+
+export type MeasuredGroup = "Spacing" | "Radius" | "Type" | "Colour" | "Size" | "Motion";
+
+export interface MeasuredView {
+  group: MeasuredGroup;
+  element: string;
+  property: string;
+  value: string;
+  /** Repo-relative file and line, when the value was traced to source. */
+  source: { path: string; line: number } | null;
+}
+
+export interface DeepView {
+  screenReader: SpokenStep[] | null;
+  recording: PartRecording | null;
+  measured: { values: MeasuredView[]; total: number; linked: number } | null;
+}
+
+const GROUP_OF: Record<string, MeasuredGroup> = {
+  padding: "Spacing",
+  margin: "Spacing",
+  gap: "Spacing",
+  radius: "Radius",
+  borderRadius: "Radius",
+  fontSize: "Type",
+  fontWeight: "Type",
+  lineHeight: "Type",
+  fontFamily: "Type",
+  letterSpacing: "Type",
+  color: "Colour",
+  background: "Colour",
+  borderColor: "Colour",
+  width: "Size",
+  height: "Size",
+};
+export const MEASURED_ORDER: MeasuredGroup[] = [
+  "Spacing",
+  "Radius",
+  "Type",
+  "Colour",
+  "Size",
+  "Motion",
+];
+
+const lineOf = (s: { path: string; line: number } | undefined) =>
+  s ? { path: s.path, line: s.line } : null;
+
+/**
+ * The part's deep capture as the page shows it. `asset` resolves a stored recording key (the
+ * same helper as crops); a recording whose file doesn't resolve is left out.
+ */
+export function deepOf(
+  deep: PartDeep | null | undefined,
+  screenReader: ScreenReaderRun | null | undefined,
+  asset: (key: string) => string,
+): DeepView | null {
+  const spoken = screenReader?.steps.filter((s) => s.key.trim()) ?? [];
+  const rec = deep?.recordings.find((r) => r.variant === "light") ?? null;
+  const src = rec ? asset(rec.file) : "";
+  const values: MeasuredView[] = (deep?.measured?.values ?? [])
+    // The default state only: a hover or open value would read as a second, conflicting value.
+    .filter((v) => !v.state)
+    .map((v) => ({
+      group: GROUP_OF[v.property] ?? "Size",
+      element: v.element,
+      property: v.property,
+      value: v.value,
+      source: lineOf(v.source),
+    }));
+  const motion: MeasuredView[] = (deep?.measured?.motion ?? []).map((m) => ({
+    group: "Motion",
+    element: m.element,
+    property: `${m.property} on ${m.trigger}`,
+    value: `${m.durationMs}ms ${m.easing}${m.delayMs ? `, ${m.delayMs}ms delay` : ""}`,
+    source: lineOf(m.source),
+  }));
+  const out: DeepView = {
+    screenReader: spoken.length ? spoken.map((s) => ({ key: s.key, spoken: [...s.spoken] })) : null,
+    recording:
+      rec && src
+        ? { src, steps: rec.steps.map((s) => ({ key: s.key, note: s.note ?? "" })) }
+        : null,
+    measured: values.length
+      ? {
+          values: [...values, ...motion].sort(
+            (a, b) => MEASURED_ORDER.indexOf(a.group) - MEASURED_ORDER.indexOf(b.group),
+          ),
+          total: values.length,
+          linked: values.filter((v) => v.source).length,
+        }
+      : null,
+  };
+  return out.screenReader || out.recording || out.measured ? out : null;
 }
