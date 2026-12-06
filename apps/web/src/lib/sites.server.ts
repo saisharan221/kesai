@@ -36,6 +36,7 @@ import { FIXTURES_ON, fixtureGallery, fixtureSeenIn, fixtureSitePage } from "./s
 import { sitePath } from "./sites.ts";
 import {
   gradesOf,
+  shownGrade,
   stateViews,
   type TeardownPart,
   type TeardownSite,
@@ -289,7 +290,7 @@ function summaryOf(
   if (!site || !part.source) return null;
   const [top] = liveMatches(part.matches ?? [], live, 1);
   return {
-    grade: top?.grade ?? null,
+    grade: top?.grade ? shownGrade(top.grade, top.diff) : null,
     source: part.source,
     licence: site.licence,
     copy: site.copy,

@@ -283,6 +283,14 @@ export function PartDetails({ siteSlug, siteName, siteUrl, site, part }: PartDet
  * real size, and the preview is drawn at that same scale, centred, so sizes compare honestly.
  * Thumbnail first; the live preview loads only when asked, inside the live-frame budget.
  */
+/** The match capture is wider than the pane at shared scale: fade what the pane cuts off (a
+ * full-width trigger, say) into the stage instead of ending it in hard bands at the edges. */
+const EDGE_FADE: CSSProperties = {
+  maskImage:
+    "linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent)",
+  maskComposite: "intersect",
+};
+
 function SameScale({
   part,
   entry: e,
@@ -374,7 +382,11 @@ function SameScale({
         </figcaption>
         <div
           ref={paneRef}
-          className="relative aspect-[4/3] overflow-hidden rounded-card bg-stage shadow-tile"
+          className={cn(
+            "relative aspect-[4/3] overflow-hidden rounded-card bg-stage shadow-tile",
+            tone && "tone-stage",
+          )}
+          style={tone}
         >
           {v && k > 0 && (
             <img
@@ -400,16 +412,21 @@ function SameScale({
               style={tone}
             >
               {e && thumb && k > 0 && (
-                <img
-                  src={thumb}
-                  alt={`${e.library} ${e.title}`}
-                  decoding="async"
+                <div
                   className={cn(
-                    "absolute max-w-none origin-center transition-opacity duration-300",
+                    "absolute inset-0 transition-opacity duration-300",
                     ready && "opacity-0",
                   )}
-                  style={centred(frameW, frameH)}
-                />
+                  style={EDGE_FADE}
+                >
+                  <img
+                    src={thumb}
+                    alt={`${e.library} ${e.title}`}
+                    decoding="async"
+                    className="absolute max-w-none origin-center"
+                    style={centred(frameW, frameH)}
+                  />
+                </div>
               )}
               {live && src && k > 0 && (
                 <iframe

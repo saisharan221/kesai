@@ -14,7 +14,7 @@ import {
 
 /**
  * How well an installable component matches the real part. Confidence reads as fill weight:
- * Exact is cobalt, Close is a neutral fill, Adapt is an outline. Never a status colour: a weak
+ * Exact is cobalt, Close is a neutral fill, Adapt is bare quiet text so good matches lead. Never a status colour: a weak
  * match is not an error.
  */
 export function GradeBadge({ grade, className }: { grade: MatchGrade; className?: string }) {
@@ -25,8 +25,7 @@ export function GradeBadge({ grade, className }: { grade: MatchGrade; className?
         "shrink-0",
         grade === "exact" && "bg-accent-soft text-accent-ink",
         grade === "close" && "text-fg",
-        grade === "adapt" &&
-          "bg-transparent text-fg-muted shadow-[inset_0_0_0_1px_var(--line-strong)]",
+        grade === "adapt" && "bg-transparent text-fg-subtle",
         className,
       )}
       title={GRADE_TIP[grade]}

@@ -12,6 +12,9 @@ import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { useRovingRow } from "./useRovingRow.ts";
 
 const SCREEN = "on-screen";
+/** Thumbnails show the part at this share of its real size, cropped from its top-left corner:
+ * close enough that a 1px border or a focus ring still reads, unlike the whole part shrunk. */
+const THUMB_ZOOM = 0.75;
 
 /** v1 crop as a one-state list, so both kinds of part scrub the same way. */
 function statesOf(part: PartView): StateView[] {
@@ -140,7 +143,7 @@ export function StateStage({
         role="toolbar"
         aria-label="States"
         onKeyDown={onKeyDown}
-        className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pt-1 pb-2 [scrollbar-width:none]"
+        className="-mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pt-1 pb-2 [scrollbar-width:thin]"
       >
         <button
           type="button"
@@ -148,12 +151,12 @@ export function StateStage({
           aria-pressed={current === SCREEN}
           tabIndex={current === SCREEN ? 0 : -1}
           onClick={() => setCurrent(SCREEN)}
-          className="group flex w-20 shrink-0 flex-col gap-1.5 rounded-item text-left outline-offset-2"
+          className="group flex w-36 shrink-0 flex-col gap-1.5 self-start rounded-item text-left outline-offset-2"
           data-tip="Where it sits on the screen"
         >
           <span
             className={cn(
-              "block h-16 w-full overflow-hidden rounded-item bg-stage transition-shadow duration-150",
+              "block h-24 w-full overflow-hidden rounded-item bg-stage transition-shadow duration-150",
               current === SCREEN
                 ? "shadow-[0_0_0_2px_var(--fg)]"
                 : "shadow-tile group-hover:shadow-[0_0_0_1px_var(--line-strong)]",
@@ -180,48 +183,57 @@ export function StateStage({
           const v = want(s);
           const on = s.state === current;
           return (
-            <button
-              key={s.state}
-              type="button"
-              data-key={s.state}
-              aria-pressed={on}
-              tabIndex={on ? 0 : -1}
-              onClick={() => setCurrent(s.state)}
-              className="group flex w-20 shrink-0 flex-col gap-1.5 rounded-item text-left outline-offset-2"
-            >
-              <span
-                className={cn(
-                  "flex h-16 w-full items-center justify-center overflow-hidden rounded-item bg-stage p-2 transition-shadow duration-150",
-                  on
-                    ? "shadow-[0_0_0_2px_var(--fg)]"
-                    : "shadow-tile group-hover:shadow-[0_0_0_1px_var(--line-strong)]",
-                )}
+            <div key={s.state} className="flex w-36 shrink-0 flex-col gap-1.5">
+              <button
+                type="button"
+                data-key={s.state}
+                aria-pressed={on}
+                aria-describedby={s.note ? `state-note-${s.state}` : undefined}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setCurrent(s.state)}
+                className="group flex flex-col gap-1.5 rounded-item text-left outline-offset-2"
               >
-                {v && (
-                  <img
-                    src={v.image}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-full max-w-full rounded-[3px] object-contain"
-                  />
-                )}
-              </span>
-              <span
-                className={cn(
-                  "truncate px-0.5 text-meta",
-                  on ? "font-medium text-fg" : "text-fg-muted group-hover:text-fg",
-                )}
-              >
-                {stateLabel(s.state)}
-              </span>
-            </button>
+                <span
+                  className={cn(
+                    "relative block h-24 w-full overflow-hidden rounded-item bg-stage transition-shadow duration-150",
+                    on
+                      ? "shadow-[0_0_0_2px_var(--fg)]"
+                      : "shadow-tile group-hover:shadow-[0_0_0_1px_var(--line-strong)]",
+                  )}
+                >
+                  {v && (
+                    <img
+                      src={v.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute top-2 left-2 max-w-none"
+                      style={{ width: Math.round((v.width / CAPTURE_SCALE) * THUMB_ZOOM) }}
+                    />
+                  )}
+                </span>
+                <span
+                  className={cn(
+                    "truncate px-0.5 text-meta",
+                    on ? "font-medium text-fg" : "text-fg-muted group-hover:text-fg",
+                  )}
+                >
+                  {stateLabel(s.state)}
+                </span>
+              </button>
+              {s.note && (
+                <p
+                  id={`state-note-${s.state}`}
+                  className="line-clamp-2 px-0.5 text-meta text-fg-subtle"
+                  title={s.note}
+                >
+                  {s.note}
+                </p>
+              )}
+            </div>
           );
         })}
       </div>
-      {state?.note && current !== SCREEN && (
-        <p className="mt-1 max-w-prose text-meta text-fg-muted">{state.note}</p>
-      )}
     </figure>
   );
 }

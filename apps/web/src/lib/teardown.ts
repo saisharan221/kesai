@@ -98,9 +98,17 @@ export interface TeardownSummary {
   version: string;
 }
 
+/**
+ * The grade to show. Exact promises "installs as is", so a diff that lists anything missing or
+ * different caps it at Close, whatever was stored.
+ */
+export function shownGrade(grade: MatchGrade, diff: MatchDiff | null | undefined): MatchGrade {
+  return grade === "exact" && (diff?.missing.length || diff?.differs.length) ? "close" : grade;
+}
+
 export function gradesOf(matches: readonly PartMatch[] | null | undefined): GradedMatch[] {
   return (matches ?? []).flatMap((m) =>
-    m.grade && m.diff ? [{ id: m.id, grade: m.grade, diff: m.diff }] : [],
+    m.grade && m.diff ? [{ id: m.id, grade: shownGrade(m.grade, m.diff), diff: m.diff }] : [],
   );
 }
 

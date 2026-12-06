@@ -130,9 +130,11 @@ function dateField(t: Theme, w: number, state: string): string {
   const focus = state === "focus" || state === "open";
   const error = state === "error";
   const fill = state === "hover" ? t.hover : t.panel;
-  const stroke = error ? t.danger : focus ? t.accent : t.line;
+  const stroke = error ? t.danger : focus ? t.accent : state === "hover" ? t.muted : t.line;
   const value = error ? "14/13/2026" : "Mar 14, 2026";
-  let out = rect(8, 8, w - 16, 32, fill, 4, stroke, focus || error ? 1.5 : 1);
+  let out = "";
+  if (state === "focus") out += rect(5, 5, w - 10, 38, "none", 6, t.accentSoft, 3);
+  out += rect(8, 8, w - 16, 32, fill, 4, stroke, focus || error ? 1.5 : 1);
   out += `<path d="M20 18h10v10H20zM20 21h10M23 16v4M27 16v4" stroke="${t.muted}" fill="none" stroke-width="1.2"/>`;
   out += text(40, 29, value, error ? t.danger : t.text, 13);
   if (error) out += text(10, 58, "Enter a date as mm/dd/yyyy", t.danger, 12);
@@ -174,17 +176,18 @@ function dateOpen(t: Theme, w: number, state: string): string {
 }
 
 // Relation picker (single record select with search).
+// Invented companies with plain colour squares: never real brands or logos in fixtures.
 const COMPANIES = [
-  ["Airbnb", "#ff5a5f"],
-  ["Anthropic", "#d97757"],
-  ["Linear", "#5e6ad2"],
-  ["Qonto", "#1f1f1f"],
-  ["Stripe", "#635bff"],
-  ["Vercel", "#000000"],
+  ["Northwind", "#e5484d"],
+  ["Bluefin Labs", "#3b82f6"],
+  ["Lumen & Co", "#8b5cf6"],
+  ["Orchard", "#10b981"],
+  ["Kestrel", "#f59e0b"],
+  ["Tidewell", "#64748b"],
 ] as const;
 
 function relation(t: Theme, w: number, state: string): string {
-  const typed = state === "filled" ? "li" : state === "empty" ? "Zz" : "";
+  const typed = state === "filled" ? "lu" : state === "empty" ? "Zz" : "";
   let out = rect(1, 1, w - 2, 278, t.panel, 6, t.line);
   out += rect(
     8,
@@ -201,7 +204,7 @@ function relation(t: Theme, w: number, state: string): string {
     state === "empty"
       ? []
       : state === "filled"
-        ? COMPANIES.filter(([n]) => n.toLowerCase().includes("li"))
+        ? COMPANIES.filter(([n]) => n.toLowerCase().includes("lu"))
         : COMPANIES;
   if (!rows.length) {
     out += text(18, 76, "No results", t.muted, 13);
@@ -215,7 +218,7 @@ function relation(t: Theme, w: number, state: string): string {
       out += rect(6, y, w - 12, 30, t.hover, 4);
     out += rect(16, y + 8, 14, 14, color, 3);
     out += text(38, y + 20, name, t.text, 13);
-    if (name === "Linear" && state !== "filled")
+    if (name === "Lumen & Co" && state !== "filled")
       out += `<path d="M${w - 26} ${y + 15}l3 3 6-6" stroke="${t.accent}" fill="none" stroke-width="1.6"/>`;
   });
   return out;
@@ -228,18 +231,18 @@ const COLUMNS = [
     "#d7ecff",
     "#1b3a5c",
     [
-      ["Airbnb", "$12,000"],
-      ["Qonto", "$4,500"],
+      ["Northwind", "$12,000"],
+      ["Orchard", "$4,500"],
     ],
   ],
-  ["Meeting", "#ffe8c7", "#4a3511", [["Linear", "$30,000"]]],
+  ["Meeting", "#ffe8c7", "#4a3511", [["Lumen & Co", "$30,000"]]],
   [
     "Proposal",
     "#e6dcff",
     "#33254f",
     [
-      ["Stripe", "$85,000"],
-      ["Vercel", "$18,200"],
+      ["Kestrel", "$85,000"],
+      ["Tidewell", "$18,200"],
     ],
   ],
   ["Customer", "#d5f5e0", "#173d26", []],
@@ -327,9 +330,9 @@ function screen(t: Theme): string {
     text(380, 78, "Sort", t.muted, 13);
   out += `<line x1="220" x2="${W}" y1="96" y2="96" stroke="${t.line}"/>`;
   out += `<g transform="translate(232 104)">${board(t, 1180, "default")}</g>`;
-  // Date picker opened from the Airbnb card's close date.
+  // Date picker opened from the first card's close date.
   out += `<g transform="translate(420 190)">${dateOpen(t, 280, "open")}</g>`;
-  // Relation menu opened from the Stripe card's company.
+  // Relation menu opened from a Proposal card's company.
   out += `<g transform="translate(1010 170)">${relation(t, 240, "default")}</g>`;
   return out;
 }
@@ -494,26 +497,31 @@ const PARTS: FixturePart[] = [
         },
         states: states(
           [
-            { state: "default", h: 48, draw: dateField },
-            { state: "hover", h: 48, draw: dateField },
+            {
+              state: "default",
+              h: 48,
+              draw: dateField,
+              note: "Grey 1px border, date in body text",
+            },
+            { state: "hover", h: 48, draw: dateField, note: "Border darkens, fill turns grey" },
             {
               state: "focus",
               h: 48,
               draw: dateField,
-              note: "Focus moves the caret into the field; the grid stays closed until Enter or a click.",
+              note: "Accent border with a soft 3px ring",
             },
-            { state: "open", h: 356, draw: dateOpen },
+            { state: "open", h: 356, draw: dateOpen, note: "Month grid opens under the field" },
             {
               state: "empty",
               h: 356,
               draw: dateOpen,
-              note: "No date yet: nothing is filled; today keeps its outline.",
+              note: "No day filled; today keeps its outline",
             },
             {
               state: "error",
               h: 68,
               draw: dateField,
-              note: "An impossible date keeps the typed text and explains the format below.",
+              note: "Red border and a format hint below",
             },
           ],
           280,
@@ -597,7 +605,7 @@ const PARTS: FixturePart[] = [
         note: null,
       },
       notes:
-        "Picks one company for a record. Search sits in the menu, results show each company's logo, the current one is ticked, and an empty search offers Add new.",
+        "Picks one company for a record. Search sits in the menu, each result has a colour square, the current one is ticked, and an empty search offers Add new.",
       matches: [DICE, HEXTA],
       teardown: {
         source: {
@@ -608,20 +616,25 @@ const PARTS: FixturePart[] = [
         },
         states: states(
           [
-            { state: "default", h: 280, draw: relation },
-            { state: "hover", h: 280, draw: relation },
-            { state: "focus", h: 280, draw: relation },
+            {
+              state: "default",
+              h: 280,
+              draw: relation,
+              note: "Search on top, current company ticked",
+            },
+            { state: "hover", h: 280, draw: relation, note: "Row under the pointer turns grey" },
+            { state: "focus", h: 280, draw: relation, note: "Search box gets the accent border" },
             {
               state: "filled",
               h: 280,
               draw: relation,
-              note: "Results narrow as you type; the first one is highlighted for Enter.",
+              note: "Typing narrows the list; first row ready",
             },
             {
               state: "empty",
               h: 280,
               draw: relation,
-              note: "No results keeps the menu's height and offers Add new.",
+              note: "No results, Add new in the footer",
             },
           ],
           240,
@@ -644,7 +657,7 @@ const PARTS: FixturePart[] = [
         grades: [
           {
             id: DICE.id,
-            grade: "exact",
+            grade: "close",
             diff: {
               same: [
                 "Search inside the menu",
@@ -653,7 +666,7 @@ const PARTS: FixturePart[] = [
                 "Empty state with an action",
               ],
               missing: [],
-              differs: ["Logos need a render slot per item"],
+              differs: ["Each row needs a slot for its colour square"],
             },
           },
           {
@@ -695,21 +708,33 @@ const PARTS: FixturePart[] = [
         source: { path: BOARD_PATH, line: 64, component: "RecordBoard", url: blob(BOARD_PATH, 64) },
         states: states(
           [
-            { state: "default", h: 236, phoneH: 236, draw: board },
-            { state: "hover", h: 236, phoneH: 236, draw: board },
+            {
+              state: "default",
+              h: 236,
+              phoneH: 236,
+              draw: board,
+              note: "Coloured stage chips with card counts",
+            },
+            {
+              state: "hover",
+              h: 236,
+              phoneH: 236,
+              draw: board,
+              note: "Card border darkens and it lifts",
+            },
             {
               state: "selected",
               h: 236,
               phoneH: 236,
               draw: board,
-              note: "The card tilts and the drop slot is outlined in the accent.",
+              note: "Dragged card tilts; drop slot outlined",
             },
             {
               state: "empty",
               h: 236,
               phoneH: 236,
               draw: board,
-              note: "Empty columns keep their header and offer + New.",
+              note: "Columns keep their header, offer + New",
             },
           ],
           640,
