@@ -1245,6 +1245,9 @@ export const kitRenderSchema = z
     state: z.enum(PART_STATES),
     variant: z.enum(SCREEN_VARIANTS),
     key: z.string().trim().min(1),
+    /** The render's size in px, set by build-sites from the file so a page lays it out as is. */
+    width: z.number().int().positive().optional(),
+    height: z.number().int().positive().optional(),
   })
   .strict();
 export type KitRender = z.output<typeof kitRenderSchema>;
