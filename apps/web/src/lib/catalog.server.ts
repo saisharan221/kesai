@@ -1283,12 +1283,19 @@ const HERO_TYPES = [
   "calendar",
 ];
 /** The landing board: these date pickers render full-size when live; others fill in. */
+// Real pickers that read well side by side, Origin UI first. Extras cover any that drop out of the
+// set, so the board never falls through to an entry that isn't a picker.
 const STAGE_IDS = [
+  "coss/p-date-picker-1",
   "watermelon/date-picker-1",
   "chakra-ui/date-picker",
-  "beui/date-range-picker",
   "uiarc/date-picker",
+  "mantine/date-picker",
+  "react-aria-components/date-picker",
+  "intentui/date-picker-example",
 ];
+/** Libraries tried first for "Drag the line": well-made, familiar, and fair to compare. */
+const SWIPE_LEAD_LIBS = ["coss", "shadcn", "react-aria-components", "intentui", "hextaui"];
 const SWIPE_TYPES = ["calendar", "accordion", "chart", "tabs", "card", "date-picker"];
 const VIEWER_ID = "panelo/balance-chart";
 /** How many of each set's entries are sampled for tiles. */
@@ -1435,6 +1442,12 @@ export function getLandingData(): Promise<LandingData> {
           const h = row?.heightDesktop ?? 0;
           return row && showable(row) && !row.autoOpen && h >= 220 && h <= 480 ? [row] : [];
         });
+        const lead = (lib: string) => {
+          const i = SWIPE_LEAD_LIBS.indexOf(lib);
+          return i === -1 ? SWIPE_LEAD_LIBS.length : i;
+        };
+        // Stable: within the same lead rank the set's own order holds.
+        pool.sort((a, b) => lead(a.lib) - lead(b.lib));
         let pair: SwipePair | null = null;
         for (let i = 0; i < pool.length && !pair; i++) {
           for (let j = i + 1; j < pool.length && !pair; j++) {
