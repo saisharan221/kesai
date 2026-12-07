@@ -21,7 +21,6 @@ const CARD =
   'div[data-kesai-src="packages/ui/primitives/card.tsx:21"]:has([data-kesai-src="' +
   FILE +
   ':380"])';
-const EMAILS = `${CARD} input[name$=".email"], ${CARD} input[type="email"]`;
 const ROLE = `${CARD} button[role="combobox"]`;
 const LISTBOX = '[role="listbox"]';
 const HANDLES = `${CARD} span[role="button"]`;

@@ -344,6 +344,7 @@ export function menuChecks(o: {
       run: async (page) => {
         await open(page);
         const url = page.url();
+        // biome-ignore lint/performance/useDomNodeTextContent: visible text is the point: the page changed
         const before = await page.evaluate(() => document.body.innerText.length);
         await page.keyboard.press("Enter");
         await pause(page, 1500);
@@ -352,6 +353,7 @@ export function menuChecks(o: {
           .first()
           .isVisible()
           .catch(() => false));
+        // biome-ignore lint/performance/useDomNodeTextContent: visible text is the point: the page changed
         const after = await page.evaluate(() => document.body.innerText.length);
         const pass = page.url() !== url || (closed && after !== before);
         return {
@@ -551,6 +553,7 @@ export function comboChecks(o: {
         await page.keyboard.press("Enter");
         await pause(page, 800);
         const open2 = await shown(page);
+        // biome-ignore lint/performance/useDomNodeTextContent: visible text is the point: the page changed
         const body = await page.evaluate(() => document.body.innerText);
         const pass = !open2 && !!target && body.includes(target);
         return {
