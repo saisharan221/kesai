@@ -1,0 +1,1031 @@
+{
+  "capturedAt": "2026-12-07T04:43:13.358Z",
+  "instance": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx",
+      "line": 92,
+      "component": "NavigationDrawer",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx#L92",
+      "text": "export const NavigationDrawer = ({"
+    },
+    "tagged": {
+      "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx",
+      "line": 159,
+      "component": "NavigationDrawer",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx#L159",
+      "element": "StyledAnimatedContainer",
+      "text": "<StyledAnimatedContainer",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "companies.navigation-drawer.default.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f9f9f9",
+        "observed": "#f9f9f9",
+        "share": 0.94,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "companies.navigation-drawer.default.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#191919",
+        "observed": "#191919",
+        "share": 0.939,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "companies.navigation-drawer.hover.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f9f9f9",
+        "observed": "#f9f9f9",
+        "share": 0.911,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "companies.navigation-drawer.hover.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#191919",
+        "observed": "#191919",
+        "share": 0.91,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "companies.navigation-drawer.focus.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f9f9f9",
+        "observed": "#f9f9f9",
+        "share": 0.934,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "companies.navigation-drawer.focus.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#191919",
+        "observed": "#191919",
+        "share": 0.933,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "companies.navigation-drawer.open.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f9f9f9",
+        "observed": "#f9f9f9",
+        "share": 0.933,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "companies.navigation-drawer.open.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1528,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#191919",
+        "observed": "#191919",
+        "share": 0.932,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "selected": "shown in default: the current page (Companies) is the selected row; another page is another route",
+    "filled": "not applicable: the drawer has no field",
+    "empty": "not applicable: the Workspace list always holds the standard objects",
+    "loading": "not captured: the list renders with the app shell, in under a frame here",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not applicable: nothing in the drawer is disabled"
+  },
+  "keyboard": [
+    {
+      "id": "nav-landmark",
+      "check": "The drawer is a named navigation landmark",
+      "pass": false,
+      "note": "the drawer is not a navigation landmark (no nav element or role): a screen reader can't jump to it",
+      "observed": {
+        "landmark": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "current-page-marked",
+      "check": "Exactly one link, the current page's, carries aria-current",
+      "pass": true,
+      "observed": {
+        "marked": [
+          "Companies"
+        ]
+      }
+    },
+    {
+      "id": "nav-links-reachable",
+      "check": "Tab from the page start reaches every link and group in the drawer",
+      "pass": true,
+      "observed": {
+        "reached": [
+          "Companies",
+          "People",
+          "Opportunities",
+          "Tasks",
+          "Notes",
+          "Dashboards",
+          "Automations",
+          "Campaigns"
+        ]
+      }
+    },
+    {
+      "id": "enter-follows-link",
+      "check": "Enter on a focused link goes to its page",
+      "pass": false,
+      "note": "Enter on \"People\" neither navigated nor fired kesai:run",
+      "observed": {
+        "name": "People",
+        "moved": false,
+        "runs": 0,
+        "url": "http://localhost:3020/objects/companies"
+      }
+    },
+    {
+      "id": "group-expands",
+      "check": "Enter on a collapsed group opens it and shows its links; Enter again closes it",
+      "pass": true,
+      "observed": {
+        "name": "Automations",
+        "before": 8,
+        "after": 11,
+        "expanded": "true",
+        "collapsed": "false"
+      }
+    },
+    {
+      "id": "switcher-opens",
+      "check": "Enter on the workspace switcher opens its menu; Escape closes it and leaves focus on the switcher",
+      "pass": true,
+      "observed": {
+        "opened": "true",
+        "menu": true,
+        "closed": "false",
+        "focus": {
+          "on": true,
+          "tag": "div",
+          "name": "NNorthstar Demo"
+        }
+      }
+    },
+    {
+      "id": "controls-named",
+      "check": "Every control in the drawer (links, icon buttons, resize handle) has a name",
+      "pass": true,
+      "observed": {
+        "total": 16,
+        "unnamed": []
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop in the drawer shows a visible focus indicator",
+      "pass": false,
+      "note": "1 of 16 Tab stops show neither an outline nor a box-shadow (button \"Edit navigation\")",
+      "observed": [
+        {
+          "name": "div \"NNorthstar Demo\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Search\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Collapse sidebar\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Home\"",
+          "visible": true
+        },
+        {
+          "name": "button \"AI\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Settings\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Edit navigation\"",
+          "visible": false
+        },
+        {
+          "name": "a \"Companies\"",
+          "visible": true
+        },
+        {
+          "name": "a \"People\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Opportunities\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Tasks\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Notes\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Dashboards\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Automations\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Campaigns\"",
+          "visible": true
+        },
+        {
+          "name": "div \"Resize navigation drawer\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".s121o0g0"
+        ]
+      }
+    ],
+    "passes": 17,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:42:32.754Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "drawer",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "drawer",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "drawer",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "drawer",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "drawer",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "drawer",
+        "property": "width",
+        "value": "220px"
+      },
+      {
+        "element": "workspace-switcher",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "workspace-switcher",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "workspace-switcher",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "workspace-switcher",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "workspace-switcher",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "workspace-switcher",
+        "property": "width",
+        "value": "154px"
+      },
+      {
+        "element": "header-button",
+        "property": "radius",
+        "value": "16px"
+      },
+      {
+        "element": "header-button",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "header-button",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "header-button",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "header-button",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "header-button",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "header-button",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "header-button",
+        "property": "width",
+        "value": "24px"
+      },
+      {
+        "element": "tab",
+        "property": "padding",
+        "value": "0px 6px"
+      },
+      {
+        "element": "tab",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 42
+        }
+      },
+      {
+        "element": "tab",
+        "property": "radius",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 26
+        }
+      },
+      {
+        "element": "tab",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 40
+        }
+      },
+      {
+        "element": "tab",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 41
+        }
+      },
+      {
+        "element": "tab",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "tab",
+        "property": "color",
+        "value": "#333333",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 30
+        }
+      },
+      {
+        "element": "tab",
+        "property": "background",
+        "value": "color(display-p3 0 0 0 / 0.039)",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 23
+        }
+      },
+      {
+        "element": "tab",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "tab",
+        "property": "width",
+        "value": "68.7px"
+      },
+      {
+        "element": "section-title",
+        "property": "padding",
+        "value": "4px 2px 4px 4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawerSectionTitle.tsx",
+          "line": 23
+        }
+      },
+      {
+        "element": "section-title",
+        "property": "radius",
+        "value": "16px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawerSectionTitle.tsx",
+          "line": 19
+        }
+      },
+      {
+        "element": "section-title",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "section-title",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "section-title",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "section-title",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "section-title",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "section-title",
+        "property": "width",
+        "value": "208px"
+      },
+      {
+        "element": "link",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "link",
+        "property": "radius",
+        "value": "16px"
+      },
+      {
+        "element": "link",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "link",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "link",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "link",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "link",
+        "property": "background",
+        "value": "color(display-p3 0 0 0 / 0.039)",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawerItem.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "link",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawerItem.tsx",
+          "line": 61
+        }
+      },
+      {
+        "element": "link",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "link",
+        "property": "width",
+        "value": "208px"
+      },
+      {
+        "element": "resize-handle",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "resize-handle",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "resize-handle",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "resize-handle",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "resize-handle",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "resize-handle",
+        "property": "width",
+        "value": "8px"
+      },
+      {
+        "element": "drawer",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "workspace-switcher",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "header-button",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "tab",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 30
+        }
+      },
+      {
+        "element": "tab",
+        "property": "background",
+        "value": "color(display-p3 1 1 1 / 0.059)",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/navigation/components/MainNavigationDrawerTab.tsx",
+          "line": 23
+        }
+      },
+      {
+        "element": "section-title",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "property": "background",
+        "value": "color(display-p3 1 1 1 / 0.059)",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawerItem.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "resize-handle",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "header-button",
+        "property": "background",
+        "durationMs": 100,
+        "easing": "ease",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "background",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "hover"
+      },
+      {
+        "element": "tab",
+        "property": "gap",
+        "durationMs": 300,
+        "easing": "ease",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:42:32.890Z",
+    "elements": [
+      {
+        "element": "drawer",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "workspace-switcher",
+        "rect": {
+          "x": 0.0364,
+          "y": 0.0106,
+          "w": 0.7,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "header-button",
+        "rect": {
+          "x": 0.7364,
+          "y": 0.0128,
+          "w": 0.1091,
+          "h": 0.0267
+        },
+        "variant": "light"
+      },
+      {
+        "element": "tab",
+        "rect": {
+          "x": 0.0273,
+          "y": 0.0594,
+          "w": 0.3124,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "section-title",
+        "rect": {
+          "x": 0.0273,
+          "y": 0.1067,
+          "w": 0.9455,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0273,
+          "y": 0.14,
+          "w": 0.9455,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "resize-handle",
+        "rect": {
+          "x": 0.9818,
+          "y": 0,
+          "w": 0.0182,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "drawer",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "workspace-switcher",
+        "rect": {
+          "x": 0.0364,
+          "y": 0.0106,
+          "w": 0.7,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "header-button",
+        "rect": {
+          "x": 0.7364,
+          "y": 0.0128,
+          "w": 0.1091,
+          "h": 0.0267
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "tab",
+        "rect": {
+          "x": 0.0273,
+          "y": 0.0594,
+          "w": 0.3124,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "section-title",
+        "rect": {
+          "x": 0.0273,
+          "y": 0.1067,
+          "w": 0.9455,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0273,
+          "y": 0.14,
+          "w": 0.9455,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "resize-handle",
+        "rect": {
+          "x": 0.9818,
+          "y": 0,
+          "w": 0.0182,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through-drawer",
+      "file": "recordings/companies.navigation-drawer.tab-through-drawer.light.webm",
+      "frames": [
+        "recordings/companies.navigation-drawer.tab-through-drawer.01.light.webp",
+        "recordings/companies.navigation-drawer.tab-through-drawer.02.light.webp",
+        "recordings/companies.navigation-drawer.tab-through-drawer.03.light.webp",
+        "recordings/companies.navigation-drawer.tab-through-drawer.04.light.webp",
+        "recordings/companies.navigation-drawer.tab-through-drawer.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "From the page start: the workspace switcher"
+        },
+        {
+          "key": "Tab",
+          "note": "Search"
+        },
+        {
+          "key": "Tab",
+          "note": "Collapse sidebar"
+        },
+        {
+          "key": "Tab",
+          "note": "The resize handle or the Home tab"
+        },
+        {
+          "key": "Tab",
+          "note": "The next tab"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21869
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through-drawer",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Northstar Demo, not expanded, has popup menu"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Search"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Collapse sidebar"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Home, current item, not disabled"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:43:13.358Z"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
+}

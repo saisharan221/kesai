@@ -8,11 +8,14 @@
  */
 import { CHECKS } from "./suite.ts";
 // Loaded for what it adds to CHECKS: a toolbar's checks.
+import "./board.ts";
 import "./colourpicker.ts";
 import "./combobox.ts";
 import "./table.ts";
 import "./tabs.ts";
 import "./datepicker.ts";
+import "./fields.ts";
+import "./nav.ts";
 import "./toolbar.ts";
 
 export interface RecordedCheck {
