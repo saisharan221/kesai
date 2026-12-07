@@ -16,11 +16,11 @@ describe("seo", () => {
     expect(value("og:description")).toBe(
       "Every component, compared side by side across libraries.",
     );
-    expect(value("og:image")).toBe("https://kesai.dev/og.png");
+    expect(value("og:image")).toMatch(/^https:\/\/kesai\.dev\/og\.png\?v=[0-9a-f]{10}$/);
     expect(value("og:url")).toBe("https://kesai.dev/");
     expect(value("og:type")).toBe("website");
     expect(value("twitter:card")).toBe("summary_large_image");
-    expect(value("twitter:image")).toBe("https://kesai.dev/og.png");
+    expect(value("twitter:image")).toMatch(/^https:\/\/kesai\.dev\/og\.png\?v=[0-9a-f]{10}$/);
   });
 
   it("emits article metadata and the article's own image for blog posts", () => {

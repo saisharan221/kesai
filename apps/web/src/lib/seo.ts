@@ -1,3 +1,5 @@
+import { OG_IMAGES } from "./og-images.ts";
+
 type JsonLd = Record<string, unknown>;
 
 export function encodePathSegment(segment: string): string {
@@ -63,7 +65,7 @@ export function seo({
 }: SeoInput) {
   const url = canonicalUrl(siteUrl, path);
   const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
-  const imageUrl = image ?? `${siteUrl.replace(/\/+$/, "")}/og.png`;
+  const imageUrl = image ?? `${siteUrl.replace(/\/+$/, "")}${OG_IMAGES.main}`;
   const width = image ? imageWidth : 1200;
   const height = image ? imageHeight : 630;
   const meta: MetaTag[] = [
