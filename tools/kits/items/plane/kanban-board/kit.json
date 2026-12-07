@@ -1,0 +1,48 @@
+{
+  "site": "plane",
+  "screen": "board",
+  "part": "kanban-board",
+  "title": "Plane-style kanban board",
+  "description": "Work items in one column per workflow state, with property pills on each card. Cards move by pointer drag or from the keyboard (Space, arrows, Space), every move is announced, and columns collapse to a strip.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "card"
+  },
+  "credit": "Behaviour modelled on Plane (AGPL-3.0); no Plane code",
+  "fixes": [
+    {
+      "check": "link-name",
+      "note": "Every card is a button named by its id and title, and every pill, header and footer button has a name."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Each card shows an inset 2px ring when focused, and every header button, actions button and pill shows an outline ring."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/plane/kanban-board.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "plane-kanban-board.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "plane-kanban-board-data.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "kanban-board.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/kanban-board.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <KanbanBoard /> in a sized parent. Moves dispatch kesai:run ({ value, column }) and call onMove(cardId, columnId, index); onOpen, onAdd, onAction are optional.",
+  "theme": "Plane's look as scoped --kkb-* variables (light, dark; \"auto\" follows .dark); theme=\"host\" uses your shadcn tokens. Adds a focus colour the original lacks."
+}
