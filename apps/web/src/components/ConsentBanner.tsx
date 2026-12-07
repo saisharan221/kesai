@@ -1,6 +1,6 @@
-// First-party cookie consent banner and preferences dialog backed by Google Consent Mode v2.
-// Renders only when Google Tag Manager (`site.GTM_ID`) is configured. Analytics stays denied by
-// default until the visitor accepts, and Global Privacy Control (GPC) is respected silently.
+// First-party cookie consent banner and preferences dialog wired to Google Consent Mode v2 and
+// PostHog opt-in/opt-out. Renders when either GTM or PostHog is configured. Analytics stays denied
+// by default until the visitor accepts, and Global Privacy Control (GPC) is respected silently.
 import { Button, cn, Icon, iconButton } from "@cc/ui";
 import { useEffect, useState } from "react";
 import {
@@ -9,17 +9,20 @@ import {
   readStoredConsent,
   saveConsent,
 } from "../lib/consent.ts";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { toast } from "../lib/store.ts";
 
 type ViewMode = "closed" | "banner" | "preferences";
+
+const ANALYTICS_ENABLED = Boolean(site.GTM_ID || POSTHOG_ENABLED);
 
 export function ConsentBanner({ platform = false }: { platform?: boolean }) {
   const [view, setView] = useState<ViewMode>("closed");
   const [analytics, setAnalytics] = useState(false);
 
   useEffect(() => {
-    if (!site.GTM_ID) return;
+    if (!ANALYTICS_ENABLED) return;
     const stored = readStoredConsent();
     if (stored) {
       setAnalytics(stored.analytics);
@@ -52,7 +55,7 @@ export function ConsentBanner({ platform = false }: { platform?: boolean }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [view]);
 
-  if (!site.GTM_ID || view === "closed") return null;
+  if (!ANALYTICS_ENABLED || view === "closed") return null;
 
   const commit = (allowAnalytics: boolean, notify = false) => {
     saveConsent(allowAnalytics);
@@ -78,8 +81,8 @@ export function ConsentBanner({ platform = false }: { platform?: boolean }) {
             <h2 className="text-sm font-medium text-fg">Cookies &amp; analytics</h2>
           </div>
           <p className="mt-2 text-meta leading-relaxed text-fg-muted">
-            Essential cookies keep sign-in and theme working. Optional Google Analytics helps us see
-            which component comparisons are useful. No ad tracking.
+            Essential cookies keep sign-in and theme working. Optional analytics help us see which
+            component comparisons are useful. No ad tracking.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Button variant="secondary" size="sm" className="flex-1" onClick={() => commit(false)}>
@@ -162,11 +165,11 @@ export function ConsentBanner({ platform = false }: { platform?: boolean }) {
                 htmlFor="consent-analytics-switch"
                 className="block cursor-pointer text-sm font-medium text-fg"
               >
-                Analytics (Google Analytics 4)
+                Analytics
               </label>
               <p className="mt-1 text-meta text-fg-muted">
                 Helps us understand page views and which libraries or comparisons people use most
-                via Google Consent Mode v2.
+                via Google Analytics and PostHog (EU).
               </p>
             </div>
             <button

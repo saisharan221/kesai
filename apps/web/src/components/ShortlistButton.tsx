@@ -1,6 +1,8 @@
 import { cn, Icon, iconButton } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { shortlist, shortlistSearch, toast } from "../lib/store.ts";
 
 /** Header entry point: a star with the count as a badge once something is starred. The badge
@@ -52,6 +54,7 @@ export function ShortlistToggle({
   name: string;
   className?: string;
 }) {
+  const posthog = usePostHog();
   const ids = shortlist.use();
   const picked = ids.includes(id);
   return (
@@ -62,6 +65,11 @@ export function ShortlistToggle({
       data-tip={picked ? "Remove from shortlist" : "Add to shortlist"}
       onClick={() => {
         const on = shortlist.toggle(id);
+        if (POSTHOG_ENABLED) {
+          posthog?.capture(on ? "shortlist_item_added" : "shortlist_item_removed", {
+            preview_id: id,
+          });
+        }
         toast(on ? `${name} shortlisted` : `${name} removed`, on ? "ok" : "default");
       }}
       className={cn(

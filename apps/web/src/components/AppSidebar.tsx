@@ -17,6 +17,7 @@ import {
   SHORTLIST,
   SUBMIT,
 } from "../lib/nav.ts";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { shortlist } from "../lib/store.ts";
 import { AuthControls } from "./AuthControls.tsx";
@@ -143,7 +144,7 @@ export function AppSidebar({
               {SUBMIT.label}
             </NavLink>
           </li>
-          {site.GTM_ID && (
+          {(site.GTM_ID || POSTHOG_ENABLED) && (
             <li>
               <button
                 type="button"

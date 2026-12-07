@@ -1,5 +1,6 @@
 import { button, input } from "@cc/ui";
 import { Show, SignInButton } from "@clerk/tanstack-react-start";
+import { usePostHog } from "@posthog/react";
 import {
   createFileRoute,
   Link,
@@ -9,6 +10,7 @@ import {
 import { useEffect, useState } from "react";
 import { confirmAgentClaim, getAgentClaimStatus } from "../lib/agent-auth.functions.ts";
 import type { ClaimStatusResult } from "../lib/agent-auth.server.ts";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 
@@ -36,6 +38,7 @@ export const Route = createFileRoute("/agent/claim")({
 });
 
 function AgentClaimPage() {
+  const posthog = usePostHog();
   const { token } = Route.useSearch();
   const { clerkPublishableKey } = useLoaderData({ from: "__root__" });
   const clerkEnabled = Boolean(clerkPublishableKey);
@@ -77,6 +80,10 @@ function AgentClaimPage() {
     try {
       const res = await confirmAgentClaim({ data: { attemptToken: token, userCode } });
       if (res.ok) {
+        if (POSTHOG_ENABLED) {
+          posthog?.capture("agent_claim_confirmed");
+          posthog?.logger?.info("agent claim confirmed");
+        }
         setConfirmedId(res.registrationId);
       } else {
         setError(res.error);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import {
+  ANALYTICS_COOKIE_RE,
   buildGtmConsentBootScript,
   CONSENT_STORAGE_KEY,
   parseConsentRecord,
@@ -65,5 +66,14 @@ describe("consent helpers", () => {
     expect(script).toContain("ad_user_data: 'denied'");
     expect(script).toContain("ad_personalization: 'denied'");
     expect(script).toContain("url_passthrough");
+  });
+
+  it("matches both GA4 and PostHog analytics cookies for cleanup on opt-out", () => {
+    expect(ANALYTICS_COOKIE_RE.test("_ga")).toBe(true);
+    expect(ANALYTICS_COOKIE_RE.test("_ga_ABC123")).toBe(true);
+    expect(ANALYTICS_COOKIE_RE.test("ph_phc_test_posthog")).toBe(true);
+    expect(ANALYTICS_COOKIE_RE.test("__ph_opt_in_out_phc_test")).toBe(true);
+    expect(ANALYTICS_COOKIE_RE.test("__session")).toBe(false);
+    expect(ANALYTICS_COOKIE_RE.test("kesai-theme")).toBe(false);
   });
 });
