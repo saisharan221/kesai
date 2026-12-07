@@ -12,6 +12,7 @@ import { References } from "../components/design/References.tsx";
 import { SkillCompare } from "../components/design/SkillCompare.tsx";
 import { Tells } from "../components/design/Tells.tsx";
 import { Workflow } from "../components/design/Workflow.tsx";
+import { OG_IMAGES } from "../lib/og-images.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { fetchDesignPage } from "../lib/sites.functions.ts";
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/design")({
       title: TITLE,
       description: DESCRIPTION,
       path: "/design",
-      image: `${site.SITE_URL.replace(/\/+$/, "")}/og-design.png`,
+      image: `${site.SITE_URL.replace(/\/+$/, "")}${OG_IMAGES.design}`,
       imageWidth: 1200,
       imageHeight: 630,
     }),

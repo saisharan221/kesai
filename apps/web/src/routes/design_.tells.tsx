@@ -5,6 +5,7 @@ import { TELLS } from "@cc/core/design-playbook";
 import { createFileRoute, Link, type SearchSchemaInput, useNavigate } from "@tanstack/react-router";
 import { MEASURED, TELLS_PATH, tellAnchor } from "../components/tells/groups.ts";
 import { type Measure, TellsCatalogue } from "../components/tells/TellsCatalogue.tsx";
+import { OG_IMAGES } from "../lib/og-images.ts";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/design_/tells")({
       title: TITLE,
       description: DESCRIPTION,
       path: TELLS_PATH,
-      image: `${site.SITE_URL.replace(/\/+$/, "")}/og-tells.png`,
+      image: `${site.SITE_URL.replace(/\/+$/, "")}${OG_IMAGES.tells}`,
       imageWidth: 1200,
       imageHeight: 630,
     }),
