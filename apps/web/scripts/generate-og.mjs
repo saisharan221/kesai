@@ -73,7 +73,6 @@ const MIME = { ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" 
 function dataUri(file) {
   return `data:${MIME[path.extname(file)]};base64,${readFileSync(file).toString("base64")}`;
 }
-const media = (name) => dataUri(path.join(PUBLIC_DIR, "media", "design", name));
 
 const manropeB64 = readFileSync(
   findFontFile("manrope", "manrope-latin-wght-normal.woff2"),
