@@ -118,6 +118,15 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     ],
     focus: [{ focus: q('[data-kesai-part="filter-bar"] [data-kesai-save]') }],
   },
+  "umami/world-map": {
+    // Germany: the 41st country path. Pointer events place the tooltip, as a real pointer does.
+    hover: [
+      {
+        point: () =>
+          document.querySelectorAll('[data-kesai-part="world-map"] [data-kesai-item]')[40],
+      },
+    ],
+  },
   "umami/metrics-bar": {
     hover: [
       {

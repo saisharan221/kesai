@@ -2,8 +2,16 @@
   "site": "umami",
   "repo": "https://github.com/umami-software/umami",
   "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
-  "generatedAt": "2026-12-07T04:41:27.007Z",
+  "generatedAt": "2026-12-07T04:54:01.309Z",
   "files": {
+    "public/datamaps.world.json": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "public/intl/country/en-US.json": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "public/intl/messages/en-US.json": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
@@ -80,7 +88,27 @@
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
+    "src/components/metrics/WorldMap.module.css": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/WorldMap.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/colors.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/constants.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "src/lib/date.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/filters.ts": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },

@@ -421,6 +421,84 @@
               "checkedAt": "2026-12-07T04:38:20.681Z"
             }
           }
+        },
+        {
+          "slug": "world-map",
+          "label": "World map",
+          "summary": "A flat Mercator map in a bordered card, countries tinted blue by share of visitors.",
+          "type": "chart",
+          "selector": "[data-kesai-src=\"src/components/common/Panel.tsx:52\"]:has(> [data-kesai-component=\"WorldMap\"])",
+          "pad": 8,
+          "box": { "x": 0.1889, "y": 0.6094, "w": 0.5343, "h": 0.3812 },
+          "boxPhone": { "x": 0.0103, "y": 0.3626, "w": 0.9795, "h": 0.3448 },
+          "builtWith": {
+            "name": "react-simple-maps in Umami WorldMap",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/WorldMap.tsx",
+            "note": "ComposableMap (geoMercator) with a ZoomableGroup; fills from colord lighten of the primary blue."
+          },
+          "notes": "Shade is the primary blue lightened by 0.4 x (1 - share): the busiest country is near full blue, the rest pale; strokes are the same blue.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "klar/hex-map",
+              "score": 0.439,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Geography shaded by a metric, in a bordered analytics card",
+                  "Regions coloured by their value, with a lighter fill for less"
+                ],
+                "missing": [
+                  "The whole world: Umami draws every country on a Mercator projection",
+                  "A tooltip that follows the pointer with the country and its visitors",
+                  "Drag and wheel zoom"
+                ],
+                "differs": [
+                  "US states as equal hexagon tiles with labels; Umami uses true country outlines with a blue stroke",
+                  "A ranked list of top regions with changes under the map; Umami's card is the map alone"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/metrics/WorldMap.tsx",
+            "line": 22,
+            "component": "WorldMap",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/WorldMap.tsx#L22"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Countries with visitors shaded blue by their share (France, India and the United Kingdom darkest)"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Germany (country path 41): it fills with the primary blue and a tooltip reads Germany: 5 visitors"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "map-tab-stops", "check": "Tab passes the map in at most one stop, not one per country", "pass": false, "note": "every country path has tabindex 0: 177 unnamed stops before the Traffic panel" },
+              { "id": "map-named", "check": "The map is exposed as one named image", "pass": false, "note": "the svg has no role and no name: a screen reader walks 177 unnamed paths" },
+              { "id": "country-data-reachable", "check": "Each shaded country's visitors can be read without a pointer", "pass": false, "note": "the numbers exist only in a tooltip that follows the mouse: the card has no text at all" },
+              { "id": "country-hover-tooltip", "check": "Pointer over a country shows its name and visitors", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:47:49.895Z"
+            }
+          }
         }
       ]
     },

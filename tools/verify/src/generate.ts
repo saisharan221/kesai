@@ -23,6 +23,7 @@ import { METRICSBAR_CHECKS } from "./metricsbar.ts";
 import { TABLE_CHECKS } from "./table.ts";
 import { TABS_CHECKS } from "./tabs.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
+import { WORLDMAP_CHECKS } from "./worldmap.ts";
 
 const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
 /** Checks kept beside the suite, each inlined only into the spec of a part that has one. */
@@ -34,6 +35,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "tabs.ts"), checks: TABS_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "metricsbar.ts"), checks: METRICSBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "filterbar.ts"), checks: FILTERBAR_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "worldmap.ts"), checks: WORLDMAP_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");

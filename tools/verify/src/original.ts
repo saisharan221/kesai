@@ -130,6 +130,16 @@ export const ORIGINALS: Record<string, Original> = {
       ready: '[data-kesai-src="src/components/input/FilterBar.tsx:225"]',
     },
   },
+  "umami/world-map": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The map card stands on the overview: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(> [data-kesai-component="WorldMap"])',
+      item: "path.rsm-geography",
+      ready: "path.rsm-geography",
+    },
+  },
   "excalidraw/toolbar": {
     url: "http://localhost:3030/",
     adapter: {

@@ -16,6 +16,7 @@ import UmamiFilterBarDemo from "./demos/umami-filter-bar";
 import UmamiMetricsBarDemo from "./demos/umami-metrics-bar";
 import UmamiPagesTableDemo from "./demos/umami-pages-table";
 import UmamiWebsiteSwitcherDemo from "./demos/umami-website-switcher";
+import UmamiWorldMapDemo from "./demos/umami-world-map";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
@@ -30,6 +31,7 @@ const TITLES: Record<string, string> = {
   "umami/metrics-bar": "Umami metrics bar",
   "umami/pages-table": "Umami pages table",
   "umami/website-switcher": "Umami website switcher",
+  "umami/world-map": "Umami world map",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -45,6 +47,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/metrics-bar": UmamiMetricsBarDemo,
   "umami/pages-table": UmamiPagesTableDemo,
   "umami/website-switcher": UmamiWebsiteSwitcherDemo,
+  "umami/world-map": UmamiWorldMapDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
