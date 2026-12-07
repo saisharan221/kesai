@@ -456,6 +456,9 @@ describe("natural-language search & type alias discovery", () => {
     expect(searchTokenGroups("number ticker counter")).toEqual([
       ["number", "ticker", "counter", "stat", "marquee"],
     ]);
+    // Object built-ins are plain words, not synonym entries (fast-check found "__proto__" crashing).
+    expect(searchTokenGroups("__proto__")).toEqual([["__proto__"]]);
+    expect(searchTokenGroups("constructor tostring")).toEqual([["constructor"], ["tostring"]]);
     // All-stopword queries keep original tokens rather than returning empty.
     expect(searchTokenGroups("ui kit")).toEqual([["ui"], ["kit"]]);
   });
