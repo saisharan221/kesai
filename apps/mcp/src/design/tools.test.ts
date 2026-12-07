@@ -893,5 +893,26 @@ describe("design tools on MCP", () => {
     expect((multi2.structuredContent.missing as string[]).join(" ")).not.toContain(
       "Changed screens without an audit",
     );
+
+    // 9. Pill radii (e.g. 999 / 9999 from Tailwind rounded-full) are accepted in specs radius arrays
+    const pillRadiiRes = await call("check_design", {
+      audits: [fixture("strong-radius-round.desktop")],
+      specs: {
+        radius: [9999, 16, 12],
+        shape: {
+          style: "round",
+          radii: [9999, 16, 12],
+          controlRadii: [9999],
+          containerRadii: [16, 12],
+          from: "linear/home",
+          reason: "Pill actions paired with soft 12-16px cards across the app.",
+        },
+        protectedBrand: {
+          radius: [9999, 16],
+          reason: "Brand uses pill CTA buttons.",
+        },
+      },
+    });
+    expect(pillRadiiRes.isError).toBeFalsy();
   });
 });

@@ -158,21 +158,21 @@ const shapeSchema = z
         "The one shape style for every control and container: sharp (0–2px), middle (a crisp, visibly rounded middle), round (pill actions, soft ≥12px containers).",
       ),
     radii: z
-      .array(z.number().nonnegative().max(100))
+      .array(z.number().nonnegative().max(99999))
       .max(4)
       .optional()
       .describe(
-        "The radii the style uses (px, pills aside), largest first, e.g. outer and nested.",
+        "The radii the style uses (px, including pill values like 999/9999), largest first, e.g. outer and nested.",
       ),
     controlRadii: z
-      .array(z.number().nonnegative().max(100))
+      .array(z.number().nonnegative().max(99999))
       .max(4)
       .optional()
       .describe(
-        "Optional per-role radii (px) for controls (buttons, inputs, tabs), e.g. [10] paired with containerRadii: [16].",
+        "Optional per-role radii (px) for controls (buttons, inputs, tabs), e.g. [10] or [9999] for pills paired with containerRadii: [16].",
       ),
     containerRadii: z
-      .array(z.number().nonnegative().max(100))
+      .array(z.number().nonnegative().max(99999))
       .max(4)
       .optional()
       .describe(
@@ -209,7 +209,7 @@ const protectedBrandSchema = z
   .object({
     palette: z.array(z.string().min(1).max(40)).max(6).optional(),
     imagery: z.string().min(1).max(200).optional(),
-    radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
+    radius: z.array(z.number().nonnegative().max(99999)).max(4).optional(),
     surface: z.string().min(1).max(200).optional(),
     reason: z.string().min(1).max(300).optional(),
   })
@@ -225,7 +225,7 @@ const specsSchema = z
     protectedBrand: protectedBrandSchema.optional(),
     typeSizes: z.array(z.number().positive().max(200)).max(8).optional(),
     spacing: z.array(z.number().nonnegative().max(400)).max(8).optional(),
-    radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
+    radius: z.array(z.number().nonnegative().max(99999)).max(4).optional(),
     accentCount: z.number().int().min(0).max(6).optional(),
     fontFamilies: z.array(z.string().min(1).max(60)).max(3).optional(),
     fonts: z
