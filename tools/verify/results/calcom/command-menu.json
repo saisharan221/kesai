@@ -1,0 +1,745 @@
+{
+  "behaviour": {
+    "passed": 10,
+    "total": 10,
+    "checks": [
+      {
+        "id": "open-focuses-input",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.93,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.83
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 640,
+            "h": 474
+          },
+          "original": {
+            "w": 640,
+            "h": 474
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 640,
+            "h": 474
+          },
+          "original": {
+            "w": 640,
+            "h": 474
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 640,
+            "h": 474
+          },
+          "original": {
+            "w": 640,
+            "h": 474
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 640,
+            "h": 474
+          },
+          "original": {
+            "w": 640,
+            "h": 474
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 640,
+            "h": 474
+          },
+          "original": {
+            "w": 640,
+            "h": 474
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 640,
+            "h": 474
+          },
+          "original": {
+            "w": 640,
+            "h": 474
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 640,
+            "h": 450
+          },
+          "original": {
+            "w": 640,
+            "h": 450
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 640,
+            "h": 450
+          },
+          "original": {
+            "w": 640,
+            "h": 450
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T02:58:14.111Z",
+  "kitHash": "kh1:sha256:ac347a79eb19d3a19d0af8eb9f393f1dbabe591f9bb787c061c5ed36a474ad29",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/command-menu/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/command-menu/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/command-menu/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/command-menu/kit-hover-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/command-menu/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/command-menu/kit-selected-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/command-menu/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/command-menu/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 8,
+      "total": 10,
+      "checks": [
+        {
+          "id": "open-focuses-input",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-runs",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": false,
+          "note": "no dialog role or name around the menu: only the search field's placeholder describes it",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "pass": false,
+          "note": "axe scrollable-region-focusable (serious): Scrollable region must have keyboard access",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T02:58:19.486Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3441/demo/?part=calcom/command-menu",
+      "checkedAt": "2026-12-07T02:58:14.111Z",
+      "kitHash": "kh1:sha256:ac347a79eb19d3a19d0af8eb9f393f1dbabe591f9bb787c061c5ed36a474ad29",
+      "behaviour": {
+        "passed": 10,
+        "total": 10,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search commands",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Intro call between Mara Quillon and Odile Brannock - Dec 8 9:00 AM",
+              "to": "Design review between Mara Quillon and Teodor Vask - Dec 9 1:00 PM"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Intro call between Mara Quillon and Odile Brannock - Dec 8 9:00 AM"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": "_r_0_-opt-booking-2",
+              "highlightedId": "_r_0_-opt-booking-2",
+              "highlightedRole": "option",
+              "highlightedAriaSelected": "true",
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "Design review between Mara Quillon and Teodor Vask - Dec 9 1:00 PM",
+              "runs": [
+                "booking-2"
+              ],
+              "urlBefore": "http://localhost:3441/demo/?part=calcom/command-menu",
+              "urlAfter": "http://localhost:3441/demo/?part=calcom/command-menu",
+              "pageChanged": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Search⌘K",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Command menu",
+              "labelledby": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "div \"Commands\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Search commands\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "scrollable-region-focusable",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark",
+                "selected.light",
+                "selected.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 93,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 474
+              },
+              "original": {
+                "w": 640,
+                "h": 474
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.959,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 474
+              },
+              "original": {
+                "w": 640,
+                "h": 474
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 474
+              },
+              "original": {
+                "w": 640,
+                "h": 474
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 474
+              },
+              "original": {
+                "w": 640,
+                "h": 474
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 474
+              },
+              "original": {
+                "w": 640,
+                "h": 474
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 474
+              },
+              "original": {
+                "w": 640,
+                "h": 474
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.962,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 450
+              },
+              "original": {
+                "w": 640,
+                "h": 450
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 83,
+            "structure": 0.883,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 640,
+                "h": 450
+              },
+              "original": {
+                "w": 640,
+                "h": 450
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-move-escape",
+        "steps": [
+          {
+            "key": "⌘K",
+            "spoken": [
+              "dialog, Command menu, modal",
+              "combobox, Search commands, has popup listbox, expanded, active descendant Intro call between Mara Quillon and Odile Brannock - Dec 8 9:00 AM, autocomplete in list, 1 control"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Design review between Mara Quillon and Teodor Vask - Dec 9 1:00 PM, selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Design review between Mara Quillon and Wren Hallowell - Dec 10 8:00 AM, selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "a",
+            "spoken": [
+              "polite: 16 results",
+              "option, Intro call between Mara Quillon and Odile Brannock - Dec 8 9:00 AM, selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Search, has popup dialog, key shortcuts Meta+K"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T02:58:19.464Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/calcom/site.json",
+      "checkedAt": "2026-12-07T02:58:19.486Z",
+      "behaviour": {
+        "passed": 8,
+        "total": 10,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": false,
+            "note": "no dialog role or name around the menu: only the search field's placeholder describes it",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "scrollable-region-focusable",
+            "pass": false,
+            "note": "axe scrollable-region-focusable (serious): Scrollable region must have keyboard access",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-move-escape",
+        "steps": [
+          {
+            "key": "⌘K",
+            "spoken": [
+              "button, New",
+              "combobox, has popup listbox, not expanded, active descendant Workflows wf, 1 control"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "a",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, New"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T02:46:05.524Z"
+      }
+    }
+  ]
+}

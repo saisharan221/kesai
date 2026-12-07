@@ -1,0 +1,33 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "radio-group"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/bookings-tabs.json",
+  "registryPath": "r/calcom/bookings-tabs.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/bookings-tabs.json",
+  "files": [
+    "components/calcom-bookings-tabs.tsx",
+    "tests/bookings-tabs.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "arrow-moves",
+      "note": "Arrow Right (or Down) moves to the next option and picks it, wrapping at the end; Left and Up go back. The original moved focus only and kept the old option picked."
+    },
+    {
+      "check": "group-named",
+      "note": "The options sit in a radiogroup named \"Booking status\"; the original was a group with no name."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <BookingsTabs /> keeps its own value (Upcoming). Pass value and onValueChange to own it, options for other labels, label to rename the group.",
+  "theme": "Cal.com's measured light and dark looks as scoped --kbt-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/bookings-tabs.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:fb4b66f4e799747a9e7206b1e72af9d6b96b0bc3505488c083909895bc6e85ec"
+}
