@@ -4,10 +4,12 @@
 import { button, buttonRow, cn, Icon } from "@cc/ui";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
+  AuthorBylineCard,
   BlogCard,
   CategoryPills,
   PostMeta,
   PoweredByVidenticCta,
+  resolvePostAuthors,
 } from "../../components/BlogCards.tsx";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { fetchBlogPost } from "../../lib/blog.functions.ts";
@@ -43,6 +45,7 @@ export const Route = createFileRoute("/blog/$slug")({
       return { ...head, links: [...head.links, ...links] };
     }
     const section = post.categories[0]?.name ?? null;
+    const authors = resolvePostAuthors(post);
     const head = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
@@ -87,6 +90,7 @@ export const Route = createFileRoute("/blog/$slug")({
             publishedAt: post.publishedAt,
             updatedAt: post.updatedAt,
             authorName: post.author?.name,
+            authors,
             section,
             keywords: post.tags.map((t) => t.name),
             siteName: site.SITE_NAME,
@@ -223,6 +227,10 @@ function Article({ post }: { post: BlogPostDetail }) {
         </ul>
       )}
 
+      <AuthorBylineCard
+        authors={resolvePostAuthors(post)}
+        className="frame mt-12 max-w-3xl border-t border-line/60 pt-8"
+      />
       <ConversionCard />
       <PoweredByVidenticCta className="frame mt-6 max-w-3xl" />
     </article>

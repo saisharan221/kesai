@@ -74,10 +74,27 @@ describe("webflow CMS mapping", () => {
       height: null,
     });
     expect(mapped?.categories).toEqual([{ slug: "announcements", name: "Announcements" }]);
-    expect(mapped?.author).toEqual({ name: "Keenan Arsianto and Saisharan Raja", avatarUrl: null });
+    expect(mapped?.author?.name).toBe("Saisharan Raja");
+    expect(mapped?.authors).toHaveLength(1);
+    expect(mapped?.authors?.[0]?.id).toBe("saisharan");
   });
 
-  it("defaults missing or legacy Kesai authors to Keenan Arsianto and Saisharan Raja and keeps guest authors", () => {
+  it("maps Keenan, Saisharan, blank co-authored, and guest Webflow authors cleanly", () => {
+    const keenan = mapWebflowItem(
+      {
+        id: "6b11854ee05ed57537d7dab8",
+        fieldData: {
+          name: "Design Audit",
+          slug: "design-audit",
+          author: "Keenan",
+          "post-body": "<p>Body</p>",
+        },
+      },
+      "https://kesai.dev",
+    );
+    expect(keenan?.author?.name).toBe("Keenan Arsianto");
+    expect(keenan?.authors?.map((a) => a.name)).toEqual(["Keenan Arsianto"]);
+
     const missing = mapWebflowItem(
       {
         id: "6b11854ee05ed57537d7dab9",
@@ -85,10 +102,8 @@ describe("webflow CMS mapping", () => {
       },
       "https://kesai.dev",
     );
-    expect(missing?.author).toEqual({
-      name: "Keenan Arsianto and Saisharan Raja",
-      avatarUrl: null,
-    });
+    expect(missing?.author?.name).toBe("Keenan Arsianto and Saisharan Raja");
+    expect(missing?.authors?.map((a) => a.name)).toEqual(["Keenan Arsianto", "Saisharan Raja"]);
 
     const guest = mapWebflowItem(
       {
@@ -102,7 +117,8 @@ describe("webflow CMS mapping", () => {
       },
       "https://kesai.dev",
     );
-    expect(guest?.author).toEqual({ name: "Ada Lovelace", avatarUrl: null });
+    expect(guest?.author?.name).toBe("Ada Lovelace");
+    expect(guest?.authors?.map((a) => a.name)).toEqual(["Ada Lovelace"]);
   });
 
   it("skips drafts, archived items, and invalid slugs", () => {

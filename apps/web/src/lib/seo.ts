@@ -201,6 +201,12 @@ export function softwareSourceCodeJsonLd(siteUrl: string, input: SourceCodeInput
   };
 }
 
+export interface BlogPostingAuthorInput {
+  name: string;
+  role?: string;
+  url?: string;
+}
+
 export interface BlogPostingInput {
   title: string;
   path: string;
@@ -209,6 +215,7 @@ export interface BlogPostingInput {
   publishedAt: string;
   updatedAt: string;
   authorName?: string | readonly string[] | null;
+  authors?: readonly BlogPostingAuthorInput[];
   section?: string | null;
   keywords?: string[];
   siteName: string;
@@ -217,12 +224,21 @@ export interface BlogPostingInput {
 /** schema.org `BlogPosting` for a `/blog/<slug>` article. */
 export function blogPostingJsonLd(siteUrl: string, input: BlogPostingInput): JsonLd {
   const url = canonicalUrl(siteUrl, input.path);
-  const authorNames = splitAuthorNames(input.authorName);
+  const structuredAuthors: BlogPostingAuthorInput[] =
+    input.authors && input.authors.length > 0
+      ? [...input.authors]
+      : splitAuthorNames(input.authorName).map((name) => ({ name }));
+  const toPerson = (author: BlogPostingAuthorInput) => ({
+    "@type": "Person",
+    name: author.name,
+    ...(author.role ? { jobTitle: author.role } : {}),
+    ...(author.url ? { url: author.url } : {}),
+  });
   const authorLd =
-    authorNames.length > 1
-      ? authorNames.map((name) => ({ "@type": "Person", name }))
-      : authorNames.length === 1
-        ? { "@type": "Person", name: authorNames[0] }
+    structuredAuthors.length > 1
+      ? structuredAuthors.map(toPerson)
+      : structuredAuthors.length === 1 && structuredAuthors[0]
+        ? toPerson(structuredAuthors[0])
         : undefined;
   return {
     "@context": "https://schema.org",

@@ -6,7 +6,7 @@
 // read-only Site API token (`WEBFLOW_API_TOKEN` + `WEBFLOW_COLLECTION_ID`). Reuses the HTML
 // sanitizer, Markdown converter, and reading-time helpers from `wordpress.server.ts`.
 
-import { normalizeBlogAuthorName } from "./blog.ts";
+import { formatAuthorByline, resolveBlogAuthors } from "./blog.ts";
 import type { SitemapEntry } from "./catalog.server.ts";
 import {
   BLOG_SLUG_PATTERN,
@@ -187,7 +187,8 @@ export function mapWebflowItem(item: WebflowCmsItem, siteUrl: string): BlogPostD
     : plainTextExcerpt(contentHtml);
 
   const rawAuthor = firstString(fields, ["author", "author-name"]);
-  const authorName = normalizeBlogAuthorName(rawAuthor ? decodeHtmlEntities(rawAuthor) : "");
+  const authors = resolveBlogAuthors(rawAuthor ? decodeHtmlEntities(rawAuthor) : "");
+  const primaryAuthor = authors.length === 1 ? authors[0] : null;
   const publishedAt = normalizeIso(
     fields["published-date"] ?? fields["publish-date"] ?? fields.date,
     item.lastPublished ?? item.createdOn,
@@ -202,7 +203,12 @@ export function mapWebflowItem(item: WebflowCmsItem, siteUrl: string): BlogPostD
     publishedAt,
     updatedAt,
     readingMinutes: estimateReadingMinutes(contentHtml || excerpt),
-    author: { name: authorName, avatarUrl: null },
+    author: {
+      ...(primaryAuthor ? primaryAuthor : {}),
+      name: formatAuthorByline(authors),
+      avatarUrl: primaryAuthor?.avatarUrl ?? null,
+    },
+    authors,
     featuredImage: firstImage(fields, ["main-image", "featured-image", "thumbnail", "image"]),
     categories: extractCategories(fields),
     tags: [],
