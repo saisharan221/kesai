@@ -115,8 +115,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T20:05:25.183Z",
-  "kitHash": "kh1:sha256:d04ae41f368047507db9036db644efc99363ae3bef4fe93ad6237b39211d1cb5",
+  "checkedAt": "2026-12-07T20:40:11.163Z",
+  "kitHash": "kh1:sha256:2805a80253d949c3fd0a8b4e9a087a20a71e7ef4bff89e9b90ca0f1c97875ebe",
   "renders": [
     {
       "state": "default",
@@ -180,15 +180,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T20:05:54.683Z"
+    "checkedAt": "2026-12-07T20:40:14.255Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4161/demo/?part=langfuse/command-menu&closed",
-      "checkedAt": "2026-12-07T20:05:25.183Z",
-      "kitHash": "kh1:sha256:d04ae41f368047507db9036db644efc99363ae3bef4fe93ad6237b39211d1cb5",
+      "url": "http://localhost:3431/demo/?part=langfuse/command-menu",
+      "checkedAt": "2026-12-07T20:40:11.163Z",
+      "kitHash": "kh1:sha256:2805a80253d949c3fd0a8b4e9a087a20a71e7ef4bff89e9b90ca0f1c97875ebe",
       "behaviour": {
         "passed": 6,
         "total": 6,
@@ -342,13 +342,31 @@
         ],
         "missing": [],
         "size": 0.995
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Search",
+              "combobox, Search pages, projects, dashboards, has popup listbox, expanded, active descendant Home, 1 control"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T20:40:14.240Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/langfuse/site.json",
-      "checkedAt": "2026-12-07T20:05:54.683Z",
+      "checkedAt": "2026-12-07T20:40:14.255Z",
       "behaviour": {
         "passed": 4,
         "total": 6,

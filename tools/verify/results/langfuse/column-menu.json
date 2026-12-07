@@ -110,8 +110,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T20:04:58.052Z",
-  "kitHash": "kh1:sha256:1b9a1deae4a22fb82379be25aab5aaed049aad457e070941e27ac0ed6f885c2b",
+  "checkedAt": "2026-12-07T20:39:51.011Z",
+  "kitHash": "kh1:sha256:14bbb93f71b6e2010d1b08d1509b41cc1cbbc31821054ea017f46b488bb016cf",
   "renders": [
     {
       "state": "default",
@@ -169,15 +169,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T20:05:53.930Z"
+    "checkedAt": "2026-12-07T20:39:54.150Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4161/demo/?part=langfuse/column-menu&closed",
-      "checkedAt": "2026-12-07T20:04:58.052Z",
-      "kitHash": "kh1:sha256:1b9a1deae4a22fb82379be25aab5aaed049aad457e070941e27ac0ed6f885c2b",
+      "url": "http://localhost:3431/demo/?part=langfuse/column-menu",
+      "checkedAt": "2026-12-07T20:39:51.011Z",
+      "kitHash": "kh1:sha256:14bbb93f71b6e2010d1b08d1509b41cc1cbbc31821054ea017f46b488bb016cf",
       "behaviour": {
         "passed": 5,
         "total": 5,
@@ -373,13 +373,33 @@
         ],
         "missing": [],
         "size": 0.996
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Columns",
+              "textbox, Search columns, placeholder Search columns"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Select All Columns 16/37"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T20:39:54.120Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/langfuse/site.json",
-      "checkedAt": "2026-12-07T20:05:53.930Z",
+      "checkedAt": "2026-12-07T20:39:54.150Z",
       "behaviour": {
         "passed": 4,
         "total": 5,

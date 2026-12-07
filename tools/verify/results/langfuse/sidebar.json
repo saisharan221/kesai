@@ -100,8 +100,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T20:07:40.417Z",
-  "kitHash": "kh1:sha256:5ab23c6ca276b37b45beb2ebec0fd63f87253a776f06eedd46f4e8a39bf932dc",
+  "checkedAt": "2026-12-07T20:41:33.817Z",
+  "kitHash": "kh1:sha256:d6160a642c9de70680e35fadab0e597cf02e4161ecc91e22b89d3bb88fcf1df6",
   "renders": [
     {
       "state": "default",
@@ -150,15 +150,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T20:07:40.814Z"
+    "checkedAt": "2026-12-07T20:41:37.133Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4161/demo/?part=langfuse/sidebar&closed",
-      "checkedAt": "2026-12-07T20:07:40.417Z",
-      "kitHash": "kh1:sha256:5ab23c6ca276b37b45beb2ebec0fd63f87253a776f06eedd46f4e8a39bf932dc",
+      "url": "http://localhost:3431/demo/?part=langfuse/sidebar",
+      "checkedAt": "2026-12-07T20:41:33.817Z",
+      "kitHash": "kh1:sha256:d6160a642c9de70680e35fadab0e597cf02e4161ecc91e22b89d3bb88fcf1df6",
       "behaviour": {
         "passed": 3,
         "total": 3,
@@ -357,13 +357,32 @@
         ],
         "missing": [],
         "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Harbourlight Labs"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Go to... ⌘ K"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T20:41:37.118Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/langfuse/site.json",
-      "checkedAt": "2026-12-07T20:07:40.814Z",
+      "checkedAt": "2026-12-07T20:41:37.133Z",
       "behaviour": {
         "passed": 1,
         "total": 3,

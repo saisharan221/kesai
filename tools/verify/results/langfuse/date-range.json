@@ -110,8 +110,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T20:04:43.477Z",
-  "kitHash": "kh1:sha256:f645bdba637a15eca6211f31d955e78a75c11d5759a07885a7000c655475bd69",
+  "checkedAt": "2026-12-07T20:40:43.278Z",
+  "kitHash": "kh1:sha256:d74d0578ab5f8b8dcdb61c6e1805728939ad2565eea813f18368ad677d83ead0",
   "renders": [
     {
       "state": "default",
@@ -170,15 +170,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T20:05:53.585Z"
+    "checkedAt": "2026-12-07T20:40:46.386Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4161/demo/?part=langfuse/date-range&closed",
-      "checkedAt": "2026-12-07T20:04:43.477Z",
-      "kitHash": "kh1:sha256:f645bdba637a15eca6211f31d955e78a75c11d5759a07885a7000c655475bd69",
+      "url": "http://localhost:3431/demo/?part=langfuse/date-range",
+      "checkedAt": "2026-12-07T20:40:43.278Z",
+      "kitHash": "kh1:sha256:d74d0578ab5f8b8dcdb61c6e1805728939ad2565eea813f18368ad677d83ead0",
       "behaviour": {
         "passed": 5,
         "total": 5,
@@ -358,13 +358,32 @@
         ],
         "missing": [],
         "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Time range"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, 30m Past 30 min, not pressed"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T20:40:46.366Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/langfuse/site.json",
-      "checkedAt": "2026-12-07T20:05:53.585Z",
+      "checkedAt": "2026-12-07T20:40:46.386Z",
       "behaviour": {
         "passed": 3,
         "total": 5,
