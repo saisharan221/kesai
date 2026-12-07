@@ -1406,21 +1406,22 @@ Object.assign(CHECKS, TABS_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "tabs-exposed",
-    "check": "Content and Settings are a tablist with the current tab selected and its panel labelled"
+    id: "tabs-exposed",
+    check:
+      "Content and Settings are a tablist with the current tab selected and its panel labelled",
   },
   {
-    "id": "tab-arrows",
-    "check": "Arrow Right and Left move between the tabs, wrapping at the ends"
+    id: "tab-arrows",
+    check: "Arrow Right and Left move between the tabs, wrapping at the ends",
   },
   {
-    "id": "tab-enter-activates",
-    "check": "Enter on a focused tab shows its panel"
+    id: "tab-enter-activates",
+    check: "Enter on a focused tab shows its panel",
   },
   {
-    "id": "focus-visible",
-    "check": "The tabs and the header's actions show a visible focus ring"
-  }
+    id: "focus-visible",
+    check: "The tabs and the header's actions show a visible focus ring",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1432,28 +1433,33 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "aria-allowed-attr",
-    "impact": "critical",
-    "nodes": 2,
-    "help": "Elements must only use supported ARIA attributes"
+    id: "aria-allowed-attr",
+    impact: "critical",
+    nodes: 2,
+    help: "Elements must only use supported ARIA attributes",
   },
   {
-    "id": "button-name",
-    "impact": "critical",
-    "nodes": 5,
-    "help": "Buttons must have discernible text"
+    id: "button-name",
+    impact: "critical",
+    nodes: 5,
+    help: "Buttons must have discernible text",
   },
   {
-    "id": "aria-input-field-name",
-    "impact": "serious",
-    "nodes": 1,
-    "help": "ARIA input fields must have an accessible name"
-  }
+    id: "aria-input-field-name",
+    impact: "serious",
+    nodes: 1,
+    help: "ARIA input fields must have an accessible name",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Question card behaviour (kesai formbricks/question-card)", () => {

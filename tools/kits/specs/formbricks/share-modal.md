@@ -5,6 +5,7 @@ dialog alone: **960 x 700**, white, radius 8, 1px #e5e7eb, over a dark 80% overl
 from the `default` screenshot (shot at 1.5x).
 
 ## Anatomy (px at 1x)
+
 - Left nav 240 wide, white, right border #e2e8f0, padding 16. Group label "Distribute via" 12 500 #62748e;
   rows 207x32 (36px pitch), radius 6, padding 8, 16px icon + 14px 500 #314158: Anonymous links (active,
   #f1f5f9, #0f172a), Personal links, Website embed, Email embed, Social media, QR code, Dynamic (Pop-up).
@@ -24,10 +25,12 @@ from the `default` screenshot (shot at 1.5x).
   Data prefilling, Source tracking, Custom start point; each with "Learn more" at right (links).
 
 ## States
+
 default (opened by pointer), hover (pointer over "Website embed": grey row), focus (opened by keyboard,
 then Tab once: match the `focus` screenshot's ring).
 
 ## Behaviour and a11y
+
 Trigger: dark "Distribute" button. Modal dialog (shadcn dialog): focus moves in, trapped, Escape and X
 close, focus returns to trigger (the original fails these two, the kit must pass), dialog has an
 accessible name, headings in order, switches labelled. Nav rows switch the right pane heading (other
@@ -35,6 +38,7 @@ panes can be a short placeholder). Copy writes the URL and dispatches `kesai:run
 Visible focus ring on every control. No axe violations.
 
 ## Test hooks
+
 `data-kesai-trigger` on Distribute; `data-kesai-part="share-modal"` on the open dialog;
 `data-kesai-item` on nav rows; `data-kesai-target="hover"` on Website embed.
 Checks: open-moves-focus, dialog-named, focus-trapped, escape-closes, escape-restores-focus,

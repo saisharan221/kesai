@@ -93,13 +93,16 @@ const spec: PartSpec = {
   keyboard: [
     {
       id: "tabs-exposed",
-      check: "Content and Settings are a tablist with the current tab selected and its panel labelled",
+      check:
+        "Content and Settings are a tablist with the current tab selected and its panel labelled",
       run: async (page) => {
         await ready(page);
         const info = await page.locator(CARD).evaluate((p) => {
           const tabs = [...p.querySelectorAll('[role="tab"]')];
           const sel = tabs.find((t) => t.getAttribute("aria-selected") === "true");
-          const panel = sel ? document.getElementById(sel.getAttribute("aria-controls") ?? "") : null;
+          const panel = sel
+            ? document.getElementById(sel.getAttribute("aria-controls") ?? "")
+            : null;
           return {
             tablist: !!p.querySelector('[role="tablist"]'),
             tabs: tabs.length,

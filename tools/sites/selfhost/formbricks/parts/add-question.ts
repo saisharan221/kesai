@@ -14,7 +14,8 @@ import { CHECKOUT, LOCK } from "../lock.ts";
 import { menuChecks, pause } from "./common.ts";
 import { WAITLIST } from "./ids.ts";
 
-const TRIGGER = 'button[aria-haspopup="menu"]:has([data-kesai-src$="add-element-to-block-button.tsx:91"])';
+const TRIGGER =
+  'button[aria-haspopup="menu"]:has([data-kesai-src$="add-element-to-block-button.tsx:91"])';
 const MENU = '[role="menu"]:has([data-kesai-src$="add-element-to-block-button.tsx:113"])';
 const ITEM = '[role="menuitem"]';
 // Plain CSS (anatomy is measured with querySelector): the first row of the Input group, and

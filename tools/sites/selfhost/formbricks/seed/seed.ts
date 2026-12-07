@@ -15,9 +15,9 @@
  */
 import { createId } from "@paralleldrive/cuid2";
 import bcryptjs from "bcryptjs";
+import { HOST, IDS } from "./kesai-host";
 import { PrismaClient } from "./prisma";
 import { createPrismaPgAdapter } from "./prisma-adapter";
-import { HOST, IDS } from "./kesai-host";
 
 const prisma = new PrismaClient({ adapter: createPrismaPgAdapter().adapter });
 
@@ -40,25 +40,91 @@ const i18n = (text: string) => ({ default: text });
 // People
 
 const TEAMMATES = [
-  { id: IDS.teammates[0], name: "Tobiah Renwick", email: "tobiah@quillfern.example", role: "manager" },
-  { id: IDS.teammates[1], name: "Sunniva Achterberg", email: "sunniva@quillfern.example", role: "member" },
+  {
+    id: IDS.teammates[0],
+    name: "Tobiah Renwick",
+    email: "tobiah@quillfern.example",
+    role: "manager",
+  },
+  {
+    id: IDS.teammates[1],
+    name: "Sunniva Achterberg",
+    email: "sunniva@quillfern.example",
+    role: "member",
+  },
 ] as const;
 
 const FIRST = [
-  "Alder", "Brisa", "Calloway", "Dagny", "Elio", "Fenna", "Gaspard", "Hesper", "Ivo", "Jorun",
-  "Kestrel", "Liesel", "Marek", "Noor", "Orla", "Pim", "Quintus", "Rosalind", "Soren", "Tamsin",
-  "Ulla", "Vito", "Wren", "Xanthe", "Yorick", "Zelda", "Anouk", "Bastien", "Cosima", "Dorian",
-  "Elske", "Florin", "Greta", "Hollis", "Isaura", "Jesper",
+  "Alder",
+  "Brisa",
+  "Calloway",
+  "Dagny",
+  "Elio",
+  "Fenna",
+  "Gaspard",
+  "Hesper",
+  "Ivo",
+  "Jorun",
+  "Kestrel",
+  "Liesel",
+  "Marek",
+  "Noor",
+  "Orla",
+  "Pim",
+  "Quintus",
+  "Rosalind",
+  "Soren",
+  "Tamsin",
+  "Ulla",
+  "Vito",
+  "Wren",
+  "Xanthe",
+  "Yorick",
+  "Zelda",
+  "Anouk",
+  "Bastien",
+  "Cosima",
+  "Dorian",
+  "Elske",
+  "Florin",
+  "Greta",
+  "Hollis",
+  "Isaura",
+  "Jesper",
 ] as const;
 const LAST = [
-  "Ambrell", "Brookhart", "Castellan", "Dunmore", "Elsworth", "Fairbrass", "Gildersleeve",
-  "Hawthorne-Vey", "Ingleby", "Jarrow", "Kettering", "Lindqvist", "Marchetti", "Northcote",
-  "Oakhurst", "Pellow", "Quarrington", "Rasmussen-Tay", "Silverthorn", "Thistlewood", "Underhill",
-  "Valcourt", "Whitlock", "Yardley",
+  "Ambrell",
+  "Brookhart",
+  "Castellan",
+  "Dunmore",
+  "Elsworth",
+  "Fairbrass",
+  "Gildersleeve",
+  "Hawthorne-Vey",
+  "Ingleby",
+  "Jarrow",
+  "Kettering",
+  "Lindqvist",
+  "Marchetti",
+  "Northcote",
+  "Oakhurst",
+  "Pellow",
+  "Quarrington",
+  "Rasmussen-Tay",
+  "Silverthorn",
+  "Thistlewood",
+  "Underhill",
+  "Valcourt",
+  "Whitlock",
+  "Yardley",
 ] as const;
 const DOMAINS = [
-  "lanternfold.example", "mossbridge.example", "copperwren.example", "tallowmere.example",
-  "ninefathom.example", "brackenhill.example",
+  "lanternfold.example",
+  "mossbridge.example",
+  "copperwren.example",
+  "tallowmere.example",
+  "ninefathom.example",
+  "brackenhill.example",
 ] as const;
 const PLANS = ["Free", "Free", "Plus", "Plus", "Team"] as const;
 
@@ -182,7 +248,13 @@ function feedbackSurvey() {
     headline: i18n("Which parts of Shared Boards have you used?"),
     required: false,
     shuffleOption: "none",
-    choices: choices("Live cursors", "Sticky notes", "Board templates", "Comments", "Export to PDF"),
+    choices: choices(
+      "Live cursors",
+      "Sticky notes",
+      "Board templates",
+      "Comments",
+      "Export to PDF",
+    ),
   };
   const missing: El = {
     id: "boards-missing",
@@ -209,7 +281,9 @@ function feedbackSurvey() {
       block("Follow-up", consent),
     ],
     elements: { rating, features, missing, consent },
-    endings: [ending("Thanks for the feedback", "We read every answer before planning the next release.")],
+    endings: [
+      ending("Thanks for the feedback", "We read every answer before planning the next release."),
+    ],
   };
 }
 
@@ -252,7 +326,12 @@ function onboardingSurvey() {
     charLimit: { enabled: false },
   };
   return {
-    blocks: [block("Source", source), block("Ease", ease), block("Goal", goal), block("Stuck", stuck)],
+    blocks: [
+      block("Source", source),
+      block("Ease", ease),
+      block("Goal", goal),
+      block("Stuck", stuck),
+    ],
     elements: { source, ease, goal, stuck },
     endings: [ending("Welcome aboard", "Tips for your second week arrive in the app tomorrow.")],
   };
@@ -265,7 +344,12 @@ function exitSurvey() {
     headline: i18n("What is the main reason you are cancelling?"),
     required: true,
     shuffleOption: "none",
-    choices: choices("Too expensive", "Missing a feature I need", "Switched to another tool", "Not using it enough"),
+    choices: choices(
+      "Too expensive",
+      "Missing a feature I need",
+      "Switched to another tool",
+      "Not using it enough",
+    ),
   };
   const more: El = {
     id: "leave-more",
@@ -280,7 +364,9 @@ function exitSurvey() {
   return {
     blocks: [block("Reason", why), block("More", more)],
     elements: { why, more },
-    endings: [ending("Sorry to see you go", "Your notebooks stay available to export for 90 days.")],
+    endings: [
+      ending("Sorry to see you go", "Your notebooks stay available to export for 90 days."),
+    ],
   };
 }
 
@@ -311,7 +397,11 @@ function waitlistSurvey() {
     placeholder: i18n("Type your answer here…"),
     charLimit: { enabled: false },
   };
-  return { blocks: [block("Use case", email)], elements: { email }, endings: [ending("You're on the list", "")] };
+  return {
+    blocks: [block("Use case", email)],
+    elements: { email },
+    endings: [ending("You're on the list", "")],
+  };
 }
 
 // Made-up answers.
@@ -468,12 +558,54 @@ async function main(): Promise<void> {
   const waitlist = waitlistSurvey();
 
   const surveys = [
-    { id: IDS.surveys.nps, name: "Quarterly NPS", status: "inProgress", type: "link", s: nps, ageDays: 62 },
-    { id: IDS.surveys.feedback, name: "Shared Boards feedback", status: "inProgress", type: "link", s: feedback, ageDays: 34 },
-    { id: IDS.surveys.onboarding, name: "Onboarding check-in", status: "inProgress", type: "app", s: onboarding, ageDays: 48 },
-    { id: IDS.surveys.exit, name: "Cancellation exit survey", status: "paused", type: "link", s: exit, ageDays: 80 },
-    { id: IDS.surveys.pricing, name: "Plus plan pricing poll", status: "completed", type: "link", s: pricing, ageDays: 120 },
-    { id: IDS.surveys.waitlist, name: "API beta waitlist", status: "draft", type: "link", s: waitlist, ageDays: 3 },
+    {
+      id: IDS.surveys.nps,
+      name: "Quarterly NPS",
+      status: "inProgress",
+      type: "link",
+      s: nps,
+      ageDays: 62,
+    },
+    {
+      id: IDS.surveys.feedback,
+      name: "Shared Boards feedback",
+      status: "inProgress",
+      type: "link",
+      s: feedback,
+      ageDays: 34,
+    },
+    {
+      id: IDS.surveys.onboarding,
+      name: "Onboarding check-in",
+      status: "inProgress",
+      type: "app",
+      s: onboarding,
+      ageDays: 48,
+    },
+    {
+      id: IDS.surveys.exit,
+      name: "Cancellation exit survey",
+      status: "paused",
+      type: "link",
+      s: exit,
+      ageDays: 80,
+    },
+    {
+      id: IDS.surveys.pricing,
+      name: "Plus plan pricing poll",
+      status: "completed",
+      type: "link",
+      s: pricing,
+      ageDays: 120,
+    },
+    {
+      id: IDS.surveys.waitlist,
+      name: "API beta waitlist",
+      status: "draft",
+      type: "link",
+      s: waitlist,
+      ageDays: 3,
+    },
   ] as const;
   for (const sv of surveys) {
     await prisma.survey.create({
@@ -522,7 +654,9 @@ async function main(): Promise<void> {
             userAgent: ua,
             country: pick(COUNTRIES),
           },
-          ttc: Object.fromEntries(Object.keys(data).map((k) => [k, Math.round(2000 + rand() * 9000)])),
+          ttc: Object.fromEntries(
+            Object.keys(data).map((k) => [k, Math.round(2000 + rand() * 9000)]),
+          ),
         },
       });
       for (const name of tagNames) {
@@ -533,14 +667,23 @@ async function main(): Promise<void> {
     }
     // Some people saw the survey and didn't answer.
     for (let i = 0; i < Math.round(count * 0.4); i++) {
-      await prisma.display.create({ data: { surveyId, createdAt: new Date(NOW - rand() * days * DAY) } });
+      await prisma.display.create({
+        data: { surveyId, createdAt: new Date(NOW - rand() * days * DAY) },
+      });
     }
   }
 
-  const npsLabels = (nps.elements.usage.choices as { label: { default: string } }[]).map((c) => c.label.default);
+  const npsLabels = (nps.elements.usage.choices as { label: { default: string } }[]).map(
+    (c) => c.label.default,
+  );
   await respond(IDS.surveys.nps, 64, 60, () => {
     const r = rand();
-    const score = r < 0.18 ? Math.floor(rand() * 7) : r < 0.42 ? 7 + Math.floor(rand() * 2) : 9 + Math.floor(rand() * 2);
+    const score =
+      r < 0.18
+        ? Math.floor(rand() * 7)
+        : r < 0.42
+          ? 7 + Math.floor(rand() * 2)
+          : 9 + Math.floor(rand() * 2);
     const data: Answer = { score };
     const tagsFor: string[] = [];
     if (score < 7) {
@@ -558,7 +701,9 @@ async function main(): Promise<void> {
     return { data, finished, tags: tagsFor };
   });
 
-  const featureLabels = (feedback.elements.features.choices as { label: { default: string } }[]).map((c) => c.label.default);
+  const featureLabels = (
+    feedback.elements.features.choices as { label: { default: string } }[]
+  ).map((c) => c.label.default);
   await respond(IDS.surveys.feedback, 42, 32, () => {
     const data: Answer = { "boards-rating": 2 + Math.floor(rand() * 4) };
     data["boards-features"] = featureLabels.filter(() => rand() < 0.45);
@@ -575,8 +720,12 @@ async function main(): Promise<void> {
     return { data, tags: tagsFor };
   });
 
-  const sourceLabels = (onboarding.elements.source.choices as { label: { default: string } }[]).map((c) => c.label.default);
-  const goalLabels = (onboarding.elements.goal.choices as { label: { default: string } }[]).map((c) => c.label.default);
+  const sourceLabels = (onboarding.elements.source.choices as { label: { default: string } }[]).map(
+    (c) => c.label.default,
+  );
+  const goalLabels = (onboarding.elements.goal.choices as { label: { default: string } }[]).map(
+    (c) => c.label.default,
+  );
   await respond(IDS.surveys.onboarding, 30, 45, () => {
     const data: Answer = { heard: pick(sourceLabels), "setup-ease": 3 + Math.floor(rand() * 3) };
     if (rand() < 0.8) data.goal = pick(goalLabels);
@@ -584,17 +733,23 @@ async function main(): Promise<void> {
     return { data };
   });
 
-  const whyLabels = (exit.elements.why.choices as { label: { default: string } }[]).map((c) => c.label.default);
+  const whyLabels = (exit.elements.why.choices as { label: { default: string } }[]).map(
+    (c) => c.label.default,
+  );
   await respond(IDS.surveys.exit, 14, 75, () => {
     const data: Answer = { "leave-why": pick(whyLabels) };
     if (rand() < 0.5) data["leave-more"] = pick(LEAVE_MORE);
     return { data, tags: data["leave-why"] === "Too expensive" ? ["pricing"] : [] };
   });
 
-  const fairLabels = (pricing.elements.fair.choices as { label: { default: string } }[]).map((c) => c.label.default);
+  const fairLabels = (pricing.elements.fair.choices as { label: { default: string } }[]).map(
+    (c) => c.label.default,
+  );
   await respond(IDS.surveys.pricing, 22, 110, () => ({ data: { "price-fair": pick(fairLabels) } }));
 
-  console.log("Quillfern Labs seeded: 3 users, 2 workspaces, 6 surveys, 36 contacts, 172 responses");
+  console.log(
+    "Quillfern Labs seeded: 3 users, 2 workspaces, 6 surveys, 36 contacts, 172 responses",
+  );
 }
 
 main()

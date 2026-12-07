@@ -1,5 +1,5 @@
 /**
- * The other eleven Formbricks parts, one compact spec each over shared defaults.
+ * The other ten Formbricks parts, one compact spec each over shared defaults.
  *
  *   cd tools/sites && bun run selfhost/formbricks/parts/rest.ts [part…]
  *
@@ -21,8 +21,6 @@ interface Def {
   root: string;
   /** Click that opens the part; none for a part that is always there. */
   trigger?: string;
-  /** Steps before the part exists (the editor's Styling tab). */
-  setup?: string;
   hover: string;
   focus: string;
   keyboard: (ready: (p: Page) => Promise<void>) => K[];
@@ -30,14 +28,9 @@ interface Def {
   pad?: number;
 }
 
-const goReady = (d: Pick<Def, "ready" | "setup">) => async (page: Page) => {
+const goReady = (d: Pick<Def, "ready">) => async (page: Page) => {
   await page.locator(d.ready).first().waitFor({ state: "visible", timeout: 45_000 });
   await pause(page, 600);
-  if (d.setup) {
-    await page.locator(d.setup).first().click();
-    await page.locator('[role="switch"]#overwrite-theme-styling').waitFor({ timeout: 30_000 });
-    await pause(page, 900);
-  }
 };
 
 /** Every control in the part has an accessible name. */
@@ -46,23 +39,34 @@ const named = (root: string, ready: (p: Page) => Promise<void>, id = "buttons-na
   check: "Every control in the part has an accessible name",
   run: async (page) => {
     await ready(page);
-    const bad = await page.locator(root).first().evaluate((r) =>
-      [...r.querySelectorAll<HTMLInputElement>('button,a[href],input,[role="switch"],[role="checkbox"]')]
-        .filter((e) => e.offsetParent && e.type !== "hidden")
-        .filter(
-          (e) =>
-            !(
-              e.getAttribute("aria-label") ||
-              e.getAttribute("aria-labelledby") ||
-              e.textContent?.trim() ||
-              e.title ||
-              e.labels?.[0]?.textContent?.trim() ||
-              e.placeholder
-            ),
-        )
-        .map((e) => e.outerHTML.slice(0, 80)),
-    );
-    return { pass: bad.length === 0, note: `${bad.length} controls without a name`, observed: { bad: bad.slice(0, 4) } };
+    const bad = await page
+      .locator(root)
+      .first()
+      .evaluate((r) =>
+        [
+          ...r.querySelectorAll<HTMLInputElement>(
+            'button,a[href],input,[role="switch"],[role="checkbox"]',
+          ),
+        ]
+          .filter((e) => e.offsetParent && e.type !== "hidden")
+          .filter(
+            (e) =>
+              !(
+                e.getAttribute("aria-label") ||
+                e.getAttribute("aria-labelledby") ||
+                e.textContent?.trim() ||
+                e.title ||
+                e.labels?.[0]?.textContent?.trim() ||
+                e.placeholder
+              ),
+          )
+          .map((e) => e.outerHTML.slice(0, 80)),
+      );
+    return {
+      pass: bad.length === 0,
+      note: `${bad.length} controls without a name`,
+      observed: { bad: bad.slice(0, 4) },
+    };
   },
 });
 
@@ -77,11 +81,20 @@ const visible = (first: string, ready: (p: Page) => Promise<void>): K => ({
     await page.keyboard.press("Shift+Tab");
     await pause(page, 200);
     const shown = await ring(page);
-    return { pass: shown, note: `no outline or ring on "${(await activeInfo(page)).name}"`, observed: { shown } };
+    return {
+      pass: shown,
+      note: `no outline or ring on "${(await activeInfo(page)).name}"`,
+      observed: { shown },
+    };
   },
 });
 
-const reaches = (sel: string, ready: (p: Page) => Promise<void>, id = "tab-reaches-all", what = "Tab reaches the part's controls"): K => ({
+const reaches = (
+  sel: string,
+  ready: (p: Page) => Promise<void>,
+  id = "tab-reaches-all",
+  what = "Tab reaches the part's controls",
+): K => ({
   id,
   check: what,
   run: async (page) => {
@@ -91,7 +104,8 @@ const reaches = (sel: string, ready: (p: Page) => Promise<void>, id = "tab-reach
   },
 });
 
-const menu = (trigger: string, root: string, item = '[role="menuitem"]', keep?: (id: string) => boolean) =>
+const menu =
+  (trigger: string, root: string, item = '[role="menuitem"]', keep?: (id: string) => boolean) =>
   (ready: (p: Page) => Promise<void>): K[] =>
     menuChecks({
       ready,
@@ -115,18 +129,28 @@ const SHARE = 'button:has-text("Distribute")';
 const LIST = '[data-kesai-src$="list-table.tsx:222"]';
 const RTABLE = '[data-kesai-src$="ResponseTable.tsx:179"]';
 const ETABS = 'nav[aria-label="Tabs"]';
-const STYLING = '[data-kesai-src$="styling-view.tsx:228"]';
 const APP = "apps/web/app/(app)/workspaces/[workspaceId]";
 const SUMMARY = `${APP}/surveys/[surveyId]/(analysis)/summary/components`;
 
 const DEFS: Def[] = [
   {
-    part: "nav-sidebar", screen: "surveys", route: `${W}/surveys`, ready: `${SIDE} a:has-text("Contacts")`,
-    root: SIDE, hover: `${SIDE} a:has-text("Contacts")`, focus: `${SIDE} a:has-text("Analysis")`, pad: 0,
+    part: "nav-sidebar",
+    screen: "surveys",
+    route: `${W}/surveys`,
+    ready: `${SIDE} a:has-text("Contacts")`,
+    root: SIDE,
+    hover: `${SIDE} a:has-text("Contacts")`,
+    focus: `${SIDE} a:has-text("Analysis")`,
+    pad: 0,
     source: [`${APP}/components/MainNavigation.tsx`, "MainNavigation"],
     keyboard: (r) => [
       named(SIDE, r, "links-named"),
-      reaches(`${SIDE} a[href$="/surveys"]`, r, "links-tab-order", "Tab reaches the navigation links"),
+      reaches(
+        `${SIDE} a[href$="/surveys"]`,
+        r,
+        "links-tab-order",
+        "Tab reaches the navigation links",
+      ),
       {
         id: "current-page-exposed",
         check: "The current page's link is marked aria-current",
@@ -136,18 +160,36 @@ const DEFS: Def[] = [
           return { pass: n > 0, note: "the active row is shown by colour only", observed: { n } };
         },
       },
-      { ...visible(`${SIDE} a:has-text("Analysis")`, r), id: "link-focus-visible", check: "Links show a visible focus ring" },
+      {
+        ...visible(`${SIDE} a:has-text("Analysis")`, r),
+        id: "link-focus-visible",
+        check: "Links show a visible focus ring",
+      },
     ],
   },
   {
-    part: "workspace-switcher", screen: "surveys", route: `${W}/surveys`, ready: SWITCHER,
-    root: '[role="menu"]', trigger: SWITCHER, hover: '[role="menu"] [role^="menuitem"]', focus: SWITCHER,
-    source: ["apps/web/modules/settings/components/switcher-dropdown-body.tsx", "SwitcherDropdownBody"],
+    part: "workspace-switcher",
+    screen: "surveys",
+    route: `${W}/surveys`,
+    ready: SWITCHER,
+    root: '[role="menu"]',
+    trigger: SWITCHER,
+    hover: '[role="menu"] [role^="menuitem"]',
+    focus: SWITCHER,
+    source: [
+      "apps/web/modules/settings/components/switcher-dropdown-body.tsx",
+      "SwitcherDropdownBody",
+    ],
     keyboard: menu(SWITCHER, '[role="menu"]', '[role^="menuitem"]', noRun),
   },
   {
-    part: "survey-list", screen: "surveys", route: `${W}/surveys`, ready: `${LIST} tbody tr`,
-    root: LIST, hover: `${LIST} tbody tr:nth-child(2)`, focus: `${LIST} tbody tr:nth-child(2) button`,
+    part: "survey-list",
+    screen: "surveys",
+    route: `${W}/surveys`,
+    ready: `${LIST} tbody tr`,
+    root: LIST,
+    hover: `${LIST} tbody tr:nth-child(2)`,
+    focus: `${LIST} tbody tr:nth-child(2) button`,
     source: ["apps/web/modules/ui/components/table-toolbar/components/list-table.tsx", "ListTable"],
     keyboard: (r) => [
       {
@@ -159,32 +201,69 @@ const DEFS: Def[] = [
           return { pass: n > 2, note: "no column headers", observed: { n } };
         },
       },
-      reaches(`${LIST} a[href*="/surveys/"]`, r, "row-links-reachable", "Tab reaches each row's link"),
+      reaches(
+        `${LIST} a[href*="/surveys/"]`,
+        r,
+        "row-links-reachable",
+        "Tab reaches each row's link",
+      ),
       named(LIST, r),
       visible(`${LIST} tbody tr:nth-child(2) button`, r),
     ],
   },
   {
-    part: "survey-filter", screen: "surveys", route: `${W}/surveys`, ready: FILTER,
-    root: FMENU, trigger: FILTER, hover: `${FMENU} [role="menuitem"]:has-text("Type")`, focus: FILTER,
-    source: ["apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx", "FilterMenu"],
+    part: "survey-filter",
+    screen: "surveys",
+    route: `${W}/surveys`,
+    ready: FILTER,
+    root: FMENU,
+    trigger: FILTER,
+    hover: `${FMENU} [role="menuitem"]:has-text("Type")`,
+    focus: FILTER,
+    source: [
+      "apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx",
+      "FilterMenu",
+    ],
     keyboard: menu(FILTER, FMENU, '[role="menuitem"]', noRun),
   },
   {
-    part: "status-select", screen: "summary", route: `${NPS}/summary`, ready: STATUS,
-    root: '[role="listbox"]', trigger: STATUS, hover: '[role="option"]:has-text("Paused")', focus: STATUS,
-    source: [`${APP}/surveys/[surveyId]/components/SurveyStatusDropdown.tsx`, "SurveyStatusDropdown"],
+    part: "status-select",
+    screen: "summary",
+    route: `${NPS}/summary`,
+    ready: STATUS,
+    root: '[role="listbox"]',
+    trigger: STATUS,
+    hover: '[role="option"]:has-text("Paused")',
+    focus: STATUS,
+    source: [
+      `${APP}/surveys/[surveyId]/components/SurveyStatusDropdown.tsx`,
+      "SurveyStatusDropdown",
+    ],
     keyboard: menu('button[role="combobox"]', '[role="listbox"]', '[role="option"]', noRun),
   },
   {
-    part: "summary-stats", screen: "summary", route: `${NPS}/summary`, ready: `${STATS} button`,
-    root: STATS, hover: `${STATS} button >> nth=1`, focus: `${STATS} button >> nth=3`,
+    part: "summary-stats",
+    screen: "summary",
+    route: `${NPS}/summary`,
+    ready: `${STATS} button`,
+    root: STATS,
+    hover: `${STATS} button >> nth=1`,
+    focus: `${STATS} button >> nth=3`,
     source: [`${SUMMARY}/SummaryMetadata.tsx`, "SummaryMetadata"],
-    keyboard: (r) => [named(STATS, r), reaches(`${STATS} button`, r), visible(`${STATS} button >> nth=1`, r)],
+    keyboard: (r) => [
+      named(STATS, r),
+      reaches(`${STATS} button`, r),
+      visible(`${STATS} button >> nth=1`, r),
+    ],
   },
   {
-    part: "nps-summary", screen: "summary", route: `${NPS}/summary`, ready: `${NPSCARD} [role="tab"]`,
-    root: NPSCARD, hover: `${NPSCARD} button:has-text("passives")`, focus: `${NPSCARD} [role="tab"] >> nth=0`,
+    part: "nps-summary",
+    screen: "summary",
+    route: `${NPS}/summary`,
+    ready: `${NPSCARD} [role="tab"]`,
+    root: NPSCARD,
+    hover: `${NPSCARD} button:has-text("passives")`,
+    focus: `${NPSCARD} [role="tab"] >> nth=0`,
     source: [`${SUMMARY}/NPSSummary.tsx`, "NPSSummary"],
     keyboard: (r) => [
       named(NPSCARD, r),
@@ -193,9 +272,15 @@ const DEFS: Def[] = [
     ],
   },
   {
-    part: "share-modal", screen: "summary", route: `${NPS}/summary`, ready: SHARE,
-    root: '[role="dialog"]', trigger: SHARE, hover: '[role="dialog"] button:has-text("Website embed")',
-    focus: '[role="dialog"] button:has-text("Copy")', pad: 0,
+    part: "share-modal",
+    screen: "summary",
+    route: `${NPS}/summary`,
+    ready: SHARE,
+    root: '[role="dialog"]',
+    trigger: SHARE,
+    hover: '[role="dialog"] button:has-text("Website embed")',
+    focus: '[role="dialog"] button:has-text("Copy")',
+    pad: 0,
     source: [`${SUMMARY}/shareEmbedModal/share-view.tsx`, "ShareView"],
     keyboard: (r) =>
       dialogChecks({
@@ -207,9 +292,17 @@ const DEFS: Def[] = [
       }),
   },
   {
-    part: "responses-table", screen: "responses", route: `${NPS}/responses`, ready: `${RTABLE} tbody tr`,
-    root: RTABLE, hover: `${RTABLE} tbody tr:nth-child(2)`, focus: `${RTABLE} thead [role="checkbox"]`,
-    source: [`${APP}/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx`, "ResponseTable"],
+    part: "responses-table",
+    screen: "responses",
+    route: `${NPS}/responses`,
+    ready: `${RTABLE} tbody tr`,
+    root: RTABLE,
+    hover: `${RTABLE} tbody tr:nth-child(2)`,
+    focus: `${RTABLE} thead [role="checkbox"]`,
+    source: [
+      `${APP}/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx`,
+      "ResponseTable",
+    ],
     keyboard: (r) => [
       {
         id: "rows-are-a-table",
@@ -238,15 +331,32 @@ const DEFS: Def[] = [
     ],
   },
   {
-    part: "response-filter", screen: "responses", route: `${NPS}/responses`, ready: FILTER,
-    root: FMENU, trigger: FILTER, hover: `${FMENU} [role="menuitem"]:has-text("Date")`, focus: FILTER,
-    source: ["apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx", "FilterMenu"],
+    part: "response-filter",
+    screen: "responses",
+    route: `${NPS}/responses`,
+    ready: FILTER,
+    root: FMENU,
+    trigger: FILTER,
+    hover: `${FMENU} [role="menuitem"]:has-text("Date")`,
+    focus: FILTER,
+    source: [
+      "apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx",
+      "FilterMenu",
+    ],
     keyboard: menu(FILTER, FMENU, '[role="menuitem"]', noRun),
   },
   {
-    part: "editor-tabs", screen: "editor", route: `${FEEDBACK}/edit`, ready: `${ETABS} button`,
-    root: ETABS, hover: `${ETABS} button:has-text("Styling")`, focus: `${ETABS} button:has-text("Flow")`,
-    source: ["apps/web/modules/survey/editor/components/survey-editor-tabs.tsx", "SurveyEditorTabs"],
+    part: "editor-tabs",
+    screen: "editor",
+    route: `${FEEDBACK}/edit`,
+    ready: `${ETABS} button`,
+    root: ETABS,
+    hover: `${ETABS} button:has-text("Styling")`,
+    focus: `${ETABS} button:has-text("Flow")`,
+    source: [
+      "apps/web/modules/survey/editor/components/survey-editor-tabs.tsx",
+      "SurveyEditorTabs",
+    ],
     keyboard: (r) => [
       named(ETABS, r),
       reaches(`${ETABS} button`, r),
@@ -255,22 +365,13 @@ const DEFS: Def[] = [
         check: "The current section is exposed (aria-current or aria-selected)",
         run: async (page) => {
           await r(page);
-          const n = await page.locator(`${ETABS} :is([aria-current], [aria-selected="true"])`).count();
+          const n = await page
+            .locator(`${ETABS} :is([aria-current], [aria-selected="true"])`)
+            .count();
           return { pass: n > 0, note: "the current tab is shown by colour only", observed: { n } };
         },
       },
       visible(`${ETABS} button:has-text("Flow")`, r),
-    ],
-  },
-  {
-    part: "styling-panel", screen: "editor", route: `${FEEDBACK}/edit`, ready: `${ETABS} button`,
-    setup: `${ETABS} button:has-text("Styling")`, root: STYLING,
-    hover: `${STYLING} h3, ${STYLING} p`, focus: `${STYLING} [role="switch"]`,
-    source: ["apps/web/modules/survey/editor/components/styling-view.tsx", "StylingView"],
-    keyboard: (r) => [
-      named(STYLING, r, "switches-named"),
-      reaches(`${STYLING} [role="switch"]`, r),
-      visible(`${STYLING} [role="switch"]`, r),
     ],
   },
 ];
@@ -303,7 +404,11 @@ const spec = (d: Def): PartSpec => {
     pad: d.pad ?? 8,
     selector: () => d.root,
     states: [
-      { state: "default", variants: ["light"], note: d.trigger ? "Opened by pointer" : "As the page loads" },
+      {
+        state: "default",
+        variants: ["light"],
+        note: d.trigger ? "Opened by pointer" : "As the page loads",
+      },
       {
         state: "hover",
         variants: ["light"],
@@ -364,7 +469,11 @@ const spec = (d: Def): PartSpec => {
           },
         },
         { key: "Tab", note: "Next control" },
-        { key: d.trigger ? "Escape" : "Shift+Tab", note: d.trigger ? "Close" : "Back", settleMs: 600 },
+        {
+          key: d.trigger ? "Escape" : "Shift+Tab",
+          note: d.trigger ? "Close" : "Back",
+          settleMs: 600,
+        },
       ],
     },
   };

@@ -72,12 +72,25 @@
         "light"
       ],
       "specs": {
-        "typeSizes": [14, 12],
+        "typeSizes": [
+          14,
+          12
+        ],
         "fonts": [
           "system-ui"
         ],
-        "spacing": [4, 8, 10, 12, 16],
-        "radius": [6, 8, 4],
+        "spacing": [
+          4,
+          8,
+          10,
+          12,
+          16
+        ],
+        "radius": [
+          6,
+          8,
+          4
+        ],
         "accentCount": 1,
         "accents": [
           "#00c950"
@@ -110,7 +123,12 @@
           "type": "sidebar",
           "selector": "aside",
           "pad": 0,
-          "box": { "x": 0, "y": 0, "w": 0.1556, "h": 1 },
+          "box": {
+            "x": 0,
+            "y": 0,
+            "w": 0.1556,
+            "h": 1
+          },
           "builtWith": {
             "name": "Formbricks MainNavigation",
             "tag": "confirmed",
@@ -152,17 +170,50 @@
           "a11y": {
             "role": "complementary",
             "keyboard": [
-              { "id": "links-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "2 controls without a name" },
-              { "id": "links-tab-order", "check": "Tab reaches the navigation links", "pass": true },
-              { "id": "current-page-exposed", "check": "The current page's link is marked aria-current", "pass": false, "note": "the active row is shown by colour only" },
-              { "id": "link-focus-visible", "check": "Links show a visible focus ring", "pass": true }
+              {
+                "id": "links-named",
+                "check": "Every control in the part has an accessible name",
+                "pass": false,
+                "note": "2 controls without a name"
+              },
+              {
+                "id": "links-tab-order",
+                "check": "Tab reaches the navigation links",
+                "pass": true
+              },
+              {
+                "id": "current-page-exposed",
+                "check": "The current page's link is marked aria-current",
+                "pass": false,
+                "note": "the active row is shown by colour only"
+              },
+              {
+                "id": "link-focus-visible",
+                "check": "Links show a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 3,
               "rules": [
-                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
-                { "id": "color-contrast", "impact": "serious", "nodes": 3, "help": "Elements must meet minimum color contrast ratio thresholds" },
-                { "id": "svg-img-alt", "impact": "serious", "nodes": 1, "help": "<svg> elements with an img role must have alternative text" }
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "nodes": 1,
+                  "help": "Buttons must have discernible text"
+                },
+                {
+                  "id": "color-contrast",
+                  "impact": "serious",
+                  "nodes": 3,
+                  "help": "Elements must meet minimum color contrast ratio thresholds"
+                },
+                {
+                  "id": "svg-img-alt",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "<svg> elements with an img role must have alternative text"
+                }
               ],
               "checkedAt": "2026-12-07T09:31:07.021Z"
             }
@@ -175,7 +226,12 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Choose workspace\")",
           "pad": 8,
-          "box": { "x": 0.1565, "y": 0.6444, "w": 0.1544, "h": 0.2167 },
+          "box": {
+            "x": 0.1565,
+            "y": 0.6444,
+            "w": 0.1544,
+            "h": 0.2167
+          },
           "builtWith": {
             "name": "Formbricks WorkspaceBreadcrumb",
             "tag": "confirmed",
@@ -217,13 +273,43 @@
           "a11y": {
             "role": "menu",
             "keyboard": [
-              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
-              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": false, "note": "highlight \"Settings\" → \"Settings\"" },
-              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": false, "note": "back on \"Add new workspace\", not \"Settings\"" },
-              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
-              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening moves focus into the menu",
+                "pass": true
+              },
+              {
+                "id": "arrow-down-moves",
+                "check": "Arrow Down moves the highlight to the next row",
+                "pass": false,
+                "note": "highlight \"Settings\" \u2192 \"Settings\""
+              },
+              {
+                "id": "arrow-up-moves",
+                "check": "Arrow Up moves it back",
+                "pass": false,
+                "note": "back on \"Add new workspace\", not \"Settings\""
+              },
+              {
+                "id": "highlight-announced",
+                "check": "The highlighted row has focus, so a screen reader announces it",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the menu",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus returns to the button that opened it",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "The highlighted row shows a visible focus indicator",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 0,
@@ -238,7 +324,12 @@
           "type": "data-table",
           "selector": "[data-kesai-src$=\"list-table.tsx:222\"]",
           "pad": 8,
-          "box": { "x": 0.1667, "y": 0.2144, "w": 0.8222, "h": 0.4306 },
+          "box": {
+            "x": 0.1667,
+            "y": 0.2144,
+            "w": 0.8222,
+            "h": 0.4306
+          },
           "builtWith": {
             "name": "Formbricks SurveysList on ListTable",
             "tag": "confirmed",
@@ -280,10 +371,27 @@
           "a11y": {
             "role": "none",
             "keyboard": [
-              { "id": "rows-are-a-table", "check": "Rows are exposed as a table with column headers", "pass": true },
-              { "id": "row-links-reachable", "check": "Tab reaches each row's link", "pass": true },
-              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "7 controls without a name" },
-              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+              {
+                "id": "rows-are-a-table",
+                "check": "Rows are exposed as a table with column headers",
+                "pass": true
+              },
+              {
+                "id": "row-links-reachable",
+                "check": "Tab reaches each row's link",
+                "pass": true
+              },
+              {
+                "id": "buttons-named",
+                "check": "Every control in the part has an accessible name",
+                "pass": false,
+                "note": "7 controls without a name"
+              },
+              {
+                "id": "focus-visible",
+                "check": "Controls show a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 0,
@@ -298,7 +406,12 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Advanced filter\")",
           "pad": 8,
-          "box": { "x": 0.3556, "y": 0.2059, "w": 0.1556, "h": 0.2478 },
+          "box": {
+            "x": 0.3556,
+            "y": 0.2059,
+            "w": 0.1556,
+            "h": 0.2478
+          },
           "builtWith": {
             "name": "Formbricks TableToolbar filter",
             "tag": "confirmed",
@@ -340,13 +453,42 @@
           "a11y": {
             "role": "menu",
             "keyboard": [
-              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
-              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
-              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
-              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
-              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening moves focus into the menu",
+                "pass": true
+              },
+              {
+                "id": "arrow-down-moves",
+                "check": "Arrow Down moves the highlight to the next row",
+                "pass": true
+              },
+              {
+                "id": "arrow-up-moves",
+                "check": "Arrow Up moves it back",
+                "pass": true
+              },
+              {
+                "id": "highlight-announced",
+                "check": "The highlighted row has focus, so a screen reader announces it",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the menu",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus returns to the button that opened it",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "The highlighted row shows a visible focus indicator",
+                "pass": false,
+                "note": "the highlighted row changes background only: no outline or ring"
+              }
             ],
             "axe": {
               "violations": 0,
@@ -361,7 +503,12 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Duplicate\")",
           "pad": 8,
-          "box": { "x": 0.8935, "y": 0.3748, "w": 0.1065, "h": 0.3844 },
+          "box": {
+            "x": 0.8935,
+            "y": 0.3748,
+            "w": 0.1065,
+            "h": 0.3844
+          },
           "builtWith": {
             "name": "Formbricks SurveyDropDownMenu",
             "tag": "confirmed",
@@ -403,14 +550,47 @@
           "a11y": {
             "role": "menu",
             "keyboard": [
-              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
-              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
-              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
-              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
-              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
-              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening moves focus into the menu",
+                "pass": true
+              },
+              {
+                "id": "arrow-down-moves",
+                "check": "Arrow Down moves the highlight to the next row",
+                "pass": true
+              },
+              {
+                "id": "arrow-up-moves",
+                "check": "Arrow Up moves it back",
+                "pass": true
+              },
+              {
+                "id": "highlight-announced",
+                "check": "The highlighted row has focus, so a screen reader announces it",
+                "pass": true
+              },
+              {
+                "id": "enter-runs",
+                "check": "Enter runs the highlighted row",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the menu",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus returns to the button that opened it",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "The highlighted row shows a visible focus indicator",
+                "pass": false,
+                "note": "the highlighted row changes background only: no outline or ring"
+              }
             ],
             "axe": {
               "violations": 0,
@@ -453,13 +633,29 @@
         "light"
       ],
       "specs": {
-        "typeSizes": [14, 16, 20, 12],
+        "typeSizes": [
+          14,
+          16,
+          20,
+          12
+        ],
         "fonts": [
           "system-ui"
         ],
-        "spacing": [4, 8, 12, 16, 20, 24],
+        "spacing": [
+          4,
+          8,
+          12,
+          16,
+          20,
+          24
+        ],
         "grid": 4,
-        "radius": [6, 8, 12],
+        "radius": [
+          6,
+          8,
+          12
+        ],
         "accentCount": 1,
         "accents": [
           "#00c4b8"
@@ -493,7 +689,12 @@
           "type": "select",
           "selector": "button[role=\"combobox\"]:has-text(\"Active\")",
           "pad": 8,
-          "box": { "x": 0.6083, "y": 0.0862, "w": 0.1514, "h": 0.0938 },
+          "box": {
+            "x": 0.6083,
+            "y": 0.0862,
+            "w": 0.1514,
+            "h": 0.0938
+          },
           "builtWith": {
             "name": "Formbricks SurveyStatusDropdown",
             "tag": "confirmed",
@@ -535,13 +736,42 @@
           "a11y": {
             "role": "listbox",
             "keyboard": [
-              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
-              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
-              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
-              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
-              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening moves focus into the menu",
+                "pass": true
+              },
+              {
+                "id": "arrow-down-moves",
+                "check": "Arrow Down moves the highlight to the next row",
+                "pass": true
+              },
+              {
+                "id": "arrow-up-moves",
+                "check": "Arrow Up moves it back",
+                "pass": true
+              },
+              {
+                "id": "highlight-announced",
+                "check": "The highlighted row has focus, so a screen reader announces it",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the menu",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus returns to the button that opened it",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "The highlighted row shows a visible focus indicator",
+                "pass": false,
+                "note": "the highlighted row changes background only: no outline or ring"
+              }
             ],
             "axe": {
               "violations": 0,
@@ -556,7 +786,12 @@
           "type": "card",
           "selector": "[data-kesai-src$=\"SummaryMetadata.tsx:62\"]",
           "pad": 8,
-          "box": { "x": 0.1667, "y": 0.1469, "w": 0.8222, "h": 0.1754 },
+          "box": {
+            "x": 0.1667,
+            "y": 0.1469,
+            "w": 0.8222,
+            "h": 0.1754
+          },
           "builtWith": {
             "name": "Formbricks SummaryMetadata",
             "tag": "confirmed",
@@ -598,9 +833,21 @@
           "a11y": {
             "role": "none",
             "keyboard": [
-              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": true },
-              { "id": "tab-reaches-all", "check": "Tab reaches the part's controls", "pass": true },
-              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+              {
+                "id": "buttons-named",
+                "check": "Every control in the part has an accessible name",
+                "pass": true
+              },
+              {
+                "id": "tab-reaches-all",
+                "check": "Tab reaches the part's controls",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "Controls show a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 0,
@@ -615,7 +862,12 @@
           "type": "chart",
           "selector": "[data-kesai-src$=\"NPSSummary.tsx:80\"]",
           "pad": 8,
-          "box": { "x": 0.1667, "y": 0.3715, "w": 0.8222, "h": 0.5485 },
+          "box": {
+            "x": 0.1667,
+            "y": 0.3715,
+            "w": 0.8222,
+            "h": 0.5485
+          },
           "builtWith": {
             "name": "Formbricks NPSSummary",
             "tag": "confirmed",
@@ -657,9 +909,21 @@
           "a11y": {
             "role": "none",
             "keyboard": [
-              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": true },
-              { "id": "tab-reaches-all", "check": "Tab reaches the part's controls", "pass": true },
-              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+              {
+                "id": "buttons-named",
+                "check": "Every control in the part has an accessible name",
+                "pass": true
+              },
+              {
+                "id": "tab-reaches-all",
+                "check": "Tab reaches the part's controls",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "Controls show a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 0,
@@ -674,7 +938,12 @@
           "type": "dialog",
           "selector": "[role=\"dialog\"]",
           "pad": 0,
-          "box": { "x": 0.1667, "y": 0.2308, "w": 0.6667, "h": 0.5385 },
+          "box": {
+            "x": 0.1667,
+            "y": 0.2308,
+            "w": 0.6667,
+            "h": 0.5385
+          },
           "builtWith": {
             "name": "Formbricks ShareSurveyModal",
             "tag": "confirmed",
@@ -716,18 +985,55 @@
           "a11y": {
             "role": "dialog",
             "keyboard": [
-              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
-              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
-              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": false, "note": "Escape left the dialog open" },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to button \"Anonymous links\"" },
-              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening moves focus into the dialog",
+                "pass": true
+              },
+              {
+                "id": "dialog-named",
+                "check": "The dialog has an accessible name",
+                "pass": false,
+                "note": "the dialog has no aria-label and its aria-labelledby names nothing"
+              },
+              {
+                "id": "focus-trapped",
+                "check": "Tab and Shift+Tab keep focus inside the dialog",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the dialog",
+                "pass": false,
+                "note": "Escape left the dialog open"
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus returns to the button that opened it",
+                "pass": false,
+                "note": "focus went to button \"Anonymous links\""
+              },
+              {
+                "id": "focus-visible",
+                "check": "Every control in the dialog shows a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 2,
               "rules": [
-                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
-                { "id": "heading-order", "impact": "moderate", "nodes": 2, "help": "Heading levels should only increase by one" }
+                {
+                  "id": "aria-dialog-name",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "ARIA dialog and alertdialog nodes should have an accessible name"
+                },
+                {
+                  "id": "heading-order",
+                  "impact": "moderate",
+                  "nodes": 2,
+                  "help": "Heading levels should only increase by one"
+                }
               ],
               "checkedAt": "2026-12-07T09:35:45.483Z"
             }
@@ -768,12 +1074,24 @@
         "light"
       ],
       "specs": {
-        "typeSizes": [14, 12],
+        "typeSizes": [
+          14,
+          12
+        ],
         "fonts": [
           "system-ui"
         ],
-        "spacing": [2, 4, 8, 10, 16],
-        "radius": [6, 4],
+        "spacing": [
+          2,
+          4,
+          8,
+          10,
+          16
+        ],
+        "radius": [
+          6,
+          4
+        ],
         "accentCount": 1,
         "accents": [
           "#026630"
@@ -806,7 +1124,12 @@
           "type": "data-table",
           "selector": "[data-kesai-src$=\"ResponseTable.tsx:179\"]",
           "pad": 8,
-          "box": { "x": 0.1667, "y": 0.1061, "w": 0.8222, "h": 0.8658 },
+          "box": {
+            "x": 0.1667,
+            "y": 0.1061,
+            "w": 0.8222,
+            "h": 0.8658
+          },
           "builtWith": {
             "name": "Formbricks ResponseTable",
             "tag": "confirmed",
@@ -848,15 +1171,37 @@
           "a11y": {
             "role": "none",
             "keyboard": [
-              { "id": "rows-are-a-table", "check": "Rows are exposed as a table with column headers", "pass": true },
-              { "id": "checkbox-space", "check": "Space toggles a row's checkbox", "pass": true },
-              { "id": "row-checkbox-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "19 controls without a name" },
-              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+              {
+                "id": "rows-are-a-table",
+                "check": "Rows are exposed as a table with column headers",
+                "pass": true
+              },
+              {
+                "id": "checkbox-space",
+                "check": "Space toggles a row's checkbox",
+                "pass": true
+              },
+              {
+                "id": "row-checkbox-named",
+                "check": "Every control in the part has an accessible name",
+                "pass": false,
+                "note": "19 controls without a name"
+              },
+              {
+                "id": "focus-visible",
+                "check": "Controls show a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 1,
               "rules": [
-                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "nodes": 1,
+                  "help": "Buttons must have discernible text"
+                }
               ],
               "checkedAt": "2026-12-07T09:36:21.999Z"
             }
@@ -869,7 +1214,12 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Advanced filter\")",
           "pad": 8,
-          "box": { "x": 0.1944, "y": 0.1263, "w": 0.1556, "h": 0.1061 },
+          "box": {
+            "x": 0.1944,
+            "y": 0.1263,
+            "w": 0.1556,
+            "h": 0.1061
+          },
           "builtWith": {
             "name": "Formbricks response filter",
             "tag": "confirmed",
@@ -911,13 +1261,42 @@
           "a11y": {
             "role": "menu",
             "keyboard": [
-              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
-              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
-              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
-              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
-              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening moves focus into the menu",
+                "pass": true
+              },
+              {
+                "id": "arrow-down-moves",
+                "check": "Arrow Down moves the highlight to the next row",
+                "pass": true
+              },
+              {
+                "id": "arrow-up-moves",
+                "check": "Arrow Up moves it back",
+                "pass": true
+              },
+              {
+                "id": "highlight-announced",
+                "check": "The highlighted row has focus, so a screen reader announces it",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the menu",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus returns to the button that opened it",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "The highlighted row shows a visible focus indicator",
+                "pass": false,
+                "note": "the highlighted row changes background only: no outline or ring"
+              }
             ],
             "axe": {
               "violations": 0,
@@ -960,14 +1339,25 @@
         "light"
       ],
       "specs": {
-        "typeSizes": [14, 12, 16],
+        "typeSizes": [
+          14,
+          12,
+          16
+        ],
         "fonts": [
           "system-ui",
           "Inter"
         ],
-        "spacing": [8, 12, 16],
+        "spacing": [
+          8,
+          12,
+          16
+        ],
         "grid": 4,
-        "radius": [6, 8],
+        "radius": [
+          6,
+          8
+        ],
         "accentCount": 2,
         "accents": [
           "#1e3a8a",
@@ -1002,7 +1392,12 @@
           "type": "card",
           "selector": "[data-kesai-src$=\"block-card.tsx:409\"]",
           "pad": 8,
-          "box": { "x": 0.0479, "y": 0.3655, "w": 0.5986, "h": 0.4664 },
+          "box": {
+            "x": 0.0479,
+            "y": 0.3655,
+            "w": 0.5986,
+            "h": 0.4664
+          },
           "builtWith": {
             "name": "Formbricks BlockCard",
             "tag": "confirmed",
@@ -1039,7 +1434,12 @@
                 "light"
               ],
               "note": "Settings tab reached with Arrow Right from Content: a ring around the tab",
-              "box": { "x": 0.0479, "y": 0.3655, "w": 0.5986, "h": 0.3882 }
+              "box": {
+                "x": 0.0479,
+                "y": 0.3655,
+                "w": 0.5986,
+                "h": 0.3882
+              }
             },
             {
               "state": "selected",
@@ -1047,23 +1447,59 @@
                 "light"
               ],
               "note": "Settings tab chosen: the question's id, logic and extra options",
-              "box": { "x": 0.0479, "y": 0.3655, "w": 0.5986, "h": 0.3882 }
+              "box": {
+                "x": 0.0479,
+                "y": 0.3655,
+                "w": 0.5986,
+                "h": 0.3882
+              }
             }
           ],
           "a11y": {
             "role": "generic",
             "keyboard": [
-              { "id": "tabs-exposed", "check": "Content and Settings are a tablist with the current tab selected and its panel labelled", "pass": true },
-              { "id": "tab-arrows", "check": "Arrow Right and Left move between the tabs, wrapping at the ends", "pass": true },
-              { "id": "tab-enter-activates", "check": "Enter on a focused tab shows its panel", "pass": true },
-              { "id": "focus-visible", "check": "The tabs and the header's actions show a visible focus ring", "pass": true }
+              {
+                "id": "tabs-exposed",
+                "check": "Content and Settings are a tablist with the current tab selected and its panel labelled",
+                "pass": true
+              },
+              {
+                "id": "tab-arrows",
+                "check": "Arrow Right and Left move between the tabs, wrapping at the ends",
+                "pass": true
+              },
+              {
+                "id": "tab-enter-activates",
+                "check": "Enter on a focused tab shows its panel",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "The tabs and the header's actions show a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 3,
               "rules": [
-                { "id": "aria-allowed-attr", "impact": "critical", "nodes": 2, "help": "Elements must only use supported ARIA attributes" },
-                { "id": "button-name", "impact": "critical", "nodes": 5, "help": "Buttons must have discernible text" },
-                { "id": "aria-input-field-name", "impact": "serious", "nodes": 1, "help": "ARIA input fields must have an accessible name" }
+                {
+                  "id": "aria-allowed-attr",
+                  "impact": "critical",
+                  "nodes": 2,
+                  "help": "Elements must only use supported ARIA attributes"
+                },
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "nodes": 5,
+                  "help": "Buttons must have discernible text"
+                },
+                {
+                  "id": "aria-input-field-name",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "ARIA input fields must have an accessible name"
+                }
               ],
               "checkedAt": "2026-12-07T09:29:41.768Z"
             }
@@ -1076,7 +1512,12 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Free text\")",
           "pad": 8,
-          "box": { "x": 0.0481, "y": 0.4709, "w": 0.1885, "h": 0.3055 },
+          "box": {
+            "x": 0.0481,
+            "y": 0.4709,
+            "w": 0.1885,
+            "h": 0.3055
+          },
           "builtWith": {
             "name": "Formbricks AddElementToBlockButton",
             "tag": "confirmed",
@@ -1118,19 +1559,57 @@
           "a11y": {
             "role": "menu",
             "keyboard": [
-              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
-              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
-              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
-              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
-              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
-              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening moves focus into the menu",
+                "pass": true
+              },
+              {
+                "id": "arrow-down-moves",
+                "check": "Arrow Down moves the highlight to the next row",
+                "pass": true
+              },
+              {
+                "id": "arrow-up-moves",
+                "check": "Arrow Up moves it back",
+                "pass": true
+              },
+              {
+                "id": "highlight-announced",
+                "check": "The highlighted row has focus, so a screen reader announces it",
+                "pass": true
+              },
+              {
+                "id": "enter-runs",
+                "check": "Enter runs the highlighted row",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes the menu",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus returns to the button that opened it",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "The highlighted row shows a visible focus indicator",
+                "pass": false,
+                "note": "the highlighted row changes background only: no outline or ring"
+              }
             ],
             "axe": {
               "violations": 1,
               "rules": [
-                { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
+                {
+                  "id": "scrollable-region-focusable",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "Scrollable region must have keyboard access"
+                }
               ],
               "checkedAt": "2026-12-07T09:30:32.012Z"
             }
@@ -1143,7 +1622,12 @@
           "type": "tabs",
           "selector": "nav[aria-label=\"Tabs\"]",
           "pad": 8,
-          "box": { "x": 0.0195, "y": 0.0427, "w": 0.6277, "h": 0.0573 },
+          "box": {
+            "x": 0.0195,
+            "y": 0.0427,
+            "w": 0.6277,
+            "h": 0.0573
+          },
           "builtWith": {
             "name": "Formbricks SurveyEditorTabs",
             "tag": "confirmed",
@@ -1185,33 +1669,32 @@
           "a11y": {
             "role": "navigation",
             "keyboard": [
-              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": true },
-              { "id": "tab-reaches-all", "check": "Tab reaches the part's controls", "pass": true },
-              { "id": "current-exposed", "check": "The current section is exposed (aria-current or aria-selected)", "pass": true },
-              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+              {
+                "id": "buttons-named",
+                "check": "Every control in the part has an accessible name",
+                "pass": true
+              },
+              {
+                "id": "tab-reaches-all",
+                "check": "Tab reaches the part's controls",
+                "pass": true
+              },
+              {
+                "id": "current-exposed",
+                "check": "The current section is exposed (aria-current or aria-selected)",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "Controls show a visible focus ring",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 0,
               "checkedAt": "2026-12-07T09:37:51.461Z"
             }
           }
-        },
-        {
-          "slug": "styling-panel",
-          "label": "Survey styling panel",
-          "summary": "Styling tab: a workspace-theme switch over collapsible styling cards.",
-          "type": "form",
-          "selector": "[data-kesai-src$=\"styling-view.tsx:228\"]",
-          "pad": 4,
-          "builtWith": {
-            "name": "Formbricks StylingView",
-            "tag": "confirmed",
-            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/styling-view.tsx",
-            "note": "Its own editor component."
-          },
-          "notes": "A switch row for custom styles, then bordered cards for form, card and background styling that stay closed until the switch is on.",
-          "status": "draft",
-          "matches": []
         }
       ]
     }
