@@ -93,6 +93,46 @@ export interface MotionValue {
   source?: SourceLine;
 }
 
+/** The evidence schema's cap on motion entries per part. */
+export const MAX_MOTION = 60;
+
+/**
+ * One entry per element and timing: Tailwind's `transition` lists a dozen properties with the same
+ * duration and easing, which would otherwise fill the record with near-identical rows. Merged
+ * entries name their properties in one string (at most 120 characters, the rest counted), keep
+ * the first one's source line, and the list is capped at `MAX_MOTION`.
+ */
+export function collapseMotion(motion: MotionValue[]): MotionValue[] {
+  const groups = new Map<string, MotionValue[]>();
+  for (const m of motion) {
+    const key = [m.element, m.durationMs, m.easing, m.delayMs ?? 0, m.trigger].join("|");
+    groups.set(key, [...(groups.get(key) ?? []), m]);
+  }
+  const out: MotionValue[] = [];
+  for (const group of groups.values()) {
+    const [first] = group;
+    if (!first) continue;
+    if (group.length === 1) {
+      out.push(first);
+      continue;
+    }
+    const names = [...new Set(group.map((m) => m.property))];
+    let property = "";
+    let shown = 0;
+    for (const name of names) {
+      const rest = names.length - shown - 1;
+      const next = property ? `${property}, ${name}` : name;
+      if (next.length + (rest ? ` (+${rest} more)`.length : 0) > 120) break;
+      property = next;
+      shown++;
+    }
+    if (shown < names.length) property += ` (+${names.length - shown} more)`;
+    const source = group.find((m) => m.source)?.source;
+    out.push({ ...first, property, ...(source ? { source } : {}) });
+  }
+  return out.slice(0, MAX_MOTION);
+}
+
 /** Where an anatomy element sits on the part's crop (see `measureElements`). */
 export interface MeasuredElement {
   element: string;
@@ -630,7 +670,7 @@ export async function measurePart(
     await cdp.detach().catch(() => {});
     await page.emulateMedia({ reducedMotion: "reduce" });
   }
-  return { values, motion, checkedAt: new Date().toISOString() };
+  return { values, motion: collapseMotion(motion), checkedAt: new Date().toISOString() };
 }
 
 /**
@@ -877,7 +917,10 @@ export async function recordFlow(
       if (step.run) await step.run(page);
       else await page.keyboard.press(step.key);
       await page.waitForTimeout(step.settleMs ?? 700);
-      spoken.push({ key: step.key, spoken: await spokenSince(page).catch(() => []) });
+      // A step that tabs its way in hears every stop on the way; the record keeps the last 20,
+      // where the step lands (the evidence schema's cap).
+      const heard = await spokenSince(page).catch(() => [] as string[]);
+      spoken.push({ key: step.key, spoken: heard.slice(-20) });
       const frame = path.join(dir, `${base}.${String(i + 1).padStart(2, "0")}.${variant}.webp`);
       const box = await page
         .locator(opts.frameSelector)

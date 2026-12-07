@@ -110,6 +110,13 @@ export async function normalise(
   b: Raster,
   width = NORMAL_WIDTH,
 ): Promise<[Raster, Raster]> {
+  // Same width: pad to the same height first, so both scale by one factor. Scaling 771 and 772
+  // rows separately rounds each height, which drifts the rows apart down the image (a one-row
+  // difference cost 7 points on a 1748x771 crop).
+  if (a.width === b.width && a.height !== b.height) {
+    const h = Math.max(a.height, b.height);
+    [a, b] = [padTo(a, h), padTo(b, h)];
+  }
   const [sa, sb] = await Promise.all([scaleTo(a, width), scaleTo(b, width)]);
   const h = Math.max(sa.height, sb.height);
   return [padTo(sa, h), padTo(sb, h)];

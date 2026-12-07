@@ -1,0 +1,848 @@
+{
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-input-field-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.95,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "phone",
+        "score": 0.95
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.92
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 370,
+            "h": 634
+          },
+          "original": {
+            "w": 370,
+            "h": 634
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "phone",
+          "kit": {
+            "w": 370,
+            "h": 634
+          },
+          "original": {
+            "w": 370,
+            "h": 634
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 560,
+            "h": 614
+          },
+          "original": {
+            "w": 560,
+            "h": 614
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:31:37.363Z",
+  "kitHash": "kh1:sha256:3eac7a9b9963e9f3cbcd302effd148c8ade7ddd4f427c7a8833e96f2865d1e06",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/new-event-type/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/new-event-type/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/calcom/new-event-type/kit-default-phone.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/new-event-type/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/new-event-type/kit-focus-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/new-event-type/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/new-event-type/kit-filled-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "phone",
+      "key": "tools/verify/results/calcom/new-event-type/kit-filled-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/new-event-type/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/new-event-type/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 9,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": false,
+          "note": "focus stayed on body \"\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": false,
+          "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "focus went to the page body",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "no ring on: (unnamed)",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-input-field-name",
+          "pass": false,
+          "note": "axe aria-input-field-name (serious): ARIA input fields must have an accessible name",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T04:31:42.204Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3441/demo/?part=calcom/new-event-type",
+      "checkedAt": "2026-12-07T04:31:37.363Z",
+      "kitHash": "kh1:sha256:3eac7a9b9963e9f3cbcd302effd148c8ade7ddd4f427c7a8833e96f2865d1e06",
+      "behaviour": {
+        "passed": 9,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Quick chat",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Add a new event type",
+              "labelledby": "_r_0_-title"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "New",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Bold\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Italic\"",
+                "visible": true
+              },
+              {
+                "name": "div \"\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Close\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Continue\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Quick chat\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "filled.phone",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "filled.phone",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "filled.phone",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 95,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.964,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.952,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 370,
+                "h": 634
+              },
+              "original": {
+                "w": 370,
+                "h": 634
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.983,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.98,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "phone",
+            "score": 95,
+            "structure": 0.971,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 370,
+                "h": 634
+              },
+              "original": {
+                "w": 370,
+                "h": 634
+              }
+            },
+            "render": "kit-filled-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.963,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.95,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 560,
+                "h": 614
+              },
+              "original": {
+                "w": 560,
+                "h": 614
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-type-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Add a new event type, Set up event types to offer different types of meetings.",
+              "textbox, Title, placeholder Quick chat"
+            ]
+          },
+          {
+            "key": "P",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, URL: http://localhost:3050, p"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Bold, not pressed"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, New, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:31:42.174Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/calcom/site.json",
+      "checkedAt": "2026-12-07T04:31:42.204Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": false,
+            "note": "focus stayed on body \"\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": false,
+            "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "focus went to the page body",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "no ring on: (unnamed)",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": false,
+            "note": "axe aria-input-field-name (serious): ARIA input fields must have an accessible name",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-type-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "button, New",
+              "dialog",
+              "textbox, Title, placeholder Quick chat",
+              "textbox, not read only"
+            ]
+          },
+          {
+            "key": "P",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "spinbutton, Duration, 15, required, max value 1440, min value 1"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Close"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T02:21:53.030Z"
+      }
+    }
+  ]
+}

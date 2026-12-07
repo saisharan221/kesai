@@ -1,0 +1,37 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/date-override.json",
+  "registryPath": "r/calcom/date-override.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/date-override.json",
+  "files": [
+    "components/calcom-date-override.tsx",
+    "tests/date-override.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its title, so it is announced as \"Select the dates to override\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "day-arrows",
+      "note": "The days are one ARIA grid with a roving Tab stop: arrows move a day or a week, Home/End the week, Page Up/Down the month; Enter or Space picks."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <DateOverride /> renders an \"Add an override\" button and its dialog. Pass onSave(value) for { dates, ranges, unavailable }; open/onOpenChange to control it.",
+  "theme": "Cal.com's measured look as scoped --kdo-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are 2px; the year is a lighter grey than the month, as captured.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/date-override.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:5415a985ecac302d87bae4ab99f59da2346b6abfa40889b32277858b1f0f5020"
+}

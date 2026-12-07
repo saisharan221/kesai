@@ -36,6 +36,8 @@ const dayIn = (month: number, day: RegExp) => () =>
   ].find((b) => day.test(b.getAttribute("aria-label") ?? ""));
 
 const INPUT = q("[data-kesai-input]");
+/** The control a kit marks for a state with data-kesai-target. */
+const TARGET = (state: string) => q(`[data-kesai-part] [data-kesai-target~="${state}"]`);
 const TABLE = '[data-kesai-part="record-table"]';
 
 export const STATES: Record<string, Record<string, Step[]>> = {
@@ -131,6 +133,73 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
     selected: [{ click: dayIn(0, /\b10th\b/) }, { click: dayIn(0, /\b20th\b/) }],
   },
+  "calcom/booker": {
+    hover: [{ hover: q('[data-kesai-part="booker"] [data-kesai-day="2026-12-09"]') }],
+    focus: [{ focus: q('[data-kesai-part="booker"] [data-kesai-day][tabindex="0"]') }],
+    selected: [{ click: q('[data-kesai-part="booker"] [data-kesai-day="2026-12-10"]') }],
+  },
+  "calcom/weekly-schedule": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    selected: [{ click: TARGET("selected") }],
+    open: [{ click: TARGET("open") }],
+    filled: [{ click: TARGET("filled") }],
+  },
+  "calcom/date-override": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    selected: [{ click: TARGET("selected") }],
+  },
+  "calcom/command-menu": {
+    // The kit highlights a pointed-at row from pointer events, which a script can't fake:
+    // clicking the target row (marked for "selected") only highlights it.
+    hover: [{ click: TARGET("selected") }],
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][aria-selected="true"]', "Ines Calloway"),
+      },
+    ],
+    filled: [{ type: INPUT, text: "avail" }],
+  },
+  "calcom/event-type-menu": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
+  "calcom/bookings-tabs": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    selected: [{ click: TARGET("selected") }],
+  },
+  "calcom/reject-dialog": {
+    focus: [{ focus: TARGET("focus") }],
+    filled: [{ type: TARGET("filled"), text: "That week is booked for the print run." }],
+    hover: [{ hover: TARGET("hover") }],
+  },
+  "calcom/location-select": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
+  "calcom/event-setup-nav": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    selected: [{ click: TARGET("selected") }],
+  },
+  "calcom/embed-dialog": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+  },
+  "calcom/shell-sidebar": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    open: [{ click: TARGET("open") }],
+  },
+  "calcom/new-event-type": {
+    focus: [{ focus: TARGET("focus") }],
+    filled: [{ type: TARGET("filled"), text: "Portfolio review" }],
+    hover: [{ hover: TARGET("hover") }],
+  },
 };
 
 let hoverRulesAdded = false;
@@ -165,8 +234,10 @@ function emulateHover() {
   }
 }
 
-const setValue = (el: HTMLInputElement, text: string) => {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+const setValue = (el: HTMLInputElement | HTMLTextAreaElement, text: string) => {
+  const proto =
+    el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
   setter?.call(el, text);
   el.dispatchEvent(new Event("input", { bubbles: true }));
 };
@@ -220,7 +291,7 @@ async function run(step: Step) {
       );
       await wait(30);
     }
-  } else if (el instanceof HTMLInputElement) {
+  } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
     el.focus();
     setValue(el, step.text);
   }

@@ -1,0 +1,53 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/new-event-type.json",
+  "registryPath": "r/calcom/new-event-type.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/new-event-type.json",
+  "files": [
+    "components/calcom-new-event-type.tsx",
+    "tests/calcom-new-event-type.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "open-moves-focus",
+      "note": "Opening puts focus in the Title field; the original left it on the page."
+    },
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its title and aria-describedby at the subtitle, so it is announced as \"Add a new event type\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "aria-input-field-name",
+      "note": "axe aria-input-field-name (serious) passes: the description editor is a textbox labelled by \"Description\"."
+    },
+    {
+      "check": "color-contrast",
+      "note": "axe color-contrast (serious) passes: the /mara/ prefix and the minutes suffix are #6b7280 (4.8:1) instead of #9ca3b0."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape (or Close) focus returns to the New button that opened the dialog; the original dropped it on the page body."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Every field shows a 2px ring (border plus a 1px shadow at 4.8:1) and the toolbar and footer buttons a 2px outline."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <NewEventTypeDialog /> renders \"New\" and its dialog. onSubmit(values) gets the form; open/onOpenChange (and trigger={null}) open it from your own UI.",
+  "theme": "Cal.com's measured look as scoped --kne-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are 2px.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/new-event-type.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:3eac7a9b9963e9f3cbcd302effd148c8ade7ddd4f427c7a8833e96f2865d1e06"
+}

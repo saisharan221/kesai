@@ -1,0 +1,41 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/reject-dialog.json",
+  "registryPath": "r/calcom/reject-dialog.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/reject-dialog.json",
+  "files": [
+    "components/calcom-reject-dialog.tsx",
+    "tests/calcom-reject-dialog.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its title and aria-describedby at the warning line, so it is announced as \"Reject the booking request?\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "label",
+      "note": "axe label (critical) passes: the reason field is labelled \"Reason for rejecting (Optional)\" by its <label for>."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape (or Close) focus returns to the Reject button that opened the dialog; the original dropped it on the page body."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <RejectDialog /> renders a \"Reject\" button and its dialog. Pass onReject(reason) to act on it; open/onOpenChange (and trigger={null}) to open it from your own UI; labels for other copy.",
+  "theme": "Cal.com's measured look as scoped --krd-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are 2px.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/reject-dialog.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:285ba9c9879db61aecabedc7d318ce7f521c8c588d8640318f908c60edb35a26"
+}

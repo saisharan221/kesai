@@ -1,0 +1,716 @@
+{
+  "capturedAt": "2026-12-07T02:39:19.501Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/features/form/components/LocationSelect.tsx",
+      "line": 83,
+      "component": "LocationSelect",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/form/components/LocationSelect.tsx#L83",
+      "text": "export default function LocationSelect({"
+    },
+    "tagged": {
+      "path": "packages/features/form/components/LocationSelect.tsx",
+      "line": 145,
+      "component": "LocationSelect",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/form/components/LocationSelect.tsx#L145",
+      "element": "p",
+      "text": "<p className={classNames(\"text-default text-xs font-medium\", customClassNames?.groupLabel)}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "event-setup.location-select.default.light.webp",
+      "box": {
+        "x": 0.3757,
+        "y": 0.7111,
+        "w": 0.5708,
+        "h": 0.2889
+      },
+      "rect": {
+        "x": 553,
+        "y": 652,
+        "width": 798,
+        "height": 248
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.827,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "event-setup.location-select.default.dark.webp",
+      "box": {
+        "x": 0.3757,
+        "y": 0.7111,
+        "w": 0.5708,
+        "h": 0.2889
+      },
+      "rect": {
+        "x": 553,
+        "y": 652,
+        "width": 798,
+        "height": 248
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.825,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "event-setup.location-select.default.phone.webp",
+      "box": {
+        "x": 0.0538,
+        "y": 0.7026,
+        "w": 0.8103,
+        "h": 0.2974
+      },
+      "rect": {
+        "x": 33,
+        "y": 605,
+        "width": 292,
+        "height": 239
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.675,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "event-setup.location-select.hover.light.webp",
+      "box": {
+        "x": 0.3757,
+        "y": 0.7111,
+        "w": 0.5708,
+        "h": 0.2889
+      },
+      "rect": {
+        "x": 553,
+        "y": 652,
+        "width": 798,
+        "height": 248
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.715,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "event-setup.location-select.hover.dark.webp",
+      "box": {
+        "x": 0.3757,
+        "y": 0.7111,
+        "w": 0.5708,
+        "h": 0.2889
+      },
+      "rect": {
+        "x": 553,
+        "y": 652,
+        "width": 798,
+        "height": 248
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.714,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "event-setup.location-select.focus.light.webp",
+      "box": {
+        "x": 0.3757,
+        "y": 0.7111,
+        "w": 0.5708,
+        "h": 0.2889
+      },
+      "rect": {
+        "x": 553,
+        "y": 652,
+        "width": 798,
+        "height": 248
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.673,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "event-setup.location-select.focus.dark.webp",
+      "box": {
+        "x": 0.3757,
+        "y": 0.7111,
+        "w": 0.5708,
+        "h": 0.2889
+      },
+      "rect": {
+        "x": 553,
+        "y": 652,
+        "width": 798,
+        "height": 248
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.672,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the list is the part: default is its open state",
+    "loading": "not applicable: the places are known up front",
+    "empty": "not applicable: there is no search field to filter with",
+    "error": "not applicable",
+    "filled": "not applicable: the field is read-only (no typing)",
+    "selected": "picking a place closes the list and adds its fields under the select, a different element",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "Arrow Down on the field opens the list and focus stays in the field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "name": "",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next option",
+      "pass": true,
+      "observed": {
+        "from": "In Person (Organizer Address)",
+        "to": "Custom attendee location"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "In Person (Organizer Address)",
+        "back": "In Person (Organizer Address)"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted option is exposed (aria-activedescendant on the field)",
+      "pass": false,
+      "note": "aria-activedescendant \"null\" vs highlighted \"react-select-2-option-2-0\"",
+      "observed": {
+        "activeDescendant": null,
+        "highlightedId": "react-select-2-option-2-0",
+        "ariaSelected": null
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter picks the highlighted option and closes the list",
+      "pass": true,
+      "observed": {
+        "target": "Custom attendee location",
+        "before": "In Person (Organizer Address)",
+        "open": false
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the list",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus stays in the field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "name": "",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused field shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "own": false,
+        "control": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 18,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T02:39:10.842Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "menu",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #e5e7eb"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 5px 20px 0px, rgba(0, 0, 0, 0.03) 0px 10px 40px 0px"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "248px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "798px"
+      },
+      {
+        "element": "group-label",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "packages/features/form/components/LocationSelect.tsx",
+          "line": 145
+        }
+      },
+      {
+        "element": "group-label",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/features/form/components/LocationSelect.tsx",
+          "line": 145
+        }
+      },
+      {
+        "element": "group-label",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "group-label",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "group-label",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "group-label",
+        "property": "width",
+        "value": "768px"
+      },
+      {
+        "element": "option",
+        "property": "padding",
+        "value": "8px 12px"
+      },
+      {
+        "element": "option",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "option",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "option",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "option",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "option",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "option",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "option",
+        "property": "width",
+        "value": "788px"
+      },
+      {
+        "element": "option-icon",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "option-icon",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "option-icon",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "option-icon",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "option-icon",
+        "property": "height",
+        "value": "14px"
+      },
+      {
+        "element": "option-icon",
+        "property": "width",
+        "value": "14px"
+      },
+      {
+        "element": "option-label",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/features/form/components/LocationSelect.tsx",
+          "line": 78
+        }
+      },
+      {
+        "element": "option-label",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/features/form/components/LocationSelect.tsx",
+          "line": 78
+        }
+      },
+      {
+        "element": "option-label",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "option-label",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "option-label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "option-label",
+        "property": "width",
+        "value": "126.6px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #262626",
+        "variant": "dark"
+      },
+      {
+        "element": "group-label",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "option-icon",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "option-label",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T02:39:10.879Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0219,
+          "y": 0.07,
+          "w": 0.9553,
+          "h": 0.93
+        },
+        "variant": "light"
+      },
+      {
+        "element": "group-label",
+        "rect": {
+          "x": 0.0423,
+          "y": 0.1188,
+          "w": 0.9194,
+          "h": 0.06
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.0279,
+          "y": 0.2088,
+          "w": 0.9433,
+          "h": 0.135
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option-icon",
+        "rect": {
+          "x": 0.0423,
+          "y": 0.25,
+          "w": 0.0168,
+          "h": 0.0525
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option-label",
+        "rect": {
+          "x": 0.0734,
+          "y": 0.2388,
+          "w": 0.1515,
+          "h": 0.075
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0219,
+          "y": 0.07,
+          "w": 0.9553,
+          "h": 0.93
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "group-label",
+        "rect": {
+          "x": 0.0423,
+          "y": 0.1188,
+          "w": 0.9194,
+          "h": 0.06
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.0279,
+          "y": 0.2088,
+          "w": 0.9433,
+          "h": 0.135
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option-icon",
+        "rect": {
+          "x": 0.0423,
+          "y": 0.25,
+          "w": 0.0168,
+          "h": 0.0525
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option-label",
+        "rect": {
+          "x": 0.0734,
+          "y": 0.2388,
+          "w": 0.1515,
+          "h": 0.075
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/event-setup.location-select.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/event-setup.location-select.open-arrow-escape.01.light.webp",
+        "recordings/event-setup.location-select.open-arrow-escape.02.light.webp",
+        "recordings/event-setup.location-select.open-arrow-escape.03.light.webp",
+        "recordings/event-setup.location-select.open-arrow-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Arrow Down on the field opens the list"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next place"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "And the next"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5536
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "combobox, option In Person (Organizer Address), selected.Select is focused , press Down to open the menu,, has popup menu, not expanded, autocomplete in list, read only",
+          "polite: In Person (Organizer Address) selected, 3 of 7.",
+          "polite: 7 results available.",
+          "polite: Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu.",
+          "polite: In Person (Organizer Address) selected, 3 of 7.",
+          "polite: 7 results available.",
+          "polite: Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu."
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "polite: Custom attendee location, 4 of 7."
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "polite: Link meeting, 5 of 7."
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:39:19.501Z"
+  },
+  "refusedHosts": []
+}

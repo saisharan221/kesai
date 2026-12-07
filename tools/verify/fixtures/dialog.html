@@ -4,6 +4,7 @@
   ?broken=<flags> turns behaviours off, comma separated:
     trap   Tab escapes the dialog          first  focus opens on the second control
     name   aria-labelledby points nowhere  open   the dialog is open on load
+    enter  Enter on the trigger does nothing (only a click or "?" opens it)
 -->
 <html lang="en">
 <head><meta charset="utf-8"><title>Fixture dialog</title>
@@ -35,7 +36,11 @@
   const focusables = () => [...part.querySelectorAll("a, button, .list")];
   const open = () => { before = document.activeElement; part.hidden = false; focusables()[flags.has("first") ? 1 : 0].focus(); };
   const close = () => { part.hidden = true; before?.focus(); };
-  trigger.onclick = () => (part.hidden ? open() : close());
+  trigger.onclick = (e) => {
+    // A keyboard Enter on a button fires click with detail 0.
+    if (flags.has("enter") && e.detail === 0) return;
+    part.hidden ? open() : close();
+  };
   part.querySelector("#close").onclick = close;
   document.addEventListener("keydown", (e) => {
     if (part.hidden) { if (e.key === "?") { e.preventDefault(); open(); } return; }

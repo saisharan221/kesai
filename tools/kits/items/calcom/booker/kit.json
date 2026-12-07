@@ -1,0 +1,42 @@
+{
+  "site": "calcom",
+  "screen": "booker",
+  "part": "booker",
+  "title": "Cal.com-style booking page",
+  "description": "A public booking box: event details, a month of open days as filled tiles, and the picked day's start times with a 12h/24h toggle. The days are one Tab stop with arrow keys, each named by its full date, and the picked day is exposed as selected.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": { "library": "shadcn", "item": "calendar" },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "day-names",
+      "note": "Each day is named by its full date plus available or unavailable (\"Thursday, 10 December 2026, available\"), not only its number."
+    },
+    {
+      "check": "day-arrows",
+      "note": "The days are one ARIA grid with a roving Tab stop: arrows move a day or a week, Home/End the week, Page Up/Down the month."
+    },
+    {
+      "check": "selected-day-exposed",
+      "note": "The picked day's gridcell carries aria-selected=\"true\", so it is announced, not shown by colour alone."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/booker.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    { "path": "calcom-booker.tsx", "type": "registry:component" },
+    {
+      "path": "booker.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/booker.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <Booker /> shows an example event open on weekdays. Pass event, availability(date) and onSelectSlot(date, time, iso); every pick also dispatches kesai:run.",
+  "theme": "Cal.com's measured look as scoped --kbk-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are added (2px) where Cal.com relies on the browser default."
+}
