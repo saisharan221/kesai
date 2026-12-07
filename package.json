@@ -75,5 +75,9 @@
     "@biomejs/biome": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:"
+  },
+  "overrides": {
+    "esbuild": ">=0.25.12",
+    "ws": ">=8.23.1"
   }
 }
