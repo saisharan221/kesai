@@ -117,7 +117,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T14:37:48.805Z",
+  "checkedAt": "2026-12-07T15:02:19.435Z",
   "kitHash": "kh1:sha256:83b7bc2cc36294e30c69d74c3967f6ce5da06d116b6abeefff9f150564ef6804",
   "renders": [
     {
@@ -170,14 +170,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T14:47:28.134Z"
+    "checkedAt": "2026-12-07T15:02:22.328Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4142/demo/?part=docmost/page-tree",
-      "checkedAt": "2026-12-07T14:37:48.805Z",
+      "url": "http://localhost:4141/demo/?part=docmost/page-tree",
+      "checkedAt": "2026-12-07T15:02:19.435Z",
       "kitHash": "kh1:sha256:83b7bc2cc36294e30c69d74c3967f6ce5da06d116b6abeefff9f150564ef6804",
       "behaviour": {
         "passed": 3,
@@ -328,13 +328,26 @@
         ],
         "missing": [],
         "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "treeitem, Opening checklist, current page, key shortcuts Shift+F10 +, level 2, position 2, selected, set size 9"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T15:02:22.039Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T14:47:28.134Z",
+      "checkedAt": "2026-12-07T15:02:22.328Z",
       "behaviour": {
         "passed": 3,
         "total": 3,

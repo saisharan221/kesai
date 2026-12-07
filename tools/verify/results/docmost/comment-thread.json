@@ -112,7 +112,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T14:38:48.836Z",
+  "checkedAt": "2026-12-07T15:03:01.509Z",
   "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
   "renders": [
     {
@@ -162,14 +162,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T14:47:28.676Z"
+    "checkedAt": "2026-12-07T15:03:04.447Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4142/demo/?part=docmost/comment-thread",
-      "checkedAt": "2026-12-07T14:38:48.836Z",
+      "url": "http://localhost:4141/demo/?part=docmost/comment-thread",
+      "checkedAt": "2026-12-07T15:03:01.509Z",
       "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
       "behaviour": {
         "passed": 2,
@@ -306,13 +306,26 @@
         ],
         "missing": [],
         "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Reply, key shortcuts Control+Enter Meta+Enter, placeholder Reply..."
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T15:03:04.186Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T14:47:28.676Z",
+      "checkedAt": "2026-12-07T15:03:04.447Z",
       "behaviour": {
         "passed": 0,
         "total": 2,

@@ -6,9 +6,13 @@ import { pagePath, part, pause } from "./common.ts";
 const MENU = "#slash-command";
 const line = async (page: Page) => {
   // Start from one empty line every time, so the menu opens at the same place in every shot.
-  await page.locator(".ProseMirror p").last().click();
+  // The first editor is the page title; the body mounts after it.
+  await page.locator(".ProseMirror").nth(1).locator("p").last().waitFor();
+  await page.locator(".ProseMirror").nth(1).locator("p").last().click();
   await page.keyboard.press("ControlOrMeta+a");
   await page.keyboard.press("Backspace");
+  await page.keyboard.type("Radio log");
+  await page.keyboard.press("Enter");
 };
 const open = async (page: Page) => {
   await line(page);
@@ -29,7 +33,7 @@ const spec = part({
     openKey: "/",
     item: `${MENU} [role=option]`,
     highlighted: `${MENU} [role=option][aria-selected="true"]`,
-    before: { keys: ["ControlOrMeta+a", "Backspace"] },
+    before: { keys: ["ControlOrMeta+a", "Backspace", "Enter"] },
   },
   states: [
     { state: "default", variants: ["light", "dark", "phone"], note: '"/" pressed on an empty line: first command highlighted' },

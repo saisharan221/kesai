@@ -100,8 +100,8 @@
           "type": "command-menu",
           "selector": "body",
           "pad": 12,
-          "box": { "x": 0.3167, "y": 0.3149, "w": 0.2194, "h": 0.44 },
-          "boxPhone": { "x": 0.0513, "y": 0.3121, "w": 0.8103, "h": 0.4692 },
+          "box": { "x": 0.3167, "y": 0.3504, "w": 0.2194, "h": 0.44 },
+          "boxPhone": { "x": 0.0513, "y": 0.3737, "w": 0.8103, "h": 0.4692 },
           "builtWith": null,
           "notes": "292px panel, 372px tall, 4px radius, 1px #dee2e6 border; 45px rows of a 28px bordered icon tile, 14px name and 12px description; highlighted row #e9ecef.",
           "status": "draft",
@@ -128,8 +128,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Arrow Down three times",
-              "box": { "x": 0.3167, "y": 0.3049, "w": 0.2194, "h": 0.44 }
+              "note": "Arrow Down three times"
             },
             {
               "state": "hover",
@@ -137,8 +136,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Pointer over the fourth command",
-              "box": { "x": 0.3167, "y": 0.2282, "w": 0.2194, "h": 0.44 }
+              "note": "Pointer over the fourth command"
             },
             {
               "state": "filled",
@@ -146,8 +144,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Typed \"head\": only the heading commands remain",
-              "box": { "x": 0.3167, "y": 0.1515, "w": 0.2194, "h": 0.44 }
+              "note": "Typed \"heading\": only the heading commands remain"
             }
           ],
           "a11y": {
@@ -164,7 +161,7 @@
               "rules": [
                 { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
               ],
-              "checkedAt": "2026-12-07T14:04:04.932Z"
+              "checkedAt": "2026-12-07T14:57:53.477Z"
             }
           },
           "noMatch": {
