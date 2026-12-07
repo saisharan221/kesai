@@ -34,6 +34,7 @@ const dayIn = (month: number, day: RegExp) => () =>
   ].find((b) => day.test(b.getAttribute("aria-label") ?? ""));
 
 const INPUT = q("[data-kesai-input]");
+const TABLE = '[data-kesai-part="record-table"]';
 
 export const STATES: Record<string, Record<string, Step[]>> = {
   "twenty/command-menu": {
@@ -60,6 +61,22 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     ],
     filled: [{ type: INPUT, text: "dom" }],
     empty: [{ type: INPUT, text: "zzz" }],
+  },
+  "twenty/record-table": {
+    hover: [{ hover: q(`${TABLE} tbody tr:nth-child(3) [data-kesai-item]`) }],
+    // :not(:checked), so running the steps again doesn't uncheck the rows.
+    selected: [
+      { click: q(`${TABLE} input[aria-label="Select Lumen Harbor Bank"]:not(:checked)`) },
+      { click: q(`${TABLE} input[aria-label="Select Aurora Kiln Ceramics"]:not(:checked)`) },
+    ],
+    focus: [
+      { click: withText(`${TABLE} [data-kesai-item]`, "Aarhus") },
+      {
+        key: withText(`${TABLE} [data-kesai-item]`, "Aarhus"),
+        code: "ArrowLeft",
+        until: q('[data-kesai-item][data-highlighted][data-col="linkedin"]'),
+      },
+    ],
   },
   "excalidraw/help-dialog": {
     focus: [{ focus: withText("[data-kesai-part] a", "Found an issue") }],
