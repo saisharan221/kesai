@@ -1,0 +1,52 @@
+{
+  "site": "calcom",
+  "screen": "bookings",
+  "part": "reject-dialog",
+  "title": "Cal.com-style reject booking dialog",
+  "description": "A confirmation before turning down a booking request: the question, a line saying the guest will be told, an optional reason, and Close or \"Reject the booking\" in a grey footer. Named and described dialog, focus starts in the reason and returns to Reject on close.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its title and aria-describedby at the warning line, so it is announced as \"Reject the booking request?\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "label",
+      "note": "axe label (critical) passes: the reason field is labelled \"Reason for rejecting (Optional)\" by its <label for>."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape (or Close) focus returns to the Reject button that opened the dialog; the original dropped it on the page body."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/reject-dialog.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-dialog@^1.1.6"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "calcom-reject-dialog.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "calcom-reject-dialog.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/calcom-reject-dialog.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <RejectDialog /> renders a \"Reject\" button and its dialog. Pass onReject(reason) to act on it; open/onOpenChange (and trigger={null}) to open it from your own UI; labels for other copy.",
+  "theme": "Cal.com's measured look as scoped --krd-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are 2px."
+}

@@ -9,6 +9,14 @@
  *   open      the first collapsed section's toggle (aria-expanded="false") clicked
  *   filled    the capture's query typed into the search field
  *
+ * A kit may name the element a state acts on: `data-kesai-target="hover focus"` (space-separated
+ * states). That element is then used, before any recipe below: pointed at (hover), given keyboard
+ * focus (focus) or clicked (selected, open, filled). It lets a part whose capture acted on one
+ * particular control (Cal.com's booker: "pointer over the next open day") be put in the same state.
+ *
+ * A list part's focus note may name arrows instead ("Arrow Down twice: the highlight on the third
+ * field"); they are pressed. `empty` types the note's query, like `filled`.
+ *
  * A standing part (a toolbar: on the page from load, no trigger) isn't opened; its states follow
  * its own notes:
  *
@@ -16,10 +24,18 @@
  *   selected  the key in the note pressed on the page ("2"), or on a phone the named tool tapped
  *   hover     pointer over the tool or card the note names ("Pointer over the Ellipse tool")
  *   focus     Tab from the page start until a tool has keyboard focus
+ *
+ * A standing table's notes name rows and cells instead:
+ *
+ *   selected  the first N rows' checkboxes checked ("The first two rows checked")
+ *   hover     pointer over the Nth row's first cell ("Pointer over the third row")
+ *   focus     keyboard focus put on a cell (the adapter's `focusCell`, else a click)
  */
 import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
 import { type Adapter, ensureClosed, openPart } from "./suite.ts";
+import { tbFocusCell } from "./table.ts";
+import { tabsState } from "./tabs.ts";
 import { standing } from "./toolbar.ts";
 
 export const FREEZE_CSS =
@@ -113,8 +129,74 @@ async function itemNamed(page: Page, a: Adapter, name: string) {
   return (await label.count()) ? label : item;
 }
 
+/** The body cells of a table grouped into rows by their top edge, top to bottom. */
+const tableRows = (page: Page, a: Adapter) =>
+  page.evaluate(
+    ({ p, item }) => {
+      const cells = [...document.querySelectorAll<HTMLElement>(`${p} :is(${item})`)].filter(
+        (c) => c.getClientRects().length > 0,
+      );
+      const tops = [...new Set(cells.map((c) => Math.round(c.getBoundingClientRect().y)))].sort(
+        (x, y) => x - y,
+      );
+      return tops.map((top) =>
+        cells
+          .filter((c) => Math.round(c.getBoundingClientRect().y) === top)
+          .map((c) => {
+            const r = c.getBoundingClientRect();
+            return { x: r.x, y: r.y, w: r.width, h: r.height };
+          })
+          .sort((m, n) => m.x - n.x),
+      );
+    },
+    { p: a.part, item: a.item },
+  );
+
+/** A table's state from its note, or undefined when the note isn't about rows or cells. */
+async function tableState(
+  page: Page,
+  a: Adapter,
+  state: OriginalState,
+): Promise<string | null | undefined> {
+  const note = state.note ?? "";
+  if (state.state === "selected" && /\brows? checked\b/i.test(note)) {
+    const word = /\bfirst (\w+) rows?\b/i.exec(note)?.[1]?.toLowerCase() ?? "one";
+    const count = Math.max(1, ["one", "two", "three", "four", "five"].indexOf(word) + 1);
+    const boxes = page
+      .locator(a.part)
+      .first()
+      .locator('input[type="checkbox"]:not([aria-hidden="true"]), [role="checkbox"]');
+    const all = await boxes.count();
+    let checked = 0;
+    for (let i = 0; i < all && checked < count; i++) {
+      const name = ((await boxes.nth(i).getAttribute("aria-label")) ?? "").trim();
+      if (/^select all/i.test(name)) continue;
+      await boxes.nth(i).click();
+      checked++;
+    }
+    await page.mouse.move(2, 2);
+    return checked === count ? null : `only ${checked} of ${count} row checkboxes to check`;
+  }
+  if (state.state === "hover" && /\brow\b/i.test(note)) {
+    const rows = await tableRows(page, a);
+    const cell = rows[ordinalOf(note) ?? 0]?.[0];
+    if (!cell) return "no such row to point at";
+    await page.mouse.move(cell.x + Math.min(40, cell.w / 2), cell.y + cell.h / 2);
+    return null;
+  }
+  if (state.state === "focus" && /\bcell\b/i.test(note)) {
+    await tbFocusCell(page, a);
+    return null;
+  }
+  return undefined;
+}
+
 async function standingState(page: Page, a: Adapter, state: OriginalState): Promise<string | null> {
   const phone = state.variant === "phone";
+  const tabs = await tabsState(page, a, state);
+  if (tabs !== undefined) return tabs;
+  const table = await tableState(page, a, state);
+  if (table !== undefined) return table;
   switch (state.state) {
     case "default":
       return null;
@@ -155,6 +237,31 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
   }
 }
 
+/** The kit's own target for a state (`data-kesai-target`), driven as that state's action. */
+async function targetState(page: Page, a: Adapter, state: string): Promise<boolean> {
+  const target = page.locator(`${a.part} [data-kesai-target~="${state}"]`).first();
+  if (!(await target.count())) return false;
+  switch (state) {
+    case "hover":
+      await target.hover();
+      return true;
+    case "focus":
+      // A key press first, so the focus that follows is keyboard focus (:focus-visible).
+      await page.mouse.move(2, 2);
+      await page.keyboard.press("Shift");
+      await target.focus();
+      return true;
+    case "selected":
+    case "open":
+    case "filled":
+      await target.click();
+      await page.mouse.move(2, 2);
+      return true;
+    default:
+      return false;
+  }
+}
+
 /** Put the part in `state`. Returns why it couldn't, or null when it is there. */
 export async function driveState(
   page: Page,
@@ -164,7 +271,9 @@ export async function driveState(
   const phone = state.variant === "phone";
   if (phone && a.phonePart) a = { ...a, part: a.phonePart };
   if (await standing(page, a)) {
-    const why = await standingState(page, a, state);
+    const why = (await targetState(page, a, state.state))
+      ? null
+      : await standingState(page, a, state);
     if (why) return why;
     await page.addStyleTag({ content: FREEZE_CSS });
     await page.waitForTimeout(600);
@@ -172,6 +281,11 @@ export async function driveState(
   }
   await open(page, a, phone);
   const part = page.locator(a.part).first();
+  if (state.state !== "default" && (await targetState(page, a, state.state))) {
+    await page.addStyleTag({ content: FREEZE_CSS });
+    await page.waitForTimeout(600);
+    return null;
+  }
   switch (state.state) {
     case "default":
       break;
@@ -193,6 +307,13 @@ export async function driveState(
       break;
     }
     case "focus": {
+      // A list whose keyboard focus is a highlight: the note's arrows ("Arrow Down twice").
+      if (/\barrow (up|down|left|right)\b/i.test(state.note ?? "")) {
+        const arrow = arrowOf(state.note);
+        for (let i = 0; i < arrow.times; i++) await page.keyboard.press(arrow.key);
+        await page.mouse.move(2, 2);
+        break;
+      }
       if (!(await part.locator(a.item).count())) {
         // No rows (a dialog): Tab once from where opening put focus, as captured.
         await page.keyboard.press("Tab");
@@ -217,13 +338,16 @@ export async function driveState(
       await toggle.click();
       break;
     }
+    case "empty":
     case "filled": {
       // The search field, else (a picker's hex field) the part's text input.
       const field = (await page.locator(a.input).count())
         ? page.locator(a.input).first()
         : part.locator('input:not([type]), input[type="text"], input[type="search"]').first();
       if (!(await field.count())) return "the part has no field to type into";
-      await field.fill(queryOf(state.note));
+      // An empty state whose note names no query: a search nothing matches.
+      const typed = queryOf(state.note);
+      await field.fill(state.state === "empty" && typed === "a" ? "zzzzqx" : typed);
       break;
     }
     default:

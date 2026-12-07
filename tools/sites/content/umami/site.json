@@ -421,7 +421,7 @@
                 "light",
                 "dark"
               ],
-              "note": "A search with no match shows \"No results found\"",
+              "note": "\"zzz\" typed: no website matches, so \"No results found\"",
               "box": { "x": 0.3736, "y": 0.0356, "w": 0.1958, "h": 0.1711 }
             }
           ],

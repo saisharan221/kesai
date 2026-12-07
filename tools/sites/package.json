@@ -8,6 +8,7 @@
     "check": "bun run src/check.ts",
     "audit": "bun run src/audit.ts",
     "licences": "bun run src/licences.ts",
+    "slim": "bun run src/slim.ts",
     "candidates": "bun run src/candidates.ts",
     "match": "bun run src/match.ts",
     "build-sites": "bun run src/build.ts",

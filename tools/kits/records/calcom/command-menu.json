@@ -1,0 +1,33 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/command-menu.json",
+  "registryPath": "r/calcom/command-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/command-menu.json",
+  "files": [
+    "components/calcom-command-menu.tsx",
+    "tests/calcom-command-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The panel is role=\"dialog\" with aria-modal and the name \"Command menu\"; Tab stays inside it."
+    },
+    {
+      "check": "scrollable-region-focusable",
+      "note": "The scrolling listbox is itself a Tab stop with its own focus ring, so the list can be scrolled from the keyboard."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <CommandMenuTrigger/> plus <CommandMenu open onOpenChange/> shows example groups; ⌘K toggles it. Pass groups and onRun(item); each run dispatches kesai:run.",
+  "theme": "Cal.com's measured look as scoped --kccm-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Adds focus marks on the field and list.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/command-menu.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:08fe27191c6afdae680eddf95b53d126cb2ee345ed86684d4114d39f0ac3d57f"
+}

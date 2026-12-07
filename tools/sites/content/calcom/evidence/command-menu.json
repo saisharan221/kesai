@@ -1,0 +1,803 @@
+{
+  "capturedAt": "2026-12-07T02:46:05.524Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/shell/Kbar.tsx",
+      "line": 332,
+      "component": "KBarContent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/Kbar.tsx#L332",
+      "text": "const KBarContent = (): JSX.Element => {"
+    },
+    "tagged": {
+      "path": "apps/web/modules/shell/Kbar.tsx",
+      "line": 339,
+      "component": "KBarContent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/Kbar.tsx#L339",
+      "element": "div",
+      "text": "<div className=\"flex items-center justify-center border-subtle border-b\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "event-types.command-menu.default.light.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5622
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 474
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.874,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "event-types.command-menu.default.dark.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5622
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 474
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.866,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "event-types.command-menu.hover.light.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5622
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 474
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.875,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "event-types.command-menu.hover.dark.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5622
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 474
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.867,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "event-types.command-menu.selected.light.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5622
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 474
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.875,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "event-types.command-menu.selected.dark.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5622
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 474
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.867,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "event-types.command-menu.filled.light.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 450
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.902,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "event-types.command-menu.filled.dark.webp",
+      "box": {
+        "x": 0.2667,
+        "y": 0.1222,
+        "w": 0.4667,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 400,
+        "y": 126,
+        "width": 640,
+        "height": 450
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.901,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the menu is the part: default is its open state",
+    "loading": "not applicable: the rows are built in the browser",
+    "empty": "not captured",
+    "error": "not applicable",
+    "focus": "focus stays in the search field; the highlight is the selected state",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "⌘K opens the menu and focus lands in the search field",
+      "pass": true,
+      "observed": {
+        "inInput": true
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true,
+      "observed": {
+        "from": "Intro call between Mara Quillon and Odile Brannock - Dec 8 9",
+        "to": "Design review between Mara Quillon and Teodor Vask - Dec 9 1"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "Intro call between Mara Quillon and Odile Brannock - Dec 8 9",
+        "back": "Intro call between Mara Quillon and Odile Brannock - Dec 8 9"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)",
+      "pass": true,
+      "observed": {
+        "ad": "kbar-listbox-item-2",
+        "id": "kbar-listbox-item-2"
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter runs the highlighted row",
+      "pass": true,
+      "observed": {
+        "url": "http://localhost:3050/booking/kesai-0-intro-call"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to where it was before ⌘K",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "New",
+        "src": "packages/ui/components/button/Button.tsx:350"
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The menu has an accessible name",
+      "pass": false,
+      "note": "no dialog role or name around the menu: only the search field's placeholder describes it",
+      "observed": {
+        "dialog": null,
+        "listbox": null,
+        "input": null,
+        "placeholder": "Type a command or search..."
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The search field shows where focus is",
+      "pass": true,
+      "observed": {
+        "ring": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": 1,
+        "targets": [
+          ".max-w-\\(--breakpoint-sm\\) > div > div:nth-child(2)"
+        ]
+      }
+    ],
+    "passes": 21,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T02:45:54.964Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "panel",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "panel",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "panel",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "panel",
+        "property": "height",
+        "value": "474px"
+      },
+      {
+        "element": "panel",
+        "property": "width",
+        "value": "640px"
+      },
+      {
+        "element": "search",
+        "property": "padding",
+        "value": "10px 0px"
+      },
+      {
+        "element": "search",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "search",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "search",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "search",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "search",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "search",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(59, 130, 246, 0.5) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      {
+        "element": "search",
+        "property": "height",
+        "value": "44px"
+      },
+      {
+        "element": "search",
+        "property": "width",
+        "value": "601px"
+      },
+      {
+        "element": "group-heading",
+        "property": "padding",
+        "value": "16px",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 414
+        }
+      },
+      {
+        "element": "group-heading",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 414
+        }
+      },
+      {
+        "element": "group-heading",
+        "property": "fontWeight",
+        "value": "700",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 414
+        }
+      },
+      {
+        "element": "group-heading",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "group-heading",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "group-heading",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 414
+        }
+      },
+      {
+        "element": "group-heading",
+        "property": "height",
+        "value": "48px"
+      },
+      {
+        "element": "group-heading",
+        "property": "width",
+        "value": "640px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "10px 16px",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 427
+        }
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 427
+        }
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "row",
+        "property": "background",
+        "value": "#eeeff2"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "640px"
+      },
+      {
+        "element": "footer",
+        "property": "padding",
+        "value": "6px 8px",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 347
+        }
+      },
+      {
+        "element": "footer",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 347
+        }
+      },
+      {
+        "element": "footer",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "footer",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "footer",
+        "property": "border",
+        "value": "1px solid #e5e7eb"
+      },
+      {
+        "element": "footer",
+        "property": "height",
+        "value": "29px"
+      },
+      {
+        "element": "footer",
+        "property": "width",
+        "value": "640px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "group-heading",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "group-heading",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark",
+        "source": {
+          "path": "apps/web/modules/shell/Kbar.tsx",
+          "line": 414
+        }
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "property": "border",
+        "value": "1px solid #262626",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "row",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "highlight"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:45:54.998Z",
+    "elements": [
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.0436,
+          "w": 0.9339,
+          "h": 0.9127
+        },
+        "variant": "light"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.09,
+          "y": 0.0436,
+          "w": 0.8769,
+          "h": 0.0847
+        },
+        "variant": "light"
+      },
+      {
+        "element": "group-heading",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.1303,
+          "w": 0.9339,
+          "h": 0.0924
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.2227,
+          "w": 0.9339,
+          "h": 0.077
+        },
+        "variant": "light"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.9005,
+          "w": 0.9339,
+          "h": 0.0558
+        },
+        "variant": "light"
+      },
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.0436,
+          "w": 0.9339,
+          "h": 0.9127
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.09,
+          "y": 0.0436,
+          "w": 0.8769,
+          "h": 0.0847
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "group-heading",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.1303,
+          "w": 0.9339,
+          "h": 0.0924
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.2227,
+          "w": 0.9339,
+          "h": 0.077
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.9005,
+          "w": 0.9339,
+          "h": 0.0558
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-move-escape",
+      "file": "recordings/event-types.command-menu.open-move-escape.light.webm",
+      "frames": [
+        "recordings/event-types.command-menu.open-move-escape.01.light.webp",
+        "recordings/event-types.command-menu.open-move-escape.02.light.webp",
+        "recordings/event-types.command-menu.open-move-escape.03.light.webp",
+        "recordings/event-types.command-menu.open-move-escape.04.light.webp",
+        "recordings/event-types.command-menu.open-move-escape.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "⌘K",
+          "note": "Open from the New button"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next booking"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "And the next"
+        },
+        {
+          "key": "a",
+          "note": "Type \"a\": the rows filter"
+        },
+        {
+          "key": "Escape",
+          "note": "Close: focus falls to the page"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7759
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-move-escape",
+    "steps": [
+      {
+        "key": "⌘K",
+        "spoken": [
+          "button, New",
+          "combobox, has popup listbox, not expanded, active descendant Workflows wf, 1 control"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "a",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, New"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T02:46:05.524Z"
+  },
+  "refusedHosts": []
+}

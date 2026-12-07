@@ -14,9 +14,15 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { BOOKER_CHECKS } from "./booker.ts";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
+import { COMBOBOX_CHECKS } from "./combobox.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { NAV_CHECKS } from "./nav.ts";
+import { SCHEDULE_CHECKS } from "./schedule.ts";
+import { TABLE_CHECKS } from "./table.ts";
+import { TABS_CHECKS } from "./tabs.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
 
 const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
@@ -25,6 +31,12 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "toolbar.ts"), checks: TOOLBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "datepicker.ts"), checks: DATEPICKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "booker.ts"), checks: BOOKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "schedule.ts"), checks: SCHEDULE_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "combobox.ts"), checks: COMBOBOX_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "tabs.ts"), checks: TABS_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 
@@ -36,11 +48,14 @@ export const generatedPath = (site: string, part: string) =>
  * its imports, so it follows the suite in the same module. Other parts' specs don't carry them.
  */
 function extraSource(part: PartData): string {
+  const has = (checks: Record<string, unknown>) => part.checks.some((c) => c.id in checks);
+  // A standing panel (tabs) checks focus-visible from the page start: toolbar.ts carries that.
+  const standingFocus = has(TABS_CHECKS) && part.checks.some((c) => c.id === "focus-visible");
   return EXTRA_CHECKS.filter(
     ({ checks }) =>
-      part.checks.some((c) => c.id in checks) ||
-      // A standing part (a board): the toolbar module walks it from the page start.
-      (checks === TOOLBAR_CHECKS && standingPart(part)),
+      has(checks) ||
+      // A standing part (a board) is walked from the page start: toolbar.ts carries that too.
+      ((standingFocus || standingPart(part)) && checks === TOOLBAR_CHECKS),
   )
     .map(({ file }) =>
       fs
