@@ -1,0 +1,246 @@
+{
+  "capturedAt": "2026-12-07T22:28:01.406Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/workflow-editor/add-step-menu.tsx",
+      "line": 37,
+      "component": "MenuItem",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/add-step-menu.tsx#L37",
+      "text": "const MenuItem = ({"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/workflow-editor/add-step-menu.tsx",
+      "line": 111,
+      "component": "AddStepMenu",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/add-step-menu.tsx#L111",
+      "element": "span",
+      "text": "<span data-testid=\"add-step-menu-button\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "add-step.add-step-menu.default.light.webp",
+      "box": {
+        "x": 0.3819,
+        "y": 0.5111,
+        "w": 0.2167,
+        "h": 0.4889
+      },
+      "rect": {
+        "x": 562,
+        "y": 472,
+        "width": 288,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.978,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "add-step.add-step-menu.hover.light.webp",
+      "box": {
+        "x": 0.3819,
+        "y": 0.5111,
+        "w": 0.2167,
+        "h": 0.4889
+      },
+      "rect": {
+        "x": 562,
+        "y": 472,
+        "width": 288,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.978,
+        "distance": 3
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "state": "default",
+      "variant": "phone",
+      "why": "TimeoutError: click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=add-step-menu-button]').last()\u001b[22m\n\u001b[2m    - locator resolved to <span type=\"button\" data-state=\"closed\" aria-expanded=\"false\" aria-haspopup=\"dialog\" aria-controls=\"radix-_r_3o_\" data-kesai-component="
+    }
+  ],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-moves-in",
+      "check": "Opening it from the keyboard moves focus into it",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": false,
+      "note": "Focus is on Development/Workflows/Shipment delayed⌘K"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_3o_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".flex-col.flex[data-kesai-component=\"MenuGroup\"]:nth-child(1) > .border-neutral-alpha-100.border-b[data-kesai-component=\"MenuTitle\"]",
+          ".flex-col.flex[data-kesai-component=\"MenuGroup\"]:nth-child(2) > .border-neutral-alpha-100.border-b[data-kesai-component=\"MenuTitle\"]"
+        ]
+      }
+    ],
+    "passes": 10,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T22:27:49.755Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #f2f5f8"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(14, 18, 27, 0.1) 0px 16px 32px -12px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "428px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "288px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T22:27:49.842Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0574,
+          "y": 0.0418,
+          "w": 0.8852,
+          "h": 0.9582
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/add-step.add-step-menu.keys.light.webm",
+      "frames": [
+        "recordings/add-step.add-step-menu.keys.01.light.webp",
+        "recordings/add-step.add-step-menu.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7915
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T22:28:01.406Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

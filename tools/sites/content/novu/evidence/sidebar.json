@@ -1,0 +1,212 @@
+{
+  "capturedAt": "2026-12-07T21:01:44.107Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/side-navigation/side-navigation.tsx",
+      "line": 119,
+      "component": "SideNavigation",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/side-navigation/side-navigation.tsx#L119",
+      "text": "export const LegacySideNavigation = () => {"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/side-navigation/sidebar.tsx",
+      "line": 28,
+      "component": "SidebarContent",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/side-navigation/sidebar.tsx#L28",
+      "element": "div",
+      "text": "return <div className={cn(sidebarContentVariants({ size }), className)} {...rest} />;",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "workflows.sidebar.default.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.191,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 275,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fbfbfb",
+        "observed": "#fbfbfb",
+        "share": 0.93,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "workflows.sidebar.hover.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.191,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 275,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fbfbfb",
+        "observed": "#fbfbfb",
+        "share": 0.93,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches",
+      "check": "Tab reaches a control in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".border-input"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 6,
+        "targets": [
+          "button[aria-controls=\"radix-_r_1_\"] > .text-text-soft.text-sm[data-kesai-component=\"NavigationGroup\"]",
+          "button[aria-controls=\"radix-_r_2_\"] > .text-text-soft.text-sm[data-kesai-component=\"NavigationGroup\"]",
+          "button[aria-controls=\"radix-_r_3_\"] > .text-text-soft.text-sm[data-kesai-component=\"NavigationGroup\"]",
+          "button[aria-controls=\"radix-_r_4_\"] > .text-text-soft.text-sm[data-kesai-component=\"NavigationGroup\"]",
+          "button[aria-controls=\"radix-_r_5_\"] > .text-text-soft.text-sm[data-kesai-component=\"NavigationGroup\"]"
+        ]
+      }
+    ],
+    "passes": 18,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T21:01:35.811Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "275px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T21:01:36.189Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9988,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/workflows.sidebar.keys.light.webm",
+      "frames": [
+        "recordings/workflows.sidebar.keys.01.light.webp",
+        "recordings/workflows.sidebar.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 4924
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded, no autocomplete"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Notifications, 1 control, expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T21:01:44.107Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "templates-novuhq.vercel.app",
+    "use.typekit.net"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "site": "novu",
+  "repo": "https://github.com/novuhq/novu",
+  "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91",
+  "generatedAt": "2026-12-07T22:30:31.381Z",
+  "files": {
+    "apps/dashboard/src/components/activity/activity-date-range-filter.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/activity/activity-panel.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/activity/activity-table.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/side-navigation/environment-dropdown.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/side-navigation/side-navigation.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/subscribers/subscriber-list.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/workflow-editor/add-step-menu.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/workflow-editor/steps/configure-step-form.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/workflow-editor/workflow-canvas.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/components/workflow-list.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    },
+    "apps/dashboard/src/pages/api-keys.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE-MIT at /"
+    }
+  }
+}
