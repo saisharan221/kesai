@@ -238,6 +238,96 @@
               "checkedAt": "2026-12-06T22:15:11.502Z"
             }
           }
+        },
+        {
+          "slug": "metrics-bar",
+          "label": "Metrics bar",
+          "summary": "Five KPIs in one bordered row: bold label, 36px value, tinted delta pill.",
+          "type": "card",
+          "selector": "[data-kesai-src=\"src/components/metrics/MetricsBar.tsx:21\"]",
+          "pad": 8,
+          "box": { "x": 0.1889, "y": 0.1253, "w": 0.8, "h": 0.0906 },
+          "boxPhone": { "x": 0.0103, "y": 0.423, "w": 0.9795, "h": 0.5071 },
+          "builtWith": {
+            "name": "Umami MetricsBar and MetricCard",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/MetricCard.tsx",
+            "note": "A zen Grid of joined cells; values spring up with motion, deltas are ChangeLabel pills."
+          },
+          "notes": "Joined cells share one border: each draws its right and bottom rule and the grid is pushed 1px out so the outer box clips the last ones.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "ncdai/metrics-01",
+              "score": 0.523,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A row of web-analytics KPIs: Visitors, Sessions/Visits, Views and Duration, a label over a bold value",
+                  "A change on the previous period per metric, green when up and red when down, with an arrow"
+                ],
+                "missing": [
+                  "Bounce rate, and reversed colours for a metric where a rise is bad",
+                  "Joined cells with hairline dividers in one bordered box",
+                  "A loading state for the stats"
+                ],
+                "differs": [
+                  "The change sits beside the label as coloured text; Umami puts a tinted pill under a 36px value",
+                  "Values at about 20px over a line chart; Umami's bar stands alone above its chart panel"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/metrics/MetricCard.tsx",
+            "line": 31,
+            "component": "MetricCard",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/MetricCard.tsx#L31"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Five metrics for the last 24 hours, each with its change on the 24 hours before"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Views change: only a native title with the raw difference appears, which the screenshot does not show"
+            },
+            {
+              "state": "loading",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Stats request held back on load: the bar's slot shows three dots"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "metrics-grouped", "check": "Each value is tied to its label (a term and its value, or a named group)", "pass": false, "note": "the cards are plain divs: a screen reader reads \"Visitors 58 13%\" as loose text, with nothing tying the number to its label" },
+              { "id": "change-direction-named", "check": "Each change says in words whether the metric went up or down", "pass": false, "note": "direction is only the arrow's rotation and the pill's colour (svg aria-hidden); a screen reader hears \"Visitors 58 13%\"" },
+              { "id": "change-detail-reachable", "check": "The change's raw difference is available without a pointer", "pass": false, "note": "the difference (-9) is only a title on a div that never takes focus: a pointer-only tooltip" },
+              { "id": "no-dead-tab-stops", "check": "Tab passes over the bar: nothing in it takes focus without doing something", "pass": true },
+              { "id": "reduced-motion-static", "check": "With reduced motion, the values show at once instead of counting up", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 5, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:23:00.402Z"
+            }
+          }
         }
       ]
     },
@@ -344,7 +434,7 @@
           "matches": [
             {
               "id": "ballmac/combobox-demo",
-              "score": 0.653,
+              "score": 0.635,
               "grade": "close",
               "diff": {
                 "same": [
@@ -364,7 +454,7 @@
             },
             {
               "id": "react-aria-components/combobox",
-              "score": 0.657,
+              "score": 0.637,
               "grade": "adapt",
               "diff": {
                 "same": [

@@ -12,6 +12,7 @@ import "./colourpicker.ts";
 import "./combobox.ts";
 import "./table.ts";
 import "./tabs.ts";
+import "./metricsbar.ts";
 import "./datepicker.ts";
 import "./toolbar.ts";
 

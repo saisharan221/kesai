@@ -109,6 +109,17 @@ export const ORIGINALS: Record<string, Original> = {
       ready: '[data-kesai-src="src/components/metrics/ListTable.tsx:130"]',
     },
   },
+  "umami/metrics-bar": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The metrics bar stands on the overview: nothing opens it. Its slot is the bar, or the
+      // LoadingPanel column in its place while the stats load.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/app/(main)/websites/[websiteId]/WebsitePage.tsx:20"] > :nth-child(2)',
+      item: '[data-kesai-src="src/components/metrics/MetricCard.tsx:75"]',
+      ready: '[data-kesai-src="src/components/metrics/MetricCard.tsx:75"]',
+    },
+  },
   "excalidraw/toolbar": {
     url: "http://localhost:3030/",
     adapter: {

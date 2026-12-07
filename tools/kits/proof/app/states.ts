@@ -107,6 +107,18 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     filled: [{ type: INPUT, text: "fern" }],
     empty: [{ type: INPUT, text: "zzz" }],
   },
+  "umami/metrics-bar": {
+    hover: [
+      {
+        hover: () =>
+          withText('[data-kesai-part="metrics-bar"] [data-kesai-item]', "Views")()?.querySelector(
+            "[data-kesai-change]",
+          ),
+      },
+    ],
+    // The demo holds its stats back for ?state=loading from the start.
+    loading: [],
+  },
   "umami/pages-table": {
     hover: [{ hover: q('[data-kesai-part="pages-table"] [data-kesai-item]:nth-child(2)') }],
     focus: [
