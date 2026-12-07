@@ -78,6 +78,9 @@ function originOf(url: string): string {
   }
 }
 
+/** Tiles shown before "Show more" on a full comparison. */
+const COMPARE_PAGE = 16;
+
 /** How long the pointer rests on a tile before it loads live. */
 const HOVER_INTENT_MS = 140;
 
@@ -152,9 +155,12 @@ export function CompareGrid({
     for (const e of entries) if (e.adapter in c) c[e.adapter as SourceFilter] += 1;
     return c;
   }, [entries]);
-  const visible = entries.filter(
+  const matching = entries.filter(
     (e) => (filter === "all" || e.adapter === filter) && (!only || pickSet.has(e.id)),
   );
+  // Big fields open with the first rows and grow on request, so the page stays scannable.
+  const pages = useProgressive(`${typeLabel}:${filter}:${only}`, COMPARE_PAGE);
+  const visible = stage ? matching : matching.slice(0, pages.limit);
 
   // Heights reported by live previews (cmp:height); thumbnails fall back to the measured height.
   useEffect(() => {
@@ -399,6 +405,16 @@ export function CompareGrid({
           />
         ))}
       </ul>
+      {!stage && (
+        <ShowMore
+          shown={visible.length}
+          total={matching.length}
+          page={COMPARE_PAGE}
+          noun="libraries"
+          onMore={pages.more}
+          onAll={pages.all}
+        />
+      )}
       {!visible.length && (
         <div className="flex flex-col items-center gap-4 rounded-card bg-surface py-20 text-center">
           <p className="text-ui text-fg-muted">

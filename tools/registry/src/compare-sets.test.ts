@@ -87,7 +87,7 @@ describe("buildCompareSets", () => {
       previews.push(preview(slug, "card-demo", "card", adapter));
       libs.set(...rank(slug, 0));
     }
-    const [set] = buildCompareSets(previews, libs);
+    const [set] = buildCompareSets(previews, libs, { maxEntries: 16 });
     expect(set?.entryIds).toHaveLength(16);
     expect(set?.available).toBe(23);
     expect(set?.entryIds).toEqual(

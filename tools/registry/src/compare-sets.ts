@@ -9,7 +9,9 @@ import type { Adapter } from "@cc/core/types";
 import { TYPE_LABELS, TYPES } from "./lib/taxonomy.ts";
 
 export const MIN_LIBRARIES = 4;
-export const MAX_ENTRIES = 16;
+// The page shows the first rows and loads the rest on request, so the cap only guards against
+// runaway sets; every library with a preview should be comparable.
+export const MAX_ENTRIES = 64;
 export const RESERVED_PER_ADAPTER = 3;
 const RESERVED_ADAPTERS: readonly Adapter[] = ["npm", "html", "source"];
 
