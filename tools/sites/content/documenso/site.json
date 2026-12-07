@@ -55,10 +55,75 @@
           "type": "data-table",
           "selector": "table",
           "pad": 4,
+          "box": { "x": 0.075, "y": 0.1667, "w": 0.85, "h": 0.7839 },
+          "boxPhone": { "x": 0.0308, "y": 0.0735, "w": 0.9385, "h": 0.8928 },
           "builtWith": null,
           "notes": "rows 72px, avatar stack of initials, status with a coloured icon, a green primary action button per row",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/tables/documents-table.tsx",
+            "line": 40,
+            "component": "DocumentsTable",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/documents-table.tsx#L40"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Eight seeded documents across draft, pending, rejected and completed, newest first"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row (Photography licence)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the first title link"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The first two rows ticked with their checkboxes"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tbl-headers", "check": "The table has column headers, one per column, each with text or a named control", "pass": true },
+              { "id": "tbl-select-named", "check": "The select-all and per-row checkboxes have accessible names", "pass": true },
+              { "id": "tbl-select-space", "check": "Space on a row checkbox ticks it, and the select-all box then reads mixed", "pass": false, "note": "row aria-checked true, select-all aria-checked false" },
+              { "id": "tbl-title-link", "check": "Each title is a link Tab can reach, and Enter on it opens the document", "pass": true },
+              { "id": "tbl-recipients-named", "check": "The recipient avatars are named with the people's names, not only their initials", "pass": false, "note": "the first row's avatar stack reads \"JB IO SW TV\"" },
+              { "id": "tbl-row-menu-named", "check": "Each row's more-actions button has an accessible name", "pass": false, "note": "8 of 8 row menu buttons have no name (an icon only ⋯)" },
+              { "id": "tbl-row-menu-keyboard", "check": "Enter on a row's ⋯ opens its menu with focus inside; Escape closes it and returns focus", "pass": true },
+              { "id": "tbl-pager-named", "check": "The pager's page buttons have names and the rows-per-page select is labelled", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop in the table shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 9, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 10, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T03:58:58.340Z"
+            }
+          }
         },
         {
           "slug": "status-filter",
