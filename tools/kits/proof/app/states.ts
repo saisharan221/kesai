@@ -115,6 +115,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: TARGET("focus") }],
     selected: [{ click: TARGET("selected") }],
   },
+  "calcom/location-select": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
 };
 
 let hoverRulesAdded = false;
