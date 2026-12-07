@@ -8,7 +8,10 @@
   "registryUrl": "http://localhost:3421/r/calcom/bookings-tabs.json",
   "registryPath": "r/calcom/bookings-tabs.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/bookings-tabs.json",
-  "files": ["components/calcom-bookings-tabs.tsx", "tests/bookings-tabs.kesai.spec.ts"],
+  "files": [
+    "components/calcom-bookings-tabs.tsx",
+    "tests/bookings-tabs.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "arrow-moves",

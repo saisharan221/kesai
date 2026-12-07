@@ -8,7 +8,10 @@
   "registryUrl": "http://localhost:3421/r/calcom/reject-dialog.json",
   "registryPath": "r/calcom/reject-dialog.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/reject-dialog.json",
-  "files": ["components/calcom-reject-dialog.tsx", "tests/calcom-reject-dialog.kesai.spec.ts"],
+  "files": [
+    "components/calcom-reject-dialog.tsx",
+    "tests/calcom-reject-dialog.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "dialog-named",

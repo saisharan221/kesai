@@ -8,7 +8,10 @@
   "registryUrl": "http://localhost:3421/r/calcom/booker.json",
   "registryPath": "r/calcom/booker.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/booker.json",
-  "files": ["components/calcom-booker.tsx", "tests/booker.kesai.spec.ts"],
+  "files": [
+    "components/calcom-booker.tsx",
+    "tests/booker.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "day-names",

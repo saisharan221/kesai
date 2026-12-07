@@ -8,7 +8,10 @@
   "registryUrl": "http://localhost:3421/r/calcom/weekly-schedule.json",
   "registryPath": "r/calcom/weekly-schedule.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/weekly-schedule.json",
-  "files": ["components/calcom-weekly-schedule.tsx", "tests/weekly-schedule.kesai.spec.ts"],
+  "files": [
+    "components/calcom-weekly-schedule.tsx",
+    "tests/weekly-schedule.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "time-fields-named",

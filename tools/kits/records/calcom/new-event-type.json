@@ -8,7 +8,10 @@
   "registryUrl": "http://localhost:3421/r/calcom/new-event-type.json",
   "registryPath": "r/calcom/new-event-type.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/new-event-type.json",
-  "files": ["components/calcom-new-event-type.tsx", "tests/calcom-new-event-type.kesai.spec.ts"],
+  "files": [
+    "components/calcom-new-event-type.tsx",
+    "tests/calcom-new-event-type.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "open-moves-focus",

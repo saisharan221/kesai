@@ -8,7 +8,10 @@
   "registryUrl": "http://localhost:3421/r/calcom/command-menu.json",
   "registryPath": "r/calcom/command-menu.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/command-menu.json",
-  "files": ["components/calcom-command-menu.tsx", "tests/calcom-command-menu.kesai.spec.ts"],
+  "files": [
+    "components/calcom-command-menu.tsx",
+    "tests/calcom-command-menu.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "dialog-named",
