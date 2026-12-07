@@ -83,4 +83,33 @@ describe("blogPostingJsonLd", () => {
     expect(ld.keywords).toBe("react, dialog");
     expect((ld.publisher as { name: string }).name).toBe("Kesai");
   });
+
+  it("emits multiple Person entries and article:author tags for co-authored posts", () => {
+    const byline = "Keenan Arsianto and Saisharan Raja";
+    const { meta } = seo({
+      siteUrl: "https://kesai.dev",
+      siteName: "Kesai",
+      title: "Co-authored post",
+      path: "/blog/co-authored",
+      type: "article",
+      article: { author: byline },
+    });
+    expect(meta.filter((m) => m.property === "article:author").map((m) => m.content)).toEqual([
+      "Keenan Arsianto",
+      "Saisharan Raja",
+    ]);
+
+    const ld = blogPostingJsonLd("https://kesai.dev", {
+      title: "Co-authored post",
+      path: "/blog/co-authored",
+      publishedAt: "2026-12-01T10:00:00.000Z",
+      updatedAt: "2026-12-01T10:00:00.000Z",
+      authorName: byline,
+      siteName: "Kesai",
+    });
+    expect(ld.author).toEqual([
+      { "@type": "Person", name: "Keenan Arsianto" },
+      { "@type": "Person", name: "Saisharan Raja" },
+    ]);
+  });
 });

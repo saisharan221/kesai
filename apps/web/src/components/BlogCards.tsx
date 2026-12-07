@@ -2,7 +2,7 @@
 // header when a post has no image), category pills and the author · date · reading-time line.
 import { button, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { blogImageSrcSet, blogImageUrl, formatBlogDate } from "../lib/blog.ts";
+import { blogImageSrcSet, blogImageUrl, formatBlogDate, splitAuthorNames } from "../lib/blog.ts";
 import type { BlogAuthor, BlogPostSummary, BlogTerm } from "../lib/wordpress.server.ts";
 
 export function RssIcon({ size = 14, className }: { size?: number; className?: string }) {
@@ -63,6 +63,22 @@ function AuthorAvatar({ author, size }: { author: BlogAuthor; size: number }) {
         className="shrink-0 rounded-full bg-surface-2 object-cover"
         style={{ width: size, height: size }}
       />
+    );
+  }
+  const names = splitAuthorNames(author.name);
+  if (names.length > 1) {
+    return (
+      <span aria-hidden="true" className="flex shrink-0 items-center -space-x-1.5">
+        {names.slice(0, 3).map((name) => (
+          <span
+            key={name}
+            className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-2xs font-semibold text-fg-muted ring-2 ring-canvas"
+            style={{ width: size, height: size }}
+          >
+            {name.charAt(0).toUpperCase()}
+          </span>
+        ))}
+      </span>
     );
   }
   return (
