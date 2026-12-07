@@ -100,8 +100,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:57:50.113Z",
-  "kitHash": "kh1:sha256:384b6da74f652fa7b848ef3f9f14e85148c50b9641620c411d2bcc0124f03fcf",
+  "checkedAt": "2026-12-07T08:59:46.827Z",
+  "kitHash": "kh1:sha256:1d1c991130f343f9597ae079d605cba688e0efd3d69e94269f54f290a0ce37bc",
   "renders": [
     {
       "state": "default",
@@ -150,15 +150,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T08:57:54.103Z"
+    "checkedAt": "2026-12-07T08:59:50.834Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4421/demo/?part=plane/kanban-board",
-      "checkedAt": "2026-12-07T08:57:50.113Z",
-      "kitHash": "kh1:sha256:384b6da74f652fa7b848ef3f9f14e85148c50b9641620c411d2bcc0124f03fcf",
+      "checkedAt": "2026-12-07T08:59:46.827Z",
+      "kitHash": "kh1:sha256:1d1c991130f343f9597ae079d605cba688e0efd3d69e94269f54f290a0ce37bc",
       "behaviour": {
         "passed": 3,
         "total": 3,
@@ -464,14 +464,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:57:54.086Z"
+        "checkedAt": "2026-12-07T08:59:50.819Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/plane/site.json",
-      "checkedAt": "2026-12-07T08:57:54.103Z",
+      "checkedAt": "2026-12-07T08:59:50.834Z",
       "behaviour": {
         "passed": 1,
         "total": 3,
