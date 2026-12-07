@@ -12,7 +12,24 @@
     "components/documenso-recipients-editor.tsx",
     "tests/recipients-editor.kesai.spec.ts"
   ],
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "rec-buttons-named",
+      "note": "Every icon button is named: the drag handles (\"Reorder Jonah Bramwell\"), remove (\"Remove Jonah Bramwell\"), the suggest button and the role menus; Documenso leaves 11 of 19 without a name."
+    },
+    {
+      "check": "rec-add-focuses",
+      "note": "Add Signer moves focus to the new row's email field; Documenso leaves focus on the button, so a keyboard user has to Tab back up to the new row."
+    },
+    {
+      "check": "button-name",
+      "note": "Same fix as rec-buttons-named, as axe reports it."
+    },
+    {
+      "check": "aria-command-name",
+      "note": "The drag handles are named buttons; Documenso's are unnamed role=button spans."
+    }
+  ],
   "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
   "wiring": "Works unwired with fictional recipients. Pass recipients + onChange (or defaultRecipients), self for Add Myself, and onSuggest for the sparkle button.",
   "theme": "Documenso's measured look as scoped --kre-* variables (light, and dark via .dark or the system); below 640px wide the header and rows wrap.",
@@ -20,5 +37,5 @@
     "specPath": "tools/kits/specs/documenso/recipients-editor.md",
     "builderSawSource": false
   },
-  "hash": "kh1:sha256:d90691c40a6ae2772c562a6ba6f9743e26ef432b5cbd8d368df77e54f2240e0a"
+  "hash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f"
 }
