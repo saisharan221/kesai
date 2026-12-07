@@ -400,6 +400,9 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     ],
     empty: [{ type: INPUT, text: "checkzzz" }],
   },
+  "docmost/page-actions-menu": {
+    hover: [{ point: withText("[data-kesai-item]", "Stop watching") }],
+  },
   "calcom/event-type-menu": {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],

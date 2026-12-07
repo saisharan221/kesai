@@ -1,0 +1,482 @@
+{
+  "behaviour": {
+    "passed": 7,
+    "total": 7,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-required-children",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.89,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.87
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.77
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.87
+      }
+    ],
+    "size": {
+      "score": 0.999,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 230,
+            "h": 550
+          },
+          "original": {
+            "w": 230,
+            "h": 550
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 230,
+            "h": 550
+          },
+          "original": {
+            "w": 230,
+            "h": 550
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 230,
+            "h": 550
+          },
+          "original": {
+            "w": 230,
+            "h": 550
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 230,
+            "h": 550
+          },
+          "original": {
+            "w": 230,
+            "h": 550
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 230,
+            "h": 550
+          },
+          "original": {
+            "w": 230,
+            "h": 550
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T14:42:21.790Z",
+  "kitHash": "kh1:sha256:0306a35f15972a892051711fcb5821af71b81ad66803223aa539ee9f050a67cb",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/page-actions-menu/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/page-actions-menu/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/docmost/page-actions-menu/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/page-actions-menu/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/page-actions-menu/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 6,
+      "total": 7,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-required-children",
+          "pass": false,
+          "note": "axe aria-required-children (critical): Certain ARIA roles must contain particular children",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T14:42:24.432Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4141/?part=docmost/page-actions-menu",
+      "checkedAt": "2026-12-07T14:42:21.790Z",
+      "kitHash": "kh1:sha256:0306a35f15972a892051711fcb5821af71b81ad66803223aa539ee9f050a67cb",
+      "behaviour": {
+        "passed": 7,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Copy link",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Copy link",
+              "to": "Copy as Markdown"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Copy link"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": null,
+              "highlightedId": null,
+              "highlightedRole": "menuitem",
+              "highlightedAriaSelected": null,
+              "focusOnHighlighted": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Page actions",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 89,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.974,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 230,
+                "h": 550
+              },
+              "original": {
+                "w": 230,
+                "h": 550
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 87,
+            "structure": 0.918,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 230,
+                "h": 550
+              },
+              "original": {
+                "w": 230,
+                "h": 550
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 77,
+            "structure": 0.85,
+            "colour": 0.99,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 230,
+                "h": 550
+              },
+              "original": {
+                "w": 230,
+                "h": 550
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.974,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 230,
+                "h": 550
+              },
+              "original": {
+                "w": 230,
+                "h": 550
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 87,
+            "structure": 0.918,
+            "colour": 0.993,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 230,
+                "h": 550
+              },
+              "original": {
+                "w": 230,
+                "h": 550
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "menuitem, Copy link, position 1, set size 12"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T14:42:24.178Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/docmost/site.json",
+      "checkedAt": "2026-12-07T14:42:24.432Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": false,
+            "note": "axe aria-required-children (critical): Certain ARIA roles must contain particular children",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Page actions, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T14:18:36.610Z"
+      }
+    }
+  ]
+}
