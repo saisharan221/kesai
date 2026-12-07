@@ -51,6 +51,19 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: withText("[data-kesai-part] a", "Found an issue") }],
     hover: [{ hover: withText("[data-kesai-part] a", "Documentation") }],
   },
+  "excalidraw/colour-picker": {
+    hover: [{ hover: q('[data-kesai-part="colour-picker"] [data-kesai-item]:nth-child(3)') }],
+    selected: [
+      {
+        key: q('[data-kesai-part="colour-picker"] [data-kesai-item][aria-pressed="true"]'),
+        code: "ArrowRight",
+        until: q(
+          '[data-kesai-part="colour-picker"] [data-testid="color-bronze"][aria-pressed="true"]',
+        ),
+      },
+    ],
+    filled: [{ type: q('[data-kesai-part="colour-picker"] input'), text: "4c6ef5" }],
+  },
   "excalidraw/toolbar": {
     selected: [{ click: radio("Rectangle") }],
     hover: [{ hover: radioIcon("Ellipse") }],

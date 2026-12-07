@@ -14,6 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
@@ -23,6 +24,7 @@ const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
 const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "toolbar.ts"), checks: TOOLBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "datepicker.ts"), checks: DATEPICKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 

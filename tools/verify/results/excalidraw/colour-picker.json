@@ -1,0 +1,1173 @@
+{
+  "behaviour": {
+    "passed": 12,
+    "total": 12,
+    "checks": [
+      {
+        "id": "open-with-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "hotkey-picks",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "current-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tab-cycles-sections",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.9
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.9
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.9
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.9
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.9
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.9
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.91
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.91
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 184,
+            "h": 279
+          },
+          "original": {
+            "w": 184,
+            "h": 279
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T01:06:45.511Z",
+  "kitHash": "kh1:sha256:3c87b6af22216cc9989ee1092c70ba3511769067c584957c4fc319c13ba9369b",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-hover-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-selected-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/colour-picker/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 7,
+      "total": 13,
+      "checks": [
+        {
+          "id": "open-with-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-moves",
+          "pass": false,
+          "note": "Arrow Right moved focus to Bronze — t, but the active tool is not marked",
+          "kind": "keyboard"
+        },
+        {
+          "id": "hotkey-picks",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "current-exposed",
+          "pass": false,
+          "note": "The current colour (\"Black — r\") is marked only by its look; aria-pressed, -checked, -current and -selected are all unset",
+          "kind": "keyboard"
+        },
+        {
+          "id": "tab-cycles-sections",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "Focus was on the trigger before Enter; after Escape it went to div \"Selected shape actionsStrokeBackgroundFillStroke widthStroke\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "Tab never landed on a control inside the part",
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "Still violated, as on the original. axe button-name (critical, 1 node): Buttons must have discernible text; in default.light, default.dark, hover.light, hover.dark, …",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "New: the original did not violate this. axe color-contrast (serious, 1 node): Elements must meet minimum color contrast ratio thresholds; in selected.light, selected.dark",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.99,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 0.98
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.98
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "score": 0.98
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "kit": {
+              "w": 184,
+              "h": 279
+            },
+            "original": {
+              "w": 184,
+              "h": 279
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T01:07:51.496Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3422/demo/?part=excalidraw/colour-picker&closed",
+      "checkedAt": "2026-12-07T01:06:45.511Z",
+      "kitHash": "kh1:sha256:3c87b6af22216cc9989ee1092c70ba3511769067c584957c4fc319c13ba9369b",
+      "behaviour": {
+        "passed": 12,
+        "total": 12,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Black — r",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Color picker",
+              "labelledby": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-moves",
+            "pass": true,
+            "observed": {
+              "from": "Black — r",
+              "focused": "Bronze — t",
+              "active": "Bronze — t"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "hotkey-picks",
+            "pass": true,
+            "observed": {
+              "name": "Transparent",
+              "key": "q",
+              "now": "Transparent"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-exposed",
+            "pass": true,
+            "observed": {
+              "label": "Black — r",
+              "pressed": "true",
+              "checked": null,
+              "current": null,
+              "selected": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-cycles-sections",
+            "pass": true,
+            "observed": {
+              "from": "Bronze",
+              "seen": [
+                "button Shade 5",
+                "input Stroke",
+                "button Bronze — t",
+                "button Shade 5"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Stroke",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "input \"Stroke\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Black — r\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark",
+                "selected.light",
+                "selected.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.943,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 90,
+            "structure": 0.944,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.943,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 90,
+            "structure": 0.943,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.945,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 90,
+            "structure": 0.943,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.951,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 91,
+            "structure": 0.952,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-tab-close",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Color picker, modal",
+              "button, Black — r, Black #1e1e1e — r, key shortcuts R, pressed"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "button, Bronze — t, Bronze #846358 — t, key shortcuts T, pressed"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "button, Cyan — a, Cyan #0c8599 — a, key shortcuts A, pressed"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Shade 5, cyan - 5, key shortcuts Shift+5, pressed"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Stroke, 0c8599"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Stroke, Show stroke color picker, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T01:06:51.021Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3030/",
+      "checkedAt": "2026-12-07T01:07:51.496Z",
+      "behaviour": {
+        "passed": 7,
+        "total": 13,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Black — r",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Color picker",
+              "labelledby": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-moves",
+            "pass": false,
+            "note": "Arrow Right moved focus to Bronze — t, but the active tool is not marked",
+            "observed": {
+              "from": "Black — r",
+              "focused": "Bronze — t",
+              "active": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "hotkey-picks",
+            "pass": true,
+            "observed": {
+              "name": "Transparent",
+              "key": "q",
+              "now": "Transparent"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-exposed",
+            "pass": false,
+            "note": "The current colour (\"Black — r\") is marked only by its look; aria-pressed, -checked, -current and -selected are all unset",
+            "observed": {
+              "label": "Black — r",
+              "pressed": null,
+              "checked": null,
+              "current": null,
+              "selected": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-cycles-sections",
+            "pass": true,
+            "observed": {
+              "from": "Bronze",
+              "seen": [
+                "button Shade",
+                "input Stroke",
+                "button Bronze — t",
+                "button Shade"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus was on the trigger before Enter; after Escape it went to div \"Selected shape actionsStrokeBackgroundFillStroke widthStroke\"",
+            "observed": {
+              "tag": "div",
+              "name": "Selected shape actionsStrokeBackgroundFillStroke widthStroke",
+              "inPart": false,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "Tab never landed on a control inside the part",
+            "observed": [],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "Still violated, as on the original. axe button-name (critical, 1 node): Buttons must have discernible text; in default.light, default.dark, hover.light, hover.dark, …",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "New: the original did not violate this. axe color-contrast (serious, 1 node): Elements must meet minimum color contrast ratio thresholds; in selected.light, selected.dark",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.994,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 184,
+                "h": 279
+              },
+              "original": {
+                "w": 184,
+                "h": 279
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-tab-close",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Color picker, modal",
+              "button, Black — r, Black #1e1e1e — r"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "button, Bronze — t, Bronze #846358 — t"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "button, Cyan — a, Cyan #0c8599 — a"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Shade, cyan - 5"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Stroke, 0c8599"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T01:07:57.184Z"
+      }
+    }
+  ]
+}
