@@ -71,8 +71,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T17:59:41.353Z",
-  "kitHash": "kh1:sha256:021c31cb92c6bbc7ad60b9a1c46d6b1dd2ca1e4949827d4bfc2972f8002fe58f",
+  "checkedAt": "2026-12-07T18:39:24.264Z",
+  "kitHash": "kh1:sha256:7e775d42be5de938a1f23f1781c44a15ed94135311fbaf3f7cc3916c0d99b848",
   "renders": [
     {
       "state": "default",
@@ -116,15 +116,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T18:00:44.524Z"
+    "checkedAt": "2026-12-07T18:39:28.014Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4151/demo/?part=triggerdev/side-menu",
-      "checkedAt": "2026-12-07T17:59:41.353Z",
-      "kitHash": "kh1:sha256:021c31cb92c6bbc7ad60b9a1c46d6b1dd2ca1e4949827d4bfc2972f8002fe58f",
+      "url": "http://localhost:3431/demo/?part=triggerdev/side-menu",
+      "checkedAt": "2026-12-07T18:39:24.264Z",
+      "kitHash": "kh1:sha256:7e775d42be5de938a1f23f1781c44a15ed94135311fbaf3f7cc3916c0d99b848",
       "behaviour": {
         "passed": 4,
         "total": 4,
@@ -325,14 +325,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T17:59:44.640Z"
+        "checkedAt": "2026-12-07T18:39:27.904Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/triggerdev/site.json",
-      "checkedAt": "2026-12-07T18:00:44.524Z",
+      "checkedAt": "2026-12-07T18:39:28.014Z",
       "behaviour": {
         "passed": 2,
         "total": 4,

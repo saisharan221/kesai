@@ -88,8 +88,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T18:19:34.560Z",
-  "kitHash": "kh1:sha256:e0a3698b38324bdb4d519718f21ae3008569bc73524cec04b5967304a6b8960f",
+  "checkedAt": "2026-12-07T18:38:10.316Z",
+  "kitHash": "kh1:sha256:c800cc1c456f384276e1dd200976a46006b7ab50b1024ac945cf35dab35c3712",
   "renders": [
     {
       "state": "default",
@@ -137,15 +137,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T18:19:37.926Z"
+    "checkedAt": "2026-12-07T18:38:14.381Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4151/demo/?part=triggerdev/more-filters",
-      "checkedAt": "2026-12-07T18:19:34.560Z",
-      "kitHash": "kh1:sha256:e0a3698b38324bdb4d519718f21ae3008569bc73524cec04b5967304a6b8960f",
+      "url": "http://localhost:3431/demo/?part=triggerdev/more-filters",
+      "checkedAt": "2026-12-07T18:38:10.316Z",
+      "kitHash": "kh1:sha256:c800cc1c456f384276e1dd200976a46006b7ab50b1024ac945cf35dab35c3712",
       "behaviour": {
         "passed": 4,
         "total": 4,
@@ -274,14 +274,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T18:19:37.866Z"
+        "checkedAt": "2026-12-07T18:38:14.285Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/triggerdev/site.json",
-      "checkedAt": "2026-12-07T18:19:37.926Z",
+      "checkedAt": "2026-12-07T18:38:14.381Z",
       "behaviour": {
         "passed": 3,
         "total": 4,

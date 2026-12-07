@@ -78,8 +78,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T18:19:17.843Z",
-  "kitHash": "kh1:sha256:023a324e2279884e56af689fa3ad88582d1390bb0c0e6b7f40a9f7e6a44054b5",
+  "checkedAt": "2026-12-07T18:37:29.362Z",
+  "kitHash": "kh1:sha256:632cbfcbfbdcbc43ad4b1d3ba55bb5f1e6186d7c908bd0778c999053cdfc7338",
   "renders": [
     {
       "state": "default",
@@ -116,15 +116,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T18:19:21.347Z"
+    "checkedAt": "2026-12-07T18:37:32.912Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4151/demo/?part=triggerdev/env-vars-table",
-      "checkedAt": "2026-12-07T18:19:17.843Z",
-      "kitHash": "kh1:sha256:023a324e2279884e56af689fa3ad88582d1390bb0c0e6b7f40a9f7e6a44054b5",
+      "url": "http://localhost:3431/demo/?part=triggerdev/env-vars-table",
+      "checkedAt": "2026-12-07T18:37:29.362Z",
+      "kitHash": "kh1:sha256:632cbfcbfbdcbc43ad4b1d3ba55bb5f1e6186d7c908bd0778c999053cdfc7338",
       "behaviour": {
         "passed": 2,
         "total": 2,
@@ -307,14 +307,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T18:19:21.322Z"
+        "checkedAt": "2026-12-07T18:37:32.866Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/triggerdev/site.json",
-      "checkedAt": "2026-12-07T18:19:21.347Z",
+      "checkedAt": "2026-12-07T18:37:32.912Z",
       "behaviour": {
         "passed": 2,
         "total": 2,
