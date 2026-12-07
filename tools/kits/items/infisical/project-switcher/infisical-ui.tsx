@@ -4,6 +4,8 @@
 // From Infisical v0.167.23 (MIT); made standalone by Kesai Teardowns
 //
 // Copyright (c) 2022 Infisical Inc.
+// shadcn/ui, which Infisical's v3 components started from: Copyright (c) 2023 shadcn (MIT, the
+// terms below).
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 // and associated documentation files (the "Software"), to deal in the Software without
