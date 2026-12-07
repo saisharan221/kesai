@@ -62,7 +62,7 @@ export function fixtureSites() {
         slug: "dashboard",
         title: "Dashboard",
         imageLight: "sites/grafana/dashboard-light-abc.webp",
-        imageDark: null,
+        imageDark: "sites/grafana/dashboard-dark-abc.webp",
         sourceUrl: "https://play.grafana.org/d/x",
         capturedAt: "2026-12-01T00:00:00.000Z",
       },
@@ -150,18 +150,31 @@ describe("get_site", () => {
     expect(settings.matches[0]).toMatchObject({
       library: "MUI",
       installCmd: "npm i @mui/material",
+      imageLight: "https://previews.test/mui/cards/dialog-light.webp",
+      imageDark: "https://previews.test/mui/cards/dialog-dark.webp",
       kesaiUrl: "https://kesai.test/c/mui/dialog",
+    });
+    expect(settings.matches[1]).toMatchObject({
+      id: "shadcn/dialog",
+      imageLight: null,
+      imageDark: null,
     });
     expect(settings.builtWith).toMatchObject({ name: "@grafana/ui Modal", evidence: "Confirmed" });
     expect(settings.kesaiUrl).toBe("https://kesai.test/sites/grafana?part=dashboard%2Fsettings");
     expect(data.screens[0].image).toBe(
       "https://previews.test/sites/grafana/dashboard-light-abc.webp",
     );
+    expect(data.screens[0].imageDark).toBe(
+      "https://previews.test/sites/grafana/dashboard-dark-abc.webp",
+    );
     expect(data.credit).toContain("https://play.grafana.org");
     expect(settings.image).toBe(
       "https://previews.test/sites/grafana/dashboard-settings-crop-light-abc.webp",
     );
     expect(res.content[0]?.text).toContain("**Settings dialog**");
+    expect(res.content[0]?.text).toContain(
+      "[img](https://previews.test/mui/cards/dialog-light.webp)",
+    );
   });
 
   test("hides archived sites and errors on unknown ones", async () => {
@@ -182,6 +195,8 @@ describe("find_components_like", () => {
     });
     const [view] = res.structuredContent.parts;
     expect(view.matches[0].id).toBe("mui/dialog");
+    expect(view.matches[0].imageLight).toBe("https://previews.test/mui/cards/dialog-light.webp");
+    expect(view.matches[0].imageDark).toBe("https://previews.test/mui/cards/dialog-dark.webp");
     expect(view.prompt).toContain('Build a dialog component like the "Settings dialog" in Grafana');
     expect(view.prompt).toContain("Install: npm i @mui/material");
     expect(res.content[0]?.text).toContain("Prompt:");

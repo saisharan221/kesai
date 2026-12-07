@@ -44,6 +44,8 @@ export interface PlaybookArgs {
   runnerUrl?: string;
   /** Public URL of the audit upload endpoint (`POST /design/audits`). */
   uploadUrl?: string;
+  /** Scoped short-lived upload token (`kdu_...`) for POST /design/audits. */
+  uploadToken?: string;
   /** The user's style direction ("soft, very rounded, calm"), when they gave one. */
   direction?: string;
   /** How aggressively to refactor/de-slop the UI (`subtle` | `bold` [default] | `overhaul`). */
@@ -122,15 +124,24 @@ function auditSection(
   inline: boolean,
   runnerUrl?: string,
   uploadUrl?: string,
+  uploadToken?: string,
 ): string {
   const runner = runnerUrl ?? deriveSiblingUrl(url, "/design/run.mjs");
   const upload = uploadUrl ?? deriveSiblingUrl(url, "/design/audits");
+  const runCmd = uploadToken
+    ? `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload --token ${uploadToken}`
+    : `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload`;
   const lines = [
     "## Audit script",
     `Zero-token upload (\`npx @kesai/audit\` or hosted runner → compact \`auditIds\`):`,
     "```bash",
-    `curl -fsSL ${runner} | node - http://localhost:5173 --theme both --upload`,
+    runCmd,
     "```",
+    ...(uploadToken
+      ? [
+          "Scoped upload token (valid 2h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN).",
+        ]
+      : []),
     `Or fetch ${url} in Playwright (POST \`{ audits }\` to \`${upload}\` or pass \`audits\` inline):`,
     "```js",
     `const script = await (await fetch("${url}")).text();`,
@@ -169,11 +180,22 @@ export function renderPlaybook(args: PlaybookArgs): string {
       "## Context rules",
       ...CONTEXT_RULES.map((r) => `- ${r}`),
     ].join("\n\n");
-  if (section === "patterns")
+  if (section === "patterns") {
+    if (args.pattern) {
+      return [
+        head,
+        patternSection(args.pattern),
+        `Other patterns: ${PATTERNS.filter((p) => p !== args.pattern).join(", ")}. Omit \`pattern\` to list all.`,
+      ].join("\n\n");
+    }
     return [head, ...PATTERNS.map(patternSection), elementPatterns()].join("\n\n");
+  }
   if (section === "checks") return [head, checksSection()].join("\n\n");
   if (section === "audit")
-    return [head, auditSection(args.auditUrl, true, args.runnerUrl, args.uploadUrl)].join("\n\n");
+    return [
+      head,
+      auditSection(args.auditUrl, true, args.runnerUrl, args.uploadUrl, args.uploadToken),
+    ].join("\n\n");
   if (section === "calibration")
     return [
       head,
@@ -223,7 +245,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
       "Self-check before you report",
       SELF_CHECK.map((q) => `- ${q}`),
     ),
-    auditSection(args.auditUrl, false, args.runnerUrl, args.uploadUrl),
+    auditSection(args.auditUrl, false, args.runnerUrl, args.uploadUrl, args.uploadToken),
     full
       ? checksSection()
       : 'What each check measures: `section: "checks"`. Judgment cases: `section: "calibration"`.',

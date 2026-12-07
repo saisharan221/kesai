@@ -266,8 +266,13 @@ export class LibraryProject {
     // Idempotent: a patch applies only while its `find` text is still present.
     for (const patch of this.override.patches ?? []) {
       const file = path.join(this.dir, patch.file);
-      if (!fs.existsSync(file)) continue;
-      const text = fs.readFileSync(file, "utf8");
+      let text;
+      try {
+        text = fs.readFileSync(file, "utf8");
+      } catch (e) {
+        if (e.code === "ENOENT") continue;
+        throw e;
+      }
       if (text.includes(patch.find))
         fs.writeFileSync(file, text.replace(patch.find, patch.replace));
     }

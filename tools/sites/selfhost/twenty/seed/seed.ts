@@ -320,7 +320,7 @@ class Rest {
   }
 }
 
-const q = (s: string) => `"${s.replace(/"/g, '\\"')}"`;
+const q = (s: string) => `"${s.replace(/[\\"]/g, "\\$&")}"`;
 const day = (offset: number) => new Date(Date.UTC(2026, 11, 7) + offset * 864e5).toISOString();
 
 /** Attach a note or task to its records, skipping links that already exist. */

@@ -83,21 +83,19 @@ function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
 }
 
 /**
- * A product's card lines, counted over its teardown parts:
- * "3 parts, 1 kit ready" and, muted, "23 of 29 keyboard checks pass". Zero counts are left out.
+ * A product's card line, counted over its teardown parts: "3 components, 1 live" (live: it has a
+ * kit running on its page), or the one part's name. The checks live on each component's page.
  */
 function cardLines(
   s: SiteSummary,
   parts: readonly GalleryPart[],
 ): { lead: string; detail: string | null } {
   const t = teardownTotals(parts);
-  const kits = parts.filter((p) => p.teardown?.kit).length;
-  const count = t.parts === 1 && s.hero ? s.hero.label : `${t.parts} parts`;
-  const lead = kits ? `${count}, ${kits} ${kits === 1 ? "kit" : "kits"} ready` : count;
-  const detail = t.keyboard
-    ? `${t.keyboard.pass} of ${t.keyboard.total} keyboard checks pass`
-    : null;
-  return { lead, detail };
+  const live = parts.filter((p) => p.teardown?.kit).length;
+  if (t.parts === 1 && s.hero)
+    return { lead: live ? `${s.hero.label}, live` : s.hero.label, detail: null };
+  const count = `${t.parts} components`;
+  return { lead: live ? `${count}, ${live} live` : count, detail: null };
 }
 
 function SitesIndex() {
@@ -192,7 +190,7 @@ function SitesIndex() {
                           reviewed={isVerified(s.teardown.gate)}
                           {...cardLines(s, own)}
                           eager={i === 0}
-                          heading="h2"
+                          heading="span"
                         />
                       </li>
                     ) : null;
