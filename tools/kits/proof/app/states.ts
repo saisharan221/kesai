@@ -480,8 +480,31 @@ async function run(step: Step) {
 }
 
 /** Run `state` for `part`; resolves to false when the part has no such state. */
+const OPENS_FRAMED: Record<string, Step> = {
+  "formbricks/add-question": { click: q("[data-kesai-trigger]") },
+  "formbricks/response-filter": { click: q("[data-kesai-trigger]") },
+  "formbricks/share-modal": { click: q("[data-kesai-trigger]") },
+  "formbricks/survey-actions": {
+    key: q("[data-kesai-trigger]"),
+    code: "Enter",
+    until: () => document.querySelector('[data-kesai-part="survey-actions"]'),
+  },
+};
+
+let openedFramed = false;
+
 export async function applyState(part: string, state: string | null): Promise<boolean> {
-  if (!state || state === "default") return true;
+  // A framed Formbricks demo opens its menu or dialog, so the page shows the part, not a button.
+  const framedOpen = new URLSearchParams(location.search).has("embed") && part in OPENS_FRAMED;
+  if (!state || state === "default") {
+    // Once only: the effect can run twice, and a second press would close it again.
+    if (framedOpen && !openedFramed) {
+      openedFramed = true;
+      await wait(300);
+      await run(OPENS_FRAMED[part] as Step);
+    }
+    return true;
+  }
   const steps = STATES[part.split("/").slice(0, 2).join("/")]?.[state];
   if (!steps) return false;
   await wait(300); // let open animations settle, as the capture did

@@ -14,7 +14,9 @@ export default function FormbricksSurveyListDemo() {
         precedence="default"
       />
       <h1 className="sr-only">Surveys</h1>
-      <div className="mx-auto max-w-[1168px]">
+      <div
+        className={`mx-auto max-w-[1168px] ${new URLSearchParams(location.search).has("embed") ? "md:absolute md:top-[201px] md:left-[248px] md:w-[1168px]" : ""}`}
+      >
         <SurveyList targets={{ hover: "nps", focus: "nps" }} />
       </div>
     </main>

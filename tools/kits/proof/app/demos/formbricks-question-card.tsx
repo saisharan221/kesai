@@ -9,7 +9,9 @@ export default function FormbricksQuestionCardDemo() {
       className="fixed inset-0 overflow-auto bg-white"
       style={{ WebkitFontSmoothing: "auto", MozOsxFontSmoothing: "auto", colorScheme: "light" }}
     >
-      <div className="w-full p-2 md:w-[1000px] md:px-[77px] md:py-24">
+      <div
+        className={`w-full p-2 md:w-[1000px] md:px-[77px] md:pb-24 ${new URLSearchParams(location.search).has("embed") ? "md:pt-[410px]" : "md:pt-24"}`}
+      >
         <QuestionCard />
       </div>
     </div>
