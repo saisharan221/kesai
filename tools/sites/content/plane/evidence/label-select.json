@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T05:01:41.931Z",
+  "capturedAt": "2026-12-07T08:27:08.654Z",
   "instance": {
     "tag": "v1.5.1",
     "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
@@ -96,9 +96,9 @@
       }
     },
     {
-      "state": "focus",
+      "state": "hover",
       "variant": "light",
-      "file": "work-items.label-select.focus.light.webp",
+      "file": "work-items.label-select.hover.light.webp",
       "box": {
         "x": 0.8176,
         "y": 0.1844,
@@ -117,6 +117,30 @@
         "observed": "#fefefe",
         "share": 0.932,
         "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "work-items.label-select.hover.dark.webp",
+      "box": {
+        "x": 0.8176,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.3278
+      },
+      "rect": {
+        "x": 1189.3333740234375,
+        "y": 178,
+        "width": 204,
+        "height": 271.015625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1f20",
+        "observed": "#1d1f20",
+        "share": 0.8,
+        "distance": 0
       }
     },
     {
@@ -166,36 +190,13 @@
         "share": 0.908,
         "distance": 0
       }
-    },
-    {
-      "state": "empty",
-      "variant": "light",
-      "file": "work-items.label-select.empty.light.webp",
-      "box": {
-        "x": 0.8176,
-        "y": 0.1844,
-        "w": 0.1583,
-        "h": 0.1145
-      },
-      "rect": {
-        "x": 1189.3333740234375,
-        "y": 178,
-        "width": 204,
-        "height": 79.03125
-      },
-      "background": {
-        "pass": true,
-        "measured": "#ffffff",
-        "observed": "#ffffff",
-        "share": 0.904,
-        "distance": 0
-      }
     }
   ],
   "skipped": [],
   "notApplicable": {
     "open": "the list is the part: default is its open state",
-    "hover": "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
+    "focus": "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
+    "empty": "not captured: a name that matches no label offers 'Add \"<name>\" to labels'",
     "loading": "not applicable: the labels are already in the store",
     "error": "not applicable",
     "selected": "not captured separately: the default state shows the two checked labels",
@@ -236,8 +237,8 @@
       "pass": true,
       "observed": {
         "focusOnHighlighted": false,
-        "activeDescendant": "base-ui-_r_1ca_-0",
-        "highlightedId": "base-ui-_r_1ca_-0",
+        "activeDescendant": "base-ui-_r_1ae_-0",
+        "highlightedId": "base-ui-_r_1ae_-0",
         "role": "option",
         "ariaSelected": "true"
       }
@@ -297,7 +298,7 @@
     "violations": [],
     "passes": 23,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T05:01:29.872Z"
+    "checkedAt": "2026-12-07T08:26:55.844Z"
   },
   "measured": {
     "values": [
@@ -596,7 +597,7 @@
         "trigger": "open"
       }
     ],
-    "checkedAt": "2026-12-07T05:01:29.934Z",
+    "checkedAt": "2026-12-07T08:26:55.906Z",
     "elements": [
       {
         "element": "popover",
@@ -749,7 +750,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8159
+      "durationMs": 8868
     }
   ],
   "screenReader": {
@@ -780,7 +781,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T05:01:41.931Z"
+    "checkedAt": "2026-12-07T08:27:08.654Z"
   },
   "refusedHosts": []
 }

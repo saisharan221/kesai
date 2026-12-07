@@ -18,7 +18,7 @@ const spec = selectPart({
     {
       state: "hover",
       variants: ["light", "dark"],
-      note: "Pointer over High: the row takes the highlight tint (the arrow keys do not move it)",
+      note: "Pointer over the second row (High): it takes the highlight tint; the arrow keys do not move it",
       drive: async (page) => {
         await page.locator('[role="dialog"][aria-label="Priority"] [role="option"]').nth(1).hover();
         await pause(page, 300);
@@ -45,8 +45,8 @@ const spec = selectPart({
 });
 
 // The list ignores the arrow keys: say so in the recording rather than claim a highlight.
-spec.flow.steps[1].note = "Arrow Down: no row is highlighted, focus stays on the popup";
-spec.flow.steps[2].note = "Arrow Down again: still nothing";
+spec.flow!.steps[1]!.note = "Arrow Down: no row is highlighted, focus stays on the popup";
+spec.flow!.steps[2]!.note = "Arrow Down again: still nothing";
 
 if (import.meta.main) {
   await runPart(spec);

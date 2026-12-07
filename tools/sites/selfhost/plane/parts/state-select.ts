@@ -44,12 +44,11 @@ const spec: PartSpec = {
       note: "The State pill on ORB-17 clicked: six states with their group icons, Backlog checked",
     },
     {
-      state: "focus",
-      variants: ["light"],
-      note: "Arrow Down twice from the search field: the highlight is on Todo",
+      state: "hover",
+      variants: ["light", "dark"],
+      note: "Pointer over the fourth row (In Review): it takes the highlight tint",
       drive: async (page) => {
-        await page.keyboard.press("ArrowDown");
-        await page.keyboard.press("ArrowDown");
+        await page.locator('[role="dialog"][aria-label="Search states..."] [role="option"]').nth(3).hover();
         await pause(page, 300);
       },
     },
@@ -65,7 +64,7 @@ const spec: PartSpec = {
   ],
   notApplicable: {
     open: "the list is the part: default is its open state",
-    hover: "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
+    focus: "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
     loading: "not applicable: the project's states are already in the store",
     empty: 'not captured: typing a name that matches nothing shows "No results found"',
     error: "not applicable",

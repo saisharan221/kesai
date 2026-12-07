@@ -17,12 +17,11 @@ const spec = selectPart({
   states: [
     { state: "default", variants: ["light", "dark", "phone"], note: "The assignee pill on ORB-17 clicked: six members, priya checked" },
     {
-      state: "focus",
+      state: "hover",
       variants: ["light", "dark"],
-      note: "Arrow Down twice from the search field: the highlight is on the second member",
+      note: "Pointer over the fourth row (jun): it takes the highlight tint",
       drive: async (page) => {
-        await page.keyboard.press("ArrowDown");
-        await page.keyboard.press("ArrowDown");
+        await page.locator('[role="dialog"][aria-label="Search members..."] [role="option"]').nth(3).hover();
         await pause(page, 300);
       },
     },
@@ -35,21 +34,11 @@ const spec = selectPart({
         await pause(page, 600);
       },
     },
-    {
-      state: "selected",
-      variants: ["light"],
-      note: "Clicked a second member: two checks, the list stays open",
-      drive: async (page) => {
-        await page.locator('[role="dialog"][aria-label="Search members..."] [role="option"]').nth(2).click();
-        await pause(page, 900);
-        await page.mouse.move(2, 2);
-        await pause(page, 300);
-      },
-    },
-  ],
+      ],
   notApplicable: {
     open: "the list is the part: default is its open state",
-    hover: "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
+    focus: "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
+    selected: "not captured: picking toggles the checkbox and the list stays open (see the label select)",
     loading: "not applicable: the members are already in the store",
     empty: 'not captured: a name that matches nothing shows "No results found"',
     error: "not applicable",

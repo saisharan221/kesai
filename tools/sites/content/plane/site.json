@@ -117,7 +117,7 @@
           "type": "combobox",
           "selector": "[role=\"dialog\"][aria-label=\"Search states...\"]",
           "pad": 12,
-          "box": { "x": 0.4282, "y": 0.1844, "w": 0.1583, "h": 0.2922 },
+          "box": { "x": 0.4491, "y": 0.1844, "w": 0.1583, "h": 0.2922 },
           "boxPhone": { "x": 0.05, "y": 0.295, "w": 0.5846, "h": 0.3116 },
           "builtWith": {
             "name": "@plane/blocks property select on Base UI",
@@ -145,11 +145,12 @@
               "note": "The State pill on ORB-17 clicked: six states with their group icons, Backlog checked"
             },
             {
-              "state": "focus",
+              "state": "hover",
               "variants": [
-                "light"
+                "light",
+                "dark"
               ],
-              "note": "Arrow Down twice from the search field: the highlight is on Todo"
+              "note": "Pointer over the fourth row (In Review): it takes the highlight tint"
             },
             {
               "state": "filled",
@@ -157,7 +158,7 @@
                 "light"
               ],
               "note": "Typed \"in\": only In Progress and In Review are left",
-              "box": { "x": 0.4282, "y": 0.1844, "w": 0.1583, "h": 0.15 }
+              "box": { "x": 0.4491, "y": 0.1844, "w": 0.1583, "h": 0.15 }
             }
           ],
           "a11y": {
@@ -174,7 +175,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T04:41:49.971Z"
+              "checkedAt": "2026-12-07T08:20:23.903Z"
             }
           }
         },
@@ -185,7 +186,7 @@
           "type": "select",
           "selector": "[role=\"dialog\"][aria-label=\"Priority\"]",
           "pad": 12,
-          "box": { "x": 0.4903, "y": 0.1844, "w": 0.1583, "h": 0.2156 },
+          "box": { "x": 0.5111, "y": 0.1844, "w": 0.1583, "h": 0.2156 },
           "boxPhone": { "x": 0.2808, "y": 0.295, "w": 0.5846, "h": 0.2299 },
           "builtWith": {
             "name": "@plane/blocks property select on Base UI",
@@ -218,7 +219,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Pointer over High: the row takes the highlight tint (the arrow keys do not move it)"
+              "note": "Pointer over the second row (High): it takes the highlight tint; the arrow keys do not move it"
             }
           ],
           "a11y": {
@@ -235,7 +236,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T04:57:40.538Z"
+              "checkedAt": "2026-12-07T08:21:40.322Z"
             }
           }
         },
@@ -274,12 +275,12 @@
               "note": "The assignee pill on ORB-17 clicked: six members, priya checked"
             },
             {
-              "state": "focus",
+              "state": "hover",
               "variants": [
                 "light",
                 "dark"
               ],
-              "note": "Arrow Down twice from the search field: the highlight is on the second member"
+              "note": "Pointer over the fourth row (jun): it takes the highlight tint"
             },
             {
               "state": "filled",
@@ -288,14 +289,6 @@
               ],
               "note": "Typed \"ma\": the list narrows to the matching members",
               "box": { "x": 0.6542, "y": 0.1844, "w": 0.1583, "h": 0.1856 }
-            },
-            {
-              "state": "selected",
-              "variants": [
-                "light"
-              ],
-              "note": "Clicked a second member: two checks, the list stays open",
-              "box": { "x": 0.6444, "y": 0.1844, "w": 0.1583, "h": 0.2922 }
             }
           ],
           "a11y": {
@@ -312,7 +305,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T04:54:47.623Z"
+              "checkedAt": "2026-12-07T08:39:12.798Z"
             }
           }
         },
@@ -351,11 +344,12 @@
               "note": "The labels pill on ORB-17 clicked: seven labels, Offline and Performance checked"
             },
             {
-              "state": "focus",
+              "state": "hover",
               "variants": [
-                "light"
+                "light",
+                "dark"
               ],
-              "note": "Arrow Down twice from the search field: the highlight is on the second label"
+              "note": "Pointer over the fourth row (Feature): it takes the highlight tint"
             },
             {
               "state": "filled",
@@ -365,14 +359,6 @@
               ],
               "note": "Typed \"f\": Performance, Offline and Feature are left",
               "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.1856 }
-            },
-            {
-              "state": "empty",
-              "variants": [
-                "light"
-              ],
-              "note": "Typed \"Tablet\": no label matches, so the list offers to create it",
-              "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.1145 }
             }
           ],
           "a11y": {
@@ -389,7 +375,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T05:01:29.872Z"
+              "checkedAt": "2026-12-07T08:26:55.844Z"
             }
           }
         },

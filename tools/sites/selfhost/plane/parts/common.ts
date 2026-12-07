@@ -472,7 +472,8 @@ export async function restoreRow(): Promise<void> {
       from issues i join labels l on l.project_id = i.project_id and l.name in ('Offline', 'Performance')
       where i.name = 'Cache job attachments for offline viewing'
       and not exists (select 1 from issue_labels x where x.issue_id = i.id and x.label_id = l.id);
-    update project_user_properties set display_filters = display_filters || '{"group_by":"state","layout":"list"}'::jsonb;`;
+    update project_user_properties set display_filters = display_filters || '{"group_by":"state","layout":"list"}'::jsonb,
+      display_properties = (select jsonb_object_agg(k, true) from jsonb_object_keys(display_properties) k);`;
   const p = Bun.spawnSync(["docker", "exec", "-i", "kesai-pg", "psql", "-U", "postgres", "-d", "plane", "-q"], {
     stdin: new TextEncoder().encode(sql),
   });

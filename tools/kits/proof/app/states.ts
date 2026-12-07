@@ -70,14 +70,19 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
   },
   "plane/state-select": {
-    focus: [
-      {
-        key: INPUT,
-        code: "ArrowDown",
-        until: withText('[data-kesai-item][data-highlighted]:not([data-highlighted="false"])', "Todo"),
-      },
-    ],
+    hover: [{ hover: withText("[data-kesai-item]", "In Review") }],
     filled: [{ type: INPUT, text: "in" }],
+  },
+  "plane/priority-select": {
+    hover: [{ hover: withText("[data-kesai-item]", "High") }],
+  },
+  "plane/member-select": {
+    hover: [{ hover: withText("[data-kesai-item]", "jun") }],
+    filled: [{ type: INPUT, text: "ma" }],
+  },
+  "plane/label-select": {
+    hover: [{ hover: withText("[data-kesai-item]", "Feature") }],
+    filled: [{ type: INPUT, text: "f" }],
   },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],

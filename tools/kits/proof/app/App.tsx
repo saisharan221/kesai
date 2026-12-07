@@ -7,6 +7,9 @@ import { type JSX, useEffect, useState } from "react";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
+import PlaneLabelSelectDemo from "./demos/plane-label-select";
+import PlaneMemberSelectDemo from "./demos/plane-member-select";
+import PlanePrioritySelectDemo from "./demos/plane-priority-select";
 import PlaneStateSelectDemo from "./demos/plane-state-select";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
@@ -20,6 +23,9 @@ const TITLES: Record<string, string> = {
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
   "plane/state-select": "Plane state select",
+  "plane/priority-select": "Plane priority select",
+  "plane/member-select": "Plane member select",
+  "plane/label-select": "Plane label select",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -30,6 +36,9 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
   "plane/state-select": PlaneStateSelectDemo,
+  "plane/priority-select": PlanePrioritySelectDemo,
+  "plane/member-select": PlaneMemberSelectDemo,
+  "plane/label-select": PlaneLabelSelectDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

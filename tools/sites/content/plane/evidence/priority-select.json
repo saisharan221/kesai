@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T04:57:52.022Z",
+  "capturedAt": "2026-12-07T08:21:51.880Z",
   "instance": {
     "tag": "v1.5.1",
     "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
@@ -28,13 +28,13 @@
       "variant": "light",
       "file": "work-items.priority-select.default.light.webp",
       "box": {
-        "x": 0.4903,
+        "x": 0.5111,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.2156
       },
       "rect": {
-        "x": 718,
+        "x": 748,
         "y": 178,
         "width": 204,
         "height": 170
@@ -52,13 +52,13 @@
       "variant": "dark",
       "file": "work-items.priority-select.default.dark.webp",
       "box": {
-        "x": 0.4903,
+        "x": 0.5111,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.2156
       },
       "rect": {
-        "x": 718,
+        "x": 748,
         "y": 178,
         "width": 204,
         "height": 170
@@ -100,13 +100,13 @@
       "variant": "light",
       "file": "work-items.priority-select.hover.light.webp",
       "box": {
-        "x": 0.4903,
+        "x": 0.5111,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.2156
       },
       "rect": {
-        "x": 718,
+        "x": 748,
         "y": 178,
         "width": 204,
         "height": 170
@@ -124,13 +124,13 @@
       "variant": "dark",
       "file": "work-items.priority-select.hover.dark.webp",
       "box": {
-        "x": 0.4903,
+        "x": 0.5111,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.2156
       },
       "rect": {
-        "x": 718,
+        "x": 748,
         "y": 178,
         "width": 204,
         "height": 170
@@ -253,7 +253,7 @@
     "violations": [],
     "passes": 20,
     "incomplete": 0,
-    "checkedAt": "2026-12-07T04:57:40.538Z"
+    "checkedAt": "2026-12-07T08:21:40.322Z"
   },
   "measured": {
     "values": [
@@ -516,7 +516,7 @@
         "trigger": "open"
       }
     ],
-    "checkedAt": "2026-12-07T04:57:40.597Z",
+    "checkedAt": "2026-12-07T08:21:40.380Z",
     "elements": [
       {
         "element": "popover",
@@ -649,7 +649,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 7846
+      "durationMs": 7907
     }
   ],
   "screenReader": {
@@ -677,7 +677,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T04:57:52.022Z"
+    "checkedAt": "2026-12-07T08:21:51.880Z"
   },
   "refusedHosts": []
 }

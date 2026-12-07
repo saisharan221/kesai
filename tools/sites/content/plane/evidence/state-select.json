@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T04:42:02.152Z",
+  "capturedAt": "2026-12-07T08:20:35.921Z",
   "instance": {
     "tag": "v1.5.1",
     "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
@@ -28,13 +28,13 @@
       "variant": "light",
       "file": "work-items.state-select.default.light.webp",
       "box": {
-        "x": 0.4282,
+        "x": 0.4491,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.2922
       },
       "rect": {
-        "x": 628.6666870117188,
+        "x": 658.6666870117188,
         "y": 178,
         "width": 204,
         "height": 239.015625
@@ -52,13 +52,13 @@
       "variant": "dark",
       "file": "work-items.state-select.default.dark.webp",
       "box": {
-        "x": 0.4282,
+        "x": 0.4491,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.2922
       },
       "rect": {
-        "x": 628.6666870117188,
+        "x": 658.6666870117188,
         "y": 178,
         "width": 204,
         "height": 239.015625
@@ -96,17 +96,17 @@
       }
     },
     {
-      "state": "focus",
+      "state": "hover",
       "variant": "light",
-      "file": "work-items.state-select.focus.light.webp",
+      "file": "work-items.state-select.hover.light.webp",
       "box": {
-        "x": 0.4282,
+        "x": 0.4491,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.2922
       },
       "rect": {
-        "x": 628.6666870117188,
+        "x": 658.6666870117188,
         "y": 178,
         "width": 204,
         "height": 239.015625
@@ -120,17 +120,41 @@
       }
     },
     {
+      "state": "hover",
+      "variant": "dark",
+      "file": "work-items.state-select.hover.dark.webp",
+      "box": {
+        "x": 0.4491,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.2922
+      },
+      "rect": {
+        "x": 658.6666870117188,
+        "y": 178,
+        "width": 204,
+        "height": 239.015625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1f20",
+        "observed": "#1d1f20",
+        "share": 0.793,
+        "distance": 0
+      }
+    },
+    {
       "state": "filled",
       "variant": "light",
       "file": "work-items.state-select.filled.light.webp",
       "box": {
-        "x": 0.4282,
+        "x": 0.4491,
         "y": 0.1844,
         "w": 0.1583,
         "h": 0.15
       },
       "rect": {
-        "x": 628.6666870117188,
+        "x": 658.6666870117188,
         "y": 178,
         "width": 204,
         "height": 111.015625
@@ -147,9 +171,9 @@
   "skipped": [],
   "notApplicable": {
     "open": "the list is the part: default is its open state",
-    "hover": "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
+    "focus": "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
     "loading": "not applicable: the project's states are already in the store",
-    "empty": "not captured: typing a name that matches nothing shows \"No matching results\"",
+    "empty": "not captured: typing a name that matches nothing shows \"No results found\"",
     "error": "not applicable",
     "selected": "picking a state closes the list and changes the pill, a different element",
     "disabled": "not applicable"
@@ -189,8 +213,8 @@
       "pass": true,
       "observed": {
         "focusOnHighlighted": false,
-        "activeDescendant": "base-ui-_r_1c9_-0",
-        "highlightedId": "base-ui-_r_1c9_-0",
+        "activeDescendant": "base-ui-_r_1ac_-0",
+        "highlightedId": "base-ui-_r_1ac_-0",
         "role": "option",
         "ariaSelected": "true"
       }
@@ -201,6 +225,9 @@
       "pass": true,
       "observed": {
         "target": "Backlog",
+        "checkedBefore": [
+          "Backlog"
+        ],
         "open": false,
         "trigger": "State, Backlog Backlog",
         "checked": []
@@ -244,7 +271,7 @@
     "violations": [],
     "passes": 23,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T04:41:49.971Z"
+    "checkedAt": "2026-12-07T08:20:23.903Z"
   },
   "measured": {
     "values": [
@@ -543,7 +570,7 @@
         "trigger": "open"
       }
     ],
-    "checkedAt": "2026-12-07T04:41:50.050Z",
+    "checkedAt": "2026-12-07T08:20:23.963Z",
     "elements": [
       {
         "element": "popover",
@@ -696,7 +723,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8297
+      "durationMs": 8081
     }
   ],
   "screenReader": {
@@ -725,7 +752,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T04:42:02.152Z"
+    "checkedAt": "2026-12-07T08:20:35.921Z"
   },
   "refusedHosts": []
 }

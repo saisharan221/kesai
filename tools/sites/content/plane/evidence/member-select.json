@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T04:54:59.315Z",
+  "capturedAt": "2026-12-07T08:39:26.450Z",
   "instance": {
     "tag": "v1.5.1",
     "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
@@ -96,9 +96,9 @@
       }
     },
     {
-      "state": "focus",
+      "state": "hover",
       "variant": "light",
-      "file": "work-items.member-select.focus.light.webp",
+      "file": "work-items.member-select.hover.light.webp",
       "box": {
         "x": 0.6542,
         "y": 0.1844,
@@ -120,9 +120,9 @@
       }
     },
     {
-      "state": "focus",
+      "state": "hover",
       "variant": "dark",
-      "file": "work-items.member-select.focus.dark.webp",
+      "file": "work-items.member-select.hover.dark.webp",
       "box": {
         "x": 0.6542,
         "y": 0.1844,
@@ -139,7 +139,7 @@
         "pass": true,
         "measured": "#1d1f20",
         "observed": "#1d1f20",
-        "share": 0.773,
+        "share": 0.769,
         "distance": 0
       }
     },
@@ -166,36 +166,13 @@
         "share": 0.907,
         "distance": 0
       }
-    },
-    {
-      "state": "selected",
-      "variant": "light",
-      "file": "work-items.member-select.selected.light.webp",
-      "box": {
-        "x": 0.6444,
-        "y": 0.1844,
-        "w": 0.1583,
-        "h": 0.2922
-      },
-      "rect": {
-        "x": 940,
-        "y": 178,
-        "width": 204,
-        "height": 239.015625
-      },
-      "background": {
-        "pass": true,
-        "measured": "#ffffff",
-        "observed": "#ffffff",
-        "share": 0.913,
-        "distance": 0
-      }
     }
   ],
   "skipped": [],
   "notApplicable": {
     "open": "the list is the part: default is its open state",
-    "hover": "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
+    "focus": "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
+    "selected": "not captured: picking toggles the checkbox and the list stays open (see the label select)",
     "loading": "not applicable: the members are already in the store",
     "empty": "not captured: a name that matches nothing shows \"No results found\"",
     "error": "not applicable",
@@ -236,8 +213,8 @@
       "pass": true,
       "observed": {
         "focusOnHighlighted": false,
-        "activeDescendant": "base-ui-_r_1cb_-0",
-        "highlightedId": "base-ui-_r_1cb_-0",
+        "activeDescendant": "base-ui-_r_1ca_-0",
+        "highlightedId": "base-ui-_r_1ca_-0",
         "role": "option",
         "ariaSelected": "true"
       }
@@ -294,7 +271,7 @@
     "violations": [],
     "passes": 24,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T04:54:47.623Z"
+    "checkedAt": "2026-12-07T08:39:12.798Z"
   },
   "measured": {
     "values": [
@@ -593,7 +570,7 @@
         "trigger": "open"
       }
     ],
-    "checkedAt": "2026-12-07T04:54:47.680Z",
+    "checkedAt": "2026-12-07T08:39:12.883Z",
     "elements": [
       {
         "element": "popover",
@@ -746,7 +723,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8026
+      "durationMs": 9379
     }
   ],
   "screenReader": {
@@ -775,7 +752,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T04:54:59.315Z"
+    "checkedAt": "2026-12-07T08:39:26.450Z"
   },
   "refusedHosts": []
 }

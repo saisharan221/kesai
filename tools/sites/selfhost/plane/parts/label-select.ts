@@ -17,12 +17,11 @@ const spec = selectPart({
   states: [
     { state: "default", variants: ["light", "dark", "phone"], note: "The labels pill on ORB-17 clicked: seven labels, Offline and Performance checked" },
     {
-      state: "focus",
-      variants: ["light"],
-      note: "Arrow Down twice from the search field: the highlight is on the second label",
+      state: "hover",
+      variants: ["light", "dark"],
+      note: "Pointer over the fourth row (Feature): it takes the highlight tint",
       drive: async (page) => {
-        await page.keyboard.press("ArrowDown");
-        await page.keyboard.press("ArrowDown");
+        await page.locator('[role="dialog"][aria-label="Search labels..."] [role="option"]').nth(3).hover();
         await pause(page, 300);
       },
     },
@@ -35,19 +34,11 @@ const spec = selectPart({
         await pause(page, 600);
       },
     },
-    {
-      state: "empty",
-      variants: ["light"],
-      note: 'Typed "Tablet": no label matches, so the list offers to create it',
-      drive: async (page) => {
-        await page.keyboard.type("Tablet");
-        await pause(page, 700);
-      },
-    },
-  ],
+      ],
   notApplicable: {
     open: "the list is the part: default is its open state",
-    hover: "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
+    focus: "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
+    empty: 'not captured: a name that matches no label offers \'Add "<name>" to labels\'',
     loading: "not applicable: the labels are already in the store",
     error: "not applicable",
     selected: "not captured separately: the default state shows the two checked labels",
