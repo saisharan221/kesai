@@ -1,0 +1,297 @@
+{
+  "capturedAt": "2026-12-07T19:25:22.276Z",
+  "instance": {
+    "tag": "v4.94.0",
+    "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9"
+  },
+  "source": {
+    "chosen": {
+      "path": "web/src/components/table/data-table.tsx",
+      "line": 271,
+      "component": "DataTable",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/table/data-table.tsx#L271",
+      "text": "export function DataTable<TData extends object, TValue>({"
+    },
+    "tagged": {
+      "path": "web/src/components/table/data-table.tsx",
+      "line": 557,
+      "component": "DataTable",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/table/data-table.tsx#L557",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "traces.traces-table.default.light.webp",
+      "box": {
+        "x": 0.3091,
+        "y": 0.3233,
+        "w": 0.6909,
+        "h": 0.6222
+      },
+      "rect": {
+        "x": 445.140625,
+        "y": 291,
+        "width": 994.859375,
+        "height": 560
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.914,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "traces.traces-table.default.dark.webp",
+      "box": {
+        "x": 0.3091,
+        "y": 0.3233,
+        "w": 0.6909,
+        "h": 0.6222
+      },
+      "rect": {
+        "x": 445.140625,
+        "y": 291,
+        "width": 994.859375,
+        "height": 560
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.742,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "traces.traces-table.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.3258,
+        "w": 1,
+        "h": 0.6161
+      },
+      "rect": {
+        "x": 0,
+        "y": 275,
+        "width": 390,
+        "height": 520
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.871,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "traces.traces-table.hover.light.webp",
+      "box": {
+        "x": 0.3091,
+        "y": 0.3233,
+        "w": 0.6909,
+        "h": 0.6222
+      },
+      "rect": {
+        "x": 445.140625,
+        "y": 291,
+        "width": 994.859375,
+        "height": 560
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.914,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "traces.traces-table.hover.dark.webp",
+      "box": {
+        "x": 0.3091,
+        "y": 0.3233,
+        "w": 0.6909,
+        "h": 0.6222
+      },
+      "rect": {
+        "x": 445.140625,
+        "y": 291,
+        "width": 994.859375,
+        "height": 560
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.7,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches every control in the part",
+      "pass": false,
+      "note": "Tab reached 1 of the 69 controls in the part"
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "Tab never landed on a control inside the part"
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 20,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T19:25:07.253Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "0px 8px 3px 0px",
+        "source": {
+          "path": "web/src/components/table/data-table.tsx",
+          "line": 565
+        }
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#27272a"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e4e4e7"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "560px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "994.9px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #333333",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T19:25:07.363Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0.0006,
+          "w": 1,
+          "h": 0.9994
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0.0006,
+          "w": 1,
+          "h": 0.9994
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/traces.traces-table.keys.light.webm",
+      "frames": [
+        "recordings/traces.traces-table.keys.01.light.webp",
+        "recordings/traces.traces-table.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First move"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 11372
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Collapse sidebar, 1 control, expanded"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Guest Concierge, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T19:25:22.275Z"
+  },
+  "refusedHosts": [
+    "img.shields.io"
+  ]
+}

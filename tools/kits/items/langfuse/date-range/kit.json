@@ -1,0 +1,147 @@
+{
+  "site": "langfuse",
+  "screen": "date-range",
+  "part": "date-range",
+  "title": "Langfuse time range picker",
+  "description": "Relative presets, each with a short code, and an entry for a custom range.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Time range."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Every preset is a button that shows a focus ring."
+    }
+  ],
+  "sourceFiles": ["web/src/components/date-picker.tsx"],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "default",
+      "licence": "MIT",
+      "note": "Langfuse's ui components started as shadcn/ui's"
+    }
+  ],
+  "dependencies": [
+    "@fontsource/ibm-plex-sans@^5.3.0",
+    "@fontsource/ibm-plex-mono@^5.2.0",
+    "lucide-react@^0.544.0",
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.3.1",
+    "radix-ui@^1.8.1"
+  ],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "langfuse-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "langfuse-date-range.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "langfuse-date-range.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/langfuse-date-range.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Put <DateRange> in your page header; keep the chosen preset in your state.",
+  "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",
+  "cssVars": {
+    "theme": {
+      "color-lf-background": "var(--lf-background)",
+      "color-lf-popover": "var(--lf-popover)",
+      "color-lf-sidebar": "var(--lf-sidebar)",
+      "color-lf-foreground": "var(--lf-foreground)",
+      "color-lf-label": "var(--lf-label)",
+      "color-lf-muted": "var(--lf-muted)",
+      "color-lf-faint": "var(--lf-faint)",
+      "color-lf-accent": "var(--lf-accent)",
+      "color-lf-chip": "var(--lf-chip)",
+      "color-lf-border": "var(--lf-border)",
+      "color-lf-field": "var(--lf-field)",
+      "color-lf-box": "var(--lf-box)",
+      "color-lf-line": "var(--lf-line)",
+      "color-lf-primary": "var(--lf-primary)",
+      "color-lf-on-primary": "var(--lf-on-primary)",
+      "color-lf-ring": "var(--lf-ring)",
+      "color-lf-badge": "var(--lf-badge)",
+      "color-lf-live": "var(--lf-live)",
+      "font-lf-mono": "\"IBM Plex Mono\", ui-monospace, monospace",
+      "color-lf-strong": "var(--lf-strong)",
+      "color-lf-nav": "var(--lf-nav)",
+      "color-lf-current": "var(--lf-current)",
+      "color-lf-selected": "var(--lf-selected)",
+      "color-lf-name": "var(--lf-name)"
+    },
+    "light": {
+      "lf-background": "#ffffff",
+      "lf-popover": "#ffffff",
+      "lf-sidebar": "#fcfcfc",
+      "lf-foreground": "#27272a",
+      "lf-label": "#52525b",
+      "lf-muted": "#6b6b73",
+      "lf-faint": "#a1a1aa",
+      "lf-accent": "#f4f4f5",
+      "lf-chip": "#f4f4f5",
+      "lf-border": "#e4e4e7",
+      "lf-field": "#a1a1aa",
+      "lf-box": "#d4d4d8",
+      "lf-line": "#d4d4d8",
+      "lf-primary": "#18181b",
+      "lf-on-primary": "#fafafa",
+      "lf-ring": "#71717a",
+      "lf-badge": "#1d4ed8",
+      "lf-live": "#047857",
+      "lf-strong": "#18181b",
+      "lf-nav": "#3f3f46",
+      "lf-current": "#eeeeef",
+      "lf-selected": "#f4f4f5",
+      "lf-name": "#27272a"
+    },
+    "dark": {
+      "lf-background": "#0f0f0f",
+      "lf-popover": "#1f1f1f",
+      "lf-sidebar": "#0a0a0a",
+      "lf-foreground": "#b3b3b3",
+      "lf-label": "#9e9e9e",
+      "lf-muted": "#8a8a8a",
+      "lf-faint": "#666666",
+      "lf-accent": "#2e2e2e",
+      "lf-chip": "#2a2a2a",
+      "lf-border": "#333333",
+      "lf-field": "#555555",
+      "lf-box": "#4a4a4a",
+      "lf-line": "#424242",
+      "lf-primary": "#e6e6e6",
+      "lf-on-primary": "#090909",
+      "lf-ring": "#968ee0",
+      "lf-badge": "#93b4fd",
+      "lf-live": "#34d399",
+      "lf-strong": "#e6e6e6",
+      "lf-nav": "#a3a3a3",
+      "lf-current": "#1f1f1f",
+      "lf-selected": "#1e1e1e",
+      "lf-name": "#8a8a8a"
+    }
+  },
+  "css": {
+    ".langfuse-ui": {
+      "font-family": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "color": "var(--lf-foreground)",
+      "line-height": "20px",
+      "-webkit-font-smoothing": "antialiased",
+      "-moz-osx-font-smoothing": "grayscale",
+      "letter-spacing": "0.007em"
+    },
+    ".langfuse-ui .font-lf-mono": {
+      "letter-spacing": "0"
+    }
+  }
+}

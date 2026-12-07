@@ -1,0 +1,38 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/langfuse/prompt-versions.json",
+  "registryPath": "r/langfuse/prompt-versions.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/prompt-versions.json",
+  "files": [
+    "components/langfuse-ui.tsx",
+    "components/langfuse-prompt-versions.tsx",
+    "tests/langfuse-prompt-versions.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "nested-interactive",
+      "note": "Each version is one button."
+    },
+    {
+      "check": "aria-required-parent",
+      "note": "The versions are a list, with no option outside a listbox."
+    }
+  ],
+  "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your prompt versions newest first and load the selected one in onSelect.",
+  "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",
+  "sourceFiles": [
+    "web/src/features/prompts/components/PromptHistoryNode.tsx",
+    "web/src/components/design-system/Timeline/Timeline.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "default",
+      "licence": "MIT",
+      "note": "Langfuse's ui components started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:8407fb51d5be948d1e6139c86b50083d3ae29c443909a930d6dad5d78da3ac86"
+}

@@ -43,6 +43,12 @@ import InfisicalNewSecretDemo from "./demos/infisical-new-secret";
 import InfisicalProjectSwitcherDemo from "./demos/infisical-project-switcher";
 import InfisicalSecretsTableDemo from "./demos/infisical-secrets-table";
 import InfisicalSidebarDemo from "./demos/infisical-sidebar";
+import LangfuseColumnMenuDemo from "./demos/langfuse-column-menu";
+import LangfuseCommandMenuDemo from "./demos/langfuse-command-menu";
+import LangfuseDateRangeDemo from "./demos/langfuse-date-range";
+import LangfuseProjectSwitcherDemo from "./demos/langfuse-project-switcher";
+import LangfusePromptVersionsDemo from "./demos/langfuse-prompt-versions";
+import LangfuseSidebarDemo from "./demos/langfuse-sidebar";
 import MedusaCommandBarDemo from "./demos/medusa-command-bar";
 import MedusaCreateProductDemo from "./demos/medusa-create-product";
 import MedusaDateFilterDemo from "./demos/medusa-date-filter";
@@ -79,6 +85,12 @@ import UmamiWorldMapDemo from "./demos/umami-world-map";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
+  "langfuse/column-menu": "Langfuse column menu",
+  "langfuse/command-menu": "Langfuse command menu",
+  "langfuse/date-range": "Langfuse time range picker",
+  "langfuse/project-switcher": "Langfuse project switcher",
+  "langfuse/prompt-versions": "Langfuse prompt versions",
+  "langfuse/sidebar": "Langfuse sidebar",
   "twenty/command-menu": "Twenty command menu",
   "twenty/filter-menu": "Twenty filter menu",
   "twenty/navigation-drawer": "Twenty navigation drawer",
@@ -154,6 +166,12 @@ const TITLES: Record<string, string> = {
 };
 
 const DEMOS: Record<string, () => JSX.Element> = {
+  "langfuse/column-menu": LangfuseColumnMenuDemo,
+  "langfuse/command-menu": LangfuseCommandMenuDemo,
+  "langfuse/date-range": LangfuseDateRangeDemo,
+  "langfuse/project-switcher": LangfuseProjectSwitcherDemo,
+  "langfuse/prompt-versions": LangfusePromptVersionsDemo,
+  "langfuse/sidebar": LangfuseSidebarDemo,
   "twenty/command-menu": TwentyCommandMenuDemo,
   "twenty/filter-menu": TwentyFilterMenuDemo,
   "twenty/navigation-drawer": TwentyNavigationDrawerDemo,

@@ -1,0 +1,454 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.94,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.91
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.89
+      }
+    ],
+    "size": {
+      "score": 0.996,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 360,
+            "h": 630
+          },
+          "original": {
+            "w": 360,
+            "h": 630
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 360,
+            "h": 630
+          },
+          "original": {
+            "w": 360,
+            "h": 630
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 360,
+            "h": 330
+          },
+          "original": {
+            "w": 360,
+            "h": 327
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 360,
+            "h": 330
+          },
+          "original": {
+            "w": 360,
+            "h": 327
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T20:39:51.011Z",
+  "kitHash": "kh1:sha256:14bbb93f71b6e2010d1b08d1509b41cc1cbbc31821054ea017f46b488bb016cf",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/column-menu/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/column-menu/kit-default-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/column-menu/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/column-menu/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 4,
+      "total": 5,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T20:39:54.150Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=langfuse/column-menu",
+      "checkedAt": "2026-12-07T20:39:51.011Z",
+      "kitHash": "kh1:sha256:14bbb93f71b6e2010d1b08d1509b41cc1cbbc31821054ea017f46b488bb016cf",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search columns",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Columns16/37",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Select All Columns16/37\"",
+                "visible": true
+              },
+              {
+                "name": "ul \"Table columns\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Start Time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Input\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Output\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Metadata\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Status\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Status Message\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Latency (S)\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cost ($)\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Available Tools\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Tool Calls\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Tags\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Search columns\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 94,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.979,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 360,
+                "h": 630
+              },
+              "original": {
+                "w": 360,
+                "h": 630
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 91,
+            "structure": 0.946,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 360,
+                "h": 630
+              },
+              "original": {
+                "w": 360,
+                "h": 630
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.991,
+            "sizes": {
+              "kit": {
+                "w": 360,
+                "h": 330
+              },
+              "original": {
+                "w": 360,
+                "h": 327
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.94,
+            "colour": 0.99,
+            "reached": true,
+            "size": 0.991,
+            "sizes": {
+              "kit": {
+                "w": 360,
+                "h": 330
+              },
+              "original": {
+                "w": 360,
+                "h": 327
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.996
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Columns",
+              "textbox, Search columns, placeholder Search columns"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Select All Columns 16/37"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T20:39:54.120Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/langfuse/site.json",
+      "checkedAt": "2026-12-07T20:39:54.150Z",
+      "behaviour": {
+        "passed": 4,
+        "total": 5,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar, 1 control, expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T19:53:43.774Z"
+      }
+    }
+  ]
+}
