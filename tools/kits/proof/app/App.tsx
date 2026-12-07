@@ -5,6 +5,7 @@
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
 import CalcomBookerDemo from "./demos/calcom-booker";
+import CalcomBookingsTabsDemo from "./demos/calcom-bookings-tabs";
 import CalcomDateOverrideDemo from "./demos/calcom-date-override";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
@@ -24,6 +25,7 @@ const TITLES: Record<string, string> = {
   "calcom/booker": "Cal.com booker",
   "calcom/weekly-schedule": "Cal.com weekly hours",
   "calcom/date-override": "Cal.com date override",
+  "calcom/bookings-tabs": "Cal.com bookings tabs",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -36,6 +38,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/booker": CalcomBookerDemo,
   "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
   "calcom/date-override": CalcomDateOverrideDemo,
+  "calcom/bookings-tabs": CalcomBookingsTabsDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

@@ -93,6 +93,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: TARGET("focus") }],
     selected: [{ click: TARGET("selected") }],
   },
+  "calcom/bookings-tabs": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    selected: [{ click: TARGET("selected") }],
+  },
 };
 
 let hoverRulesAdded = false;
