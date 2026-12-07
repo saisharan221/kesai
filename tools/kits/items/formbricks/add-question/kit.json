@@ -1,0 +1,35 @@
+{
+  "site": "formbricks",
+  "screen": "editor",
+  "part": "add-question",
+  "title": "Formbricks-style add question menu",
+  "description": "The \"+ Add question to block\" button and the question type picker that opens above it: Input, Choice, Rating, Contact and Other groups with an icon per row. A menu button with roving focus, typeahead, Home/End, and focus back on the button when it closes.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/add-question.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "formbricks-add-question.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "add-question.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/add-question.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <AddQuestion />. Rows dispatch kesai:run and call onSelect(id); pass groups and label to change them.",
+  "theme": "Light only, like the product. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus."
+}

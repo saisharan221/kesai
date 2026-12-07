@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "registryUrl": "http://localhost:3421/r/formbricks/add-question.json",
+  "registryPath": "r/formbricks/add-question.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/add-question.json",
+  "files": [
+    "components/formbricks-add-question.tsx",
+    "tests/add-question.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "wiring": "Works unwired: <AddQuestion />. Rows dispatch kesai:run and call onSelect(id); pass groups and label to change them.",
+  "theme": "Light only, like the product. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/add-question.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:f701cfedae97887cbe33c02d258b1ff69d6f76a17f913113e21b3f4bee48781c"
+}
