@@ -188,9 +188,10 @@ export function renderPlaybook(args: PlaybookArgs): string {
   if (section === "calibration")
     return [
       head,
+      aggressivenessBlock(args.aggressiveness ?? "bold"),
       "## Calibration cases (judge, including what NOT to change)",
       ...CALIBRATION.map((c) => `- **${c.id}**: ${c.case}\n  Expected: ${c.expect}`),
-    ].join("\n");
+    ].join("\n\n");
 
   const full = section === "full";
   const direction = args.direction?.replace(/\s+/g, " ").trim().slice(0, 120);

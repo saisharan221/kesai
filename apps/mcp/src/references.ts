@@ -353,12 +353,12 @@ function noteFor(
       `${exact} of ${picked.length} match ${filters.join(", ")}; the rest are the closest others, marked relaxed.`,
     );
   }
-  if (available && available < q.limit) {
+  if (available > 0 && available < 3) {
     notes.push(
-      available === 1
-        ? `Only 1 ${q.pattern} reference exists so far.`
-        : `Only ${available} ${q.pattern} references exist so far.`,
+      `Only ${available} exact ${q.pattern} reference${available === 1 ? "" : "s"} exist (<3); treat specs as a loose signal rather than a template (check_design skips reference spec-drift below 3 exact matches).`,
     );
+  } else if (available && available < q.limit) {
+    notes.push(`Only ${available} ${q.pattern} references exist so far.`);
   }
   return notes.length ? notes.join(" ") : null;
 }
@@ -368,13 +368,13 @@ export async function findReferences(
   catalog: CatalogProvider,
   site: SiteConfig,
   q: ReferenceQuery,
-): Promise<{ references: ReferenceView[]; note: string | null }> {
+): Promise<{ references: ReferenceView[]; note: string | null; exactCount: number }> {
   const all = await provider.listReferences();
   const available = all.filter((r) => r.screen.patterns.includes(q.pattern)).length;
   const picked = pickReferences(all, q);
   const references = await Promise.all(picked.map((p) => referenceView(p, q, catalog, site)));
   const covered = SCREEN_PATTERNS.filter((p) => all.some((r) => r.screen.patterns.includes(p)));
-  return { references, note: noteFor(q, picked, available, covered) };
+  return { references, note: noteFor(q, picked, available, covered), exactCount: available };
 }
 
 function markdown(q: ReferenceQuery, references: readonly ReferenceView[], note: string | null) {
@@ -465,8 +465,8 @@ export function registerReferences(
           theme: args.theme,
           limit: args.limit,
         };
-        const { references, note } = await findReferences(provider, catalog, site, q);
-        const data = { references, ...(note ? { note } : {}), usage: USAGE };
+        const { references, note, exactCount } = await findReferences(provider, catalog, site, q);
+        const data = { references, exactCount, ...(note ? { note } : {}), usage: USAGE };
         return result(markdown(q, references, note), data, provider.configured);
       } catch (error) {
         return fail(error instanceof Error ? error.message : "Unexpected error.");

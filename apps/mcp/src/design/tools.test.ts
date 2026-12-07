@@ -813,5 +813,28 @@ describe("design tools on MCP", () => {
       (f) => f.id === "primary-action",
     );
     expect(pa2?.status).toBe("pass");
+
+    // 6. approvedBy and specs.protectedBrand persist across sessionId rounds
+    const waveB1 = await call("check_design", {
+      audits: [fixture("strong-landing.desktop")],
+      mode: "website",
+      aggressiveness: "overhaul",
+      approvedBy: "user",
+      specs: {
+        protectedBrand: { palette: ["#d97706", "#0d9488"], imagery: "Hero photo" },
+      },
+    });
+    expect(waveB1.isError).toBeFalsy();
+    expect((waveB1.structuredContent.notes as string[] | undefined)?.join(" ") ?? "").not.toContain(
+      "Direction checkpoint",
+    );
+    const waveB2 = await call("check_design", {
+      sessionId: waveB1.structuredContent.sessionId as string,
+      audits: [fixture("strong-landing.desktop")],
+    });
+    expect(waveB2.isError).toBeFalsy();
+    expect((waveB2.structuredContent.notes as string[] | undefined)?.join(" ") ?? "").not.toContain(
+      "Direction checkpoint",
+    );
   });
 });

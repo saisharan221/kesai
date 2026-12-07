@@ -930,7 +930,7 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(CHECK_COUNT).toBe(66);
     expect(CHECK_IDS.length).toBe(66);
     expect(AUDIT_VERSION).toBe("kesai-audit/8");
-    expect(PLAYBOOK_VERSION).toBe("2026-12-06.v3.8");
+    expect(PLAYBOOK_VERSION).toBe("2026-12-07.v3.9");
     expect(TELLS.length).toBe(30);
     expect(CHECK_IDS).toContain("visual-appeal");
   });
@@ -1492,5 +1492,140 @@ describe("Wave A.2: focus-visible, settle coverage, DOM edge cases, and selector
     expect(AUDIT_SCRIPT).toContain("glowExamples");
     expect(AUDIT_SCRIPT).toContain("off4Examples");
     expect(AUDIT_SCRIPT).toContain("radiusExamples");
+  });
+});
+
+describe("Wave B: brand preservation, direction checkpoint, calibration overhaul, and sparse refs", () => {
+  test("calibration section always retains aggressiveness block and includes website keep-list case", () => {
+    const cal = renderPlaybook({
+      section: "calibration",
+      aggressiveness: "overhaul",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    expect(cal).toContain("## Refactor aggressiveness: Overhaul");
+    expect(cal).toContain("keep-list");
+    expect(cal).toContain("decent-marketing-aggressive");
+  });
+
+  test("verdict explicitly states hygiene check, not visual appeal, and protectedBrand prevents brand-stripping", () => {
+    const a = JSON.parse(audit("slop-tasteful", "desktop"));
+    a.color = {
+      families: [
+        { f: "orange", uses: 8, area: 120, text: 40 },
+        { f: "teal", uses: 6, area: 90, text: 20 },
+        { f: "blue", uses: 5, area: 80, text: 10 },
+      ],
+    };
+    a.fold = { ...a.fold, gradientShare: 720 };
+
+    const protectedResult = checkDesign({
+      audits: [JSON.stringify(a)],
+      mode: "website",
+      aggressiveness: "overhaul",
+      specs: {
+        protectedBrand: {
+          palette: ["#d97706", "#0d9488", "#2563eb"],
+          imagery: "Editorial hero photo",
+          surface: "Warm paper + soft hero gradient",
+          radius: [12],
+          reason: "Established consumer brand identity",
+        },
+      },
+      verbose: true,
+    });
+    const by = Object.fromEntries(protectedResult.findings.map((f) => [f.id, f]));
+    expect(by["tasteful-default"]?.status).toBe("pass");
+    expect(by["accent-count"]?.status).toBe("pass");
+    expect(by["decorative-fold"]?.status).toBe("pass");
+    expect(renderCheckResult(protectedResult)).toContain("hygiene check, not visual appeal");
+  });
+
+  test("overhaul wireframe guard warns when website has zero media on stark light ground", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.theme = "light";
+    a.style = { ...a.style, warmNeutralBg: false, bigImages: 0 };
+    a.visuals = {
+      canvases: 0,
+      canvasArea: 0,
+      videos: 0,
+      largeSvgs: 0,
+      mediumImages: 0,
+      mediaCount: 0,
+      marqueeTracks: 0,
+      reducedMotionSafe: null,
+      totalSections: 4,
+      mediaSections: 0,
+    };
+    const r = checkDesign({
+      audits: [JSON.stringify(a)],
+      mode: "website",
+      aggressiveness: "overhaul",
+      verbose: true,
+    });
+    expect(r.notes?.join("\n")).toContain("Brand-preservation warning");
+  });
+
+  test("approvedBy warns non-blockingly on bold/overhaul when absent, clears when user-approved, and derives states from site", () => {
+    const cleanLight = (w: number, h: number) => {
+      const a = JSON.parse(audit("strong-landing", w <= 480 ? "phone" : "desktop"));
+      a.vp = { w, h };
+      a.theme = "light";
+      a.effects = { ...a.effects, infinite: 0, entrance: 0 };
+      a.visuals = { ...a.visuals, marqueeTracks: 0 };
+      return JSON.stringify(a);
+    };
+    const shared = {
+      audits: [cleanLight(1440, 900), cleanLight(820, 1180), cleanLight(390, 844)],
+      pattern: "landing" as const,
+      mode: "website" as const,
+      aggressiveness: "bold" as const,
+      dials: { theme: "light" as const },
+      references: ["linear/home"],
+      states: ["phone", "tablet"],
+      specs: {
+        character: { decision: "Warm editorial hero with live product preview" },
+        shape: { style: "middle" as const, from: "linear/home", reason: "Crisp cards" },
+        composition: [
+          { decision: "Hero preview beside headline", from: "linear/home" },
+          { decision: "Proof strip below hero", from: "linear/home" },
+        ],
+      },
+      decisions: [
+        "Hero visual → real product preview → immediate trust",
+        "Warm paper → preserved brand palette → familiar identity",
+        "Single CTA → clear conversion path → higher clicks",
+      ],
+    };
+
+    // Without approvedBy: warns in notes, NEVER blocks pass, and does not demand dark or reduced-motion
+    const unapproved = checkDesign(shared);
+    expect(unapproved.missing.join(" ")).not.toContain("dark");
+    expect(unapproved.missing.join(" ")).not.toContain("reduced-motion");
+    expect(unapproved.notes?.join("\n")).toContain("Direction checkpoint");
+
+    // With approvedBy: "user": clears direction checkpoint note
+    const approved = checkDesign({ ...shared, approvedBy: "user" });
+    expect(approved.notes?.join("\n") ?? "").not.toContain("Direction checkpoint");
+  });
+
+  test("sparsePatternRefs (<3) skips reference spec-drift and adds explanatory note", () => {
+    const r = checkDesign({
+      audits: [audit("strong-landing", "desktop")],
+      pattern: "landing",
+      references: ["grafana/dashboard"],
+      resolvedRefs: [
+        {
+          id: "grafana/dashboard",
+          name: "Grafana Dashboard",
+          url: "https://kesai.test/sites/grafana",
+          specs: { typeSizes: [11, 12], radius: [2] },
+        },
+      ],
+      sparsePatternRefs: 1,
+      verbose: true,
+    });
+    expect(r.findings.find((f) => f.id === "spec-type")).toBeUndefined();
+    expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
+    expect(r.notes?.join("\n")).toContain("Skipped reference spec-drift");
   });
 });

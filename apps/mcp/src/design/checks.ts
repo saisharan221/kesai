@@ -319,10 +319,20 @@ export interface CompositionDecision {
   from?: string;
 }
 
+/** Brand tokens preserved across bold/overhaul redesigns so real identity is not stripped. */
+export interface ProtectedBrand {
+  palette?: string[];
+  imagery?: string;
+  radius?: number[];
+  surface?: string;
+  reason?: string;
+}
+
 export interface Specs {
   character?: CharacterSpec;
   shape?: ShapeSpec;
   composition?: CompositionDecision[];
+  protectedBrand?: ProtectedBrand;
   typeSizes?: number[];
   spacing?: number[];
   radius?: number[];
@@ -353,12 +363,16 @@ export interface CheckInput {
   decisions?: string[];
   exceptions?: string[];
   verbose?: boolean;
+  /** Whether a human approved the visual direction before coding (`user` | `none`). */
+  approvedBy?: "user" | "none";
   /** Console output the agent captured while rendering (errors, warnings, page errors). */
   console?: ConsoleEntry[];
   /** References resolved from `references` by the tool (find_references records). */
   resolvedRefs?: ResolvedRef[];
   /** `references` entries that matched no find_references result. */
   unknownRefs?: string[];
+  /** Exact catalog match count for `pattern` when sparse (<3), skipping reference spec-drift. */
+  sparsePatternRefs?: number;
 }
 
 /** A find_references result named by the agent, with its measured specs. */
@@ -681,6 +695,9 @@ export const CHECKS: CheckDef[] = [
     run(a, c) {
       const g = a.fold?.gradientShare;
       if (!isNum(g)) return null;
+      const pb = c.specs?.protectedBrand;
+      if (c.mode === "website" && (pb?.surface || pb?.palette?.length))
+        return pass(`${fmt(g / 10)}% gradient in first viewport (protected brand surface)`);
       const limit = c.mode === "website" ? 600 : 150;
       return g > limit
         ? {
@@ -1490,6 +1507,9 @@ export const CHECKS: CheckDef[] = [
     run(a, c) {
       const serif = a.type?.serifHeadings;
       if (!isNum(serif)) return null;
+      const pb = c.specs?.protectedBrand;
+      if (pb?.palette?.length || pb?.surface || pb?.imagery)
+        return pass("brand palette/surface protected in specs.protectedBrand");
       const chosen = (c.specs?.fontFamilies ?? []).some(
         (f) =>
           /serif|garamond|fraunces|playfair|instrument|newsreader|tiempos/i.test(f) &&
@@ -1620,9 +1640,11 @@ export const CHECKS: CheckDef[] = [
     fix: "One accent for primary action, selection and focus (2–3 on expressive websites); status colours only for status.",
     lookFor: "how many accents the reference uses and where",
     run(a, c) {
-      const limit =
+      const baseLimit =
         c.specs?.accentCount ??
         (c.dials.expression === "expressive" ? 3 : c.dials.expression === "quiet" ? 1 : 2);
+      const protectedCount = c.specs?.protectedBrand?.palette?.length ?? 0;
+      const limit = Math.max(baseLimit, protectedCount);
       if (!a.color?.families) {
         const reported = a.color?.reportedAccentCount;
         if (!isNum(reported)) return null;
@@ -2320,14 +2342,16 @@ export const CHECKS: CheckDef[] = [
         };
       }
       const spec = c.specs?.radius;
-      if (!spec?.length || !a.shape?.radius) return null;
+      const protectedRadii = c.specs?.protectedBrand?.radius ?? [];
+      const allowedSpec = spec?.length ? [...new Set([...spec, ...protectedRadii])] : undefined;
+      if (!allowedSpec?.length || !a.shape?.radius) return null;
       const off = (a.shape.radius as Pair[]).filter(
-        ([r, n]) => r > 0 && n >= 2 && !spec.some((x) => Math.abs(x - r) <= 1),
+        ([r, n]) => r > 0 && n >= 2 && !allowedSpec.some((x) => Math.abs(x - r) <= 1),
       );
       return off.length
         ? {
             status: off.length >= 2 ? "fail" : "warn",
-            measured: `off-spec radii ${off.map(([r]) => r).join("/")}px; spec ${spec.join("/")}px`,
+            measured: `off-spec radii ${off.map(([r]) => r).join("/")}px; spec ${allowedSpec.join("/")}px`,
             evidence: radEvidence(off),
           }
         : pass("radii on spec");
@@ -2504,9 +2528,11 @@ export function checkDesign(input: CheckInput): CheckResult {
   // Spec drift: the agent's committed specs, or the first named reference's measured ones.
   // A character decision alone isn't a committed spec: the reference still sets the comparison.
   // So is a shape style alone, but its radii replace the reference's in the radius comparison.
-  const { character, shape, composition, ...values } = input.specs ?? {};
+  const { character, shape, composition, protectedBrand, ...values } = input.specs ?? {};
   const committed = Object.values(values).some((v) => v !== undefined);
-  const specSource = committed ? null : (resolved.find((r) => r.specs) ?? null);
+  const sparseRefSkip =
+    !committed && input.sparsePatternRefs !== undefined && input.sparsePatternRefs < 3;
+  const specSource = committed || sparseRefSkip ? null : (resolved.find((r) => r.specs) ?? null);
   const base = committed ? values : (specSource?.specs ?? undefined);
   const derivedShapeRadius = shape?.radii?.length
     ? shape.radii
@@ -2517,13 +2543,14 @@ export function checkDesign(input: CheckInput): CheckResult {
   const specFromRef = (id: string) =>
     id.startsWith("spec-") && specSource !== null && (id !== "spec-radius" || radiusFromRef);
   const specs =
-    base || character || shape || composition
+    base || character || shape || composition || protectedBrand
       ? {
           ...base,
           ...(derivedShapeRadius && !values.radius ? { radius: derivedShapeRadius } : {}),
           ...(character ? { character } : {}),
           ...(shape ? { shape } : {}),
           ...(composition ? { composition } : {}),
+          ...(protectedBrand ? { protectedBrand } : {}),
         }
       : undefined;
   const findings: Finding[] = [];
@@ -2642,12 +2669,26 @@ export function checkDesign(input: CheckInput): CheckResult {
     const have = new Set(
       (input.states ?? []).map((s) => s.split(":", 1)[0]?.trim().toLowerCase() ?? ""),
     );
-    // If every rendered audit is already dark or light (or dials.theme fixes it), satisfy that state.
+    // Derive required states from what the site actually ships (e.g. light-only sites don't need dark;
+    // static pages with zero animations/marquees don't need reduced-motion).
     if (
       dials.theme === "dark" ||
+      dials.theme === "light" ||
       (parsed.length > 0 && parsed.every((p) => p.audit.theme === "dark"))
     ) {
       have.add("dark");
+    }
+    if (
+      parsed.length > 0 &&
+      !selfReported &&
+      parsed.every(
+        (p) =>
+          (p.audit.effects?.infinite ?? 0) === 0 &&
+          (p.audit.effects?.entrance ?? 0) === 0 &&
+          (p.audit.visuals?.marqueeTracks ?? 0) === 0,
+      )
+    ) {
+      have.add("reduced-motion");
     }
     const absent = want.filter((s) => !have.has(s));
     if (absent.length) missing.push(`States not reported as checked: ${absent.join(", ")}.`);
@@ -2712,6 +2753,33 @@ export function checkDesign(input: CheckInput): CheckResult {
       `Skipped ${maxShadowRoots} shadow DOM root${maxShadowRoots === 1 ? "" : "s"} (light DOM audited only).`,
     );
   }
+  if (sparseRefSkip) {
+    notes.push(
+      `Skipped reference spec-drift checks: only ${input.sparsePatternRefs} exact "${input.pattern ?? "pattern"}" reference${input.sparsePatternRefs === 1 ? "" : "s"} exist (<3). Commit your own specs to check drift.`,
+    );
+  }
+  const effectiveAggressiveness = input.aggressiveness ?? "bold";
+  if (effectiveAggressiveness !== "subtle" && parsed.length > 0 && input.approvedBy !== "user") {
+    notes.push(
+      'Direction checkpoint: no user sign-off recorded (approvedBy: "user"). On bold/overhaul redesigns of an existing UI, show the user 2–3 named contrasting directions before shipping.',
+    );
+  }
+  if (
+    mode === "website" &&
+    effectiveAggressiveness === "overhaul" &&
+    parsed.length > 0 &&
+    !selfReported
+  ) {
+    const widest = parsed.reduce((best, cur) =>
+      (cur.audit.vp?.w ?? 0) > (best.audit.vp?.w ?? 0) ? cur : best,
+    ).audit;
+    const mediaCount = widest.visuals?.mediaCount ?? widest.style?.bigImages ?? 0;
+    if (mediaCount === 0 && widest.theme === "light" && !widest.style?.warmNeutralBg) {
+      notes.push(
+        "Brand-preservation warning: this overhaul has no hero imagery or visual focal point on a stark light ground and risks reading like a monochrome wireframe — verify side-by-side Before/After with the user.",
+      );
+    }
+  }
 
   return {
     playbook: PLAYBOOK_VERSION,
@@ -2734,8 +2802,8 @@ export function renderCheckResult(r: CheckResult): string {
   const icon: Record<Status, string> = { fail: "✗", warn: "!", pass: "✓" };
   const head =
     r.verdict === "incomplete"
-      ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass); ${r.missing.length} input${r.missing.length === 1 ? "" : "s"} still missing, see Missing (${r.confidence}; playbook ${r.playbook})`
-      : `**${r.verdict.toUpperCase()}** — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
+      ? `**INCOMPLETE** (hygiene check, not visual appeal) — no failures (${r.summary.warn} warn, ${r.summary.pass} pass); ${r.missing.length} input${r.missing.length === 1 ? "" : "s"} still missing, see Missing (${r.confidence}; playbook ${r.playbook})`
+      : `**${r.verdict.toUpperCase()}** (hygiene check, not visual appeal) — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
   for (const f of r.findings) {
     lines.push(
