@@ -15,7 +15,9 @@ type Step =
   | { click: Find }
   /** Press `code` until `until` finds something (at most 20 times). */
   | { key: Find; code: string; until: Find }
-  | { type: Find; text: string };
+  | { type: Find; text: string }
+  /** Mark <html> data-kesai-hold, so the demo holds back what it would load next. */
+  | { hold: Find };
 
 const q = (sel: string) => () => document.querySelector(sel);
 /** The first element matching `sel` whose text (or aria-label) contains `text`. */
@@ -105,6 +107,25 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     filled: [{ type: INPUT, text: "fern" }],
     empty: [{ type: INPUT, text: "zzz" }],
   },
+  "umami/pages-table": {
+    hover: [{ hover: q('[data-kesai-part="pages-table"] [data-kesai-item]:nth-child(2)') }],
+    focus: [
+      {
+        key: withText('[data-kesai-part="pages-table"] [role="tab"]', "Path"),
+        code: "ArrowRight",
+        until: () =>
+          document.activeElement?.matches('[role="tab"]') &&
+          document.activeElement.textContent === "URL"
+            ? document.activeElement
+            : null,
+      },
+    ],
+    selected: [{ click: withText('[data-kesai-part="pages-table"] [role="tab"]', "Entry page") }],
+    loading: [
+      { hold: () => document.documentElement },
+      { click: withText('[data-kesai-part="pages-table"] [role="tab"]', "Exit page") },
+    ],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
@@ -165,11 +186,17 @@ async function run(step: Step) {
             ? step.click
             : "key" in step
               ? step.key
-              : step.type;
+              : "hold" in step
+                ? step.hold
+                : step.type;
   let el = find();
   for (let i = 0; !el && i < 40; i++) {
     await wait(50);
     el = find();
+  }
+  if ("hold" in step) {
+    document.documentElement.setAttribute("data-kesai-hold", "");
+    return true;
   }
   if (!(el instanceof HTMLElement)) return false;
   if ("focus" in step) el.focus();

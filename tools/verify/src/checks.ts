@@ -11,6 +11,7 @@ import { CHECKS } from "./suite.ts";
 import "./colourpicker.ts";
 import "./combobox.ts";
 import "./table.ts";
+import "./tabs.ts";
 import "./datepicker.ts";
 import "./toolbar.ts";
 

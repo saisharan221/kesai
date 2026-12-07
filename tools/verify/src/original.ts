@@ -99,6 +99,16 @@ export const ORIGINALS: Record<string, Original> = {
       ready: 'button[role="combobox"]:has-text("Tidepool Docs")',
     },
   },
+  "umami/pages-table": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The Pages panel stands on the overview: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src^="src/components/common/Panel.tsx"]:has(> [data-kesai-src="src/app/(main)/websites/[websiteId]/WebsitePanels.tsx:25"])',
+      item: '[data-kesai-src="src/components/metrics/ListTable.tsx:130"]',
+      ready: '[data-kesai-src="src/components/metrics/ListTable.tsx:130"]',
+    },
+  },
   "excalidraw/toolbar": {
     url: "http://localhost:3030/",
     adapter: {

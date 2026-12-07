@@ -30,6 +30,7 @@ import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
 import { type Adapter, ensureClosed, openPart } from "./suite.ts";
 import { tbFocusCell } from "./table.ts";
+import { tabsState } from "./tabs.ts";
 import { standing } from "./toolbar.ts";
 
 export const FREEZE_CSS =
@@ -187,6 +188,8 @@ async function tableState(
 
 async function standingState(page: Page, a: Adapter, state: OriginalState): Promise<string | null> {
   const phone = state.variant === "phone";
+  const tabs = await tabsState(page, a, state);
+  if (tabs !== undefined) return tabs;
   const table = await tableState(page, a, state);
   if (table !== undefined) return table;
   switch (state.state) {

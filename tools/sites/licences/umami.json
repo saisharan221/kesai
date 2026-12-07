@@ -2,9 +2,29 @@
   "site": "umami",
   "repo": "https://github.com/umami-software/umami",
   "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
-  "generatedAt": "2026-12-07T03:06:10.571Z",
+  "generatedAt": "2026-12-07T03:59:57.971Z",
   "files": {
     "public/intl/messages/en-US.json": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/common/Empty.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/common/LinkButton.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/common/LoadingPanel.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/common/Panel.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
@@ -25,6 +45,10 @@
       "evidence": "LICENSE at /"
     },
     "src/components/metrics/ListTable.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/MetricsTable.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
