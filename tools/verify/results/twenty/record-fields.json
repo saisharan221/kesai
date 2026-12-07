@@ -1,5 +1,1013 @@
 {
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "fields-labelled",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "fields-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-edits",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-cancels-edit",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "edit-escape-returns-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "editor-labelled",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "group-collapses",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.94,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.92
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.91
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.95
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.95
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 439
+          },
+          "original": {
+            "w": 390,
+            "h": 439
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 347,
+            "h": 408
+          },
+          "original": {
+            "w": 347,
+            "h": 408
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:56:31.031Z",
+  "kitHash": "kh1:sha256:3bc4974d065d41419e4bbf0daa380629dc94558c38164b84f5c99587d2e20618",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/record-fields/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/record-fields/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/twenty/record-fields/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/record-fields/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/record-fields/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/record-fields/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/record-fields/kit-focus-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/record-fields/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/record-fields/kit-open-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/record-fields/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/record-fields/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 9,
+      "checks": [
+        {
+          "id": "fields-labelled",
+          "pass": false,
+          "note": "7 of 7 values aren't tied to their label (no description list, aria-label or aria-labelledby)",
+          "kind": "keyboard"
+        },
+        {
+          "id": "fields-reachable",
+          "pass": false,
+          "note": "Tab reached 1 of 7 field values: the rest can only be edited with a pointer",
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-edits",
+          "pass": false,
+          "note": "the empty field's value can't take keyboard focus, so Enter can't edit it",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-cancels-edit",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "edit-escape-returns-focus",
+          "pass": false,
+          "note": "after Escape focus is on body, not the field: a keyboard user loses their place",
+          "kind": "keyboard"
+        },
+        {
+          "id": "editor-labelled",
+          "pass": false,
+          "note": "the Linkedin editor is named \"URL\", not after its field",
+          "kind": "keyboard"
+        },
+        {
+          "id": "group-collapses",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "Still violated, as on the original. axe color-contrast (serious, 9 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.dark, default.phone, hover.light, …",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "score": 1
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 390,
+              "h": 439
+            },
+            "original": {
+              "w": 390,
+              "h": 439
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "kit": {
+              "w": 347,
+              "h": 408
+            },
+            "original": {
+              "w": 347,
+              "h": 408
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T08:16:01.793Z"
+  },
   "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3454/demo/?part=twenty/record-fields",
+      "checkedAt": "2026-12-07T08:56:31.031Z",
+      "kitHash": "kh1:sha256:3bc4974d065d41419e4bbf0daa380629dc94558c38164b84f5c99587d2e20618",
+      "behaviour": {
+        "passed": 9,
+        "total": 9,
+        "checks": [
+          {
+            "id": "fields-labelled",
+            "pass": true,
+            "observed": [
+              {
+                "tag": "dd",
+                "named": true
+              },
+              {
+                "tag": "dd",
+                "named": true
+              },
+              {
+                "tag": "dd",
+                "named": true
+              },
+              {
+                "tag": "dd",
+                "named": true
+              },
+              {
+                "tag": "dd",
+                "named": true
+              },
+              {
+                "tag": "dd",
+                "named": true
+              },
+              {
+                "tag": "dd",
+                "named": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "fields-reachable",
+            "pass": true,
+            "observed": {
+              "total": 7
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-edits",
+            "pass": true,
+            "observed": {
+              "value": "",
+              "name": "Account Owner"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-cancels-edit",
+            "pass": true,
+            "observed": {
+              "before": "Account Owner",
+              "after": "Account Owner",
+              "editorStillOpen": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "edit-escape-returns-focus",
+            "pass": true,
+            "observed": {
+              "on": true,
+              "tag": "button"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "editor-labelled",
+            "pass": true,
+            "observed": {
+              "label": "Account Owner",
+              "name": "Account Owner"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-collapses",
+            "pass": true,
+            "observed": {
+              "name": "General",
+              "before": 7,
+              "fewer": 5,
+              "collapsed": "false",
+              "reopened": "true"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"General\"",
+                "visible": true
+              },
+              {
+                "name": "a \"lumen-harbor.example\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Account Owner\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Business\"",
+                "visible": true
+              },
+              {
+                "name": "button \"€4.3m\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Contact\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Luxembourg\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Linkedin\"",
+                "visible": true
+              },
+              {
+                "name": "button \"System\"",
+                "visible": true
+              },
+              {
+                "name": "button \"about 12 hours ago\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Kesai seed\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "open.light",
+                "open.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 94,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.962,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.981,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 92,
+            "structure": 0.951,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 439
+              },
+              "original": {
+                "w": 390,
+                "h": 439
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.962,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.981,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.982,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.944,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 95,
+            "structure": 0.971,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-open-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.956,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 95,
+            "structure": 0.969,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-fields",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, General, 1 control, expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, lumen-harbor.example"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Account Owner"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Business, 1 control, expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, €4.3m"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:56:36.371Z"
+      }
+    },
     {
       "against": "original",
       "origin": "live",

@@ -12,6 +12,7 @@ import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
 import TwentyKanbanBoardDemo from "./demos/twenty-kanban-board";
 import TwentyNavigationDrawerDemo from "./demos/twenty-navigation-drawer";
+import TwentyRecordFieldsDemo from "./demos/twenty-record-fields";
 import TwentyRecordTableDemo from "./demos/twenty-record-table";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
 import UmamiFilterBarDemo from "./demos/umami-filter-bar";
@@ -26,6 +27,7 @@ const TITLES: Record<string, string> = {
   "twenty/filter-menu": "Twenty filter menu",
   "twenty/navigation-drawer": "Twenty navigation drawer",
   "twenty/kanban-board": "Twenty kanban board",
+  "twenty/record-fields": "Twenty record fields",
   "twenty/record-table": "Twenty record table",
   "excalidraw/colour-picker": "Excalidraw colour picker",
   "excalidraw/help-dialog": "Excalidraw help dialog",
@@ -44,6 +46,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "twenty/filter-menu": TwentyFilterMenuDemo,
   "twenty/navigation-drawer": TwentyNavigationDrawerDemo,
   "twenty/kanban-board": TwentyKanbanBoardDemo,
+  "twenty/record-fields": TwentyRecordFieldsDemo,
   "twenty/record-table": TwentyRecordTableDemo,
   "excalidraw/colour-picker": ExcalidrawColourPickerDemo,
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
