@@ -11,6 +11,7 @@ import CalcomDateOverrideDemo from "./demos/calcom-date-override";
 import CalcomEventTypeMenuDemo from "./demos/calcom-event-type-menu";
 import CalcomLocationSelectDemo from "./demos/calcom-location-select";
 import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
+import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
@@ -34,6 +35,7 @@ const TITLES: Record<string, string> = {
   "calcom/bookings-tabs": "Cal.com bookings tabs",
   "calcom/reject-dialog": "Cal.com reject dialog",
   "calcom/location-select": "Cal.com location select",
+  "calcom/shell-sidebar": "Cal.com app sidebar",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -51,6 +53,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/bookings-tabs": CalcomBookingsTabsDemo,
   "calcom/reject-dialog": CalcomRejectDialogDemo,
   "calcom/location-select": CalcomLocationSelectDemo,
+  "calcom/shell-sidebar": CalcomShellSidebarDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

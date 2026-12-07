@@ -124,6 +124,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
   },
+  "calcom/shell-sidebar": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    open: [{ click: TARGET("open") }],
+  },
 };
 
 let hoverRulesAdded = false;

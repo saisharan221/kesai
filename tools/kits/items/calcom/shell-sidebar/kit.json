@@ -1,0 +1,52 @@
+{
+  "site": "calcom",
+  "screen": "event-types",
+  "part": "shell-sidebar",
+  "title": "Cal.com-style app sidebar",
+  "description": "The left column of a signed-in scheduling app: user menu and search, the main links with one current and a count on Bookings, Apps and Insights groups that unfold, and utility links at the foot. A named nav, one Tab stop per link, a 2px focus ring.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "sidebar"
+  },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "nav-named",
+      "note": "The links sit in <nav aria-label=\"Main\">; the original's nav had no name, so it was announced as plain \"navigation\"."
+    },
+    {
+      "check": "links-tab-order",
+      "note": "The Bookings count is plain text inside the one Bookings link, named \"Bookings, 2 unconfirmed\"; the original nested a second link (named \"2\") inside it, an extra Tab stop."
+    },
+    {
+      "check": "button-name",
+      "note": "axe button-name (critical) passes: the icon-only search button is named \"Search\"."
+    },
+    {
+      "check": "color-contrast",
+      "note": "axe color-contrast (serious) passes: the copyright line and footer links are 4.5:1 or more on the column, light and dark."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/shell-sidebar.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "calcom-shell-sidebar.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "shell-sidebar.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/shell-sidebar.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <ShellSidebar /> keeps its own current link (Event types). Pass value and onValueChange to own it; items, footerLinks, footnote and user for other content.",
+  "theme": "Cal.com's measured light and dark looks as scoped --kss-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px with a 1px gap."
+}
