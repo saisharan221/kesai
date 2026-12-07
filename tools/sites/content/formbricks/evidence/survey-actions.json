@@ -1,0 +1,668 @@
+{
+  "capturedAt": "2026-12-07T08:44:22.247Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+      "line": 89,
+      "component": "SurveyDropDownMenu",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/list/components/survey-dropdown-menu.tsx#L89",
+      "text": "export const SurveyDropDownMenu = ({"
+    },
+    "tagged": {
+      "path": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+      "line": 369,
+      "component": "SurveyDropDownMenu",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/list/components/survey-dropdown-menu.tsx#L369",
+      "element": "button",
+      "text": "<button",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "surveys.survey-actions.default.light.webp",
+      "box": {
+        "x": 0.8935,
+        "y": 0.3748,
+        "w": 0.1065,
+        "h": 0.3844
+      },
+      "rect": {
+        "x": 1294.6666259765625,
+        "y": 345.3333435058594,
+        "width": 145.484375,
+        "height": 330.0000305175781
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.922,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "surveys.survey-actions.hover.light.webp",
+      "box": {
+        "x": 0.8935,
+        "y": 0.3748,
+        "w": 0.1065,
+        "h": 0.3844
+      },
+      "rect": {
+        "x": 1294.6666259765625,
+        "y": 345.3333435058594,
+        "width": 145.484375,
+        "height": 330.0000305175781
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.921,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "surveys.survey-actions.focus.light.webp",
+      "box": {
+        "x": 0.8935,
+        "y": 0.3748,
+        "w": 0.1065,
+        "h": 0.3844
+      },
+      "rect": {
+        "x": 1294.6666259765625,
+        "y": 345.3333435058594,
+        "width": 145.484375,
+        "height": 330.0000305175781
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.921,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "Change status and Export open sub-menus beside the menu, outside its box: not captured",
+    "selected": "not applicable: menu rows run an action, nothing stays selected",
+    "filled": "not applicable",
+    "empty": "not applicable",
+    "disabled": "every row is enabled for the owner",
+    "loading": "not captured: no row was run",
+    "error": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "Edit",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true,
+      "observed": {
+        "from": "Edit",
+        "to": "Rename"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "Rename",
+        "back": "Rename"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row has focus, so a screen reader announces it",
+      "pass": true,
+      "observed": {
+        "onRow": true,
+        "role": "menuitem"
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter runs the highlighted row",
+      "pass": true,
+      "observed": {
+        "url": "http://localhost:3090/workspaces/kqfwsapp000000000000001/surveys",
+        "closed": true
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Open options",
+        "src": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx:308"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The highlighted row shows a visible focus indicator",
+      "pass": false,
+      "note": "the highlighted row changes background only: no outline or ring",
+      "observed": {
+        "shown": false
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 20,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T08:44:10.756Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "menu",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "330px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "145.5px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "row",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "row",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "135.5px"
+      },
+      {
+        "element": "row-hover",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "row-hover",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "row-hover",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "row-hover",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row-hover",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "row-hover",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row-hover",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "row-hover",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "row-hover",
+        "property": "width",
+        "value": "135.5px"
+      },
+      {
+        "element": "row-icon",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row-icon",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "row-icon",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row-icon",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "row-icon",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "row-icon",
+        "property": "width",
+        "value": "16px"
+      },
+      {
+        "element": "submenu-row",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "submenu-row",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "submenu-row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "submenu-row",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "submenu-row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "submenu-row",
+        "property": "color",
+        "value": "#45556c"
+      },
+      {
+        "element": "submenu-row",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "submenu-row",
+        "property": "width",
+        "value": "135.5px"
+      },
+      {
+        "element": "archive",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "archive",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "archive",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "archive",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "archive",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "archive",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "archive",
+        "property": "color",
+        "value": "#e7000b"
+      },
+      {
+        "element": "archive",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "archive",
+        "property": "width",
+        "value": "135.5px"
+      },
+      {
+        "element": "trigger",
+        "property": "padding",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+          "line": 312
+        }
+      },
+      {
+        "element": "trigger",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+          "line": 312
+        }
+      },
+      {
+        "element": "trigger",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "trigger",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "trigger",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "trigger",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+          "line": 312
+        }
+      },
+      {
+        "element": "trigger",
+        "property": "border",
+        "value": "1px solid #e5e7eb",
+        "source": {
+          "path": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+          "line": 312
+        }
+      },
+      {
+        "element": "trigger",
+        "property": "height",
+        "value": "34px"
+      },
+      {
+        "element": "trigger",
+        "property": "width",
+        "value": "34px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "menu",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "open"
+      }
+    ],
+    "checkedAt": "2026-12-07T08:44:10.780Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0917,
+          "y": 0.0408,
+          "w": 0.9083,
+          "h": 0.9184
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.1229,
+          "y": 0.0547,
+          "w": 0.8468,
+          "h": 0.0891
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row-hover",
+        "rect": {
+          "x": 0.1229,
+          "y": 0.3219,
+          "w": 0.8468,
+          "h": 0.0891
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row-icon",
+        "rect": {
+          "x": 0.1729,
+          "y": 0.077,
+          "w": 0.1,
+          "h": 0.0445
+        },
+        "variant": "light"
+      },
+      {
+        "element": "submenu-row",
+        "rect": {
+          "x": 0.1229,
+          "y": 0.4109,
+          "w": 0.8468,
+          "h": 0.0891
+        },
+        "variant": "light"
+      },
+      {
+        "element": "archive",
+        "rect": {
+          "x": 0.1229,
+          "y": 0.8562,
+          "w": 0.8468,
+          "h": 0.0891
+        },
+        "variant": "light"
+      },
+      {
+        "element": "trigger",
+        "rect": {
+          "x": 0.5813,
+          "y": 0,
+          "w": 0.2125,
+          "h": 0.0301
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrows-escape",
+      "file": "recordings/surveys.survey-actions.open-arrows-escape.light.webm",
+      "frames": [
+        "recordings/surveys.survey-actions.open-arrows-escape.01.light.webp",
+        "recordings/surveys.survey-actions.open-arrows-escape.02.light.webp",
+        "recordings/surveys.survey-actions.open-arrows-escape.03.light.webp",
+        "recordings/surveys.survey-actions.open-arrows-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the kebab button"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "And the next"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8179
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrows-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Open options, not expanded, has popup menu",
+          "menu, Open options, orientated vertically",
+          "menuitem, Edit, position 1, set size 10"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitem, Rename, position 2, set size 10"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitem, Preview, position 3, set size 10"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Open options, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T08:44:22.247Z"
+  },
+  "refusedHosts": []
+}

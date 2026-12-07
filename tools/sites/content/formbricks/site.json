@@ -1,0 +1,710 @@
+{
+  "slug": "formbricks",
+  "name": "Formbricks",
+  "url": "https://formbricks.com",
+  "category": "analytics",
+  "summary": "Open-source surveys: a survey list, a block editor with branching, a distribute dialog, per-question summaries and a responses table.",
+  "ossAlternativeTo": "Typeform",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/formbricks/formbricks",
+  "version": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/formbricks/seed, not upstream's: Quillfern Labs (quillfern.example), three users, two workspaces, six surveys, 36 contacts on .example domains, about 170 generated responses with made-up answers, four tags. No integrations, storage or email.",
+    "fictional": true
+  },
+  "position": 125,
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Radix UI primitives",
+      "tag": "confirmed",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/dropdown-menu/index.tsx",
+      "note": "Formbricks' own modules/ui wraps @radix-ui/react-dropdown-menu, -dialog, -select and -tabs."
+    },
+    {
+      "name": "TanStack Table",
+      "tag": "confirmed",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/list-table.tsx",
+      "note": "The survey list and the responses table both render @tanstack/react-table models."
+    },
+    {
+      "name": "Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/package.json",
+      "note": "Utility classes on every element, slate greys with a teal brand accent."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "surveys",
+      "title": "Survey list",
+      "route": "/workspaces/kqfwsapp000000000000001/surveys",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "table tbody tr",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:41:33.678Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [4, 8, 10, 12, 16],
+        "radius": [6, 8, 4],
+        "accentCount": 1,
+        "accents": [
+          "#00c950"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#f8fafc",
+          "surface": "#ffffff",
+          "text": "#0f172b",
+          "mutedText": "#62748e",
+          "border": "#e2e8f0",
+          "accent": "#00c950"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "nav-sidebar",
+          "label": "Main navigation",
+          "summary": "Grouped sidebar: Ask, Analyze and Act sections over workspace and account rows.",
+          "type": "sidebar",
+          "selector": "aside",
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.1556, "h": 1 },
+          "builtWith": {
+            "name": "Formbricks MainNavigation",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+            "note": "Its own component; the account and workspace rows open Radix dropdown menus."
+          },
+          "notes": "224px white sidebar with a right border and shadow; uppercase 12px section labels, 14px rows with 16px icons, the active row on a slate fill with a teal 2px bar on its right edge; three two-line rows (workspace, organisation, account) pinned to the bottom.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "workspace-switcher",
+          "label": "Workspace switcher",
+          "summary": "Breadcrumb dropdown: workspaces with a check on the current one, add and settings.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]:has-text(\"Choose workspace\")",
+          "pad": 8,
+          "builtWith": {
+            "name": "Formbricks WorkspaceBreadcrumb",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/components/workspace-breadcrumb.tsx",
+            "note": "Radix DropdownMenu through modules/ui/components/dropdown-menu."
+          },
+          "notes": "Opens under the breadcrumb's workspace name: 13px slate rows on white, a check icon beside the current workspace, an add row with a trailing plus, a divider, then Settings.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "survey-list",
+          "label": "Survey list",
+          "summary": "Survey table: name, status pill, counts, type, dates, owner and an options button.",
+          "type": "data-table",
+          "selector": "[data-kesai-src$=\"list-table.tsx:222\"]",
+          "pad": 4,
+          "box": { "x": 0.1694, "y": 0.2189, "w": 0.8167, "h": 0.4217 },
+          "builtWith": {
+            "name": "Formbricks SurveysList on ListTable",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/list/components/survey-list.tsx",
+            "note": "TanStack Table through modules/ui ListTable; rows link to the survey."
+          },
+          "notes": "Rounded white table with 12px semibold headers and 55px rows; status is a tinted pill with a dot (green Active, slate Draft, Paused and Closed); each row ends in a 34px bordered options button.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "survey-filter",
+          "label": "Survey filter menu",
+          "summary": "Filter menu with status, type, owner and visibility submenus and an advanced row.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]:has-text(\"Advanced filter\")",
+          "pad": 8,
+          "builtWith": {
+            "name": "Formbricks TableToolbar filter",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/index.tsx",
+            "note": "Radix DropdownMenu with sub-menus of checkbox items."
+          },
+          "notes": "200px menu under the 32px funnel button: a bold 12px Filter heading, four rows with a right chevron that open checkbox submenus, a divider, then a plus row for advanced filters.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "survey-actions",
+          "label": "Survey options menu",
+          "summary": "Row menu: edit, rename, preview, duplicate, status, copy, export, delete, archive.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]:has-text(\"Duplicate\")",
+          "pad": 8,
+          "box": { "x": 0.8935, "y": 0.3748, "w": 0.1065, "h": 0.3844 },
+          "builtWith": {
+            "name": "Formbricks SurveyDropDownMenu",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+            "note": "Radix DropdownMenu; Change status and Export open sub-menus."
+          },
+          "notes": "Opens from the row's kebab button, aligned to its right edge: 14px rows each with a 16px leading icon, two rows with a left chevron for sub-menus, Archive last in red.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx",
+            "line": 89,
+            "component": "SurveyDropDownMenu",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/list/components/survey-dropdown-menu.tsx#L89"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened by pointer on Quarterly NPS: ten rows, no row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over Duplicate: the row turns grey"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened with Enter on the kebab button, then Arrow Down twice: Rename highlighted"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:44:10.756Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "summary",
+      "title": "Survey summary",
+      "route": "/workspaces/kqfwsapp000000000000001/surveys/kqfsvnps000000000000001/summary",
+      "patterns": [
+        "analytics",
+        "dashboard"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Impressions",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1300
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:41:36.842Z",
+      "width": 1440,
+      "height": 1300,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 16, 20, 12],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [4, 8, 12, 16, 20, 24],
+        "grid": 4,
+        "radius": [6, 8, 12],
+        "accentCount": 1,
+        "accents": [
+          "#00c4b8"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172b",
+          "mutedText": "#45556c",
+          "border": "#e2e8f0",
+          "accent": "#00c4b8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "status-select",
+          "label": "Survey status select",
+          "summary": "Status select: a coloured dot with Active, Paused or Closed.",
+          "type": "select",
+          "selector": "button[role=\"combobox\"]:has-text(\"Active\")",
+          "pad": 0,
+          "box": { "x": 0.6139, "y": 0.0615, "w": 0.1389, "h": 0.0277 },
+          "builtWith": {
+            "name": "Formbricks SurveyStatusDropdown",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/components/SurveyStatusDropdown.tsx",
+            "note": "Radix Select through modules/ui/components/select."
+          },
+          "notes": "36px bordered trigger with a green dot, the status name and a chevron; the list opens below with the same dots (green, slate pause, slate check) and the current row on a grey fill.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "summary-stats",
+          "label": "Summary stat cards",
+          "summary": "Five metric cards: impressions, starts, completed, drop-offs, time to complete.",
+          "type": "card",
+          "selector": "[data-kesai-src$=\"SummaryMetadata.tsx:62\"]",
+          "pad": 4,
+          "box": { "x": 0.1694, "y": 0.15, "w": 0.8167, "h": 0.1692 },
+          "builtWith": {
+            "name": "Formbricks SummaryMetadata",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx",
+            "note": "Its own BaseCard grid; two cards expand into tables."
+          },
+          "notes": "Three-column grid of white 96px cards with a 14px slate label, a 24px bold number and a grey percentage pill; Impressions and Drop-Offs carry a 20px chevron button that expands a detail table.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "nps-summary",
+          "label": "NPS question summary",
+          "summary": "NPS card: header chips, an aggregated/individual toggle and three share bars.",
+          "type": "chart",
+          "selector": "[data-kesai-src$=\"NPSSummary.tsx:80\"]",
+          "pad": 4,
+          "box": { "x": 0.1694, "y": 0.3746, "w": 0.8167, "h": 0.5423 },
+          "builtWith": {
+            "name": "Formbricks NPSSummary",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+            "note": "Its own bars inside a Radix Tabs toggle (Aggregated / Individual)."
+          },
+          "notes": "White card: 20px question heading, grey chips for type, response count and promoter share, a two-option segmented toggle, then three rows of label, percentage pill and response count over a 20px teal bar on a slate track.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "share-modal",
+          "label": "Distribute dialog",
+          "summary": "Distribute modal: a channel menu on the left, the survey link with copy and preview.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]",
+          "pad": 8,
+          "builtWith": {
+            "name": "Formbricks ShareSurveyModal",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/share-survey-modal.tsx",
+            "note": "Radix Dialog with its own two-pane layout."
+          },
+          "notes": "960px modal on a dimmed page: a 240px left column of icon rows grouped under Distribute via and Distribution settings (selected row on grey), a right pane with a switch row, the link field with Copy and a dark Preview button, and four help rows at the bottom.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "responses",
+      "title": "Survey responses",
+      "route": "/workspaces/kqfwsapp000000000000001/surveys/kqfsvnps000000000000001/responses",
+      "patterns": [
+        "table",
+        "analytics"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "table tbody tr",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:41:40.418Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [2, 4, 8, 10, 12, 16],
+        "radius": [6, 4],
+        "accentCount": 1,
+        "accents": [
+          "#026630"
+        ],
+        "controlHeight": 26,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172b",
+          "mutedText": "#62748e",
+          "border": "#e2e8f0",
+          "accent": "#026630"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "responses-table",
+          "label": "Responses table",
+          "summary": "Wide responses table: select column, date, person, id chips and a column per question.",
+          "type": "data-table",
+          "selector": "[data-kesai-src$=\"ResponseTable.tsx:263\"]",
+          "pad": 4,
+          "builtWith": {
+            "name": "Formbricks ResponseTable",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx",
+            "note": "TanStack Table with column resizing, reordering and row selection."
+          },
+          "notes": "Bordered white table that scrolls sideways: 16px checkbox column, 13px rows 57px tall with vertical cell dividers, response ids in small bordered chips with a copy icon, and one column per question.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "response-filter",
+          "label": "Response filter menu",
+          "summary": "Response filter menu: status, date and tags submenus and an advanced filter row.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]:has-text(\"Advanced filter\")",
+          "pad": 8,
+          "builtWith": {
+            "name": "Formbricks response filter",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx",
+            "note": "Radix DropdownMenu through the shared table toolbar."
+          },
+          "notes": "200px menu under the funnel button: a bold Filter heading, Status, Date and Tags rows with right chevrons, a divider and an Advanced filter row with a plus.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "editor",
+      "title": "Survey editor",
+      "route": "/workspaces/kqfwsapp000000000000001/surveys/kqfsvfeedback0000000001/edit",
+      "patterns": [
+        "editor",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "nav[aria-label=\"Tabs\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:41:44.034Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 16],
+        "fonts": [
+          "system-ui",
+          "Inter"
+        ],
+        "spacing": [8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 8],
+        "accentCount": 2,
+        "accents": [
+          "#1e3a8a",
+          "#78350f"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#f8fafc",
+          "surface": "#ffffff",
+          "text": "#000000",
+          "mutedText": "#62748e",
+          "border": "#cad5e2",
+          "accent": "#1e3a8a"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "question-card",
+          "label": "Question card",
+          "summary": "Editor question card: type icon, headline, move/copy/delete, content and settings tabs.",
+          "type": "card",
+          "selector": "[data-kesai-src$=\"block-card.tsx:409\"]",
+          "pad": 8,
+          "box": { "x": 0.0479, "y": 0.3655, "w": 0.5986, "h": 0.4664 },
+          "builtWith": {
+            "name": "Formbricks BlockCard",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/block-card.tsx",
+            "note": "Its own card; the rich-text field and selects come from modules/ui."
+          },
+          "notes": "Block card with a 40px dark rail holding the block number; inside, a bordered question card with a 16px type icon, 14px semibold headline over a muted Required line, four 16px icon buttons, Content / Settings tabs and the question's fields.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+            "line": 575,
+            "component": "BlockCard",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/block-card.tsx#L575"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "The first question, a five-star rating, open on its Content tab"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the header: the toggle row keeps its grey band, the pointer becomes a hand"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Settings tab reached with Arrow Right from Content: a ring around the tab",
+              "box": { "x": 0.0479, "y": 0.3655, "w": 0.5986, "h": 0.3882 }
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light"
+              ],
+              "note": "Settings tab chosen: the question's id, logic and extra options",
+              "box": { "x": 0.0479, "y": 0.3655, "w": 0.5986, "h": 0.3882 }
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tabs-exposed", "check": "Content and Settings are a tablist with the current tab selected and its panel labelled", "pass": true },
+              { "id": "tab-arrows", "check": "Arrow Right and Left move between the tabs, wrapping at the ends", "pass": true },
+              { "id": "tab-enter-activates", "check": "Enter on a focused tab shows its panel", "pass": true },
+              { "id": "focus-visible", "check": "The tabs and the header's actions show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-allowed-attr", "impact": "critical", "nodes": 2, "help": "Elements must only use supported ARIA attributes" },
+                { "id": "button-name", "impact": "critical", "nodes": 5, "help": "Buttons must have discernible text" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 1, "help": "ARIA input fields must have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T08:51:43.591Z"
+            }
+          }
+        },
+        {
+          "slug": "add-question",
+          "label": "Add question picker",
+          "summary": "Add-question menu: question types grouped under Input, Choice and more, with icons.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]:has-text(\"Free text\")",
+          "pad": 8,
+          "box": { "x": 0.0481, "y": 0.4709, "w": 0.1885, "h": 0.3055 },
+          "builtWith": {
+            "name": "Formbricks AddElementToBlockButton",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/add-element-to-block-button.tsx",
+            "note": "Radix DropdownMenu through modules/ui."
+          },
+          "notes": "250px scrolling menu under the Add question to block button: uppercase 12px group headings, 14px rows with a 16px icon each, dividers between groups.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/survey/editor/components/add-element-to-block-button.tsx",
+            "line": 39,
+            "component": "AddElementToBlockButton",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/add-element-to-block-button.tsx#L39"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened by pointer: Input and Choice groups in view, the rest below a scroll"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over Single-Select: the row turns grey"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened with Enter, then Arrow Down: File Upload highlighted"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
+              ],
+              "checkedAt": "2026-12-07T08:47:57.138Z"
+            }
+          }
+        },
+        {
+          "slug": "flow-outline",
+          "label": "Survey flow outline",
+          "summary": "Flow outline: a pre-question rule row, one collapsible row per block, then endings.",
+          "type": "accordion",
+          "selector": "[data-kesai-src*=\"flow\"]:has-text(\"Before the first question\")",
+          "pad": 4,
+          "builtWith": {
+            "name": "Formbricks flow outline",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/flow-outline/index.tsx",
+            "note": "Its own collapsible rows; expanding a block shows its logic."
+          },
+          "notes": "A left rule and uppercase 11px section labels; 44px bordered white rows with a chevron, a dark 24px block icon, a muted Block n label, the block name in bold and its question count on the right.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    }
+  ]
+}
