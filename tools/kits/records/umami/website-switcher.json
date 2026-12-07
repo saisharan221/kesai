@@ -1,0 +1,38 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/umami/website-switcher.json",
+  "registryPath": "r/umami/website-switcher.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/website-switcher.json",
+  "files": [
+    "components/umami-website-switcher.tsx",
+    "tests/website-switcher.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "empty-announced",
+      "note": "\"No results found\" sits in a polite live region, so a screen reader says it as the list empties; Umami shows it in a plain div and says nothing."
+    },
+    {
+      "check": "search-reachable",
+      "note": "From a website, Shift+Tab returns to the search field and a letter types into it; in Umami, Shift+Tab leaves for the switcher and a letter jumps to a website."
+    }
+  ],
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <WebsiteSwitcher websites={[{ id, name }]} websiteId onChange />: it filters by name itself. To search on your server as Umami does, pass onSearch and the results as websites.",
+  "theme": "Umami's colours as --umami-* variables on the switcher and its list (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami.",
+  "sourceFiles": [
+    "src/components/input/WebsiteSelect.tsx",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Select, ListItem and SearchField structure and styles"
+    }
+  ],
+  "hash": "kh1:sha256:d17d84fc85ca13bf152c47515065713b872de13a7b53f20b6ce5f5e70aa8fbbd"
+}

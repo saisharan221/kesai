@@ -305,7 +305,9 @@ export async function driveState(
         ? page.locator(a.input).first()
         : part.locator('input:not([type]), input[type="text"], input[type="search"]').first();
       if (!(await field.count())) return "the part has no field to type into";
-      await field.fill(queryOf(state.note));
+      // An empty state whose note names no query: a search nothing matches.
+      const typed = queryOf(state.note);
+      await field.fill(state.state === "empty" && typed === "a" ? "zzzzqx" : typed);
       break;
     }
     default:

@@ -1467,7 +1467,8 @@ export const COLOURPICKER_CHECKS: Record<string, Check> = {
         const b = document.querySelector(part)?.querySelector(hl);
         const attr = (n: string) => b?.getAttribute(n) ?? null;
         return {
-          label: attr("aria-label"),
+          // A colour is named by aria-label; a list row (a website) by its text.
+          label: attr("aria-label") ?? (b?.textContent?.trim() || null),
           pressed: attr("aria-pressed"),
           checked: attr("aria-checked"),
           current: attr("aria-current"),
@@ -1476,14 +1477,14 @@ export const COLOURPICKER_CHECKS: Record<string, Check> = {
       },
       { part: a.part, hl: a.highlighted },
     );
-    if (!o.label) return { pass: false, note: "No colour is marked current", observed: o };
+    if (!o.label) return { pass: false, note: "No item is marked current", observed: o };
     const on = (v: string | null) => !!v && v !== "false";
     const pass =
       o.pressed === "true" || o.checked === "true" || on(o.current) || o.selected === "true";
     if (pass) return { pass, observed: o };
     return {
       pass,
-      note: `The current colour ("${o.label}") is marked only by its look; aria-pressed, -checked, -current and -selected are all unset`,
+      note: `The current item ("${o.label}") is marked only by its look; aria-pressed, -checked, -current and -selected are all unset`,
       observed: o,
     };
   },

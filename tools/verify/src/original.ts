@@ -83,6 +83,22 @@ export const ORIGINALS: Record<string, Original> = {
       focusCell: { click: "text=Aarhus", keys: ["Escape", "ArrowLeft"] },
     },
   },
+  "umami/website-switcher": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The website list is the only select with a search field (the date filter has none).
+      part: '[data-slot="select-content"]:has(input[type="search"])',
+      // The top bar's switcher; the date filter is the only other select on the page.
+      trigger: 'button[data-slot="select-trigger"][style*="max-width: 200px"]',
+      openKey: "Enter",
+      input: 'input[type="search"]',
+      item: '[data-kesai-src="src/components/input/WebsiteSelect.tsx:110"]',
+      highlighted:
+        '[data-kesai-src="src/components/input/WebsiteSelect.tsx:110"]:is([data-highlighted], [aria-selected="true"])',
+      expand: "[data-kesai-none]",
+      ready: 'button[role="combobox"]:has-text("Tidepool Docs")',
+    },
+  },
   "excalidraw/toolbar": {
     url: "http://localhost:3030/",
     adapter: {

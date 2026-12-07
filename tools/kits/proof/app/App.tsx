@@ -10,6 +10,7 @@ import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
+import UmamiWebsiteSwitcherDemo from "./demos/umami-website-switcher";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
@@ -18,6 +19,7 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
+  "umami/website-switcher": "Umami website switcher",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -27,6 +29,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
+  "umami/website-switcher": UmamiWebsiteSwitcherDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

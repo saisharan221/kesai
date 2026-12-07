@@ -1,0 +1,1178 @@
+{
+  "behaviour": {
+    "passed": 11,
+    "total": 11,
+    "checks": [
+      {
+        "id": "open-with-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "open-focus-consistent",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "search-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "search-labelled",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "type-filters",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrows-move",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "current-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "empty-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-chooses",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.93,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.77
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "empty",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "empty",
+        "variant": "dark",
+        "score": 0.94
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 282,
+            "h": 162
+          },
+          "original": {
+            "w": 282,
+            "h": 162
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 282,
+            "h": 162
+          },
+          "original": {
+            "w": 282,
+            "h": 162
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 282,
+            "h": 162
+          },
+          "original": {
+            "w": 282,
+            "h": 162
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 282,
+            "h": 162
+          },
+          "original": {
+            "w": 282,
+            "h": 162
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 282,
+            "h": 162
+          },
+          "original": {
+            "w": 282,
+            "h": 162
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 282,
+            "h": 82
+          },
+          "original": {
+            "w": 282,
+            "h": 82
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 282,
+            "h": 82
+          },
+          "original": {
+            "w": 282,
+            "h": 82
+          }
+        },
+        {
+          "state": "empty",
+          "variant": "light",
+          "kit": {
+            "w": 250,
+            "h": 122
+          },
+          "original": {
+            "w": 250,
+            "h": 122
+          }
+        },
+        {
+          "state": "empty",
+          "variant": "dark",
+          "kit": {
+            "w": 250,
+            "h": 122
+          },
+          "original": {
+            "w": 250,
+            "h": 122
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T03:17:06.757Z",
+  "kitHash": "kh1:sha256:d17d84fc85ca13bf152c47515065713b872de13a7b53f20b6ce5f5e70aa8fbbd",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/umami/website-switcher/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/website-switcher/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/umami/website-switcher/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/umami/website-switcher/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/website-switcher/kit-hover-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/umami/website-switcher/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/website-switcher/kit-filled-dark.webp"
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "key": "tools/verify/results/umami/website-switcher/kit-empty-light.webp"
+    },
+    {
+      "state": "empty",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/website-switcher/kit-empty-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 9,
+      "total": 11,
+      "checks": [
+        {
+          "id": "open-with-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "open-focus-consistent",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "search-reachable",
+          "pass": false,
+          "note": "Shift+Tab from the list went to button \"Tidepool Docs\", not the search field",
+          "kind": "keyboard"
+        },
+        {
+          "id": "search-labelled",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "type-filters",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrows-move",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "current-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "empty-announced",
+          "pass": false,
+          "note": "\"No results\" is shown but not in a live region, so a screen reader says nothing as the list empties",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-chooses",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "visual": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "empty",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "empty",
+          "variant": "dark",
+          "score": 1
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 282,
+              "h": 162
+            },
+            "original": {
+              "w": 282,
+              "h": 162
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 282,
+              "h": 162
+            },
+            "original": {
+              "w": 282,
+              "h": 162
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 282,
+              "h": 162
+            },
+            "original": {
+              "w": 282,
+              "h": 162
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 282,
+              "h": 162
+            },
+            "original": {
+              "w": 282,
+              "h": 162
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 282,
+              "h": 162
+            },
+            "original": {
+              "w": 282,
+              "h": 162
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "kit": {
+              "w": 282,
+              "h": 82
+            },
+            "original": {
+              "w": 282,
+              "h": 82
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "kit": {
+              "w": 282,
+              "h": 82
+            },
+            "original": {
+              "w": 282,
+              "h": 82
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "kit": {
+              "w": 250,
+              "h": 122
+            },
+            "original": {
+              "w": 250,
+              "h": 122
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "dark",
+            "kit": {
+              "w": 250,
+              "h": 122
+            },
+            "original": {
+              "w": 250,
+              "h": 122
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T03:18:09.157Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=umami/website-switcher",
+      "checkedAt": "2026-12-07T03:17:06.757Z",
+      "kitHash": "kh1:sha256:d17d84fc85ca13bf152c47515065713b872de13a7b53f20b6ce5f5e70aa8fbbd",
+      "behaviour": {
+        "passed": 11,
+        "total": 11,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-focus-consistent",
+            "pass": true,
+            "observed": [
+              "key: search",
+              "click: search",
+              "key: search",
+              "click: search",
+              "key: search",
+              "click: search"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "search-reachable",
+            "pass": true,
+            "observed": "Shift+Tab from the list",
+            "kind": "keyboard"
+          },
+          {
+            "id": "search-labelled",
+            "pass": true,
+            "observed": {
+              "ariaLabel": "Search",
+              "labelledby": null,
+              "label": null,
+              "placeholder": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "type-filters",
+            "pass": true,
+            "observed": {
+              "query": "bri",
+              "before": 3,
+              "after": [
+                "Brightmoor Shop"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrows-move",
+            "pass": true,
+            "observed": {
+              "first": "Brightmoor Shop",
+              "up": "Brightmoor Shop",
+              "down": "Fernway Journal"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-exposed",
+            "pass": true,
+            "observed": {
+              "label": "Tidepool Docs",
+              "pressed": null,
+              "checked": null,
+              "current": null,
+              "selected": "true"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "empty-announced",
+            "pass": true,
+            "observed": {
+              "text": "No results found",
+              "live": [
+                "No results found"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Tidepool Docs",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-chooses",
+            "pass": true,
+            "observed": {
+              "before": "Tidepool Docs",
+              "target": "Brightmoor Shop",
+              "after": "Brightmoor Shop",
+              "runs": []
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 93,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.959,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 77,
+            "structure": 0.854,
+            "colour": 0.99,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.991,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.96,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 82
+              },
+              "original": {
+                "w": 282,
+                "h": 82
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 82
+              },
+              "original": {
+                "w": 282,
+                "h": 82
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 250,
+                "h": 122
+              },
+              "original": {
+                "w": 250,
+                "h": 122
+              }
+            },
+            "render": "kit-empty-light.webp"
+          },
+          {
+            "state": "empty",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.967,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 250,
+                "h": 122
+              },
+              "original": {
+                "w": 250,
+                "h": 122
+              }
+            },
+            "render": "kit-empty-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "searchbox, Search"
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": [
+              "option, Tidepool Docs, selected, position 3, set size 3"
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": [
+              "option, Fernway Journal, not selected, position 2, set size 3"
+            ]
+          },
+          {
+            "key": "f",
+            "spoken": [
+              "searchbox, Search, f"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T03:17:12.820Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+      "checkedAt": "2026-12-07T03:18:09.157Z",
+      "behaviour": {
+        "passed": 9,
+        "total": 11,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-focus-consistent",
+            "pass": true,
+            "observed": [
+              "key: search",
+              "click: search",
+              "key: search",
+              "click: search",
+              "key: search",
+              "click: search"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "search-reachable",
+            "pass": false,
+            "note": "Shift+Tab from the list went to button \"Tidepool Docs\", not the search field",
+            "observed": {
+              "tag": "button",
+              "name": "Tidepool Docs",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "search-labelled",
+            "pass": true,
+            "observed": {
+              "ariaLabel": "Search",
+              "labelledby": null,
+              "label": null,
+              "placeholder": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "type-filters",
+            "pass": true,
+            "observed": {
+              "query": "bri",
+              "before": 3,
+              "after": [
+                "Brightmoor Shop"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrows-move",
+            "pass": true,
+            "observed": {
+              "first": "Tidepool Docs",
+              "up": "Fernway Journal",
+              "down": "Tidepool Docs"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-exposed",
+            "pass": true,
+            "observed": {
+              "label": "Tidepool Docs",
+              "pressed": null,
+              "checked": null,
+              "current": null,
+              "selected": "true"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "empty-announced",
+            "pass": false,
+            "note": "\"No results\" is shown but not in a live region, so a screen reader says nothing as the list empties",
+            "observed": {
+              "text": "No results found",
+              "live": []
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Tidepool Docs",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-chooses",
+            "pass": true,
+            "observed": {
+              "before": "Tidepool Docs",
+              "target": "Fernway Journal",
+              "after": "Fernway Journal",
+              "runs": []
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 100,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 162
+              },
+              "original": {
+                "w": 282,
+                "h": 162
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 82
+              },
+              "original": {
+                "w": 282,
+                "h": 82
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 282,
+                "h": 82
+              },
+              "original": {
+                "w": 282,
+                "h": 82
+              }
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 250,
+                "h": 122
+              },
+              "original": {
+                "w": 250,
+                "h": 122
+              }
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 250,
+                "h": 122
+              },
+              "original": {
+                "w": 250,
+                "h": 122
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    }
+  ]
+}

@@ -10,6 +10,8 @@ type Find = () => Element | null | undefined;
 type Step =
   | { focus: Find }
   | { hover: Find }
+  /** Pointer events on the target, for a highlight that JS keeps (Base UI's list rows). */
+  | { point: Find }
   | { click: Find }
   /** Press `code` until `until` finds something (at most 20 times). */
   | { key: Find; code: string; until: Find }
@@ -69,6 +71,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
   },
+  "umami/website-switcher": {
+    hover: [{ point: q("[data-kesai-part] [data-kesai-item]") }],
+    filled: [{ type: INPUT, text: "fern" }],
+    empty: [{ type: INPUT, text: "zzz" }],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
@@ -123,11 +130,13 @@ async function run(step: Step) {
       ? step.focus
       : "hover" in step
         ? step.hover
-        : "click" in step
-          ? step.click
-          : "key" in step
-            ? step.key
-            : step.type;
+        : "point" in step
+          ? step.point
+          : "click" in step
+            ? step.click
+            : "key" in step
+              ? step.key
+              : step.type;
   let el = find();
   for (let i = 0; !el && i < 40; i++) {
     await wait(50);
@@ -139,6 +148,13 @@ async function run(step: Step) {
     emulateHover();
     // A hovered element's ancestors match :hover too.
     for (let n: Element | null = el; n; n = n.parentElement) n.setAttribute("data-kesai-hover", "");
+  } else if ("point" in step) {
+    const r = el.getBoundingClientRect();
+    const at = { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
+    for (const type of ["pointerover", "pointerenter", "pointermove"])
+      el.dispatchEvent(new PointerEvent(type, { ...at, pointerType: "mouse" }));
+    for (const type of ["mouseover", "mouseenter", "mousemove"])
+      el.dispatchEvent(new MouseEvent(type, at));
   } else if ("click" in step) el.click();
   else if ("key" in step) {
     el.focus();

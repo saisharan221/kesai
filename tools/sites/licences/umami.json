@@ -2,7 +2,7 @@
   "site": "umami",
   "repo": "https://github.com/umami-software/umami",
   "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
-  "generatedAt": "2026-12-06T22:45:11.016Z",
+  "generatedAt": "2026-12-07T03:06:10.571Z",
   "files": {
     "public/intl/messages/en-US.json": {
       "licence": "MIT",
