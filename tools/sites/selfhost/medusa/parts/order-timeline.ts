@@ -19,8 +19,7 @@ const TIMELINE = `[data-kesai-src="${SRC}:95"]`;
 const MORE = `${TIMELINE} button:has-text("more activit")`;
 
 /** Rows: each event's grid (dot column, then the text). */
-const rowCount = (page: Page) =>
-  page.locator(`${TIMELINE} .grid:visible`).count();
+const rowCount = (page: Page) => page.locator(`${TIMELINE} .grid:visible`).count();
 
 /** Keyboard focus on "Show N more activities": focus the control before it, then Tab. */
 async function focusMore(page: Page) {
@@ -96,7 +95,11 @@ const spec: PartSpec = {
         await page.keyboard.press("Enter");
         await pause(page, 500);
         const after = await rowCount(page);
-        return { pass: after > before, note: `rows ${before} → ${after}`, observed: { before, after } };
+        return {
+          pass: after > before,
+          note: `rows ${before} → ${after}`,
+          observed: { before, after },
+        };
       },
     },
     {
@@ -150,7 +153,11 @@ const spec: PartSpec = {
             found: true,
             text: t.textContent?.trim(),
             focusable: t.tabIndex >= 0,
-            exposed: !!(t.getAttribute("aria-label") || t.getAttribute("title") || time?.getAttribute("datetime")),
+            exposed: !!(
+              t.getAttribute("aria-label") ||
+              t.getAttribute("title") ||
+              time?.getAttribute("datetime")
+            ),
           };
         }, TIMELINE);
         return {
@@ -166,7 +173,11 @@ const spec: PartSpec = {
       run: async (page) => {
         await focusMore(page);
         const shown = await ring(page);
-        return { pass: shown, note: "Show more gains no outline or box-shadow on focus", observed: { ring: shown } };
+        return {
+          pass: shown,
+          note: "Show more gains no outline or box-shadow on focus",
+          observed: { ring: shown },
+        };
       },
     },
   ],
@@ -195,7 +206,11 @@ const spec: PartSpec = {
         run: focusMore,
         settleMs: 300,
       },
-      { key: "Enter", note: "Enter: the three folded events open; the control is gone", settleMs: 600 },
+      {
+        key: "Enter",
+        note: "Enter: the three folded events open; the control is gone",
+        settleMs: 600,
+      },
       { key: "Tab", note: "Tab starts again from the top of the page", settleMs: 300 },
     ],
   },

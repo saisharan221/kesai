@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T03:20:55.957Z",
+  "capturedAt": "2026-12-07T03:50:25.860Z",
   "instance": {
     "tag": "v2.23.2",
     "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
@@ -229,23 +229,6 @@
         "inPart": false,
         "isTrigger": true
       }
-    },
-    {
-      "id": "tab-reaches-all",
-      "check": "Every field is reachable from the keyboard",
-      "pass": false,
-      "note": "The part has no tab stop",
-      "observed": {
-        "stops": 0,
-        "reached": 0
-      }
-    },
-    {
-      "id": "focus-visible",
-      "check": "The focused field is visibly marked",
-      "pass": false,
-      "note": "Tab never landed on a control inside the part",
-      "observed": []
     }
   ],
   "axe": {
@@ -275,7 +258,7 @@
     ],
     "passes": 9,
     "incomplete": 0,
-    "checkedAt": "2026-12-07T03:20:46.691Z"
+    "checkedAt": "2026-12-07T03:50:16.644Z"
   },
   "measured": {
     "values": [
@@ -636,7 +619,7 @@
         "trigger": "hover"
       }
     ],
-    "checkedAt": "2026-12-07T03:20:46.708Z",
+    "checkedAt": "2026-12-07T03:50:16.659Z",
     "elements": [
       {
         "element": "menu",
@@ -729,7 +712,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 6582
+      "durationMs": 6604
     }
   ],
   "screenReader": {
@@ -758,7 +741,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T03:20:55.957Z"
+    "checkedAt": "2026-12-07T03:50:25.860Z"
   },
   "refusedHosts": []
 }

@@ -135,7 +135,9 @@ const spec: PartSpec = {
       run: async (page) => {
         await choose(page);
         const listed = await names(page);
-        const all = ["ashby-oat.png", "ashby-moss.png"].every((n) => listed.some((l) => l.includes(n)));
+        const all = ["ashby-oat.png", "ashby-moss.png"].every((n) =>
+          listed.some((l) => l.includes(n)),
+        );
         return { pass: all, note: `listed: ${listed.join(", ")}`, observed: { listed } };
       },
     },
@@ -144,11 +146,14 @@ const spec: PartSpec = {
       check: "Each image's drag handle has an accessible name",
       run: async (page) => {
         await choose(page);
-        const o = await page.locator(`${ITEMS} button`).first().evaluate((el) => ({
-          label: el.getAttribute("aria-label"),
-          roledescription: el.getAttribute("aria-roledescription"),
-          text: el.textContent?.trim() ?? "",
-        }));
+        const o = await page
+          .locator(`${ITEMS} button`)
+          .first()
+          .evaluate((el) => ({
+            label: el.getAttribute("aria-label"),
+            roledescription: el.getAttribute("aria-roledescription"),
+            text: el.textContent?.trim() ?? "",
+          }));
         return {
           pass: !!(o.label || o.text),
           note: `the handle (${o.roledescription ?? "button"}) has no name: a screen reader says only "${o.roledescription ?? "button"}"`,

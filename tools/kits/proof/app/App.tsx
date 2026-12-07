@@ -8,6 +8,7 @@ import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import MedusaCommandBarDemo from "./demos/medusa-command-bar";
+import MedusaFilterMenuDemo from "./demos/medusa-filter-menu";
 import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
 import MedusaSearchDemo from "./demos/medusa-search";
 import MedusaSidebarDemo from "./demos/medusa-sidebar";
@@ -23,6 +24,7 @@ const TITLES: Record<string, string> = {
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
   "medusa/command-bar": "Medusa command bar",
+  "medusa/filter-menu": "Medusa filter menu",
   "medusa/prompt-dialog": "Medusa delete prompt",
   "medusa/search": "Medusa search",
   "medusa/sidebar": "Medusa sidebar",
@@ -36,6 +38,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
   "medusa/command-bar": MedusaCommandBarDemo,
+  "medusa/filter-menu": MedusaFilterMenuDemo,
   "medusa/prompt-dialog": MedusaPromptDialogDemo,
   "medusa/search": MedusaSearchDemo,
   "medusa/sidebar": MedusaSidebarDemo,

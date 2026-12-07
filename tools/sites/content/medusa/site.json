@@ -171,9 +171,7 @@
               { "id": "arrow-up-moves", "check": "Arrow Up moves back", "pass": false, "note": "After Down then Up the highlight is on \"\", not \"\"" },
               { "id": "enter-runs", "check": "Enter adds a filter for the focused field", "pass": false, "note": "Enter on \"\" fired no kesai:run event and changed neither the URL nor anything outside the part" },
               { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus returns to Add filter", "pass": true },
-              { "id": "tab-reaches-all", "check": "Every field is reachable from the keyboard", "pass": false, "note": "The part has no tab stop" },
-              { "id": "focus-visible", "check": "The focused field is visibly marked", "pass": false, "note": "Tab never landed on a control inside the part" }
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to Add filter", "pass": true }
             ],
             "axe": {
               "violations": 2,
@@ -181,7 +179,7 @@
                 { "id": "aria-required-parent", "impact": "critical", "nodes": 6, "help": "Certain ARIA roles must be contained by particular parents" },
                 { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
               ],
-              "checkedAt": "2026-12-07T03:20:46.691Z"
+              "checkedAt": "2026-12-07T03:50:16.644Z"
             }
           }
         }

@@ -73,6 +73,9 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
     focus: [{ focus: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
   },
+  "medusa/filter-menu": {
+    hover: [{ hover: withText('[data-kesai-part="filter-menu"] [data-kesai-item]', "Status") }],
+  },
   "medusa/prompt-dialog": {
     hover: [{ hover: withText("[data-kesai-part] button", "Cancel") }],
     focus: [{ focus: withText("[data-kesai-part] button", "Delete") }],

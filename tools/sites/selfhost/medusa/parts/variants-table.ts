@@ -19,7 +19,10 @@ const ROWS = `${SECTION} tbody tr`;
 const UI = "packages/design-system/ui/src";
 
 const firstTitle = (page: Page) =>
-  page.locator(`${ROWS} >> nth=0 >> td >> nth=1`).innerText().then((t) => t.trim());
+  page
+    .locator(`${ROWS} >> nth=0 >> td >> nth=1`)
+    .innerText()
+    .then((t) => t.trim());
 
 const spec: PartSpec = {
   site: "medusa",
@@ -98,11 +101,13 @@ const spec: PartSpec = {
       id: "controls-named",
       check: "Every button has an accessible name",
       run: async (page) => {
-        const unnamed = await page.locator(`${SECTION} button`).evaluateAll((els) =>
-          els
-            .filter((el) => !(el.getAttribute("aria-label") || el.textContent?.trim()))
-            .map((el) => (el.closest("thead, tbody") ? "row menu" : "header menu")),
-        );
+        const unnamed = await page
+          .locator(`${SECTION} button`)
+          .evaluateAll((els) =>
+            els
+              .filter((el) => !(el.getAttribute("aria-label") || el.textContent?.trim()))
+              .map((el) => (el.closest("thead, tbody") ? "row menu" : "header menu")),
+          );
         return {
           pass: unnamed.length === 0,
           note: `${unnamed.length} icon buttons have no name (the filter, sort and ⋯ menus): a screen reader says only "button, menu"`,
@@ -124,7 +129,11 @@ const spec: PartSpec = {
           await pause(page, 900);
           after = await firstTitle(page);
         }
-        return { pass: after !== before, note: `first row stayed "${before}"`, observed: { before, after } };
+        return {
+          pass: after !== before,
+          note: `first row stayed "${before}"`,
+          observed: { before, after },
+        };
       },
     },
     {
@@ -134,9 +143,9 @@ const spec: PartSpec = {
         await page.locator(`${SECTION} th button`).first().focus();
         await page.keyboard.press("Enter");
         await pause(page, 900);
-        const sorts = await page.locator(`${SECTION} th`).evaluateAll((els) =>
-          els.map((el) => el.getAttribute("aria-sort")).filter(Boolean),
-        );
+        const sorts = await page
+          .locator(`${SECTION} th`)
+          .evaluateAll((els) => els.map((el) => el.getAttribute("aria-sort")).filter(Boolean));
         return {
           pass: sorts.length > 0,
           note: "no header carries aria-sort: the sort shows only as an arrow icon",
@@ -148,10 +157,13 @@ const spec: PartSpec = {
       id: "rows-reachable",
       check: "Each row's variant can be opened from the keyboard",
       run: async (page) => {
-        const o = await page.locator(ROWS).first().evaluate((tr) => ({
-          rowFocusable: (tr as HTMLElement).tabIndex >= 0,
-          links: tr.querySelectorAll("a[href]").length,
-        }));
+        const o = await page
+          .locator(ROWS)
+          .first()
+          .evaluate((tr) => ({
+            rowFocusable: (tr as HTMLElement).tabIndex >= 0,
+            links: tr.querySelectorAll("a[href]").length,
+          }));
         return {
           pass: o.rowFocusable || o.links > 0,
           note: "a row opens its variant on click only: no link and no tab stop (its ⋯ menu is the keyboard's way in)",
@@ -168,7 +180,11 @@ const spec: PartSpec = {
         await page.keyboard.press("Enter");
         await pause(page, 900);
         const after = await firstTitle(page);
-        return { pass: after !== before, note: "the page didn't change", observed: { before, after } };
+        return {
+          pass: after !== before,
+          note: "the page didn't change",
+          observed: { before, after },
+        };
       },
     },
     {

@@ -81,7 +81,9 @@ const spec: PartSpec = {
       check: "Enter or Space opens the shipping breakdown",
       run: async (page) => {
         const before = await methodRows(page);
-        await toggle(page).focus().catch(() => {});
+        await toggle(page)
+          .focus()
+          .catch(() => {});
         await page.keyboard.press("Enter");
         await page.keyboard.press("Space");
         await pause(page, 300);
@@ -134,7 +136,10 @@ const spec: PartSpec = {
     { element: "card", selector: CARD },
     { element: "heading", selector: `${CARD} h2 >> nth=0` },
     { element: "line-item", selector: `${CARD} [data-kesai-component="Item"] >> nth=0` },
-    { element: "thumbnail", selector: `${CARD} img, ${CARD} [data-kesai-component="Thumbnail"] >> nth=0` },
+    {
+      element: "thumbnail",
+      selector: `${CARD} img, ${CARD} [data-kesai-component="Thumbnail"] >> nth=0`,
+    },
     { element: "shipping-toggle", selector: SHIPPING, trigger: "open" },
     { element: "cost-row", selector: `${CARD} [data-kesai-component="Cost"] >> nth=0` },
   ],
