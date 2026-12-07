@@ -1,0 +1,482 @@
+{
+  "capturedAt": "2026-12-07T04:48:59.703Z",
+  "instance": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "source": {
+    "chosen": {
+      "path": "src/components/metrics/WorldMap.tsx",
+      "line": 22,
+      "component": "WorldMap",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/WorldMap.tsx#L22",
+      "text": "export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {"
+    },
+    "tagged": {
+      "path": "src/components/metrics/WorldMap.tsx",
+      "line": 69,
+      "component": "WorldMap",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/WorldMap.tsx#L69",
+      "element": "Column",
+      "text": "<Column",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "overview.world-map.default.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.6094,
+        "w": 0.5343,
+        "h": 0.3812
+      },
+      "rect": {
+        "x": 280,
+        "y": 1044,
+        "width": 753.328125,
+        "height": 632
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.897,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "overview.world-map.default.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.6094,
+        "w": 0.5343,
+        "h": 0.3812
+      },
+      "rect": {
+        "x": 280,
+        "y": 1044,
+        "width": 753.328125,
+        "height": 632
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.895,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "overview.world-map.default.phone.webp",
+      "box": {
+        "x": 0.0103,
+        "y": 0.3626,
+        "w": 0.9795,
+        "h": 0.3448
+      },
+      "rect": {
+        "x": 12,
+        "y": 314,
+        "width": 366,
+        "height": 275
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.884,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "overview.world-map.hover.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.6094,
+        "w": 0.5343,
+        "h": 0.3812
+      },
+      "rect": {
+        "x": 280,
+        "y": 1044,
+        "width": 753.328125,
+        "height": 632
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.887,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "overview.world-map.hover.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.6094,
+        "w": 0.5343,
+        "h": 0.3812
+      },
+      "rect": {
+        "x": 280,
+        "y": 1044,
+        "width": 753.328125,
+        "height": 632
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.885,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "focus": "not captured: a focused country shows no ring (outline: none), so it looks like default",
+    "selected": "not applicable: countries are not selectable",
+    "open": "not applicable: the map is always shown",
+    "filled": "not applicable: there is no input",
+    "empty": "not captured: the seed has visitors from ten countries; with none every country is the base fill",
+    "loading": "not applicable: the map draws at once and fills in when the country metrics arrive",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not applicable: nothing in the map is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "map-tab-stops",
+      "check": "Tab passes the map in at most one stop, not one per country",
+      "pass": false,
+      "note": "every country path has tabindex 0: 177 unnamed stops before the Traffic panel",
+      "observed": {
+        "stops": 177
+      }
+    },
+    {
+      "id": "map-named",
+      "check": "The map is exposed as one named image",
+      "pass": false,
+      "note": "the svg has no role and no name: a screen reader walks 177 unnamed paths",
+      "observed": {
+        "role": null,
+        "label": null,
+        "title": null
+      }
+    },
+    {
+      "id": "country-data-reachable",
+      "check": "Each shaded country's visitors can be read without a pointer",
+      "pass": false,
+      "note": "the numbers exist only in a tooltip that follows the mouse: the card has no text at all",
+      "observed": {
+        "text": ""
+      }
+    },
+    {
+      "id": "country-hover-tooltip",
+      "check": "Pointer over a country shows its name and visitors",
+      "pass": true,
+      "observed": {
+        "tip": "Germany: 5 visitors"
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 2,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:47:49.895Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "card",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 59
+        }
+      },
+      {
+        "element": "card",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 56
+        }
+      },
+      {
+        "element": "card",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "card",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "card",
+        "property": "border",
+        "value": "1px solid #d4d4d4",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "card",
+        "property": "height",
+        "value": "632px"
+      },
+      {
+        "element": "card",
+        "property": "width",
+        "value": "753.3px"
+      },
+      {
+        "element": "map",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "map",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "map",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "map",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "map",
+        "property": "height",
+        "value": "563.5px"
+      },
+      {
+        "element": "map",
+        "property": "width",
+        "value": "751.3px"
+      },
+      {
+        "element": "country",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "country",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "country",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "country",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "country",
+        "property": "height",
+        "value": "22.2px"
+      },
+      {
+        "element": "country",
+        "property": "width",
+        "value": "29.3px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "card",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "map",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "country",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T04:48:19.937Z",
+    "elements": [
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0187,
+          "y": 0.0222,
+          "w": 0.9625,
+          "h": 0.9556
+        },
+        "variant": "light"
+      },
+      {
+        "element": "map",
+        "rect": {
+          "x": 0.02,
+          "y": 0.074,
+          "w": 0.9595,
+          "h": 0.8513
+        },
+        "variant": "light"
+      },
+      {
+        "element": "country",
+        "rect": {
+          "x": 0.6551,
+          "y": 0.5059,
+          "w": 0.0375,
+          "h": 0.0336
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0187,
+          "y": 0.0222,
+          "w": 0.9625,
+          "h": 0.9556
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "map",
+        "rect": {
+          "x": 0.02,
+          "y": 0.074,
+          "w": 0.9595,
+          "h": 0.8513
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "country",
+        "rect": {
+          "x": 0.6551,
+          "y": 0.5059,
+          "w": 0.0375,
+          "h": 0.0336
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-into-the-map",
+      "file": "recordings/overview.world-map.tab-into-the-map.light.webm",
+      "frames": [
+        "recordings/overview.world-map.tab-into-the-map.01.light.webp",
+        "recordings/overview.world-map.tab-into-the-map.02.light.webp",
+        "recordings/overview.world-map.tab-into-the-map.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the first country (Afghanistan): no ring, no name"
+        },
+        {
+          "key": "Tab",
+          "note": "Angola: another unnamed stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Albania: 175 more before Traffic"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6320
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-into-the-map",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T04:48:59.703Z"
+  },
+  "refusedHosts": []
+}

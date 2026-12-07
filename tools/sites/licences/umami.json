@@ -2,9 +2,25 @@
   "site": "umami",
   "repo": "https://github.com/umami-software/umami",
   "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
-  "generatedAt": "2026-12-07T03:59:57.971Z",
+  "generatedAt": "2026-12-07T04:54:01.309Z",
   "files": {
+    "public/datamaps.world.json": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "public/intl/country/en-US.json": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "public/intl/messages/en-US.json": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/app/(main)/websites/[websiteId]/WebsiteControls.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/app/(main)/websites/[websiteId]/WebsiteMetricsBar.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
@@ -32,11 +48,19 @@
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
+    "src/components/input/FilterBar.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "src/components/input/WebsiteSelect.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
     "src/components/messages.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/ChangeLabel.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
@@ -48,11 +72,47 @@
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
+    "src/components/metrics/MetricCard.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/MetricsBar.module.css": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/MetricsBar.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "src/components/metrics/MetricsTable.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
+    "src/components/metrics/WorldMap.module.css": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/metrics/WorldMap.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/colors.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/constants.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "src/lib/date.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/filters.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/format.ts": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     }

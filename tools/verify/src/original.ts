@@ -109,6 +109,37 @@ export const ORIGINALS: Record<string, Original> = {
       ready: '[data-kesai-src="src/components/metrics/ListTable.tsx:130"]',
     },
   },
+  "umami/metrics-bar": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The metrics bar stands on the overview: nothing opens it. Its slot is the bar, or the
+      // LoadingPanel column in its place while the stats load.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/app/(main)/websites/[websiteId]/WebsitePage.tsx:20"] > :nth-child(2)',
+      item: '[data-kesai-src="src/components/metrics/MetricCard.tsx:75"]',
+      ready: '[data-kesai-src="src/components/metrics/MetricCard.tsx:75"]',
+    },
+  },
+  "umami/filter-bar": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002?path=eq.%2Fguides%2Fsync&country=eq.FR",
+    adapter: {
+      // The filter bar stands on the overview once filters are in the URL: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/input/FilterBar.tsx:92"]',
+      item: '[data-kesai-src="src/components/input/FilterBar.tsx:225"]',
+      ready: '[data-kesai-src="src/components/input/FilterBar.tsx:225"]',
+    },
+  },
+  "umami/world-map": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The map card stands on the overview: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(> [data-kesai-component="WorldMap"])',
+      item: "path.rsm-geography",
+      ready: "path.rsm-geography",
+    },
+  },
   "excalidraw/toolbar": {
     url: "http://localhost:3030/",
     adapter: {

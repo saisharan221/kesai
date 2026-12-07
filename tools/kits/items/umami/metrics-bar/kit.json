@@ -1,0 +1,59 @@
+{
+  "site": "umami",
+  "screen": "overview",
+  "part": "metrics-bar",
+  "title": "Umami metrics bar",
+  "description": "Umami's overview metrics bar: five joined cells, each a bold label, a 36px value and a tinted change pill with an arrow, and three dots while the stats load. Standalone: plain elements with zen's classes, no react-zen, English inlined.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "metrics-grouped",
+      "note": "The bar is a description list: each card's label is a <dt> and its value a <dd>. In Umami the cards are plain divs, so a number is read with no name."
+    },
+    {
+      "check": "change-direction-named",
+      "note": "Each change says up, down or no change to a screen reader. In Umami the direction is only the arrow's rotation and the pill's colour."
+    },
+    {
+      "check": "change-detail-reachable",
+      "note": "The raw difference is in the text a screen reader reads. In Umami it is only a hover title on a div that never takes focus."
+    }
+  ],
+  "sourceFiles": [
+    "src/app/(main)/websites/[websiteId]/WebsiteMetricsBar.tsx",
+    "src/components/metrics/MetricsBar.tsx",
+    "src/components/metrics/MetricsBar.module.css",
+    "src/components/metrics/MetricCard.tsx",
+    "src/components/metrics/ChangeLabel.tsx",
+    "src/components/common/LoadingPanel.tsx",
+    "src/lib/format.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Grid, Column, Row, Text, Icon and Loading structure and styles"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "umami-metrics-bar.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "metrics-bar.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/metrics-bar.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <MetricsBar metrics={websiteMetrics(stats)} /> with Umami's stats response, or pass your own { label, value, change, format }. isLoading shows the dots while they load.",
+  "theme": "Umami's colours as --umami-* variables on the bar (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami."
+}

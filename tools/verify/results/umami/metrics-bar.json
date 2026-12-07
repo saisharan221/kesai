@@ -1,0 +1,865 @@
+{
+  "behaviour": {
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      {
+        "id": "metrics-grouped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "change-direction-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "change-detail-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "no-dead-tab-stops",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "reduced-motion-static",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.96,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "loading",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "loading",
+        "variant": "dark",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 138
+          },
+          "original": {
+            "w": 1136,
+            "h": 138
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 138
+          },
+          "original": {
+            "w": 1136,
+            "h": 138
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 366,
+            "h": 412
+          },
+          "original": {
+            "w": 366,
+            "h": 412
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 138
+          },
+          "original": {
+            "w": 1136,
+            "h": 138
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 138
+          },
+          "original": {
+            "w": 1136,
+            "h": 138
+          }
+        },
+        {
+          "state": "loading",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 138
+          },
+          "original": {
+            "w": 1136,
+            "h": 138
+          }
+        },
+        {
+          "state": "loading",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 138
+          },
+          "original": {
+            "w": 1136,
+            "h": 138
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:36:51.672Z",
+  "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/umami/metrics-bar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/metrics-bar/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/umami/metrics-bar/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/umami/metrics-bar/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/metrics-bar/kit-hover-dark.webp"
+    },
+    {
+      "state": "loading",
+      "variant": "light",
+      "key": "tools/verify/results/umami/metrics-bar/kit-loading-light.webp"
+    },
+    {
+      "state": "loading",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/metrics-bar/kit-loading-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 6,
+      "checks": [
+        {
+          "id": "metrics-grouped",
+          "pass": false,
+          "note": "0 of 5 cards tie their value to their label: the rest are loose text",
+          "kind": "keyboard"
+        },
+        {
+          "id": "change-direction-named",
+          "pass": false,
+          "note": "The direction is only an arrow and a colour; a screen reader hears \"Visitors 58 13%\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "change-detail-reachable",
+          "pass": false,
+          "note": "The difference (-9) is only a pointer tooltip: \"Visitors 58 13%\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "no-dead-tab-stops",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "reduced-motion-static",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "Still violated, as on the original. axe color-contrast (serious, 5 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.dark, default.phone, hover.light, …",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "loading",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "loading",
+          "variant": "dark",
+          "score": 1
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 138
+            },
+            "original": {
+              "w": 1136,
+              "h": 138
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 138
+            },
+            "original": {
+              "w": 1136,
+              "h": 138
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 366,
+              "h": 412
+            },
+            "original": {
+              "w": 366,
+              "h": 412
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 138
+            },
+            "original": {
+              "w": 1136,
+              "h": 138
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 138
+            },
+            "original": {
+              "w": 1136,
+              "h": 138
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 138
+            },
+            "original": {
+              "w": 1136,
+              "h": 138
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 138
+            },
+            "original": {
+              "w": 1136,
+              "h": 138
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T04:36:30.910Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3452/demo/?part=umami/metrics-bar",
+      "checkedAt": "2026-12-07T04:36:51.672Z",
+      "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
+      "behaviour": {
+        "passed": 6,
+        "total": 6,
+        "checks": [
+          {
+            "id": "metrics-grouped",
+            "pass": true,
+            "observed": {
+              "cards": 5,
+              "paired": 5
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "change-direction-named",
+            "pass": true,
+            "observed": {
+              "texts": [
+                "Visitors 58 down 13% (-9) from the previous period",
+                "Visits 58 down 13% (-9) from the previous period",
+                "Views 95 down 22% (-28) from the previous period",
+                "Bounce rate 50% up 24% (10%) from the previous period",
+                "Visit duration 48s down 28% (-19s) from the previous period"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "change-detail-reachable",
+            "pass": true,
+            "observed": {
+              "title": "-9",
+              "text": "Visitors 58 down 13% (-9) from the previous period"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "no-dead-tab-stops",
+            "pass": true,
+            "observed": {
+              "stops": 0,
+              "landed": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "reduced-motion-static",
+            "pass": true,
+            "observed": {
+              "first": "Visitors5813%down 13% (-9) from the previous period",
+              "later": "Visitors5813%down 13% (-9) from the previous period"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "loading.light",
+                "loading.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 96,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.987,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 98,
+            "structure": 0.994,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 412
+              },
+              "original": {
+                "w": 366,
+                "h": 412
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.987,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "loading",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.944,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            },
+            "render": "kit-loading-light.webp"
+          },
+          {
+            "state": "loading",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.955,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            },
+            "render": "kit-loading-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-past-the-bar",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T04:36:55.585Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+      "checkedAt": "2026-12-07T04:36:30.910Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 6,
+        "checks": [
+          {
+            "id": "metrics-grouped",
+            "pass": false,
+            "note": "0 of 5 cards tie their value to their label: the rest are loose text",
+            "observed": {
+              "cards": 5,
+              "paired": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "change-direction-named",
+            "pass": false,
+            "note": "The direction is only an arrow and a colour; a screen reader hears \"Visitors 58 13%\"",
+            "observed": {
+              "texts": [
+                "Visitors 58 13%",
+                "Visits 58 13%",
+                "Views 95 22%",
+                "Bounce rate 50% 24%",
+                "Visit duration 48s 28%"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "change-detail-reachable",
+            "pass": false,
+            "note": "The difference (-9) is only a pointer tooltip: \"Visitors 58 13%\"",
+            "observed": {
+              "title": "-9",
+              "text": "Visitors 58 13%"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "no-dead-tab-stops",
+            "pass": true,
+            "observed": {
+              "stops": 0,
+              "landed": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "reduced-motion-static",
+            "pass": true,
+            "observed": {
+              "first": "Visitors5813%",
+              "later": "Visitors5813%"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "Still violated, as on the original. axe color-contrast (serious, 5 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 100,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 100,
+            "structure": 1,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 412
+              },
+              "original": {
+                "w": 366,
+                "h": 412
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 100,
+            "structure": 1,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "light",
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "dark",
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 138
+              },
+              "original": {
+                "w": 1136,
+                "h": 138
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-past-the-bar",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notes, not expanded, has popup dialog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Path, selected, 1 control, not disabled, position 1, set size 4"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:23:09.318Z"
+      }
+    }
+  ]
+}

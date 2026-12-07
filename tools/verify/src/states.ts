@@ -28,10 +28,13 @@
  */
 import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
+import { filterBarState } from "./filterbar.ts";
+import { metricsBarState } from "./metricsbar.ts";
 import { type Adapter, ensureClosed, openPart } from "./suite.ts";
 import { tbFocusCell } from "./table.ts";
 import { tabsState } from "./tabs.ts";
 import { standing } from "./toolbar.ts";
+import { worldMapState } from "./worldmap.ts";
 
 export const FREEZE_CSS =
   "*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}";
@@ -190,6 +193,12 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
   const phone = state.variant === "phone";
   const tabs = await tabsState(page, a, state);
   if (tabs !== undefined) return tabs;
+  const bar = await metricsBarState(page, a, state);
+  if (bar !== undefined) return bar;
+  const filters = await filterBarState(page, a, state);
+  if (filters !== undefined) return filters;
+  const map = await worldMapState(page, a, state);
+  if (map !== undefined) return map;
   const table = await tableState(page, a, state);
   if (table !== undefined) return table;
   switch (state.state) {

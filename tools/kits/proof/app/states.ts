@@ -107,6 +107,38 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     filled: [{ type: INPUT, text: "fern" }],
     empty: [{ type: INPUT, text: "zzz" }],
   },
+  "umami/filter-bar": {
+    hover: [
+      {
+        hover: () =>
+          withText('[data-kesai-part="filter-bar"] [data-kesai-item]', "Path")()?.querySelector(
+            "[data-kesai-remove]",
+          ),
+      },
+    ],
+    focus: [{ focus: q('[data-kesai-part="filter-bar"] [data-kesai-save]') }],
+  },
+  "umami/world-map": {
+    // Germany: the 41st country path. Pointer events place the tooltip, as a real pointer does.
+    hover: [
+      {
+        point: () =>
+          document.querySelectorAll('[data-kesai-part="world-map"] [data-kesai-item]')[40],
+      },
+    ],
+  },
+  "umami/metrics-bar": {
+    hover: [
+      {
+        hover: () =>
+          withText('[data-kesai-part="metrics-bar"] [data-kesai-item]', "Views")()?.querySelector(
+            "[data-kesai-change]",
+          ),
+      },
+    ],
+    // The demo holds its stats back for ?state=loading from the start.
+    loading: [],
+  },
   "umami/pages-table": {
     hover: [{ hover: q('[data-kesai-part="pages-table"] [data-kesai-item]:nth-child(2)') }],
     focus: [
