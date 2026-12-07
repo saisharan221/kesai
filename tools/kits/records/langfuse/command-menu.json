@@ -1,0 +1,39 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/langfuse/command-menu.json",
+  "registryPath": "r/langfuse/command-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/command-menu.json",
+  "files": [
+    "components/langfuse-ui.tsx",
+    "components/langfuse-command-menu.tsx",
+    "tests/langfuse-command-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "The listbox holds only options."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Focus returns to the button that opens the menu."
+    }
+  ],
+  "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your commands and navigate in onRun; Cmd or Ctrl+K opens it.",
+  "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",
+  "sourceFiles": [
+    "web/src/features/command-k-menu/CommandMenu.tsx",
+    "web/src/components/ui/command.tsx",
+    "web/src/components/ui/dialog.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "default",
+      "licence": "MIT",
+      "note": "Langfuse's ui components started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:d04ae41f368047507db9036db644efc99363ae3bef4fe93ad6237b39211d1cb5"
+}

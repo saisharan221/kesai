@@ -1,0 +1,35 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/langfuse/sidebar.json",
+  "registryPath": "r/langfuse/sidebar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/sidebar.json",
+  "files": [
+    "components/langfuse-ui.tsx",
+    "components/langfuse-sidebar.tsx",
+    "tests/langfuse-sidebar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "current-page-marked",
+      "note": "The current page's link carries aria-current."
+    }
+  ],
+  "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Put <Sidebar> at the left of your shell and update current on navigation.",
+  "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",
+  "sourceFiles": [
+    "web/src/features/app-shell/components/SidebarPanel.tsx",
+    "web/src/features/app-shell/components/ShellSidebar.tsx",
+    "web/src/components/nav/SidebarNavItem.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "default",
+      "licence": "MIT",
+      "note": "Langfuse's ui components started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:5ab23c6ca276b37b45beb2ebec0fd63f87253a776f06eedd46f4e8a39bf932dc"
+}

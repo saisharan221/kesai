@@ -1,0 +1,1136 @@
+{
+  "slug": "langfuse",
+  "name": "Langfuse",
+  "url": "https://langfuse.com",
+  "category": "developer-tools",
+  "summary": "Open-source LLM observability: traces, scores, prompts and datasets for model-backed applications.",
+  "ossAlternativeTo": "LangSmith",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/langfuse/langfuse",
+  "version": {
+    "tag": "v4.94.0",
+    "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/langfuse/seed: a made-up company, Harbourlight Labs, with two invented projects, 90 traces of a guesthouse concierge with nested spans, scores, sessions, invented users, versioned prompts, two datasets and API keys that say they are fake. No model is called.",
+    "fictional": true
+  },
+  "position": 200,
+  "logo": {
+    "source": "https://raw.githubusercontent.com/langfuse/langfuse/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/public/icon.svg"
+  },
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Radix UI and Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/package.json",
+      "note": "web/package.json lists the Radix primitives, cmdk and Tailwind CSS."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "traces",
+      "title": "Tracing",
+      "route": "/project/kesai-concierge/traces",
+      "patterns": [
+        "table",
+        "search"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Facets with live counts sit in a column beside the rows they filter",
+        "A count-over-time strip above the table shows when the filtered rows happened"
+      ],
+      "capture": {
+        "waitFor": "table tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T19:09:33.848Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 13],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#193cb8"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#27272a",
+          "mutedText": "#3f3f46",
+          "border": "#e4e4e7",
+          "accent": "#193cb8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "traces-table",
+          "label": "Observations table",
+          "summary": "One row per span or generation, with a type icon, trace name, input and output.",
+          "type": "data-table",
+          "selector": "[data-kesai-src=\"web/src/components/table/data-table.tsx:557\"]",
+          "pad": 0,
+          "box": { "x": 0.3091, "y": 0.3233, "w": 0.6909, "h": 0.6222 },
+          "boxPhone": { "x": 0, "y": 0.3258, "w": 1, "h": 0.6161 },
+          "builtWith": null,
+          "notes": "32px rows, 12px text; a checkbox column, mono-free timestamps, one-line JSON previews in input and output cells.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/components/table/data-table.tsx",
+            "line": 271,
+            "component": "DataTable",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/table/data-table.tsx#L271"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on the third row"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": false, "note": "Tab reached 1 of the 69 controls in the part" },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": false, "note": "Tab never landed on a control inside the part" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T19:25:07.253Z"
+            }
+          }
+        },
+        {
+          "slug": "filter-facets",
+          "label": "Filter facets",
+          "summary": "Collapsible filter groups with checkboxes, counts and an Only action per value.",
+          "type": "accordion",
+          "selector": "[data-radix-scroll-area-viewport]:has([data-facet-column])",
+          "pad": 0,
+          "box": { "x": 0.1417, "y": 0.2989, "w": 0.1668, "h": 0.7011 },
+          "builtWith": null,
+          "notes": "240px column; 36px group headers with a chevron, 24px value rows: 16px checkbox, label, count right-aligned in mono.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/components/table/data-table-controls.tsx",
+            "line": 191,
+            "component": "DataTableControls",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/table/data-table-controls.tsx#L191"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on the route-intent value, which shows its Only action"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": false, "note": "Tab reached 21 of the 83 controls in the part" },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 3, "help": "ARIA attributes must conform to valid values" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 1, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T19:25:56.562Z"
+            }
+          }
+        },
+        {
+          "slug": "sidebar",
+          "label": "Sidebar navigation",
+          "summary": "Organisation switcher, command-menu entry and grouped destinations.",
+          "type": "sidebar",
+          "selector": "aside[data-sidebar-mode]",
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.1417, "h": 1 },
+          "builtWith": null,
+          "notes": "204px wide; 34px rows with a 14px icon, 12px group headings, the current page on a grey fill.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/features/app-shell/components/SidebarPanel.tsx",
+            "line": 52,
+            "component": "SidebarPanel",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/app-shell/components/SidebarPanel.tsx#L52"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on Sessions"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": false, "note": "Tab from the page start never reached the part" },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": false, "note": "Tab never landed on a control inside the part" },
+              { "id": "current-page-marked", "check": "current-page-marked", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T19:34:48.091Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "date-range",
+      "title": "Time range menu",
+      "route": "/project/kesai-concierge/traces",
+      "patterns": [
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Each preset is written twice, as a short code and as words, so either can be scanned"
+      ],
+      "capture": {
+        "waitFor": "table tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-haspopup=dialog]:has-text('Past 1 day')"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T19:09:49.727Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 13],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#193cb8"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#27272a",
+          "mutedText": "#3f3f46",
+          "border": "#e4e4e7",
+          "accent": "#193cb8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "date-range",
+          "label": "Time range picker",
+          "summary": "Relative presets and a calendar entry for a custom range.",
+          "type": "date-range-picker",
+          "selector": "[role=dialog][data-side]",
+          "pad": 0,
+          "box": { "x": 0.8, "y": 0.0459, "w": 0.2, "h": 0.3667 },
+          "builtWith": null,
+          "notes": "288px popover; 32px rows with a mono code chip (30m, 1h, 7d) before the label.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/components/date-picker.tsx",
+            "line": 83,
+            "component": "TimeRangePicker",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/date-picker.tsx#L83"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on Past 7 days"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": false, "note": "Tab never landed on a control inside the part" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T19:52:49.765Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "columns",
+      "title": "Column menu",
+      "route": "/project/kesai-concierge/traces",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "The count of shown columns stays on the button that opens the menu"
+      ],
+      "capture": {
+        "waitFor": "table tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-haspopup=dialog]:has-text('Columns')"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T19:10:05.007Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 13],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#193cb8"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#27272a",
+          "mutedText": "#3f3f46",
+          "border": "#e4e4e7",
+          "accent": "#193cb8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "column-menu",
+          "label": "Column visibility menu",
+          "summary": "Search, select all and a checkbox per table column, grouped.",
+          "type": "dropdown-menu",
+          "selector": "[role=dialog][data-side]",
+          "pad": 0,
+          "box": { "x": 0.6847, "y": 0.1911, "w": 0.25, "h": 0.7 },
+          "builtWith": null,
+          "notes": "360px popover; search field on top, 'n/m' count beside Select All, locked columns shown checked and greyed.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/components/table/DataTableColumnVisibilityFilter.tsx",
+            "line": 360,
+            "component": "DataTableColumnVisibilityFilter",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/table/DataTableColumnVisibilityFilter.tsx#L360"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"cost\" into its search field",
+              "box": { "x": 0.6847, "y": 0.1911, "w": 0.25, "h": 0.3633 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T19:53:31.879Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "title": "Project switcher",
+      "route": "/project/kesai-concierge/traces",
+      "patterns": [
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "The switcher hangs from the breadcrumb, so changing project keeps the page in view"
+      ],
+      "capture": {
+        "waitFor": "table tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-haspopup=menu]:has-text('Guest Concierge') >> visible=true"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T19:10:20.338Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 13],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#193cb8"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#27272a",
+          "mutedText": "#3f3f46",
+          "border": "#e4e4e7",
+          "accent": "#193cb8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "project-switcher",
+          "label": "Project switcher",
+          "summary": "Search projects, see the current one ticked, open settings or add a project.",
+          "type": "dropdown-menu",
+          "selector": "[role=menu][aria-label=Projects]",
+          "pad": 0,
+          "box": { "x": 0.1639, "y": 0.0393, "w": 0.2, "h": 0.2478 },
+          "builtWith": null,
+          "notes": "288px menu; 40px project rows with an icon tile and a check on the current one; two actions under a divider.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/components/design-system/ControlledDropdownMenu/ControlledDropdownMenu.tsx",
+            "line": 314,
+            "component": "ControlledDropdownMenu",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/design-system/ControlledDropdownMenu/ControlledDropdownMenu.tsx#L314"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"book\" into its search field",
+              "box": { "x": 0.1639, "y": 0.0393, "w": 0.2, "h": 0.19 }
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": false, "note": "1 of 2 Tab stops gain no outline or box-shadow when focused (div \"Booking Desk\")" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
+              ],
+              "checkedAt": "2026-12-07T19:54:12.988Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "command",
+      "title": "Command menu",
+      "route": "/project/kesai-concierge/traces",
+      "patterns": [
+        "search",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Pages, creation actions and projects share one list, each under a short heading"
+      ],
+      "capture": {
+        "waitFor": "table tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button:has-text('Go to...')"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T19:10:35.488Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 13],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#193cb8"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#27272a",
+          "mutedText": "#3f3f46",
+          "border": "#e4e4e7",
+          "accent": "#193cb8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "command-menu",
+          "label": "Command menu",
+          "summary": "Jump to a page, project or dashboard by typing.",
+          "type": "command-menu",
+          "selector": "[role=dialog]:has([cmdk-root])",
+          "pad": 0,
+          "box": { "x": 0.3222, "y": 0.2, "w": 0.3556, "h": 0.4844 },
+          "builtWith": null,
+          "notes": "512px dialog; 48px borderless search row, 40px items with a 16px icon, the active row on a grey fill.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/components/ui/command.tsx",
+            "line": 77,
+            "component": "CommandInput",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/ui/command.tsx#L77"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"prom\" into its search field",
+              "box": { "x": 0.3222, "y": 0.2, "w": 0.3556, "h": 0.4533 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "The shortcut opens it with focus in the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive technology", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": false, "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
+              ],
+              "checkedAt": "2026-12-07T19:54:57.441Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "trace-detail",
+      "title": "Trace detail",
+      "route": "/project/kesai-concierge/traces?peek=17fe6f303311c0b164b937e419518c1f",
+      "patterns": [
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Latency and cost sit under each span's name, so the slow step is found without opening it"
+      ],
+      "capture": {
+        "waitFor": "[data-index='5']",
+        "settleMs": 2500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T19:10:49.126Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 13],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#026630"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#27272a",
+          "mutedText": "#71717a",
+          "border": "#e4e4e7",
+          "accent": "#026630"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "trace-tree",
+          "label": "Trace tree",
+          "summary": "The spans of one trace, nested, each with its type icon, latency and cost.",
+          "type": "timeline",
+          "selector": "[data-kesai-src=\"web/src/features/traces/components/VirtualizedTree.tsx:184\"]",
+          "pad": 0,
+          "box": { "x": 0.5007, "y": 0.1789, "w": 0.2354, "h": 0.3822 },
+          "builtWith": null,
+          "notes": "48px rows: icon, name, then a mono line of latency and cost; elbow lines join children to parents; the selected span has a grey fill.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/features/traces/components/VirtualizedTree.tsx",
+            "line": 45,
+            "component": "VirtualizedTree",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/traces/components/VirtualizedTree.tsx#L45"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on the write-answer generation"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T19:32:30.461Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "prompt",
+      "title": "Prompt versions",
+      "route": "/project/kesai-concierge/prompts/concierge-answer",
+      "patterns": [
+        "editor",
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Deployment labels sit on the version rows, so what is live is read from the history itself"
+      ],
+      "capture": {
+        "waitFor": "text=First draft",
+        "settleMs": 2500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T19:10:58.763Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 16],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#193cb8"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#3f3f46",
+          "mutedText": "#71717a",
+          "border": "#e4e4e7",
+          "accent": "#193cb8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "prompt-versions",
+          "label": "Prompt version history",
+          "summary": "Versions on a timeline with labels, commit message and author.",
+          "type": "timeline",
+          "selector": "[data-kesai-src=\"web/src/components/design-system/Timeline/Timeline.tsx:10\"]",
+          "pad": 0,
+          "box": { "x": 0.15, "y": 0.2011, "w": 0.1972, "h": 0.4633 },
+          "builtWith": null,
+          "notes": "284px column; each node has a dot on a vertical line, a mono version number, label chips, the commit message and a timestamp.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/features/prompts/components/PromptHistoryNode.tsx",
+            "line": 177,
+            "component": "PromptHistoryNode",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/prompts/components/PromptHistoryNode.tsx#L177"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on version 3"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 5, "help": "Certain ARIA roles must be contained by particular parents" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 4, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T19:33:05.820Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "scores",
+      "title": "Scores",
+      "route": "/project/kesai-concierge/scores",
+      "patterns": [
+        "table",
+        "analytics"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Numeric, categorical and boolean scores share one value column"
+      ],
+      "capture": {
+        "waitFor": "table tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T19:11:14.789Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 13],
+        "fonts": [
+          "plexSans"
+        ],
+        "spacing": [4, 8],
+        "grid": 4,
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#574db3"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fcfcfc",
+          "text": "#27272a",
+          "mutedText": "#3f3f46",
+          "border": "#e4e4e7",
+          "accent": "#574db3"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "scores-table",
+          "label": "Scores table",
+          "summary": "Every score with its name, value, comment and the trace it belongs to.",
+          "type": "data-table",
+          "selector": "[data-kesai-src=\"web/src/components/table/data-table.tsx:557\"]",
+          "pad": 0,
+          "box": { "x": 0.1701, "y": 0.3522, "w": 0.8299, "h": 0.5933 },
+          "boxPhone": { "x": 0, "y": 0.3661, "w": 1, "h": 0.5758 },
+          "builtWith": null,
+          "notes": "32px rows; timestamp, name, value, comment, then a trace id link.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "web/src/features/scores/ScoresTable.tsx",
+            "line": 192,
+            "component": "ScoresTable",
+            "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/scores/ScoresTable.tsx#L192"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on the third row"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": false, "note": "Tab reached 1 of the 102 controls in the part" },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": false, "note": "1 of 24 Tab stops show neither an outline nor a box-shadow (div \"Row height\")" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T19:33:43.837Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

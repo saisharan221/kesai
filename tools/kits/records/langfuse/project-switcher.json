@@ -1,0 +1,38 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/langfuse/project-switcher.json",
+  "registryPath": "r/langfuse/project-switcher.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/project-switcher.json",
+  "files": [
+    "components/langfuse-ui.tsx",
+    "components/langfuse-project-switcher.tsx",
+    "tests/langfuse-project-switcher.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "Rows are plain buttons in a named popover, not a menu holding a search field."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Every row shows a focus ring."
+    }
+  ],
+  "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Put <ProjectSwitcher> in your breadcrumb and keep the chosen id in your state.",
+  "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",
+  "sourceFiles": [
+    "web/src/components/design-system/ControlledDropdownMenu/ControlledDropdownMenu.tsx",
+    "web/src/components/ProjectDropdownMenu/ProjectDropdownMenu.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "default",
+      "licence": "MIT",
+      "note": "Langfuse's ui components started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:c7760fbc8cff12262538b332b3e4ab51a2193ced63ec279d0e0a22820c93eff0"
+}

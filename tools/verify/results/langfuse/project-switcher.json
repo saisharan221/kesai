@@ -1,0 +1,400 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-required-children",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.93,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.95
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.91
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.92
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 288,
+            "h": 223
+          },
+          "original": {
+            "w": 288,
+            "h": 223
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 288,
+            "h": 223
+          },
+          "original": {
+            "w": 288,
+            "h": 223
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 288,
+            "h": 171
+          },
+          "original": {
+            "w": 288,
+            "h": 171
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 288,
+            "h": 171
+          },
+          "original": {
+            "w": 288,
+            "h": 171
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T20:05:12.026Z",
+  "kitHash": "kh1:sha256:c7760fbc8cff12262538b332b3e4ab51a2193ced63ec279d0e0a22820c93eff0",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/project-switcher/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/project-switcher/kit-default-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/project-switcher/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/project-switcher/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 5,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "1 of 2 Tab stops gain no outline or box-shadow when focused (div \"Booking Desk\")",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-required-children",
+          "pass": false,
+          "note": "axe aria-required-children (critical): Certain ARIA roles must contain particular children",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T20:05:54.309Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4161/demo/?part=langfuse/project-switcher&closed",
+      "checkedAt": "2026-12-07T20:05:12.026Z",
+      "kitHash": "kh1:sha256:c7760fbc8cff12262538b332b3e4ab51a2193ced63ec279d0e0a22820c93eff0",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search projects",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Guest Concierge",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Booking Desk\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Guest Concierge\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Project settings\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New project\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Search projects\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 93,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.973,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 288,
+                "h": 223
+              },
+              "original": {
+                "w": 288,
+                "h": 223
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 91,
+            "structure": 0.945,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 288,
+                "h": 223
+              },
+              "original": {
+                "w": 288,
+                "h": 223
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 288,
+                "h": 171
+              },
+              "original": {
+                "w": 288,
+                "h": 171
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.947,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 288,
+                "h": 171
+              },
+              "original": {
+                "w": 288,
+                "h": 171
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/langfuse/site.json",
+      "checkedAt": "2026-12-07T20:05:54.309Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 5,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "1 of 2 Tab stops gain no outline or box-shadow when focused (div \"Booking Desk\")",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": false,
+            "note": "axe aria-required-children (critical): Certain ARIA roles must contain particular children",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar, 1 control, expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T19:54:25.009Z"
+      }
+    }
+  ]
+}
