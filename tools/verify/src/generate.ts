@@ -15,9 +15,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
-import { DOCUMENSO_CHECKS } from "./documenso.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { DOCUMENSO_CHECKS } from "./documenso.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
 
 const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
