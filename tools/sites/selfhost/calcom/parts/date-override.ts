@@ -88,8 +88,9 @@ const spec: PartSpec = {
       dialog: DIALOG,
     }),
     {
-      id: "grid-arrows",
-      check: "In the calendar, Arrow Right moves a day and Arrow Down a week",
+      id: "day-arrows",
+      check:
+        "Arrow Right moves focus to the next day and Arrow Down to the same weekday a week later",
       run: async (page) => {
         await ready(page);
         await page.locator(TRIGGER).focus();

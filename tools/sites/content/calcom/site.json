@@ -369,6 +369,146 @@
               "checkedAt": "2026-12-07T02:10:42.288Z"
             }
           }
+        },
+        {
+          "slug": "new-event-type",
+          "label": "New event type",
+          "summary": "Title, URL slug, description and duration in a dialog, with Close and Continue.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]:has([data-testid=\"event-type-quick-chat\"])",
+          "pad": 16,
+          "box": { "x": 0.2944, "y": 0.1411, "w": 0.4111, "h": 0.7178 },
+          "boxPhone": { "x": 0, "y": 0.1055, "w": 1, "h": 0.7891 },
+          "builtWith": null,
+          "notes": "560px dialog, radius 12, 32px padding: a 20px title and muted subtitle, 14px labels over 32px inputs (the URL field carries a /mara/ prefix, duration a minutes suffix), a small rich-text box, and a footer under a rule with Close and a dark Continue.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/features/eventtypes/components/CreateEventTypeForm.tsx",
+            "line": 21,
+            "component": "CreateEventTypeForm",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/eventtypes/components/CreateEventTypeForm.tsx#L21"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "New clicked: the empty form, 15 minutes prefilled; focus stays on the page"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from Title into the URL field: its ring"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Typed \"Portfolio review\" in Title: the URL slug follows as portfolio-review"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Continue"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": false, "note": "focus stayed on body \"\"" },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to the page body" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": false, "note": "no ring on: (unnamed)" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 1, "help": "ARIA input fields must have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T02:21:42.209Z"
+            }
+          }
+        },
+        {
+          "slug": "embed-dialog",
+          "label": "Embed options",
+          "summary": "Three cards to choose how to embed the booker: inline, floating button or element click.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]:has([data-testid=\"inline\"])",
+          "pad": 16,
+          "box": { "x": 0.1, "y": 0.2219, "w": 0.8, "h": 0.5563 },
+          "builtWith": null,
+          "notes": "1120px dialog, 40px padding: a 24px heading and muted line, then three equal cards (radius 6, muted fill, 24px padding), each a 198x171 line diagram over a 16px bold name and a 14px muted sentence.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/embed/components/Embed.tsx",
+            "line": 199,
+            "component": "ChooseEmbedTypesDialogContent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/embed/components/Embed.tsx#L199"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Embed chosen from Intro call's menu: Inline, Floating pop-up button and Pop up via element click"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second card: a darker card"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab once from the first card: focus on the second"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "menu-enter-opens", "check": "Enter on the … menu's Embed row opens the embed dialog", "pass": false, "note": "the Embed row takes the highlight, but Enter closes the menu and no dialog opens: only a pointer click reaches it" },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to the page body" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": false, "note": "no ring on: Inline embedLoads your event type directly inline with your" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T02:25:48.835Z"
+            }
+          }
         }
       ]
     },
@@ -673,7 +813,7 @@
               { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
               { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
               { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true },
-              { "id": "grid-arrows", "check": "In the calendar, Arrow Right moves a day and Arrow Down a week", "pass": false, "note": "day 7 → 7 → 7 (button \"7Today\"): days are separate Tab stops and arrows do nothing" }
+              { "id": "day-arrows", "check": "Arrow Right moves focus to the next day and Arrow Down to the same weekday a week later", "pass": false, "note": "day 7 → 7 → 7 (button \"7Today\"): days are separate Tab stops and arrows do nothing" }
             ],
             "axe": {
               "violations": 1,

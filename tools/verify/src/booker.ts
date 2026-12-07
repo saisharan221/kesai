@@ -5,7 +5,8 @@
  * of them, so it imports only from the suite and Playwright's `Page` type, and its top-level names
  * differ from the suite's and the other modules'.
  *
- * The booker is a standing part: on the page from load, no trigger. Kit hooks, inside
+ * The booker is a standing part: on the page from load, no trigger. A calendar inside a dialog
+ * (Cal.com's date override) has one; the checks open the part from it first. Kit hooks, inside
  * `data-kesai-part`:
  *
  *   data-kesai-day="yyyy-mm-dd"   every day of the shown month (closed days `disabled` or
@@ -18,7 +19,7 @@
  * A picked slot fires the suite's `kesai:run` event (or changes the URL).
  */
 import type { Page } from "playwright";
-import { type Adapter, CHECKS, type Check, describeFocus } from "./suite.ts";
+import { type Adapter, CHECKS, type Check, describeFocus, openPart } from "./suite.ts";
 
 const bkPause = (page: Page, ms: number) => page.waitForTimeout(ms);
 
@@ -28,6 +29,8 @@ const BK_SLOT = "[data-kesai-slot]";
 
 async function bkReady(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  // A calendar inside a dialog (a date override): open it from its trigger first.
+  if ((await page.locator(a.trigger).count()) > 0) await openPart(page, a);
   await page.locator(`${a.part} ${BK_DAY}`).first().waitFor({ state: "visible", timeout: 30_000 });
   await bkPause(page, 300);
 }

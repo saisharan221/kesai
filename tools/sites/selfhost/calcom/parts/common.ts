@@ -80,13 +80,19 @@ export function dialogChecks(o: {
   dialog: string;
   /** Keys that open it from the focused trigger (default Enter). */
   openKey?: string;
+  /** Where focus should return, when not the focused trigger (a menu row's own button). */
+  opener?: string;
+  /** Opens it another way, when the keyboard cannot (recorded by a check of its own). */
+  openWith?: (page: Page) => Promise<void>;
 }): KCheck[] {
   const open = async (page: Page) => {
     await o.ready(page);
     await o.focusTrigger(page);
     // Remember the element that opened it, to check where focus returns.
-    await page.evaluate(() => document.activeElement?.setAttribute("data-kesai-opener", ""));
-    await page.keyboard.press(o.openKey ?? "Enter");
+    if (o.opener) await page.locator(o.opener).first().evaluate((el) => el.setAttribute("data-kesai-opener", ""));
+    else await page.evaluate(() => document.activeElement?.setAttribute("data-kesai-opener", ""));
+    if (o.openWith) await o.openWith(page);
+    else await page.keyboard.press(o.openKey ?? "Enter");
     await page.locator(o.dialog).first().waitFor({ state: "visible", timeout: 10_000 });
     await pause(page, 600);
   };

@@ -1,0 +1,1074 @@
+{
+  "capturedAt": "2026-12-07T02:25:59.183Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/embed/components/Embed.tsx",
+      "line": 199,
+      "component": "ChooseEmbedTypesDialogContent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/embed/components/Embed.tsx#L199",
+      "text": "const ChooseEmbedTypesDialogContent = ({"
+    },
+    "tagged": {
+      "path": "apps/web/modules/embed/components/Embed.tsx",
+      "line": 210,
+      "component": "ChooseEmbedTypesDialogContent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/embed/components/Embed.tsx#L210",
+      "element": "div",
+      "text": "<div className=\"mb-2\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "event-types.embed-dialog.default.light.webp",
+      "box": {
+        "x": 0.1,
+        "y": 0.2219,
+        "w": 0.8,
+        "h": 0.5563
+      },
+      "rect": {
+        "x": 160,
+        "y": 215.6875,
+        "width": 1120,
+        "height": 468.625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fafafb",
+        "share": 0.956,
+        "distance": 8
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "event-types.embed-dialog.default.dark.webp",
+      "box": {
+        "x": 0.1,
+        "y": 0.2219,
+        "w": 0.8,
+        "h": 0.5563
+      },
+      "rect": {
+        "x": 160,
+        "y": 215.6875,
+        "width": 1120,
+        "height": 468.625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0c0c0b",
+        "share": 0.602,
+        "distance": 6
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "event-types.embed-dialog.hover.light.webp",
+      "box": {
+        "x": 0.1,
+        "y": 0.2219,
+        "w": 0.8,
+        "h": 0.5563
+      },
+      "rect": {
+        "x": 160,
+        "y": 215.6875,
+        "width": 1120,
+        "height": 468.625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fafbfc",
+        "share": 0.871,
+        "distance": 7
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "event-types.embed-dialog.hover.dark.webp",
+      "box": {
+        "x": 0.1,
+        "y": 0.2219,
+        "w": 0.8,
+        "h": 0.5563
+      },
+      "rect": {
+        "x": 160,
+        "y": 215.6875,
+        "width": 1120,
+        "height": 468.625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0c0c0b",
+        "share": 0.602,
+        "distance": 6
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "event-types.embed-dialog.focus.light.webp",
+      "box": {
+        "x": 0.1,
+        "y": 0.2219,
+        "w": 0.8,
+        "h": 0.5563
+      },
+      "rect": {
+        "x": 160,
+        "y": 215.6875,
+        "width": 1120,
+        "height": 468.625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fafafb",
+        "share": 0.95,
+        "distance": 8
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "event-types.embed-dialog.focus.dark.webp",
+      "box": {
+        "x": 0.1,
+        "y": 0.2219,
+        "w": 0.8,
+        "h": 0.5563
+      },
+      "rect": {
+        "x": 160,
+        "y": 215.6875,
+        "width": 1120,
+        "height": 468.625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0c0c0b",
+        "share": 0.598,
+        "distance": 6
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the dialog is the part: default is its open state",
+    "loading": "not applicable",
+    "empty": "not applicable",
+    "error": "not applicable",
+    "filled": "not applicable: the first step has no fields",
+    "selected": "picking a card replaces the dialog with the code step, a different screen",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "menu-enter-opens",
+      "check": "Enter on the … menu's Embed row opens the embed dialog",
+      "pass": false,
+      "note": "the Embed row takes the highlight, but Enter closes the menu and no dialog opens: only a pointer click reaches it",
+      "observed": {
+        "open": false,
+        "menu": false
+      }
+    },
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Inline embedLoads your event type directly inline with your ",
+        "src": "apps/web/modules/embed/components/Embed.tsx:220"
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": false,
+      "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+      "observed": {
+        "role": "dialog",
+        "label": null,
+        "labelledbyText": ""
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog",
+      "pass": true,
+      "observed": {
+        "out": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": false,
+      "note": "focus went to the page body",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control in the dialog shows a visible focus ring",
+      "pass": false,
+      "note": "no ring on: Inline embedLoads your event type directly inline with your ",
+      "observed": {
+        "missing": [
+          "Inline embedLoads your event type directly inline with your "
+        ]
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_R_4qnpfda6iuql5utb_"
+        ]
+      }
+    ],
+    "passes": 15,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T02:25:48.835Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "padding",
+        "value": "40px"
+      },
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "468.6px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "1120px"
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "24px",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 211
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "600",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 211
+        }
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "1040px"
+      },
+      {
+        "element": "subtitle",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 215
+        }
+      },
+      {
+        "element": "subtitle",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "subtitle",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "subtitle",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "subtitle",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "subtitle",
+        "property": "width",
+        "value": "1040px"
+      },
+      {
+        "element": "card",
+        "property": "padding",
+        "value": "24px",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 221
+        }
+      },
+      {
+        "element": "card",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 221
+        }
+      },
+      {
+        "element": "card",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "card",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#f6f7f9",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 221
+        }
+      },
+      {
+        "element": "card",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 221
+        }
+      },
+      {
+        "element": "card",
+        "property": "height",
+        "value": "328.6px"
+      },
+      {
+        "element": "card",
+        "property": "width",
+        "value": "248px"
+      },
+      {
+        "element": "card-art",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 233
+        }
+      },
+      {
+        "element": "card-art",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "card-art",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card-art",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "card-art",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "card-art",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 233
+        }
+      },
+      {
+        "element": "card-art",
+        "property": "border",
+        "value": "1px solid oklab(0.177637 0.00000810623 0.00000356138 / 0.12)",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 233
+        }
+      },
+      {
+        "element": "card-art",
+        "property": "height",
+        "value": "170.6px"
+      },
+      {
+        "element": "card-art",
+        "property": "width",
+        "value": "198px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "subtitle",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 221
+        }
+      },
+      {
+        "element": "card-art",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "card-art",
+        "property": "border",
+        "value": "1px solid oklab(0.999994 0.0000455678 0.0000200868 / 0.12)",
+        "variant": "dark",
+        "source": {
+          "path": "apps/web/modules/embed/components/Embed.tsx",
+          "line": 233
+        }
+      }
+    ],
+    "motion": [
+      {
+        "element": "dialog",
+        "property": "animation fadeIn",
+        "durationMs": 300,
+        "easing": "ease-in-out",
+        "trigger": "open"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "transform",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "translate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "scale",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "rotate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "-webkit-backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "display",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "content-visibility",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "overlay",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card",
+        "property": "pointer-events",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "card-art",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "transform",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "translate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "scale",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "rotate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "-webkit-backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "display",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "content-visibility",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "overlay",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "card-art",
+        "property": "pointer-events",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:25:48.866Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0195,
+          "y": 0.0435,
+          "w": 0.9611,
+          "h": 0.9117
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0538,
+          "y": 0.1213,
+          "w": 0.8924,
+          "h": 0.0467
+        },
+        "variant": "light"
+      },
+      {
+        "element": "subtitle",
+        "rect": {
+          "x": 0.0538,
+          "y": 0.1836,
+          "w": 0.8924,
+          "h": 0.0389
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0538,
+          "y": 0.238,
+          "w": 0.2128,
+          "h": 0.6393
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card-art",
+        "rect": {
+          "x": 0.0752,
+          "y": 0.2867,
+          "w": 0.1699,
+          "h": 0.332
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0195,
+          "y": 0.0435,
+          "w": 0.9611,
+          "h": 0.9117
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0538,
+          "y": 0.1213,
+          "w": 0.8924,
+          "h": 0.0467
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "subtitle",
+        "rect": {
+          "x": 0.0538,
+          "y": 0.1836,
+          "w": 0.8924,
+          "h": 0.0389
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0538,
+          "y": 0.238,
+          "w": 0.2128,
+          "h": 0.6393
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card-art",
+        "rect": {
+          "x": 0.0752,
+          "y": 0.2867,
+          "w": 0.1699,
+          "h": 0.332
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/event-types.embed-dialog.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/event-types.embed-dialog.open-tab-escape.01.light.webp",
+        "recordings/event-types.embed-dialog.open-tab-escape.02.light.webp",
+        "recordings/event-types.embed-dialog.open-tab-escape.03.light.webp",
+        "recordings/event-types.embed-dialog.open-tab-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Opened with the pointer: Enter on the Embed row does nothing"
+        },
+        {
+          "key": "Tab",
+          "note": "Next card"
+        },
+        {
+          "key": "Tab",
+          "note": "And the next"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7362
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "menu, orientated vertically",
+          "menuitem, Embed, position 3, set size 4",
+          "button, Embed",
+          "button, not expanded, has popup menu",
+          "dialog",
+          "button, Inline embed Loads your event type directly inline with your other website content."
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Floating pop-up button Puts a floating button on your site that triggers a modal with your event type."
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Pop up via element click Open your calendar as a dialog when someone clicks an element."
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:25:59.183Z"
+  },
+  "refusedHosts": []
+}
