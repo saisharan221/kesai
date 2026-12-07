@@ -526,6 +526,29 @@ export function findPart(parts: readonly PartRecord[], query: string): PartRecor
   );
 }
 
+const MAX_SITE_HINT_SLUGS = 30;
+
+async function unknownSiteMessage(provider: SitesProvider, slug: string): Promise<string> {
+  let available: SiteRecord[];
+  try {
+    available = await provider.listSites();
+  } catch {
+    return `No site \`${slug}\` on Kesai. Call get_site without a slug to list sites.`;
+  }
+  if (available.length === 0) {
+    return `No site \`${slug}\` on Kesai. No site teardowns are published yet.`;
+  }
+  const shown = available
+    .slice(0, MAX_SITE_HINT_SLUGS)
+    .map((s) => `\`${s.slug}\``)
+    .join(", ");
+  const overflow =
+    available.length > MAX_SITE_HINT_SLUGS
+      ? ` (+${available.length - MAX_SITE_HINT_SLUGS} more)`
+      : "";
+  return `No site \`${slug}\` on Kesai. Available sites: ${shown}${overflow}. Call get_site without a slug for summaries.`;
+}
+
 export function registerSiteTools(
   server: McpServer,
   deps: { sites: SitesProvider; catalog: CatalogProvider; site: SiteConfig },
@@ -564,9 +587,7 @@ export function registerSiteTools(
       if (!detail) {
         if (!provider.configured)
           return ok(`No site \`${args.slug}\`.`, { slug: args.slug }, false);
-        return fail(
-          `No site \`${args.slug}\` on Kesai. Call get_site without a slug to list sites.`,
-        );
+        return fail(await unknownSiteMessage(provider, args.slug));
       }
       const parts = await Promise.all(
         detail.parts.map((p) => partView(p, detail.site, catalog, site)),
@@ -638,9 +659,7 @@ export function registerSiteTools(
         if (!detail) {
           if (!provider.configured)
             return ok(`No site \`${args.site}\`.`, { site: args.site }, false);
-          return fail(
-            `No site \`${args.site}\` on Kesai. Call get_site without a slug to list sites.`,
-          );
+          return fail(await unknownSiteMessage(provider, args.site));
         }
         const type = args.type ? typeSlug(args.type) : undefined;
         let parts = type ? detail.parts.filter((p) => p.componentType === type) : detail.parts;
