@@ -233,6 +233,42 @@ export function isIconPackLibrary(slug: string | null | undefined): boolean {
   return ICON_PACK_LIBRARIES.has(slug.trim().toLowerCase());
 }
 
+/**
+ * Libraries built around one novelty look (8-bit, pixel art, terminal, retro OS, neobrutalist,
+ * hand-drawn, comic). They stay in comparisons, after the general-purpose libraries, so the first
+ * rows show what most people would actually ship.
+ */
+export const STYLIZED_LIBRARIES: ReadonlySet<string> = new Set([
+  "8bitcn",
+  "afterglow",
+  "boldkit",
+  "brainless",
+  "bricked",
+  "brut-ui",
+  "dotgrain",
+  "frame12",
+  "neobrutal-ui",
+  "neobrutalism",
+  "nostalgia-ui",
+  "pixel-openspace",
+  "pixelact-ui",
+  "plopui",
+  "rawkitui",
+  "react95-ui",
+  "retroui",
+  "s7ui",
+  "termcn",
+  "tuiparts",
+  "ui95",
+  "zyx1121",
+]);
+
+/** True when `slug` is a novelty-styled library (see `STYLIZED_LIBRARIES`). */
+export function isStylizedLibrary(slug: string | null | undefined): boolean {
+  if (!slug) return false;
+  return STYLIZED_LIBRARIES.has(slug.trim().toLowerCase());
+}
+
 /** True for standalone SVG icon entries (e.g. `icons-hugeicons-chart-bar-decreasing`, `chart-icon`). */
 export function isStandaloneIconItem(item: ClassifiableItem): boolean {
   const name = words(item.name);
