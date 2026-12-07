@@ -1,0 +1,273 @@
+{
+  "capturedAt": "2026-12-07T19:26:10.933Z",
+  "instance": {
+    "tag": "v4.94.0",
+    "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9"
+  },
+  "source": {
+    "chosen": {
+      "path": "web/src/components/table/data-table-controls.tsx",
+      "line": 191,
+      "component": "DataTableControls",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/table/data-table-controls.tsx#L191",
+      "text": "export function DataTableControls({"
+    },
+    "tagged": {
+      "path": "web/src/components/table/data-table-controls.tsx",
+      "line": 698,
+      "component": "DataTableControls",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/table/data-table-controls.tsx#L698",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "traces.filter-facets.default.light.webp",
+      "box": {
+        "x": 0.1417,
+        "y": 0.2989,
+        "w": 0.1668,
+        "h": 0.7011
+      },
+      "rect": {
+        "x": 204,
+        "y": 269,
+        "width": 240.140625,
+        "height": 631
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.879,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "traces.filter-facets.default.dark.webp",
+      "box": {
+        "x": 0.1417,
+        "y": 0.2989,
+        "w": 0.1668,
+        "h": 0.7011
+      },
+      "rect": {
+        "x": 204,
+        "y": 269,
+        "width": 240.140625,
+        "height": 631
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.694,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "traces.filter-facets.hover.light.webp",
+      "box": {
+        "x": 0.1417,
+        "y": 0.2989,
+        "w": 0.1668,
+        "h": 0.7011
+      },
+      "rect": {
+        "x": 204,
+        "y": 269,
+        "width": 240.140625,
+        "height": 631
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.868,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "traces.filter-facets.hover.dark.webp",
+      "box": {
+        "x": 0.1417,
+        "y": 0.2989,
+        "w": 0.1668,
+        "h": 0.7011
+      },
+      "rect": {
+        "x": 204,
+        "y": 269,
+        "width": 240.140625,
+        "height": 631
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.655,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches every control in the part",
+      "pass": false,
+      "note": "Tab reached 21 of the 83 controls in the part"
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-valid-attr-value",
+        "impact": "critical",
+        "help": "ARIA attributes must conform to valid values",
+        "nodes": 3,
+        "targets": [
+          "#radix-_r_37_-trigger-select",
+          "#radix-_r_3f_-trigger-select",
+          "#radix-_r_3l_-trigger-select"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_3b_"
+        ]
+      }
+    ],
+    "passes": 21,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T19:25:56.562Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#27272a"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "631px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "240.1px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T19:25:56.613Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/traces.filter-facets.keys.light.webm",
+      "frames": [
+        "recordings/traces.filter-facets.keys.01.light.webp",
+        "recordings/traces.filter-facets.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First move"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 11374
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Collapse sidebar, 1 control, expanded"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Guest Concierge, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T19:26:10.933Z"
+  },
+  "refusedHosts": [
+    "img.shields.io"
+  ]
+}

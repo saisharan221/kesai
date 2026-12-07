@@ -4,6 +4,8 @@
 // From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns
 //
 // Copyright (c) 2022 Umami Software, Inc. <hello@umami.is>
+// colord, whose colour maths is re-implemented here: Copyright (c) 2020 Vlad Shilov (MIT, the
+// terms below).
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 // and associated documentation files (the "Software"), to deal in the Software without

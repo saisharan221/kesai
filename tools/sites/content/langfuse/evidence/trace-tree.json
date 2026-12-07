@@ -1,0 +1,253 @@
+{
+  "capturedAt": "2026-12-07T19:32:42.824Z",
+  "instance": {
+    "tag": "v4.94.0",
+    "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9"
+  },
+  "source": {
+    "chosen": {
+      "path": "web/src/features/traces/components/VirtualizedTree.tsx",
+      "line": 45,
+      "component": "VirtualizedTree",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/traces/components/VirtualizedTree.tsx#L45",
+      "text": "export function VirtualizedTree<T extends { id: string; children: T[] }>({"
+    },
+    "tagged": {
+      "path": "web/src/features/traces/components/VirtualizedTree.tsx",
+      "line": 184,
+      "component": "VirtualizedTree",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/traces/components/VirtualizedTree.tsx#L184",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "trace-detail.trace-tree.default.light.webp",
+      "box": {
+        "x": 0.5007,
+        "y": 0.1789,
+        "w": 0.2354,
+        "h": 0.3822
+      },
+      "rect": {
+        "x": 721,
+        "y": 161,
+        "width": 339.046875,
+        "height": 344
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfe",
+        "share": 0.944,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "trace-detail.trace-tree.default.dark.webp",
+      "box": {
+        "x": 0.5007,
+        "y": 0.1789,
+        "w": 0.2354,
+        "h": 0.3822
+      },
+      "rect": {
+        "x": 721,
+        "y": 161,
+        "width": 339.046875,
+        "height": 344
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#181818",
+        "share": 0.944,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "trace-detail.trace-tree.hover.light.webp",
+      "box": {
+        "x": 0.5007,
+        "y": 0.1789,
+        "w": 0.2354,
+        "h": 0.3822
+      },
+      "rect": {
+        "x": 721,
+        "y": 161,
+        "width": 339.046875,
+        "height": 344
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfcfc",
+        "share": 0.944,
+        "distance": 5
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "trace-detail.trace-tree.hover.dark.webp",
+      "box": {
+        "x": 0.5007,
+        "y": 0.1789,
+        "w": 0.2354,
+        "h": 0.3822
+      },
+      "rect": {
+        "x": 721,
+        "y": 161,
+        "width": 339.046875,
+        "height": 344
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#181818",
+        "share": 0.809,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches every control in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 9,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T19:32:30.461Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#27272a"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "344px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "339px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T19:32:30.567Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.999
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.999
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/trace-detail.trace-tree.keys.light.webm",
+      "frames": [
+        "recordings/trace-detail.trace-tree.keys.01.light.webp",
+        "recordings/trace-detail.trace-tree.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First move"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7967
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "dialog, 17fe6f303311c0b164b937e419518c1f",
+          "tab, Trace, selected, position 1, set size 1",
+          "tablist, Trace detail scope, orientated horizontally"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "17fe6f303311c0b164b937e419518c1f"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T19:32:42.824Z"
+  },
+  "refusedHosts": [
+    "img.shields.io"
+  ]
+}

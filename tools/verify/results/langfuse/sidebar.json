@@ -1,0 +1,430 @@
+{
+  "behaviour": {
+    "passed": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "current-page-marked",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.92
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.82
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 204,
+            "h": 900
+          },
+          "original": {
+            "w": 204,
+            "h": 900
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 204,
+            "h": 900
+          },
+          "original": {
+            "w": 204,
+            "h": 900
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 204,
+            "h": 900
+          },
+          "original": {
+            "w": 204,
+            "h": 900
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 204,
+            "h": 900
+          },
+          "original": {
+            "w": 204,
+            "h": 900
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T20:41:33.817Z",
+  "kitHash": "kh1:sha256:d6160a642c9de70680e35fadab0e597cf02e4161ecc91e22b89d3bb88fcf1df6",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/sidebar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/sidebar/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/sidebar/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/sidebar/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 1,
+      "total": 3,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": false,
+          "note": "Tab from the page start never reached the part",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "Tab never landed on a control inside the part",
+          "kind": "keyboard"
+        },
+        {
+          "id": "current-page-marked",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T20:41:37.133Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=langfuse/sidebar",
+      "checkedAt": "2026-12-07T20:41:33.817Z",
+      "kitHash": "kh1:sha256:d6160a642c9de70680e35fadab0e597cf02e4161ecc91e22b89d3bb88fcf1df6",
+      "behaviour": {
+        "passed": 3,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 20,
+              "reached": 20
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Harbourlight Labs\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Go to...⌘K\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Home\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Dashboards\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Tracing\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Sessions\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Users\"",
+                "visible": true
+              },
+              {
+                "name": "a \"TopicsBETA\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Alerts\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Skills\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Prompts\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Playground\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Scores\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Evaluators\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Human annotation\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Datasets\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Experiments\"",
+                "visible": true
+              },
+              {
+                "name": "a \"AI Gateway\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Dismiss\"",
+                "visible": true
+              },
+              {
+                "name": "button \"IMInes Marlowev4.94.0 OSS\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-marked",
+            "pass": true,
+            "observed": {
+              "marked": [
+                "Tracing"
+              ]
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.964,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 900
+              },
+              "original": {
+                "w": 204,
+                "h": 900
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.948,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 900
+              },
+              "original": {
+                "w": 204,
+                "h": 900
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.958,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 900
+              },
+              "original": {
+                "w": 204,
+                "h": 900
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 82,
+            "structure": 0.885,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 900
+              },
+              "original": {
+                "w": 204,
+                "h": 900
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Harbourlight Labs"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Go to... ⌘ K"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T20:41:37.118Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/langfuse/site.json",
+      "checkedAt": "2026-12-07T20:41:37.133Z",
+      "behaviour": {
+        "passed": 1,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": false,
+            "note": "Tab from the page start never reached the part",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "Tab never landed on a control inside the part",
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-marked",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar, 1 control, expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Guest Concierge, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T19:34:59.305Z"
+      }
+    }
+  ]
+}

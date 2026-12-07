@@ -1,0 +1,37 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/langfuse/date-range.json",
+  "registryPath": "r/langfuse/date-range.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/date-range.json",
+  "files": [
+    "components/langfuse-ui.tsx",
+    "components/langfuse-date-range.tsx",
+    "tests/langfuse-date-range.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Time range."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Every preset is a button that shows a focus ring."
+    }
+  ],
+  "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Put <DateRange> in your page header; keep the chosen preset in your state.",
+  "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",
+  "sourceFiles": [
+    "web/src/components/date-picker.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "default",
+      "licence": "MIT",
+      "note": "Langfuse's ui components started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:d74d0578ab5f8b8dcdb61c6e1805728939ad2565eea813f18368ad677d83ead0"
+}

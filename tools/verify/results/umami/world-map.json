@@ -122,8 +122,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:46:25.488Z",
-  "kitHash": "kh1:sha256:c2a9963a3bd2d64cc3d97711d88459d9107b37bcf3efc0c6f8a5dfef3b246157",
+  "checkedAt": "2026-12-07T21:06:24.972Z",
+  "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
   "renders": [
     {
       "state": "default",
@@ -284,9 +284,9 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3421/demo/?part=umami/world-map",
-      "checkedAt": "2026-12-07T10:46:25.488Z",
-      "kitHash": "kh1:sha256:c2a9963a3bd2d64cc3d97711d88459d9107b37bcf3efc0c6f8a5dfef3b246157",
+      "url": "http://localhost:3431/demo/?part=umami/world-map",
+      "checkedAt": "2026-12-07T21:06:24.972Z",
+      "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
       "behaviour": {
         "passed": 4,
         "total": 4,
@@ -450,7 +450,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T10:46:29.467Z"
+        "checkedAt": "2026-12-07T21:06:28.996Z"
       }
     },
     {

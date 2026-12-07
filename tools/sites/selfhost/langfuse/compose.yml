@@ -1,0 +1,32 @@
+# Langfuse's side services only (Postgres is the shared kesai-pg; web and worker run on the host).
+name: kesai-langfuse
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.3.62.3
+    environment: { CLICKHOUSE_USER: clickhouse, CLICKHOUSE_PASSWORD: clickhouse }
+    configs: [{ source: lowmem, target: /etc/clickhouse-server/config.d/kesai.xml }]
+    ports: ["127.0.0.1:3162:8123", "127.0.0.1:3163:9000"]
+    mem_limit: 1400m
+  redis:
+    image: redis:7
+    command: --requirepass langfuse --maxmemory-policy noeviction --maxmemory 128mb
+    ports: ["127.0.0.1:3164:6379"]
+    mem_limit: 192m
+  minio:
+    image: cgr.dev/chainguard/minio
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" /data'
+    environment: { MINIO_ROOT_USER: minio, MINIO_ROOT_PASSWORD: miniosecret }
+    ports: ["127.0.0.1:3165:9000"]
+    mem_limit: 384m
+configs:
+  lowmem:
+    content: |
+      <clickhouse>
+        <max_server_memory_usage>1100000000</max_server_memory_usage>
+        <mark_cache_size>67108864</mark_cache_size>
+        <uncompressed_cache_size>0</uncompressed_cache_size>
+        <max_concurrent_queries>32</max_concurrent_queries>
+        <metric_log remove="1"/><asynchronous_metric_log remove="1"/><trace_log remove="1"/>
+        <text_log remove="1"/><part_log remove="1"/>
+      </clickhouse>

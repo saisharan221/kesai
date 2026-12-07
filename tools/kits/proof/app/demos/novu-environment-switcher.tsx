@@ -19,7 +19,10 @@ export default function Demo() {
   }, []);
   return (
     <div className="novu-ui fixed inset-0 bg-[#fbfbfb] pt-[58px] pl-3">
-      <span aria-hidden className="absolute top-[202px] left-5 flex items-center gap-2 font-medium text-[#525866] text-sm">
+      <span
+        aria-hidden
+        className="absolute top-[202px] left-5 flex items-center gap-2 font-medium text-[#525866] text-sm"
+      >
         <RiTranslate2 className="size-4" />
         Translations
       </span>
