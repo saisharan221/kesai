@@ -7,6 +7,7 @@ import { type JSX, useEffect, useState } from "react";
 import DocumensoDocumentActionsDemo from "./demos/documenso-document-actions";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
+import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import DocumensoSignaturePadDemo from "./demos/documenso-signature-pad";
 import DocumensoStatusFilterDemo from "./demos/documenso-status-filter";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
@@ -28,6 +29,7 @@ const TITLES: Record<string, string> = {
   "documenso/documents-table": "Documenso documents table",
   "documenso/status-filter": "Documenso status filter",
   "documenso/document-actions": "Documenso document actions",
+  "documenso/send-dialog": "Documenso send dialog",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -42,6 +44,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "documenso/documents-table": DocumensoDocumentsTableDemo,
   "documenso/status-filter": DocumensoStatusFilterDemo,
   "documenso/document-actions": DocumensoDocumentActionsDemo,
+  "documenso/send-dialog": DocumensoSendDialogDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
