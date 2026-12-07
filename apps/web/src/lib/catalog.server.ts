@@ -330,6 +330,7 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
     licence: lib ? libraryLicence(lib) : (credit?.licence ?? "Licence not stated"),
     adapter: p.adapter,
     adapterLabel: ADAPTER_LABELS[p.adapter] ?? p.adapter,
+    componentType: p.componentType ?? undefined,
     facts: { ...EMPTY_FACTS, ...(p.facts ?? {}) },
     sizeKB: p.sizeIncrementalGzipKb ?? p.sizeTotalGzipKb ?? null,
     install: p.installCmd ?? "",
@@ -677,7 +678,7 @@ export function getComponentDetail(lib: string, item: string): Promise<Component
       return {
         entry: toEntry(p, row.library),
         description: p.description,
-        componentType: p.componentType,
+        componentType: p.componentType ?? undefined,
         typeLabel: typeLabel(p.componentType),
         library: row.library ? toLibrarySummary(row.library) : null,
         compareCount: set ? set.entryIds.filter((id) => id !== p.id).length : 0,

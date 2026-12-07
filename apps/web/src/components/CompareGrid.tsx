@@ -1,7 +1,8 @@
 // The compare grid: the same component from many libraries, side by side. Desktop/Phone scaled to
 // fit with a width + zoom badge, Open all / Close all over postMessage, dark mode reloads previews
-// with ?mode=dark, a shared row height from reported heights, and shortlist starring. Tiles start
-// as thumbnails and only a few go live at once (see `live-frames` in @cc/core).
+// with ?mode=dark, and shortlist starring. Every tile shares one standard stage (see `standardStage`
+// in @cc/core): overlays sit at the top with room to open, the rest are centred. Tiles start as
+// thumbnails and go live on hover or focus, a few at a time (see `live-frames` in @cc/core).
 import {
   acquire,
   bundleSource,
@@ -9,8 +10,10 @@ import {
   type CompareView,
   FRAME_HEIGHT,
   factsLine,
+  isOverlayEntry,
   MIN_STAGE,
   releaseSlot,
+  standardStage,
   THUMB_CAPTURE_WIDTH,
   unpinAll,
   VIEW_WIDTH,
@@ -161,6 +164,8 @@ export function CompareGrid({
   // Big fields open with the first rows and grow on request, so the page stays scannable.
   const pages = useProgressive(`${typeLabel}:${filter}:${only}`, COMPARE_PAGE);
   const visible = stage ? matching : matching.slice(0, pages.limit);
+  // One stage size for the whole comparison (all entries, so filters and paging don't change it).
+  const stageHeight = useMemo(() => standardStage(entries, view), [entries, view]);
 
   // Heights reported by live previews (cmp:height); thumbnails fall back to the measured height.
   useEffect(() => {
@@ -396,6 +401,7 @@ export function CompareGrid({
             view={view}
             mode={mode}
             reported={heights[`${e.id}:${view}`]}
+            stageHeight={stageHeight}
             origin={origin}
             themeParam={e.adapter === "registry" ? themeParam : null}
             themeOn={Boolean(theme)}
@@ -713,6 +719,8 @@ interface TileProps {
   mode: PreviewMode;
   /** Height the live frame last reported (logical px). Used only once the reader interacts. */
   reported?: number;
+  /** The comparison's standard stage height (logical px); every tile uses it. */
+  stageHeight: number;
   origin: string;
   themeParam: string | null;
   themeOn: boolean;
@@ -727,6 +735,7 @@ function Tile({
   view,
   mode,
   reported,
+  stageHeight,
   origin,
   themeParam,
   themeOn,
@@ -848,13 +857,17 @@ function Tile({
   const thumb = view === "phone" ? e.thumbs.phone : e.thumbs[mode];
   // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
   const scaled = (px: number) => `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
-  const base = e.height[view] ?? MIN_STAGE;
-  const own = Math.min(
+  const own = Math.min(FRAME_HEIGHT, Math.max(48, e.height[view] ?? MIN_STAGE));
+  // Every tile shares the comparison's stage; it only grows past it once the reader opens something
+  // taller (a calendar, a menu) inside this preview.
+  const stageH = Math.min(
     FRAME_HEIGHT,
-    Math.max(48, touched && reported ? Math.max(base, reported) : base),
+    Math.max(stageHeight, touched && reported ? reported + 32 : 0),
   );
+  // Overlays sit at the top with room below to open into; everything else is centred.
+  const anchorTop = isOverlayEntry(e);
   // The subgrid row stretches every stage to the tallest in its row; the preview sits centred.
-  const topCss = `max(0px, calc(50% - ${scaled(own)} / 2 - ${scaled(16)}))`;
+  const topCss = anchorTop ? "0px" : `max(0px, calc(50% - ${scaled(own)} / 2 - ${scaled(16)}))`;
   const thumbWidthCss =
     view === "phone"
       ? `min(${logical}px, 100%)`
@@ -939,14 +952,17 @@ function Tile({
         )}
         // Painted in the preview's own background so the thumbnail and frame blend into the stage.
         style={{
-          backgroundColor: e.tone?.[view === "phone" && !ready ? "light" : mode],
+          // Previews without a measured tone were captured on the theme's plain page colour.
+          backgroundColor:
+            e.tone?.[view === "phone" && !ready ? "light" : mode] ??
+            (mode === "dark" && view !== "phone" ? "#0a0a0a" : "#ffffff"),
         }}
       >
-        {/* Sets the stage's own height in the stage's width units; the row may stretch it taller. */}
+        {/* Sets the stage height in the stage's width units (one standard height per comparison). */}
         <div
           aria-hidden="true"
           className="transition-[height] duration-300 ease-out motion-reduce:transition-none"
-          style={{ height: scaled(Math.max(MIN_STAGE, own + 32)) }}
+          style={{ height: scaled(stageH) }}
         />
         {thumb ? (
           <img
@@ -963,7 +979,7 @@ function Tile({
             )}
             style={{
               width: thumbWidthCss,
-              top: e.autoOpen && view === "desktop" ? 0 : topCss,
+              top: topCss,
             }}
           />
         ) : (
@@ -986,11 +1002,11 @@ function Tile({
               ready ? "opacity-100" : "opacity-0",
             )}
             style={{
-              top: e.autoOpen && view === "desktop" ? 0 : topCss,
+              top: topCss,
               width: logical,
               height:
                 e.autoOpen && view === "desktop"
-                  ? Math.min(FRAME_HEIGHT, Math.max(own + 32, 540))
+                  ? Math.min(FRAME_HEIGHT, Math.max(stageH, 540))
                   : FRAME_HEIGHT,
               transform: `scale(${scale})`,
               left: width ? Math.max(0, (width - logical * scale) / 2) : 0,
