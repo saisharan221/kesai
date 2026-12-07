@@ -335,9 +335,9 @@ function CompareType() {
                 rendered from its own source in its own default styling.
               </p>
               <p>
-                Entries are ordered featured first, then by registry ranking, then by name. We never
-                rank by taste. Copied code always keeps a header with the library, author, licence
-                and source.
+                Entries are ordered featured first, then by registry ranking, then by name, with
+                retro and novelty styles after the rest. We never rank by taste. Copied code always
+                keeps a header with the library, author, licence and source.
               </p>
             </div>
           </section>

@@ -240,7 +240,8 @@ function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEn
               clerkEnabled={clerkEnabled}
               cmsEnabled={cmsEnabled}
             />
-            <main id="main" className="flex-1">
+            {/* No footer on desktop, so the page itself keeps room below its last section. */}
+            <main id="main" className="flex-1 lg:pb-32">
               {children}
             </main>
             <div className="lg:hidden">
