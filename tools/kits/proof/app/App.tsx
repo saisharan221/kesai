@@ -21,11 +21,17 @@ import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
+import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
+import TwentyRecordTableDemo from "./demos/twenty-record-table";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
+import UmamiPagesTableDemo from "./demos/umami-pages-table";
+import UmamiWebsiteSwitcherDemo from "./demos/umami-website-switcher";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
   "twenty/command-menu": "Twenty command menu",
+  "twenty/filter-menu": "Twenty filter menu",
+  "twenty/record-table": "Twenty record table",
   "excalidraw/colour-picker": "Excalidraw colour picker",
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
@@ -42,11 +48,15 @@ const TITLES: Record<string, string> = {
   "calcom/embed-dialog": "Cal.com embed options",
   "calcom/shell-sidebar": "Cal.com app sidebar",
   "calcom/new-event-type": "Cal.com new event type",
+  "umami/pages-table": "Umami pages table",
+  "umami/website-switcher": "Umami website switcher",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
 const DEMOS: Record<string, () => JSX.Element> = {
   "twenty/command-menu": TwentyCommandMenuDemo,
+  "twenty/filter-menu": TwentyFilterMenuDemo,
+  "twenty/record-table": TwentyRecordTableDemo,
   "excalidraw/colour-picker": ExcalidrawColourPickerDemo,
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
@@ -63,6 +73,8 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/embed-dialog": CalcomEmbedDialogDemo,
   "calcom/shell-sidebar": CalcomShellSidebarDemo,
   "calcom/new-event-type": CalcomNewEventTypeDemo,
+  "umami/pages-table": UmamiPagesTableDemo,
+  "umami/website-switcher": UmamiWebsiteSwitcherDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

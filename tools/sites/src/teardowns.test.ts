@@ -222,6 +222,17 @@ describe("licence per file", () => {
     ).toBe("LicenseRef-commercial");
   });
 
+  it("reads an open-core LICENSE as its open licence: the marked files are caught by their header", () => {
+    const twenty = `This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3) as described below, with two qualifications:
+1. Certain files are licensed under a commercial license. These files are clearly marked with the following comment at the top of the file: /* @license Enterprise */
+${AGPL}`;
+    expect(classifyLicenceFile(twenty)).toBe("AGPL-3.0");
+    // A licence that is commercial throughout still is.
+    expect(classifyLicenceFile("Acme commercial license. All rights reserved.")).toBe(
+      "LicenseRef-commercial",
+    );
+  });
+
   it("takes the nearest evidence: header, @license, LICENSE, package.json", async () => {
     const read = repo({
       LICENSE: AGPL,

@@ -86,8 +86,16 @@ export function classifyLicenceFile(text: string): string | null {
     /Permission is hereby granted|Redistribution and use|Licensed under the Apache|GNU (AFFERO |LESSER )?GENERAL PUBLIC|Mozilla Public License|Permission to use, copy/i.test(
       t,
     );
+  // Open core: an open licence for the tree, commercial terms only for files marked as such
+  // (Twenty: "Certain files are licensed under a commercial license … marked with /* @license
+  // Enterprise */"). The marked files are caught by their own header; the rest is the open licence.
+  const openCore =
+    grants &&
+    /(certain|some|specific) files[^.]*(commercial|enterprise)|files (that are |which are )?(clearly )?marked/i.test(
+      t,
+    );
   if (
-    /commercial licen[cs]e|enterprise licen[cs]e/i.test(t) ||
+    (!openCore && /commercial licen[cs]e|enterprise licen[cs]e/i.test(t)) ||
     (/all rights reserved/i.test(t) && !grants)
   ) {
     return "LicenseRef-commercial";

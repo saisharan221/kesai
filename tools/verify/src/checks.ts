@@ -10,6 +10,9 @@ import { CHECKS } from "./suite.ts";
 // Loaded for what it adds to CHECKS: a toolbar's checks.
 import "./booker.ts";
 import "./colourpicker.ts";
+import "./combobox.ts";
+import "./table.ts";
+import "./tabs.ts";
 import "./datepicker.ts";
 import "./nav.ts";
 import "./schedule.ts";

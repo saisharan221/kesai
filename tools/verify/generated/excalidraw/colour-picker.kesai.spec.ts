@@ -46,6 +46,11 @@ export interface Adapter {
    * Excalidraw shows its Stroke swatch only while shapes are selected (click the canvas, ⌘A).
    */
   before?: { click?: { x: number; y: number }; keys?: string[] };
+  /**
+   * A table: how a person puts keyboard focus on a cell, when a plain click doesn't. Click this,
+   * then press the keys. Twenty opens a cell's editor on click: Escape, then Arrow Left.
+   */
+  focusCell?: { click: string; keys?: string[] };
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -428,20 +433,29 @@ export const CHECKS: Record<string, Check> = {
     const urlBefore = page.url();
     await tagPart(page, a);
     const textBefore = await outsideText(page);
+    const listShown = () => visible(page, `${a.part} :is(${a.item})`);
     await page.keyboard.press("Enter");
     await wait(page, 1500);
+    // A menu whose item opens a next step in place (a field's value input) stays open with the
+    // list gone and the chosen item named: that ran it too.
+    const partText = await page
+      .locator(a.part)
+      .first()
+      .textContent({ timeout: 500 })
+      .catch(() => null);
+    const nextStep = !!partText && !!target && partText.includes(target) && !(await listShown());
     const runs = await page.evaluate(
       () => (window as unknown as { __kesaiRuns?: string[] }).__kesaiRuns ?? [],
     );
     const urlAfter = page.url();
     const pageChanged = (await outsideText(page)) !== textBefore;
-    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged);
-    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged };
+    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep);
+    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged, nextStep };
     return pass
       ? { pass, observed }
       : {
           pass,
-          note: `Enter on "${target}" fired no kesai:run event and changed neither the URL nor anything outside the part`,
+          note: `Enter on "${target}" fired no kesai:run event, changed neither the URL nor anything outside the part, and opened no next step for it`,
           observed,
         };
   },
@@ -1477,7 +1491,8 @@ export const COLOURPICKER_CHECKS: Record<string, Check> = {
         const b = document.querySelector(part)?.querySelector(hl);
         const attr = (n: string) => b?.getAttribute(n) ?? null;
         return {
-          label: attr("aria-label"),
+          // A colour is named by aria-label; a list row (a website) by its text.
+          label: attr("aria-label") ?? (b?.textContent?.trim() || null),
           pressed: attr("aria-pressed"),
           checked: attr("aria-checked"),
           current: attr("aria-current"),
@@ -1486,14 +1501,14 @@ export const COLOURPICKER_CHECKS: Record<string, Check> = {
       },
       { part: a.part, hl: a.highlighted },
     );
-    if (!o.label) return { pass: false, note: "No colour is marked current", observed: o };
+    if (!o.label) return { pass: false, note: "No item is marked current", observed: o };
     const on = (v: string | null) => !!v && v !== "false";
     const pass =
       o.pressed === "true" || o.checked === "true" || on(o.current) || o.selected === "true";
     if (pass) return { pass, observed: o };
     return {
       pass,
-      note: `The current colour ("${o.label}") is marked only by its look; aria-pressed, -checked, -current and -selected are all unset`,
+      note: `The current item ("${o.label}") is marked only by its look; aria-pressed, -checked, -current and -selected are all unset`,
       observed: o,
     };
   },

@@ -96,7 +96,7 @@ const spec: PartSpec = {
     {
       state: "empty",
       variants: ["light", "dark"],
-      note: 'A search with no match shows "No results found"',
+      note: '"zzz" typed: no website matches, so "No results found"',
       drive: async (page) => {
         await page.locator(SEARCH).fill("zzz");
         await waitForItems(page, (xs) => xs.length === 0);
