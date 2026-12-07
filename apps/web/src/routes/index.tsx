@@ -20,7 +20,7 @@ import { faqPageJsonLd, jsonLdScript, seo, webSiteJsonLd } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 
 /** The board's type when nothing is published yet (the section shows its empty callout). */
-const DEFAULT_STAGE_TYPE = "slider";
+const DEFAULT_STAGE_TYPE = "card";
 const HOME_DESCRIPTION =
   "Compare UI components across libraries with live previews, measured sizes, and Kesai MCP so your AI coding agent installs the component you choose.";
 

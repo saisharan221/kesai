@@ -1286,19 +1286,18 @@ const HERO_TYPES = [
   "combobox",
   "calendar",
 ];
-/** The landing board's comparison: sliders, because no two libraries build one alike. */
-const STAGE_TYPE = "slider";
-// Sliders that each take a different idea of the control, at similar sizes. Extras cover any that
-// drop out of the set, so the board never falls through to a bare default.
+/** The landing board's comparison: cards, where each library's idea of one shows at a glance. */
+const STAGE_TYPE = "card";
+// Real cards of similar size, each a different job (ticket, flight status, brief, stats). Extras
+// cover any that drop out of the set, so the board never falls through to a bare default.
 const STAGE_IDS = [
-  "kokonutui/liquid-slider",
-  "watermelon/adaptive-slider",
-  "smoothui/exposure-slider",
-  "diceui/angle-slider-demo",
-  "ballmac/slider-demo",
-  "audio-ui/xypad-bipolar-range-demo",
-  "react-aria-components/slider",
-  "mantine/slider",
+  "kokonutui/card-flip",
+  "componentry/flight-status-card",
+  "shadcnuikit/card1",
+  "ballmac/card-demo",
+  "siteplane/card-demo",
+  "tailwind-admin/feed-cards",
+  "eldoraui/card-flip-hover-demo",
 ];
 /** Libraries tried first for "Drag the line": well-made, familiar, and fair to compare. */
 const SWIPE_LEAD_LIBS = [
