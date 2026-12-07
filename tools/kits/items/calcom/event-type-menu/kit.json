@@ -1,0 +1,35 @@
+{
+  "site": "calcom",
+  "screen": "event-types",
+  "part": "event-type-menu",
+  "title": "Cal.com-style event type actions menu",
+  "description": "The \"…\" button at the end of an event type's row and its menu: Edit, Duplicate, Embed, then Delete in red under a rule. A menu button with roving focus, typeahead, Home/End, and focus back on the button when it closes.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/event-type-menu.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "calcom-event-type-menu.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "event-type-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/event-type-menu.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <EventTypeMenu /> or <EventTypeActions />. Rows dispatch kesai:run and call onSelect; pass items, open/onOpenChange, align and triggerLabel to adjust.",
+  "theme": "Cal.com's light and dark looks as scoped --ketm-* variables; dark follows .dark on <html> or the system. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus."
+}

@@ -4,6 +4,18 @@
 // page's live "See it" frame. The page is marked data-kesai-reproduction: everything on it is the
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
+import CalcomBookerDemo from "./demos/calcom-booker";
+import CalcomBookingsTabsDemo from "./demos/calcom-bookings-tabs";
+import CalcomCommandMenuDemo from "./demos/calcom-command-menu";
+import CalcomDateOverrideDemo from "./demos/calcom-date-override";
+import CalcomEmbedDialogDemo from "./demos/calcom-embed-dialog";
+import CalcomEventSetupNavDemo from "./demos/calcom-event-setup-nav";
+import CalcomEventTypeMenuDemo from "./demos/calcom-event-type-menu";
+import CalcomLocationSelectDemo from "./demos/calcom-location-select";
+import CalcomNewEventTypeDemo from "./demos/calcom-new-event-type";
+import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
+import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
+import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
 import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
 import DocumensoDocumentActionsDemo from "./demos/documenso-document-actions";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
@@ -16,11 +28,17 @@ import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
+import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
+import TwentyRecordTableDemo from "./demos/twenty-record-table";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
+import UmamiPagesTableDemo from "./demos/umami-pages-table";
+import UmamiWebsiteSwitcherDemo from "./demos/umami-website-switcher";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
   "twenty/command-menu": "Twenty command menu",
+  "twenty/filter-menu": "Twenty filter menu",
+  "twenty/record-table": "Twenty record table",
   "excalidraw/colour-picker": "Excalidraw colour picker",
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
@@ -32,11 +50,27 @@ const TITLES: Record<string, string> = {
   "documenso/document-actions": "Documenso document actions",
   "documenso/send-dialog": "Documenso send dialog",
   "documenso/command-menu": "Documenso command menu",
+  "calcom/booker": "Cal.com booker",
+  "calcom/weekly-schedule": "Cal.com weekly hours",
+  "calcom/date-override": "Cal.com date override",
+  "calcom/command-menu": "Cal.com command menu",
+  "calcom/event-type-menu": "Cal.com event type menu",
+  "calcom/bookings-tabs": "Cal.com bookings tabs",
+  "calcom/reject-dialog": "Cal.com reject dialog",
+  "calcom/location-select": "Cal.com location select",
+  "calcom/event-setup-nav": "Cal.com event setup nav",
+  "calcom/embed-dialog": "Cal.com embed options",
+  "calcom/shell-sidebar": "Cal.com app sidebar",
+  "calcom/new-event-type": "Cal.com new event type",
+  "umami/pages-table": "Umami pages table",
+  "umami/website-switcher": "Umami website switcher",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
 const DEMOS: Record<string, () => JSX.Element> = {
   "twenty/command-menu": TwentyCommandMenuDemo,
+  "twenty/filter-menu": TwentyFilterMenuDemo,
+  "twenty/record-table": TwentyRecordTableDemo,
   "excalidraw/colour-picker": ExcalidrawColourPickerDemo,
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
@@ -48,6 +82,20 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "documenso/document-actions": DocumensoDocumentActionsDemo,
   "documenso/send-dialog": DocumensoSendDialogDemo,
   "documenso/command-menu": DocumensoCommandMenuDemo,
+  "calcom/booker": CalcomBookerDemo,
+  "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
+  "calcom/date-override": CalcomDateOverrideDemo,
+  "calcom/command-menu": CalcomCommandMenuDemo,
+  "calcom/event-type-menu": CalcomEventTypeMenuDemo,
+  "calcom/bookings-tabs": CalcomBookingsTabsDemo,
+  "calcom/reject-dialog": CalcomRejectDialogDemo,
+  "calcom/location-select": CalcomLocationSelectDemo,
+  "calcom/event-setup-nav": CalcomEventSetupNavDemo,
+  "calcom/embed-dialog": CalcomEmbedDialogDemo,
+  "calcom/shell-sidebar": CalcomShellSidebarDemo,
+  "calcom/new-event-type": CalcomNewEventTypeDemo,
+  "umami/pages-table": UmamiPagesTableDemo,
+  "umami/website-switcher": UmamiWebsiteSwitcherDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

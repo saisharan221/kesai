@@ -215,23 +215,14 @@ describe("committed content", () => {
   // - top-level screenshot .webp: at most 5 MB per site and 300 KB per file;
   // - recordings/ (.webm plus their frame .webp): at most 4 MB per site and 300 KB per .webm.
   // Earlier captures (legacy sites) sit well under both today, so they keep their totals with no
-  // exception. Screenshots encode at WEBP quality 70 (src/capture.ts); shrink files, don't raise these.
+  // exception. Capture runs src/slim.ts on state screenshots and recordings as it writes them;
+  // shrink files, don't raise these.
   const MB = 1024 * 1024;
   const KB = 1024;
   const SCREENSHOTS_PER_SITE = 5 * MB;
   const SCREENSHOT_PER_FILE = 300 * KB;
   const RECORDINGS_PER_SITE = 4 * MB;
   const WEBM_PER_FILE = 300 * KB;
-  // Recordings committed before this budget, kept at their size until they are re-encoded.
-  // They may shrink or go, never grow; don't add to this list.
-  const OVERSIZED_WEBM: Record<string, number> = {
-    "excalidraw/recordings/help.help-dialog.open-tab-scroll-close.light.webm": 868_300,
-    "excalidraw/recordings/properties.colour-picker.open-arrow-tab-close.light.webm": 489_852,
-    "twenty/recordings/companies.command-menu.open-arrow-enter-escape.light.webm": 1_339_088,
-    "umami/recordings/date-range.date-range.open-pick-range-cancel.light.webm": 1_325_140,
-    "umami/recordings/overview.pages-table.tabs-then-rows.light.webm": 549_194,
-    "umami/recordings/website-switcher.website-switcher.open-arrow-escape.light.webm": 838_682,
-  };
   const kb = (bytes: number) => `${Math.round(bytes / KB)} KB`;
   const filesIn = (dir: string) =>
     fs.existsSync(dir)
@@ -258,9 +249,8 @@ describe("committed content", () => {
       );
       for (const f of recordings.filter((r) => r.name.endsWith(".webm"))) {
         const file = `${slug}/recordings/${f.name}`;
-        const cap = OVERSIZED_WEBM[file] ?? WEBM_PER_FILE;
-        if (f.bytes > cap)
-          problems.push(`${file} is ${kb(f.bytes)}; a recording may be ${kb(cap)}`);
+        if (f.bytes > WEBM_PER_FILE)
+          problems.push(`${file} is ${kb(f.bytes)}; a recording may be 300 KB`);
       }
       const recTotal = recordings.reduce((sum, f) => sum + f.bytes, 0);
       if (recTotal > RECORDINGS_PER_SITE)

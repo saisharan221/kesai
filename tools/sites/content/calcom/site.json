@@ -1,0 +1,1550 @@
+{
+  "slug": "calcom",
+  "name": "Cal.com",
+  "url": "https://cal.com",
+  "category": "scheduling",
+  "summary": "Open-source scheduling: a public booker, event types, weekly availability and a bookings list.",
+  "ossAlternativeTo": "Calendly",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/calcom/cal.com",
+  "version": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/calcom/seed: one made-up host (Mara Quillon of Quillon Studio, quillon.example) with five event types, two schedules, ten bookings with made-up guests on .example domains; no connected apps, no teams. Upstream's demo seed is not used.",
+    "fictional": true
+  },
+  "position": 34,
+  "logo": {
+    "source": "https://cal.com/apple-icon.png?apple-icon.3ttu6-hm-t9l0.png?dpl=dpl_CYtmNGuWHh6iFn5Bz6Hp1d1KZp5K"
+  },
+  "archived": false,
+  "builtWith": [],
+  "screens": [
+    {
+      "slug": "booker",
+      "title": "Public booking page",
+      "route": "/mara/intro-call",
+      "patterns": [
+        "calendar",
+        "form"
+      ],
+      "mode": "website",
+      "density": "airy",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "[data-testid=\"day\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:14.808Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 16, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 10, 59],
+        "radius": [8, 10],
+        "accentCount": 1,
+        "accents": [
+          "#00d492"
+        ],
+        "controlHeight": 59,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#d1d5db",
+          "accent": "#00d492"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "spacing": "59px is not a spacing step: the date picker's day cells keep square with a top padding equal to their 59px width."
+        }
+      },
+      "parts": [
+        {
+          "slug": "booker",
+          "label": "Booker",
+          "summary": "Event details, a month of bookable days and the picked day's time slots in three columns.",
+          "type": "calendar",
+          "selector": "[data-testid=\"booker-container\"]",
+          "pad": 0,
+          "box": { "x": 0.1389, "y": 0.1835, "w": 0.7222, "h": 0.5442 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
+          "builtWith": {
+            "name": "Cal.com Booker",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/Booker.tsx",
+            "note": "Its own component; the month grid is Cal.com's DatePicker."
+          },
+          "notes": "Three columns in a 1040px bordered box: 280px event details, a 7-column month grid of 59px rounded day tiles (open days filled grey, closed days plain text, today marked with a dot), and a 240px column of full-width slot buttons under the day's name and a 12h/24h toggle.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "knowns-ui/calendar",
+              "score": 0.657,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Month grid with weekday headings and previous/next month arrows",
+                  "One selected day highlighted on a dark fill"
+                ],
+                "missing": [
+                  "Event details column (host, title, duration, location, timezone) beside the grid",
+                  "Days with no free slots dimmed and not selectable",
+                  "A column of time slots for the picked day, with 12h/24h switch",
+                  "Arrow-key movement across days and weeks (the original's grid takes it)"
+                ],
+                "differs": [
+                  "Cal.com's grid is part of a three-column booking flow, not a standalone date field",
+                  "Day cells are 59px squares with a dot under today; the match's cells are about 28px"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/modules/bookings/components/Booker.tsx",
+            "line": 58,
+            "component": "BookerComponent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/Booker.tsx#L58"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Intro call on load: today is picked and its slots listed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the next open day: its tile darkens"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start onto the first open day: a ring around the tile"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The fourth open day clicked: its tile goes dark and the slot column shows its times"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "day-names", "check": "Each open day is announced with its full date, not only its number", "pass": false, "note": "the day button is named \"7 Today\": the number alone, with no month, weekday or year" },
+              { "id": "day-arrows", "check": "Arrow Right moves focus to the next day and Arrow Down to the same weekday a week later", "pass": false, "note": "focus stayed on day 7 → 7 → 7 (button \"7Today\"): each day is its own Tab stop and arrow keys do nothing" },
+              { "id": "day-enter-shows-slots", "check": "Enter on an open day picks it and the slot column lists that day's times", "pass": true },
+              { "id": "selected-day-exposed", "check": "The picked day is exposed as selected (aria-pressed, aria-selected or aria-current)", "pass": false, "note": "the picked day only changes colour: no aria-pressed, aria-selected or aria-current, so a screen reader cannot tell which day is picked" },
+              { "id": "closed-days-disabled", "check": "Days with no slots are disabled and skipped by Tab", "pass": true },
+              { "id": "month-next", "check": "The next-month button has a name and Enter on it shows the next month", "pass": true },
+              { "id": "slot-enter-runs", "check": "Enter on a time slot picks it and moves on to the booking form", "pass": true },
+              { "id": "format-toggle", "check": "The 12h/24h toggle switches every slot between 12- and 24-hour times", "pass": true },
+              { "id": "focus-visible", "check": "Days, the month buttons and slots show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T01:50:00.056Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "event-types",
+      "title": "Event types",
+      "route": "/event-types",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Intro call",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:23.011Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 11, 8],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 16, 24],
+        "radius": [8, 4, 10],
+        "accentCount": 2,
+        "accents": [
+          "#74331b",
+          "#00c950"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#6b7280",
+          "border": "#e5e7eb",
+          "accent": "#74331b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px."
+        }
+      },
+      "parts": [
+        {
+          "slug": "event-type-menu",
+          "label": "Event type actions",
+          "summary": "A row's actions menu: Edit, Duplicate, Embed, then Delete under a rule.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 12,
+          "box": { "x": 0.8044, "y": 0.177, "w": 0.1694, "h": 0.19 },
+          "builtWith": {
+            "name": "Radix Dropdown Menu (Cal.com's Dropdown wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dropdown/Dropdown.tsx",
+            "note": null
+          },
+          "notes": "220px menu, radius 14, 1px border, soft shadow, 4px padding; 32px rows with a 16px icon, 8px gap, 14px label; Delete in red below a 1px rule; opens under the … button, right-aligned.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "hextaui/dropdown-menu-demo",
+              "score": 0.56,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Menu opened from a trigger button, positioned under it and aligned to its right edge",
+                  "Arrow keys move a highlight through the rows; Enter runs one; Escape closes and returns focus"
+                ],
+                "missing": [
+                  "An icon before each label (pencil, copy, code, trash)",
+                  "A rule before the destructive Delete row, which is red"
+                ],
+                "differs": [
+                  "Rows are 32px with a 10px radius; the match's rows are tighter",
+                  "Cal.com's trigger is the third button of a three-button group"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+            "line": 284,
+            "component": "InfiniteEventTypeList",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/event-types/views/event-types-listing-view.tsx#L284"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Enter on Intro call's … button: Edit, Duplicate, Embed, a rule, Delete in red; Edit highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Duplicate: a grey row"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice from the keyboard-opened menu: Embed highlighted"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T03:18:41.763Z"
+            }
+          }
+        },
+        {
+          "slug": "command-menu",
+          "label": "Command menu",
+          "summary": "⌘K search over bookings, pages, settings and actions, with a key hint footer.",
+          "type": "command-menu",
+          "selector": "div:has(> [data-kesai-src=\"apps/web/modules/shell/Kbar.tsx:339\"])",
+          "pad": 16,
+          "box": { "x": 0.2667, "y": 0.1222, "w": 0.4667, "h": 0.5622 },
+          "builtWith": {
+            "name": "kbar",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/Kbar.tsx",
+            "note": null
+          },
+          "notes": "640px panel near the top of a dimmed page, radius 6, large shadow: a search row with a 16px icon and a 1px rule under it, bold upper-case 12px group headings, 40px rows (14px text, highlighted row grey with a left bar), a footer of key hints.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "blocks-so/command-menu-02",
+              "score": 0.669,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Search field above grouped results with group headings",
+                  "Arrow keys move one highlighted row while focus stays in the field; Enter runs it",
+                  "Right-aligned shortcut hints on rows"
+                ],
+                "missing": [
+                  "Results that come from the account (event types, bookings by name) as well as fixed pages",
+                  "Opening with ⌘K from anywhere in the app"
+                ],
+                "differs": [
+                  "Cal.com's group headings are role=option, so they take part in arrow movement; cmdk skips them"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/modules/shell/Kbar.tsx",
+            "line": 332,
+            "component": "KBarContent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/Kbar.tsx#L332"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "⌘K on Event types: the search field over Upcoming (the host's next bookings), first row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth booking (Ines Calloway): the highlight follows the pointer"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down three times: the highlight on the fourth booking (Ines Calloway)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"avail\": the rows narrow to availability pages and actions",
+              "box": { "x": 0.2667, "y": 0.1222, "w": 0.4667, "h": 0.5356 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "⌘K opens the menu and focus lands in the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to where it was before ⌘K", "pass": true },
+              { "id": "dialog-named", "check": "The menu has an accessible name", "pass": false, "note": "no dialog role or name around the menu: only the search field's placeholder describes it" },
+              { "id": "focus-visible", "check": "The search field shows where focus is", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
+              ],
+              "checkedAt": "2026-12-07T02:45:54.964Z"
+            }
+          }
+        },
+        {
+          "slug": "new-event-type",
+          "label": "New event type",
+          "summary": "Title, URL slug, description and duration in a dialog, with Close and Continue.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]:has([data-testid=\"event-type-quick-chat\"])",
+          "pad": 16,
+          "box": { "x": 0.2944, "y": 0.1411, "w": 0.4111, "h": 0.7178 },
+          "boxPhone": { "x": 0, "y": 0.1055, "w": 1, "h": 0.7891 },
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": null
+          },
+          "notes": "560px dialog, radius 12, 32px padding: a 20px title and muted subtitle, 14px labels over 32px inputs (the URL field carries a /mara/ prefix, duration a minutes suffix), a small rich-text box, and a footer under a rule with Close and a dark Continue.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "blocks-so/dialog-10",
+              "score": 0.682,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Modal form with a title, subtitle, labelled fields and a footer with Cancel and a dark primary button",
+                  "Title, description and location-style fields stacked full width"
+                ],
+                "missing": [
+                  "URL field with a fixed /owner/ prefix whose slug follows the title as you type",
+                  "Duration field with a minutes suffix",
+                  "Bold and Italic toolbar above the description"
+                ],
+                "differs": [
+                  "Cal.com's footer sits on a grey band under a rule; the match's buttons sit on the dialog fill",
+                  "The match has date and time pickers this dialog does not"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/features/eventtypes/components/CreateEventTypeForm.tsx",
+            "line": 21,
+            "component": "CreateEventTypeForm",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/eventtypes/components/CreateEventTypeForm.tsx#L21"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "New clicked: the empty form, 15 minutes prefilled; focus stays on the page"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from Title into the URL field: its ring"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Typed \"Portfolio review\" in Title: the URL slug follows as portfolio-review"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Continue"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": false, "note": "focus stayed on body \"\"" },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to the page body" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": false, "note": "no ring on: (unnamed)" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 1, "help": "ARIA input fields must have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T02:21:42.209Z"
+            }
+          }
+        },
+        {
+          "slug": "embed-dialog",
+          "label": "Embed options",
+          "summary": "Four cards to choose how to embed the booker: inline, floating, on click or email.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]:has([data-testid=\"inline\"])",
+          "pad": 16,
+          "box": { "x": 0.1, "y": 0.2219, "w": 0.8, "h": 0.5563 },
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": null
+          },
+          "notes": "1120px dialog, 40px padding: a 24px heading and muted line, then four 248px cards (radius 8, muted fill, 24px padding), each a 198x171 line diagram over a 16px bold name and a 14px muted sentence.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "chakra-ui/dialog",
+              "score": 0.638,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal dialog with a title and supporting line, Escape to close and a focus trap"
+                ],
+                "missing": [
+                  "Four option cards in a row, each a line illustration over a name and one sentence",
+                  "Cards that act as buttons and move on to the chosen embed's code",
+                  "A 1120px wide layout"
+                ],
+                "differs": [
+                  "The match is a narrow text dialog with footer buttons; Cal.com's has no footer"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/modules/embed/components/Embed.tsx",
+            "line": 199,
+            "component": "ChooseEmbedTypesDialogContent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/embed/components/Embed.tsx#L199"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Embed chosen from Intro call's menu: Inline embed, Floating pop-up button, Pop up via element click and Email embed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second card: a darker card"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab once from the first card: focus on the second"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "menu-enter-opens", "check": "Enter on the … menu's Embed row opens the embed dialog", "pass": false, "note": "the Embed row takes the highlight, but Enter closes the menu and no dialog opens: only a pointer click reaches it" },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to the page body" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": false, "note": "no ring on: Inline embedLoads your event type directly inline with your" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T02:25:48.835Z"
+            }
+          }
+        },
+        {
+          "slug": "shell-sidebar",
+          "label": "App sidebar",
+          "summary": "The app's left column: user menu, search and main links with a count badge.",
+          "type": "sidebar",
+          "selector": "aside[data-kesai-src=\"apps/web/modules/shell/SideBar.tsx:81\"]",
+          "pad": 8,
+          "box": { "x": 0, "y": 0, "w": 0.1611, "h": 1 },
+          "builtWith": {
+            "name": "Cal.com SideBar and Navigation",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/navigation/Navigation.tsx",
+            "note": "Plain links and buttons; no headless library."
+          },
+          "notes": "A grey column: the user menu and search on top, then 40px links (16px icon, 14px label), the current one on a darker grey fill (radius 6); Bookings carries an amber count badge; Apps and Insights unfold their sub-links.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "siteplane/sidebar-demo",
+              "score": 0.566,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Fixed left column with a workspace/user switcher on top, a search entry, then icon + label links",
+                  "Current link on a grey fill; collapsible groups"
+                ],
+                "missing": [
+                  "A count badge on a link (Bookings shows unconfirmed bookings)",
+                  "Utility links and a copyright line pinned to the bottom"
+                ],
+                "differs": [
+                  "Cal.com's column is 224px on #f6f7f9 with 32px links; the match is wider with section headings",
+                  "Cal.com's user menu shows an avatar with a presence dot"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/modules/shell/navigation/Navigation.tsx",
+            "line": 230,
+            "component": "Navigation",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/navigation/Navigation.tsx#L230"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "On Event types: its link on a grey fill; Bookings shows 2 unconfirmed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Availability: a grey fill"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start onto Event types: a ring around the link"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Apps clicked: App store and Installed apps unfold under it"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "nav-named", "check": "The links sit in a navigation landmark with a name that says what it navigates", "pass": false, "note": "the <nav> has no name, so it is announced as plain \"navigation\" beside the page's other navs" },
+              { "id": "current-page-exposed", "check": "The current section's link carries aria-current", "pass": true },
+              { "id": "links-named", "check": "Every link has an accessible name", "pass": true },
+              { "id": "links-tab-order", "check": "Tab visits every top-level link once, top to bottom, and nothing hidden", "pass": false, "note": "Tab visited 0, 1, -1, 2, 3, 4, 5, 6 (ended on a \"Workflows\")" },
+              { "id": "link-focus-visible", "check": "The focused link shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 3, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T03:12:20.213Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "event-setup",
+      "title": "Event type setup",
+      "route": "/event-types/9101?tabName=setup",
+      "patterns": [
+        "settings",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "input[name=\"title\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:31.030Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 8],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 24],
+        "radius": [8, 10],
+        "accentCount": 2,
+        "accents": [
+          "#2b7fff",
+          "#74331b"
+        ],
+        "controlHeight": 33,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#d1d5db",
+          "accent": "#2b7fff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px."
+        }
+      },
+      "parts": [
+        {
+          "slug": "location-select",
+          "label": "Location select",
+          "summary": "Where the meeting happens: a list of places in four groups, each with a small icon.",
+          "type": "select",
+          "selector": "div:has(> [role=\"listbox\"][id^=\"react-select\"])",
+          "pad": 12,
+          "box": { "x": 0.3757, "y": 0.7111, "w": 0.5708, "h": 0.2889 },
+          "boxPhone": { "x": 0.0538, "y": 0.7026, "w": 0.8103, "h": 0.2974 },
+          "builtWith": {
+            "name": "react-select (Cal.com's Select wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/form/select/Select.tsx",
+            "note": null
+          },
+          "notes": "Opens under an 800px field: radius 8, 1px border, soft shadow; grey upper-case group labels, 36px rows with a 14px icon and 14px label; the current place in a darker row with a check.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "chakra-ui/select",
+              "score": 0.773,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Read-only select that opens a list under a full-width field",
+                  "Options grouped under headings; current option marked",
+                  "Arrow keys move, Enter picks, Escape closes with focus kept on the field"
+                ],
+                "missing": [
+                  "An icon before every option and in the field for the picked one",
+                  "A remove (×) button beside the field"
+                ],
+                "differs": [
+                  "Chakra's highlight is exposed through aria-activedescendant; Cal.com's is visual only",
+                  "Cal.com's list is 248px tall and scrolls; option rows 36px"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/features/form/components/LocationSelect.tsx",
+            "line": 83,
+            "component": "LocationSelect",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/form/components/LocationSelect.tsx#L83"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The select clicked: seven places in four groups, In Person (Organizer Address) the current one"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Link meeting: a grey row"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: the highlight moves two rows down from the current place"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Arrow Down on the field opens the list and focus stays in the field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next option", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted option is exposed (aria-activedescendant on the field)", "pass": false, "note": "aria-activedescendant \"null\" vs highlighted \"react-select-2-option-2-0\"" },
+              { "id": "enter-runs", "check": "Enter picks the highlighted option and closes the list", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the list", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus stays in the field", "pass": true },
+              { "id": "focus-visible", "check": "The focused field shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:39:10.842Z"
+            }
+          }
+        },
+        {
+          "slug": "event-setup-nav",
+          "label": "Event type sections",
+          "summary": "A column of section links for one event type, each with a one-line summary.",
+          "type": "tabs",
+          "selector": "nav[data-kesai-src=\"packages/ui/components/navigation/tabs/VerticalTabs.tsx:32\"]",
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.0844, "w": 0.1889, "h": 0.4933 },
+          "builtWith": {
+            "name": "Cal.com VerticalTabs",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/navigation/tabs/VerticalTabs.tsx",
+            "note": "Plain links; no headless library."
+          },
+          "notes": "256px column of 50px links, 4px apart: a 16px icon, a 14px title with a 12px grey summary under it; the current one on a grey fill (radius 8) with a chevron at the right.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "hextaui/tabs-demo",
+              "score": 0.611,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A set of section switches with one current item on a filled background"
+                ],
+                "missing": [
+                  "Vertical layout with a one-line summary under each title",
+                  "Each item a real link (?tabName=…) carrying aria-current, not a tab",
+                  "A chevron on the current item and a 16px icon on each"
+                ],
+                "differs": [
+                  "The match is a horizontal tab list with arrow-key roving focus; Cal.com's links are each in the Tab order"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/modules/event-types/components/EventTypeLayout.tsx",
+            "line": 57,
+            "component": "EventTypeSingleLayout",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/event-types/components/EventTypeLayout.tsx#L57"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Intro call on Basics: Basics on a grey fill with a chevron; seven more sections below"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Limits: a lighter grey fill"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start onto Basics: a ring around the link"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Availability clicked: the grey fill and chevron move to it"
+            }
+          ],
+          "a11y": {
+            "role": "navigation",
+            "keyboard": [
+              { "id": "nav-named", "check": "The links sit in a navigation landmark with a name that says what it navigates", "pass": false, "note": "the <nav> is named \"Tabs\", which says nothing about what it navigates (the page has a second nav also named \"Tabs\")" },
+              { "id": "current-page-exposed", "check": "The current section's link carries aria-current", "pass": true },
+              { "id": "links-named", "check": "Every link has an accessible name", "pass": true },
+              { "id": "links-tab-order", "check": "Tab visits every link once, top to bottom", "pass": true },
+              { "id": "link-focus-visible", "check": "The focused link shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T03:19:38.949Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "availability",
+      "title": "Availability schedule",
+      "route": "/availability/9001",
+      "patterns": [
+        "settings",
+        "calendar"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Monday",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:39.018Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 8, 16, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 24],
+        "grid": 4,
+        "radius": [10, 8],
+        "accentCount": 2,
+        "accents": [
+          "#74331b",
+          "#00c950"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#e5e7eb",
+          "accent": "#74331b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px.",
+          "spacing": "6px is real: the sidebar links and menu rows use 6px vertical padding (6px 8px), a half step on the 4px grid."
+        }
+      },
+      "parts": [
+        {
+          "slug": "weekly-schedule",
+          "label": "Weekly hours",
+          "summary": "A switch per weekday, its start and end times, and buttons to add or copy a range.",
+          "type": "form",
+          "selector": "[data-kesai-src=\"packages/platform/atoms/availability/AvailabilitySettings.tsx:668\"]",
+          "pad": 0,
+          "box": { "x": 0.1722, "y": 0.1067, "w": 0.4944, "h": 0.4244 },
+          "boxPhone": { "x": 0.0205, "y": 0.1244, "w": 0.959, "h": 0.7417 },
+          "builtWith": {
+            "name": "Cal.com ScheduleComponent",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/ScheduleComponent.tsx",
+            "note": null
+          },
+          "notes": "Bordered card, 16px padding, rows 36px tall with 16px between: a 44x24 switch and the day name in a 128px column, then 100px start and end selects joined by a dash, a plus and a copy icon button (36px). Off days show only the switch and name.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/features/schedules/components/ScheduleComponent.tsx",
+            "line": 183,
+            "component": "ScheduleComponent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/ScheduleComponent.tsx#L183"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Working hours: Monday to Friday on, 09:00–17:00; Saturday and Sunday off"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Monday's add-range button: a tinted square behind the plus"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on Monday's switch: a ring around the track"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Saturday switched on: its row gains the default 09:00–17:00 range",
+              "boxPhone": { "x": 0.0205, "y": 0.1244, "w": 0.959, "h": 0.8033 }
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Monday's start time opened: a list of 15-minute times with 09:00 checked"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Plus on Monday: a second range, 17:00–18:00, under the first with a remove button",
+              "box": { "x": 0.1722, "y": 0.1067, "w": 0.4944, "h": 0.4733 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "switches-named", "check": "Every day's switch is announced with the day's name", "pass": true },
+              { "id": "switch-toggles", "check": "Space on an off day's switch turns it on and shows its time range", "pass": true },
+              { "id": "time-fields-named", "check": "Each start and end time field is announced with its day and whether it is the start or end", "pass": false, "note": "Monday's start field is named \"\" and its end field \"\": a screen reader hears \"combobox\" with no day and no start or end" },
+              { "id": "time-select-keyboard", "check": "Arrow Down on a time field opens the list, and Arrow Down then Enter picks the next time", "pass": true },
+              { "id": "add-range", "check": "Enter on a day's plus button adds a second time range to that day", "pass": true },
+              { "id": "buttons-named", "check": "The add-range and copy buttons have accessible names", "pass": false, "note": "add \"\", copy \"\": icon-only buttons whose tooltip is not their name" },
+              { "id": "copy-opens", "check": "Enter on a day's copy button opens a list of days to copy its times to", "pass": true },
+              { "id": "focus-visible", "check": "Switches, time fields and the add and copy buttons show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 10, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 10, "help": "Form elements must have labels" }
+              ],
+              "checkedAt": "2026-12-07T01:54:53.460Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no form previews; nothing pairs a day-by-day on/off switch with editable time ranges per day, copy-to-days and a timezone."
+          }
+        },
+        {
+          "slug": "date-override",
+          "label": "Date override",
+          "summary": "A dialog to pick days on a calendar and set their hours, or mark them unavailable.",
+          "type": "dialog",
+          "selector": "[data-testid=\"dialog-creation\"]",
+          "pad": 16,
+          "box": { "x": 0.2222, "y": 0.2216, "w": 0.5556, "h": 0.5568 },
+          "boxPhone": { "x": 0, "y": 0.1672, "w": 1, "h": 0.6657 },
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": "The calendar inside is Cal.com's own DatePicker."
+          },
+          "notes": "768px two-pane dialog, radius 12: a month calendar (42px day tiles, open days filled grey) under the title on the left; a 1px rule; on the right, once days are picked, a 09:00–17:00 range, a Mark unavailable switch and Close / Add Override.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.629,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal dialog with a title, form content and a footer with Cancel and a primary button"
+                ],
+                "missing": [
+                  "A month calendar for picking one or more dates",
+                  "Time range rows with add and remove buttons, and a 'Mark unavailable (All day)' switch",
+                  "Two-column layout: calendar left, time ranges right"
+                ],
+                "differs": [
+                  "The match is a narrow text form; Cal.com's dialog is wide enough for a calendar beside the ranges"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/features/schedules/components/DateOverrideInputDialog.tsx",
+            "line": 22,
+            "component": "DateOverrideForm",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/DateOverrideInputDialog.tsx#L22"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "\"Add an override\": the month calendar, the right half empty until a day is picked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third open day: a dark border on its tile"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the title onto the first open day: the browser's focus ring"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The fourth open day picked: the right half asks which hours, 09:00–17:00, with a Mark unavailable switch",
+              "boxPhone": { "x": 0, "y": 0.0818, "w": 1, "h": 0.8363 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true },
+              { "id": "day-arrows", "check": "Arrow Right moves focus to the next day and Arrow Down to the same weekday a week later", "pass": false, "note": "day 7 → 7 → 7 (button \"7Today\"): days are separate Tab stops and arrows do nothing" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T02:05:16.608Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bookings",
+      "title": "Bookings",
+      "route": "/bookings/upcoming",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Odile Brannock",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:47.236Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 8, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 10, 12, 16, 24],
+        "radius": [10, 8],
+        "accentCount": 1,
+        "accents": [
+          "#74331b"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#eeeff2",
+          "accent": "#74331b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px."
+        }
+      },
+      "parts": [
+        {
+          "slug": "bookings-tabs",
+          "label": "Bookings status tabs",
+          "summary": "A segmented switch between upcoming, unconfirmed, recurring, past and canceled bookings.",
+          "type": "tabs",
+          "selector": "[role=\"group\"]:has(> [data-testid=\"upcoming\"][role=\"radio\"])",
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.0989, "w": 0.2834, "h": 0.0533 },
+          "boxPhone": { "x": 0, "y": 0.0533, "w": 1, "h": 0.0569 },
+          "builtWith": {
+            "name": "Radix Toggle Group (Cal.com's ToggleGroup wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/form/toggleGroup/ToggleGroup.tsx",
+            "note": null
+          },
+          "notes": "Five options in a grey track (radius 10, 2px padding); the picked one is a white raised segment with a 1px border; 14px labels, 28px tall.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "react-aria-components/tabs",
+              "score": 0.506,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A row of options on a shared track with the current one raised on a white pill",
+                  "Arrow keys move between options and one is current at a time"
+                ],
+                "missing": [
+                  "Nothing below it: Cal.com's options filter one list, there are no tab panels"
+                ],
+                "differs": [
+                  "Cal.com's switch is a radio group where arrows move focus without picking; React Aria's tabs select on arrow",
+                  "Cal.com's track is #f3f4f6 with 32px height and 8px radius"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/modules/bookings/components/BookingListContainer.tsx",
+            "line": 167,
+            "component": "BookingListInner",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/BookingListContainer.tsx#L167"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Upcoming picked: a white raised segment in a grey track"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Past: its label darkens"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start onto Upcoming: a ring around the segment"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Unconfirmed clicked: the raised segment moves to it and the list shows the two unconfirmed bookings"
+            }
+          ],
+          "a11y": {
+            "role": "group",
+            "keyboard": [
+              { "id": "tab-reaches-active-tool", "check": "Tab reaches the picked option first", "pass": true },
+              { "id": "one-tab-stop", "check": "The options are one Tab stop", "pass": true },
+              { "id": "arrow-moves", "check": "Arrow Right moves to the next option and picks it", "pass": false, "note": "Arrow Right moved focus from \"Upcoming\" to \"Unconfirmed\"; the picked option is \"Upcoming\"" },
+              { "id": "group-named", "check": "The options sit in a named radio group", "pass": false, "note": "role \"group\" with no name: a screen reader hears \"group\" and nothing says what it switches" },
+              { "id": "tools-named", "check": "Every option has an accessible name", "pass": true },
+              { "id": "focus-visible", "check": "The focused option shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:35:08.057Z"
+            }
+          }
+        },
+        {
+          "slug": "reject-dialog",
+          "label": "Reject dialog",
+          "summary": "Asks before turning down a booking request, with an optional reason for the guest.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]:has([data-testid=\"rejection-confirm\"])",
+          "pad": 16,
+          "box": { "x": 0.2944, "y": 0.2967, "w": 0.4111, "h": 0.4067 },
+          "boxPhone": { "x": 0, "y": 0.2713, "w": 1, "h": 0.4573 },
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": null
+          },
+          "notes": "560px dialog, radius 16: a 20px display title, a grey warning line, a labelled 80px reason box, then Close and a dark Reject the booking button in a footer.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "blocks-so/dialog-04",
+              "score": 0.765,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Small modal with a title, a supporting line, one labelled field and a confirming button",
+                  "Escape closes and a close (×) button sits top right"
+                ],
+                "missing": [
+                  "The field is an optional multi-line textarea with '(Optional)' after the label",
+                  "A footer band with Close and a dark Reject the booking button"
+                ],
+                "differs": [
+                  "The match's single button spans the width; Cal.com's two buttons sit at the right of a grey footer"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/components/dialog/RejectionReasonDialog.tsx",
+            "line": 17,
+            "component": "RejectionReasonDialog",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/components/dialog/RejectionReasonDialog.tsx#L17"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Reject on Wren Hallowell's design review: the question, an empty reason and two buttons"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Focus in the reason field: its ring"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "A reason typed: “That week is booked for the print run.”"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Reject the booking: the button darkens"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to the page body" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "label", "impact": "critical", "nodes": 1, "help": "Form elements must have labels" },
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T02:42:57.662Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

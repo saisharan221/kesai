@@ -71,6 +71,7 @@ describe("behaviour suite on the fixture", () => {
     // Open on load: the suite closes it first, so nothing fails.
     expect(await failed("open")).toEqual([]);
     expect(await failed("trap")).toEqual(["focus-trapped", "shift-tab-wraps"]);
+    expect(await failed("enter")).toEqual(["menu-enter-opens"]);
     // A dialog with no name also fails axe's aria-dialog-name: a new violation, reported as such.
     expect(await failed("first,name")).toEqual([
       "open-focuses-first",
@@ -83,6 +84,8 @@ describe("behaviour suite on the fixture", () => {
 // Excalidraw's help-dialog sentences, as A recorded them (ids derived, not stored).
 const DIALOG_CHECKS = [
   { check: '"?" on the canvas opens the dialog', pass: true },
+  // Cal.com's embed dialog: its recorded id, not derived from the sentence.
+  { id: "menu-enter-opens", check: "Enter on the Help button opens the dialog", pass: true },
   { check: "Opening moves focus into the dialog", pass: true },
   { check: "Opening moves focus to the dialog's first control", pass: true },
   { check: 'The dialog has an accessible name ("Help")', pass: true },

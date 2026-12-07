@@ -257,17 +257,50 @@ async function renderPart(
     : padded(bb, st.pad, vp);
   // The same margin build-sites gives the original crop, in CSS px at this density.
   const m = st.margin / dpr;
-  const x = Math.max(0, r.x - m);
-  const y = Math.max(0, r.y - m);
-  const shot = await page.screenshot({
+  // Cut on whole device pixels, as build-sites crops the original in image px. Playwright clips
+  // on whole CSS px, so a fractional edge (a part on the viewport edge: 238.67 CSS px at 1.5x)
+  // came back a pixel short and stretched the render against the original. Shoot the covering
+  // whole-CSS-px area, then cut the exact device pixels from it.
+  const left = Math.round(Math.max(0, r.x - m) * dpr);
+  const top = Math.round(Math.max(0, r.y - m) * dpr);
+  const right = Math.round(Math.min(vp.width, r.x + r.w + m) * dpr);
+  const bottom = Math.round(Math.min(vp.height, r.y + r.h + m) * dpr);
+  // The covering area's edges must be CSS px that are also whole device px (even CSS px at
+  // 1.5x): a clip starting mid device pixel makes Chrome resample, and soften, the whole shot.
+  const aligned = (c: number) => Math.abs(c * dpr - Math.round(c * dpr)) < 1e-6;
+  const down = (devicePx: number) => {
+    let c = Math.floor(devicePx / dpr);
+    while (c > 0 && !aligned(c)) c--;
+    return c;
+  };
+  const up = (devicePx: number, limit: number) => {
+    let c = Math.ceil(devicePx / dpr);
+    while (c < limit && !aligned(c)) c++;
+    return Math.min(c, limit);
+  };
+  const cx = down(left);
+  const cy = down(top);
+  const area = await page.screenshot({
     animations: "disabled",
     clip: {
-      x,
-      y,
-      width: Math.min(vp.width, r.x + r.w + m) - x,
-      height: Math.min(vp.height, r.y + r.h + m) - y,
+      x: cx,
+      y: cy,
+      width: up(right, vp.width) - cx,
+      height: up(bottom, vp.height) - cy,
     },
   });
+  const meta = await sharp(area).metadata();
+  const ox = left - Math.round(cx * dpr);
+  const oy = top - Math.round(cy * dpr);
+  const shot = await sharp(area)
+    .extract({
+      left: ox,
+      top: oy,
+      width: Math.min(right - left, (meta.width ?? 0) - ox),
+      height: Math.min(bottom - top, (meta.height ?? 0) - oy),
+    })
+    .png()
+    .toBuffer();
   return { shot, box };
 }
 

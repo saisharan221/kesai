@@ -1,0 +1,38 @@
+{
+  "site": "calcom",
+  "screen": "event-types",
+  "part": "command-menu",
+  "title": "Cal.com-style ⌘K command menu",
+  "description": "A keyboard-first command palette: a modal panel over a dimmed page, a search field over grouped rows with two-key shortcut chips, and a footer of key hints. Typing filters, arrows move the highlight, Enter runs it, Escape or ⌘K closes.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": { "library": "shadcn", "item": "command" },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The panel is role=\"dialog\" with aria-modal and the name \"Command menu\"; Tab stays inside it."
+    },
+    {
+      "check": "scrollable-region-focusable",
+      "note": "The scrolling listbox is itself a Tab stop with its own focus ring, so the list can be scrolled from the keyboard."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/command-menu.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    { "path": "calcom-command-menu.tsx", "type": "registry:component" },
+    {
+      "path": "calcom-command-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/calcom-command-menu.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <CommandMenuTrigger/> plus <CommandMenu open onOpenChange/> shows example groups; ⌘K toggles it. Pass groups and onRun(item); each run dispatches kesai:run.",
+  "theme": "Cal.com's measured look as scoped --kccm-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Adds focus marks on the field and list."
+}

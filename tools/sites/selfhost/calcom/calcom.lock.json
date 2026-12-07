@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/calcom/cal.com",
+  "tag": "v6.2.0",
+  "commit": "1c193cca8682b33b9866c792186033f7ef886682",
+  "licence": "AGPL-3.0",
+  "licenceNotes": "Root LICENSE at the pinned commit: AGPL-3.0 for everything outside packages/features/ee and apps/api/v2/src/ee, which are under the commercial licence in ee/LICENSE. Every captured part lives outside those folders."
+}

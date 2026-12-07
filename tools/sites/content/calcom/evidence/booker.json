@@ -1,0 +1,1441 @@
+{
+  "capturedAt": "2026-12-07T01:50:12.978Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/bookings/components/Booker.tsx",
+      "line": 58,
+      "component": "BookerComponent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/Booker.tsx#L58",
+      "text": "const BookerComponent = ({"
+    },
+    "tagged": {
+      "path": "apps/web/modules/bookings/components/Booker.tsx",
+      "line": 384,
+      "component": "BookerComponent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/Booker.tsx#L384",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "booker.booker.default.light.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.84,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "booker.booker.default.dark.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.69,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "booker.booker.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 2211.46875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.844,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "booker.booker.hover.light.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.84,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "booker.booker.hover.dark.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.69,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "booker.booker.focus.light.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.84,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "booker.booker.focus.dark.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.69,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "booker.booker.selected.light.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.839,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "booker.booker.selected.dark.webp",
+      "box": {
+        "x": 0.1389,
+        "y": 0.1835,
+        "w": 0.7222,
+        "h": 0.5442
+      },
+      "rect": {
+        "x": 200,
+        "y": 165.109375,
+        "width": 1040,
+        "height": 489.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.69,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "phone",
+      "file": "booker.booker.selected.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": -731,
+        "width": 390,
+        "height": 2211.46875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.949,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the booker is the page; nothing opens it",
+    "loading": "not captured: slots arrive with the page from the local instance before any frame can be taken",
+    "empty": "not captured: every month of the seeded schedule has open weekdays",
+    "error": "not applicable: nothing is entered here",
+    "filled": "not applicable: no text field; days and slots are picked",
+    "disabled": "the closed weekend days are disabled buttons; they are visible in every state rather than a state of their own"
+  },
+  "keyboard": [
+    {
+      "id": "day-names",
+      "check": "Each open day is announced with its full date, not only its number",
+      "pass": false,
+      "note": "the day button is named \"7 Today\": the number alone, with no month, weekday or year",
+      "observed": {
+        "name": "7 Today"
+      }
+    },
+    {
+      "id": "day-arrows",
+      "check": "Arrow Right moves focus to the next day and Arrow Down to the same weekday a week later",
+      "pass": false,
+      "note": "focus stayed on day 7 → 7 → 7 (button \"7Today\"): each day is its own Tab stop and arrow keys do nothing",
+      "observed": {
+        "a": 7,
+        "b": 7,
+        "c": 7
+      }
+    },
+    {
+      "id": "day-enter-shows-slots",
+      "check": "Enter on an open day picks it and the slot column lists that day's times",
+      "pass": true,
+      "observed": {
+        "before": "Mon07\n12h\n24h",
+        "after": "Thu10\n12h\n24h",
+        "slots": 32
+      }
+    },
+    {
+      "id": "selected-day-exposed",
+      "check": "The picked day is exposed as selected (aria-pressed, aria-selected or aria-current)",
+      "pass": false,
+      "note": "the picked day only changes colour: no aria-pressed, aria-selected or aria-current, so a screen reader cannot tell which day is picked",
+      "observed": {
+        "pressed": null,
+        "selected": null,
+        "current": null
+      }
+    },
+    {
+      "id": "closed-days-disabled",
+      "check": "Days with no slots are disabled and skipped by Tab",
+      "pass": true,
+      "observed": {
+        "closed": 12,
+        "reachable": 0
+      }
+    },
+    {
+      "id": "month-next",
+      "check": "The next-month button has a name and Enter on it shows the next month",
+      "pass": true,
+      "observed": {
+        "name": "View next month",
+        "before": "December 2026",
+        "after": "January 2027"
+      }
+    },
+    {
+      "id": "slot-enter-runs",
+      "check": "Enter on a time slot picks it and moves on to the booking form",
+      "pass": true,
+      "observed": {
+        "url": "http://localhost:3050/mara/intro-call?overlayCalendar=true&slot=2026-12-07T09%3A00%3A00.000Z",
+        "form": true
+      }
+    },
+    {
+      "id": "format-toggle",
+      "check": "The 12h/24h toggle switches every slot between 12- and 24-hour times",
+      "pass": true,
+      "observed": {
+        "before": "09:15",
+        "after": "9:15am"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Days, the month buttons and slots show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "day": true,
+        "nav": true,
+        "slot": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 29,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T01:50:00.056Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "booker",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/modules/bookings/components/Booker.tsx",
+          "line": 391
+        }
+      },
+      {
+        "element": "booker",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "booker",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "booker",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "booker",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "booker",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/modules/bookings/components/Booker.tsx",
+          "line": 389
+        }
+      },
+      {
+        "element": "booker",
+        "property": "border",
+        "value": "1px solid #e5e7eb",
+        "source": {
+          "path": "apps/web/modules/bookings/components/Booker.tsx",
+          "line": 390
+        }
+      },
+      {
+        "element": "booker",
+        "property": "height",
+        "value": "489.8px"
+      },
+      {
+        "element": "booker",
+        "property": "width",
+        "value": "1040px"
+      },
+      {
+        "element": "event-meta",
+        "property": "padding",
+        "value": "24px",
+        "source": {
+          "path": "apps/web/modules/bookings/components/EventMeta.tsx",
+          "line": 159
+        }
+      },
+      {
+        "element": "event-meta",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "event-meta",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "event-meta",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "event-meta",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "event-meta",
+        "property": "height",
+        "value": "310px"
+      },
+      {
+        "element": "event-meta",
+        "property": "width",
+        "value": "280px"
+      },
+      {
+        "element": "host-name",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/web/modules/bookings/components/event-meta/Members.tsx",
+          "line": 94
+        }
+      },
+      {
+        "element": "host-name",
+        "property": "fontWeight",
+        "value": "600",
+        "source": {
+          "path": "apps/web/modules/bookings/components/event-meta/Members.tsx",
+          "line": 94
+        }
+      },
+      {
+        "element": "host-name",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "host-name",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "host-name",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "host-name",
+        "property": "width",
+        "value": "232px"
+      },
+      {
+        "element": "event-title",
+        "property": "fontSize",
+        "value": "20px"
+      },
+      {
+        "element": "event-title",
+        "property": "fontWeight",
+        "value": "600"
+      },
+      {
+        "element": "event-title",
+        "property": "lineHeight",
+        "value": "28px"
+      },
+      {
+        "element": "event-title",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "event-title",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "event-title",
+        "property": "width",
+        "value": "232px"
+      },
+      {
+        "element": "month-label",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "month-label",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "month-label",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "month-label",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "month-label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "month-label",
+        "property": "width",
+        "value": "124.7px"
+      },
+      {
+        "element": "month-nav",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "month-nav",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "month-nav",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "month-nav",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "month-nav",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "month-nav",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "month-nav",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "month-nav",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "month-nav",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "month-nav",
+        "property": "width",
+        "value": "36px"
+      },
+      {
+        "element": "weekday",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 470
+        }
+      },
+      {
+        "element": "weekday",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 470
+        }
+      },
+      {
+        "element": "weekday",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "weekday",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "weekday",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "weekday",
+        "property": "width",
+        "value": "49px"
+      },
+      {
+        "element": "day-open",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day-open",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day-open",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day-open",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "day-open",
+        "property": "color",
+        "value": "#ffffff"
+      },
+      {
+        "element": "day-open",
+        "property": "background",
+        "value": "#292929",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 89
+        }
+      },
+      {
+        "element": "day-open",
+        "property": "border",
+        "value": "2px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "day-open",
+        "property": "height",
+        "value": "59.3px"
+      },
+      {
+        "element": "day-open",
+        "property": "width",
+        "value": "59.3px"
+      },
+      {
+        "element": "day-closed",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day-closed",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day-closed",
+        "property": "fontWeight",
+        "value": "300",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day-closed",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "day-closed",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "day-closed",
+        "property": "border",
+        "value": "2px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "day-closed",
+        "property": "height",
+        "value": "59.3px"
+      },
+      {
+        "element": "day-closed",
+        "property": "width",
+        "value": "59.3px"
+      },
+      {
+        "element": "slot-header",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "slot-header",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "apps/web/modules/bookings/components/AvailableTimesHeader.tsx",
+          "line": 39
+        }
+      },
+      {
+        "element": "slot-header",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "slot-header",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "slot-header",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/modules/bookings/components/AvailableTimesHeader.tsx",
+          "line": 40
+        }
+      },
+      {
+        "element": "slot-header",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "slot-header",
+        "property": "width",
+        "value": "239px"
+      },
+      {
+        "element": "format-toggle",
+        "property": "padding",
+        "value": "2px"
+      },
+      {
+        "element": "format-toggle",
+        "property": "gap",
+        "value": "2px"
+      },
+      {
+        "element": "format-toggle",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "format-toggle",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "format-toggle",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "format-toggle",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "format-toggle",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "format-toggle",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "format-toggle",
+        "property": "width",
+        "value": "82.9px"
+      },
+      {
+        "element": "slot",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "slot",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "slot",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "slot",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "slot",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "slot",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "slot",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "slot",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "slot",
+        "property": "border",
+        "value": "1px solid #d1d5db"
+      },
+      {
+        "element": "slot",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.03) 0px 2px 3px 0px, rgba(0, 0, 0, 0.03) 0px 2px 2px -1px"
+      },
+      {
+        "element": "slot",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "slot",
+        "property": "width",
+        "value": "239px"
+      },
+      {
+        "element": "booker",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "booker",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "apps/web/modules/bookings/components/Booker.tsx",
+          "line": 389
+        }
+      },
+      {
+        "element": "booker",
+        "property": "border",
+        "value": "1px solid #262626",
+        "variant": "dark",
+        "source": {
+          "path": "apps/web/modules/bookings/components/Booker.tsx",
+          "line": 390
+        }
+      },
+      {
+        "element": "event-meta",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "host-name",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "event-title",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "month-label",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "month-nav",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "weekday",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "day-open",
+        "property": "color",
+        "value": "#000000",
+        "variant": "dark"
+      },
+      {
+        "element": "day-open",
+        "property": "background",
+        "value": "#fafafa",
+        "variant": "dark",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 89
+        }
+      },
+      {
+        "element": "day-closed",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "slot-header",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "slot-header",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "apps/web/modules/bookings/components/AvailableTimesHeader.tsx",
+          "line": 40
+        }
+      },
+      {
+        "element": "format-toggle",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "slot",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "slot",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "slot",
+        "property": "border",
+        "value": "1px solid #4d4d4d",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "booker",
+        "property": "width",
+        "durationMs": 300,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "month-nav",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "day-open",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "day-closed",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "slot",
+        "property": "box-shadow",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T01:50:00.106Z",
+    "elements": [
+      {
+        "element": "booker",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9991
+        },
+        "variant": "light"
+      },
+      {
+        "element": "event-meta",
+        "rect": {
+          "x": 0.001,
+          "y": 0.0016,
+          "w": 0.2692,
+          "h": 0.6327
+        },
+        "variant": "light"
+      },
+      {
+        "element": "host-name",
+        "rect": {
+          "x": 0.024,
+          "y": 0.1159,
+          "w": 0.2231,
+          "h": 0.0408
+        },
+        "variant": "light"
+      },
+      {
+        "element": "event-title",
+        "rect": {
+          "x": 0.024,
+          "y": 0.173,
+          "w": 0.2231,
+          "h": 0.0571
+        },
+        "variant": "light"
+      },
+      {
+        "element": "month-label",
+        "rect": {
+          "x": 0.2894,
+          "y": 0.0424,
+          "w": 0.1199,
+          "h": 0.0408
+        },
+        "variant": "light"
+      },
+      {
+        "element": "month-nav",
+        "rect": {
+          "x": 0.6769,
+          "y": 0.0261,
+          "w": 0.0346,
+          "h": 0.0735
+        },
+        "variant": "light"
+      },
+      {
+        "element": "weekday",
+        "rect": {
+          "x": 0.2894,
+          "y": 0.1404,
+          "w": 0.0471,
+          "h": 0.0327
+        },
+        "variant": "light"
+      },
+      {
+        "element": "day-open",
+        "rect": {
+          "x": 0.2894,
+          "y": 0.3348,
+          "w": 0.057,
+          "h": 0.121
+        },
+        "variant": "light"
+      },
+      {
+        "element": "day-closed",
+        "rect": {
+          "x": 0.3503,
+          "y": 0.2057,
+          "w": 0.057,
+          "h": 0.121
+        },
+        "variant": "light"
+      },
+      {
+        "element": "slot-header",
+        "rect": {
+          "x": 0.751,
+          "y": 0.0261,
+          "w": 0.2298,
+          "h": 0.0653
+        },
+        "variant": "light"
+      },
+      {
+        "element": "format-toggle",
+        "rect": {
+          "x": 0.9011,
+          "y": 0.0261,
+          "w": 0.0797,
+          "h": 0.0653
+        },
+        "variant": "light"
+      },
+      {
+        "element": "slot",
+        "rect": {
+          "x": 0.751,
+          "y": 0.1159,
+          "w": 0.2298,
+          "h": 0.0735
+        },
+        "variant": "light"
+      },
+      {
+        "element": "booker",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9991
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "event-meta",
+        "rect": {
+          "x": 0.001,
+          "y": 0.0016,
+          "w": 0.2692,
+          "h": 0.6327
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "host-name",
+        "rect": {
+          "x": 0.024,
+          "y": 0.1159,
+          "w": 0.2231,
+          "h": 0.0408
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "event-title",
+        "rect": {
+          "x": 0.024,
+          "y": 0.173,
+          "w": 0.2231,
+          "h": 0.0571
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "month-label",
+        "rect": {
+          "x": 0.2894,
+          "y": 0.0424,
+          "w": 0.1199,
+          "h": 0.0408
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "month-nav",
+        "rect": {
+          "x": 0.6769,
+          "y": 0.0261,
+          "w": 0.0346,
+          "h": 0.0735
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "weekday",
+        "rect": {
+          "x": 0.2894,
+          "y": 0.1404,
+          "w": 0.0471,
+          "h": 0.0327
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "day-open",
+        "rect": {
+          "x": 0.2894,
+          "y": 0.3348,
+          "w": 0.057,
+          "h": 0.121
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "day-closed",
+        "rect": {
+          "x": 0.3503,
+          "y": 0.2057,
+          "w": 0.057,
+          "h": 0.121
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "slot-header",
+        "rect": {
+          "x": 0.751,
+          "y": 0.0261,
+          "w": 0.2298,
+          "h": 0.0653
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "format-toggle",
+        "rect": {
+          "x": 0.9011,
+          "y": 0.0261,
+          "w": 0.0797,
+          "h": 0.0653
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "slot",
+        "rect": {
+          "x": 0.751,
+          "y": 0.1159,
+          "w": 0.2298,
+          "h": 0.0735
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "pick-day-and-slot",
+      "file": "recordings/booker.booker.pick-day-and-slot.light.webm",
+      "frames": [
+        "recordings/booker.booker.pick-day-and-slot.01.light.webp",
+        "recordings/booker.booker.pick-day-and-slot.02.light.webp",
+        "recordings/booker.booker.pick-day-and-slot.03.light.webp",
+        "recordings/booker.booker.pick-day-and-slot.04.light.webp",
+        "recordings/booker.booker.pick-day-and-slot.05.light.webp",
+        "recordings/booker.booker.pick-day-and-slot.06.light.webp",
+        "recordings/booker.booker.pick-day-and-slot.07.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Tab to the first open day"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Arrow Right: nothing moves"
+        },
+        {
+          "key": "Tab",
+          "note": "Next open day"
+        },
+        {
+          "key": "Tab",
+          "note": "And the next"
+        },
+        {
+          "key": "Enter",
+          "note": "Pick it: the slot column shows its times"
+        },
+        {
+          "key": "Tab",
+          "note": "On to the first slot"
+        },
+        {
+          "key": "Tab",
+          "note": "Next slot"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 10224
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "pick-day-and-slot",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Need help?",
+          "group, Layout",
+          "radio, $Switch to monthly view, Switch to monthly view, checked, position 1, set size 5",
+          "link, Mara Quillon",
+          "region, Description",
+          "combobox, Timezone Select, has popup menu, not expanded, autocomplete in list",
+          "button, View next month",
+          "button, 7 Today"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, 8"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, 9"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, 10",
+          "button, 11",
+          "button, 14",
+          "button, 15",
+          "button, 16",
+          "button, 17",
+          "button, 18",
+          "button, 21",
+          "button, 22",
+          "button, 23",
+          "button, 24",
+          "button, 25",
+          "button, 28",
+          "button, 29",
+          "button, 30",
+          "button, 31",
+          "group, Time format",
+          "radio, 24h, checked, position 5, set size 5",
+          "button, 09:00"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, 09:15"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T01:50:12.978Z"
+  },
+  "refusedHosts": []
+}

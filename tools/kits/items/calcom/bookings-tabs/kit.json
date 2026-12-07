@@ -1,0 +1,44 @@
+{
+  "site": "calcom",
+  "screen": "bookings",
+  "part": "bookings-tabs",
+  "title": "Cal.com-style bookings status tabs",
+  "description": "A segmented switch over a bookings list: Upcoming, Unconfirmed, Recurring, Past and Canceled in a grey track, the picked one a white raised segment. A named radio group with one Tab stop; the arrow keys move to an option and pick it.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "radio-group"
+  },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "arrow-moves",
+      "note": "Arrow Right (or Down) moves to the next option and picks it, wrapping at the end; Left and Up go back. The original moved focus only and kept the old option picked."
+    },
+    {
+      "check": "group-named",
+      "note": "The options sit in a radiogroup named \"Booking status\"; the original was a group with no name."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/bookings-tabs.md",
+    "builderSawSource": false
+  },
+  "dependencies": [],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "calcom-bookings-tabs.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "bookings-tabs.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/bookings-tabs.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <BookingsTabs /> keeps its own value (Upcoming). Pass value and onValueChange to own it, options for other labels, label to rename the group.",
+  "theme": "Cal.com's measured light and dark looks as scoped --kbt-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px."
+}

@@ -1,0 +1,624 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 8,
+    "checks": [
+      {
+        "id": "open-focuses-input",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.89
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.99
+      }
+    ],
+    "size": {
+      "score": 0.995,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 798,
+            "h": 248
+          },
+          "original": {
+            "w": 798,
+            "h": 248
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 798,
+            "h": 248
+          },
+          "original": {
+            "w": 798,
+            "h": 248
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 292,
+            "h": 248
+          },
+          "original": {
+            "w": 292,
+            "h": 239
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 798,
+            "h": 248
+          },
+          "original": {
+            "w": 798,
+            "h": 248
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 798,
+            "h": 248
+          },
+          "original": {
+            "w": 798,
+            "h": 248
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 798,
+            "h": 248
+          },
+          "original": {
+            "w": 798,
+            "h": 248
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 798,
+            "h": 248
+          },
+          "original": {
+            "w": 798,
+            "h": 248
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:29:40.421Z",
+  "kitHash": "kh1:sha256:37a2c79e8b35e4d366e35d9477f0e23e79f3901bbc54eb7d0e59d5f901a5024c",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/location-select/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/location-select/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/calcom/location-select/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/location-select/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/location-select/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/location-select/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/location-select/kit-focus-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        {
+          "id": "open-focuses-input",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": false,
+          "note": "aria-activedescendant \"null\" vs highlighted \"react-select-2-option-2-0\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-runs",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T04:29:59.978Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3441/demo/?part=calcom/location-select",
+      "checkedAt": "2026-12-07T04:29:40.421Z",
+      "kitHash": "kh1:sha256:37a2c79e8b35e4d366e35d9477f0e23e79f3901bbc54eb7d0e59d5f901a5024c",
+      "behaviour": {
+        "passed": 8,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Location",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "In Person (Organizer Address)",
+              "to": "Custom attendee location"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "In Person (Organizer Address)"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": "_r_0_-opt-somewhereElse",
+              "highlightedId": "_r_0_-opt-somewhereElse",
+              "highlightedRole": "option",
+              "highlightedAriaSelected": "true",
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "Custom attendee location",
+              "runs": [
+                "somewhereElse"
+              ],
+              "urlBefore": "http://localhost:3441/demo/?part=calcom/location-select",
+              "urlAfter": "http://localhost:3441/demo/?part=calcom/location-select",
+              "pageChanged": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Location",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "div \"Location\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.994,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 798,
+                "h": 248
+              },
+              "original": {
+                "w": 798,
+                "h": 248
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.994,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 798,
+                "h": 248
+              },
+              "original": {
+                "w": 798,
+                "h": 248
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 89,
+            "structure": 0.94,
+            "colour": 0.989,
+            "reached": true,
+            "size": 0.964,
+            "sizes": {
+              "kit": {
+                "w": 292,
+                "h": 248
+              },
+              "original": {
+                "w": 292,
+                "h": 239
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.986,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 798,
+                "h": 248
+              },
+              "original": {
+                "w": 798,
+                "h": 248
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 798,
+                "h": 248
+              },
+              "original": {
+                "w": 798,
+                "h": 248
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 798,
+                "h": 248
+              },
+              "original": {
+                "w": 798,
+                "h": 248
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 798,
+                "h": 248
+              },
+              "original": {
+                "w": 798,
+                "h": 248
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.995
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T04:29:59.951Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/calcom/site.json",
+      "checkedAt": "2026-12-07T04:29:59.978Z",
+      "behaviour": {
+        "passed": 7,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "aria-activedescendant \"null\" vs highlighted \"react-select-2-option-2-0\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "combobox, option In Person (Organizer Address), selected.Select is focused , press Down to open the menu,, has popup menu, not expanded, autocomplete in list, read only",
+              "polite: In Person (Organizer Address) selected, 3 of 7.",
+              "polite: 7 results available.",
+              "polite: Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu.",
+              "polite: In Person (Organizer Address) selected, 3 of 7.",
+              "polite: 7 results available.",
+              "polite: Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu."
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "polite: Custom attendee location, 4 of 7."
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "polite: Link meeting, 5 of 7."
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T02:39:19.501Z"
+      }
+    }
+  ]
+}

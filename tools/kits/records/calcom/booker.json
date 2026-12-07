@@ -1,0 +1,37 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "calendar"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/booker.json",
+  "registryPath": "r/calcom/booker.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/booker.json",
+  "files": [
+    "components/calcom-booker.tsx",
+    "tests/booker.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "day-names",
+      "note": "Each day is named by its full date plus available or unavailable (\"Thursday, 10 December 2026, available\"), not only its number."
+    },
+    {
+      "check": "day-arrows",
+      "note": "The days are one ARIA grid with a roving Tab stop: arrows move a day or a week, Home/End the week, Page Up/Down the month."
+    },
+    {
+      "check": "selected-day-exposed",
+      "note": "The picked day's gridcell carries aria-selected=\"true\", so it is announced, not shown by colour alone."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <Booker /> shows an example event open on weekdays. Pass event, availability(date) and onSelectSlot(date, time, iso); every pick also dispatches kesai:run.",
+  "theme": "Cal.com's measured look as scoped --kbk-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are added (2px) where Cal.com relies on the browser default.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/booker.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:1076b6ff5fa3c3c50ef885b3b844bcea46ea4e024ab1385bae9ecad6ccb377b0"
+}
