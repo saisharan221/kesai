@@ -1,0 +1,1438 @@
+{
+  "capturedAt": "2026-12-07T01:55:08.537Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/features/schedules/components/ScheduleComponent.tsx",
+      "line": 183,
+      "component": "ScheduleComponent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/ScheduleComponent.tsx#L183",
+      "text": "export const ScheduleComponent = <"
+    },
+    "tagged": {
+      "path": "packages/features/schedules/components/ScheduleComponent.tsx",
+      "line": 206,
+      "component": "ScheduleComponent",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/ScheduleComponent.tsx#L206",
+      "element": "div",
+      "text": "<div className={cn(\"flex flex-col gap-4 p-2 sm:p-4\", classNames?.schedule)}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "availability.weekly-schedule.default.light.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.949,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "availability.weekly-schedule.default.dark.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.946,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "availability.weekly-schedule.default.phone.webp",
+      "box": {
+        "x": 0.0205,
+        "y": 0.1244,
+        "w": 0.959,
+        "h": 0.7417
+      },
+      "rect": {
+        "x": 8,
+        "y": 105,
+        "width": 374,
+        "height": 626
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.954,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "availability.weekly-schedule.hover.light.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.941,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "availability.weekly-schedule.hover.dark.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.94,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "availability.weekly-schedule.focus.light.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.948,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "availability.weekly-schedule.focus.dark.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.944,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "availability.weekly-schedule.selected.light.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.944,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "availability.weekly-schedule.selected.dark.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.94,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "phone",
+      "file": "availability.weekly-schedule.selected.phone.webp",
+      "box": {
+        "x": 0.0205,
+        "y": 0.1244,
+        "w": 0.959,
+        "h": 0.8033
+      },
+      "rect": {
+        "x": 8,
+        "y": 105,
+        "width": 374,
+        "height": 678
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.955,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "availability.weekly-schedule.open.light.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.932,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "availability.weekly-schedule.open.dark.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4244
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 382
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.928,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "availability.weekly-schedule.filled.light.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4733
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 426
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.949,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "availability.weekly-schedule.filled.dark.webp",
+      "box": {
+        "x": 0.1722,
+        "y": 0.1067,
+        "w": 0.4944,
+        "h": 0.4733
+      },
+      "rect": {
+        "x": 248,
+        "y": 96,
+        "width": 712,
+        "height": 426
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.945,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "loading": "not captured: the schedule arrives with the page from the local instance",
+    "empty": "not captured: switching every day off leaves seven bare rows, the same as Saturday's",
+    "error": "not captured: an end before the start is not offered by the end-time list",
+    "disabled": "not applicable: the editor is only read-only for someone else's schedule"
+  },
+  "keyboard": [
+    {
+      "id": "switches-named",
+      "check": "Every day's switch is announced with the day's name",
+      "pass": true,
+      "observed": {
+        "names": [
+          "Monday",
+          "Saturday"
+        ]
+      }
+    },
+    {
+      "id": "switch-toggles",
+      "check": "Space on an off day's switch turns it on and shows its time range",
+      "pass": true,
+      "observed": {
+        "before": 0,
+        "after": 2,
+        "checked": "true"
+      }
+    },
+    {
+      "id": "time-fields-named",
+      "check": "Each start and end time field is announced with its day and whether it is the start or end",
+      "pass": false,
+      "note": "Monday's start field is named \"\" and its end field \"\": a screen reader hears \"combobox\" with no day and no start or end",
+      "observed": {
+        "start": "",
+        "end": ""
+      }
+    },
+    {
+      "id": "time-select-keyboard",
+      "check": "Arrow Down on a time field opens the list, and Arrow Down then Enter picks the next time",
+      "pass": true,
+      "observed": {
+        "open": true,
+        "before": "09:00",
+        "after": "09:15"
+      }
+    },
+    {
+      "id": "add-range",
+      "check": "Enter on a day's plus button adds a second time range to that day",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 4
+      }
+    },
+    {
+      "id": "buttons-named",
+      "check": "The add-range and copy buttons have accessible names",
+      "pass": false,
+      "note": "add \"\", copy \"\": icon-only buttons whose tooltip is not their name",
+      "observed": {
+        "add": "",
+        "copy": ""
+      }
+    },
+    {
+      "id": "copy-opens",
+      "check": "Enter on a day's copy button opens a list of days to copy its times to",
+      "pass": true,
+      "observed": {
+        "boxes": 15,
+        "focus": {
+          "tag": "div",
+          "name": "Copy times toSelect allMondayTuesdayWednesdayThursdayFridayS",
+          "src": null
+        }
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Switches, time fields and the add and copy buttons show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "sw": true,
+        "time": true,
+        "add": true,
+        "copy": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 10,
+        "targets": [
+          "div[data-testid=\"Monday\"] > .sm\\:gap-2.flex[data-kesai-component=\"ScheduleDay\"] > .gap-2.flex-col[data-kesai-component=\"DayRanges\"] > .sm\\:gap-2.last\\:mb-0[data-kesai-component=\"DayRanges\"] > .not-disabled\\:hover\\:bg-subtle[data-testid=\"add-time-availability\"][tooltip=\"Add new time slot\"]",
+          "#radix-_R_f95rahinpfiuql5utb_",
+          "div[data-testid=\"Tuesday\"] > .sm\\:gap-2.flex[data-kesai-component=\"ScheduleDay\"] > .gap-2.flex-col[data-kesai-component=\"DayRanges\"] > .sm\\:gap-2.last\\:mb-0[data-kesai-component=\"DayRanges\"] > .not-disabled\\:hover\\:bg-subtle[data-testid=\"add-time-availability\"][tooltip=\"Add new time slot\"]",
+          "#radix-_R_f9lrahinpfiuql5utb_",
+          "div[data-testid=\"Wednesday\"] > .sm\\:gap-2.flex[data-kesai-component=\"ScheduleDay\"] > .gap-2.flex-col[data-kesai-component=\"DayRanges\"] > .sm\\:gap-2.last\\:mb-0[data-kesai-component=\"DayRanges\"] > .not-disabled\\:hover\\:bg-subtle[data-testid=\"add-time-availability\"][tooltip=\"Add new time slot\"]"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 10,
+        "targets": [
+          "#react-select-782-input",
+          "#react-select-783-input",
+          "#react-select-784-input",
+          "#react-select-785-input",
+          "#react-select-786-input"
+        ]
+      }
+    ],
+    "passes": 18,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T01:54:53.460Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "schedule",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/platform/atoms/availability/AvailabilitySettings.tsx",
+          "line": 670
+        }
+      },
+      {
+        "element": "schedule",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "schedule",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "schedule",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "schedule",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "schedule",
+        "property": "border",
+        "value": "1px solid #e5e7eb"
+      },
+      {
+        "element": "schedule",
+        "property": "height",
+        "value": "382px"
+      },
+      {
+        "element": "schedule",
+        "property": "width",
+        "value": "712px"
+      },
+      {
+        "element": "day-row",
+        "property": "gap",
+        "value": "24px",
+        "source": {
+          "path": "packages/features/schedules/components/ScheduleComponent.tsx",
+          "line": 76
+        }
+      },
+      {
+        "element": "day-row",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "day-row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "day-row",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "day-row",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "day-row",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "day-row",
+        "property": "width",
+        "value": "678px"
+      },
+      {
+        "element": "day-switch",
+        "property": "radius",
+        "value": "3.35544e+07px"
+      },
+      {
+        "element": "day-switch",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "day-switch",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "day-switch",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "day-switch",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "day-switch",
+        "property": "background",
+        "value": "#292929"
+      },
+      {
+        "element": "day-switch",
+        "property": "border",
+        "value": "2px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "day-switch",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 2px 4px 0px inset"
+      },
+      {
+        "element": "day-switch",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "day-switch",
+        "property": "width",
+        "value": "44px"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "radius",
+        "value": "3.35544e+07px"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "background",
+        "value": "#e5e7eb"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "border",
+        "value": "2px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 2px 4px 0px inset"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "width",
+        "value": "44px"
+      },
+      {
+        "element": "day-label",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/features/schedules/components/ScheduleComponent.tsx",
+          "line": 111
+        }
+      },
+      {
+        "element": "day-label",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "day-label",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "day-label",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "day-label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "day-label",
+        "property": "width",
+        "value": "88px"
+      },
+      {
+        "element": "time-select",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "time-select",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "time-select",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "time-select",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "time-select",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "time-select",
+        "property": "width",
+        "value": "100px"
+      },
+      {
+        "element": "range-dash",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "range-dash",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "range-dash",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "range-dash",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "range-dash",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "range-dash",
+        "property": "width",
+        "value": "8px"
+      },
+      {
+        "element": "add-range",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "add-range",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "add-range",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "add-range",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "add-range",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "add-range",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "add-range",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "add-range",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "add-range",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "add-range",
+        "property": "width",
+        "value": "36px"
+      },
+      {
+        "element": "copy",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "copy",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "copy",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "copy",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "copy",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "copy",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "copy",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "copy",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "copy",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "copy",
+        "property": "width",
+        "value": "36px"
+      },
+      {
+        "element": "schedule",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "schedule",
+        "property": "border",
+        "value": "1px solid #262626",
+        "variant": "dark"
+      },
+      {
+        "element": "day-row",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "day-switch",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "day-switch",
+        "property": "background",
+        "value": "#e1e1e1",
+        "variant": "dark"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "background",
+        "value": "#404040",
+        "variant": "dark"
+      },
+      {
+        "element": "day-label",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "time-select",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "range-dash",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "add-range",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "copy",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "day-switch",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "day-switch-off",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "add-range",
+        "property": "box-shadow",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "copy",
+        "property": "box-shadow",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T01:54:53.500Z",
+    "elements": [
+      {
+        "element": "schedule",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "day-row",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0445,
+          "w": 0.9522,
+          "h": 0.0942
+        },
+        "variant": "light"
+      },
+      {
+        "element": "day-switch",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0602,
+          "w": 0.0618,
+          "h": 0.0628
+        },
+        "variant": "light"
+      },
+      {
+        "element": "day-switch-off",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.7408,
+          "w": 0.0618,
+          "h": 0.0628
+        },
+        "variant": "light"
+      },
+      {
+        "element": "day-label",
+        "rect": {
+          "x": 0.0969,
+          "y": 0.0654,
+          "w": 0.1236,
+          "h": 0.0524
+        },
+        "variant": "light"
+      },
+      {
+        "element": "time-select",
+        "rect": {
+          "x": 0.2374,
+          "y": 0.0445,
+          "w": 0.1404,
+          "h": 0.0838
+        },
+        "variant": "light"
+      },
+      {
+        "element": "range-dash",
+        "rect": {
+          "x": 0.3947,
+          "y": 0.0602,
+          "w": 0.0112,
+          "h": 0.0628
+        },
+        "variant": "light"
+      },
+      {
+        "element": "add-range",
+        "rect": {
+          "x": 0.5744,
+          "y": 0.0445,
+          "w": 0.0506,
+          "h": 0.0942
+        },
+        "variant": "light"
+      },
+      {
+        "element": "copy",
+        "rect": {
+          "x": 0.6362,
+          "y": 0.0445,
+          "w": 0.0506,
+          "h": 0.0942
+        },
+        "variant": "light"
+      },
+      {
+        "element": "schedule",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "day-row",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0445,
+          "w": 0.9522,
+          "h": 0.0942
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "day-switch",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0602,
+          "w": 0.0618,
+          "h": 0.0628
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "day-switch-off",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.7408,
+          "w": 0.0618,
+          "h": 0.0628
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "day-label",
+        "rect": {
+          "x": 0.0969,
+          "y": 0.0654,
+          "w": 0.1236,
+          "h": 0.0524
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "time-select",
+        "rect": {
+          "x": 0.2374,
+          "y": 0.0445,
+          "w": 0.1404,
+          "h": 0.0838
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "range-dash",
+        "rect": {
+          "x": 0.3947,
+          "y": 0.0602,
+          "w": 0.0112,
+          "h": 0.0628
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "add-range",
+        "rect": {
+          "x": 0.5744,
+          "y": 0.0445,
+          "w": 0.0506,
+          "h": 0.0942
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "copy",
+        "rect": {
+          "x": 0.6362,
+          "y": 0.0445,
+          "w": 0.0506,
+          "h": 0.0942
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "turn-on-saturday-and-add-a-range",
+      "file": "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.light.webm",
+      "frames": [
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.01.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.02.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.03.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.04.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.05.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.06.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.07.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.08.light.webp",
+        "recordings/availability.weekly-schedule.turn-on-saturday-and-add-a-range.09.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Tab to Monday's switch"
+        },
+        {
+          "key": "Tab",
+          "note": "Monday's start time"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Open the list of times"
+        },
+        {
+          "key": "Escape",
+          "note": "Close it"
+        },
+        {
+          "key": "Tab",
+          "note": "Monday's end time"
+        },
+        {
+          "key": "Tab",
+          "note": "Plus: add a range"
+        },
+        {
+          "key": "Enter",
+          "note": "A second range for Monday"
+        },
+        {
+          "key": "Tab",
+          "note": "On to Saturday's switch"
+        },
+        {
+          "key": "Space",
+          "note": "Saturday on: 09:00–17:00 appears"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 12513
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "turn-on-saturday-and-add-a-range",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, mara Avatar Mara Quillon, not expanded, has popup menu",
+          "button",
+          "link, Event types",
+          "link, Bookings",
+          "link, 2",
+          "link, Availability, current page",
+          "link, Teams",
+          "button, Apps, not expanded",
+          "link, Routing",
+          "link, Workflows",
+          "button, Insights, not expanded",
+          "link, View public page",
+          "button, Copy public page link",
+          "link, Settings",
+          "link, Cal.com, Inc.",
+          "link, v.6.2.0-sh",
+          "button, Go Back",
+          "textbox, Working hours, required",
+          "button, Delete, not expanded, has popup dialog",
+          "switch, Monday, on, checked"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup menu, not expanded, autocomplete in list"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "polite: 09:00 selected, 37 of 97.",
+          "polite: 97 results available.",
+          "polite: Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu.",
+          "polite: 09:00 selected, 37 of 97.",
+          "polite: 97 results available.",
+          "polite: Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu."
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup menu, not expanded, autocomplete in list"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, not expanded, has popup menu",
+          "button",
+          "combobox, has popup menu, not expanded, autocomplete in list",
+          "button",
+          "switch, Tuesday, on, checked",
+          "combobox, has popup menu, not expanded, autocomplete in list",
+          "button",
+          "button, not expanded, has popup menu",
+          "switch, Wednesday, on, checked",
+          "combobox, has popup menu, not expanded, autocomplete in list",
+          "button",
+          "button, not expanded, has popup menu",
+          "switch, Thursday, on, checked",
+          "combobox, has popup menu, not expanded, autocomplete in list",
+          "button",
+          "button, not expanded, has popup menu",
+          "switch, Friday, on, checked",
+          "combobox, has popup menu, not expanded, autocomplete in list",
+          "button",
+          "button, not expanded, has popup menu",
+          "switch, Saturday, on, not checked"
+        ]
+      },
+      {
+        "key": "Space",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T01:55:08.536Z"
+  },
+  "refusedHosts": []
+}

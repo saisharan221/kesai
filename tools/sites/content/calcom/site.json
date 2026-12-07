@@ -1,0 +1,545 @@
+{
+  "slug": "calcom",
+  "name": "Cal.com",
+  "url": "https://cal.com",
+  "category": "scheduling",
+  "summary": "Open-source scheduling: a public booker with a month calendar and time slots, event types, weekly availability and a bookings list.",
+  "ossAlternativeTo": "Calendly",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/calcom/cal.com",
+  "version": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/calcom/seed: one made-up host (Mara Quillon of Quillon Studio, quillon.example) with five event types, two schedules, ten bookings with made-up guests on .example domains; no connected apps, no teams. Upstream's demo seed is not used.",
+    "fictional": true
+  },
+  "position": 34,
+  "archived": false,
+  "builtWith": [],
+  "screens": [
+    {
+      "slug": "booker",
+      "title": "Public booking page",
+      "route": "/mara/intro-call",
+      "patterns": [
+        "calendar",
+        "form"
+      ],
+      "mode": "website",
+      "density": "airy",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "[data-testid=\"day\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:14.808Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 16, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 10, 59],
+        "radius": [8, 10],
+        "accentCount": 1,
+        "accents": [
+          "#00d492"
+        ],
+        "controlHeight": 59,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#d1d5db",
+          "accent": "#00d492"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "booker",
+          "label": "Booker",
+          "summary": "Event details, a month of bookable days and the picked day's time slots in three columns.",
+          "type": "calendar",
+          "selector": "[data-testid=\"booker-container\"]",
+          "pad": 0,
+          "box": { "x": 0.1389, "y": 0.1835, "w": 0.7222, "h": 0.5442 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
+          "builtWith": null,
+          "notes": "Three columns in a 1040px bordered box: 280px event details, a 7-column month grid of 59px rounded day tiles (open days filled grey, closed days plain text, today marked with a dot), and a 240px column of full-width slot buttons under the day's name and a 12h/24h toggle.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/bookings/components/Booker.tsx",
+            "line": 58,
+            "component": "BookerComponent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/Booker.tsx#L58"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Intro call on load: today is picked and its slots listed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the next open day: its tile darkens"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start onto the first open day: a ring around the tile"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The fourth open day clicked: its tile goes dark and the slot column shows its times"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "day-names", "check": "Each open day is announced with its full date, not only its number", "pass": false, "note": "the day button is named \"7 Today\": the number alone, with no month, weekday or year" },
+              { "id": "day-arrows", "check": "Arrow Right moves focus to the next day and Arrow Down to the same weekday a week later", "pass": false, "note": "focus stayed on day 7 → 7 → 7 (button \"7Today\"): each day is its own Tab stop and arrow keys do nothing" },
+              { "id": "day-enter-shows-slots", "check": "Enter on an open day picks it and the slot column lists that day's times", "pass": true },
+              { "id": "selected-day-exposed", "check": "The picked day is exposed as selected (aria-pressed, aria-selected or aria-current)", "pass": false, "note": "the picked day only changes colour: no aria-pressed, aria-selected or aria-current, so a screen reader cannot tell which day is picked" },
+              { "id": "closed-days-disabled", "check": "Days with no slots are disabled and skipped by Tab", "pass": true },
+              { "id": "month-next", "check": "The next-month button has a name and Enter on it shows the next month", "pass": true },
+              { "id": "slot-enter-runs", "check": "Enter on a time slot picks it and moves on to the booking form", "pass": true },
+              { "id": "format-toggle", "check": "The 12h/24h toggle switches every slot between 12- and 24-hour times", "pass": true },
+              { "id": "focus-visible", "check": "Days, the month buttons and slots show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T01:50:00.056Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "event-types",
+      "title": "Event types",
+      "route": "/event-types",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Intro call",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:23.011Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 11, 8],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 16, 24],
+        "radius": [8, 4, 10],
+        "accentCount": 2,
+        "accents": [
+          "#74331b",
+          "#00c950"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#6b7280",
+          "border": "#e5e7eb",
+          "accent": "#74331b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": []
+    },
+    {
+      "slug": "event-setup",
+      "title": "Event type setup",
+      "route": "/event-types/9101?tabName=setup",
+      "patterns": [
+        "settings",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "input[name=\"title\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:31.030Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 8],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 24],
+        "radius": [8, 10],
+        "accentCount": 2,
+        "accents": [
+          "#2b7fff",
+          "#74331b"
+        ],
+        "controlHeight": 33,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#d1d5db",
+          "accent": "#2b7fff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": []
+    },
+    {
+      "slug": "availability",
+      "title": "Availability schedule",
+      "route": "/availability/9001",
+      "patterns": [
+        "settings",
+        "calendar"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Monday",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:39.018Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 8, 16, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 24],
+        "grid": 4,
+        "radius": [10, 8],
+        "accentCount": 2,
+        "accents": [
+          "#74331b",
+          "#00c950"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#e5e7eb",
+          "accent": "#74331b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "weekly-schedule",
+          "label": "Weekly hours",
+          "summary": "A switch per weekday, its start and end times, and buttons to add or copy a range.",
+          "type": "form",
+          "selector": "[data-kesai-src=\"packages/platform/atoms/availability/AvailabilitySettings.tsx:668\"]",
+          "pad": 0,
+          "box": { "x": 0.1722, "y": 0.1067, "w": 0.4944, "h": 0.4244 },
+          "boxPhone": { "x": 0.0205, "y": 0.1244, "w": 0.959, "h": 0.7417 },
+          "builtWith": null,
+          "notes": "Bordered card, 16px padding, rows 36px tall with 16px between: a 44x24 switch and the day name in a 128px column, then 100px start and end selects joined by a dash, a plus and a copy icon button (36px). Off days show only the switch and name.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/features/schedules/components/ScheduleComponent.tsx",
+            "line": 183,
+            "component": "ScheduleComponent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/ScheduleComponent.tsx#L183"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Working hours: Monday to Friday on, 09:00–17:00; Saturday and Sunday off"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Monday's add-range button: a tinted square behind the plus"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on Monday's switch: a ring around the track"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Saturday switched on: its row gains the default 09:00–17:00 range",
+              "boxPhone": { "x": 0.0205, "y": 0.1244, "w": 0.959, "h": 0.8033 }
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Monday's start time opened: a list of 15-minute times with 09:00 checked"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Plus on Monday: a second range, 17:00–18:00, under the first with a remove button",
+              "box": { "x": 0.1722, "y": 0.1067, "w": 0.4944, "h": 0.4733 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "switches-named", "check": "Every day's switch is announced with the day's name", "pass": true },
+              { "id": "switch-toggles", "check": "Space on an off day's switch turns it on and shows its time range", "pass": true },
+              { "id": "time-fields-named", "check": "Each start and end time field is announced with its day and whether it is the start or end", "pass": false, "note": "Monday's start field is named \"\" and its end field \"\": a screen reader hears \"combobox\" with no day and no start or end" },
+              { "id": "time-select-keyboard", "check": "Arrow Down on a time field opens the list, and Arrow Down then Enter picks the next time", "pass": true },
+              { "id": "add-range", "check": "Enter on a day's plus button adds a second time range to that day", "pass": true },
+              { "id": "buttons-named", "check": "The add-range and copy buttons have accessible names", "pass": false, "note": "add \"\", copy \"\": icon-only buttons whose tooltip is not their name" },
+              { "id": "copy-opens", "check": "Enter on a day's copy button opens a list of days to copy its times to", "pass": true },
+              { "id": "focus-visible", "check": "Switches, time fields and the add and copy buttons show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 10, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 10, "help": "Form elements must have labels" }
+              ],
+              "checkedAt": "2026-12-07T01:54:53.460Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bookings",
+      "title": "Bookings",
+      "route": "/bookings/upcoming",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Odile Brannock",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T01:46:47.236Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 8, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 10, 12, 16, 24],
+        "radius": [10, 8],
+        "accentCount": 1,
+        "accents": [
+          "#74331b"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#eeeff2",
+          "surface": "#ffffff",
+          "text": "#070a0d",
+          "mutedText": "#3c3e44",
+          "border": "#eeeff2",
+          "accent": "#74331b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": []
+    }
+  ]
+}
