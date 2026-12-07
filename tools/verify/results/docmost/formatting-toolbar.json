@@ -1,0 +1,360 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "toolbar-role",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "toggle-state",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "buttons-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.91
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.88
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.91
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.89
+      }
+    ],
+    "size": {
+      "score": 0.999,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 431,
+            "h": 36
+          },
+          "original": {
+            "w": 431,
+            "h": 36
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 431,
+            "h": 36
+          },
+          "original": {
+            "w": 431,
+            "h": 36
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 431,
+            "h": 36
+          },
+          "original": {
+            "w": 431,
+            "h": 36
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 431,
+            "h": 36
+          },
+          "original": {
+            "w": 431,
+            "h": 36
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T14:37:58.178Z",
+  "kitHash": "kh1:sha256:0b7d84a62b9442384b0c0c26676d6b31cf67d9283269f641966d4b680760a449",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/formatting-toolbar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/formatting-toolbar/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/formatting-toolbar/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/formatting-toolbar/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 0,
+      "total": 4,
+      "checks": [
+        {
+          "id": "toolbar-role",
+          "pass": false,
+          "note": "No named toolbar role around the buttons",
+          "kind": "keyboard"
+        },
+        {
+          "id": "toggle-state",
+          "pass": false,
+          "note": "Format buttons expose no pressed state",
+          "kind": "keyboard"
+        },
+        {
+          "id": "buttons-named",
+          "pass": false,
+          "note": "1 icon buttons have no name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T14:47:28.306Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4142/demo/?part=docmost/formatting-toolbar",
+      "checkedAt": "2026-12-07T14:37:58.178Z",
+      "kitHash": "kh1:sha256:0b7d84a62b9442384b0c0c26676d6b31cf67d9283269f641966d4b680760a449",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "toolbar-role",
+            "pass": true,
+            "observed": {
+              "role": true,
+              "name": "Text formatting"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "toggle-state",
+            "pass": true,
+            "observed": {
+              "states": [
+                "false",
+                "false",
+                "false"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": true,
+            "observed": {
+              "controls": 10
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.945,
+            "colour": 0.993,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 431,
+                "h": 36
+              },
+              "original": {
+                "w": 431,
+                "h": 36
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 88,
+            "structure": 0.931,
+            "colour": 0.992,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 431,
+                "h": 36
+              },
+              "original": {
+                "w": 431,
+                "h": 36
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.949,
+            "colour": 0.991,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 431,
+                "h": 36
+              },
+              "original": {
+                "w": 431,
+                "h": 36
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.938,
+            "colour": 0.99,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 431,
+                "h": 36
+              },
+              "original": {
+                "w": 431,
+                "h": 36
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/docmost/site.json",
+      "checkedAt": "2026-12-07T14:47:28.306Z",
+      "behaviour": {
+        "passed": 0,
+        "total": 4,
+        "checks": [
+          {
+            "id": "toolbar-role",
+            "pass": false,
+            "note": "No named toolbar role around the buttons",
+            "kind": "keyboard"
+          },
+          {
+            "id": "toggle-state",
+            "pass": false,
+            "note": "Format buttons expose no pressed state",
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": false,
+            "note": "1 icon buttons have no name",
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Page content, not read only"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T14:11:31.265Z"
+      }
+    }
+  ]
+}
