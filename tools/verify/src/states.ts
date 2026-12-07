@@ -3,10 +3,10 @@
  * same recipes the capture used on the original (see each state's note in site.json):
  *
  *   default   opened from the trigger (clicked, in every state, when its note says "pressed")
- *   selected  Arrow Down ×3
+ *   selected  Arrow Down ×3 (the note's arrow), or the item the note names as chosen, clicked
  *   hover     pointer over the 4th row (a dialog: its first link or button)
  *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
- *   open      the first collapsed section's toggle (aria-expanded="false") clicked
+ *   open      the first collapsed section's toggle (aria-expanded="false") clicked, pointer away
  *   filled    the capture's query typed into the search field
  *
  * A kit may name the element a state acts on: `data-kesai-target="hover focus"` (space-separated
@@ -26,8 +26,10 @@
  *
  *   default   as loaded
  *   selected  the key in the note pressed on the page ("2"), or on a phone the named tool tapped
- *   hover     pointer over the tool or card the note names ("Pointer over the Ellipse tool")
- *   focus     Tab from the page start until a tool has keyboard focus
+ *   hover     pointer over the tool or card the note names ("Pointer over the Ellipse tool"); with
+ *             none named, over the row the note names ("the first …"), else the first row
+ *   focus     Tab from the page start until a tool (a card: its fold toggle) has keyboard focus
+ *   open      a card's first collapsed toggle (aria-expanded="false") clicked
  *
  * A standing table's notes name rows and cells instead:
  *
@@ -77,6 +79,11 @@ export function arrowOf(note: string | undefined): { key: string; times: number 
   const dir = m[1].toLowerCase();
   const times = m[2]?.toLowerCase() === "twice" ? 2 : m[3] ? Number(m[3]) : 1;
   return { key: `Arrow${dir[0]?.toUpperCase()}${dir.slice(1)}`, times };
+}
+
+/** The item a selected state's note names as chosen: `Last 7 days chosen: its dot shows` → "Last 7 days". */
+export function chosenOf(note: string | undefined): string | null {
+  return /^(.+?) chosen\b/i.exec(note ?? "")?.[1]?.trim() ?? null;
 }
 
 const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
@@ -222,18 +229,39 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
     }
     case "hover": {
       const name = toolOf(state.note);
-      const tool = name ? await itemNamed(page, a, name) : null;
-      if (!tool) return `no tool named "${name ?? "?"}" to point at`;
+      if (!name) {
+        // Not a toolbar: the row the note names ("the first relative time"), else the first.
+        const row = page
+          .locator(a.part)
+          .first()
+          .locator(a.item)
+          .nth(ordinalOf(state.note) ?? 0);
+        if (!(await row.count())) return "the part has nothing to hover";
+        await row.hover();
+        return null;
+      }
+      const tool = await itemNamed(page, a, name);
+      if (!tool) return `no tool named "${name}" to point at`;
       await tool.hover();
+      return null;
+    }
+    case "open": {
+      // A card with a fold (a breakdown, "Show more"): its first collapsed toggle, clicked.
+      const toggle = page.locator(a.part).first().locator(a.expand).first();
+      if (!(await toggle.count())) return "the part has no collapsible section (no expand toggle)";
+      await toggle.click();
+      await page.mouse.move(2, 2);
       return null;
     }
     case "focus": {
       await page.mouse.move(2, 2);
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");
+        // A tool, or (a card) its fold toggle: the first one Tab lands on.
         const on = await page.evaluate(
-          ({ p, item }) => !!document.activeElement?.closest(`${p} ${item}`),
-          { p: a.part, item: a.item },
+          ({ p, item, expand }) =>
+            !!document.activeElement?.closest(`${p} ${item}, ${p} ${expand}`),
+          { p: a.part, item: a.item, expand: a.expand },
         );
         if (on) return null;
       }
@@ -344,6 +372,14 @@ export async function driveState(
       break;
     case "selected": {
       // The note's arrow ("Arrow Right once", "Arrow Down ×2"), else Arrow Down ×3 (a list).
+      // A preset the note names as chosen ("Last 7 days chosen: …") is clicked, pointer away.
+      const chosen = chosenOf(state.note);
+      const pick = chosen ? await itemNamed(page, a, chosen) : null;
+      if (pick) {
+        await pick.click();
+        await page.mouse.move(2, 2);
+        break;
+      }
       const arrow = arrowOf(state.note);
       for (let i = 0; i < arrow.times; i++) await page.keyboard.press(arrow.key);
       break;
@@ -389,6 +425,8 @@ export async function driveState(
       const toggle = part.locator(a.expand).first();
       if (!(await toggle.count())) return "the part has no collapsible section (no expand toggle)";
       await toggle.click();
+      // As the captures do: the pointer leaves, so the toggle isn't caught mid-hover.
+      await page.mouse.move(2, 2);
       break;
     }
     case "empty":

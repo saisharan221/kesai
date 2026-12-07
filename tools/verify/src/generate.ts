@@ -17,11 +17,15 @@ import path from "node:path";
 import { BOOKER_CHECKS } from "./booker.ts";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { COMBOBOX_CHECKS } from "./combobox.ts";
+import { COMMANDBAR_CHECKS } from "./commandbar.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { DISCLOSURE_CHECKS } from "./disclosure.ts";
 import { DOCUMENSO_CHECKS } from "./documenso.ts";
 import { NAV_CHECKS } from "./nav.ts";
+import { PRESETS_CHECKS } from "./presets.ts";
 import { SCHEDULE_CHECKS } from "./schedule.ts";
+import { SIDEBAR_CHECKS } from "./sidebar.ts";
 import { TABLE_CHECKS } from "./table.ts";
 import { TABS_CHECKS } from "./tabs.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
@@ -32,13 +36,17 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "toolbar.ts"), checks: TOOLBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "datepicker.ts"), checks: DATEPICKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "commandbar.ts"), checks: COMMANDBAR_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "disclosure.ts"), checks: DISCLOSURE_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "presets.ts"), checks: PRESETS_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "documenso.ts"), checks: DOCUMENSO_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "booker.ts"), checks: BOOKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "schedule.ts"), checks: SCHEDULE_CHECKS },
-  { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "combobox.ts"), checks: COMBOBOX_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "tabs.ts"), checks: TABS_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "sidebar.ts"), checks: SIDEBAR_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 

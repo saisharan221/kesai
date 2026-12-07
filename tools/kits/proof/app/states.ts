@@ -115,6 +115,55 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
   },
+  "medusa/command-bar": {
+    hover: [{ hover: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
+    focus: [{ focus: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
+  },
+  "medusa/create-product": {
+    hover: [{ hover: q('[data-kesai-part="create-product"] button[aria-label="Close"]') }],
+    focus: [{ focus: q('[data-kesai-part="create-product"] button[aria-label="Close"]') }],
+    filled: [
+      { type: q('[data-kesai-part="create-product"] input[name="title"]'), text: "Rowan Napkins" },
+    ],
+  },
+  "medusa/filter-menu": {
+    hover: [{ hover: withText('[data-kesai-part="filter-menu"] [data-kesai-item]', "Status") }],
+  },
+  "medusa/prompt-dialog": {
+    hover: [{ hover: withText("[data-kesai-part] button", "Cancel") }],
+    focus: [{ focus: withText("[data-kesai-part] button", "Delete") }],
+  },
+  "medusa/search": {
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][data-selected="true"]', "Customer Groups"),
+      },
+    ],
+    hover: [{ hover: withText("[data-kesai-item]", "Customer Groups") }],
+    filled: [{ type: INPUT, text: "ashby" }],
+  },
+  "medusa/date-filter": {
+    hover: [
+      { hover: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Last 30 days") },
+    ],
+    selected: [
+      { click: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Last 7 days") },
+    ],
+    open: [{ click: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Custom") }],
+  },
+  "medusa/order-summary": {
+    open: [{ click: q('[data-kesai-part="order-summary"] [data-kesai-expand]') }],
+  },
+  "medusa/order-timeline": {
+    hover: [{ hover: q('[data-kesai-part="order-timeline"] [data-kesai-item]') }],
+    focus: [{ focus: q('[data-kesai-part="order-timeline"] [data-kesai-expand]') }],
+    open: [{ click: q('[data-kesai-part="order-timeline"] [data-kesai-expand]') }],
+  },
+  "medusa/sidebar": {
+    focus: [{ focus: withText('[data-kesai-part="sidebar"] [data-kesai-item]', "Orders") }],
+  },
   "plane/kanban-board": {
     hover: [{ hover: withText("[data-kesai-item]", "ORB-17") }],
     focus: [{ focus: q('[data-kesai-item][data-value="ORB-17"] .kkb-card-link') }],

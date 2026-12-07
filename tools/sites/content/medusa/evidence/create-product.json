@@ -1,0 +1,1281 @@
+{
+  "capturedAt": "2026-12-07T02:50:19.895Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx",
+      "line": 18,
+      "component": "ProgressTabs",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx#L18",
+      "text": "const ProgressTabsRoot = (props: RadixTabs.TabsProps) => {"
+    },
+    "tagged": {
+      "path": "packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx",
+      "line": 48,
+      "component": "ProgressIndicator",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx#L48",
+      "element": "span",
+      "text": "<span",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "create-product.create-product.default.light.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.988,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "create-product.create-product.default.dark.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.954,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "create-product.create-product.default.phone.webp",
+      "box": {
+        "x": 0.0205,
+        "y": 0.0095,
+        "w": 0.959,
+        "h": 0.981
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 374,
+        "height": 828
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.942,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "create-product.create-product.hover.light.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.988,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "create-product.create-product.hover.dark.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.954,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "create-product.create-product.focus.light.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.988,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "create-product.create-product.focus.dark.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.954,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "create-product.create-product.filled.light.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.988,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "create-product.create-product.filled.dark.webp",
+      "box": {
+        "x": 0.0056,
+        "y": 0.0089,
+        "w": 0.9889,
+        "h": 0.9822
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 884
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.954,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "selected": "not captured: Organize and Variants open only after Continue validates the Details step",
+    "open": "not applicable",
+    "loading": "not captured: the store's regions and channels load before the form paints",
+    "empty": "not applicable",
+    "error": "not captured: Continue with an empty Title marks the field; the modal is unchanged",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the modal",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "Create ProductCreate a new product.escDetailsOrganizeVariant",
+        "inPart": true,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The modal has an accessible name",
+      "pass": true,
+      "observed": {
+        "role": "dialog",
+        "name": "Create Product",
+        "labelledby": "radix-_r_3b_"
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab stay inside the modal",
+      "pass": true
+    },
+    {
+      "id": "shift-tab-wraps",
+      "check": "Shift+Tab from the first control wraps to the last",
+      "pass": true,
+      "observed": {
+        "from": "Close",
+        "to": "Continue"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the modal",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the Create link",
+      "pass": false,
+      "note": "Focus was on the trigger before Enter; after Escape it went to the document body",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "inPart": false,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus indicator",
+      "pass": true,
+      "observed": [
+        {
+          "name": "button \"Close\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 3,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T02:50:08.098Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "modal",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "modal",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "modal",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "modal",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "modal",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "modal",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "modal",
+        "property": "border",
+        "value": "1px solid #e4e4e7"
+      },
+      {
+        "element": "modal",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px inset, rgba(228, 228, 231, 0.6) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 8px 16px 0px, rgba(0, 0, 0, 0.08) 0px 16px 32px 0px"
+      },
+      {
+        "element": "modal",
+        "property": "height",
+        "value": "884px"
+      },
+      {
+        "element": "modal",
+        "property": "width",
+        "value": "1424px"
+      },
+      {
+        "element": "close",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "close",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "close",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "close",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "close",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "close",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "close",
+        "property": "width",
+        "value": "28px"
+      },
+      {
+        "element": "steps",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "steps",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "steps",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "steps",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "steps",
+        "property": "height",
+        "value": "52px"
+      },
+      {
+        "element": "steps",
+        "property": "width",
+        "value": "1306.7px"
+      },
+      {
+        "element": "current-step",
+        "property": "padding",
+        "value": "0px 16px"
+      },
+      {
+        "element": "current-step",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "current-step",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "current-step",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "current-step",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "current-step",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "current-step",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "current-step",
+        "property": "height",
+        "value": "52px"
+      },
+      {
+        "element": "current-step",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "step",
+        "property": "padding",
+        "value": "0px 16px"
+      },
+      {
+        "element": "step",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "step",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "step",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "step",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "step",
+        "property": "color",
+        "value": "#71717a"
+      },
+      {
+        "element": "step",
+        "property": "background",
+        "value": "#fafafa"
+      },
+      {
+        "element": "step",
+        "property": "height",
+        "value": "52px"
+      },
+      {
+        "element": "step",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "field",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "field",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "field",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "field",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "field",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "field",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "field",
+        "property": "background",
+        "value": "#fafafa"
+      },
+      {
+        "element": "field",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 1px 2px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px"
+      },
+      {
+        "element": "field",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "field",
+        "property": "width",
+        "value": "229.3px"
+      },
+      {
+        "element": "upload",
+        "property": "padding",
+        "value": "32px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "upload",
+        "property": "gap",
+        "value": "8px normal",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "upload",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "upload",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "upload",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "upload",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "upload",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "upload",
+        "property": "background",
+        "value": "#fafafa",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "upload",
+        "property": "border",
+        "value": "1px dashed #d4d4d8",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "upload",
+        "property": "height",
+        "value": "116.4px"
+      },
+      {
+        "element": "upload",
+        "property": "width",
+        "value": "720px"
+      },
+      {
+        "element": "footer-actions",
+        "property": "padding",
+        "value": "4px 8px"
+      },
+      {
+        "element": "footer-actions",
+        "property": "gap",
+        "value": "normal 6px"
+      },
+      {
+        "element": "footer-actions",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "footer-actions",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/admin/dashboard/src/routes/products/product-create/components/product-create-form/product-create-form.tsx",
+          "line": 412
+        }
+      },
+      {
+        "element": "footer-actions",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "footer-actions",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "footer-actions",
+        "property": "color",
+        "value": "#ffffff"
+      },
+      {
+        "element": "footer-actions",
+        "property": "background",
+        "value": "#27272a"
+      },
+      {
+        "element": "footer-actions",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.2) 0px 0.75px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 1px 2px 0px, rgb(24, 24, 27) 0px 0px 0px 1px"
+      },
+      {
+        "element": "footer-actions",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "footer-actions",
+        "property": "width",
+        "value": "72.4px"
+      },
+      {
+        "element": "modal",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "modal",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "modal",
+        "property": "border",
+        "value": "1px solid rgba(255, 255, 255, 0.08)",
+        "variant": "dark"
+      },
+      {
+        "element": "modal",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(24, 24, 27) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1.5px inset, rgba(255, 255, 255, 0.04) 0px -1px 0px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.32) 0px 4px 8px 0px, rgba(0, 0, 0, 0.32) 0px 8px 16px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "steps",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "current-step",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "current-step",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "step",
+        "property": "background",
+        "value": "#18181b",
+        "variant": "dark"
+      },
+      {
+        "element": "field",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "field",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.06) 0px -1px 0px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px, rgb(39, 39, 42) 0px 0px 0px 1px, rgba(0, 0, 0, 0.24) 0px 0px 1px 1.5px, rgba(0, 0, 0, 0.24) 0px 2px 2px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "upload",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "upload",
+        "property": "background",
+        "value": "#27272a",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "upload",
+        "property": "border",
+        "value": "1px dashed rgba(255, 255, 255, 0.16)",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "footer-actions",
+        "property": "background",
+        "value": "#52525b",
+        "variant": "dark"
+      },
+      {
+        "element": "footer-actions",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.12) 0px -1px 0px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgb(82, 82, 91) 0px 0px 0px 1px, rgba(0, 0, 0, 0.24) 0px 0px 1px 1.5px, rgba(0, 0, 0, 0.24) 0px 2px 2px 0px",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "modal",
+        "property": "all",
+        "durationMs": 200,
+        "easing": "ease",
+        "trigger": "open"
+      },
+      {
+        "element": "modal",
+        "property": "animation enter",
+        "durationMs": 200,
+        "easing": "ease",
+        "trigger": "open"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "close",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "close",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "close",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "close",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "current-step",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-step",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-step",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-step",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-step",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "step",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "step",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "step",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "step",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "step",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "field",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "filled"
+      },
+      {
+        "element": "field",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "filled"
+      },
+      {
+        "element": "field",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "filled"
+      },
+      {
+        "element": "field",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "filled"
+      },
+      {
+        "element": "field",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "filled"
+      },
+      {
+        "element": "upload",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "upload",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "upload",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "upload",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "upload",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "footer-actions",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "footer-actions",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "footer-actions",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "footer-actions",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "footer-actions",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:50:08.130Z",
+    "elements": [
+      {
+        "element": "modal",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.0119,
+          "y": 0.0147,
+          "w": 0.0197,
+          "h": 0.0317
+        },
+        "variant": "light"
+      },
+      {
+        "element": "steps",
+        "rect": {
+          "x": 0.0704,
+          "y": 0.0011,
+          "w": 0.9176,
+          "h": 0.0588
+        },
+        "variant": "light"
+      },
+      {
+        "element": "current-step",
+        "rect": {
+          "x": 0.0704,
+          "y": 0.0011,
+          "w": 0.1404,
+          "h": 0.0588
+        },
+        "variant": "light"
+      },
+      {
+        "element": "step",
+        "rect": {
+          "x": 0.2109,
+          "y": 0.0011,
+          "w": 0.1404,
+          "h": 0.0588
+        },
+        "variant": "light"
+      },
+      {
+        "element": "field",
+        "rect": {
+          "x": 0.2472,
+          "y": 0.233,
+          "w": 0.161,
+          "h": 0.0362
+        },
+        "variant": "light"
+      },
+      {
+        "element": "upload",
+        "rect": {
+          "x": 0.2472,
+          "y": 0.4819,
+          "w": 0.5056,
+          "h": 0.1317
+        },
+        "variant": "light"
+      },
+      {
+        "element": "footer-actions",
+        "rect": {
+          "x": 0.9372,
+          "y": 0.9491,
+          "w": 0.0508,
+          "h": 0.0317
+        },
+        "variant": "light"
+      },
+      {
+        "element": "modal",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.0119,
+          "y": 0.0147,
+          "w": 0.0197,
+          "h": 0.0317
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "steps",
+        "rect": {
+          "x": 0.0704,
+          "y": 0.0011,
+          "w": 0.9176,
+          "h": 0.0588
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "current-step",
+        "rect": {
+          "x": 0.0704,
+          "y": 0.0011,
+          "w": 0.1404,
+          "h": 0.0588
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "step",
+        "rect": {
+          "x": 0.2109,
+          "y": 0.0011,
+          "w": 0.1404,
+          "h": 0.0588
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "field",
+        "rect": {
+          "x": 0.2472,
+          "y": 0.233,
+          "w": 0.161,
+          "h": 0.0362
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "upload",
+        "rect": {
+          "x": 0.2472,
+          "y": 0.4819,
+          "w": 0.5056,
+          "h": 0.1317
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "footer-actions",
+        "rect": {
+          "x": 0.9372,
+          "y": 0.9491,
+          "w": 0.0508,
+          "h": 0.0317
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/create-product.create-product.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/create-product.create-product.open-tab-escape.01.light.webp",
+        "recordings/create-product.create-product.open-tab-escape.02.light.webp",
+        "recordings/create-product.create-product.open-tab-escape.03.light.webp",
+        "recordings/create-product.create-product.open-tab-escape.04.light.webp",
+        "recordings/create-product.create-product.open-tab-escape.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Enter on Create opens the modal"
+        },
+        {
+          "key": "Tab",
+          "note": "Close"
+        },
+        {
+          "key": "Tab",
+          "note": "The current step, Details"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Arrow Right: Organize"
+        },
+        {
+          "key": "Escape",
+          "note": "Escape closes the modal and goes back to Products"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8639
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "link, Create"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:50:19.895Z"
+  },
+  "refusedHosts": []
+}

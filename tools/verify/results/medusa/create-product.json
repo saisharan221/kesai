@@ -1,0 +1,684 @@
+{
+  "behaviour": {
+    "passed": 7,
+    "total": 7,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "shift-tab-wraps",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.96,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 1
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.96
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 374,
+            "h": 828
+          },
+          "original": {
+            "w": 374,
+            "h": 828
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 1424,
+            "h": 884
+          },
+          "original": {
+            "w": 1424,
+            "h": 884
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:59:23.905Z",
+  "kitHash": "kh1:sha256:f7174070674efce9f5de015c463679e58ff32c542f4e9ede344f719e3017c463",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/create-product/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/create-product/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/medusa/create-product/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/create-product/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/create-product/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/create-product/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/create-product/kit-focus-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/create-product/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/create-product/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 6,
+      "total": 7,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "shift-tab-wraps",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "Focus was on the trigger before Enter; after Escape it went to the document body",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T08:59:29.317Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4060/demo/?part=medusa/create-product",
+      "checkedAt": "2026-12-07T08:59:23.905Z",
+      "kitHash": "kh1:sha256:f7174070674efce9f5de015c463679e58ff32c542f4e9ede344f719e3017c463",
+      "behaviour": {
+        "passed": 7,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Create ProductCreate a new product.escDetailsOrganizeVariant",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Create Product",
+              "labelledby": "radix-_r_1_"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "shift-tab-wraps",
+            "pass": true,
+            "observed": {
+              "from": "Close",
+              "to": "Continue"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Create",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Close\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 96,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 374,
+                "h": 828
+              },
+              "original": {
+                "w": 374,
+                "h": 828
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1424,
+                "h": 884
+              },
+              "original": {
+                "w": 1424,
+                "h": 884
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Create Product, Create a new product."
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Close"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Details, selected, 1 control, position 1, set size 3",
+              "tablist, orientated horizontally"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "textbox, Title, invalid, placeholder Winter jacket, required",
+              "tab, Organize, not selected, 1 control, position 2, set size 3"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Create"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:59:29.300Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/medusa/site.json",
+      "checkedAt": "2026-12-07T08:59:29.317Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "shift-tab-wraps",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus was on the trigger before Enter; after Escape it went to the document body",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "link, Create"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T02:50:19.895Z"
+      }
+    }
+  ]
+}

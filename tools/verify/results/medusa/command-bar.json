@@ -1,0 +1,541 @@
+{
+  "behaviour": {
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      {
+        "id": "select-shows-bar",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "count-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "shortcut-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "shortcut-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "commands-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "command-focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.92,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.91
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.72
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 198,
+            "h": 40
+          },
+          "original": {
+            "w": 198,
+            "h": 40
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 198,
+            "h": 40
+          },
+          "original": {
+            "w": 198,
+            "h": 40
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 198,
+            "h": 40
+          },
+          "original": {
+            "w": 198,
+            "h": 40
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 198,
+            "h": 40
+          },
+          "original": {
+            "w": 198,
+            "h": 40
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 198,
+            "h": 40
+          },
+          "original": {
+            "w": 198,
+            "h": 40
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 198,
+            "h": 40
+          },
+          "original": {
+            "w": 198,
+            "h": 40
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:57:32.820Z",
+  "kitHash": "kh1:sha256:7cee9809910a5e735340cda7751dc1d74f5c0f77d4fc404645bf7d1e84946d5e",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/command-bar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/command-bar/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/medusa/command-bar/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/command-bar/kit-hover-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/command-bar/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/command-bar/kit-focus-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 6,
+      "checks": [
+        {
+          "id": "select-shows-bar",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "count-announced",
+          "pass": false,
+          "note": "\"1 selected\" sits in no live region (aria-live, role=\"status\"), so a screen reader isn't told the selection changed",
+          "kind": "keyboard"
+        },
+        {
+          "id": "shortcut-exposed",
+          "pass": false,
+          "note": "1 of 1 commands show a key but don't expose it (no aria-keyshortcuts): Remove (R)",
+          "kind": "keyboard"
+        },
+        {
+          "id": "shortcut-runs",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "commands-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "command-focus-visible",
+          "pass": false,
+          "note": "With keyboard focus, button \"RemoveR\" gains neither an outline nor a box-shadow (only its background changes)",
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T08:57:43.080Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4060/demo/?part=medusa/command-bar",
+      "checkedAt": "2026-12-07T08:57:32.820Z",
+      "kitHash": "kh1:sha256:7cee9809910a5e735340cda7751dc1d74f5c0f77d4fc404645bf7d1e84946d5e",
+      "behaviour": {
+        "passed": 6,
+        "total": 6,
+        "checks": [
+          {
+            "id": "select-shows-bar",
+            "pass": true,
+            "observed": {
+              "key": "Space",
+              "commands": [
+                "Remove"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "count-announced",
+            "pass": true,
+            "observed": {
+              "count": "1 selected",
+              "live": "<div role=\"status\" aria-live=\"polite\" class=\"txt-compact-small-plus px-3 py-2.5 "
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "shortcut-exposed",
+            "pass": true,
+            "observed": [
+              {
+                "name": "Remove",
+                "shown": "r",
+                "exposed": "r"
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "shortcut-runs",
+            "pass": true,
+            "observed": {
+              "command": "Remove",
+              "key": "r",
+              "runs": [
+                "Remove"
+              ],
+              "changed": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "commands-reachable",
+            "pass": true,
+            "observed": {
+              "tabs": 5
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "command-focus-visible",
+            "pass": true,
+            "observed": {
+              "command": "RemoveR",
+              "focused": [
+                "none | rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 1px inset",
+                "none | none",
+                "none | none"
+              ]
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 92,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.994,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 198,
+                "h": 40
+              },
+              "original": {
+                "w": 198,
+                "h": 40
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 198,
+                "h": 40
+              },
+              "original": {
+                "w": 198,
+                "h": 40
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 91,
+            "structure": 0.957,
+            "colour": 0.985,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 198,
+                "h": 40
+              },
+              "original": {
+                "w": 198,
+                "h": 40
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.994,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 198,
+                "h": 40
+              },
+              "original": {
+                "w": 198,
+                "h": 40
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.987,
+            "colour": 0.987,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 198,
+                "h": 40
+              },
+              "original": {
+                "w": 198,
+                "h": 40
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 72,
+            "structure": 0.817,
+            "colour": 0.987,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 198,
+                "h": 40
+              },
+              "original": {
+                "w": 198,
+                "h": 40
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "select-shortcut",
+        "steps": [
+          {
+            "key": "Space",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select Marram Storage Basket, not checked"
+            ]
+          },
+          {
+            "key": "R",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T08:57:43.058Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/medusa/site.json",
+      "checkedAt": "2026-12-07T08:57:43.080Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 6,
+        "checks": [
+          {
+            "id": "select-shows-bar",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "count-announced",
+            "pass": false,
+            "note": "\"1 selected\" sits in no live region (aria-live, role=\"status\"), so a screen reader isn't told the selection changed",
+            "kind": "keyboard"
+          },
+          {
+            "id": "shortcut-exposed",
+            "pass": false,
+            "note": "1 of 1 commands show a key but don't expose it (no aria-keyshortcuts): Remove (R)",
+            "kind": "keyboard"
+          },
+          {
+            "id": "shortcut-runs",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "commands-reachable",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "command-focus-visible",
+            "pass": false,
+            "note": "With keyboard focus, button \"RemoveR\" gains neither an outline nor a box-shadow (only its background changes)",
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "select-shortcut",
+        "steps": [
+          {
+            "key": "Space",
+            "spoken": [
+              "checkbox, on, not checked"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Harrow Linen Duvet Cover"
+            ]
+          },
+          {
+            "key": "R",
+            "spoken": [
+              "alertdialog, Are you sure?, You are about to remove 1 product from the collection. This action cannot be undone.",
+              "button, Cancel",
+              "assertive: Are you sure?",
+              "assertive: Are you sure?",
+              "assertive: Are you sure?"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T02:56:48.597Z"
+      }
+    }
+  ]
+}
