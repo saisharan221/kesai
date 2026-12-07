@@ -1,269 +1,179 @@
 /**
- * A navigation drawer's behaviour checks (Twenty's left sidebar: a workspace switcher, icon
- * buttons, a list of page links and collapsible groups), beside the suite like `toolbar.ts`.
- * Loading it adds them to the suite's `CHECKS`. `generate.ts` inlines it after `suite.ts` in the
- * portable spec of a part that has one of them, so it imports only from the suite and Playwright's
- * `Page` type, and its top-level names differ from the suite's and the other modules'.
+ * A navigation list's behaviour checks (Cal.com's event-type section nav: a column of links, one
+ * of them the current page), beside the suite like `toolbar.ts`. Loading it adds them to the
+ * suite's `CHECKS`. `generate.ts` inlines it after `suite.ts` in the portable spec of a part that
+ * has one of them, so it imports only from the suite and Playwright's `Page` type, and its
+ * top-level names differ from the suite's and the other modules'.
  *
- * Kit hooks: `data-kesai-part` on the drawer, `data-kesai-item` on every page link and group
- * toggle, `data-kesai-expand` (with aria-expanded) on a group toggle, `data-kesai-switcher` on the
- * workspace switcher, and no `data-kesai-trigger` (the drawer stands on the page). A kit's link
- * navigates or fires `kesai:run`.
+ * A navigation list is a standing part: on the page from load, no trigger. Kit hooks:
+ * `data-kesai-part` on the list (or its `<nav>`), `data-kesai-item` on every link. The current
+ * link carries `aria-current="page"`.
  */
 import type { Page } from "playwright";
-import { type Adapter, CHECKS, type Check } from "./suite.ts";
+import { type Adapter, CHECKS, type Check, describeFocus } from "./suite.ts";
 
-const ndPause = (page: Page, ms: number) => page.waitForTimeout(ms);
+const nvPause = (page: Page, ms: number) => page.waitForTimeout(ms);
 
-/** The drawer is on the page from the start: wait for it and its first link. */
-async function ndArrive(page: Page, a: Adapter): Promise<void> {
+async function nvReady(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
-  await page.locator(a.part).first().waitFor({ state: "visible", timeout: 30_000 });
-  await page
-    .locator(`${a.part} :is(${a.item})`)
-    .first()
-    .waitFor({ state: "visible", timeout: 15_000 })
-    .catch(() => {});
-  await ndPause(page, 600);
+  await page.locator(`${a.part} ${a.item}`).first().waitFor({ state: "visible", timeout: 30_000 });
+  await nvPause(page, 300);
 }
 
-const ndSwitcher = (a: Adapter) => `${a.part} :is(${a.switcher ?? "[data-kesai-switcher]"})`;
-
-/** Where focus is: its text or name, and whether it is the selector given. */
-const ndFocus = (page: Page, sel: string) =>
-  page.evaluate((s) => {
-    const el = document.activeElement as HTMLElement | null;
-    return {
-      on: !!el?.matches(s),
-      tag: el?.tagName.toLowerCase() ?? null,
-      name: (el?.getAttribute("aria-label") || el?.textContent || "").trim().slice(0, 40),
-    };
-  }, sel);
-
-/** Tab from the page start, collecting the names of the items focus lands on. */
-async function ndTabItems(page: Page, a: Adapter): Promise<string[]> {
-  await page.mouse.move(2, 2);
-  const reached: string[] = [];
-  let inside = false;
-  for (let i = 0; i < 60; i++) {
-    await page.keyboard.press("Tab");
-    const f = await page.evaluate(
-      ({ p, item }) => {
-        const el = document.activeElement as HTMLElement | null;
+/** The links, in DOM order, with their names and whether one has focus. */
+const nvLinks = (page: Page, a: Adapter) =>
+  page.evaluate(
+    ({ part, item }) => {
+      const root = document.querySelector(part);
+      const text = (s: string | null | undefined) => (s ?? "").trim().replace(/\s+/g, " ");
+      return [...(root?.querySelectorAll<HTMLElement>(item) ?? [])].map((el) => {
+        const link = el.matches("a, button, [tabindex]")
+          ? el
+          : (el.querySelector<HTMLElement>("a, button, [tabindex]") ?? el);
+        const byId = (link.getAttribute("aria-labelledby") ?? "")
+          .split(/\s+/)
+          .map((id) => document.getElementById(id)?.textContent ?? "")
+          .join(" ");
         return {
-          inPart: !!el?.closest(p),
-          item: el?.matches(`${p} :is(${item})`)
-            ? (el.getAttribute("aria-label") || el.textContent || "").trim()
-            : null,
+          name: text(link.getAttribute("aria-label")) || text(byId) || text(link.textContent),
+          current: link.getAttribute("aria-current"),
+          focused: document.activeElement === link,
         };
-      },
-      { p: a.part, item: a.item },
-    );
-    if (f.inPart) inside = true;
-    else if (inside) break;
-    if (f.item && !reached.includes(f.item)) reached.push(f.item);
+      });
+    },
+    { part: a.part, item: a.item },
+  );
+
+/** Tab from the page start until a link of the part has focus; its index, or -1. */
+async function nvTabIn(page: Page, a: Adapter): Promise<number> {
+  await page.mouse.move(2, 2);
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  for (let i = 0; i < 60; i++) {
+    const at = (await nvLinks(page, a)).findIndex((l) => l.focused);
+    if (at >= 0) return at;
+    await page.keyboard.press("Tab");
+    await nvPause(page, 40);
   }
-  return reached;
+  return -1;
 }
+
+/** The focused element's outline and box-shadow, to compare with the same element at rest. */
+const nvRing = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.activeElement as HTMLElement | null;
+    if (!el) return null;
+    const cs = getComputedStyle(el);
+    return {
+      outline: cs.outlineStyle !== "none" ? `${cs.outlineWidth} ${cs.outlineColor}` : "",
+      shadow: cs.boxShadow === "none" ? "" : cs.boxShadow,
+    };
+  });
 
 export const NAV_CHECKS: Record<string, Check> = {
-  async "nav-landmark"(page, a) {
-    await ndArrive(page, a);
-    const info = await page.evaluate((p) => {
-      const part = document.querySelector(p);
-      const nav =
-        part?.closest('nav, [role="navigation"]') ??
-        part?.querySelector('nav, [role="navigation"]') ??
-        null;
-      const label = nav?.getAttribute("aria-label") ?? "";
-      const by = nav?.getAttribute("aria-labelledby");
-      const labelled = by ? (document.getElementById(by)?.textContent ?? "").trim() : "";
-      return { landmark: !!nav, name: label || labelled };
+  async "nav-named"(page, a) {
+    await nvReady(page, a);
+    const o = await page.evaluate((part) => {
+      const root = document.querySelector(part);
+      const nav = root?.closest('nav, [role="navigation"]') ?? root?.querySelector("nav");
+      const by = (nav?.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .map((id) => document.getElementById(id)?.textContent ?? "")
+        .join(" ")
+        .trim();
+      return { nav: !!nav, name: nav?.getAttribute("aria-label") ?? by };
     }, a.part);
-    const pass = info.landmark && !!info.name;
+    const generic = /^(tabs|navigation|nav|menu)$/i.test(o.name.trim());
+    const pass = o.nav && !!o.name && !generic;
     return pass
-      ? { pass, observed: info }
+      ? { pass, observed: o }
       : {
           pass,
-          note: info.landmark
-            ? "the drawer is a navigation landmark with no accessible name"
-            : "the drawer is not a navigation landmark (no nav element or role): a screen reader can't jump to it",
-          observed: info,
+          note: !o.nav
+            ? "The links are not in a <nav> landmark"
+            : o.name
+              ? `The <nav> is named "${o.name}", which says nothing about what it navigates`
+              : "The <nav> has no name",
+          observed: o,
         };
   },
 
-  async "current-page-marked"(page, a) {
-    await ndArrive(page, a);
-    const marked = await page.evaluate(
-      ({ p, item }) =>
-        [...document.querySelectorAll(`${p} :is(${item})`)]
-          .filter((el) => {
-            const v = el.getAttribute("aria-current");
-            return v && v !== "false";
-          })
-          .map((el) => (el.getAttribute("aria-label") || el.textContent || "").trim()),
-      { p: a.part, item: a.item },
-    );
-    const pass = marked.length === 1;
+  async "current-page-exposed"(page, a) {
+    await nvReady(page, a);
+    const links = await nvLinks(page, a);
+    const current = links.filter((l) => l.current && l.current !== "false");
+    const pass = current.length === 1;
     return pass
-      ? { pass, observed: { marked } }
+      ? { pass, observed: { current: current[0]?.name } }
       : {
           pass,
-          note: `${marked.length} links carry aria-current; the current page should be exactly one`,
-          observed: { marked },
+          note: current.length
+            ? `${current.length} links are marked current`
+            : "No link carries aria-current, so the current section is shown by colour only",
+          observed: { links: links.map((l) => `${l.name} ${l.current ?? ""}`) },
         };
   },
 
-  async "nav-links-reachable"(page, a) {
-    await ndArrive(page, a);
-    const items = await page.evaluate(
-      ({ p, item }) =>
-        [...document.querySelectorAll<HTMLElement>(`${p} :is(${item})`)]
-          .filter((el) => el.getClientRects().length > 0)
-          .map((el) => (el.getAttribute("aria-label") || el.textContent || "").trim()),
-      { p: a.part, item: a.item },
-    );
-    const reached = await ndTabItems(page, a);
-    const missed = items.filter((n) => !reached.includes(n));
-    const pass = items.length > 0 && missed.length === 0;
+  async "links-named"(page, a) {
+    await nvReady(page, a);
+    const links = await nvLinks(page, a);
+    const nameless = links.filter((l) => !l.name);
+    const pass = links.length > 0 && nameless.length === 0;
     return pass
-      ? { pass, observed: { reached } }
-      : {
-          pass,
-          note: `Tab reached ${reached.length} of ${items.length} links (missed ${missed.slice(0, 3).join(", ")})`,
-          observed: { items, reached },
-        };
+      ? { pass, observed: links.map((l) => l.name) }
+      : { pass, note: `${nameless.length} of ${links.length} links have no name` };
   },
 
-  async "enter-follows-link"(page, a) {
-    await ndArrive(page, a);
-    // The second page link: the first is the current page.
-    const link = page.locator(a.part).first().locator(`:is(${a.item}):not([aria-expanded])`).nth(1);
-    if (!(await link.count())) return { pass: false, note: "the drawer has no second link" };
-    const name = ((await link.textContent()) ?? "").trim();
-    await page.evaluate(() => {
-      const w = window as unknown as { __kesaiNav: number };
-      w.__kesaiNav = 0;
-      document.addEventListener("kesai:run", () => {
-        w.__kesaiNav++;
-      });
-    });
-    const url = page.url();
-    await link.focus();
-    await page.keyboard.press("Enter");
-    await ndPause(page, 1200);
-    const runs = await page
-      .evaluate(() => (window as unknown as { __kesaiNav?: number }).__kesaiNav ?? 0)
-      .catch(() => 0);
-    const moved = page.url() !== url;
-    const pass = moved || runs > 0;
-    const observed = { name, moved, runs, url: page.url() };
-    return pass
-      ? { pass, observed }
-      : { pass, note: `Enter on "${name}" neither navigated nor fired kesai:run`, observed };
+  async "links-tab-order"(page, a) {
+    await nvReady(page, a);
+    const n = (await nvLinks(page, a)).length;
+    const first = await nvTabIn(page, a);
+    if (first < 0) return { pass: false, note: "Tab never reached a link in 60 presses" };
+    const order = [first];
+    for (let i = 1; i < n; i++) {
+      await page.keyboard.press("Tab");
+      await nvPause(page, 60);
+      order.push((await nvLinks(page, a)).findIndex((l) => l.focused));
+    }
+    const pass = order.every((v, i) => v === i);
+    if (pass) return { pass, observed: { order } };
+    const f = await describeFocus(page, a);
+    return {
+      pass,
+      note: `Tab visited links ${order.join(", ")} (last on ${f.tag} "${f.name}"), not each in order`,
+      observed: { order },
+    };
   },
 
-  async "group-expands"(page, a) {
-    await ndArrive(page, a);
-    const first = page.locator(`${a.part} :is(${a.item})[aria-expanded="false"]`).first();
-    if (!(await first.count())) return { pass: false, note: "the drawer has no collapsed group" };
-    // Pin this toggle: a plain [aria-expanded="false"] locator would move on to the next group.
-    await first.evaluate((el) => el.setAttribute("data-kesai-verify-group", ""));
-    const toggle = page.locator("[data-kesai-verify-group]").first();
-    const name = ((await toggle.textContent()) ?? "").trim();
-    const count = () =>
-      page.evaluate(
-        ({ p, item }) =>
-          [...document.querySelectorAll(`${p} :is(${item})`)].filter(
-            (el) => el.getClientRects().length > 0,
-          ).length,
-        { p: a.part, item: a.item },
-      );
-    const before = await count();
-    await toggle.focus();
-    await page.keyboard.press("Enter");
-    await ndPause(page, 700);
-    const expanded = await toggle.getAttribute("aria-expanded");
-    const after = await count();
-    await page.keyboard.press("Enter");
-    await ndPause(page, 700);
-    const collapsed = await toggle.getAttribute("aria-expanded");
-    const pass = expanded === "true" && after > before && collapsed === "false";
-    const observed = { name, before, after, expanded, collapsed };
-    return pass
-      ? { pass, observed }
-      : {
-          pass,
-          note: `Enter on "${name}": aria-expanded ${expanded}, links ${before} → ${after}, again → ${collapsed}`,
-          observed,
-        };
-  },
-
-  async "switcher-opens"(page, a) {
-    await ndArrive(page, a);
-    const sel = ndSwitcher(a);
-    const sw = page.locator(sel).first();
-    if (!(await sw.count())) return { pass: false, note: "the drawer has no workspace switcher" };
-    await sw.focus();
-    await page.keyboard.press("Enter");
-    await ndPause(page, 700);
-    const opened = await sw.getAttribute("aria-expanded");
-    const menu = await page
-      .locator('[role="menu"], [role="listbox"], [role="dialog"]')
-      .first()
-      .isVisible()
-      .catch(() => false);
-    await page.keyboard.press("Escape");
-    await ndPause(page, 700);
-    const closed = await sw.getAttribute("aria-expanded");
-    const back = await ndFocus(page, sel);
-    const pass = opened === "true" && closed !== "true" && back.on;
-    const observed = { opened, menu, closed, focus: back };
-    return pass
-      ? { pass, observed }
-      : {
-          pass,
-          note:
-            opened !== "true"
-              ? "Enter on the workspace switcher didn't open it"
-              : closed === "true"
-                ? "Escape didn't close the workspace menu"
-                : `after Escape focus was on ${back.tag} "${back.name}", not the switcher`,
-          observed,
-        };
-  },
-
-  async "controls-named"(page, a) {
-    await ndArrive(page, a);
-    const unnamed = await page.evaluate((p) => {
-      const part = document.querySelector(p);
-      const els = [
-        ...(part?.querySelectorAll<HTMLElement>(
-          'a[href], button, [role="button"], [role="separator"][tabindex]',
-        ) ?? []),
-      ].filter((el) => el.getClientRects().length > 0);
-      const name = (el: HTMLElement) => {
-        const by = el.getAttribute("aria-labelledby");
-        return (
-          el.getAttribute("aria-label") ||
-          (by ? document.getElementById(by)?.textContent : "") ||
-          el.getAttribute("title") ||
-          el.textContent ||
-          ""
-        ).trim();
-      };
+  async "link-focus-visible"(page, a) {
+    await nvReady(page, a);
+    const at = await nvTabIn(page, a);
+    if (at < 0) return { pass: false, note: "Tab never reached a link in 60 presses" };
+    const focused = await nvRing(page);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await nvPause(page, 150);
+    const links = page.locator(`${a.part} ${a.item}`);
+    const rest = await links.nth(at).evaluate((el) => {
+      const link = el.matches("a, button, [tabindex]")
+        ? el
+        : (el.querySelector("a, button, [tabindex]") ?? el);
+      const cs = getComputedStyle(link);
       return {
-        total: els.length,
-        unnamed: els.filter((el) => !name(el)).map((el) => el.outerHTML.slice(0, 80)),
+        outline: cs.outlineStyle !== "none" ? `${cs.outlineWidth} ${cs.outlineColor}` : "",
+        shadow: cs.boxShadow === "none" ? "" : cs.boxShadow,
       };
-    }, a.part);
-    const pass = unnamed.total > 0 && unnamed.unnamed.length === 0;
+    });
+    const visible = (s: { outline: string; shadow: string } | null) =>
+      !!s && (s.outline && !/^0px/.test(s.outline) ? true : /\dpx/.test(s.shadow));
+    const pass =
+      !!focused &&
+      visible(focused) &&
+      (focused.outline !== rest.outline || focused.shadow !== rest.shadow);
     return pass
-      ? { pass, observed: unnamed }
+      ? { pass, observed: { focused, rest } }
       : {
           pass,
-          note: `${unnamed.unnamed.length} of ${unnamed.total} controls have no accessible name`,
-          observed: unnamed,
+          note: "The focused link gains no outline or box-shadow",
+          observed: { focused, rest },
         };
   },
 };

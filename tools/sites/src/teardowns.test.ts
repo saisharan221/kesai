@@ -208,6 +208,20 @@ describe("licence per file", () => {
     expect(classifyLicenceFile("Do what you like.")).toBeNull();
   });
 
+  it("reads a split licence by the text after its preamble", () => {
+    const split = [
+      "Copyright (c) 2020-present Example, Inc.",
+      "Portions of this software are licensed as follows:",
+      '* All content under packages/features/ee (Commercial License) is licensed under "ee/LICENSE".',
+      '* Content outside of the above mentioned directories is available under the "AGPLv3" license as defined below.',
+      AGPL,
+    ].join("\n");
+    expect(classifyLicenceFile(split)).toBe("AGPL-3.0");
+    expect(
+      classifyLicenceFile("Portions of this software are licensed as follows: Commercial License"),
+    ).toBe("LicenseRef-commercial");
+  });
+
   it("reads an open-core LICENSE as its open licence: the marked files are caught by their header", () => {
     const twenty = `This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3) as described below, with two qualifications:
 1. Certain files are licensed under a commercial license. These files are clearly marked with the following comment at the top of the file: /* @license Enterprise */

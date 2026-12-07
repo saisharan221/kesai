@@ -15,16 +15,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import { BOARD_CHECKS } from "./board.ts";
+import { BOOKER_CHECKS } from "./booker.ts";
 import { CHARTPANEL_CHECKS } from "./chartpanel.ts";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { COMBOBOX_CHECKS } from "./combobox.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEFILTER_CHECKS } from "./datefilter.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { DRAWER_CHECKS } from "./drawer.ts";
 import { FIELDS_CHECKS } from "./fields.ts";
 import { FILTERBAR_CHECKS } from "./filterbar.ts";
 import { METRICSBAR_CHECKS } from "./metricsbar.ts";
 import { NAV_CHECKS } from "./nav.ts";
+import { SCHEDULE_CHECKS } from "./schedule.ts";
 import { SETTINGSFORM_CHECKS } from "./settingsform.ts";
 import { TABLE_CHECKS } from "./table.ts";
 import { TABS_CHECKS } from "./tabs.ts";
@@ -37,6 +40,9 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "toolbar.ts"), checks: TOOLBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "datepicker.ts"), checks: DATEPICKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "booker.ts"), checks: BOOKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "schedule.ts"), checks: SCHEDULE_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "combobox.ts"), checks: COMBOBOX_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "tabs.ts"), checks: TABS_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "metricsbar.ts"), checks: METRICSBAR_CHECKS },
@@ -46,7 +52,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "chartpanel.ts"), checks: CHARTPANEL_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "datefilter.ts"), checks: DATEFILTER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
-  { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "drawer.ts"), checks: DRAWER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "board.ts"), checks: BOARD_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "fields.ts"), checks: FIELDS_CHECKS },
 ];
@@ -64,7 +70,7 @@ function extraSource(part: PartData): string {
   // A standing panel (tabs, a drawer, a board, a field list) checks focus-visible from the page start: toolbar.ts
   // carries that.
   const standingFocus =
-    (has(TABS_CHECKS) || has(NAV_CHECKS) || has(BOARD_CHECKS) || has(FIELDS_CHECKS)) &&
+    (has(TABS_CHECKS) || has(DRAWER_CHECKS) || has(BOARD_CHECKS) || has(FIELDS_CHECKS)) &&
     part.checks.some((c) => c.id === "focus-visible");
   return EXTRA_CHECKS.filter(
     ({ checks }) => has(checks) || (standingFocus && checks === TOOLBAR_CHECKS),

@@ -9,6 +9,11 @@
  *   open      the first collapsed section's toggle (aria-expanded="false") clicked
  *   filled    the capture's query typed into the search field
  *
+ * A kit may name the element a state acts on: `data-kesai-target="hover focus"` (space-separated
+ * states). That element is then used, before any recipe below: pointed at (hover), given keyboard
+ * focus (focus) or clicked (selected, open, filled). It lets a part whose capture acted on one
+ * particular control (Cal.com's booker: "pointer over the next open day") be put in the same state.
+ *
  * A list part's focus note may name arrows instead ("Arrow Down twice: the highlight on the third
  * field"); they are pressed. `empty` types the note's query, like `filled`.
  *
@@ -261,6 +266,31 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
   }
 }
 
+/** The kit's own target for a state (`data-kesai-target`), driven as that state's action. */
+async function targetState(page: Page, a: Adapter, state: string): Promise<boolean> {
+  const target = page.locator(`${a.part} [data-kesai-target~="${state}"]`).first();
+  if (!(await target.count())) return false;
+  switch (state) {
+    case "hover":
+      await target.hover();
+      return true;
+    case "focus":
+      // A key press first, so the focus that follows is keyboard focus (:focus-visible).
+      await page.mouse.move(2, 2);
+      await page.keyboard.press("Shift");
+      await target.focus();
+      return true;
+    case "selected":
+    case "open":
+    case "filled":
+      await target.click();
+      await page.mouse.move(2, 2);
+      return true;
+    default:
+      return false;
+  }
+}
+
 /** Put the part in `state`. Returns why it couldn't, or null when it is there. */
 export async function driveState(
   page: Page,
@@ -270,7 +300,9 @@ export async function driveState(
   const phone = state.variant === "phone";
   if (phone && a.phonePart) a = { ...a, part: a.phonePart };
   if (await standing(page, a)) {
-    const why = await standingState(page, a, state);
+    const why = (await targetState(page, a, state.state))
+      ? null
+      : await standingState(page, a, state);
     if (why) return why;
     await page.addStyleTag({ content: FREEZE_CSS });
     await page.waitForTimeout(600);
@@ -278,6 +310,11 @@ export async function driveState(
   }
   await open(page, a, phone);
   const part = page.locator(a.part).first();
+  if (state.state !== "default" && (await targetState(page, a, state.state))) {
+    await page.addStyleTag({ content: FREEZE_CSS });
+    await page.waitForTimeout(600);
+    return null;
+  }
   switch (state.state) {
     case "default":
       break;

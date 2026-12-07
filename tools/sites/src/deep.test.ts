@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { locateRule, propSource, rectInCrop } from "./deep.ts";
+import { collapseMotion, locateRule, propSource, rectInCrop } from "./deep.ts";
 
 const file = (rel: string, css: string) => ({ rel, lines: css.split("\n") });
 
@@ -143,5 +143,41 @@ describe("rectInCrop", () => {
       w: 0.9549,
       h: 0.9476,
     });
+  });
+});
+
+describe("collapseMotion", () => {
+  const m = (element: string, property: string, durationMs = 150) => ({
+    element,
+    property,
+    durationMs,
+    easing: "ease",
+    trigger: "state change",
+  });
+
+  it("merges one element's properties that share a timing", () => {
+    const out = collapseMotion([
+      m("link", "color"),
+      m("link", "background-color"),
+      m("link", "opacity", 300),
+      m("icon", "color"),
+    ]);
+    expect(out.map((x) => [x.element, x.property])).toEqual([
+      ["link", "color, background-color"],
+      ["link", "opacity"],
+      ["icon", "color"],
+    ]);
+  });
+
+  it("keeps a long list under 120 characters and counts the rest", () => {
+    const names = Array.from({ length: 20 }, (_, i) => `--tw-gradient-property-${i}`);
+    const [one] = collapseMotion(names.map((n) => m("link", n)));
+    expect(one?.property.length).toBeLessThanOrEqual(120);
+    expect(one?.property).toMatch(/\(\+\d+ more\)$/);
+  });
+
+  it("caps the list at 60", () => {
+    const many = Array.from({ length: 80 }, (_, i) => m(`el${i}`, "color"));
+    expect(collapseMotion(many)).toHaveLength(60);
   });
 });

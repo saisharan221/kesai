@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # The proof, end to end: build the kits, serve them on :3421, create a fresh Vite + Tailwind +
 # shadcn app outside the repo, install every kit from the registry URL, add the demo pages,
-# type-check and build it, then serve it at http://localhost:3421/demo/.
+# type-check and build it, then serve it at http://localhost:3421/demo/ (KITS_PORT to change).
 #
 #   tools/kits/proof/build-proof.sh <dir>
 set -euo pipefail
 dir=${1:?usage: build-proof.sh <dir>}
 kits_dir=$(cd "$(dirname "$0")/.." && pwd)
-origin=http://localhost:3421
+origin=http://localhost:${KITS_PORT:-3421}
 
 (cd "$kits_dir" && bun run build-kits)
 if ! curl -sf "$origin/r/registry.json" >/dev/null; then
