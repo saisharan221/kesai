@@ -69,6 +69,24 @@ describe("agent-discovery endpoints", () => {
       expect(card.toolSummaries[tool.name]).toBeTruthy();
       expect(card.toolSummaries[tool.name]?.length).toBeLessThanOrEqual(120);
     }
+    const toolByName = Object.fromEntries(card.tools.map((t) => [t.name, t.description]));
+    for (const name of [
+      "search_components",
+      "compare_components",
+      "get_shortlist",
+      "find_components_like",
+    ]) {
+      expect(toolByName[name]).toContain("imageLight");
+      expect(toolByName[name]).toContain("imageDark");
+    }
+    expect(toolByName.search_components).toContain("Natural-language");
+    expect(toolByName.get_component_source).toContain("24 KB");
+    expect(toolByName.get_component_source).toContain("lintClean");
+    expect(toolByName.get_design_playbook).toContain("Playbook v3.8");
+    expect(toolByName.get_design_playbook).toContain("kdu_");
+    expect(toolByName.check_design).toContain("kesai-audit/8");
+    expect(toolByName.check_design).toContain("visual-appeal");
+    expect(toolByName.check_design).toContain("specs.shape");
   });
 
   it("negotiates Markdown for /sites and /sites/<slug>", async () => {
@@ -119,6 +137,17 @@ describe("agent-discovery endpoints", () => {
     const mdText = (await mdRes?.text()) ?? "";
     const expectedDigest = `sha256:${createHash("sha256").update(mdText, "utf8").digest("hex")}`;
     expect(skill.digest).toBe(expectedDigest);
+    expect(mdText).toContain("imageLight");
+    expect(mdText).toContain("imageDark");
+    expect(mdText).toContain("previews.kesai.dev");
+    expect(mdText).toContain("summaryOnly");
+    expect(mdText).toContain("lintClean");
+    expect(mdText).toContain("lintNotes");
+    expect(mdText).toContain("Playbook v3.8");
+    expect(mdText).toContain("kesai-audit/8");
+    expect(mdText).toContain("visual-appeal");
+    expect(mdText).toContain("specs.shape");
+    expect(mdText).toContain("kdu_...");
   });
 
   it("serves ARD manifest at /.well-known/ai-catalog.json with CORS and valid entries", async () => {
@@ -381,11 +410,26 @@ describe("agent-discovery endpoints", () => {
     expect(authMd).toContain(
       "curl -fsSL https://mcp.kesai.dev/design/run.mjs | node - <url> --upload",
     );
+    expect(authMd).toContain(
+      "curl -fsSL https://mcp.kesai.dev/design/run.mjs | node - <url> --theme both --upload --token <kdu_...>",
+    );
+    expect(authMd).toContain("KESAI_TOKEN");
+    expect(authMd).toContain("ksm_...");
+    expect(authMd).toContain("kdu_...");
+    expect(authMd).toContain("--browser-path");
+    expect(authMd).toContain("--channel");
+    expect(authMd).toContain("Playbook v3.8");
+    expect(authMd).toContain("kesai-audit/8");
+    expect(authMd).toContain("primaryAction");
+    expect(authMd).toContain("visual-appeal");
+    expect(authMd).toContain("specs.shape");
     expect(authMd).toContain("sessionId");
     expect(authMd).toContain("## Data & Privacy");
     expect(authMd).toContain("never leave your machine");
     expect(authMd).toContain("POST https://mcp.kesai.dev/design/audits");
     expect(authMd).toContain("24 hours");
+    expect(authMd).toContain("utok_<32hex>");
+    expect(authMd).toContain("rejected on `/mcp`");
     expect(authMd).toContain("send_feedback");
   });
 });
