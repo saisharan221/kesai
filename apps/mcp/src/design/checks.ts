@@ -360,6 +360,8 @@ export interface CheckInput {
   references?: string[];
   states?: string[];
   screens?: string[];
+  /** Screen `url title` descriptors already audited in earlier calls of this session. */
+  auditedScreens?: string[];
   decisions?: string[];
   exceptions?: string[];
   verbose?: boolean;
@@ -2694,7 +2696,10 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (absent.length) missing.push(`States not reported as checked: ${absent.join(", ")}.`);
   }
   if (input.screens?.length && parsed.length && !selfReported) {
-    const seen = parsed.map((p) => `${p.audit.url ?? ""} ${p.audit.title ?? ""}`.toLowerCase());
+    const seen = [
+      ...parsed.map((p) => `${p.audit.url ?? ""} ${p.audit.title ?? ""}`.toLowerCase()),
+      ...(input.auditedScreens ?? []).map((s) => s.toLowerCase()),
+    ];
     const unaudited = input.screens.filter((s) => !seen.some((x) => x.includes(s.toLowerCase())));
     if (unaudited.length)
       missing.push(`Changed screens without an audit: ${unaudited.join(", ")}.`);

@@ -191,7 +191,7 @@ const SOURCE = String.raw`(() => {
       if (kicker) { eyebrows++; ex(eyebrowEx, el); }
     }
     if (/^0\d(\s|$|\s*[\/.—–-])/.test(t) && n <= 40) indices++;
-    if (!el.closest(QUOTED)) sepDots += Math.max(0, (t.match(/[·•∙]/g) || []).length - (/^[·•∙]/.test(t) ? 1 : 0));
+    if (!el.closest(QUOTED)) { const u = t.replace(/[·•∙]{2,}/g, ""); sepDots += Math.max(0, (u.match(/[·•∙]/g) || []).length - (/^[·•∙]/.test(u) ? 1 : 0)); }
     if (deltaRe.test(t) && f && !rgba(s.backgroundColor) && !(el.parentElement && rgba(st(el.parentElement).backgroundColor) && rects.get(el.parentElement).height <= 32)) { bareDeltas++; ex(deltaEx, el); }
     if (emojiRe.test(t) && el.closest("h1,h2,h3,h4,h5,h6,button,a,label,th,summary,legend,nav,[role=button],[role=tab]")) { emoji++; ex(emojiEx, el); }
     if (el.tagName === "P" && words(t).length >= 20) paragraphs++;
@@ -531,7 +531,9 @@ const SOURCE = String.raw`(() => {
   ].filter(Boolean).length;
 
   // First viewport: does the main job show up before decoration? ---------------------------------
+  const isChrome = (el) => !!el.closest("nav,header,footer,aside,[role=navigation],[role=banner],[role=complementary]");
   const foldBtns = btns.filter(inFold);
+  const foldBtnLabels = Array.from(new Set([...foldBtns.filter((b) => !isChrome(b)), ...foldBtns.filter(isChrome)].map(label).filter(Boolean))).slice(0, 24);
   const filled = foldBtns.filter((b) => { const c = rgba(st(b).backgroundColor); return c && c.a > 0.5 && !!(family(c) || lum(c) < 0.06 || lum(c) > 0.9); });
   let summaryH = 0, gradFold = 0;
   for (const g of grids) if (g.fold && g.kind !== "card") { const r = rects.get(g.el); summaryH = Math.max(summaryH, Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)); }
@@ -1097,7 +1099,7 @@ const SOURCE = String.raw`(() => {
     contrast: { checked, fails, greyOnTint, worst: worst.slice(0, 4) },
     targets: { n: interactive.length, under24, under44, examples: targetEx },
     focus: { tested, none: noRing, fv, unverified: unv, examples: focusEx, unverifiedExamples: unvEx },
-    fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
+    fold: { buttons: foldBtnLabels, filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
     style: { warmNeutralBg: warmNeutral, bigImages, lucide: svgs.filter((g) => /lucide/.test(cls(g))).length, svgIcons: svgs.length, landingTemplate: landing, dashboardTemplate: dashboard },
     visuals: { canvases, canvasArea: per(cPx, W * H), videos, largeSvgs, mediumImages, mediaCount: bigImages + canvases + videos + largeSvgs, marqueeTracks: marqueeSet.size, reducedMotionSafe: rmSafe, totalSections, mediaSections },
     layout: { overflowX: root.scrollWidth > W + 1, overflowXBy: Math.max(0, root.scrollWidth - W), overflowXExamples: overXEx, overflowText, overflowTextExamples: overTextEx, flushCards, brokenImages, brokenImageExamples: brokenEx, distorted, distortedExamples: distortEx, cropped, croppedExamples: cropEx, crushed, crushedExamples: crushedEx },

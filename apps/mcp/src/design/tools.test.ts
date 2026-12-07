@@ -867,5 +867,31 @@ describe("design tools on MCP", () => {
     expect((statesFalseRes.structuredContent.missing as string[]).join(" ")).toContain(
       "States not reported as checked: yearly.",
     );
+
+    // 8. Multi-screen session accumulates auditedScreens across check_design calls
+    const screen1 = JSON.stringify({
+      ...JSON.parse(fixture("strong-table.desktop")),
+      url: "https://app.test/settings/profile",
+      title: "Profile Settings",
+    });
+    const screen2 = JSON.stringify({
+      ...JSON.parse(fixture("strong-table.desktop")),
+      url: "https://app.test/settings/billing",
+      title: "Billing Settings",
+    });
+    const multi1 = await call("check_design", {
+      audits: [screen1],
+      screens: ["/settings/profile", "/settings/billing"],
+    });
+    expect((multi1.structuredContent.missing as string[]).join(" ")).toContain(
+      "Changed screens without an audit: /settings/billing.",
+    );
+    const multi2 = await call("check_design", {
+      sessionId: multi1.structuredContent.sessionId as string,
+      audits: [screen2],
+    });
+    expect((multi2.structuredContent.missing as string[]).join(" ")).not.toContain(
+      "Changed screens without an audit",
+    );
   });
 });

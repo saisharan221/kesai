@@ -19,6 +19,7 @@ import { AUDIT_PATH, AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
 import {
   type CheckInput,
   checkDesign,
+  parseAudit,
   type ResolvedRef,
   renderCheckResult,
   type Specs,
@@ -34,6 +35,7 @@ import {
   mergeSessionState,
   SESSION_ID_RE,
   safeErrorTag,
+  stripUrlQueryAndFragment,
 } from "./state.ts";
 
 export const DESIGN_TOOL_NAMES = ["get_design_playbook", "check_design"] as const;
@@ -553,11 +555,55 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       }
 
       const stateProvider = deps.designState;
-      const patch = extractSessionPatch(input);
-      const hasSessionPatch = Object.keys(patch).length > 0;
       const extraMissing: string[] = [];
 
-      // 1. Resolve & persist server-side design session state (if configured).
+      // 1. Resolve uploaded auditIds (if provided) and combine with any inline audits.
+      const resolvedAudits: string[] = [];
+      if (auditIds?.length) {
+        if (!stateProvider?.configured) {
+          extraMissing.push(
+            "`auditIds` requires server storage; pass inline `audits` JSON strings on this instance.",
+          );
+        } else {
+          try {
+            const loaded = await stateProvider.getAudits(auditIds, deps.principalId);
+            for (const id of auditIds) {
+              const raw = loaded.audits.get(id);
+              if (raw) resolvedAudits.push(raw);
+            }
+            if (loaded.missing.length) {
+              extraMissing.push(
+                `auditIds not found or expired: ${loaded.missing.join(", ")} (re-upload via POST /design/audits or pass inline audits).`,
+              );
+            }
+          } catch (err) {
+            console.error("[mcp] design audit fetch failed", safeErrorTag(err));
+            extraMissing.push(
+              "Could not load uploaded `auditIds`; retry or pass inline `audits` JSON strings.",
+            );
+          }
+        }
+      }
+
+      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
+      const currentAuditedScreens: string[] = [];
+      for (const raw of combinedAudits) {
+        const parsedAudit = parseAudit(raw).audit;
+        if (!parsedAudit) continue;
+        const cleanUrl =
+          typeof parsedAudit.url === "string" ? stripUrlQueryAndFragment(parsedAudit.url) : "";
+        const title = typeof parsedAudit.title === "string" ? parsedAudit.title.trim() : "";
+        const descriptor = `${cleanUrl} ${title}`.trim().slice(0, 240);
+        if (descriptor) currentAuditedScreens.push(descriptor);
+      }
+
+      const patch = extractSessionPatch(input);
+      if (currentAuditedScreens.length) {
+        patch.auditedScreens = [...new Set(currentAuditedScreens)];
+      }
+      const hasSessionPatch = Object.keys(patch).length > 0;
+
+      // 2. Resolve & persist server-side design session state (if configured).
       let effectiveState: DesignSessionState = patch;
       let activeSessionId: string | undefined;
       let sessionExpiresAt: string | undefined;
@@ -593,35 +639,6 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         );
       }
 
-      // 2. Resolve uploaded auditIds (if provided) and combine with any inline audits.
-      const resolvedAudits: string[] = [];
-      if (auditIds?.length) {
-        if (!stateProvider?.configured) {
-          extraMissing.push(
-            "`auditIds` requires server storage; pass inline `audits` JSON strings on this instance.",
-          );
-        } else {
-          try {
-            const loaded = await stateProvider.getAudits(auditIds, deps.principalId);
-            for (const id of auditIds) {
-              const raw = loaded.audits.get(id);
-              if (raw) resolvedAudits.push(raw);
-            }
-            if (loaded.missing.length) {
-              extraMissing.push(
-                `auditIds not found or expired: ${loaded.missing.join(", ")} (re-upload via POST /design/audits or pass inline audits).`,
-              );
-            }
-          } catch (err) {
-            console.error("[mcp] design audit fetch failed", safeErrorTag(err));
-            extraMissing.push(
-              "Could not load uploaded `auditIds`; retry or pass inline `audits` JSON strings.",
-            );
-          }
-        }
-      }
-
-      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
       const mintedUpload =
         combinedAudits.length === 0
           ? await tryMintUploadToken(stateProvider, deps.principalId)
