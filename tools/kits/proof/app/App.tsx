@@ -7,6 +7,7 @@ import { type JSX, useEffect, useState } from "react";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
 import DocumensoSignaturePadDemo from "./demos/documenso-signature-pad";
+import DocumensoStatusFilterDemo from "./demos/documenso-status-filter";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
@@ -24,6 +25,7 @@ const TITLES: Record<string, string> = {
   "documenso/signature-pad": "Documenso signature pad",
   "documenso/recipients-editor": "Documenso recipients editor",
   "documenso/documents-table": "Documenso documents table",
+  "documenso/status-filter": "Documenso status filter",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -36,6 +38,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "documenso/signature-pad": DocumensoSignaturePadDemo,
   "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
   "documenso/documents-table": DocumensoDocumentsTableDemo,
+  "documenso/status-filter": DocumensoStatusFilterDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
