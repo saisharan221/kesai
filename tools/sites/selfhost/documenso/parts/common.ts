@@ -614,3 +614,17 @@ export function comboChecks(o: {
     },
   ];
 }
+
+/**
+ * Keep a capture from changing the seeded data: tRPC mutations (POSTs under /api/trpc) are held
+ * and never answered, so autosaving editors and dialogs that save leave the database as the seed
+ * made it, and nothing reports a failed save (an aborted request shows an error toast over the
+ * part). Queries are GETs and pass.
+ */
+export async function readOnly(page: Page): Promise<void> {
+  await page.route(
+    (url) => url.pathname.startsWith("/api/trpc"),
+    (route) =>
+      route.request().method() === "POST" ? new Promise<void>(() => {}) : route.continue(),
+  );
+}
