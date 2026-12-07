@@ -1,0 +1,33 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/send-dialog.json",
+  "registryPath": "r/documenso/send-dialog.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/send-dialog.json",
+  "files": [
+    "components/documenso-send-dialog.tsx",
+    "tests/send-dialog.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-valid-attr-value",
+      "note": "The tab's aria-controls points only at a panel that exists."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: in light the unchosen tab text is #556170 (not #64748b) for 4.5:1 on the track."
+    }
+  ],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired: <DocumensoSendDialog onSend /> is the Send Document button and its dialog. Or open <SendDialog open onOpenChange onSend /> from your own button.",
+  "theme": "Scoped --ksd-* variables, light and dark (.dark or the system). For 4.5:1 in light the unchosen tab text is #556170, not #64748b.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/send-dialog.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:aea20bc4fa3e584dad7789bd24fd01a1a2bdf485d6817bcd957e1bc05fbe8299"
+}

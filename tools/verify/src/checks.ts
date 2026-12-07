@@ -14,6 +14,7 @@ import "./combobox.ts";
 import "./table.ts";
 import "./tabs.ts";
 import "./datepicker.ts";
+import "./documenso.ts";
 import "./nav.ts";
 import "./schedule.ts";
 import "./toolbar.ts";

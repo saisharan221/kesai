@@ -1,0 +1,915 @@
+{
+  "capturedAt": "2026-12-07T04:41:38.285Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx",
+      "line": 64,
+      "component": "EnvelopeDistributeDialog",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx#L64",
+      "text": "export const EnvelopeDistributeDialog = ({"
+    },
+    "tagged": {
+      "path": "apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx",
+      "line": 303,
+      "component": "EnvelopeDistributeDialog",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx#L303",
+      "element": "form",
+      "text": "<form onSubmit={handleSubmit(onFormSubmit)}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "send.send-dialog.default.light.webp",
+      "box": {
+        "x": 0.3167,
+        "y": 0.2156,
+        "w": 0.3667,
+        "h": 0.5689
+      },
+      "rect": {
+        "x": 464,
+        "y": 202,
+        "width": 512,
+        "height": 496
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.952,
+        "distance": 1
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "send.send-dialog.default.dark.webp",
+      "box": {
+        "x": 0.3167,
+        "y": 0.2156,
+        "w": 0.3667,
+        "h": 0.5689
+      },
+      "rect": {
+        "x": 464,
+        "y": 202,
+        "width": 512,
+        "height": 496
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.894,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "send.send-dialog.focus.light.webp",
+      "box": {
+        "x": 0.3167,
+        "y": 0.2156,
+        "w": 0.3667,
+        "h": 0.5689
+      },
+      "rect": {
+        "x": 464,
+        "y": 202,
+        "width": 512,
+        "height": 496
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.925,
+        "distance": 1
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the dialog is the part: default is its open state",
+    "hover": "not captured",
+    "selected": "not captured: Email is chosen in default",
+    "filled": "not captured: the subject and message arrive filled",
+    "loading": "not captured: a spinner shows until the editor's autosave finishes",
+    "empty": "not applicable",
+    "error": "not captured: a bad reply-to address shows a message under the field",
+    "disabled": "not captured: Send is pale until the form loads"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Email",
+        "src": null
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": true,
+      "observed": {
+        "role": "dialog",
+        "label": null,
+        "labelledbyText": "Send Document"
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog",
+      "pass": true,
+      "observed": {
+        "out": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Send Document",
+        "src": "packages/ui/primitives/button.tsx:70"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control in the dialog shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "missing": []
+      }
+    },
+    {
+      "id": "send-tabs-arrows",
+      "check": "Arrow Right moves from Email to None (the choice is a tab list)",
+      "pass": true,
+      "observed": {
+        "now": "None"
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-valid-attr-value",
+        "impact": "critical",
+        "help": "ARIA attributes must conform to valid values",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_4v_-trigger-EMAIL"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_4v_-trigger-NONE"
+        ]
+      }
+    ],
+    "passes": 24,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T04:41:26.799Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "padding",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "gap",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "496px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "512px"
+      },
+      {
+        "element": "tabs",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "tabs",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "tabs",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "tabs",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "tabs",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "tabs",
+        "property": "color",
+        "value": "#64748b"
+      },
+      {
+        "element": "tabs",
+        "property": "background",
+        "value": "#f1f5f9"
+      },
+      {
+        "element": "tabs",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "tabs",
+        "property": "width",
+        "value": "462px"
+      },
+      {
+        "element": "input",
+        "property": "padding",
+        "value": "8px 12px",
+        "source": {
+          "path": "packages/ui/primitives/input.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "input",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/ui/primitives/input.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "input",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui/primitives/input.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "input",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "input",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "input",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "input",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/ui/primitives/input.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "input",
+        "property": "border",
+        "value": "1px solid #e2e8f0",
+        "source": {
+          "path": "packages/ui/primitives/input.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "input",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "input",
+        "property": "width",
+        "value": "462px"
+      },
+      {
+        "element": "textarea",
+        "property": "padding",
+        "value": "8px 12px",
+        "source": {
+          "path": "packages/ui/primitives/textarea.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "textarea",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/ui/primitives/textarea.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "textarea",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui/primitives/textarea.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "textarea",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "textarea",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "textarea",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "textarea",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/ui/primitives/textarea.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "textarea",
+        "property": "border",
+        "value": "1px solid #e2e8f0",
+        "source": {
+          "path": "packages/ui/primitives/textarea.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "textarea",
+        "property": "height",
+        "value": "64px"
+      },
+      {
+        "element": "textarea",
+        "property": "width",
+        "value": "462px"
+      },
+      {
+        "element": "cancel",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "cancel",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "cancel",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "cancel",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "cancel",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "cancel",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "cancel",
+        "property": "background",
+        "value": "#f1f5f9"
+      },
+      {
+        "element": "cancel",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "cancel",
+        "property": "width",
+        "value": "78.5px"
+      },
+      {
+        "element": "send",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "send",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "send",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "send",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "send",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "send",
+        "property": "color",
+        "value": "#162c07"
+      },
+      {
+        "element": "send",
+        "property": "background",
+        "value": "#a2e771"
+      },
+      {
+        "element": "send",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "send",
+        "property": "width",
+        "value": "66.3px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark"
+      },
+      {
+        "element": "tabs",
+        "property": "color",
+        "value": "#d9d9d9",
+        "variant": "dark"
+      },
+      {
+        "element": "tabs",
+        "property": "background",
+        "value": "#3c3c3c",
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark",
+        "source": {
+          "path": "packages/ui/primitives/input.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "input",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark",
+        "source": {
+          "path": "packages/ui/primitives/input.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "textarea",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "textarea",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark",
+        "source": {
+          "path": "packages/ui/primitives/textarea.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "textarea",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark",
+        "source": {
+          "path": "packages/ui/primitives/textarea.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "cancel",
+        "property": "color",
+        "value": "#a2e771",
+        "variant": "dark"
+      },
+      {
+        "element": "cancel",
+        "property": "background",
+        "value": "#3c3c3c",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "dialog",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      },
+      {
+        "element": "cancel",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "cancel",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "cancel",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "cancel",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "cancel",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "cancel",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "send",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "send",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "send",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "send",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "send",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "send",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:41:27.005Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0271,
+          "y": 0.0279,
+          "w": 0.9458,
+          "h": 0.9442
+        },
+        "variant": "light"
+      },
+      {
+        "element": "tabs",
+        "rect": {
+          "x": 0.0733,
+          "y": 0.2088,
+          "w": 0.8534,
+          "h": 0.0761
+        },
+        "variant": "light"
+      },
+      {
+        "element": "input",
+        "rect": {
+          "x": 0.0733,
+          "y": 0.5286,
+          "w": 0.8534,
+          "h": 0.0761
+        },
+        "variant": "light"
+      },
+      {
+        "element": "textarea",
+        "rect": {
+          "x": 0.0733,
+          "y": 0.6808,
+          "w": 0.8534,
+          "h": 0.1218
+        },
+        "variant": "light"
+      },
+      {
+        "element": "cancel",
+        "rect": {
+          "x": 0.6444,
+          "y": 0.8484,
+          "w": 0.145,
+          "h": 0.0761
+        },
+        "variant": "light"
+      },
+      {
+        "element": "send",
+        "rect": {
+          "x": 0.8042,
+          "y": 0.8484,
+          "w": 0.1226,
+          "h": 0.0761
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0271,
+          "y": 0.0279,
+          "w": 0.9458,
+          "h": 0.9442
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "tabs",
+        "rect": {
+          "x": 0.0733,
+          "y": 0.2088,
+          "w": 0.8534,
+          "h": 0.0761
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "rect": {
+          "x": 0.0733,
+          "y": 0.5286,
+          "w": 0.8534,
+          "h": 0.0761
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "textarea",
+        "rect": {
+          "x": 0.0733,
+          "y": 0.6808,
+          "w": 0.8534,
+          "h": 0.1218
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "cancel",
+        "rect": {
+          "x": 0.6444,
+          "y": 0.8484,
+          "w": 0.145,
+          "h": 0.0761
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "send",
+        "rect": {
+          "x": 0.8042,
+          "y": 0.8484,
+          "w": 0.1226,
+          "h": 0.0761
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/send.send-dialog.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/send.send-dialog.open-tab-escape.01.light.webp",
+        "recordings/send.send-dialog.open-tab-escape.02.light.webp",
+        "recordings/send.send-dialog.open-tab-escape.03.light.webp",
+        "recordings/send.send-dialog.open-tab-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from Send Document"
+        },
+        {
+          "key": "Tab",
+          "note": "Next field"
+        },
+        {
+          "key": "Tab",
+          "note": "Next field"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7249
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Send Document, not expanded, has popup dialog",
+          "dialog, Send Document, Recipients will be able to sign the document once sent",
+          "tab, Email, selected, position 1, set size 2",
+          "tablist, orientated horizontally"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, Reply To Email (Optional), not invalid"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, Subject (Optional), Please sign: Venue hire agreement – Saltmarsh Hall, not invalid"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Send Document, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:41:38.285Z"
+  },
+  "refusedHosts": []
+}

@@ -1,0 +1,44 @@
+{
+  "site": "documenso",
+  "screen": "send",
+  "part": "send-dialog",
+  "title": "Documenso-style send document dialog",
+  "description": "The last step before a document goes out: choose Email or None (share links yourself), an optional reply-to address checked as an email, a subject and a message with placeholder help, then Cancel or Send.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "fixes": [
+    {
+      "check": "aria-valid-attr-value",
+      "note": "The tab's aria-controls points only at a panel that exists."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: in light the unchosen tab text is #556170 (not #64748b) for 4.5:1 on the track."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/send-dialog.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-dialog@^1.1.6", "lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "documenso-send-dialog.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "send-dialog.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/send-dialog.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <DocumensoSendDialog onSend /> is the Send Document button and its dialog. Or open <SendDialog open onOpenChange onSend /> from your own button.",
+  "theme": "Scoped --ksd-* variables, light and dark (.dark or the system). For 4.5:1 in light the unchosen tab text is #556170, not #64748b."
+}

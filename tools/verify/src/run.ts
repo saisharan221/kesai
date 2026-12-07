@@ -104,6 +104,10 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
         fs.rmSync(path.join(o.rendersDir, f));
     }
   }
+  // The capture clicked the trigger ("Status pressed: …"): open every state that way.
+  const clicked = part.states.some(
+    (s) => s.state === "default" && /\bpressed\b/i.test(s.note ?? ""),
+  );
   for (const st of part.states) {
     const phone = st.variant === "phone";
     const viewport = phone ? PHONE : part.viewport;
@@ -126,7 +130,7 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
       const page = await ctx.newPage();
       await page.goto(o.url, { waitUntil: "load", timeout: 60_000 });
       await applyTheme(page, st.variant);
-      const why = await driveState(page, o.adapter, st);
+      const why = await driveState(page, o.adapter, st, clicked);
       if (why) {
         perState.push(unreached(why));
         continue;
