@@ -21,6 +21,8 @@ import { site } from "../lib/site.ts";
 
 /** The board's type when nothing is published yet (the section shows its empty callout). */
 const DEFAULT_STAGE_TYPE = "date-picker";
+const HOME_DESCRIPTION =
+  "Compare UI components across libraries with live previews, measured sizes, and Kesai MCP so your AI coding agent installs the component you choose.";
 
 export const Route = createFileRoute("/")({
   loader: () => fetchLandingData(),
@@ -28,15 +30,15 @@ export const Route = createFileRoute("/")({
     const meta = seo({
       siteUrl: site.SITE_URL,
       siteName: site.SITE_NAME,
-      title: site.SITE_NAME,
-      description: site.SITE_TAGLINE,
+      title: "Compare UI Components Across Libraries",
+      description: HOME_DESCRIPTION,
     });
     return {
       ...meta,
       links: [...meta.links, { rel: "stylesheet", href: landingStylesheet }],
       scripts: [
         jsonLdScript([
-          webSiteJsonLd(site.SITE_URL, site.SITE_NAME, site.SITE_TAGLINE),
+          webSiteJsonLd(site.SITE_URL, site.SITE_NAME, HOME_DESCRIPTION),
           faqPageJsonLd(FAQ),
         ]),
       ],

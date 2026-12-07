@@ -248,6 +248,8 @@ describe("find_references", () => {
         title: expect.any(String),
         installCmd: "npm i @mui/material",
         url: "https://kesai.test/c/mui/dialog",
+        imageLight: "https://previews.test/mui/cards/dialog-light.webp",
+        imageDark: "https://previews.test/mui/cards/dialog-dark.webp",
       },
     ]);
   });

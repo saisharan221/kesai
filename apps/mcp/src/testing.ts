@@ -107,6 +107,10 @@ export const COMPONENTS: ComponentRecord[] = [
     sizeKB: 2,
     installCmd: "npm i @mui/material",
     facts: { ...EMPTY_FACTS, packages: ["@mui/material"], filesAdded: 1 },
+    cardLight: "mui/cards/dialog-light.webp",
+    cardDark: "mui/cards/dialog-dark.webp",
+    thumbLight: "mui/thumbs/dialog-light.webp",
+    thumbDark: "mui/thumbs/dialog-dark.webp",
   }),
   component("heroui/dialog", heroui, {
     componentType: "dialog",
@@ -114,6 +118,7 @@ export const COMPONENTS: ComponentRecord[] = [
     sizeKB: 5,
     installCmd: "npm i @heroui/react",
     facts: { ...EMPTY_FACTS, primitives: ["React Aria"], engines: ["Motion"], filesAdded: 2 },
+    thumbLight: "heroui/thumbs/dialog-light.webp",
     // A poisoned row: absolute URL off the preview origin must never be fetched.
     sourceFile: "https://evil.example/heroui/dialog.json",
   }),

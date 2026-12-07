@@ -6,11 +6,11 @@ describe("hosted design runner script", () => {
     expect(RUNNER_PATH).toBe("/design/run.mjs");
   });
 
-  test("substitutes the MCP origin, strips trailing slashes, and stays compact (<12 KB)", () => {
+  test("substitutes the MCP origin, strips trailing slashes, and stays compact (<16 KB)", () => {
     const script = buildRunnerScript("https://mcp.kesai.dev/");
     expect(script).toContain('const DEFAULT_MCP_URL = "https://mcp.kesai.dev";');
     expect(script).not.toContain("__KESAI_DEFAULT_MCP_URL__");
-    expect(Buffer.byteLength(script, "utf8")).toBeLessThan(12 * 1024);
+    expect(Buffer.byteLength(script, "utf8")).toBeLessThan(16 * 1024);
 
     const localScript = buildRunnerScript("http://localhost:8787/");
     expect(localScript).toContain('const DEFAULT_MCP_URL = "http://localhost:8787";');
@@ -27,6 +27,19 @@ describe("hosted design runner script", () => {
     // Also verify special/adversarial origin input cannot break syntax.
     const tricky = buildRunnerScript('https://example.com/a"b');
     expect(() => new Function(tricky)).not.toThrow();
+  });
+
+  test("includes browser/channel fallback discovery and actionable 401 upload guidance", () => {
+    const script = buildRunnerScript("https://mcp.kesai.dev");
+    expect(script).toContain("--browser-path");
+    expect(script).toContain("--channel");
+    expect(script).toContain("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH");
+    expect(script).toContain("ms-playwright");
+    expect(script).toContain("discoverBrowsers");
+    expect(script).toContain("launchBrowser");
+    expect(script).toContain("using fallback browser");
+    expect(script).toContain("get_design_playbook");
+    expect(script).toContain("kdu_...");
   });
 
   test("runnerScriptResponse sets JS content-type, wildcard CORS, and 5-minute cache", async () => {

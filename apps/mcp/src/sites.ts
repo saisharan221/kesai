@@ -510,6 +510,8 @@ function matchView(m: PartMatch, c: ComponentRecord, site: SiteConfig) {
     grade: m.grade ?? null,
     diff: m.diff ?? null,
     previewUrl: previewAssetUrl(site.previewOrigin, c.previewPath),
+    imageLight: previewAssetUrl(site.previewOrigin, c.cardLight ?? c.thumbLight),
+    imageDark: previewAssetUrl(site.previewOrigin, c.cardDark ?? c.thumbDark),
     kesaiUrl: kesaiUrls(site.siteUrl).component(c.lib, c.item),
   };
 }
@@ -643,10 +645,18 @@ function matchLine(m: {
   id: string;
   grade?: string | null;
   diff?: { missing: string[] } | null;
+  imageLight?: string | null;
+  imageDark?: string | null;
 }) {
   const grade = m.grade ? ` · **${m.grade}**` : "";
   const missing = m.diff?.missing.length ? ` · lacks: ${m.diff.missing.join("; ")}` : "";
-  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${grade}${missing}`;
+  const imgs = [
+    m.imageLight ? `[img](${m.imageLight})` : null,
+    m.imageDark ? `[dark](${m.imageDark})` : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${imgs ? ` · ${imgs}` : ""}${grade}${missing}`;
 }
 
 function licenceLine(l: NonNullable<ReturnType<typeof sourceView>>) {
@@ -729,6 +739,7 @@ export function registerSiteTools(
           slug: s.slug,
           title: s.title,
           image: previewAssetUrl(site.previewOrigin, s.imageLight),
+          imageDark: previewAssetUrl(site.previewOrigin, s.imageDark),
           sourceUrl: s.sourceUrl,
           capturedAt: s.capturedAt,
         })),
