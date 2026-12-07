@@ -82,7 +82,7 @@ const CSS = `
 .kdsm * { box-sizing: border-box; }
 .kdsm-line {
   display: block; width: 100%; height: 24px; padding: 0; margin: 0 0 1px; border: 0; outline: 0;
-  background: transparent; color: inherit; font: 400 16px/24px inherit; font-family: inherit;
+  background: transparent; color: inherit; font-family: inherit; font-size: 16px; line-height: 24px;
 }
 .kdsm-line::placeholder { color: var(--kdsm-muted); }
 .kdsm-menu {

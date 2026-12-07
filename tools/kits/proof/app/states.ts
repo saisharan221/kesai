@@ -390,6 +390,16 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ point: withText("[data-kesai-item]", "Heading 2") }],
     filled: [{ type: INPUT, text: "head" }],
   },
+  "docmost/search-spotlight": {
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][aria-selected="true"]', "Distress calls"),
+      },
+    ],
+    empty: [{ type: INPUT, text: "checkzzz" }],
+  },
   "calcom/event-type-menu": {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
