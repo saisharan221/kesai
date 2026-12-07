@@ -167,6 +167,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
   },
+  "formbricks/add-question": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
   "calcom/bookings-tabs": {
     hover: [{ hover: TARGET("hover") }],
     focus: [{ focus: TARGET("focus") }],

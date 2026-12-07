@@ -3,7 +3,9 @@
 Read `README.md` beside this file first. Part slug `question-card`, screen `editor`. [M]=measured.
 
 ## Anatomy
+
 Card 846 x 497, 1px #90a1b9, radius 8, white. [M]
+
 - **Header** 844x72, #f8fafc, padding 16, gap 16, radius 8 8 0 0; pointer cursor, click folds the card.
   A 20px star outline icon; title "How would you rate the new Shared Boards?" 14/20 600 black; under it
   "Required · q1" 12/16 #62748e. At right a 184x40 row of icon buttons: Move up (disabled, pale),
@@ -22,11 +24,13 @@ Card 846 x 497, 1px #90a1b9, radius 8, white. [M]
 - **Settings panel** (card gets shorter, about 410 tall): see the `selected` screenshot and reproduce it.
 
 ## States
+
 default (Content), hover (pointer over header: pointer cursor), focus (Arrow Right from Content:
 Settings tab focused with a ring, content still shown or Settings shown — match the `focus`
 screenshot), selected (Settings clicked).
 
 ## Behaviour and a11y
+
 - Standing part (no trigger). `role="tablist"` with two `role="tab"` (aria-selected, aria-controls) and
   `role="tabpanel"` (aria-labelledby). Arrow Left/Right move between tabs and wrap; selecting follows
   focus. Enter shows the focused tab's panel.
@@ -36,6 +40,7 @@ screenshot), selected (Settings clicked).
 - Dispatch `kesai:run` on `document` with `{value}` for header actions.
 
 ## Test hooks
+
 `data-kesai-part="question-card"` on the card; `data-kesai-item` on each tab; state targets
 `data-kesai-target="hover"` on the header title, `"selected"` on the Settings tab.
 Checks (tools/verify/src/tabs.ts): tabs-exposed, tab-arrows, tab-enter-activates, focus-visible.
