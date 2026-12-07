@@ -602,6 +602,7 @@ describe("static preview images on component tools", () => {
       installCmd: null,
       sourceFile: null,
       autoOpen: false,
+      frame: null,
       updatedAt: new Date(),
     } satisfies Preview;
     const rec = toComponentRecord(row, null);
