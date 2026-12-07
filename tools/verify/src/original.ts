@@ -98,6 +98,21 @@ export const ORIGINALS: Record<string, Original> = {
       ready: "text=Lumen Harbor Bank",
     },
   },
+  "twenty/sort-menu": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      part: '[role="dialog"][data-dropdown-content]:has(input[aria-label="Search fields"])',
+      trigger: '[data-kesai-el="StyledRightSection"] > button[aria-haspopup="dialog"]',
+      openKey: "Enter",
+      input: 'input[aria-label="Search fields"]',
+      item: "[data-dropdown-option-item]",
+      // The highlight is real focus on the row (roving focus), not an attribute.
+      highlighted: "[data-dropdown-option-item]:focus",
+      // The Ascending / Descending select at the top of the menu.
+      expand: '[role="button"][aria-haspopup="dialog"][aria-expanded="false"]',
+      ready: "text=Lumen Harbor Bank",
+    },
+  },
   "umami/website-switcher": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {

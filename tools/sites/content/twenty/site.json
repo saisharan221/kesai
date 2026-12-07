@@ -606,6 +606,100 @@
               "checkedAt": "2026-12-07T04:47:45.867Z"
             }
           }
+        },
+        {
+          "slug": "sort-menu",
+          "label": "Sort menu",
+          "summary": "A direction select and a searchable list of fields to sort a view by.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"][data-dropdown-content]:has(input[aria-label=\"Search fields\"])",
+          "pad": 16,
+          "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.627 },
+          "boxPhone": { "x": 0, "y": 0.0918, "w": 0.9375, "h": 0.7165 },
+          "builtWith": null,
+          "notes": "Opens from Sort in the view bar. Focus goes to the labelled search; Arrow Down moves real focus onto the field rows (wrapping back to the search). Ascending/Descending is a nested select at the top. Enter adds an unsaved sort chip and closes; Escape closes and returns focus to Sort. A search with no match shows and announces nothing.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx",
+            "line": 30,
+            "component": "ObjectSortDropdownButton",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx#L30"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: focus in the search field, no row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third field (Created by)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: focus on the second field (Domain Name)"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The direction select (Ascending) opened: Ascending and Descending listed over the menu"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"dom\" typed in the search: the list narrows to Domain Name",
+              "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.2168 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"zzz\" typed: no field matches; only the header and the direction select remain",
+              "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.1467 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the focused Sort button opens the menu with focus in the search field", "pass": true },
+              { "id": "search-labelled", "check": "The search field has an accessible name of its own (not only a placeholder)", "pass": true },
+              { "id": "type-filters", "check": "Typing in the search narrows the list", "pass": true },
+              { "id": "arrows-browse", "check": "Arrow Down from the search reaches the first field, Down again the next, and Up comes back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted field is exposed to assistive tech (it has focus)", "pass": true },
+              { "id": "enter-runs", "check": "Enter on a focused field adds the sort (a chip appears in the view bar)", "pass": true },
+              { "id": "empty-announced", "check": "When nothing matches, a live region says so", "pass": false, "note": "the list just empties: no message, and nothing announced" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Sort button", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T08:16:58.997Z"
+            }
+          }
         }
       ]
     }

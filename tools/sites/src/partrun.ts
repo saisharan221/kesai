@@ -315,7 +315,8 @@ export async function runPart(spec: PartSpec): Promise<void> {
         fs
           .readFileSync(path.join(spec.checkout, spec.source.path), "utf8")
           .split("\n")
-          .some((l) => l.includes(`<${tagged.component} `) || l.includes(`<${tagged.component}>`));
+          // `<Tag ` / `<Tag>`, or `<Tag` alone at the end of a line (its props on the next lines).
+          .some((l) => new RegExp(`<${tagged.component}(\\s|>|$)`).test(l));
       if (tagged.path !== spec.source.path && !rendersTagged) {
         throw new Error(
           `${spec.source.tagged} is tagged from ${tagged.path}, not ${spec.source.path}: pick an element the defining file renders`,

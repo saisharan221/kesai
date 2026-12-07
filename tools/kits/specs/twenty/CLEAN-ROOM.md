@@ -145,3 +145,14 @@ All paths relative to the Twenty repo at `39f1800726f42361ac719098c9e96965cf4900
 
 Every value in `specs/twenty/view-picker.md` comes from the running app ([R]) or the screenshots
 ([S]); none was read from source.
+
+## Sort menu: files the spec writer opened in Twenty's source
+
+- A text search of `packages/twenty-front/src` for the rows' test id, which named
+  `packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx`
+  (and its stories file, not opened).
+- `ObjectSortDropdownButton.tsx`: only the line declaring the exported component and the lines
+  that open elements, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/sort-menu.md` comes from the running app ([R]) or the screenshots
+([S]).
