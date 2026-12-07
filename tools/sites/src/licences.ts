@@ -257,7 +257,8 @@ export function gitReader(clone: string, commit: string): ReadAt {
 export async function scanSite(site: Site, read: ReadAt): Promise<LicenceRecord> {
   if (!site.repo || !site.version) throw new Error(`${site.slug} has no repo and version`);
   const files: Record<string, FileLicence> = {};
-  for (const file of touchedFiles(site)) files[file] = await fileLicence(file, read, ROOT_LICENCE[site.slug]);
+  for (const file of touchedFiles(site))
+    files[file] = await fileLicence(file, read, ROOT_LICENCE[site.slug]);
   return {
     site: site.slug,
     repo: site.repo,

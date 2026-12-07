@@ -1,0 +1,70 @@
+{
+  "site": "novu",
+  "screen": "activity",
+  "part": "activity-runs",
+  "title": "Novu run feed",
+  "description": "Workflow runs with a status mark, ids, subscriber, time and a chip per step.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Every pager button has a name."
+    },
+    {
+      "check": "empty-table-header",
+      "note": "Rows are a list of buttons, with no empty column header."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Ids and times are darker."
+    }
+  ],
+  "sourceFiles": [
+    "apps/dashboard/src/components/activity/activity-table.tsx",
+    "apps/dashboard/src/components/primitives/table.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Icons are imported from react-icons/ri; none are copied into the kit"
+    }
+  ],
+  "dependencies": ["react-icons@^5.5.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "novu-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-activity-runs.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-activity-runs.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/novu-activity-runs.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your runs, keep the selected id in your state and show its detail.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "css": {
+    ".novu-ui": {
+      "font-family": "Inter, system-ui, sans-serif",
+      "color": "#0e121b",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

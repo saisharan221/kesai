@@ -1,0 +1,67 @@
+{
+  "site": "novu",
+  "screen": "environments",
+  "part": "environment-switcher",
+  "title": "Novu environment switcher",
+  "description": "A select that separates the editable environment from the live ones.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "The live label belongs to a group instead of a separator inside the listbox."
+    },
+    {
+      "check": "color-contrast",
+      "note": "The group label is darker."
+    }
+  ],
+  "sourceFiles": [
+    "apps/dashboard/src/components/side-navigation/environment-dropdown.tsx",
+    "apps/dashboard/src/components/primitives/select.tsx",
+    "apps/dashboard/src/components/primitives/environment-branch-icon.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Icons are imported from react-icons/ri; none are copied into the kit"
+    }
+  ],
+  "dependencies": ["react-icons@^5.5.0", "radix-ui@^1.4.3"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "novu-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-environment-switcher.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-environment-switcher.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/novu-environment-switcher.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your environments and keep the selected id in your state.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "css": {
+    ".novu-ui": {
+      "font-family": "Inter, system-ui, sans-serif",
+      "color": "#0e121b",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

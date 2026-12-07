@@ -48,8 +48,8 @@ async function tabInto(page: Page, sel: string) {
 /** A part that is on the page from load. */
 const standing = (sel: string) => [
   {
-    id: "tab-reaches",
-    check: "Tab reaches a control in the part",
+    id: "tab-reaches-all",
+    check: "Tab reaches the controls in the part",
     run: async (page: Page) => {
       const pass = await tabInto(page, sel);
       return {
@@ -73,8 +73,8 @@ const standing = (sel: string) => [
 /** A part opened from a trigger. */
 const overlay = (sel: string, open: (page: Page) => Promise<void>, trigger: string) => [
   {
-    id: "focus-moves-in",
-    check: "Opening it from the keyboard moves focus into it",
+    id: "open-moves-focus",
+    check: "Opening it moves focus into the part",
     run: async (page: Page) => {
       await open(page);
       const pass = await focusIn(page, sel);
@@ -136,6 +136,7 @@ interface Entry {
   ready?: string;
   pad?: number;
   tagged?: string;
+  note?: string;
 }
 
 const hover = (sel: string, note: string) => ({
@@ -157,7 +158,11 @@ const ENTRIES: Entry[] = [
     part: "workflows-table",
     selector: TABLE,
     ready: "tbody tr:nth-child(8)",
-    source: [`${SRC}/components/workflow-list.tsx`, "WorkflowList", /^export function WorkflowList\(/],
+    source: [
+      `${SRC}/components/workflow-list.tsx`,
+      "WorkflowList",
+      /^export function WorkflowList\(/,
+    ],
     interactive: hover("tbody tr:nth-child(2)", "Pointer on the second workflow"),
     keyboard: standing(TABLE),
   },
@@ -192,6 +197,8 @@ const ENTRIES: Entry[] = [
   {
     screen: "add-step",
     part: "add-step-menu",
+    // Novu's menu runs off the side of a 390px screen, so no phone state is recorded for it.
+    phone: false,
     tagged: "[data-kesai-src*='add-step-menu.tsx']",
     selector: POP,
     ready: ".react-flow__node-sms",
@@ -200,16 +207,24 @@ const ENTRIES: Entry[] = [
       "MenuItem",
       /^const MenuItem\b/,
     ],
-    interactive: hover(`${POP} [data-kesai-src*='add-step-menu'] span:has-text("Email")`, "Pointer on Email"),
+    interactive: hover(
+      `${POP} [data-kesai-src*='add-step-menu'] span:has-text("Email")`,
+      "Pointer on Email",
+    ),
     open: async (page) => {
       await page.locator(PLUS).click();
       await pause(page);
     },
-    keyboard: overlay(POP, async (page) => {
-      await page.locator(PLUS).click();
-      await pause(page);
-    }, PLUS),
+    keyboard: overlay(
+      POP,
+      async (page) => {
+        await page.locator(PLUS).click();
+        await pause(page);
+      },
+      PLUS,
+    ),
     pad: 12,
+    note: "The add button pressed",
   },
   {
     screen: "delay-step",
@@ -254,7 +269,11 @@ const ENTRIES: Entry[] = [
     part: "activity-runs",
     selector: RUNS,
     ready: "tbody tr:nth-child(8)",
-    source: [`${SRC}/components/activity/activity-table.tsx`, "ActivityTable", /^export function ActivityTable\(/],
+    source: [
+      `${SRC}/components/activity/activity-table.tsx`,
+      "ActivityTable",
+      /^export function ActivityTable\(/,
+    ],
     interactive: {
       state: "selected",
       note: "A delayed shipment run selected",
@@ -268,7 +287,11 @@ const ENTRIES: Entry[] = [
     tagged: "[data-kesai-src*='activity-panel.tsx']",
     selector: DETAIL,
     ready: "tbody tr:nth-child(8)",
-    source: [`${SRC}/components/activity/activity-panel.tsx`, "ActivityPanel", /^export function ActivityPanel\(/],
+    source: [
+      `${SRC}/components/activity/activity-panel.tsx`,
+      "ActivityPanel",
+      /^export function ActivityPanel\(/,
+    ],
     open: openRun,
     interactive: hover(`${DETAIL} button:has-text('Show more')`, "Pointer on Show more"),
     keyboard: standing(DETAIL),
@@ -291,7 +314,11 @@ const ENTRIES: Entry[] = [
     part: "subscribers-table",
     selector: TABLE,
     ready: "tbody tr:nth-child(8)",
-    source: [`${SRC}/components/subscribers/subscriber-list.tsx`, "SubscriberList", /^export const SubscriberList\b/],
+    source: [
+      `${SRC}/components/subscribers/subscriber-list.tsx`,
+      "SubscriberList",
+      /^export const SubscriberList\b/,
+    ],
     interactive: hover("tbody tr:nth-child(2)", "Pointer on the second subscriber"),
     keyboard: standing(TABLE),
   },
@@ -319,6 +346,12 @@ function spec(e: Entry): PartSpec {
     route,
     ready: e.ready as string,
     open: async (page) => {
+      // Novu's phone-width "best on desktop" card, and the entry zoom a frozen shot can catch
+      // half way, are not part of any component.
+      await page.addStyleTag({
+        content:
+          "[data-kesai-component=MobileDesktopPrompt]{display:none!important}[data-radix-popper-content-wrapper]>*{animation:none!important}",
+      });
       await e.open?.(page);
     },
     pad: e.pad ?? 0,
@@ -327,7 +360,7 @@ function spec(e: Entry): PartSpec {
       {
         state: "default",
         variants: e.phone === false ? ["light"] : ["light", "phone"],
-        note: "As it first appears",
+        note: e.note ?? "As it first appears",
       },
       {
         state: e.interactive.state,

@@ -1,0 +1,48 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/novu/activity-runs.json",
+  "registryPath": "r/novu/activity-runs.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/activity-runs.json",
+  "files": [
+    "components/novu-ui.tsx",
+    "components/novu-activity-runs.tsx",
+    "tests/novu-activity-runs.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Every pager button has a name."
+    },
+    {
+      "check": "empty-table-header",
+      "note": "Rows are a list of buttons, with no empty column header."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Ids and times are darker."
+    }
+  ],
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your runs, keep the selected id in your state and show its detail.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "sourceFiles": [
+    "apps/dashboard/src/components/activity/activity-table.tsx",
+    "apps/dashboard/src/components/primitives/table.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Icons are imported from react-icons/ri; none are copied into the kit"
+    }
+  ],
+  "hash": "kh1:sha256:8f7a87423f6b146f54d5a7a2e3cac9c2c2952ee33ed3995b5d2016782b0c3779"
+}

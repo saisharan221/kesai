@@ -16,7 +16,9 @@ export async function login(page: Page): Promise<void> {
   await page.waitForURL(/\/env\//, { timeout: 60_000 });
   const base = page.url().match(/^.*\/env\/[^/]+/)?.[0];
   await page.goto(`${base}/workflows/shipment-delayed`, { waitUntil: "load", timeout: 90_000 });
-  const checklist = page.locator("[data-radix-popper-content-wrapper]:has-text('Actions Recommended')");
+  const checklist = page.locator(
+    "[data-radix-popper-content-wrapper]:has-text('Actions Recommended')",
+  );
   await checklist.waitFor({ timeout: 10_000 }).catch(() => {});
   if (await checklist.count()) {
     await page.keyboard.press("Escape");

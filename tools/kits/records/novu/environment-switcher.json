@@ -1,0 +1,45 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/novu/environment-switcher.json",
+  "registryPath": "r/novu/environment-switcher.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/environment-switcher.json",
+  "files": [
+    "components/novu-ui.tsx",
+    "components/novu-environment-switcher.tsx",
+    "tests/novu-environment-switcher.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "The live label belongs to a group instead of a separator inside the listbox."
+    },
+    {
+      "check": "color-contrast",
+      "note": "The group label is darker."
+    }
+  ],
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your environments and keep the selected id in your state.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "sourceFiles": [
+    "apps/dashboard/src/components/side-navigation/environment-dropdown.tsx",
+    "apps/dashboard/src/components/primitives/select.tsx",
+    "apps/dashboard/src/components/primitives/environment-branch-icon.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Icons are imported from react-icons/ri; none are copied into the kit"
+    }
+  ],
+  "hash": "kh1:sha256:4d55c61e8290b60541df37d001bdd8a225406270d0669e8d1c8d6fd8ced2d52f"
+}

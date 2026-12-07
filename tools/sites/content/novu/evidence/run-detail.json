@@ -82,8 +82,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "tab-reaches",
-      "check": "Tab reaches a control in the part",
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
       "pass": false,
       "note": "120 Tabs from the page start never enter it: focus stops at the last control before it"
     },

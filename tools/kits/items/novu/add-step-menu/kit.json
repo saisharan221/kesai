@@ -1,0 +1,71 @@
+{
+  "site": "novu",
+  "screen": "add-step",
+  "part": "add-step-menu",
+  "title": "Novu add step menu",
+  "description": "Step types grouped into channels and actions, with arrow key movement.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "escape-restores-focus",
+      "note": "Escape returns focus to the add button."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Add step."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Group titles are darker."
+    }
+  ],
+  "sourceFiles": [
+    "apps/dashboard/src/components/workflow-editor/add-step-menu.tsx",
+    "apps/dashboard/src/components/primitives/popover.tsx",
+    "apps/dashboard/src/components/icons/utils.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Icons are imported from react-icons/ri; none are copied into the kit"
+    }
+  ],
+  "dependencies": ["react-icons@^5.5.0", "radix-ui@^1.4.3"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "novu-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-add-step-menu.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-add-step-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/novu-add-step-menu.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Add the chosen step type to your workflow in onAdd.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "css": {
+    ".novu-ui": {
+      "font-family": "Inter, system-ui, sans-serif",
+      "color": "#0e121b",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

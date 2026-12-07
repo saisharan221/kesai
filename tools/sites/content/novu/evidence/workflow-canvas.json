@@ -100,8 +100,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "tab-reaches",
-      "check": "Tab reaches a control in the part",
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
       "pass": true
     },
     {

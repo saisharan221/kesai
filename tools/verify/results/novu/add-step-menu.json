@@ -1,0 +1,319 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.94,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.94
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 288,
+            "h": 428
+          },
+          "original": {
+            "w": 288,
+            "h": 428
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 288,
+            "h": 428
+          },
+          "original": {
+            "w": 288,
+            "h": 428
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T22:45:22.574Z",
+  "kitHash": "kh1:sha256:bcd0958eeee29afd5cad7e6fe32848f7db2210bd8aeb04fcf4e1fb0539cebaa8",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/novu/add-step-menu/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/novu/add-step-menu/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 5,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "Focus is on Development/Workflows/Shipment delayed⌘K",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T22:45:25.621Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4171/demo/?part=novu/add-step-menu",
+      "checkedAt": "2026-12-07T22:45:22.574Z",
+      "kitHash": "kh1:sha256:bcd0958eeee29afd5cad7e6fe32848f7db2210bd8aeb04fcf4e1fb0539cebaa8",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Add step",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Add step",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 94,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.961,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 288,
+                "h": 428
+              },
+              "original": {
+                "w": 288,
+                "h": 428
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.962,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 288,
+                "h": 428
+              },
+              "original": {
+                "w": 288,
+                "h": 428
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Add step"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Email"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T22:45:25.594Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/novu/site.json",
+      "checkedAt": "2026-12-07T22:45:25.621Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 5,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus is on Development/Workflows/Shipment delayed⌘K",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T22:44:32.088Z"
+      }
+    }
+  ]
+}

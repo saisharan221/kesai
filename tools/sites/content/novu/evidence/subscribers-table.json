@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T21:17:42.765Z",
+  "capturedAt": "2026-12-07T22:41:00.444Z",
   "instance": {
     "tag": "v3.21.0",
     "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
@@ -42,9 +42,9 @@
       "background": {
         "pass": true,
         "measured": "#ffffff",
-        "observed": "#fefefe",
-        "share": 0.952,
-        "distance": 2
+        "observed": "#fefeff",
+        "share": 0.953,
+        "distance": 1
       }
     },
     {
@@ -67,7 +67,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefefe",
-        "share": 0.928,
+        "share": 0.942,
         "distance": 2
       }
     },
@@ -91,7 +91,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefefe",
-        "share": 0.951,
+        "share": 0.953,
         "distance": 2
       }
     }
@@ -100,8 +100,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "tab-reaches",
-      "check": "Tab reaches a control in the part",
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
       "pass": true
     },
     {
@@ -119,11 +119,11 @@
         "help": "Buttons must have discernible text",
         "nodes": 11,
         "targets": [
-          "#radix-_r_1s_",
-          "#radix-_r_27_",
-          "#radix-_r_2i_",
-          "#radix-_r_2t_",
-          "#radix-_r_38_"
+          "#radix-_r_1u_",
+          "#radix-_r_29_",
+          "#radix-_r_2k_",
+          "#radix-_r_2v_",
+          "#radix-_r_3a_"
         ]
       },
       {
@@ -148,7 +148,7 @@
     ],
     "passes": 21,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T21:17:34.066Z"
+    "checkedAt": "2026-12-07T22:40:51.879Z"
   },
   "measured": {
     "values": [
@@ -207,7 +207,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-07T21:17:34.255Z",
+    "checkedAt": "2026-12-07T22:40:51.963Z",
     "elements": [
       {
         "element": "root",
@@ -240,7 +240,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 5680
+      "durationMs": 5733
     }
   ],
   "screenReader": {
@@ -260,7 +260,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T21:17:42.765Z"
+    "checkedAt": "2026-12-07T22:41:00.444Z"
   },
   "refusedHosts": [
     "fonts.googleapis.com",

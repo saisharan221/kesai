@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T22:28:31.106Z",
+  "capturedAt": "2026-12-07T22:40:36.686Z",
   "instance": {
     "tag": "v3.21.0",
     "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
@@ -67,7 +67,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fdfdfd",
-        "share": 0.892,
+        "share": 0.905,
         "distance": 3
       }
     },
@@ -100,8 +100,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "tab-reaches",
-      "check": "Tab reaches a control in the part",
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
       "pass": true
     },
     {
@@ -150,7 +150,7 @@
     ],
     "passes": 18,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T22:28:21.549Z"
+    "checkedAt": "2026-12-07T22:40:26.501Z"
   },
   "measured": {
     "values": [
@@ -194,7 +194,7 @@
         "trigger": "state change"
       }
     ],
-    "checkedAt": "2026-12-07T22:28:21.632Z",
+    "checkedAt": "2026-12-07T22:40:26.584Z",
     "elements": [
       {
         "element": "root",
@@ -227,7 +227,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 5936
+      "durationMs": 6491
     }
   ],
   "screenReader": {
@@ -247,7 +247,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T22:28:31.106Z"
+    "checkedAt": "2026-12-07T22:40:36.685Z"
   },
   "refusedHosts": [
     "fonts.googleapis.com",

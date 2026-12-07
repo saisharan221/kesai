@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T22:28:01.406Z",
+  "capturedAt": "2026-12-07T22:44:32.088Z",
   "instance": {
     "tag": "v3.21.0",
     "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
@@ -72,18 +72,12 @@
       }
     }
   ],
-  "skipped": [
-    {
-      "state": "default",
-      "variant": "phone",
-      "why": "TimeoutError: click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=add-step-menu-button]').last()\u001b[22m\n\u001b[2m    - locator resolved to <span type=\"button\" data-state=\"closed\" aria-expanded=\"false\" aria-haspopup=\"dialog\" aria-controls=\"radix-_r_3o_\" data-kesai-component="
-    }
-  ],
+  "skipped": [],
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "focus-moves-in",
-      "check": "Opening it from the keyboard moves focus into it",
+      "id": "open-moves-focus",
+      "check": "Opening it moves focus into the part",
       "pass": true
     },
     {
@@ -122,7 +116,7 @@
     ],
     "passes": 10,
     "incomplete": 0,
-    "checkedAt": "2026-12-07T22:27:49.755Z"
+    "checkedAt": "2026-12-07T22:44:20.358Z"
   },
   "measured": {
     "values": [
@@ -177,16 +171,8 @@
         "value": "288px"
       }
     ],
-    "motion": [
-      {
-        "element": "root",
-        "property": "animation enter",
-        "durationMs": 150,
-        "easing": "ease",
-        "trigger": "mount"
-      }
-    ],
-    "checkedAt": "2026-12-07T22:27:49.842Z",
+    "motion": [],
+    "checkedAt": "2026-12-07T22:44:20.444Z",
     "elements": [
       {
         "element": "root",
@@ -219,7 +205,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 7915
+      "durationMs": 7946
     }
   ],
   "screenReader": {
@@ -237,7 +223,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T22:28:01.406Z"
+    "checkedAt": "2026-12-07T22:44:32.088Z"
   },
   "refusedHosts": [
     "fonts.googleapis.com",

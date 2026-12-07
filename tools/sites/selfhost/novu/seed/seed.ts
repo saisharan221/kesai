@@ -77,7 +77,10 @@ const WORKFLOWS = [
     workflowId: "driver-comment",
     name: "New driver comment",
     tags: ["shipping"],
-    steps: [digest(30, "seconds"), inApp("New comments from drivers", "Open the run to read them.")],
+    steps: [
+      digest(30, "seconds"),
+      inApp("New comments from drivers", "Open the run to read them."),
+    ],
   },
   {
     workflowId: "weekly-summary",
@@ -116,9 +119,18 @@ const WORKFLOWS = [
 ];
 
 const PEOPLE = [
-  ["Marisol", "Quintero"], ["Tobias", "Renfield"], ["Anouk", "Deverell"], ["Kwabena", "Ostrander"],
-  ["Priyanka", "Hollis"], ["Lucien", "Barrowby"], ["Hedda", "Vollmer"], ["Rasmus", "Quillan"],
-  ["Noor", "Ellingsworth"], ["Bastian", "Moravec"], ["Yara", "Penrose"], ["Caspian", "Thorne"],
+  ["Marisol", "Quintero"],
+  ["Tobias", "Renfield"],
+  ["Anouk", "Deverell"],
+  ["Kwabena", "Ostrander"],
+  ["Priyanka", "Hollis"],
+  ["Lucien", "Barrowby"],
+  ["Hedda", "Vollmer"],
+  ["Rasmus", "Quillan"],
+  ["Noor", "Ellingsworth"],
+  ["Bastian", "Moravec"],
+  ["Yara", "Penrose"],
+  ["Caspian", "Thorne"],
 ] as const;
 
 export async function seed() {
@@ -169,10 +181,20 @@ export async function seed() {
   }
 
   const runs: [string, number][] = [
-    ["proof-of-delivery", 0], ["proof-of-delivery", 1], ["password-reset", 2],
-    ["invoice-ready", 9], ["invoice-ready", 10], ["shipment-delayed", 3], ["shipment-delayed", 4],
-    ["driver-comment", 5], ["driver-comment", 5], ["driver-comment", 5], ["weekly-summary", 6],
-    ["dock-appointment", 7], ["welcome-carrier", 11], ["proof-of-delivery", 8],
+    ["proof-of-delivery", 0],
+    ["proof-of-delivery", 1],
+    ["password-reset", 2],
+    ["invoice-ready", 9],
+    ["invoice-ready", 10],
+    ["shipment-delayed", 3],
+    ["shipment-delayed", 4],
+    ["driver-comment", 5],
+    ["driver-comment", 5],
+    ["driver-comment", 5],
+    ["weekly-summary", 6],
+    ["dock-appointment", 7],
+    ["welcome-carrier", 11],
+    ["proof-of-delivery", 8],
   ];
   for (const [name, i] of runs) {
     await call("POST", "/v1/events/trigger", { name, to: ids[i], payload: {} }, apiKey);
@@ -184,13 +206,29 @@ export async function seed() {
   for (const e of envs) {
     for (const [providerId, channel, name, credentials] of [
       ["sendgrid", "email", "SendGrid (demo)", { ...fake, senderName: "Larkspur Freight" }],
-      ["twilio", "sms", "Twilio (demo)", { accountSid: "ACfake0000", token: "fake0000", from: "+15550100000" }],
-      ["fcm", "push", "Firebase push (demo)", { serviceAccount: "{\"fake\":true}" }],
-      ["slack", "chat", "Slack (demo)", { applicationId: "fake", clientId: "fake", secretKey: "fake0000" }],
+      [
+        "twilio",
+        "sms",
+        "Twilio (demo)",
+        { accountSid: "ACfake0000", token: "fake0000", from: "+15550100000" },
+      ],
+      ["fcm", "push", "Firebase push (demo)", { serviceAccount: '{"fake":true}' }],
+      [
+        "slack",
+        "chat",
+        "Slack (demo)",
+        { applicationId: "fake", clientId: "fake", secretKey: "fake0000" },
+      ],
     ] as const) {
       env = e._id;
       await call("POST", "/v1/integrations", {
-        providerId, channel, name, credentials, active: true, check: false, _environmentId: e._id,
+        providerId,
+        channel,
+        name,
+        credentials,
+        active: true,
+        check: false,
+        _environmentId: e._id,
       }).catch((err) => console.warn(String(err)));
     }
   }

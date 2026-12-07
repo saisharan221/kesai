@@ -1,0 +1,414 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "empty-table-header",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.92,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.9
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.95
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.9
+      }
+    ],
+    "size": {
+      "score": 0.999,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 569,
+            "h": 730
+          },
+          "original": {
+            "w": 569,
+            "h": 730
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 181,
+            "h": 587
+          },
+          "original": {
+            "w": 181,
+            "h": 587
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 569,
+            "h": 730
+          },
+          "original": {
+            "w": 569,
+            "h": 730
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T22:48:22.497Z",
+  "kitHash": "kh1:sha256:8f7a87423f6b146f54d5a7a2e3cac9c2c2952ee33ed3995b5d2016782b0c3779",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/novu/activity-runs/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/novu/activity-runs/kit-default-phone.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/novu/activity-runs/kit-selected-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 5,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        },
+        {
+          "id": "empty-table-header",
+          "pass": false,
+          "note": "axe empty-table-header (minor): Table header text should not be empty",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T22:48:25.752Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4171/demo/?part=novu/activity-runs",
+      "checkedAt": "2026-12-07T22:48:22.497Z",
+      "kitHash": "kh1:sha256:8f7a87423f6b146f54d5a7a2e3cac9c2c2952ee33ed3995b5d2016782b0c3779",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 12,
+              "reached": 12
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Proof of delivery signedtxn_6b171c81ajukquttm67d • Noor Elli\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Welcome new carriertxn_6b171c804oinmydak43f • Caspian Thorne\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Dock appointment remindertxn_6b171c7f6x1ug18gf19h • Rasmus Q\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Weekly route summarytxn_6b171c7es2pfo7o3ejed • Hedda Vollmer\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New driver commenttxn_6b171c7eks6gsjz20kx9 • Lucien Barrowby\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New driver commenttxn_6b171c7dgndeokdjwwj1 • Lucien Barrowby\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New driver commenttxn_6b171c7c9y6ta81b4kr5 • Lucien Barrowby\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Shipment delayedtxn_6b171c7c1glvdzl4p8n0 • Priyanka Hollis2 \"",
+                "visible": true
+              },
+              {
+                "name": "button \"Shipment delayedtxn_6b171c7bqwtqepowdomh • Kwabena Ostrander\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Invoice readytxn_6b171c7aqhmx7knmpj3w • Yara Penrose2 hours \"",
+                "visible": true
+              },
+              {
+                "name": "button \"Next page\"",
+                "visible": true
+              },
+              {
+                "name": "button \"10 / page\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "selected.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "selected.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "selected.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 92,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.937,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 569,
+                "h": 730
+              },
+              "original": {
+                "w": 569,
+                "h": 730
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 95,
+            "structure": 0.978,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 181,
+                "h": 587
+              },
+              "original": {
+                "w": 181,
+                "h": 587
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.937,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 569,
+                "h": 730
+              },
+              "original": {
+                "w": 569,
+                "h": 730
+              }
+            },
+            "render": "kit-selected-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, completed Proof of delivery signed txn_6b171c81ajukquttm67d • Noor Ellingsworth 2 hours ago, not pressed"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, pending Welcome new carrier txn_6b171c804oinmydak43f • Caspian Thorne 2 hours ago, not pressed"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T22:48:25.726Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/novu/site.json",
+      "checkedAt": "2026-12-07T22:48:25.752Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": false,
+            "note": "axe empty-table-header (minor): Table header text should not be empty",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded, no autocomplete"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notifications, 1 control, expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T22:40:36.685Z"
+      }
+    }
+  ]
+}

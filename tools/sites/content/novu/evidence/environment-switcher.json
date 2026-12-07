@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T21:02:16.592Z",
+  "capturedAt": "2026-12-07T22:39:30.007Z",
   "instance": {
     "tag": "v3.21.0",
     "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
@@ -76,8 +76,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "focus-moves-in",
-      "check": "Opening it from the keyboard moves focus into it",
+      "id": "open-moves-focus",
+      "check": "Opening it moves focus into the part",
       "pass": true
     },
     {
@@ -114,7 +114,7 @@
     ],
     "passes": 17,
     "incomplete": 0,
-    "checkedAt": "2026-12-07T21:02:04.500Z"
+    "checkedAt": "2026-12-07T22:39:18.333Z"
   },
   "measured": {
     "values": [
@@ -169,16 +169,8 @@
         "value": "253px"
       }
     ],
-    "motion": [
-      {
-        "element": "root",
-        "property": "animation enter",
-        "durationMs": 150,
-        "easing": "ease",
-        "trigger": "mount"
-      }
-    ],
-    "checkedAt": "2026-12-07T21:02:04.684Z",
+    "motion": [],
+    "checkedAt": "2026-12-07T22:39:18.417Z",
     "elements": [
       {
         "element": "root",
@@ -211,7 +203,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8242
+      "durationMs": 8101
     }
   ],
   "screenReader": {
@@ -229,7 +221,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T21:02:16.592Z"
+    "checkedAt": "2026-12-07T22:39:30.007Z"
   },
   "refusedHosts": [
     "fonts.googleapis.com",

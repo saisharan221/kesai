@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T21:01:22.119Z",
+  "capturedAt": "2026-12-07T22:38:37.455Z",
   "instance": {
     "tag": "v3.21.0",
     "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
@@ -43,7 +43,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefefe",
-        "share": 0.915,
+        "share": 0.916,
         "distance": 2
       }
     },
@@ -67,7 +67,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefefe",
-        "share": 0.881,
+        "share": 0.892,
         "distance": 2
       }
     },
@@ -91,7 +91,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#fefefe",
-        "share": 0.915,
+        "share": 0.916,
         "distance": 2
       }
     }
@@ -100,8 +100,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "tab-reaches",
-      "check": "Tab reaches a control in the part",
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
       "pass": true
     },
     {
@@ -119,9 +119,9 @@
         "nodes": 17,
         "targets": [
           ".isolate:nth-child(1) > .gap-2.group-hover\\:bg-neutral-alpha-50 > button",
-          "#radix-_r_1q_",
+          "#radix-_r_1u_",
           ".isolate:nth-child(2) > .gap-2.group-hover\\:bg-neutral-alpha-50 > button",
-          "#radix-_r_2e_",
+          "#radix-_r_2i_",
           ".isolate:nth-child(3) > .gap-2.group-hover\\:bg-neutral-alpha-50 > button"
         ]
       },
@@ -147,7 +147,7 @@
     ],
     "passes": 21,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T21:01:13.165Z"
+    "checkedAt": "2026-12-07T22:38:28.874Z"
   },
   "measured": {
     "values": [
@@ -206,7 +206,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-07T21:01:13.441Z",
+    "checkedAt": "2026-12-07T22:38:29.006Z",
     "elements": [
       {
         "element": "root",
@@ -239,7 +239,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 5657
+      "durationMs": 5673
     }
   ],
   "screenReader": {
@@ -259,7 +259,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T21:01:22.119Z"
+    "checkedAt": "2026-12-07T22:38:37.455Z"
   },
   "refusedHosts": [
     "fonts.googleapis.com",

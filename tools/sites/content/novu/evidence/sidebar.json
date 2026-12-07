@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T21:01:44.107Z",
+  "capturedAt": "2026-12-07T22:38:58.297Z",
   "instance": {
     "tag": "v3.21.0",
     "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
@@ -43,7 +43,7 @@
         "pass": true,
         "measured": "#fbfbfb",
         "observed": "#fbfbfb",
-        "share": 0.93,
+        "share": 0.933,
         "distance": 0
       }
     },
@@ -67,7 +67,7 @@
         "pass": true,
         "measured": "#fbfbfb",
         "observed": "#fbfbfb",
-        "share": 0.93,
+        "share": 0.933,
         "distance": 0
       }
     }
@@ -76,8 +76,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "tab-reaches",
-      "check": "Tab reaches a control in the part",
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
       "pass": true
     },
     {
@@ -101,7 +101,7 @@
         "id": "color-contrast",
         "impact": "serious",
         "help": "Elements must meet minimum color contrast ratio thresholds",
-        "nodes": 6,
+        "nodes": 5,
         "targets": [
           "button[aria-controls=\"radix-_r_1_\"] > .text-text-soft.text-sm[data-kesai-component=\"NavigationGroup\"]",
           "button[aria-controls=\"radix-_r_2_\"] > .text-text-soft.text-sm[data-kesai-component=\"NavigationGroup\"]",
@@ -113,7 +113,7 @@
     ],
     "passes": 18,
     "incomplete": 0,
-    "checkedAt": "2026-12-07T21:01:35.811Z"
+    "checkedAt": "2026-12-07T22:38:49.835Z"
   },
   "measured": {
     "values": [
@@ -149,7 +149,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-07T21:01:36.189Z",
+    "checkedAt": "2026-12-07T22:38:49.970Z",
     "elements": [
       {
         "element": "root",
@@ -182,7 +182,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 4924
+      "durationMs": 5580
     }
   ],
   "screenReader": {
@@ -202,7 +202,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T21:01:44.107Z"
+    "checkedAt": "2026-12-07T22:38:58.297Z"
   },
   "refusedHosts": [
     "fonts.googleapis.com",

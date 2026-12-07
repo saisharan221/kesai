@@ -100,8 +100,8 @@
   "notApplicable": {},
   "keyboard": [
     {
-      "id": "focus-moves-in",
-      "check": "Opening it from the keyboard moves focus into it",
+      "id": "open-moves-focus",
+      "check": "Opening it moves focus into the part",
       "pass": true
     },
     {
