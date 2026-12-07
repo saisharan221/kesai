@@ -2,7 +2,7 @@
   "site": "formbricks",
   "repo": "https://github.com/formbricks/formbricks",
   "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96",
-  "generatedAt": "2026-12-07T10:20:35.298Z",
+  "generatedAt": "2026-12-07T10:48:44.106Z",
   "files": {
     "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx": {
       "licence": "AGPL-3.0",
