@@ -83,6 +83,9 @@
     { "name": "shadcn-svelte", "homepage": "https://www.shadcn-svelte.com", "adapter": "index-only", "featured": true, "framework": "svelte" },
     { "name": "Bits UI", "homepage": "https://bits-ui.com", "adapter": "index-only", "featured": false, "framework": "svelte" },
     { "name": "Solid Bits", "homepage": "https://solid-bits.dev", "adapter": "index-only", "featured": false, "framework": "solid", "x": "200+ free animated components for Solid 2.0" },
+    { "name": "ObsidianUI", "homepage": "https://www.obsidianui.dev", "namespace": "@obsidianui", "registryUrl": "https://obsidianui.dev/r/{name}.json", "adapter": "registry", "featured": true, "x": "in several Oct-Nov 2026 'sites every designer should know' threads (up to 5.9K views)", "note": "unlisted registry found Dec 7 (72 items: full primitives set plus motion pieces); licence not stated on the site", "verify": true },
+    { "name": "Vanta UI", "homepage": "https://vantaui.com", "namespace": "@vantaui", "registryUrl": "https://vantaui-registry.vercel.app/r/{name}.json", "adapter": "registry", "featured": false, "x": "'freshly cooked UIs' thread, Oct 2026", "note": "unlisted registry found Dec 7 (537 items, mostly motion components and blocks); has a paid lifetime tier, so only free items get previews", "verify": true },
+    { "name": "Hyperiux Vault", "homepage": "https://vault.hyperiux.com", "repo": "Hyperiux-Immersion-Labs/hyperiux-components", "adapter": "source", "featured": false, "x": "'freshly cooked UIs' thread, Oct 2026", "note": "found Dec 7; own CLI (npx hyperiux add); 75+ free effects under MPL-2.0 plus a Pro tier; attribution required", "verify": true },
     { "name": "Scrolltide", "homepage": "https://scrolltide.co", "adapter": "index-only", "featured": false, "note": "prompts + source for 3D/scroll sites; likely paid", "verify": true }
   ]
 }

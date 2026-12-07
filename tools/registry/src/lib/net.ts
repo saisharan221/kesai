@@ -93,7 +93,9 @@ export interface GetOptions {
   noCache?: boolean;
 }
 
-const MAX_BODY = 3_000_000;
+// Some registries inline every file's source in their index (Vanta UI's is ~6 MB); a truncated
+// body fails to parse, so leave generous room.
+const MAX_BODY = 16_000_000;
 
 /**
  * Fetch with a hard timeout and exponential backoff on 429/5xx/network errors.
