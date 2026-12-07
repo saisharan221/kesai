@@ -185,6 +185,8 @@
           "type": "select",
           "selector": "[role=\"dialog\"][aria-label=\"Priority\"]",
           "pad": 12,
+          "box": { "x": 0.4903, "y": 0.1844, "w": 0.1583, "h": 0.2156 },
+          "boxPhone": { "x": 0.2808, "y": 0.295, "w": 0.5846, "h": 0.2299 },
           "builtWith": {
             "name": "@plane/blocks property select on Base UI",
             "tag": "confirmed",
@@ -193,7 +195,49 @@
           },
           "notes": "No search field: five 32px rows (Urgent, High, Medium, Low, None) with coloured bar icons and a check on the current level.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/blocks/src/property-select/priority-select.tsx",
+            "line": 44,
+            "component": "PrioritySelect",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/priority-select.tsx#L44"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The Priority pill on ORB-17 clicked: Urgent to None, Medium checked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over High: the row takes the highlight tint (the arrow keys do not move it)"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Enter on the button opens it and moves focus into it", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": false, "note": "no row was highlighted, then \"\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": false, "note": "after Down, Down, Up the highlight is on \"\", not \"\"" },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": false, "note": "the highlight is visual only: no focus, aria-activedescendant or aria-selected on it" },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": false, "note": "Enter on \"\": the pill reads \"Priority, Medium Medium\"" },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:57:40.538Z"
+            }
+          }
         },
         {
           "slug": "member-select",
@@ -202,6 +246,8 @@
           "type": "combobox",
           "selector": "[role=\"dialog\"][aria-label=\"Search members...\"]",
           "pad": 12,
+          "box": { "x": 0.6542, "y": 0.1844, "w": 0.1583, "h": 0.2922 },
+          "boxPhone": { "x": 0.05, "y": 0.3329, "w": 0.5846, "h": 0.3116 },
           "builtWith": {
             "name": "@plane/blocks property select on Base UI",
             "tag": "confirmed",
@@ -210,7 +256,65 @@
           },
           "notes": "Search field over 32px rows with a 20px initial avatar and the display name; picking toggles a check and keeps the list open.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/blocks/src/property-select/member-select.tsx",
+            "line": 164,
+            "component": "MemberSelect",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/member-select.tsx#L164"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The assignee pill on ORB-17 clicked: six members, priya checked"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice from the search field: the highlight is on the second member"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Typed \"ma\": the list narrows to the matching members",
+              "box": { "x": 0.6542, "y": 0.1844, "w": 0.1583, "h": 0.1856 }
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light"
+              ],
+              "note": "Clicked a second member: two checks, the list stays open",
+              "box": { "x": 0.6444, "y": 0.1844, "w": 0.1583, "h": 0.2922 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the pill opens the list and puts focus in its search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger true, on input \"Search members...\" inside false" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:54:47.623Z"
+            }
+          }
         },
         {
           "slug": "label-select",
@@ -219,6 +323,8 @@
           "type": "combobox",
           "selector": "[role=\"dialog\"][aria-label=\"Search labels...\"]",
           "pad": 12,
+          "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.3278 },
+          "boxPhone": { "x": 0.05, "y": 0.3709, "w": 0.5846, "h": 0.3495 },
           "builtWith": {
             "name": "@plane/blocks property select on Base UI",
             "tag": "confirmed",
@@ -227,7 +333,65 @@
           },
           "notes": "Search field over 32px rows with an 8px colour dot and the label name; several can be checked.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/blocks/src/property-select/label-select/label-select.tsx",
+            "line": 71,
+            "component": "LabelSelect",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/label-select/label-select.tsx#L71"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The labels pill on ORB-17 clicked: seven labels, Offline and Performance checked"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Arrow Down twice from the search field: the highlight is on the second label"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"on\": the labels containing it are left",
+              "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.1145 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light"
+              ],
+              "note": "Typed \"Tablet\": no label matches, so the list offers to create it",
+              "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.1145 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the pill opens the list and puts focus in its search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger true, on input \"Search labels...\" inside false" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:56:17.037Z"
+            }
+          }
         },
         {
           "slug": "date-range",

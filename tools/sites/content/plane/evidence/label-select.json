@@ -1,0 +1,786 @@
+{
+  "capturedAt": "2026-12-07T04:56:30.036Z",
+  "instance": {
+    "tag": "v1.5.1",
+    "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/blocks/src/property-select/label-select/label-select.tsx",
+      "line": 71,
+      "component": "LabelSelect",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/label-select/label-select.tsx#L71",
+      "text": "export function LabelSelect(props: LabelSelectProps) {"
+    },
+    "tagged": {
+      "path": "packages/blocks/src/property-select/label-select/label-select.tsx",
+      "line": 166,
+      "component": "LabelSelect",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/label-select/label-select.tsx#L166",
+      "element": "span",
+      "text": "<span className=\"min-w-0 grow truncate text-left\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "work-items.label-select.default.light.webp",
+      "box": {
+        "x": 0.8176,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.3278
+      },
+      "rect": {
+        "x": 1189.3333740234375,
+        "y": 178,
+        "width": 204,
+        "height": 271.015625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.932,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "work-items.label-select.default.dark.webp",
+      "box": {
+        "x": 0.8176,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.3278
+      },
+      "rect": {
+        "x": 1189.3333740234375,
+        "y": 178,
+        "width": 204,
+        "height": 271.015625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1f20",
+        "observed": "#1d1f20",
+        "share": 0.906,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "work-items.label-select.default.phone.webp",
+      "box": {
+        "x": 0.05,
+        "y": 0.3709,
+        "w": 0.5846,
+        "h": 0.3495
+      },
+      "rect": {
+        "x": 31.5,
+        "y": 325,
+        "width": 204,
+        "height": 271.015625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.935,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "work-items.label-select.focus.light.webp",
+      "box": {
+        "x": 0.8176,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.3278
+      },
+      "rect": {
+        "x": 1189.3333740234375,
+        "y": 178,
+        "width": 204,
+        "height": 271.015625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.932,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "work-items.label-select.filled.light.webp",
+      "box": {
+        "x": 0.8176,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.1145
+      },
+      "rect": {
+        "x": 1189.3333740234375,
+        "y": 178,
+        "width": 204,
+        "height": 79.03125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.918,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "work-items.label-select.filled.dark.webp",
+      "box": {
+        "x": 0.8176,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.1145
+      },
+      "rect": {
+        "x": 1189.3333740234375,
+        "y": 178,
+        "width": 204,
+        "height": 79.03125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1f20",
+        "observed": "#1d1f20",
+        "share": 0.897,
+        "distance": 0
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "file": "work-items.label-select.empty.light.webp",
+      "box": {
+        "x": 0.8176,
+        "y": 0.1844,
+        "w": 0.1583,
+        "h": 0.1145
+      },
+      "rect": {
+        "x": 1189.3333740234375,
+        "y": 178,
+        "width": 204,
+        "height": 79.03125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.904,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the list is the part: default is its open state",
+    "hover": "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
+    "loading": "not applicable: the labels are already in the store",
+    "error": "not applicable",
+    "selected": "not captured separately: the default state shows the two checked labels",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "Enter on the pill opens the list and puts focus in its search field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "name": "Search labels...",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to another row",
+      "pass": true,
+      "observed": {
+        "from": "",
+        "to": "Performance"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "Performance",
+        "back": "Performance"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option",
+      "pass": true,
+      "observed": {
+        "focusOnHighlighted": false,
+        "activeDescendant": "base-ui-_r_1cc_-0",
+        "highlightedId": "base-ui-_r_1cc_-0",
+        "role": "option",
+        "ariaSelected": "true"
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter on the highlighted row applies it",
+      "pass": true,
+      "observed": {
+        "target": "Performance",
+        "checkedBefore": [
+          "Performance",
+          "Offline"
+        ],
+        "open": true,
+        "trigger": "Labels, Offline Offline",
+        "checked": [
+          "Offline"
+        ]
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Labels, Performance, Offline",
+        "src": "packages/blocks/src/select/trigger-chrome.tsx:139"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused button and the field or row in focus show a visible focus ring",
+      "pass": false,
+      "note": "ring on the trigger true, on input \"Search labels...\" inside false",
+      "observed": {
+        "trigger": true,
+        "inside": false,
+        "focused": {
+          "tag": "input",
+          "name": "Search labels...",
+          "src": null
+        }
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 23,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T04:56:17.037Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "popover",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "popover",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "popover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "popover",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "popover",
+        "property": "border",
+        "value": "1px solid #eaebec"
+      },
+      {
+        "element": "popover",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 47, 61, 0.04) 0px 10px 10px -10px, rgba(41, 47, 61, 0.1) 0px 30px 60px -12px"
+      },
+      {
+        "element": "popover",
+        "property": "height",
+        "value": "271px"
+      },
+      {
+        "element": "popover",
+        "property": "width",
+        "value": "204px"
+      },
+      {
+        "element": "search",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "search",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "search",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "search",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "search",
+        "property": "width",
+        "value": "156px"
+      },
+      {
+        "element": "list",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "list",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "list",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "list",
+        "property": "height",
+        "value": "224px"
+      },
+      {
+        "element": "list",
+        "property": "width",
+        "value": "194px"
+      },
+      {
+        "element": "option",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "option",
+        "property": "gap",
+        "value": "6px"
+      },
+      {
+        "element": "option",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "option",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "option",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "option",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "option",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "option",
+        "property": "width",
+        "value": "194px"
+      },
+      {
+        "element": "option-icon",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "option-icon",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "option-icon",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "option-icon",
+        "property": "color",
+        "value": "#ffffff"
+      },
+      {
+        "element": "option-icon",
+        "property": "height",
+        "value": "12px"
+      },
+      {
+        "element": "option-icon",
+        "property": "width",
+        "value": "12px"
+      },
+      {
+        "element": "option-selected",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "option-selected",
+        "property": "gap",
+        "value": "6px"
+      },
+      {
+        "element": "option-selected",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "option-selected",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "option-selected",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "option-selected",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "option-selected",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "option-selected",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "option-selected",
+        "property": "width",
+        "value": "194px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#1d1f20",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "border",
+        "value": "1px solid #222425",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "option-icon",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "option-selected",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "popover",
+        "property": "transform",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "popover",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)",
+        "trigger": "open"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:56:17.107Z",
+    "elements": [
+      {
+        "element": "popover",
+        "rect": {
+          "x": 0.0773,
+          "y": 0.0605,
+          "w": 0.8453,
+          "h": 0.878
+        },
+        "variant": "light"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.2224,
+          "y": 0.0896,
+          "w": 0.6464,
+          "h": 0.0648
+        },
+        "variant": "light"
+      },
+      {
+        "element": "list",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1966,
+          "w": 0.8039,
+          "h": 0.7257
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1966,
+          "w": 0.8039,
+          "h": 0.1037
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option-icon",
+        "rect": {
+          "x": 0.1395,
+          "y": 0.229,
+          "w": 0.0497,
+          "h": 0.0389
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option-selected",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1966,
+          "w": 0.8039,
+          "h": 0.1037
+        },
+        "variant": "light"
+      },
+      {
+        "element": "popover",
+        "rect": {
+          "x": 0.0773,
+          "y": 0.0605,
+          "w": 0.8453,
+          "h": 0.878
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.2224,
+          "y": 0.0896,
+          "w": 0.6464,
+          "h": 0.0648
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "list",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1966,
+          "w": 0.8039,
+          "h": 0.7257
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1966,
+          "w": 0.8039,
+          "h": 0.1037
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option-icon",
+        "rect": {
+          "x": 0.1395,
+          "y": 0.229,
+          "w": 0.0497,
+          "h": 0.0389
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option-selected",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1966,
+          "w": 0.8039,
+          "h": 0.1037
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/work-items.label-select.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/work-items.label-select.open-arrow-escape.01.light.webp",
+        "recordings/work-items.label-select.open-arrow-escape.02.light.webp",
+        "recordings/work-items.label-select.open-arrow-escape.03.light.webp",
+        "recordings/work-items.label-select.open-arrow-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Enter on the labels pill opens the list, focus in the search field"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "First row highlighted"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "Escape",
+          "note": "Close; focus back on the pill"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8165
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Labels, Performance, Offline, not expanded, has popup listbox",
+          "dialog, Search labels...",
+          "combobox, Search labels..., has popup listbox, expanded, autocomplete in list, 1 control"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "polite: No matching labels",
+          "combobox, Labels, Performance, Offline, has popup dialog, not expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:56:30.036Z"
+  },
+  "refusedHosts": []
+}

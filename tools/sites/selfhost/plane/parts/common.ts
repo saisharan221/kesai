@@ -89,6 +89,8 @@ export function popupChecks(o: {
   openKey?: string;
   /** Leave out checks that do not apply, with the reason recorded in the evidence. */
   skip?: string[];
+  /** Runs after enter-runs has changed the row, so later checks and the flow see the seed. */
+  afterEnter?: () => Promise<void>;
 }): KCheck[] {
   const open = async (page: Page) => {
     await o.focusTrigger(page);
@@ -205,6 +207,13 @@ export function popupChecks(o: {
         await page.keyboard.press("ArrowDown");
         await pause(page, 200);
         const target = await current(page);
+        const checkedBefore = await page.evaluate(
+          (popup) =>
+            [...(document.querySelector(popup)?.querySelectorAll('[aria-selected="true"], [aria-checked="true"]') ?? [])].map(
+              (e) => (e.textContent ?? "").trim(),
+            ),
+          o.popup,
+        );
         await page.keyboard.press("Enter");
         await pause(page, 1200);
         const label = await page
@@ -225,13 +234,15 @@ export function popupChecks(o: {
           },
           { popup: o.popup, label },
         );
-        // Applied: the pill now names it, or (a multi-pick list that stays open) it is checked.
+        await o.afterEnter?.();
+        // Applied: the pill now names it, or (a multi-pick list that stays open) its check flipped.
+        const toggled = checkedBefore.includes(target) !== shown.checked.includes(target);
         const pass =
-          !!target && (shown.trigger.includes(target) || shown.checked.includes(target));
+          !!target && (shown.trigger.includes(target) || (shown.open && toggled));
         return {
           pass,
           note: `Enter on "${target}": the pill reads "${shown.trigger}"`,
-          observed: { target, ...shown },
+          observed: { target, checkedBefore, ...shown },
         };
       },
     },

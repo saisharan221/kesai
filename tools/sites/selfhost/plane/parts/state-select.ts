@@ -67,7 +67,7 @@ const spec: PartSpec = {
     open: "the list is the part: default is its open state",
     hover: "not captured: a pointer over a row gives the same tint as the keyboard highlight (focus)",
     loading: "not applicable: the project's states are already in the store",
-    empty: 'not captured: typing a name that matches nothing shows "No matching results"',
+    empty: 'not captured: typing a name that matches nothing shows "No results found"',
     error: "not applicable",
     selected: "picking a state closes the list and changes the pill, a different element",
     disabled: "not applicable",
