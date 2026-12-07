@@ -98,6 +98,15 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: withText("[data-kesai-item]", "Customer Groups") }],
     filled: [{ type: INPUT, text: "ashby" }],
   },
+  "medusa/date-filter": {
+    hover: [
+      { hover: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Last 30 days") },
+    ],
+    selected: [
+      { click: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Last 7 days") },
+    ],
+    open: [{ click: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Custom") }],
+  },
   "medusa/order-summary": {
     open: [{ click: q('[data-kesai-part="order-summary"] [data-kesai-expand]') }],
   },

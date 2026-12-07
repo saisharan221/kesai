@@ -3,10 +3,10 @@
  * same recipes the capture used on the original (see each state's note in site.json):
  *
  *   default   opened from the trigger
- *   selected  Arrow Down ×3
+ *   selected  Arrow Down ×3 (the note's arrow), or the item the note names as chosen, clicked
  *   hover     pointer over the 4th row (a dialog: its first link or button)
  *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
- *   open      the first collapsed section's toggle (aria-expanded="false") clicked
+ *   open      the first collapsed section's toggle (aria-expanded="false") clicked, pointer away
  *   filled    the capture's query typed into the search field
  *
  * A standing part (a toolbar: on the page from load, no trigger) isn't opened; its states follow
@@ -56,6 +56,11 @@ export function arrowOf(note: string | undefined): { key: string; times: number 
   const dir = m[1].toLowerCase();
   const times = m[2]?.toLowerCase() === "twice" ? 2 : m[3] ? Number(m[3]) : 1;
   return { key: `Arrow${dir[0]?.toUpperCase()}${dir.slice(1)}`, times };
+}
+
+/** The item a selected state's note names as chosen: `Last 7 days chosen: its dot shows` → "Last 7 days". */
+export function chosenOf(note: string | undefined): string | null {
+  return /^(.+?) chosen\b/i.exec(note ?? "")?.[1]?.trim() ?? null;
 }
 
 const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
@@ -200,6 +205,14 @@ export async function driveState(
       break;
     case "selected": {
       // The note's arrow ("Arrow Right once", "Arrow Down ×2"), else Arrow Down ×3 (a list).
+      // A preset the note names as chosen ("Last 7 days chosen: …") is clicked, pointer away.
+      const chosen = chosenOf(state.note);
+      const pick = chosen ? await itemNamed(page, a, chosen) : null;
+      if (pick) {
+        await pick.click();
+        await page.mouse.move(2, 2);
+        break;
+      }
       const arrow = arrowOf(state.note);
       for (let i = 0; i < arrow.times; i++) await page.keyboard.press(arrow.key);
       break;
@@ -238,6 +251,8 @@ export async function driveState(
       const toggle = part.locator(a.expand).first();
       if (!(await toggle.count())) return "the part has no collapsible section (no expand toggle)";
       await toggle.click();
+      // As the captures do: the pointer leaves, so the toggle isn't caught mid-hover.
+      await page.mouse.move(2, 2);
       break;
     }
     case "filled": {

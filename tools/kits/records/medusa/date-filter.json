@@ -1,0 +1,62 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/date-filter.json",
+  "registryPath": "r/medusa/date-filter.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/date-filter.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-date-filter.tsx",
+    "tests/date-filter.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "selected-exposed",
+      "note": "Each preset carries aria-pressed (Custom, aria-expanded), so the chosen one is announced, not shown only by its dot."
+    },
+    {
+      "check": "custom-dates-labelled",
+      "note": "From and To label their date fields (a group named by aria-labelledby); in the admin they are plain text above unnamed fields."
+    },
+    {
+      "check": "focus-visible",
+      "note": "A focused preset shows Medusa's focus ring as well as the darker background, which alone is a one-step shade change."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <DateFilter label=\"Created\" value onChange> in your filter bar; value is a preset's label or a custom from/to (YYYY-MM-DD); filter your rows with it.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
+  "sourceFiles": [
+    "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+    "packages/admin/dashboard/src/components/table/data-table/data-table-filter/filter-chip.tsx",
+    "packages/design-system/ui/src/components/date-picker/date-picker.tsx",
+    "packages/design-system/ui/src/components/date-picker/date-picker-button.tsx",
+    "packages/design-system/ui/src/components/date-picker/date-picker-field.tsx",
+    "packages/design-system/ui/src/components/popover/popover.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "DatePicker's field, Popover, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:f529800d1a505df1f7082531d8a5c66a4fba916183ef92fa47860bb2be1292b0"
+}

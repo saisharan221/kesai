@@ -102,6 +102,12 @@ for (const part of process.argv.slice(2)) {
     // Medusa UI's Text sets `font-sans`; in the admin that is Inter, so it is here too (a host's
     // `@theme inline` bakes its own font into `.font-sans`, so the family is set, not the variable).
     ".medusa-ui, .medusa-ui .font-sans": { "font-family": INTER },
+    // The admin's root renders text with grayscale smoothing, which reads lighter (most in dark).
+    ".medusa-ui": {
+      "-webkit-font-smoothing": "antialiased",
+      "-moz-osx-font-smoothing": "grayscale",
+      "text-rendering": "optimizeLegibility",
+    },
   };
   for (const [name, props] of utilities) {
     if (mentions(src, name)) cssOut[`@utility ${name}`] = props;

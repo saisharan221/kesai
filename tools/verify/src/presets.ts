@@ -7,7 +7,7 @@
  *
  * Kit hooks: the suite's. `data-kesai-trigger` opens the filter, `data-kesai-part` on its
  * popover, `data-kesai-item` on every preset; the last preset is Custom, which shows the date
- * fields (each a `role="group"`, as Medusa's date picker is).
+ * fields (each a `role="group"` or a fieldset, as Medusa's date picker is).
  */
 import type { Page } from "playwright";
 import { type Adapter, CHECKS, type Check, openPart } from "./suite.ts";
@@ -28,7 +28,7 @@ const prePresets = (page: Page, a: Adapter) =>
   );
 
 /** Keyboard focus on preset `index`, by Tab from where opening put it; then Enter. */
-async function preChoose(page: Page, a: Adapter, index: number): Promise<boolean> {
+async function preChoose(page: Page, index: number): Promise<boolean> {
   for (let i = 0; i < 20; i++) {
     const on = await page.evaluate(
       (want) => (document.activeElement as HTMLElement | null)?.dataset.kesaiPresetId === want,
@@ -75,7 +75,7 @@ export const PRESETS_CHECKS: Record<string, Check> = {
     await openPart(page, a);
     const names = await prePresets(page, a);
     if (names.length < 2) return { pass: false, note: "The filter has fewer than two presets" };
-    if (!(await preChoose(page, a, 1)))
+    if (!(await preChoose(page, 1)))
       return { pass: false, note: `Tab never reached "${names[1]}"` };
     const o = await page.evaluate(
       ({ part, item }) => {
@@ -91,8 +91,7 @@ export const PRESETS_CHECKS: Record<string, Check> = {
       { part: a.part, item: a.item },
     );
     const chosen =
-      !!o &&
-      (o.pressed === "true" || o.checked === "true" || !!o.current || o.selected === "true");
+      !!o && (o.pressed === "true" || o.checked === "true" || !!o.current || o.selected === "true");
     return chosen
       ? { pass: true, observed: o }
       : {
@@ -108,11 +107,11 @@ export const PRESETS_CHECKS: Record<string, Check> = {
     await openPart(page, a);
     const names = await prePresets(page, a);
     if (!names.length) return { pass: false, note: "The filter has no presets" };
-    if (!(await preChoose(page, a, names.length - 1)))
+    if (!(await preChoose(page, names.length - 1)))
       return { pass: false, note: `Tab never reached "${names[names.length - 1]}"` };
     const groups = await page.evaluate((part) => {
       const root = document.querySelector(part);
-      return [...(root?.querySelectorAll('[role="group"]') ?? [])].map((el) => {
+      return [...(root?.querySelectorAll('[role="group"], fieldset') ?? [])].map((el) => {
         const by = el.getAttribute("aria-labelledby") ?? "";
         return (
           el.getAttribute("aria-label") ||

@@ -2,7 +2,7 @@
   "site": "medusa",
   "repo": "https://github.com/medusajs/medusa",
   "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0",
-  "generatedAt": "2026-12-07T04:32:37.524Z",
+  "generatedAt": "2026-12-07T05:07:13.454Z",
   "files": {
     "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx": {
       "licence": "MIT",
@@ -61,6 +61,10 @@
       "evidence": "package.json at packages/admin/dashboard"
     },
     "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/table/data-table/data-table-filter/filter-chip.tsx": {
       "licence": "MIT",
       "evidence": "package.json at packages/admin/dashboard"
     },
@@ -136,6 +140,18 @@
       "licence": "MIT",
       "evidence": "LICENSE at packages/design-system/ui"
     },
+    "packages/design-system/ui/src/components/date-picker/date-picker-button.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/date-picker/date-picker-field.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/date-picker/date-picker.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
     "packages/design-system/ui/src/components/divider/divider.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at packages/design-system/ui"
@@ -169,6 +185,10 @@
       "evidence": "LICENSE at packages/design-system/ui"
     },
     "packages/design-system/ui/src/components/label/label.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/popover/popover.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at packages/design-system/ui"
     },
