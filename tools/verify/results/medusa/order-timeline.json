@@ -195,8 +195,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:00:05.916Z",
-  "kitHash": "kh1:sha256:b0bba284ff351b2a24f13846d7933e83b000a0fb0f9031015f916e964619f3ba",
+  "checkedAt": "2026-12-07T09:56:47.013Z",
+  "kitHash": "kh1:sha256:53da6d79e9696fe9664234b20e012be7090cb53f42050893ac3e287d88144335",
   "renders": [
     {
       "state": "default",
@@ -281,15 +281,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T09:00:10.051Z"
+    "checkedAt": "2026-12-07T09:56:51.222Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4060/demo/?part=medusa/order-timeline",
-      "checkedAt": "2026-12-07T09:00:05.916Z",
-      "kitHash": "kh1:sha256:b0bba284ff351b2a24f13846d7933e83b000a0fb0f9031015f916e964619f3ba",
+      "url": "http://localhost:3431/demo/?part=medusa/order-timeline",
+      "checkedAt": "2026-12-07T09:56:47.013Z",
+      "kitHash": "kh1:sha256:53da6d79e9696fe9664234b20e012be7090cb53f42050893ac3e287d88144335",
       "behaviour": {
         "passed": 5,
         "total": 5,
@@ -308,7 +308,7 @@
             "id": "expand-keeps-focus",
             "pass": true,
             "observed": {
-              "focused": "li \"Items fulfilledabout 1 hour agoDec 7, 2026 8:55 AM4 items\""
+              "focused": "li \"Items fulfilledabout 1 hour agoDec 7, 2026 9:52 AM4 items\""
             },
             "kind": "keyboard"
           },
@@ -551,14 +551,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T09:00:10.035Z"
+        "checkedAt": "2026-12-07T09:56:51.202Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T09:00:10.051Z",
+      "checkedAt": "2026-12-07T09:56:51.222Z",
       "behaviour": {
         "passed": 2,
         "total": 5,
