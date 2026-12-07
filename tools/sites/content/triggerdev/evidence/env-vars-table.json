@@ -1,0 +1,214 @@
+{
+  "capturedAt": "2026-12-07T17:28:50.041Z",
+  "instance": {
+    "tag": "v4.9.3",
+    "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx",
+      "line": 687,
+      "component": "Page",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx#L687",
+      "text": "export default function Page() {"
+    },
+    "tagged": {
+      "path": "apps/webapp/app/components/primitives/Table.tsx",
+      "line": 118,
+      "component": "Table",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/primitives/Table.tsx#L118",
+      "element": "table",
+      "text": "<table ref={ref} className={cn(\"w-full\", className)}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "environment-variables.env-vars-table.default.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.8424,
+        "h": 0.3678
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 1213,
+        "height": 331
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.917,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "environment-variables.env-vars-table.default.phone.webp",
+      "box": {
+        "x": 0.5103,
+        "y": 0.1303,
+        "w": 0.4897,
+        "h": 0.3922
+      },
+      "rect": {
+        "x": 199,
+        "y": 110,
+        "width": 797,
+        "height": 331
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.895,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "environment-variables.env-vars-table.hover.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.8424,
+        "h": 0.3678
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 1213,
+        "height": 331
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#16181b",
+        "share": 0.915,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 19,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T17:28:36.694Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#878c99"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #272a2e"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "331px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1213px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T17:28:36.794Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9997,
+          "h": 0.999
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/environment-variables.env-vars-table.keys.light.webm",
+      "frames": [
+        "recordings/environment-variables.env-vars-table.keys.01.light.webp",
+        "recordings/environment-variables.env-vars-table.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6427
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "radio, Prod, checked, position 5, set size 5"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "switch, Reveal values, on, not checked"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T17:28:50.040Z"
+  },
+  "refusedHosts": []
+}

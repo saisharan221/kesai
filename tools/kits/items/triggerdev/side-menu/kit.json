@@ -1,0 +1,60 @@
+{
+  "site": "triggerdev",
+  "screen": "navigation",
+  "part": "side-menu",
+  "title": "Trigger.dev side menu",
+  "description": "Switchers above grouped, collapsible navigation links.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Icon buttons are named."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Headings and links read at 4.5:1."
+    }
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/geist@^5.2.8"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "triggerdev-side-menu-icons.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-side-menu.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-side-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/triggerdev-side-menu.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your names and sections; route in onNavigate or give links an href.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/navigation/SideMenu.tsx",
+    "apps/webapp/app/components/navigation/SideMenuSection.tsx",
+    "apps/webapp/app/components/navigation/SideMenuItem.tsx",
+    "apps/webapp/app/tailwind.css"
+  ]
+}

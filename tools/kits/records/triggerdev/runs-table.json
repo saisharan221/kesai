@@ -1,0 +1,50 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/triggerdev/runs-table.json",
+  "registryPath": "r/triggerdev/runs-table.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/runs-table.json",
+  "files": [
+    "components/triggerdev-runs-table-icons.tsx",
+    "components/triggerdev-runs-table.tsx",
+    "tests/triggerdev-runs-table.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Row controls are named."
+    },
+    {
+      "check": "label",
+      "note": "Every checkbox is labelled."
+    },
+    {
+      "check": "empty-table-header",
+      "note": "The actions column has a header name."
+    }
+  ],
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your runs; open one in onOpen.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/runs/v3/TaskRunsTable.tsx",
+    "apps/webapp/app/components/runs/v3/TaskRunStatus.tsx",
+    "apps/webapp/app/components/primitives/Table.tsx",
+    "apps/webapp/app/tailwind.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "hash": "kh1:sha256:00f2fda75f7c6e94020ee7edf99862a682a77ef812af3cb8236bde907d343c6b"
+}

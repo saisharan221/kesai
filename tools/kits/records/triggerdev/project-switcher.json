@@ -1,0 +1,48 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/triggerdev/project-switcher.json",
+  "registryPath": "r/triggerdev/project-switcher.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/project-switcher.json",
+  "files": [
+    "components/triggerdev-project-switcher-icons.tsx",
+    "components/triggerdev-project-switcher.tsx",
+    "tests/triggerdev-project-switcher.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Projects."
+    },
+    {
+      "check": "escape-closes",
+      "note": "Escape closes the popover."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Focus returns to the trigger."
+    }
+  ],
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your projects, the current id, onChange and onAction.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/navigation/SideMenu.tsx",
+    "apps/webapp/app/tailwind.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "hash": "kh1:sha256:464c0ae025505c0f09c67c18083fda0d07134429fbd086f5fbe0ee918072bc75"
+}

@@ -1,0 +1,239 @@
+{
+  "capturedAt": "2026-12-07T17:30:42.573Z",
+  "instance": {
+    "tag": "v4.9.3",
+    "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx",
+      "line": 243,
+      "component": "Page",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx#L243",
+      "text": "export default function Page() {"
+    },
+    "tagged": {
+      "path": "apps/webapp/app/components/primitives/Table.tsx",
+      "line": 118,
+      "component": "Table",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/primitives/Table.tsx#L118",
+      "element": "table",
+      "text": "<table ref={ref} className={cn(\"w-full\", className)}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "deployments.deployments-table.default.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.8444,
+        "h": 0.8967
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 1216,
+        "height": 807
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.986,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "deployments.deployments-table.default.phone.webp",
+      "box": {
+        "x": 0.5744,
+        "y": 0.0948,
+        "w": 0.4256,
+        "h": 0.9052
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 800,
+        "height": 2123
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.975,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "deployments.deployments-table.hover.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.8444,
+        "h": 0.8967
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 1216,
+        "height": 807
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.986,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 4,
+        "targets": [
+          ".h-fit",
+          "button[aria-controls=\"radix-:R1reipj5:\"]",
+          "button[aria-controls=\"radix-:R1riipj5:\"]",
+          "button[aria-controls=\"radix-:R1rqipj5:\"]"
+        ]
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "help": "Links must have discernible text",
+        "nodes": 3,
+        "targets": [
+          "tr:nth-child(1) > td:nth-child(10) > .focus\\:outline-hidden.justify-start.py-3",
+          "tr:nth-child(2) > td:nth-child(10) > .focus\\:outline-hidden.justify-start.py-3",
+          "tr:nth-child(5) > td:nth-child(10) > .focus\\:outline-hidden.justify-start.py-3"
+        ]
+      }
+    ],
+    "passes": 14,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T17:30:29.693Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#878c99"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #272a2e"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "807px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1216px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T17:30:29.724Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9996
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/deployments.deployments-table.keys.light.webm",
+      "frames": [
+        "recordings/deployments.deployments-table.keys.01.light.webp",
+        "recordings/deployments.deployments-table.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7678
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Ti Tidepool Labs, not expanded, has popup dialog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T17:30:42.573Z"
+  },
+  "refusedHosts": []
+}

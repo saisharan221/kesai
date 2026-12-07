@@ -67,6 +67,13 @@ const openField = (label: string) => () =>
 const firstCard = () => document.querySelector(`${BOARD} [data-kesai-item]`);
 
 export const STATES: Record<string, Record<string, Step[]>> = {
+  "triggerdev/more-filters": { hover: [{ hover: TARGET("hover") }] },
+  "triggerdev/environment-switcher": { hover: [{ hover: TARGET("hover") }] },
+  "triggerdev/project-switcher": { hover: [{ hover: TARGET("hover") }] },
+  "triggerdev/side-menu": { hover: [{ hover: TARGET("hover") }] },
+  "triggerdev/env-vars-table": { hover: [{ hover: TARGET("hover") }] },
+  "triggerdev/runs-table": { hover: [{ hover: TARGET("hover") }] },
+  "triggerdev/trace-view": { hover: [{ hover: TARGET("hover") }] },
   "twenty/command-menu": {
     selected: [
       {
