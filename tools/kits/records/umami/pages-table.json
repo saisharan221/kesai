@@ -4,7 +4,10 @@
   "registryUrl": "http://localhost:3421/r/umami/pages-table.json",
   "registryPath": "r/umami/pages-table.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/pages-table.json",
-  "files": ["components/umami-pages-table.tsx", "tests/pages-table.kesai.spec.ts"],
+  "files": [
+    "components/umami-pages-table.tsx",
+    "tests/pages-table.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "rows-are-a-table",

@@ -4,7 +4,10 @@
   "registryUrl": "http://localhost:3421/r/umami/website-switcher.json",
   "registryPath": "r/umami/website-switcher.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/website-switcher.json",
-  "files": ["components/umami-website-switcher.tsx", "tests/website-switcher.kesai.spec.ts"],
+  "files": [
+    "components/umami-website-switcher.tsx",
+    "tests/website-switcher.kesai.spec.ts"
+  ],
   "fixes": [
     {
       "check": "empty-announced",
