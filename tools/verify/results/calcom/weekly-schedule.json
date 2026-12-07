@@ -1,0 +1,1047 @@
+{
+  "behaviour": {
+    "passed": 10,
+    "total": 10,
+    "checks": [
+      {
+        "id": "switches-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "switch-toggles",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "time-fields-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "time-select-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "add-range",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "buttons-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "copy-opens",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "label",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.96,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.96
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "selected",
+        "variant": "phone",
+        "score": 0.96
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.94
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 374,
+            "h": 626
+          },
+          "original": {
+            "w": 374,
+            "h": 626
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "phone",
+          "kit": {
+            "w": 374,
+            "h": 678
+          },
+          "original": {
+            "w": 374,
+            "h": 678
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 712,
+            "h": 382
+          },
+          "original": {
+            "w": 712,
+            "h": 382
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 712,
+            "h": 426
+          },
+          "original": {
+            "w": 712,
+            "h": 426
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 712,
+            "h": 426
+          },
+          "original": {
+            "w": 712,
+            "h": 426
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T02:31:35.890Z",
+  "kitHash": "kh1:sha256:f53aa2544e6cc4c7f6c021343a4426f97e9e9de33fbebee4698f2b4903271e5f",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-focus-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-selected-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "phone",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-selected-phone.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-open-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/weekly-schedule/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 6,
+      "total": 10,
+      "checks": [
+        {
+          "id": "switches-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "switch-toggles",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "time-fields-named",
+          "pass": false,
+          "note": "Monday's start field is named \"\" and its end field \"\": a screen reader hears \"combobox\" with no day and no start or end",
+          "kind": "keyboard"
+        },
+        {
+          "id": "time-select-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "add-range",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "buttons-named",
+          "pass": false,
+          "note": "add \"\", copy \"\": icon-only buttons whose tooltip is not their name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "copy-opens",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "label",
+          "pass": false,
+          "note": "axe label (critical): Form elements must have labels",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T02:31:35.905Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3441/demo/?part=calcom/weekly-schedule",
+      "checkedAt": "2026-12-07T02:31:35.890Z",
+      "kitHash": "kh1:sha256:f53aa2544e6cc4c7f6c021343a4426f97e9e9de33fbebee4698f2b4903271e5f",
+      "behaviour": {
+        "passed": 10,
+        "total": 10,
+        "checks": [
+          {
+            "id": "switches-named",
+            "pass": true,
+            "observed": {
+              "monday": "Monday",
+              "saturday": "Saturday"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "switch-toggles",
+            "pass": true,
+            "observed": {
+              "before": 0,
+              "after": 2,
+              "was": "false",
+              "now": "true"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "time-fields-named",
+            "pass": true,
+            "observed": {
+              "start": "Monday start time",
+              "end": "Monday end time"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "time-select-keyboard",
+            "pass": true,
+            "observed": {
+              "open": true,
+              "before": "09:00",
+              "after": "09:15"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "add-range",
+            "pass": true,
+            "observed": {
+              "before": 2,
+              "after": 4
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": true,
+            "observed": {
+              "add": "Add time range for Monday",
+              "copy": "Copy Monday's times"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "copy-opens",
+            "pass": true,
+            "observed": {
+              "boxes": 8,
+              "focus": {
+                "tag": "input",
+                "name": "",
+                "inPart": true,
+                "isTrigger": false
+              }
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Monday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Monday start time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Monday end time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add time range for Monday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy Monday's times\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Tuesday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Tuesday start time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Tuesday end time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add time range for Tuesday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy Tuesday's times\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Wednesday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Wednesday start time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Wednesday end time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add time range for Wednesday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy Wednesday's times\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Thursday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Thursday start time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Thursday end time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add time range for Thursday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy Thursday's times\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Friday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Friday start time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Friday end time\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add time range for Friday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy Friday's times\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Saturday\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Sunday\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "selected.light",
+                "selected.dark",
+                "selected.phone",
+                "open.light",
+                "open.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "label",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "selected.light",
+                "selected.dark",
+                "selected.phone",
+                "open.light",
+                "open.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 96,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.967,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 96,
+            "structure": 0.975,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 374,
+                "h": 626
+              },
+              "original": {
+                "w": 374,
+                "h": 626
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.993,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.966,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.961,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.966,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "phone",
+            "score": 96,
+            "structure": 0.975,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 374,
+                "h": 678
+              },
+              "original": {
+                "w": 374,
+                "h": 678
+              }
+            },
+            "render": "kit-selected-phone.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.983,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.961,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 382
+              },
+              "original": {
+                "w": 712,
+                "h": 382
+              }
+            },
+            "render": "kit-open-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 426
+              },
+              "original": {
+                "w": 712,
+                "h": 426
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 712,
+                "h": 426
+              },
+              "original": {
+                "w": 712,
+                "h": 426
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/calcom/site.json",
+      "checkedAt": "2026-12-07T02:31:35.905Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 10,
+        "checks": [
+          {
+            "id": "switches-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "switch-toggles",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "time-fields-named",
+            "pass": false,
+            "note": "Monday's start field is named \"\" and its end field \"\": a screen reader hears \"combobox\" with no day and no start or end",
+            "kind": "keyboard"
+          },
+          {
+            "id": "time-select-keyboard",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "add-range",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": false,
+            "note": "add \"\", copy \"\": icon-only buttons whose tooltip is not their name",
+            "kind": "keyboard"
+          },
+          {
+            "id": "copy-opens",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "label",
+            "pass": false,
+            "note": "axe label (critical): Form elements must have labels",
+            "kind": "axe"
+          }
+        ]
+      }
+    }
+  ]
+}
