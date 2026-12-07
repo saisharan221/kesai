@@ -1,0 +1,1159 @@
+{
+  "capturedAt": "2026-12-07T03:07:42.266Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/ui/components/navigation/tabs/VerticalTabs.tsx",
+      "line": 20,
+      "component": "NavTabs",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/navigation/tabs/VerticalTabs.tsx#L20",
+      "text": "const NavTabs = function ({"
+    },
+    "tagged": {
+      "path": "packages/ui/components/navigation/tabs/VerticalTabs.tsx",
+      "line": 32,
+      "component": "NavTabs",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/navigation/tabs/VerticalTabs.tsx#L32",
+      "element": "nav",
+      "text": "<nav",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "event-setup.event-setup-nav.default.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.831,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "event-setup.event-setup-nav.default.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.827,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "event-setup.event-setup-nav.hover.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.723,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "event-setup.event-setup-nav.hover.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.719,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "event-setup.event-setup-nav.focus.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.831,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "event-setup.event-setup-nav.focus.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.82,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "event-setup.event-setup-nav.selected.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.834,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "event-setup.event-setup-nav.selected.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0844,
+        "w": 0.1889,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 248,
+        "y": 84,
+        "width": 256,
+        "height": 428
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.829,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the nav is always on the page",
+    "loading": "not captured: the summaries arrive with the page",
+    "empty": "not applicable: the sections are fixed",
+    "error": "not applicable: nothing is entered here",
+    "filled": "not applicable: no text field",
+    "disabled": "not applicable: no section is disabled for the host's own event type"
+  },
+  "keyboard": [
+    {
+      "id": "nav-named",
+      "check": "The links sit in a navigation landmark with a name that says what it navigates",
+      "pass": false,
+      "note": "the <nav> is named \"Tabs\", which says nothing about what it navigates (the page has a second nav also named \"Tabs\")",
+      "observed": {
+        "name": "Tabs"
+      }
+    },
+    {
+      "id": "current-page-exposed",
+      "check": "The current section's link carries aria-current",
+      "pass": true,
+      "observed": {
+        "current": [
+          "Basics15 mins"
+        ]
+      }
+    },
+    {
+      "id": "links-named",
+      "check": "Every link has an accessible name",
+      "pass": true,
+      "observed": {
+        "names": [
+          "Basics15 mins",
+          "AvailabilityWorking hours",
+          "LimitsHow often you can be booked",
+          "AdvancedCalendar settings & more...",
+          "RecurringSet up a repeating schedule",
+          "Apps0 apps, 0 active",
+          "Workflows0 active",
+          "Webhooks0 active"
+        ]
+      }
+    },
+    {
+      "id": "links-tab-order",
+      "check": "Tab visits every link once, top to bottom",
+      "pass": true,
+      "observed": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "link-focus-visible",
+      "check": "The focused link shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "ring": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 10,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T03:07:30.774Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "nav",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "nav",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "nav",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "nav",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "nav",
+        "property": "height",
+        "value": "428px"
+      },
+      {
+        "element": "nav",
+        "property": "width",
+        "value": "256px"
+      },
+      {
+        "element": "link-current",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "link-current",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "link-current",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "link-current",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "link-current",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "link-current",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "link-current",
+        "property": "background",
+        "value": "#eeeff2"
+      },
+      {
+        "element": "link-current",
+        "property": "height",
+        "value": "50px"
+      },
+      {
+        "element": "link-current",
+        "property": "width",
+        "value": "256px"
+      },
+      {
+        "element": "link",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "link",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "link",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "link",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "link",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "link",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "link",
+        "property": "height",
+        "value": "50px"
+      },
+      {
+        "element": "link",
+        "property": "width",
+        "value": "256px"
+      },
+      {
+        "element": "icon",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "icon",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "icon",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "icon",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "icon",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "icon",
+        "property": "width",
+        "value": "16px"
+      },
+      {
+        "element": "title",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "packages/ui/components/navigation/tabs/VerticalTabItem.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "14px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "196px"
+      },
+      {
+        "element": "summary",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "packages/ui/components/navigation/tabs/VerticalTabItem.tsx",
+          "line": 93
+        }
+      },
+      {
+        "element": "summary",
+        "property": "fontWeight",
+        "value": "400",
+        "source": {
+          "path": "packages/ui/components/navigation/tabs/VerticalTabItem.tsx",
+          "line": 93
+        }
+      },
+      {
+        "element": "summary",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "summary",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "summary",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "summary",
+        "property": "width",
+        "value": "196px"
+      },
+      {
+        "element": "chevron",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "chevron",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "chevron",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "chevron",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "chevron",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "chevron",
+        "property": "width",
+        "value": "20px"
+      },
+      {
+        "element": "nav",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "link-current",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "link-current",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "icon",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "summary",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "chevron",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "link-current",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "transform",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "translate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "scale",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "rotate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "-webkit-backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "display",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "content-visibility",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "overlay",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link-current",
+        "property": "pointer-events",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "link",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "transform",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "translate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "scale",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "rotate",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "-webkit-backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "backdrop-filter",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "display",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "content-visibility",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "overlay",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "link",
+        "property": "pointer-events",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T03:07:30.812Z",
+    "elements": [
+      {
+        "element": "nav",
+        "rect": {
+          "x": 0.0514,
+          "y": 0.0321,
+          "w": 0.8972,
+          "h": 0.9359
+        },
+        "variant": "light"
+      },
+      {
+        "element": "link-current",
+        "rect": {
+          "x": 0.0514,
+          "y": 0.0321,
+          "w": 0.8972,
+          "h": 0.1093
+        },
+        "variant": "light"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0514,
+          "y": 0.1501,
+          "w": 0.8972,
+          "h": 0.1093
+        },
+        "variant": "light"
+      },
+      {
+        "element": "icon",
+        "rect": {
+          "x": 0.0794,
+          "y": 0.0496,
+          "w": 0.0561,
+          "h": 0.035
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.1636,
+          "y": 0.0496,
+          "w": 0.6869,
+          "h": 0.0306
+        },
+        "variant": "light"
+      },
+      {
+        "element": "summary",
+        "rect": {
+          "x": 0.1636,
+          "y": 0.0889,
+          "w": 0.6869,
+          "h": 0.035
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chevron",
+        "rect": {
+          "x": 0.8505,
+          "y": 0.0649,
+          "w": 0.0701,
+          "h": 0.0437
+        },
+        "variant": "light"
+      },
+      {
+        "element": "nav",
+        "rect": {
+          "x": 0.0514,
+          "y": 0.0321,
+          "w": 0.8972,
+          "h": 0.9359
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "link-current",
+        "rect": {
+          "x": 0.0514,
+          "y": 0.0321,
+          "w": 0.8972,
+          "h": 0.1093
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0514,
+          "y": 0.1501,
+          "w": 0.8972,
+          "h": 0.1093
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "icon",
+        "rect": {
+          "x": 0.0794,
+          "y": 0.0496,
+          "w": 0.0561,
+          "h": 0.035
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.1636,
+          "y": 0.0496,
+          "w": 0.6869,
+          "h": 0.0306
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "summary",
+        "rect": {
+          "x": 0.1636,
+          "y": 0.0889,
+          "w": 0.6869,
+          "h": 0.035
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chevron",
+        "rect": {
+          "x": 0.8505,
+          "y": 0.0649,
+          "w": 0.0701,
+          "h": 0.0437
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/event-setup.event-setup-nav.tab-through.light.webm",
+      "frames": [
+        "recordings/event-setup.event-setup-nav.tab-through.01.light.webp",
+        "recordings/event-setup.event-setup-nav.tab-through.02.light.webp",
+        "recordings/event-setup.event-setup-nav.tab-through.03.light.webp",
+        "recordings/event-setup.event-setup-nav.tab-through.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Tab to Basics"
+        },
+        {
+          "key": "Tab",
+          "note": "Availability"
+        },
+        {
+          "key": "Tab",
+          "note": "Limits"
+        },
+        {
+          "key": "Enter",
+          "note": "Open Limits"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8935
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, URL, intro-call, required",
+          "spinbutton, Duration, 15, required, max value 1440, min value 1",
+          "switch, on, not checked",
+          "combobox, has popup menu, not expanded, autocomplete in list, read only",
+          "button, Remove",
+          "textbox, Quillon Studio, 4 Harbour Row, required",
+          "checkbox, Display on booking page, not checked",
+          "button, Add a location",
+          "link, App Store",
+          "button, mara Avatar Mara Quillon, not expanded, has popup menu",
+          "button",
+          "link, Event types, current page",
+          "link, Bookings",
+          "link, 2",
+          "link, Availability",
+          "link, Teams",
+          "button, Apps, not expanded",
+          "link, Routing",
+          "link, Workflows",
+          "button, Insights, not expanded",
+          "link, View public page",
+          "button, Copy public page link",
+          "link, Settings",
+          "link, Cal.com, Inc.",
+          "link, v.6.2.0-sh",
+          "button, Go Back",
+          "switch, on, checked",
+          "link",
+          "button",
+          "link, Basics 15 mins, current page"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Availability Working hours"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Limits How often you can be booked"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T03:07:42.266Z"
+  },
+  "refusedHosts": []
+}

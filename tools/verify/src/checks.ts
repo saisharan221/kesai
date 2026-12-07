@@ -11,6 +11,7 @@ import { CHECKS } from "./suite.ts";
 import "./booker.ts";
 import "./colourpicker.ts";
 import "./datepicker.ts";
+import "./nav.ts";
 import "./schedule.ts";
 import "./toolbar.ts";
 

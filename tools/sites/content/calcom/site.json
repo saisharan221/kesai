@@ -647,6 +647,73 @@
               "checkedAt": "2026-12-07T02:39:10.842Z"
             }
           }
+        },
+        {
+          "slug": "event-setup-nav",
+          "label": "Event type sections",
+          "summary": "A column of section links for one event type, each with a one-line summary.",
+          "type": "tabs",
+          "selector": "nav[data-kesai-src=\"packages/ui/components/navigation/tabs/VerticalTabs.tsx:32\"]",
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.0844, "w": 0.1889, "h": 0.4933 },
+          "builtWith": null,
+          "notes": "256px column of 50px links, 4px apart: a 16px icon, a 14px title with a 12px grey summary under it; the current one on a grey fill (radius 8) with a chevron at the right.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/ui/components/navigation/tabs/VerticalTabs.tsx",
+            "line": 20,
+            "component": "NavTabs",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/navigation/tabs/VerticalTabs.tsx#L20"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Intro call on Basics: Basics on a grey fill with a chevron; seven more sections below"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Limits: a lighter grey fill"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start onto Basics: a ring around the link"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Availability clicked: the grey fill and chevron move to it"
+            }
+          ],
+          "a11y": {
+            "role": "navigation",
+            "keyboard": [
+              { "id": "nav-named", "check": "The links sit in a navigation landmark with a name that says what it navigates", "pass": false, "note": "the <nav> is named \"Tabs\", which says nothing about what it navigates (the page has a second nav also named \"Tabs\")" },
+              { "id": "current-page-exposed", "check": "The current section's link carries aria-current", "pass": true },
+              { "id": "links-named", "check": "Every link has an accessible name", "pass": true },
+              { "id": "links-tab-order", "check": "Tab visits every link once, top to bottom", "pass": true },
+              { "id": "link-focus-visible", "check": "The focused link shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T03:07:30.774Z"
+            }
+          }
         }
       ]
     },

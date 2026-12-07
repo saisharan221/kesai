@@ -18,6 +18,7 @@ import { BOOKER_CHECKS } from "./booker.ts";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { NAV_CHECKS } from "./nav.ts";
 import { SCHEDULE_CHECKS } from "./schedule.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
 
@@ -29,6 +30,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "booker.ts"), checks: BOOKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "schedule.ts"), checks: SCHEDULE_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 
