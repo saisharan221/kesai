@@ -1,0 +1,33 @@
+{
+  "site": "documenso",
+  "screen": "documents",
+  "part": "command-menu",
+  "title": "Documenso-style command menu",
+  "description": "A ⌘K search-and-jump dialog: a search field, scope chips with counts, grouped rows (pages, then matching documents and templates as you type) with icon tiles and shortcut hints, and a key-hint footer.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/command-menu.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-dialog@^1.1.6", "lucide-react"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "documenso-command-menu.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "documenso-command-menu-data.ts",
+      "type": "registry:component"
+    }
+  ],
+  "wiring": "Works unwired: <DocumensoCommandMenu onRun /> renders the Search button and dialog (⌘K opens it), or render <CommandMenu open onOpenChange groups onRun /> yourself.",
+  "theme": "Documenso's look as scoped --kdk-* variables (light; dark via .dark or the system). Deviation for 4.5:1: light muted text is #5e6c80, not #64748b."
+}
