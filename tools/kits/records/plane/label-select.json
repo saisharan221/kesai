@@ -1,0 +1,30 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "registryUrl": "http://localhost:3421/r/plane/label-select.json",
+  "registryPath": "r/plane/label-select.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/plane/label-select.json",
+  "files": [
+    "components/plane-label-select.tsx",
+    "components/plane-label-select-data.ts",
+    "tests/label-select.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "focus-visible",
+      "note": "The search row shows a 2px underline while the field has focus, Tab steps onto a row that shows a 2px ring, and the pills show an outline ring when focused by keyboard."
+    }
+  ],
+  "credit": "Behaviour modelled on Plane (AGPL-3.0); no Plane code",
+  "wiring": "Works unwired: <LabelSelect /> keeps its own checked labels; toggling dispatches kesai:run { value, checked } and calls onChange(ids); the create row calls onCreate(name).",
+  "theme": "Plane's measured look as scoped --kls-* variables (light, dark; \"auto\" follows .dark); theme=\"host\" uses your shadcn tokens. Adds a focus colour the original lacks.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/plane/label-select.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:ebfd1e754d67f989032288582801189b232c1a7ac834ca0c884cc21826fe6db9"
+}
