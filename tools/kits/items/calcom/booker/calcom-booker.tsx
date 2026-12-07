@@ -706,11 +706,7 @@ export function Booker({
             {weeks.map((week) => (
               // biome-ignore lint/a11y/useFocusableInteractive: a grid row isn't a control
               // biome-ignore lint/a11y/useSemanticElements: rows of an ARIA grid
-              <div
-                role="row"
-                className="kbk-week"
-                key={dateKey(week.find(Boolean) ?? shown) + week.indexOf(null)}
-              >
+              <div role="row" className="kbk-week" key={`week-${weeks.indexOf(week)}`}>
                 {week.map((d, c) => {
                   const cellKey = d ? dateKey(d) : `blank-${c}`;
                   if (!d) {

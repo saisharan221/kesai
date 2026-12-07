@@ -3,7 +3,7 @@
   "name": "Cal.com",
   "url": "https://cal.com",
   "category": "scheduling",
-  "summary": "Open-source scheduling: a public booker with a month calendar and time slots, event types, weekly availability and a bookings list.",
+  "summary": "Open-source scheduling: a public booker, event types, weekly availability and a bookings list.",
   "ossAlternativeTo": "Calendly",
   "captureMethod": "self-hosted",
   "licence": "AGPL-3.0",
