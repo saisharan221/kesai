@@ -120,6 +120,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     filled: [{ type: TARGET("filled"), text: "That week is booked for the print run." }],
     hover: [{ hover: TARGET("hover") }],
   },
+  "calcom/location-select": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
 };
 
 let hoverRulesAdded = false;

@@ -1,0 +1,29 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "select"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/location-select.json",
+  "registryPath": "r/calcom/location-select.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/location-select.json",
+  "files": [
+    "components/calcom-location-select.tsx",
+    "tests/calcom-location-select.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "highlight-announced",
+      "note": "The field is a select-only combobox whose aria-activedescendant follows the highlighted option, so a screen reader hears each move."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <LocationSelect /> shows the example places with In Person (Organizer Address) current. Pass groups, value/onValueChange and label; each pick dispatches kesai:run.",
+  "theme": "Cal.com's measured look as scoped --kcls-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Adds a focus ring on the field and the list.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/location-select.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:37a2c79e8b35e4d366e35d9477f0e23e79f3901bbc54eb7d0e59d5f901a5024c"
+}
