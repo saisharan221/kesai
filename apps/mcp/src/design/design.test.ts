@@ -1646,4 +1646,29 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
     });
     expect(r.missing.join(" ")).not.toContain("Changed screens without an audit");
   });
+
+  test("text-economy surfaces long-line CSS selectors and section:checks states spacing/target thresholds", () => {
+    expect(AUDIT_SCRIPT).toContain("longLineExamples");
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.text = {
+      ...a.text,
+      paragraphs: 2,
+      longLines: 1,
+      longLineExamples: ["main > section.intro > p [40,320 980×64] ~118ch"],
+    };
+    const r = checkDesign({ audits: [JSON.stringify(a)], mode: "website", verbose: true });
+    const te = r.findings.find((f) => f.id === "text-economy");
+    expect(te?.status).toBe("warn");
+    expect(te?.evidence?.[0]).toContain("main > section.intro > p");
+
+    const checksDoc = renderPlaybook({
+      section: "checks",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    expect(checksDoc).toContain(">16 warns");
+    expect(checksDoc).toContain(">60% warns");
+    expect(checksDoc).toContain("≤480px");
+  });
 });

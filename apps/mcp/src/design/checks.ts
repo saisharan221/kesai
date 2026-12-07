@@ -67,6 +67,7 @@ export interface AuditReport {
     echoes: number;
     paragraphs: number;
     longLines: number;
+    longLineExamples?: string[];
     hype: string[];
     fake: string[];
     emDash: number;
@@ -788,11 +789,13 @@ export const CHECKS: CheckDef[] = [
         return {
           status: "warn",
           measured: `${p} explanatory paragraphs${long ? `, ${long} over-long lines` : ""}`,
+          evidence: strs(a.text?.longLineExamples),
         };
       if (long >= 1)
         return {
           status: "warn",
           measured: `${long} paragraphs wider than ~90 characters per line`,
+          evidence: strs(a.text?.longLineExamples),
         };
       return pass(`${p} paragraphs, measure ok`);
     },
@@ -1407,7 +1410,8 @@ export const CHECKS: CheckDef[] = [
   {
     id: "spacing-scale",
     title: "Spacing has a scale and a rhythm",
-    measures: "Distinct padding/margin/gap values; share not on a 4px grid.",
+    measures:
+      "Distinct padding/margin/gap values (>16 warns; ≤3 on long pages warns); share not on a 4px grid (>60% warns).",
     fix: "Use a 4px-based scale with 5–8 steps: tight inside groups, looser between groups, headings closer to their section.",
     run(a) {
       const d = a.spacing?.distinct;
@@ -1730,7 +1734,7 @@ export const CHECKS: CheckDef[] = [
     id: "targets",
     title: "Tap targets",
     measures:
-      "Interactive elements under 24×24px (fail) and under 44×44px on phone widths (warn); inline text links excluded.",
+      "Interactive elements under 24×24px (fail) and under 44×44px on phone widths ≤480px (warn; tablet 820px reports count only); inline text links excluded.",
     fix: "Min 24×24px everywhere (WCAG 2.2), 44×44px on touch; grow the hit area with padding, not the icon.",
     run(a, c) {
       const u = a.targets?.under24;

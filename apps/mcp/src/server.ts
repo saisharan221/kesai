@@ -618,6 +618,53 @@ function ok(markdown: string, data: Json, catalog: CatalogProvider): CallToolRes
   };
 }
 
+const MAX_LIBRARY_HINT_SLUGS = 30;
+
+async function unknownLibraryMessage(catalog: CatalogProvider, slug: string): Promise<string> {
+  try {
+    const libs = await catalog.listLibraries({ limit: MAX_LIBRARY_HINT_SLUGS + 1 });
+    if (libs.length === 0) {
+      return `Library \`${slug}\` not found on Kesai. Use list_libraries to find slugs.`;
+    }
+    const shown = libs
+      .slice(0, MAX_LIBRARY_HINT_SLUGS)
+      .map((l) => `\`${l.slug}\``)
+      .join(", ");
+    const overflow =
+      libs.length > MAX_LIBRARY_HINT_SLUGS ? " (call list_libraries for the full list)" : "";
+    return `Library \`${slug}\` not found on Kesai. Available libraries: ${shown}${overflow}.`;
+  } catch {
+    return `Library \`${slug}\` not found on Kesai. Use list_libraries to find slugs.`;
+  }
+}
+
+async function unknownComponentMessage(catalog: CatalogProvider, id: string): Promise<string> {
+  const parsed = parseComponentId(id);
+  const parts = [`Component \`${id}\` not found on Kesai.`];
+  if (parsed) {
+    try {
+      const libs = await catalog.listLibraries({ limit: MAX_LIBRARY_HINT_SLUGS + 1 });
+      const hasLib = libs.some((l) => l.slug.toLowerCase() === parsed.lib.toLowerCase());
+      if (libs.length > 0 && !hasLib) {
+        parts.push(`Library \`${parsed.lib}\` is not on Kesai.`);
+      }
+      const query = parsed.item.replace(/[-_]+/g, " ").trim();
+      let hits = query ? await catalog.searchComponents({ query, limit: 4 }) : [];
+      if (!hits.length && query.includes(" ")) {
+        const tail = query.split(/\s+/).at(-1) ?? "";
+        if (tail.length >= 3) hits = await catalog.searchComponents({ query: tail, limit: 4 });
+      }
+      if (hits.length) {
+        parts.push(`Closest components: ${hits.map((h) => `\`${h.id}\``).join(", ")}.`);
+      }
+    } catch {
+      // Fallback cleanly to generic guidance if lookup fails.
+    }
+  }
+  parts.push("Use search_components to find ids.");
+  return parts.join(" ");
+}
+
 function fail(message: string): CallToolResult {
   return { content: [{ type: "text", text: message }], isError: true };
 }
@@ -858,7 +905,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       const c = await catalog.getComponent(id);
       if (!c) {
         if (!catalog.configured) return ok(`Component \`${id}\` not found.`, { id }, catalog);
-        return fail(`Component \`${id}\` not found on Kesai. Use search_components to find ids.`);
+        return fail(await unknownComponentMessage(catalog, id));
       }
       const meta = componentResourceData(c, site);
       const source = await fetchSourceFiles(site.previewOrigin, c.sourceFile, {
@@ -1077,9 +1124,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       if (!detail) {
         if (!catalog.configured)
           return ok(`Library \`${args.slug}\` not found.`, { slug: args.slug }, catalog);
-        return fail(
-          `Library \`${args.slug}\` not found on Kesai. Use list_libraries to find slugs.`,
-        );
+        return fail(await unknownLibraryMessage(catalog, args.slug));
       }
       const library = {
         ...libraryView(detail.library, site),
