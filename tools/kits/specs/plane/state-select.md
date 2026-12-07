@@ -164,3 +164,20 @@ tokens.
 - Exact icon artwork is not specified; match the family shape and colour only.
 - Popover collision handling (flipping above near the bottom of the viewport) was not tested; a
   standard flip is acceptable.
+
+## Verification-suite alignment (added after the first build; applies to every Plane select kit)
+
+The shared Kesai suite reads the highlight from `aria-selected="true"`, `data-highlighted` or
+`data-selected="true"` on a `data-kesai-item`, and checks focus rings by pressing Tab inside the
+part. So the kit follows the ARIA combobox/listbox pattern strictly:
+
+- `aria-selected="true"` goes on the **highlighted** option only (the one `aria-activedescendant`
+  points at), never on the current value. Mark the current value(s) with `aria-checked="true"`
+  (plus the visible check / checkbox) instead. With nothing highlighted, no option has
+  aria-selected=true. For multi-pick lists keep `aria-multiselectable="true"` on the listbox and
+  use `aria-checked` for the toggled state.
+- Tab while the popover is open keeps focus inside the popover (it cycles over the popover's own
+  focusable controls: the search field, or the popup/listbox itself when there is no search field)
+  instead of closing it; each of those stops shows a visible focus indicator. Escape, picking a
+  single value, or clicking outside still close it and return focus to the pill. (This departs from
+  the original, where Tab closes the list.)
