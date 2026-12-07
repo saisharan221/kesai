@@ -41,7 +41,7 @@
       "package": "Remix Icon",
       "version": "as shipped in react-icons 5.5.0",
       "licence": "Apache-2.0",
-      "note": "Icons are imported from react-icons/ri; none are copied into the kit"
+      "note": "Most icons are imported from react-icons/ri; novu-ui.tsx also copies four SVG icons from Novu's dashboard, some of which carry Remix Icon names"
     }
   ],
   "hash": "kh1:sha256:8f7a87423f6b146f54d5a7a2e3cac9c2c2952ee33ed3995b5d2016782b0c3779"

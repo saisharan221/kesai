@@ -76,4 +76,7 @@ curl -sf -m 5 -o /dev/null "http://127.0.0.1:$NOVU_API_PORT/v1/health-check" || 
 
 # 5. Fictional seed (idempotent: only on an empty instance).
 (cd "$here/../.." && bun run selfhost/novu/seed/seed.ts)
+# Mark the built-in in-app channel connected, so the setup checklist does not open over captures.
+docker compose -p kesai-novu -f "$here/compose.yml" exec -T mongodb mongosh --quiet novu-db \
+  --eval 'db.integrations.updateMany({ providerId: "novu" }, { $set: { connected: true } })' >/dev/null
 echo "Novu $TAG on http://localhost:$NOVU_PORT"
