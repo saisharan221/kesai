@@ -13,7 +13,9 @@ type Step =
   | { click: Find }
   /** Press `code` until `until` finds something (at most 20 times). */
   | { key: Find; code: string; until: Find }
-  | { type: Find; text: string };
+  | { type: Find; text: string }
+  /** A pointer stroke across `draw`, through points given as fractions of its box. */
+  | { draw: Find; path: [number, number][] };
 
 const q = (sel: string) => () => document.querySelector(sel);
 /** The first element matching `sel` whose text (or aria-label) contains `text`. */
@@ -32,6 +34,7 @@ const dayIn = (month: number, day: RegExp) => () =>
   ].find((b) => day.test(b.getAttribute("aria-label") ?? ""));
 
 const INPUT = q("[data-kesai-input]");
+const TYPE_TAB = q('[data-kesai-part="signature-pad"] [data-kesai-target~="selected"]');
 
 export const STATES: Record<string, Record<string, Step[]>> = {
   "twenty/command-menu": {
@@ -68,6 +71,21 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     selected: [{ click: radio("Rectangle") }],
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
+  },
+  "documenso/signature-pad": {
+    hover: [{ hover: TYPE_TAB }],
+    focus: [{ focus: TYPE_TAB }],
+    selected: [{ click: TYPE_TAB }],
+    filled: [
+      {
+        draw: q('[data-kesai-part="signature-pad"] [data-kesai-pad]'),
+        // A scribble like a quick signature: a wave that flattens out to the right.
+        path: Array.from({ length: 60 }, (_, i): [number, number] => {
+          const t = i / 59;
+          return [0.17 + 0.5 * t, 0.52 - 0.17 * Math.sin(t * 5.5 * Math.PI + 0.5) * (1 - 0.6 * t)];
+        }),
+      },
+    ],
   },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
@@ -127,7 +145,9 @@ async function run(step: Step) {
           ? step.click
           : "key" in step
             ? step.key
-            : step.type;
+            : "draw" in step
+              ? step.draw
+              : step.type;
   let el = find();
   for (let i = 0; !el && i < 40; i++) {
     await wait(50);
@@ -148,6 +168,34 @@ async function run(step: Step) {
       );
       await wait(30);
     }
+  } else if ("draw" in step) {
+    const r = el.getBoundingClientRect();
+    const pts = step.path.flatMap(([x0, y0], i) => {
+      // Fill in between the given points so the pad sees a dense stroke, as a real pointer gives.
+      const [x1, y1] = step.path[i + 1] ?? [x0, y0];
+      const n = i + 1 < step.path.length ? 3 : 1;
+      return Array.from({ length: n }, (_, k) => [
+        x0 + ((x1 - x0) * k) / n,
+        y0 + ((y1 - y0) * k) / n,
+      ]);
+    });
+    const fire = (type: string, [x, y]: number[]) =>
+      el.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          pointerId: 1,
+          pointerType: "mouse",
+          isPrimary: true,
+          button: type === "pointermove" ? -1 : 0,
+          buttons: type === "pointerup" ? 0 : 1,
+          clientX: r.left + x * r.width,
+          clientY: r.top + y * r.height,
+        }),
+      );
+    fire("pointerdown", pts[0]);
+    for (const p of pts.slice(1)) fire("pointermove", p);
+    fire("pointerup", pts[pts.length - 1]);
   } else if (el instanceof HTMLInputElement) {
     el.focus();
     setValue(el, step.text);
