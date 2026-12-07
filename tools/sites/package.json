@@ -14,7 +14,8 @@
     "publish-sites": "bun run src/publish.ts",
     "design-md": "bun run src/design-md.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test src"
+    "test": "bun test src",
+    "slim": "bun run src/slim.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "catalog:",

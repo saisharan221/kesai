@@ -244,10 +244,16 @@ def run():
         ("Dark map tiles follow the system theme", "In Review", "low", [jun], ["Design"], -2, 3, "Sprint 15", "Map view"),
         ("Larger tap targets on the job card", "Cancelled", "low", [], ["Accessibility", "Design"], None, None, None, None),
         ("Profile photo upload fails over 5 MB", "Todo", "high", [teo], ["Bug"], 0, 4, "Sprint 15", None),
-        ("Cache job attachments for offline viewing", "Backlog", "medium", [priya], ["Offline", "Performance"], None, 30, None, "Offline sync"),
+        ("Cache job attachments for offline viewing", "Backlog", "medium", [priya], ["Offline", "Performance"], 1, 9, "Sprint 15", "Offline sync"),
         ("Pin favourite job sites to the top", "Done", "none", [jun], ["Feature"], -40, -25, None, "Map view"),
     ]
     descriptions = {
+        "Cache job attachments for offline viewing": (
+            "<p>Crews lose signal on site and can no longer open the photos and PDFs attached to a job.</p>"
+            "<h3>Scope</h3><ul><li><p>Download attachments of today's jobs on Wi-Fi.</p></li>"
+            "<li><p>Show a badge on attachments that are available offline.</p></li>"
+            "<li><p>Cap the cache at 500 MB and evict the oldest jobs first.</p></li></ul>"
+        ),
         "Sync queue drops edits made while the app is backgrounded": (
             "<p>When the app is sent to the background during a sync, edits made in the last few seconds "
             "never reach the server.</p><h3>Steps</h3><ol><li><p>Edit a job's notes while offline.</p></li>"
@@ -274,10 +280,10 @@ def run():
             ModuleIssue.objects.create(issue=issue, module=modules[module], project=orbit, workspace=ws, created_by=mara)
         created[name] = issue
 
-    first = created["Sync queue drops edits made while the app is backgrounded"]
+    first = created["Cache job attachments for offline viewing"]
     for author, text in [
-        (priya, "Reproduced on iOS 18 and Android 15. The queue is flushed before the write is acknowledged."),
-        (jun, "Could we hold the background task until the ack arrives? We already do that for photo uploads."),
+        (priya, "The 500 MB cap covers about two weeks of jobs for the busiest crew in the pilot."),
+        (jun, "Could we reuse the photo upload queue's Wi-Fi check? It already knows when we are on a metered link."),
     ]:
         IssueComment.objects.create(
             issue=first, project=orbit, workspace=ws, actor=author, created_by=author,
