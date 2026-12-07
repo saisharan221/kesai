@@ -89,7 +89,11 @@ export function dialogChecks(o: {
     await o.ready(page);
     await o.focusTrigger(page);
     // Remember the element that opened it, to check where focus returns.
-    if (o.opener) await page.locator(o.opener).first().evaluate((el) => el.setAttribute("data-kesai-opener", ""));
+    if (o.opener)
+      await page
+        .locator(o.opener)
+        .first()
+        .evaluate((el) => el.setAttribute("data-kesai-opener", ""));
     else await page.evaluate(() => document.activeElement?.setAttribute("data-kesai-opener", ""));
     if (o.openWith) await o.openWith(page);
     else await page.keyboard.press(o.openKey ?? "Enter");
@@ -401,6 +405,210 @@ export function menuChecks(o: {
           pass: shown,
           note: "the highlighted row changes background only: no outline or ring",
           observed: { shown },
+        };
+      },
+    },
+  ];
+}
+
+/**
+ * The suite's combobox checks, run on the original: focus stays in the field (`input`) and the
+ * highlighted option (`highlighted`) is pointed at by aria-activedescendant. Opens with
+ * `openKey` (default Arrow Down) from the focused field.
+ */
+export function comboChecks(o: {
+  ready: (page: Page) => Promise<void>;
+  /** The field, which is also the trigger. */
+  input: string;
+  /** The open list. */
+  list: string;
+  /** The highlighted option; several selectors are tried in order (the first that matches). */
+  highlighted: string | string[];
+  openKey?: string;
+}): KCheck[] {
+  const hl = (Array.isArray(o.highlighted) ? o.highlighted : [o.highlighted]).map(
+    (h) => `${o.list} ${h}`,
+  );
+  const open = async (page: Page) => {
+    await o.ready(page);
+    await page.locator(o.input).first().focus();
+    await page.keyboard.press(o.openKey ?? "ArrowDown");
+    await page.locator(o.list).first().waitFor({ state: "visible", timeout: 10_000 });
+    await pause(page, 400);
+  };
+  const shown = (page: Page) =>
+    page
+      .locator(o.list)
+      .first()
+      .isVisible()
+      .catch(() => false);
+  const current = (page: Page) =>
+    page.evaluate((sels) => {
+      for (const h of sels) {
+        const el = document.querySelector(h);
+        if (el) return (el.textContent ?? "").trim();
+      }
+      return "";
+    }, hl);
+  const inField = (page: Page) =>
+    page.evaluate((s) => !!document.activeElement?.matches(s), o.input);
+  return [
+    {
+      id: "open-focuses-input",
+      check: "Arrow Down on the field opens the list and focus stays in the field",
+      run: async (page) => {
+        await open(page);
+        const pass = (await shown(page)) && (await inField(page));
+        const now = await activeInfo(page);
+        return { pass, note: `focus on ${now.tag} "${now.name}"`, observed: now };
+      },
+    },
+    {
+      id: "arrow-down-moves",
+      check: "Arrow Down moves the highlight to the next option",
+      run: async (page) => {
+        await open(page);
+        const from = await current(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        const to = await current(page);
+        return {
+          pass: !!from && !!to && to !== from,
+          note: `highlight "${from}" → "${to}"`,
+          observed: { from, to },
+        };
+      },
+    },
+    {
+      id: "arrow-up-moves",
+      check: "Arrow Up moves it back",
+      run: async (page) => {
+        await open(page);
+        const first = await current(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        await page.keyboard.press("ArrowUp");
+        await pause(page);
+        const back = await current(page);
+        return {
+          pass: !!first && back === first,
+          note: `back on "${back}", not "${first}"`,
+          observed: { first, back },
+        };
+      },
+    },
+    {
+      id: "highlight-announced",
+      check: "The highlighted option is exposed (aria-activedescendant on the field)",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        const r = await page.evaluate(
+          ({ input, sels }) => {
+            const i = document.querySelector(input);
+            const h = sels.map((x) => document.querySelector(x)).find(Boolean) ?? null;
+            return {
+              activeDescendant: i?.getAttribute("aria-activedescendant") ?? null,
+              highlightedId: h?.id || null,
+              ariaSelected: h?.getAttribute("aria-selected") ?? null,
+            };
+          },
+          { input: o.input, sels: hl },
+        );
+        const pass =
+          (!!r.activeDescendant && r.activeDescendant === r.highlightedId) ||
+          r.ariaSelected === "true";
+        return {
+          pass,
+          note: `aria-activedescendant "${r.activeDescendant}" vs highlighted "${r.highlightedId}"`,
+          observed: r,
+        };
+      },
+    },
+    {
+      id: "enter-runs",
+      check: "Enter picks the highlighted option and closes the list",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        const target = await current(page);
+        const before = await page
+          .locator(o.input)
+          .first()
+          .evaluate((i) => {
+            const box = i.closest("[class]")?.parentElement?.textContent ?? "";
+            return box.trim();
+          });
+        await page.keyboard.press("Enter");
+        await pause(page, 800);
+        const open2 = await shown(page);
+        const body = await page.evaluate(() => document.body.innerText);
+        const pass = !open2 && !!target && body.includes(target);
+        return {
+          pass,
+          note: `Enter on "${target}" left the list ${open2 ? "open" : "closed"}`,
+          observed: { target, before, open: open2 },
+        };
+      },
+    },
+    {
+      id: "escape-closes",
+      check: "Escape closes the list",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("Escape");
+        await pause(page, 400);
+        const pass = !(await shown(page));
+        return { pass, note: "the list stayed open" };
+      },
+    },
+    {
+      id: "escape-restores-focus",
+      check: "After Escape, focus stays in the field",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("Escape");
+        await pause(page, 400);
+        const pass = await inField(page);
+        const now = await activeInfo(page);
+        return { pass, note: `focus went to ${now.tag} "${now.name}"`, observed: now };
+      },
+    },
+    {
+      id: "focus-visible",
+      check: "The focused field shows a visible focus ring",
+      run: async (page) => {
+        await o.ready(page);
+        await page.locator(o.input).first().focus();
+        await page.keyboard.press("Shift");
+        await pause(page, 200);
+        const own = await ring(page);
+        // react-select draws the ring on the control around its hidden input.
+        const control = await page.evaluate(() => {
+          for (
+            let n = document.activeElement?.parentElement;
+            n && n !== document.body;
+            n = n.parentElement
+          ) {
+            const cs = getComputedStyle(n);
+            if (
+              cs.boxShadow !== "none" ||
+              (cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0)
+            )
+              return true;
+            if (Number.parseFloat(cs.borderTopWidth) > 0) {
+              return cs.borderTopColor;
+            }
+          }
+          return false;
+        });
+        const pass = own || control === true;
+        return {
+          pass,
+          note: `no outline or shadow around the field (the control's border is ${String(control)})`,
+          observed: { own, control },
         };
       },
     },

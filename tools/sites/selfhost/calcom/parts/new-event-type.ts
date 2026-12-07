@@ -96,7 +96,10 @@ const spec: PartSpec = {
     { element: "subtitle", selector: `${DIALOG} [data-testid="dialog-subtitle"]` },
     { element: "label", selector: `${DIALOG} label` },
     { element: "input", selector: TITLE, trigger: "focus" },
-    { element: "slug-prefix", selector: `${DIALOG} [data-kesai-src$="CreateEventTypeForm.tsx:70"]` },
+    {
+      element: "slug-prefix",
+      selector: `${DIALOG} [data-kesai-src$="CreateEventTypeForm.tsx:70"]`,
+    },
     { element: "editor-toolbar", selector: `${DIALOG} [data-kesai-src$="ToolbarPlugin.tsx:458"]` },
     { element: "footer", selector: `${DIALOG} [data-kesai-src$="Dialog.tsx:160"]` },
     { element: "close", selector: `${DIALOG} [data-testid="dialog-rejection"]`, trigger: "hover" },

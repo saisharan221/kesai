@@ -41,11 +41,31 @@ export function effectiveBackground(page: Page, selector: string): Promise<strin
     .first()
     .evaluate((el) => {
       const painted = (c: string) => c && c !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(c);
+      // The painted backgrounds from the element up to the first opaque one. A translucent fill
+      // (Cal.com's `oklab(… / 0.04)` track) is what it shows over its ancestors, not on its own.
+      const layers: string[] = [];
       for (let n: Element | null = el; n; n = n.parentElement) {
         const bg = getComputedStyle(n).backgroundColor;
-        if (painted(bg)) return bg;
+        if (!painted(bg)) continue;
+        layers.push(bg);
+        const probe = document.createElement("canvas").getContext("2d");
+        if (!probe) return bg;
+        probe.fillStyle = bg;
+        probe.fillRect(0, 0, 1, 1);
+        if (probe.getImageData(0, 0, 1, 1).data[3] === 255) break;
       }
-      return "rgb(255, 255, 255)";
+      if (layers.length === 0) return "rgb(255, 255, 255)";
+      if (layers.length === 1 && !/\/|rgba|hsla/.test(layers[0] ?? "")) return layers[0] ?? "";
+      const ctx = document.createElement("canvas").getContext("2d");
+      if (!ctx) return layers[0] ?? "rgb(255, 255, 255)";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 1, 1);
+      for (const c of layers.reverse()) {
+        ctx.fillStyle = c;
+        ctx.fillRect(0, 0, 1, 1);
+      }
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      return `rgb(${r}, ${g}, ${b})`;
     });
 }
 

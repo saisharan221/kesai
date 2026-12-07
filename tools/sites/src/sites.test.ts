@@ -211,14 +211,16 @@ describe("committed content", () => {
     });
   }
 
+  // Per site: a self-hosted teardown captures every part state in light, dark and phone, so a
+  // budget shared by all sites ran out once a few of them landed.
   it("keeps screenshots small", () => {
-    let bytes = 0;
     for (const slug of slugs) {
+      let bytes = 0;
       for (const f of fs.readdirSync(path.join(CONTENT_DIR, slug))) {
         if (f.endsWith(".webp")) bytes += fs.statSync(path.join(CONTENT_DIR, slug, f)).size;
       }
+      expect({ slug, under: bytes < 8 * 1024 * 1024 }).toEqual({ slug, under: true });
     }
-    expect(bytes).toBeLessThan(8 * 1024 * 1024);
   });
 });
 

@@ -17,6 +17,9 @@
     "fictional": true
   },
   "position": 34,
+  "logo": {
+    "source": "https://cal.com/apple-icon.png?apple-icon.3ttu6-hm-t9l0.png?dpl=dpl_CYtmNGuWHh6iFn5Bz6Hp1d1KZp5K"
+  },
   "archived": false,
   "builtWith": [],
   "screens": [
@@ -580,7 +583,72 @@
           "controlHeight": "dom"
         }
       },
-      "parts": []
+      "parts": [
+        {
+          "slug": "location-select",
+          "label": "Location select",
+          "summary": "Where the meeting happens: a list of places in four groups, each with a small icon.",
+          "type": "select",
+          "selector": "div:has(> [role=\"listbox\"][id^=\"react-select\"])",
+          "pad": 12,
+          "box": { "x": 0.3757, "y": 0.7111, "w": 0.5708, "h": 0.2889 },
+          "boxPhone": { "x": 0.0538, "y": 0.7026, "w": 0.8103, "h": 0.2974 },
+          "builtWith": null,
+          "notes": "Opens under an 800px field: radius 8, 1px border, soft shadow; grey upper-case group labels, 36px rows with a 14px icon and 14px label; the current place in a darker row with a check.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/features/form/components/LocationSelect.tsx",
+            "line": 83,
+            "component": "LocationSelect",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/form/components/LocationSelect.tsx#L83"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The select clicked: seven places in four groups, In Person (Organizer Address) the current one"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Link meeting: a grey row"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: the highlight moves two rows down from the current place"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Arrow Down on the field opens the list and focus stays in the field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next option", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted option is exposed (aria-activedescendant on the field)", "pass": false, "note": "aria-activedescendant \"null\" vs highlighted \"react-select-2-option-2-0\"" },
+              { "id": "enter-runs", "check": "Enter picks the highlighted option and closes the list", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the list", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus stays in the field", "pass": true },
+              { "id": "focus-visible", "check": "The focused field shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:39:10.842Z"
+            }
+          }
+        }
+      ]
     },
     {
       "slug": "availability",
@@ -893,7 +961,79 @@
           "controlHeight": "dom"
         }
       },
-      "parts": []
+      "parts": [
+        {
+          "slug": "bookings-tabs",
+          "label": "Bookings status tabs",
+          "summary": "A segmented switch between upcoming, unconfirmed, recurring, past and canceled bookings.",
+          "type": "tabs",
+          "selector": "[role=\"group\"]:has(> [data-testid=\"upcoming\"][role=\"radio\"])",
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.0989, "w": 0.2834, "h": 0.0533 },
+          "boxPhone": { "x": 0, "y": 0.0533, "w": 1, "h": 0.0569 },
+          "builtWith": null,
+          "notes": "Five options in a grey track (radius 10, 2px padding); the picked one is a white raised segment with a 1px border; 14px labels, 28px tall.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/bookings/components/BookingListContainer.tsx",
+            "line": 167,
+            "component": "BookingListInner",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/BookingListContainer.tsx#L167"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Upcoming picked: a white raised segment in a grey track"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Past: its label darkens"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start onto Upcoming: a ring around the segment"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Unconfirmed clicked: the raised segment moves to it and the list shows the two unconfirmed bookings"
+            }
+          ],
+          "a11y": {
+            "role": "group",
+            "keyboard": [
+              { "id": "tab-reaches-active-tool", "check": "Tab reaches the picked option first", "pass": true },
+              { "id": "one-tab-stop", "check": "The options are one Tab stop", "pass": true },
+              { "id": "arrow-moves", "check": "Arrow Right moves to the next option and picks it", "pass": false, "note": "Arrow Right moved focus from \"Upcoming\" to \"Unconfirmed\"; the picked option is \"Upcoming\"" },
+              { "id": "group-named", "check": "The options sit in a named radio group", "pass": false, "note": "role \"group\" with no name: a screen reader hears \"group\" and nothing says what it switches" },
+              { "id": "tools-named", "check": "Every option has an accessible name", "pass": true },
+              { "id": "focus-visible", "check": "The focused option shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:35:08.057Z"
+            }
+          }
+        }
+      ]
     }
   ]
 }

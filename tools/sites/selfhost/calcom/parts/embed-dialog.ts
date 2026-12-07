@@ -24,7 +24,10 @@ const ready = async (page: Page) => {
 const arrowToEmbed = async (page: Page) => {
   for (let i = 0; i < 12; i++) {
     const on = await page.evaluate(
-      () => !!document.activeElement?.closest('[role="menuitem"]')?.querySelector('[data-testid="embed"]') ||
+      () =>
+        !!document.activeElement
+          ?.closest('[role="menuitem"]')
+          ?.querySelector('[data-testid="embed"]') ||
         document.activeElement?.getAttribute("data-testid") === "embed",
     );
     if (on) return;
@@ -98,8 +101,16 @@ const spec: PartSpec = {
         await arrowToEmbed(page);
         await page.keyboard.press("Enter");
         await pause(page, 1500);
-        const open = await page.locator(DIALOG).first().isVisible().catch(() => false);
-        const menu = await page.locator('[role="menu"]').first().isVisible().catch(() => false);
+        const open = await page
+          .locator(DIALOG)
+          .first()
+          .isVisible()
+          .catch(() => false);
+        const menu = await page
+          .locator('[role="menu"]')
+          .first()
+          .isVisible()
+          .catch(() => false);
         return {
           pass: open,
           note: `the Embed row takes the highlight, but Enter ${menu ? "leaves the menu open" : "closes the menu"} and no dialog opens: only a pointer click reaches it`,
