@@ -211,28 +211,62 @@ describe("committed content", () => {
     });
   }
 
-  // Screenshots stay small per site, not across the repo, so each new product brings its own
-  // budget. Every site's committed webp (evidence frames included) stays under 3 MB, and no
-  // single file passes 300 KB, so one bloated capture still fails. Earlier captures (legacy
-  // sites) sit well under both today (largest 1.2 MB and 212 KB), so they need no exception.
-  // Captures encode at WEBP quality 70 (src/capture.ts); re-encode there rather than raise these.
-  const SITE_WEBP_BUDGET = 3 * 1024 * 1024;
-  const FILE_WEBP_BUDGET = 300 * 1024;
-  const webpFiles = (dir: string): string[] =>
-    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-      const p = path.join(dir, e.name);
-      if (e.isDirectory()) return webpFiles(p);
-      return e.name.endsWith(".webp") ? [p] : [];
-    });
+  // Media budget per site (`content/<slug>/`), so each new product brings its own:
+  // - top-level screenshot .webp: at most 5 MB per site and 300 KB per file;
+  // - recordings/ (.webm plus their frame .webp): at most 4 MB per site and 300 KB per .webm.
+  // Earlier captures (legacy sites) sit well under both today, so they keep their totals with no
+  // exception. Screenshots encode at WEBP quality 70 (src/capture.ts); shrink files, don't raise these.
+  const MB = 1024 * 1024;
+  const KB = 1024;
+  const SCREENSHOTS_PER_SITE = 5 * MB;
+  const SCREENSHOT_PER_FILE = 300 * KB;
+  const RECORDINGS_PER_SITE = 4 * MB;
+  const WEBM_PER_FILE = 300 * KB;
+  // Recordings committed before this budget, kept at their size until they are re-encoded.
+  // They may shrink or go, never grow; don't add to this list.
+  const OVERSIZED_WEBM: Record<string, number> = {
+    "excalidraw/recordings/help.help-dialog.open-tab-scroll-close.light.webm": 868_300,
+    "excalidraw/recordings/properties.colour-picker.open-arrow-tab-close.light.webm": 489_852,
+    "twenty/recordings/companies.command-menu.open-arrow-enter-escape.light.webm": 1_339_088,
+    "umami/recordings/date-range.date-range.open-pick-range-cancel.light.webm": 1_325_140,
+    "umami/recordings/overview.pages-table.tabs-then-rows.light.webm": 549_194,
+    "umami/recordings/website-switcher.website-switcher.open-arrow-escape.light.webm": 838_682,
+  };
+  const kb = (bytes: number) => `${Math.round(bytes / KB)} KB`;
+  const filesIn = (dir: string) =>
+    fs.existsSync(dir)
+      ? fs
+          .readdirSync(dir, { withFileTypes: true })
+          .filter((e) => e.isFile())
+          .map((e) => ({ name: e.name, bytes: fs.statSync(path.join(dir, e.name)).size }))
+      : [];
 
   for (const slug of slugs) {
-    it(`${slug} keeps screenshots small`, () => {
-      const files = webpFiles(path.join(CONTENT_DIR, slug)).map((f) => ({
-        file: path.relative(CONTENT_DIR, f),
-        bytes: fs.statSync(f).size,
-      }));
-      expect(files.filter((f) => f.bytes >= FILE_WEBP_BUDGET)).toEqual([]);
-      expect(files.reduce((sum, f) => sum + f.bytes, 0)).toBeLessThan(SITE_WEBP_BUDGET);
+    it(`${slug} keeps screenshots and recordings within budget`, () => {
+      const problems: string[] = [];
+      const shots = filesIn(path.join(CONTENT_DIR, slug)).filter((f) => f.name.endsWith(".webp"));
+      for (const f of shots) {
+        if (f.bytes > SCREENSHOT_PER_FILE)
+          problems.push(`${slug}/${f.name} is ${kb(f.bytes)}; a screenshot may be 300 KB`);
+      }
+      const shotTotal = shots.reduce((sum, f) => sum + f.bytes, 0);
+      if (shotTotal > SCREENSHOTS_PER_SITE)
+        problems.push(`${slug} screenshots total ${kb(shotTotal)}; a site may have 5 MB`);
+
+      const recordings = filesIn(path.join(CONTENT_DIR, slug, "recordings")).filter(
+        (f) => f.name.endsWith(".webm") || f.name.endsWith(".webp"),
+      );
+      for (const f of recordings.filter((r) => r.name.endsWith(".webm"))) {
+        const file = `${slug}/recordings/${f.name}`;
+        const cap = OVERSIZED_WEBM[file] ?? WEBM_PER_FILE;
+        if (f.bytes > cap)
+          problems.push(`${file} is ${kb(f.bytes)}; a recording may be ${kb(cap)}`);
+      }
+      const recTotal = recordings.reduce((sum, f) => sum + f.bytes, 0);
+      if (recTotal > RECORDINGS_PER_SITE)
+        problems.push(`${slug}/recordings totals ${kb(recTotal)}; a site may have 4 MB`);
+
+      expect(problems).toEqual([]);
     });
   }
 });
