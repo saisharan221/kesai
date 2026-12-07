@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
-import { handleAgentDiscovery } from "./agent-discovery.ts";
+import { buildMarkdownForPage, handleAgentDiscovery } from "./agent-discovery.ts";
 import { registerWebMcpTools, type WebMcpToolDefinition } from "./webmcp.ts";
 
 const SITE = {
@@ -547,5 +547,12 @@ describe("/mcp on the site origin", () => {
       site: { ...SITE, mcpUrl: "https://kesai.dev/mcp" },
     });
     expect(res).toBeNull();
+  });
+});
+
+describe("buildMarkdownForPage", () => {
+  it("escapes backslashes and quotes in the frontmatter title", () => {
+    const md = buildMarkdownForPage("/", { ...SITE, siteTagline: 'A "quoted" \\ tagline\\' });
+    expect(md).toContain('title: "Kesai — A \\"quoted\\" \\\\ tagline\\\\"');
   });
 });

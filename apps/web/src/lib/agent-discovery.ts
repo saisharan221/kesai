@@ -746,7 +746,7 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
 
   const frontmatter = [
     "---",
-    `title: "${site.siteName} — ${site.siteTagline.replace(/"/g, '\\"')}"`,
+    `title: "${site.siteName} — ${site.siteTagline.replace(/[\\"]/g, "\\$&")}"`,
     `url: "${canonical}"`,
     "agent:",
     '  instructions: "Use this search API to find UI component libraries, component types, and measured previews across Kesai instead of crawling individual pages. Results are returned in Markdown."',
