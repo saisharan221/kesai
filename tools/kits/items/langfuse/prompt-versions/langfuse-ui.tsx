@@ -4,6 +4,8 @@
 // From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns
 //
 // Copyright (c) 2023-2026 ClickHouse, Inc.
+// shadcn/ui, which Langfuse's ui components started from: Copyright (c) 2023 shadcn (MIT, the
+// terms below).
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 // and associated documentation files (the "Software"), to deal in the Software without
