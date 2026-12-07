@@ -1,0 +1,274 @@
+{
+  "capturedAt": "2026-12-07T09:34:41.186Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx",
+      "line": 33,
+      "component": "SummaryMetadata",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx#L33",
+      "text": "export const SummaryMetadata = ({"
+    },
+    "tagged": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx",
+      "line": 62,
+      "component": "SummaryMetadata",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx#L62",
+      "element": "div",
+      "text": "<div>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "summary.summary-stats.default.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.1469,
+        "w": 0.8222,
+        "h": 0.1754
+      },
+      "rect": {
+        "x": 248,
+        "y": 199,
+        "width": 1168,
+        "height": 212
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#fdfefe",
+        "share": 0.912,
+        "distance": 7
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "summary.summary-stats.hover.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.1469,
+        "w": 0.8222,
+        "h": 0.1754
+      },
+      "rect": {
+        "x": 248,
+        "y": 199,
+        "width": 1168,
+        "height": 212
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#fdfefe",
+        "share": 0.912,
+        "distance": 7
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "summary.summary-stats.focus.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.1469,
+        "w": 0.8222,
+        "h": 0.1754
+      },
+      "rect": {
+        "x": 248,
+        "y": 199,
+        "width": 1168,
+        "height": 212
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#fdfefe",
+        "share": 0.899,
+        "distance": 7
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "buttons-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": true,
+      "observed": {
+        "bad": []
+      }
+    },
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the part's controls",
+      "pass": true,
+      "observed": {
+        "ok": true
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Controls show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 4,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T09:34:32.698Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "212px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1168px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "98px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "384px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T09:34:32.717Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0122,
+          "y": 0.0622,
+          "w": 0.9755,
+          "h": 0.8785
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.3396,
+          "y": 0.0622,
+          "w": 0.3207,
+          "h": 0.4061
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/summary.summary-stats.tab-through.light.webm",
+      "frames": [
+        "recordings/summary.summary-stats.tab-through.01.light.webp",
+        "recordings/summary.summary-stats.tab-through.02.light.webp",
+        "recordings/summary.summary-stats.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus a control"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Shift+Tab",
+          "note": "Back"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5614
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Drop-Offs 13% 8, Number of times the survey has been started but not completed."
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Time to Complete 16.07s"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "spoken": [
+          "button, Drop-Offs 13% 8"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T09:34:41.186Z"
+  },
+  "refusedHosts": []
+}

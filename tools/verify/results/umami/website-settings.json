@@ -186,8 +186,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:46:58.564Z",
-  "kitHash": "kh1:sha256:111ef38a17b6ed1ee718d09b662c8830d9205cb7f8dda08cb17cf264e5e6a6db",
+  "checkedAt": "2026-12-07T11:41:22.618Z",
+  "kitHash": "kh1:sha256:b6a5f61c79a833ecb69b7aa9a48e5326466b52d68749e73b15cd67498b4a270f",
   "renders": [
     {
       "state": "default",
@@ -425,9 +425,9 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3421/demo/?part=umami/website-settings",
-      "checkedAt": "2026-12-07T10:46:58.564Z",
-      "kitHash": "kh1:sha256:111ef38a17b6ed1ee718d09b662c8830d9205cb7f8dda08cb17cf264e5e6a6db",
+      "url": "http://localhost:3431/demo/?part=umami/website-settings",
+      "checkedAt": "2026-12-07T11:41:22.618Z",
+      "kitHash": "kh1:sha256:b6a5f61c79a833ecb69b7aa9a48e5326466b52d68749e73b15cd67498b4a270f",
       "behaviour": {
         "passed": 10,
         "total": 10,
@@ -718,7 +718,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T10:47:02.488Z"
+        "checkedAt": "2026-12-07T11:41:26.621Z"
       }
     },
     {

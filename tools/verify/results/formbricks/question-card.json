@@ -1,0 +1,557 @@
+{
+  "behaviour": {
+    "passed": 7,
+    "total": 7,
+    "checks": [
+      {
+        "id": "tabs-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tab-arrows",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tab-enter-activates",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-allowed-attr",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-input-field-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.96
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 846,
+            "h": 497
+          },
+          "original": {
+            "w": 846,
+            "h": 497
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 846,
+            "h": 497
+          },
+          "original": {
+            "w": 846,
+            "h": 497
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 846,
+            "h": 411
+          },
+          "original": {
+            "w": 846,
+            "h": 411
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 846,
+            "h": 411
+          },
+          "original": {
+            "w": 846,
+            "h": 411
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T10:45:10.895Z",
+  "kitHash": "kh1:sha256:b4827c756e67ddbdcdaabd41a9c430e5d31d3cb7f38d7a936c54c23abd07c1b0",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/question-card/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/question-card/kit-hover-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/question-card/kit-focus-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/question-card/kit-selected-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 4,
+      "total": 7,
+      "checks": [
+        {
+          "id": "tabs-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tab-arrows",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tab-enter-activates",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-allowed-attr",
+          "pass": false,
+          "note": "axe aria-allowed-attr (critical): Elements must only use supported ARIA attributes",
+          "kind": "axe"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-input-field-name",
+          "pass": false,
+          "note": "axe aria-input-field-name (serious): ARIA input fields must have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T10:45:15.763Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4090/demo/?part=formbricks/question-card",
+      "checkedAt": "2026-12-07T10:45:10.895Z",
+      "kitHash": "kh1:sha256:b4827c756e67ddbdcdaabd41a9c430e5d31d3cb7f38d7a936c54c23abd07c1b0",
+      "behaviour": {
+        "passed": 7,
+        "total": 7,
+        "checks": [
+          {
+            "id": "tabs-exposed",
+            "pass": true,
+            "observed": {
+              "tablist": true,
+              "tabs": 2,
+              "selected": "Content",
+              "controls": true,
+              "labelledby": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-arrows",
+            "pass": true,
+            "observed": "Arrow Right from \"Content\" → \"Settings\"; Arrow Left twice → \"Settings\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-enter-activates",
+            "pass": true,
+            "observed": {
+              "before": "Content",
+              "target": "Settings",
+              "after": "Settings",
+              "shown": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"How would you rate the new Shared Boards?Required · q1\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Move down\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Duplicate question\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Delete question\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More actions\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Content\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Required\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Bold\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Italic\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Underline\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Bulleted list\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Numbered list\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Mention\"",
+                "visible": true
+              },
+              {
+                "name": "textarea \"How would you rate the new Shared Boards?\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add image\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add description\"",
+                "visible": true
+              },
+              {
+                "name": "select \"StarNumberSmiley\"",
+                "visible": true
+              },
+              {
+                "name": "select \"5 points (recommended)3 points7 points10 points\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-allowed-attr",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light",
+                "focus.light",
+                "selected.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light",
+                "focus.light",
+                "selected.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light",
+                "focus.light",
+                "selected.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 846,
+                "h": 497
+              },
+              "original": {
+                "w": 846,
+                "h": 497
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 846,
+                "h": 497
+              },
+              "original": {
+                "w": 846,
+                "h": 497
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.975,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 846,
+                "h": 411
+              },
+              "original": {
+                "w": 846,
+                "h": 411
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.976,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 846,
+                "h": 411
+              },
+              "original": {
+                "w": 846,
+                "h": 411
+              }
+            },
+            "render": "kit-selected-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tabs-arrows",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, How would you rate the new Shared Boards? Required · q1, 1 control, expanded"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "ArrowLeft",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T10:45:15.748Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/formbricks/site.json",
+      "checkedAt": "2026-12-07T10:45:15.763Z",
+      "behaviour": {
+        "passed": 4,
+        "total": 7,
+        "checks": [
+          {
+            "id": "tabs-exposed",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-arrows",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-enter-activates",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-allowed-attr",
+            "pass": false,
+            "note": "axe aria-allowed-attr (critical): Elements must only use supported ARIA attributes",
+            "kind": "axe"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": false,
+            "note": "axe aria-input-field-name (serious): ARIA input fields must have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tabs-arrows",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Content, selected, 1 control, position 1, set size 2"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "tab, Settings, selected, 1 control, position 2, set size 2"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "ArrowLeft",
+            "spoken": [
+              "tab, Content, selected, 1 control, position 1, set size 2"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T09:29:52.561Z"
+      }
+    }
+  ]
+}

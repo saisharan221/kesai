@@ -61,9 +61,12 @@ export interface Website {
   domain: string;
 }
 
-/** Umami's DOMAIN_REGEX (src/lib/constants.ts): a host name, no scheme or path. */
+/**
+ * Umami's DOMAIN_REGEX (src/lib/constants.ts): a host name, no scheme or path. Its label's
+ * `(-[a-z0-9-_]+)*` tail is left out: it matches nothing more and backtracks exponentially.
+ */
 export const DOMAIN_REGEX =
-  /^(localhost(:[1-9]\d{0,4})?|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?|((?=[a-z0-9-_]{1,63}\.)(xn--)?[a-z0-9-_]+(-[a-z0-9-_]+)*\.)+(xn--)?[a-z0-9-_]{2,63})$/;
+  /^(localhost(:[1-9]\d{0,4})?|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?|((?=[a-z0-9-_]{1,63}\.)(xn--)?[a-z0-9-_]+\.)+(xn--)?[a-z0-9-_]{2,63})$/;
 
 const LABELS = {
   websiteId: "Website ID",

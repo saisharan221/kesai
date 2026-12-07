@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/formbricks/formbricks",
+  "tag": "6.2.4",
+  "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96",
+  "licence": "AGPL-3.0",
+  "licenceNotes": "Root LICENSE at the pinned commit: AGPL-3.0 for everything outside apps/web/modules/ee (commercial licence in apps/web/modules/ee/LICENSE) and the MIT packages (packages/js, android, ios, api, surveys, survey-ui). Every captured part's source lives in the AGPL part of apps/web, so every kit is a clean-room rebuild."
+}
