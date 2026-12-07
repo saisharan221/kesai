@@ -311,6 +311,25 @@ async function tryMintUploadToken(
   return null;
 }
 
+function normalizeStates(
+  raw: string[] | Record<string, string | boolean> | undefined,
+): string[] | undefined {
+  if (raw === undefined) return undefined;
+  if (Array.isArray(raw)) return raw;
+  const out: string[] = [];
+  for (const [k, v] of Object.entries(raw)) {
+    const key = k.trim();
+    if (!key || v === false) continue;
+    if (v === true) {
+      out.push(key.slice(0, 120));
+    } else {
+      const val = v.trim();
+      out.push((val ? `${key}: ${val}` : key).slice(0, 120));
+    }
+  }
+  return out;
+}
+
 function extractSessionPatch(
   input: CheckInput & { specs?: Specs & { fonts?: string[] } },
 ): Partial<DesignSessionState> {
@@ -450,11 +469,15 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
             "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`).",
           ),
         states: z
-          .array(z.string().min(1).max(120))
-          .max(8)
+          .union([
+            z.array(z.string().min(1).max(120)).max(8),
+            z
+              .record(z.string().min(1).max(40), z.union([z.string().max(100), z.boolean()]))
+              .refine((obj) => Object.keys(obj).length <= 8, "At most 8 states allowed."),
+          ])
           .optional()
           .describe(
-            "States you rendered and checked, e.g. `empty`, `loading`, `error`, `long`, or `yearly: n/a - no yearly billing` for inapplicable pattern states.",
+            'States you rendered and checked, as an array (`["empty", "loading", "yearly: n/a - no yearly billing"]`) or an object map (`{ empty: true, yearly: "n/a - no yearly billing" }`).',
           ),
         screens: z
           .array(z.string().min(1).max(200))
@@ -506,8 +529,11 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     async (args) => {
-      const { sessionId: requestedSessionId, auditIds, ...restArgs } = args;
-      const input = restArgs as CheckInput & { specs?: Specs & { fonts?: string[] } };
+      const { sessionId: requestedSessionId, auditIds, states: rawStates, ...restArgs } = args;
+      const input = {
+        ...restArgs,
+        ...(rawStates !== undefined ? { states: normalizeStates(rawStates) } : {}),
+      } as CheckInput & { specs?: Specs & { fonts?: string[] } };
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };

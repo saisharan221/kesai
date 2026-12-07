@@ -836,5 +836,36 @@ describe("design tools on MCP", () => {
     expect((waveB2.structuredContent.notes as string[] | undefined)?.join(" ") ?? "").not.toContain(
       "Direction checkpoint",
     );
+
+    // 7. check_design accepts `states` as an object map (e.g. { monthly: true, yearly: "n/a", phone: "checked", skipped: false })
+    const statesObjRes = await call("check_design", {
+      audits: [fixture("strong-landing.desktop")],
+      pattern: "pricing",
+      states: {
+        monthly: true,
+        yearly: "n/a - no yearly billing",
+        phone: "verified at 390px",
+        dark: false,
+      },
+    });
+    expect(statesObjRes.isError).toBeFalsy();
+    expect((statesObjRes.structuredContent.missing as string[]).join(" ")).not.toContain(
+      "States not reported",
+    );
+
+    // And an object map with `false` leaves that required state missing
+    const statesFalseRes = await call("check_design", {
+      audits: [fixture("strong-landing.desktop")],
+      pattern: "pricing",
+      states: {
+        monthly: true,
+        yearly: false,
+        phone: true,
+      },
+    });
+    expect(statesFalseRes.isError).toBeFalsy();
+    expect((statesFalseRes.structuredContent.missing as string[]).join(" ")).toContain(
+      "States not reported as checked: yearly.",
+    );
   });
 });
