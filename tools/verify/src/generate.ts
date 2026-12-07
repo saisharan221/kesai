@@ -18,6 +18,7 @@ import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { COMBOBOX_CHECKS } from "./combobox.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { FILTERBAR_CHECKS } from "./filterbar.ts";
 import { METRICSBAR_CHECKS } from "./metricsbar.ts";
 import { TABLE_CHECKS } from "./table.ts";
 import { TABS_CHECKS } from "./tabs.ts";
@@ -32,6 +33,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "combobox.ts"), checks: COMBOBOX_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "tabs.ts"), checks: TABS_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "metricsbar.ts"), checks: METRICSBAR_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "filterbar.ts"), checks: FILTERBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");

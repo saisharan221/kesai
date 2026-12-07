@@ -2,9 +2,13 @@
   "site": "umami",
   "repo": "https://github.com/umami-software/umami",
   "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
-  "generatedAt": "2026-12-07T04:27:46.523Z",
+  "generatedAt": "2026-12-07T04:41:27.007Z",
   "files": {
     "public/intl/messages/en-US.json": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/app/(main)/websites/[websiteId]/WebsiteControls.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
@@ -33,6 +37,10 @@
       "evidence": "LICENSE at /"
     },
     "src/components/input/DateFilter.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/input/FilterBar.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },

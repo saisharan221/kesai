@@ -1,0 +1,51 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/umami/filter-bar.json",
+  "registryPath": "r/umami/filter-bar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/filter-bar.json",
+  "files": [
+    "components/umami-filter-bar.tsx",
+    "tests/filter-bar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "filters-listed",
+      "note": "The chips are a list, so a screen reader says how many filters apply. In Umami they are divs."
+    },
+    {
+      "check": "filter-remove-reachable",
+      "note": "Each chip's x is a button that Tab reaches. In Umami it is an icon with only a click handler."
+    },
+    {
+      "check": "filter-remove-keyboard",
+      "note": "Enter or Space on a chip's x removes that filter. In Umami the x cannot take focus, so the keyboard cannot remove one filter."
+    },
+    {
+      "check": "filter-remove-named",
+      "note": "The x is named for its filter (Remove filter: Path is /guides/sync). In Umami it has no name."
+    },
+    {
+      "check": "clear-all-named",
+      "note": "Clear all is named Clear all. In Umami the words are only in its tooltip, so the button has no name."
+    }
+  ],
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <FilterBar filters={[{ name, label, operator, value }]} onRemove onClearAll onSaveSegment /> under your Filter button; it renders nothing with no filters.",
+  "theme": "Umami's colours as --umami-* variables on the bar (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami.",
+  "sourceFiles": [
+    "src/components/input/FilterBar.tsx",
+    "src/app/(main)/websites/[websiteId]/WebsiteControls.tsx",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Row, Text, Icon, Button and Tooltip structure and styles"
+    }
+  ],
+  "hash": "kh1:sha256:cad185d6f31bd1d8557a5bf7090cdf15c7d73d3514cc89de4697ce6e6ff6402c"
+}

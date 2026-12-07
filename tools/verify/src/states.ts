@@ -28,6 +28,7 @@
  */
 import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
+import { filterBarState } from "./filterbar.ts";
 import { metricsBarState } from "./metricsbar.ts";
 import { type Adapter, ensureClosed, openPart } from "./suite.ts";
 import { tbFocusCell } from "./table.ts";
@@ -193,6 +194,8 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
   if (tabs !== undefined) return tabs;
   const bar = await metricsBarState(page, a, state);
   if (bar !== undefined) return bar;
+  const filters = await filterBarState(page, a, state);
+  if (filters !== undefined) return filters;
   const table = await tableState(page, a, state);
   if (table !== undefined) return table;
   switch (state.state) {

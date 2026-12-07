@@ -328,6 +328,99 @@
               "checkedAt": "2026-12-07T04:23:00.402Z"
             }
           }
+        },
+        {
+          "slug": "filter-bar",
+          "label": "Filter bar",
+          "summary": "Applied filters as bordered chips (label, operator, value, x), with save and clear.",
+          "type": "badge",
+          "selector": "[data-kesai-src=\"src/components/input/FilterBar.tsx:92\"]",
+          "pad": 8,
+          "box": { "x": 0.1889, "y": 0.1253, "w": 0.8, "h": 0.0412 },
+          "boxPhone": { "x": 0.0103, "y": 0.423, "w": 0.9795, "h": 0.1943 },
+          "builtWith": {
+            "name": "Umami FilterBar",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/FilterBar.tsx",
+            "note": "A sunken zen Row of FilterItem chips from the URL; icon-only Save segment and Clear all with tooltips."
+          },
+          "notes": "A sunken strip under the controls; each chip is a raised tile with a hairline, the operator muted between two bold words.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "uiable/badge-closable",
+              "score": 0.615,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A row of chips that wrap, each with a small x at its end to remove it",
+                  "Muted chip fill with dark text"
+                ],
+                "missing": [
+                  "Three parts per chip: bold label, muted operator, bold value",
+                  "A sunken strip holding the chips, with Save segment and Clear all at its right end",
+                  "Tooltips on the icon-only buttons"
+                ],
+                "differs": [
+                  "Fully rounded pills with one word each; Umami's chips are 6px-radius tiles with a hairline border",
+                  "Tags someone typed; Umami's chips are filters read from the URL that filter the whole dashboard"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/input/FilterBar.tsx",
+            "line": 20,
+            "component": "FilterBar",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/FilterBar.tsx#L20"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Two filters applied: Path is /guides/sync and Country is France, with Save segment and Clear all"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Path chip's remove icon: only the cursor changes"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on Save segment: a ring around the bookmark button and its tooltip"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "filters-listed", "check": "The applied filters are a list, so their count is announced", "pass": false, "note": "the chips are divs in a div (div): nothing says there are 2 filters" },
+              { "id": "filter-remove-reachable", "check": "Tab reaches each chip's remove control", "pass": false, "note": "the remove icons are spans with a click handler and no tab stop; Tab in the bar went to Save segment, button" },
+              { "id": "filter-remove-named", "check": "Each remove control is named for the filter it removes", "pass": false, "note": "the remove icon has no role and no name (its svg is aria-hidden)" },
+              { "id": "filter-remove-keyboard", "check": "Enter on a chip's remove control removes that filter", "pass": false, "note": "focus on the remove icon false; chips 2 → 2" },
+              { "id": "clear-all-named", "check": "The clear-all button has an accessible name", "pass": false, "note": "an icon-only button: its \"Clear all\" is a tooltip, not its name" },
+              { "id": "clear-all-activates", "check": "Enter on clear all removes every filter", "pass": true },
+              { "id": "save-segment-opens", "check": "Enter on Save segment opens the segment dialog", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:38:20.681Z"
+            }
+          }
         }
       ]
     },

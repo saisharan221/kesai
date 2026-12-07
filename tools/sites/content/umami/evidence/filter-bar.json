@@ -1,0 +1,1014 @@
+{
+  "capturedAt": "2026-12-07T04:38:29.175Z",
+  "instance": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "source": {
+    "chosen": {
+      "path": "src/components/input/FilterBar.tsx",
+      "line": 20,
+      "component": "FilterBar",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/FilterBar.tsx#L20",
+      "text": "export function FilterBar({ websiteId }: { websiteId?: string }) {"
+    },
+    "tagged": {
+      "path": "src/components/input/FilterBar.tsx",
+      "line": 225,
+      "component": "FilterItem",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/FilterBar.tsx#L225",
+      "element": "Row",
+      "text": "<Row",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "overview.filter-bar.default.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0412
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 54
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f5f5f5",
+        "observed": "#f5f5f5",
+        "share": 0.975,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "overview.filter-bar.default.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0412
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 54
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.975,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "overview.filter-bar.default.phone.webp",
+      "box": {
+        "x": 0.0103,
+        "y": 0.423,
+        "w": 0.9795,
+        "h": 0.1943
+      },
+      "rect": {
+        "x": 12,
+        "y": 365,
+        "width": 366,
+        "height": 148
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f5f5f5",
+        "observed": "#f5f5f5",
+        "share": 0.965,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "overview.filter-bar.hover.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0412
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 54
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f5f5f5",
+        "observed": "#f5f5f5",
+        "share": 0.975,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "overview.filter-bar.hover.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0412
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 54
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.975,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "overview.filter-bar.focus.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0412
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 54
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f5f5f5",
+        "observed": "#f5f5f5",
+        "share": 0.95,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "overview.filter-bar.focus.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0412
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 54
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.951,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not captured: Save segment opens a separate dialog (SegmentEditForm), another part",
+    "selected": "not applicable: chips are not selectable",
+    "filled": "not applicable: there is no input in the bar",
+    "empty": "not applicable: with no filters the bar is not rendered at all",
+    "loading": "not applicable: the chips come from the URL, nothing loads",
+    "error": "not applicable: nothing in the bar can fail",
+    "disabled": "not applicable: nothing in the bar is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "filters-listed",
+      "check": "The applied filters are a list, so their count is announced",
+      "pass": false,
+      "note": "the chips are divs in a div (div): nothing says there are 2 filters",
+      "observed": {
+        "role": "div",
+        "items": [
+          "div",
+          "div"
+        ]
+      }
+    },
+    {
+      "id": "filter-remove-reachable",
+      "check": "Tab reaches each chip's remove control",
+      "pass": false,
+      "note": "the remove icons are spans with a click handler and no tab stop; Tab in the bar went to Save segment, button",
+      "observed": {
+        "seen": [
+          {
+            "name": "",
+            "tag": "button",
+            "inBar": false
+          },
+          {
+            "name": "Last 24 hours",
+            "tag": "button",
+            "inBar": false
+          },
+          {
+            "name": "Save segment",
+            "tag": "button",
+            "inBar": true
+          },
+          {
+            "name": "",
+            "tag": "button",
+            "inBar": true
+          },
+          {
+            "name": "Notes",
+            "tag": "button",
+            "inBar": false
+          },
+          {
+            "name": "Path",
+            "tag": "button",
+            "inBar": false
+          }
+        ],
+        "removable": 0
+      }
+    },
+    {
+      "id": "filter-remove-named",
+      "check": "Each remove control is named for the filter it removes",
+      "pass": false,
+      "note": "the remove icon has no role and no name (its svg is aria-hidden)",
+      "observed": {
+        "label": null,
+        "role": null,
+        "title": null
+      }
+    },
+    {
+      "id": "filter-remove-keyboard",
+      "check": "Enter on a chip's remove control removes that filter",
+      "pass": false,
+      "note": "focus on the remove icon false; chips 2 → 2",
+      "observed": {
+        "focused": false,
+        "before": 2,
+        "after": 2,
+        "url": "?path=eq.%2Fguides%2Fsync&country=eq.FR"
+      }
+    },
+    {
+      "id": "clear-all-named",
+      "check": "The clear-all button has an accessible name",
+      "pass": false,
+      "note": "an icon-only button: its \"Clear all\" is a tooltip, not its name",
+      "observed": {
+        "label": null,
+        "labelledby": null,
+        "describedby": null,
+        "text": ""
+      }
+    },
+    {
+      "id": "clear-all-activates",
+      "check": "Enter on clear all removes every filter",
+      "pass": true,
+      "observed": {
+        "after": 0,
+        "url": ""
+      }
+    },
+    {
+      "id": "save-segment-opens",
+      "check": "Enter on Save segment opens the segment dialog",
+      "pass": true,
+      "observed": {
+        "dialog": 1
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          "#base-ui-_r_10_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".dark-theme.bg-interactive.p-2:nth-child(1) > .gap-4.items-center[data-kesai-component=\"FilterItem\"] > .gap-2.items-center[data-kesai-component=\"FilterItem\"] > .text-fg-muted[data-kesai-component=\"FilterItem\"][data-kesai-el=\"Text\"]",
+          ".dark-theme.bg-interactive.p-2:nth-child(2) > .gap-4.items-center[data-kesai-component=\"FilterItem\"] > .gap-2.items-center[data-kesai-component=\"FilterItem\"] > .text-fg-muted[data-kesai-component=\"FilterItem\"][data-kesai-el=\"Text\"]"
+        ]
+      }
+    ],
+    "passes": 11,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:38:20.681Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "bar",
+        "property": "padding",
+        "value": "8px",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 96
+        }
+      },
+      {
+        "element": "bar",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 93
+        }
+      },
+      {
+        "element": "bar",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "bar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "bar",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "bar",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "bar",
+        "property": "background",
+        "value": "#f5f5f5",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 97
+        }
+      },
+      {
+        "element": "bar",
+        "property": "height",
+        "value": "54px"
+      },
+      {
+        "element": "bar",
+        "property": "width",
+        "value": "1136px"
+      },
+      {
+        "element": "chip",
+        "property": "padding",
+        "value": "8px",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 227
+        }
+      },
+      {
+        "element": "chip",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 230
+        }
+      },
+      {
+        "element": "chip",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "chip",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "chip",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "chip",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "chip",
+        "property": "background",
+        "value": "#f5f5f5"
+      },
+      {
+        "element": "chip",
+        "property": "border",
+        "value": "1px solid #d4d4d4",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 226
+        }
+      },
+      {
+        "element": "chip",
+        "property": "height",
+        "value": "38px"
+      },
+      {
+        "element": "chip",
+        "property": "width",
+        "value": "194.5px"
+      },
+      {
+        "element": "chip-label",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "chip-label",
+        "property": "fontWeight",
+        "value": "700",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 241
+        }
+      },
+      {
+        "element": "chip-label",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "chip-label",
+        "property": "color",
+        "value": "#171717",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 241
+        }
+      },
+      {
+        "element": "chip-label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "chip-label",
+        "property": "width",
+        "value": "30.9px"
+      },
+      {
+        "element": "chip-operator",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "chip-operator",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "chip-operator",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "chip-operator",
+        "property": "color",
+        "value": "#737373",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 244
+        }
+      },
+      {
+        "element": "chip-operator",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "chip-operator",
+        "property": "width",
+        "value": "11.2px"
+      },
+      {
+        "element": "chip-value",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "chip-value",
+        "property": "fontWeight",
+        "value": "700",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 247
+        }
+      },
+      {
+        "element": "chip-value",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "chip-value",
+        "property": "color",
+        "value": "#171717",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 246
+        }
+      },
+      {
+        "element": "chip-value",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "chip-value",
+        "property": "width",
+        "value": "90.5px"
+      },
+      {
+        "element": "chip-remove",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 253
+        }
+      },
+      {
+        "element": "chip-remove",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "chip-remove",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "chip-remove",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "chip-remove",
+        "property": "height",
+        "value": "12px"
+      },
+      {
+        "element": "chip-remove",
+        "property": "width",
+        "value": "12px"
+      },
+      {
+        "element": "save-segment",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "save-segment",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "save-segment",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "save-segment",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "save-segment",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "save-segment",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "save-segment",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "save-segment",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "save-segment",
+        "property": "width",
+        "value": "48px"
+      },
+      {
+        "element": "clear-all",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "clear-all",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "clear-all",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "clear-all",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "clear-all",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "clear-all",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "clear-all",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "clear-all",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "clear-all",
+        "property": "width",
+        "value": "48px"
+      },
+      {
+        "element": "bar",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "bar",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 97
+        }
+      },
+      {
+        "element": "chip",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 226
+        }
+      },
+      {
+        "element": "chip-label",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 241
+        }
+      },
+      {
+        "element": "chip-operator",
+        "property": "color",
+        "value": "#a1a1a1",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 244
+        }
+      },
+      {
+        "element": "chip-value",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/input/FilterBar.tsx",
+          "line": 246
+        }
+      },
+      {
+        "element": "chip-remove",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "save-segment",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "clear-all",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "save-segment",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "clear-all",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:38:20.731Z",
+    "elements": [
+      {
+        "element": "bar",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.172,
+          "w": 0.9748,
+          "h": 0.648
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chip",
+        "rect": {
+          "x": 0.0195,
+          "y": 0.268,
+          "w": 0.1669,
+          "h": 0.456
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chip-label",
+        "rect": {
+          "x": 0.0272,
+          "y": 0.376,
+          "w": 0.0265,
+          "h": 0.24
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chip-operator",
+        "rect": {
+          "x": 0.0606,
+          "y": 0.376,
+          "w": 0.0096,
+          "h": 0.24
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chip-value",
+        "rect": {
+          "x": 0.077,
+          "y": 0.376,
+          "w": 0.0776,
+          "h": 0.24
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chip-remove",
+        "rect": {
+          "x": 0.1684,
+          "y": 0.424,
+          "w": 0.0103,
+          "h": 0.144
+        },
+        "variant": "light"
+      },
+      {
+        "element": "save-segment",
+        "rect": {
+          "x": 0.8982,
+          "y": 0.28,
+          "w": 0.0412,
+          "h": 0.432
+        },
+        "variant": "light"
+      },
+      {
+        "element": "clear-all",
+        "rect": {
+          "x": 0.9394,
+          "y": 0.28,
+          "w": 0.0412,
+          "h": 0.432
+        },
+        "variant": "light"
+      },
+      {
+        "element": "bar",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.172,
+          "w": 0.9748,
+          "h": 0.648
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "rect": {
+          "x": 0.0195,
+          "y": 0.268,
+          "w": 0.1669,
+          "h": 0.456
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chip-label",
+        "rect": {
+          "x": 0.0272,
+          "y": 0.376,
+          "w": 0.0265,
+          "h": 0.24
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chip-operator",
+        "rect": {
+          "x": 0.0606,
+          "y": 0.376,
+          "w": 0.0096,
+          "h": 0.24
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chip-value",
+        "rect": {
+          "x": 0.077,
+          "y": 0.376,
+          "w": 0.0776,
+          "h": 0.24
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chip-remove",
+        "rect": {
+          "x": 0.1684,
+          "y": 0.424,
+          "w": 0.0103,
+          "h": 0.144
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "save-segment",
+        "rect": {
+          "x": 0.8982,
+          "y": 0.28,
+          "w": 0.0412,
+          "h": 0.432
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "clear-all",
+        "rect": {
+          "x": 0.9394,
+          "y": 0.28,
+          "w": 0.0412,
+          "h": 0.432
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through-filters",
+      "file": "recordings/overview.filter-bar.tab-through-filters.light.webm",
+      "frames": [
+        "recordings/overview.filter-bar.tab-through-filters.01.light.webp",
+        "recordings/overview.filter-bar.tab-through-filters.02.light.webp",
+        "recordings/overview.filter-bar.tab-through-filters.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the date range (it comes before the bar in Tab order)"
+        },
+        {
+          "key": "Tab",
+          "note": "Save segment: both chips' remove icons were skipped"
+        },
+        {
+          "key": "Tab",
+          "note": "Clear all: read as a bare button, with no name"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5519
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through-filters",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Save segment"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:38:29.175Z"
+  },
+  "refusedHosts": []
+}

@@ -107,6 +107,17 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     filled: [{ type: INPUT, text: "fern" }],
     empty: [{ type: INPUT, text: "zzz" }],
   },
+  "umami/filter-bar": {
+    hover: [
+      {
+        hover: () =>
+          withText('[data-kesai-part="filter-bar"] [data-kesai-item]', "Path")()?.querySelector(
+            "[data-kesai-remove]",
+          ),
+      },
+    ],
+    focus: [{ focus: q('[data-kesai-part="filter-bar"] [data-kesai-save]') }],
+  },
   "umami/metrics-bar": {
     hover: [
       {

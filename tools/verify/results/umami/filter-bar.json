@@ -1,0 +1,950 @@
+{
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "filters-listed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "filter-remove-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "filter-remove-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "filter-remove-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "clear-all-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "clear-all-activates",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "save-segment-opens",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.98,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.98
+      }
+    ],
+    "size": {
+      "score": 0.999,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 54
+          },
+          "original": {
+            "w": 1136,
+            "h": 54
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 54
+          },
+          "original": {
+            "w": 1136,
+            "h": 54
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 366,
+            "h": 148
+          },
+          "original": {
+            "w": 366,
+            "h": 148
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 54
+          },
+          "original": {
+            "w": 1136,
+            "h": 54
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 54
+          },
+          "original": {
+            "w": 1136,
+            "h": 54
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 54
+          },
+          "original": {
+            "w": 1136,
+            "h": 54
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 54
+          },
+          "original": {
+            "w": 1136,
+            "h": 54
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:41:55.799Z",
+  "kitHash": "kh1:sha256:cad185d6f31bd1d8557a5bf7090cdf15c7d73d3514cc89de4697ce6e6ff6402c",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/umami/filter-bar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/filter-bar/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/umami/filter-bar/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/umami/filter-bar/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/filter-bar/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/umami/filter-bar/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/filter-bar/kit-focus-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 9,
+      "checks": [
+        {
+          "id": "filters-listed",
+          "pass": false,
+          "note": "0 of 2 chips are list items: the filter count is never said",
+          "kind": "keyboard"
+        },
+        {
+          "id": "filter-remove-reachable",
+          "pass": false,
+          "note": "Tab reached 0 of 2 remove controls",
+          "kind": "keyboard"
+        },
+        {
+          "id": "filter-remove-named",
+          "pass": false,
+          "note": "The remove control is named \"\": nothing says what it removes",
+          "kind": "keyboard"
+        },
+        {
+          "id": "filter-remove-keyboard",
+          "pass": false,
+          "note": "The remove control cannot take keyboard focus",
+          "kind": "keyboard"
+        },
+        {
+          "id": "clear-all-named",
+          "pass": false,
+          "note": "Clear all is an icon-only button with no name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "clear-all-activates",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "save-segment-opens",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "Still violated, as on the original. axe button-name (critical, 1 node): Buttons must have discernible text; in default.light, default.dark, default.phone, hover.light, …",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "Still violated, as on the original. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.phone, hover.light, focus.light",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.99,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 1
+        }
+      ],
+      "size": {
+        "score": 0.999,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 54
+            },
+            "original": {
+              "w": 1136,
+              "h": 54
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 54
+            },
+            "original": {
+              "w": 1136,
+              "h": 54
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 366,
+              "h": 148
+            },
+            "original": {
+              "w": 366,
+              "h": 148
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 54
+            },
+            "original": {
+              "w": 1136,
+              "h": 54
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 54
+            },
+            "original": {
+              "w": 1136,
+              "h": 54
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 54
+            },
+            "original": {
+              "w": 1136,
+              "h": 54
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 54
+            },
+            "original": {
+              "w": 1136,
+              "h": 54
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T04:39:48.553Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3452/demo/?part=umami/filter-bar",
+      "checkedAt": "2026-12-07T04:41:55.799Z",
+      "kitHash": "kh1:sha256:cad185d6f31bd1d8557a5bf7090cdf15c7d73d3514cc89de4697ce6e6ff6402c",
+      "behaviour": {
+        "passed": 9,
+        "total": 9,
+        "checks": [
+          {
+            "id": "filters-listed",
+            "pass": true,
+            "observed": {
+              "chips": 2,
+              "listed": 2
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "filter-remove-reachable",
+            "pass": true,
+            "observed": {
+              "chips": 2,
+              "reached": 2
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "filter-remove-named",
+            "pass": true,
+            "observed": {
+              "name": "Remove filter: Path Is /guides/sync"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "filter-remove-keyboard",
+            "pass": true,
+            "observed": {
+              "focused": true,
+              "before": 2,
+              "after": 1
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "clear-all-named",
+            "pass": true,
+            "observed": {
+              "name": "Clear all"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "clear-all-activates",
+            "pass": true,
+            "observed": {
+              "after": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "save-segment-opens",
+            "pass": true,
+            "observed": {
+              "runs": 1,
+              "dialogs": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 98,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 148
+              },
+              "original": {
+                "w": 366,
+                "h": 148
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-filters",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Remove filter: Path Is /guides/sync"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Remove filter: Country Is France"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Save segment"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:41:59.736Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002?path=eq.%2Fguides%2Fsync&country=eq.FR",
+      "checkedAt": "2026-12-07T04:39:48.553Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 9,
+        "checks": [
+          {
+            "id": "filters-listed",
+            "pass": false,
+            "note": "0 of 2 chips are list items: the filter count is never said",
+            "observed": {
+              "chips": 2,
+              "listed": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "filter-remove-reachable",
+            "pass": false,
+            "note": "Tab reached 0 of 2 remove controls",
+            "observed": {
+              "chips": 2,
+              "reached": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "filter-remove-named",
+            "pass": false,
+            "note": "The remove control is named \"\": nothing says what it removes",
+            "observed": {
+              "name": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "filter-remove-keyboard",
+            "pass": false,
+            "note": "The remove control cannot take keyboard focus",
+            "observed": {
+              "focused": false,
+              "before": 2,
+              "after": 2
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "clear-all-named",
+            "pass": false,
+            "note": "Clear all is an icon-only button with no name",
+            "observed": {
+              "name": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "clear-all-activates",
+            "pass": true,
+            "observed": {
+              "after": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "save-segment-opens",
+            "pass": true,
+            "observed": {
+              "runs": 0,
+              "dialogs": 1
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "Still violated, as on the original. axe button-name (critical, 1 node): Buttons must have discernible text; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "Still violated, as on the original. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.phone, hover.light, focus.light",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 148
+              },
+              "original": {
+                "w": 366,
+                "h": 148
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 100,
+            "structure": 1,
+            "colour": 0.999,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 54
+              },
+              "original": {
+                "w": 1136,
+                "h": 54
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-filters",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Save segment"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:38:29.175Z"
+      }
+    }
+  ]
+}
