@@ -70,6 +70,7 @@ export interface DesignSessionState {
   screens?: string[];
   decisions?: string[];
   exceptions?: string[];
+  approvedBy?: "user" | "none";
 }
 
 export interface StoredAuditMeta {
@@ -337,6 +338,9 @@ export function mergeSessionState(
 
   const exceptions = mergeExceptions(base?.exceptions, patch.exceptions);
   if (exceptions !== undefined) out.exceptions = exceptions;
+
+  const approvedBy = patch.approvedBy !== undefined ? patch.approvedBy : base?.approvedBy;
+  if (approvedBy !== undefined) out.approvedBy = approvedBy;
 
   return out;
 }

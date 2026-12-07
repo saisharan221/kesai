@@ -53,9 +53,20 @@ export async function resolveReferences(
   provider: SitesProvider | undefined,
   names: readonly string[],
   siteUrl: string,
-): Promise<{ resolved: ResolvedRef[]; unknown: string[] }> {
+  pattern?: string,
+): Promise<{
+  resolved: ResolvedRef[];
+  unknown: string[];
+  exactPatternCount?: number;
+  totalRefCount?: number;
+}> {
   if (!names.length || !provider?.configured) return { resolved: [], unknown: [] };
   const all: ReferenceRecord[] = await provider.listReferences();
+  const exactPatternCount = pattern
+    ? all.filter((r) =>
+        r.screen.patterns.includes(pattern as ReferenceRecord["screen"]["patterns"][number]),
+      ).length
+    : undefined;
   const resolved: ResolvedRef[] = [];
   const unknown: string[] = [];
   for (const raw of names) {
@@ -90,7 +101,7 @@ export async function resolveReferences(
       specs,
     });
   }
-  return { resolved, unknown };
+  return { resolved, unknown, exactPatternCount, totalRefCount: all.length };
 }
 
 const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
@@ -192,11 +203,24 @@ const compositionSchema = z
   .max(4)
   .describe("The Composition step: 2–3 placement decisions, each from a reference.");
 
+const protectedBrandSchema = z
+  .object({
+    palette: z.array(z.string().min(1).max(40)).max(6).optional(),
+    imagery: z.string().min(1).max(200).optional(),
+    radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
+    surface: z.string().min(1).max(200).optional(),
+    reason: z.string().min(1).max(300).optional(),
+  })
+  .describe(
+    "Existing brand tokens to preserve during bold/overhaul redesigns so real palette, imagery, warmth, or radius are not stripped.",
+  );
+
 const specsSchema = z
   .object({
     character: characterSchema.optional(),
     shape: shapeSchema.optional(),
     composition: compositionSchema.optional(),
+    protectedBrand: protectedBrandSchema.optional(),
     typeSizes: z.array(z.number().positive().max(200)).max(8).optional(),
     spacing: z.array(z.number().nonnegative().max(400)).max(8).optional(),
     radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
@@ -302,6 +326,7 @@ function extractSessionPatch(
   if (input.screens !== undefined) patch.screens = input.screens;
   if (input.decisions !== undefined) patch.decisions = input.decisions;
   if (input.exceptions !== undefined) patch.exceptions = input.exceptions;
+  if (input.approvedBy !== undefined) patch.approvedBy = input.approvedBy;
   return patch;
 }
 
@@ -446,6 +471,12 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .max(MAX_EXCEPTIONS)
           .optional()
           .describe("Deliberate keeps as `check-id: reason` (reason ≥3 words)."),
+        approvedBy: z
+          .enum(["user", "none"])
+          .optional()
+          .describe(
+            'Set `"user"` once the human has approved the visual direction before coding (clears the bold/overhaul direction-checkpoint note).',
+          ),
         console: z
           .array(
             z.union([
@@ -580,14 +611,27 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
 
       let refs: Awaited<ReturnType<typeof resolveReferences>> = { resolved: [], unknown: [] };
       try {
-        refs = await resolveReferences(deps.sites, mergedInput.references ?? [], siteUrl);
+        refs = await resolveReferences(
+          deps.sites,
+          mergedInput.references ?? [],
+          siteUrl,
+          mergedInput.pattern,
+        );
       } catch {
         // References are optional context: a database hiccup must not block the check.
       }
+      const sparsePatternRefs =
+        refs.totalRefCount !== undefined &&
+        refs.totalRefCount >= 3 &&
+        refs.exactPatternCount !== undefined &&
+        refs.exactPatternCount < 3
+          ? refs.exactPatternCount
+          : undefined;
       const out = checkDesign({
         ...mergedInput,
         resolvedRefs: refs.resolved,
         unknownRefs: refs.unknown,
+        ...(sparsePatternRefs !== undefined ? { sparsePatternRefs } : {}),
       });
 
       if (extraMissing.length) {

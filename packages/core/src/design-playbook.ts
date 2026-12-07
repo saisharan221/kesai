@@ -8,7 +8,7 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.8";
+export const PLAYBOOK_VERSION = "2026-12-07.v3.9";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
 export const CHECK_COUNT = 66;
@@ -48,11 +48,10 @@ export const AGGRESSIVENESS_GUIDE: Record<Aggressiveness, AggressivenessGuide> =
     label: "Overhaul (first-principles redesign)",
     when: "Full visual and architectural reset.",
     structuralBar:
-      "Treat existing layout, tokens, palette, and card wrappers as disposable; rebuild from scratch around the job, data contract, and references.",
+      "Treat weak layout, card wrappers, and default tokens as disposable — but write a keep-list vs replace-list first so real brand assets (imagery, palette, offer) survive.",
     rules: [
-      "Re-sequence the first viewport around the working surface, replace weak blocks with catalog components, commit to new scale/surface/shape/accent.",
-      "Resolve every `fail` and `warn` in `check_design`; Before vs After must read as a different tier of product.",
-      "Zero tells ≠ appeal: inspect `imageLight`/`imageDark` previews (`compare_components`/`search_components`) and commit to a real visual focal point (preview, canvas/SVG, chart).",
+      "Keep-list vs replace-list: protect real brand palette, hero photo/media, and working conversion copy via `specs.protectedBrand`; never strip warmth/imagery into a cold B&W wireframe without an equal or stronger replacement.",
+      "Show 2–3 named contrasting directions for user sign-off (`approvedBy: 'user'`) before coding; resolve fails and non-excepted warnings in `check_design` (hygiene score, not visual appeal).",
     ],
   },
 };
@@ -101,7 +100,7 @@ export const WORKFLOW: Step[] = [
     do: [
       "Who uses it, the one job they come to do, how often (daily tool vs one visit), and the mode: `platform` (in-product UI people work in) or `website` (pages that explain and convince).",
       "Name what this product does that a generic version would not (a domain object, verb, shortcut or piece of evidence). That is where distinctiveness comes from, not decoration.",
-      "Set the dials (density, expression, theme, shape) and aggressiveness (`subtle` | `bold` | `overhaul`) from the brief with one reason each. On an existing UI, capture a BEFORE screenshot/audit first so you see every slop tell to kill; keep real brand identity, not sloppy templates or weak default tokens.",
+      "Set dials & aggressiveness (`subtle`|`bold`|`overhaul`). On existing UI, capture BEFORE and write a keep-list vs replace-list (`specs.protectedBrand` protects brand palette/imagery/radius).",
     ],
     output: "4–6 lines: user, job, frequency, mode, the distinctive thing, dials with reasons.",
   },
@@ -122,7 +121,7 @@ export const WORKFLOW: Step[] = [
     do: [
       "Decide ONE thing this screen does that a generic version would not, from the work itself or a reference's mechanism, never decoration, and inside the structure people expect (the pattern's Keep line: pricing keeps plan columns, a table keeps rows, settings keeps nav and sections, onboarding keeps steps): the key figure as the panel (one number far larger than the rest); one jump in scale; the action exactly where the need shows (re-assign beside the overloaded person); a list sorted by what needs attention; one confident colour that means something here.",
       "Record it as `specs.character` `{ decision, reason, hero?, accent? }` (`hero`: text of the figure that should be the largest type; `accent`: its #hex). check_design warns when it doesn't show.",
-      "Character is not a costume: no tasteful default (warm paper, serif display, italic accent word, mono caps, terracotta), eyebrows, glows or other tells.",
+      "Avoid both the warm-serif tasteful default AND the monochrome brutalist default (white/ink/1-accent/giant-number/2px/hairlines); fit the audience (B2B vs SMB vs consumer).",
     ],
     output: "One decision with its reason, as specs.character.",
   },
@@ -150,7 +149,7 @@ export const WORKFLOW: Step[] = [
     do: [
       "Write the spec before code, starting from your main reference's measured `specs`: type sizes (usually 4–6), spacing steps, radius (from the Shape step), accent count (usually 1, plus status colours), fonts, density, and a component per part (each reference lists matched installable components).",
       "Each value gets a reason tied to the brief or a reference ('14px body: dense daily table, matches <reference>'). 'Library default' is not a reason; 'the default fits because…' is.",
-      "Keep `specs.character`, `specs.shape` and `specs.composition` in the block. Pass `references` (`site/screen`) to `check_design`; drift from your specs fails, drift from the first reference's specs warns.",
+      "Include `specs.character`, `shape`, `composition`, and `protectedBrand`. On `bold`/`overhaul` redesigns, show 2–3 named directions for user sign-off (`approvedBy: 'user'`) before coding.",
     ],
     output: "A spec block with a reason per value.",
   },
@@ -943,5 +942,11 @@ export const CALIBRATION: Calibration[] = [
     case: "An operations screen whose job is watching four live counters, shown as four equal tiles with plain labels and no icons.",
     expect:
       "Keep it: the row is the job. Record an exception for card-row with that reason; still check contrast and tabular figures.",
+  },
+  {
+    id: "decent-marketing-aggressive",
+    case: "An existing SMB lead-gen landing page with warm paper background, a real hero photo, coloured section bands, and working conversion copy; the user says 'be aggressive'.",
+    expect:
+      "Write a keep-list (hero photo, warmth, brand palette, offer) vs replace-list (cluttered cards, weak hierarchy, slop marks) first and protect brand tokens in specs.protectedBrand; propose 2–3 contrasting directions for user approval before coding. Never strip the page into a cold B&W wireframe just to chase a zero-tell score.",
   },
 ];
