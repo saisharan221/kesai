@@ -136,6 +136,9 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       { focus: q('[data-kesai-part="send-dialog"] [data-kesai-target~="focus"]'), select: true },
     ],
   },
+  "documenso/command-menu": {
+    filled: [{ type: q('[data-kesai-part="command-menu"] [data-kesai-input]'), text: "lease" }],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
