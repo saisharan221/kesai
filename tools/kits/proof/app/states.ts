@@ -118,6 +118,14 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     ],
     focus: [{ focus: q('[data-kesai-part="filter-bar"] [data-kesai-save]') }],
   },
+  "umami/website-settings": {
+    focus: [{ focus: q('[data-kesai-part="website-settings"] input[name="name"]') }],
+    // Name emptied, then the form submitted as Enter in the field does: Required shows under it.
+    error: [
+      { type: q('[data-kesai-part="website-settings"] input[name="name"]'), text: "" },
+      { click: q('[data-kesai-part="website-settings"] button[type="submit"]') },
+    ],
+  },
   "umami/world-map": {
     // Germany: the 41st country path. Pointer events place the tooltip, as a real pointer does.
     hover: [

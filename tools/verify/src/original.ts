@@ -140,6 +140,15 @@ export const ORIGINALS: Record<string, Original> = {
       ready: "path.rsm-geography",
     },
   },
+  "umami/website-settings": {
+    url: "http://localhost:3040/settings/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The form stands on the settings page: nothing opens it. Its checks refuse API writes.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(> form[data-kesai-component="WebsiteEditForm"])',
+      ready: 'form[data-kesai-component="WebsiteEditForm"] input[name="name"]',
+    },
+  },
   "excalidraw/toolbar": {
     url: "http://localhost:3030/",
     adapter: {

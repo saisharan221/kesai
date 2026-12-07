@@ -1,0 +1,951 @@
+{
+  "capturedAt": "2026-12-07T05:07:13.271Z",
+  "instance": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "source": {
+    "chosen": {
+      "path": "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx",
+      "line": 5,
+      "component": "WebsiteEditForm",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx#L5",
+      "text": "export function WebsiteEditForm({ websiteId, onSave }: { websiteId: string; onSave?: () => void }) {"
+    },
+    "tagged": {
+      "path": "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx",
+      "line": 23,
+      "component": "WebsiteEditForm",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx#L23",
+      "element": "Form",
+      "text": "<Form onSubmit={handleSubmit} error={getErrorMessage(error)} values={website}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "website-settings.website-settings.default.light.webp",
+      "box": {
+        "x": 0.3056,
+        "y": 0.1418,
+        "w": 0.5667,
+        "h": 0.1906
+      },
+      "rect": {
+        "x": 448,
+        "y": 249,
+        "width": 800,
+        "height": 308
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.959,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "website-settings.website-settings.default.dark.webp",
+      "box": {
+        "x": 0.3056,
+        "y": 0.1418,
+        "w": 0.5667,
+        "h": 0.1906
+      },
+      "rect": {
+        "x": 448,
+        "y": 249,
+        "width": 800,
+        "height": 308
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.859,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "website-settings.website-settings.default.phone.webp",
+      "box": {
+        "x": 0.0103,
+        "y": 0.3472,
+        "w": 0.9795,
+        "h": 0.3839
+      },
+      "rect": {
+        "x": 12,
+        "y": 301,
+        "width": 366,
+        "height": 308
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.915,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "website-settings.website-settings.focus.light.webp",
+      "box": {
+        "x": 0.3056,
+        "y": 0.1418,
+        "w": 0.5667,
+        "h": 0.1906
+      },
+      "rect": {
+        "x": 448,
+        "y": 249,
+        "width": 800,
+        "height": 308
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.937,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "website-settings.website-settings.focus.dark.webp",
+      "box": {
+        "x": 0.3056,
+        "y": 0.1418,
+        "w": 0.5667,
+        "h": 0.1906
+      },
+      "rect": {
+        "x": 448,
+        "y": 249,
+        "width": 800,
+        "height": 308
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.836,
+        "distance": 0
+      }
+    },
+    {
+      "state": "error",
+      "variant": "light",
+      "file": "website-settings.website-settings.error.light.webp",
+      "box": {
+        "x": 0.3056,
+        "y": 0.1418,
+        "w": 0.5667,
+        "h": 0.2071
+      },
+      "rect": {
+        "x": 448,
+        "y": 249,
+        "width": 800,
+        "height": 336
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.949,
+        "distance": 2
+      }
+    },
+    {
+      "state": "error",
+      "variant": "dark",
+      "file": "website-settings.website-settings.error.dark.webp",
+      "box": {
+        "x": 0.3056,
+        "y": 0.1418,
+        "w": 0.5667,
+        "h": 0.2071
+      },
+      "rect": {
+        "x": 448,
+        "y": 249,
+        "width": 800,
+        "height": 336
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.857,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "hover": "not captured: pointer over Save only dims it to 90% opacity",
+    "open": "not applicable: the form has nothing that opens",
+    "selected": "not applicable: nothing in the form is selectable",
+    "filled": "not captured: an edited field looks like default (Umami shows no unsaved-changes mark)",
+    "empty": "not applicable: the fields always hold the website's saved values",
+    "loading": "not captured: Save would write to the database; the form only loads with the page",
+    "disabled": "not applicable: nothing in the form is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "fields-labelled",
+      "check": "Each field has a visible label tied to it",
+      "pass": true,
+      "observed": [
+        {
+          "name": "id",
+          "label": "Website ID"
+        },
+        {
+          "name": "name",
+          "label": "Name"
+        },
+        {
+          "name": "domain",
+          "label": "Domain"
+        }
+      ]
+    },
+    {
+      "id": "required-exposed",
+      "check": "Name and Domain are exposed as required",
+      "pass": false,
+      "note": "the rule lives in react-hook-form only: neither field has required or aria-required, so nothing says they must be filled until Save fails",
+      "observed": [
+        {
+          "name": "name",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "enter-validates",
+      "check": "Enter in an emptied Name shows Required and saves nothing",
+      "pass": true,
+      "observed": {
+        "error": "Required",
+        "writes": []
+      }
+    },
+    {
+      "id": "errors-described",
+      "check": "An invalid field is marked invalid and described by its error",
+      "pass": true,
+      "observed": {
+        "invalid": "true",
+        "described": "Invalid domain. Do not include http/https."
+      }
+    },
+    {
+      "id": "invalid-focus-first",
+      "check": "Save with an invalid field moves focus to the first invalid field",
+      "pass": false,
+      "note": "focus stays on button \"Save\": a keyboard user is left on Save, away from the field to fix",
+      "observed": {
+        "tag": "button",
+        "name": "Save",
+        "src": "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx:50"
+      }
+    },
+    {
+      "id": "error-text-contrast",
+      "check": "Error text meets 4.5:1 contrast on the panel",
+      "pass": false,
+      "note": "\"Required\" is rgb(251,44,54) on rgb(255,255,255): 3.81:1",
+      "observed": {
+        "ratio": 3.81,
+        "fg": "251,44,54",
+        "bg": "255,255,255"
+      }
+    },
+    {
+      "id": "copy-named",
+      "check": "The copy button says what it copies",
+      "pass": false,
+      "note": "named \"Copy\": the page has two copy buttons with that name (the tracking code's too)",
+      "observed": {
+        "name": "Copy"
+      }
+    },
+    {
+      "id": "copy-announced",
+      "check": "Copying the website ID is announced",
+      "pass": false,
+      "note": "nothing is said: the name stays \"Copy\" and no live region speaks (only the icon changes)",
+      "observed": {
+        "live": [
+          ""
+        ],
+        "name": "Copy",
+        "copied": null
+      }
+    },
+    {
+      "id": "id-read-only",
+      "check": "The website ID can be read and copied but not edited",
+      "pass": true,
+      "observed": {
+        "readOnly": true,
+        "changed": false
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "button[type=\"submit\"]"
+        ]
+      }
+    ],
+    "passes": 18,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T05:07:05.358Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "panel",
+        "property": "padding",
+        "value": "24px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 53
+        }
+      },
+      {
+        "element": "panel",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 59
+        }
+      },
+      {
+        "element": "panel",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 56
+        }
+      },
+      {
+        "element": "panel",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "panel",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "panel",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "panel",
+        "property": "border",
+        "value": "1px solid #d4d4d4",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "panel",
+        "property": "height",
+        "value": "308px"
+      },
+      {
+        "element": "panel",
+        "property": "width",
+        "value": "800px"
+      },
+      {
+        "element": "label",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "label",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "fontWeight",
+        "value": "600"
+      },
+      {
+        "element": "label",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "label",
+        "property": "height",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "width",
+        "value": "750px"
+      },
+      {
+        "element": "id-field",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "id-field",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "id-field",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "id-field",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "id-field",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "id-field",
+        "property": "background",
+        "value": "#fafafa"
+      },
+      {
+        "element": "id-field",
+        "property": "border",
+        "value": "1px solid #d4d4d4"
+      },
+      {
+        "element": "id-field",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+      },
+      {
+        "element": "id-field",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "id-field",
+        "property": "width",
+        "value": "750px"
+      },
+      {
+        "element": "copy",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "copy",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "copy",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "copy",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "copy",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "copy",
+        "property": "color",
+        "value": "#737373"
+      },
+      {
+        "element": "copy",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "copy",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "copy",
+        "property": "width",
+        "value": "24px"
+      },
+      {
+        "element": "field",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "field",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "field",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "field",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "field",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "field",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "field",
+        "property": "border",
+        "value": "1px solid #d4d4d4"
+      },
+      {
+        "element": "field",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+      },
+      {
+        "element": "field",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "field",
+        "property": "width",
+        "value": "750px"
+      },
+      {
+        "element": "save",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "save",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "save",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "save",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "save",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "save",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "save",
+        "property": "color",
+        "value": "#fafafa"
+      },
+      {
+        "element": "save",
+        "property": "background",
+        "value": "#2b7fff"
+      },
+      {
+        "element": "save",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "save",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "save",
+        "property": "width",
+        "value": "66.8px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "panel",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "id-field",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "id-field",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "id-field",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark"
+      },
+      {
+        "element": "copy",
+        "property": "color",
+        "value": "#a1a1a1",
+        "variant": "dark"
+      },
+      {
+        "element": "field",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "field",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark"
+      },
+      {
+        "element": "field",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "id-field",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "id-field",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "id-field",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "copy",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "field",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "field",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "field",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "save",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T05:07:05.385Z",
+    "elements": [
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0.0177,
+          "y": 0.0425,
+          "w": 0.9646,
+          "h": 0.913
+        },
+        "variant": "light"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0478,
+          "y": 0.1166,
+          "w": 0.9043,
+          "h": 0.0415
+        },
+        "variant": "light"
+      },
+      {
+        "element": "id-field",
+        "rect": {
+          "x": 0.0478,
+          "y": 0.1818,
+          "w": 0.9043,
+          "h": 0.1067
+        },
+        "variant": "light"
+      },
+      {
+        "element": "copy",
+        "rect": {
+          "x": 0.9148,
+          "y": 0.1996,
+          "w": 0.0289,
+          "h": 0.0711
+        },
+        "variant": "light"
+      },
+      {
+        "element": "field",
+        "rect": {
+          "x": 0.0478,
+          "y": 0.3893,
+          "w": 0.9043,
+          "h": 0.1067
+        },
+        "variant": "light"
+      },
+      {
+        "element": "save",
+        "rect": {
+          "x": 0.8716,
+          "y": 0.7747,
+          "w": 0.0805,
+          "h": 0.1067
+        },
+        "variant": "light"
+      },
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0.0177,
+          "y": 0.0425,
+          "w": 0.9646,
+          "h": 0.913
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0478,
+          "y": 0.1166,
+          "w": 0.9043,
+          "h": 0.0415
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "id-field",
+        "rect": {
+          "x": 0.0478,
+          "y": 0.1818,
+          "w": 0.9043,
+          "h": 0.1067
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "copy",
+        "rect": {
+          "x": 0.9148,
+          "y": 0.1996,
+          "w": 0.0289,
+          "h": 0.0711
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "field",
+        "rect": {
+          "x": 0.0478,
+          "y": 0.3893,
+          "w": 0.9043,
+          "h": 0.1067
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "save",
+        "rect": {
+          "x": 0.8716,
+          "y": 0.7747,
+          "w": 0.0805,
+          "h": 0.1067
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through-the-form",
+      "file": "recordings/website-settings.website-settings.tab-through-the-form.light.webm",
+      "frames": [
+        "recordings/website-settings.website-settings.tab-through-the-form.01.light.webp",
+        "recordings/website-settings.website-settings.tab-through-the-form.02.light.webp",
+        "recordings/website-settings.website-settings.tab-through-the-form.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the website ID: said to be read only"
+        },
+        {
+          "key": "Tab",
+          "note": "Its copy button, read only as Copy: copy what?"
+        },
+        {
+          "key": "Tab",
+          "note": "Name: not said to be required"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5300
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through-the-form",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, Website ID, 00000000-0000-4000-8000-00000000a002, read only"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Copy, not disabled"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, Name, Tidepool Docs"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T05:07:13.271Z"
+  },
+  "refusedHosts": []
+}

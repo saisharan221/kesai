@@ -930,6 +930,190 @@
           }
         }
       ]
+    },
+    {
+      "slug": "website-settings",
+      "title": "Website settings",
+      "route": "/settings/websites/00000000-0000-4000-8000-00000000a002",
+      "patterns": [
+        "settings",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "form[data-kesai-component=\"WebsiteEditForm\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1700
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T05:04:15.548Z",
+      "width": 1440,
+      "height": 1700,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 4],
+        "accentCount": 2,
+        "accents": [
+          "#2b7fff",
+          "#fb2c36"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#171717",
+          "mutedText": "#737373",
+          "border": "#d4d4d4",
+          "accent": "#2b7fff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "website-settings",
+          "label": "Website settings form",
+          "summary": "A bordered panel: a read-only website ID with copy, Name and Domain fields, a blue Save.",
+          "type": "form",
+          "selector": "[data-kesai-src=\"src/components/common/Panel.tsx:52\"]:has(> form[data-kesai-component=\"WebsiteEditForm\"])",
+          "pad": 8,
+          "box": { "x": 0.3056, "y": 0.1418, "w": 0.5667, "h": 0.1906 },
+          "boxPhone": { "x": 0.0103, "y": 0.3472, "w": 0.9795, "h": 0.3839 },
+          "builtWith": {
+            "name": "react-zen Form and TextField in Umami WebsiteEditForm",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/app/(main)/websites/%5BwebsiteId%5D/settings/WebsiteEditForm.tsx",
+            "note": "zen Form wraps react-hook-form; FormField shows the rule message under the field."
+          },
+          "notes": "Labels are 14px semibold above 36px fields; the read-only ID sits on a grey raised fill with a copy icon inside; errors turn the border and text red.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "moduix-react/settings-page",
+              "score": 0.733,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A settings form: labelled text fields stacked in one panel",
+                  "A single save action at the bottom right"
+                ],
+                "missing": [
+                  "A read-only ID field with a copy button inside it",
+                  "Rule messages in red under a failing field"
+                ],
+                "differs": [
+                  "A page with tabs, a plan badge and two fields side by side; Umami is one narrow panel of three full-width fields",
+                  "Plain text rows with no boxed fields; Umami boxes every field in a 36px bordered input"
+                ]
+              }
+            },
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.628,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Semibold labels over full-width bordered fields",
+                  "A blue primary Save at the bottom right"
+                ],
+                "missing": [
+                  "A read-only ID field with a copy button inside it",
+                  "Domain validation with its own message"
+                ],
+                "differs": [
+                  "A modal with a title, close button, textarea and Cancel; Umami is an inline panel with Save only"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx",
+            "line": 5,
+            "component": "WebsiteEditForm",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx#L5"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Tidepool Docs as saved: its website ID read-only with a copy icon, Name and Domain filled, Save"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus in the Name field: a grey ring around it"
+            },
+            {
+              "state": "error",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Name cleared and Enter pressed in it: Required in red under a red-edged Name field",
+              "box": { "x": 0.3056, "y": 0.1418, "w": 0.5667, "h": 0.2071 }
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "fields-labelled", "check": "Each field has a visible label tied to it", "pass": true },
+              { "id": "required-exposed", "check": "Name and Domain are exposed as required", "pass": false, "note": "the rule lives in react-hook-form only: neither field has required or aria-required, so nothing says they must be filled until Save fails" },
+              { "id": "enter-validates", "check": "Enter in an emptied Name shows Required and saves nothing", "pass": true },
+              { "id": "errors-described", "check": "An invalid field is marked invalid and described by its error", "pass": true },
+              { "id": "invalid-focus-first", "check": "Save with an invalid field moves focus to the first invalid field", "pass": false, "note": "focus stays on button \"Save\": a keyboard user is left on Save, away from the field to fix" },
+              { "id": "error-text-contrast", "check": "Error text meets 4.5:1 contrast on the panel", "pass": false, "note": "\"Required\" is rgb(251,44,54) on rgb(255,255,255): 3.81:1" },
+              { "id": "copy-named", "check": "The copy button says what it copies", "pass": false, "note": "named \"Copy\": the page has two copy buttons with that name (the tracking code's too)" },
+              { "id": "copy-announced", "check": "Copying the website ID is announced", "pass": false, "note": "nothing is said: the name stays \"Copy\" and no live region speaks (only the icon changes)" },
+              { "id": "id-read-only", "check": "The website ID can be read and copied but not edited", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T05:07:05.358Z"
+            }
+          }
+        }
+      ]
     }
   ]
 }

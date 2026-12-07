@@ -30,6 +30,7 @@ import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
 import { filterBarState } from "./filterbar.ts";
 import { metricsBarState } from "./metricsbar.ts";
+import { settingsFormState } from "./settingsform.ts";
 import { type Adapter, ensureClosed, openPart } from "./suite.ts";
 import { tbFocusCell } from "./table.ts";
 import { tabsState } from "./tabs.ts";
@@ -199,6 +200,8 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
   if (filters !== undefined) return filters;
   const map = await worldMapState(page, a, state);
   if (map !== undefined) return map;
+  const form = await settingsFormState(page, a, state);
+  if (form !== undefined) return form;
   const table = await tableState(page, a, state);
   if (table !== undefined) return table;
   switch (state.state) {

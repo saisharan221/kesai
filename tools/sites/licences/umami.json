@@ -2,7 +2,7 @@
   "site": "umami",
   "repo": "https://github.com/umami-software/umami",
   "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
-  "generatedAt": "2026-12-07T04:54:01.309Z",
+  "generatedAt": "2026-12-07T05:11:34.959Z",
   "files": {
     "public/datamaps.world.json": {
       "licence": "MIT",
@@ -25,6 +25,14 @@
       "evidence": "LICENSE at /"
     },
     "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/app/(main)/websites/[websiteId]/settings/WebsiteSettings.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },

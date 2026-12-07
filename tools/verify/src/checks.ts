@@ -15,6 +15,7 @@ import "./tabs.ts";
 import "./metricsbar.ts";
 import "./filterbar.ts";
 import "./worldmap.ts";
+import "./settingsform.ts";
 import "./datepicker.ts";
 import "./toolbar.ts";
 

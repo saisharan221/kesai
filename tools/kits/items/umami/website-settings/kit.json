@@ -1,0 +1,68 @@
+{
+  "site": "umami",
+  "screen": "website-settings",
+  "part": "website-settings",
+  "title": "Umami website settings form",
+  "description": "Umami's website settings panel: a read-only website ID on a grey fill with a copy button inside, Name and Domain under semibold labels, red rule messages, and a right-aligned blue Save. Standalone: zen's classes on plain elements, no react-zen or react-hook-form.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "required-exposed",
+      "note": "Name and Domain carry aria-required. In Umami the rule lives only in react-hook-form, so nothing says they must be filled until Save fails."
+    },
+    {
+      "check": "invalid-focus-first",
+      "note": "A Save that fails moves focus to the first invalid field. In Umami focus stays on Save, away from the field to fix."
+    },
+    {
+      "check": "error-text-contrast",
+      "note": "Error text is #e7000b on white, 4.8:1. In Umami it is #fb2c36, 3.8:1."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Save is #155dfc behind its #fafafa label, 5.0:1. In Umami it is #2b7fff, 3.6:1."
+    },
+    {
+      "check": "copy-named",
+      "note": "The copy button is named Copy website ID. In Umami it is Copy, the same as the tracking code's copy button below."
+    },
+    {
+      "check": "copy-announced",
+      "note": "A copy is said aloud: Website ID copied. In Umami only the icon changes."
+    }
+  ],
+  "sourceFiles": [
+    "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx",
+    "src/app/(main)/websites/[websiteId]/settings/WebsiteSettings.tsx",
+    "src/components/common/Panel.tsx",
+    "src/lib/constants.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Form, FormField, TextField with allowCopy and FormSubmitButton structure and styles"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "umami-website-settings.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "website-settings.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/website-settings.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <WebsiteSettings website={{ id, name, domain }} onSave={async ({ name, domain }) => …} />; it validates first, then awaits onSave and says Saved.",
+  "theme": "Umami's colours as --umami-* variables on the panel (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami."
+}

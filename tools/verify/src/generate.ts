@@ -20,6 +20,7 @@ import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
 import { FILTERBAR_CHECKS } from "./filterbar.ts";
 import { METRICSBAR_CHECKS } from "./metricsbar.ts";
+import { SETTINGSFORM_CHECKS } from "./settingsform.ts";
 import { TABLE_CHECKS } from "./table.ts";
 import { TABS_CHECKS } from "./tabs.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
@@ -36,6 +37,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "metricsbar.ts"), checks: METRICSBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "filterbar.ts"), checks: FILTERBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "worldmap.ts"), checks: WORLDMAP_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "settingsform.ts"), checks: SETTINGSFORM_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
