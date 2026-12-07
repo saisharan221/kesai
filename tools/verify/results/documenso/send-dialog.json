@@ -1,6 +1,6 @@
 {
   "behaviour": {
-    "passed": 7,
+    "passed": 9,
     "total": 9,
     "checks": [
       {
@@ -30,14 +30,12 @@
       },
       {
         "id": "focus-visible",
-        "pass": false,
-        "note": "1 of 7 Tab stops gain no outline or box-shadow when focused (button \"Email\")",
+        "pass": true,
         "kind": "keyboard"
       },
       {
         "id": "send-tabs-arrows",
-        "pass": false,
-        "note": "No automated check exists for \"send-tabs-arrows\"",
+        "pass": true,
         "kind": "keyboard"
       },
       {
@@ -115,8 +113,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T05:01:19.948Z",
-  "kitHash": "kh1:sha256:dcedec450c8d36996a379559c173af351a32878fe6dcf9e1e7b342db289c8a22",
+  "checkedAt": "2026-12-07T05:10:47.003Z",
+  "kitHash": "kh1:sha256:aea20bc4fa3e584dad7789bd24fd01a1a2bdf485d6817bcd957e1bc05fbe8299",
   "renders": [
     {
       "state": "default",
@@ -190,17 +188,17 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T05:01:24.611Z"
+    "checkedAt": "2026-12-07T05:10:51.656Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/send-dialog&embed",
-      "checkedAt": "2026-12-07T05:01:19.948Z",
-      "kitHash": "kh1:sha256:dcedec450c8d36996a379559c173af351a32878fe6dcf9e1e7b342db289c8a22",
+      "checkedAt": "2026-12-07T05:10:47.003Z",
+      "kitHash": "kh1:sha256:aea20bc4fa3e584dad7789bd24fd01a1a2bdf485d6817bcd957e1bc05fbe8299",
       "behaviour": {
-        "passed": 7,
+        "passed": 9,
         "total": 9,
         "checks": [
           {
@@ -247,8 +245,7 @@
           },
           {
             "id": "focus-visible",
-            "pass": false,
-            "note": "1 of 7 Tab stops gain no outline or box-shadow when focused (button \"Email\")",
+            "pass": true,
             "observed": [
               {
                 "name": "input \"\"",
@@ -276,15 +273,17 @@
               },
               {
                 "name": "button \"Email\"",
-                "visible": false
+                "visible": true
               }
             ],
             "kind": "keyboard"
           },
           {
             "id": "send-tabs-arrows",
-            "pass": false,
-            "note": "No automated check exists for \"send-tabs-arrows\"",
+            "pass": true,
+            "observed": {
+              "now": "None"
+            },
             "kind": "keyboard"
           },
           {
@@ -410,14 +409,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T05:01:24.591Z"
+        "checkedAt": "2026-12-07T05:10:51.639Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T05:01:24.611Z",
+      "checkedAt": "2026-12-07T05:10:51.656Z",
       "behaviour": {
         "passed": 7,
         "total": 9,

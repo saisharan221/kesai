@@ -232,7 +232,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T05:01:53.895Z",
+  "checkedAt": "2026-12-07T05:12:00.755Z",
   "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
   "renders": [
     {
@@ -344,14 +344,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T05:02:01.058Z"
+    "checkedAt": "2026-12-07T05:12:07.927Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/recipients-editor&embed",
-      "checkedAt": "2026-12-07T05:01:53.895Z",
+      "checkedAt": "2026-12-07T05:12:00.755Z",
       "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
       "behaviour": {
         "passed": 9,
@@ -752,14 +752,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T05:02:01.042Z"
+        "checkedAt": "2026-12-07T05:12:07.911Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T05:02:01.058Z",
+      "checkedAt": "2026-12-07T05:12:07.927Z",
       "behaviour": {
         "passed": 5,
         "total": 9,

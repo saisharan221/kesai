@@ -61,32 +61,32 @@
     ]
   },
   "visual": {
-    "score": 0.36,
+    "score": 0.94,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.34
+        "score": 0.91
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.32
+        "score": 0.87
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.46
+        "score": 0.99
       },
       {
         "state": "filled",
         "variant": "light",
-        "score": 0.34
+        "score": 0.98
       },
       {
         "state": "filled",
         "variant": "dark",
-        "score": 0.35
+        "score": 0.94
       }
     ],
     "size": {
@@ -157,8 +157,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T05:00:41.418Z",
-  "kitHash": "kh1:sha256:9f29b40e9c39df8e1b47d8c1cf473a35bddacfd29dff46bf7424ce1ce41ab9ad",
+  "checkedAt": "2026-12-07T05:10:09.101Z",
+  "kitHash": "kh1:sha256:f269c1f3e093d91209a72d2909fedfda442c4ea3ed0d4a62f6404f5d49345e7d",
   "renders": [
     {
       "state": "default",
@@ -255,15 +255,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T05:00:46.137Z"
+    "checkedAt": "2026-12-07T05:10:13.826Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/command-menu&embed",
-      "checkedAt": "2026-12-07T05:00:41.418Z",
-      "kitHash": "kh1:sha256:9f29b40e9c39df8e1b47d8c1cf473a35bddacfd29dff46bf7424ce1ce41ab9ad",
+      "checkedAt": "2026-12-07T05:10:09.101Z",
+      "kitHash": "kh1:sha256:f269c1f3e093d91209a72d2909fedfda442c4ea3ed0d4a62f6404f5d49345e7d",
       "behaviour": {
         "passed": 11,
         "total": 11,
@@ -393,14 +393,14 @@
         ]
       },
       "visual": {
-        "score": 36,
+        "score": 94,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 34,
-            "structure": 0.515,
-            "colour": 0.959,
+            "score": 91,
+            "structure": 0.95,
+            "colour": 0.993,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -418,9 +418,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 32,
-            "structure": 0.493,
-            "colour": 0.959,
+            "score": 87,
+            "structure": 0.923,
+            "colour": 0.992,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -438,9 +438,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 46,
-            "structure": 0.635,
-            "colour": 0.955,
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -458,9 +458,9 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 34,
-            "structure": 0.526,
-            "colour": 0.95,
+            "score": 98,
+            "structure": 0.994,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -478,9 +478,9 @@
           {
             "state": "filled",
             "variant": "dark",
-            "score": 35,
-            "structure": 0.526,
-            "colour": 0.951,
+            "score": 94,
+            "structure": 0.972,
+            "colour": 0.992,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -531,14 +531,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T05:00:46.105Z"
+        "checkedAt": "2026-12-07T05:10:13.809Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T05:00:46.137Z",
+      "checkedAt": "2026-12-07T05:10:13.826Z",
       "behaviour": {
         "passed": 6,
         "total": 11,

@@ -323,7 +323,7 @@ const CSS = `
 .kdt-more svg { width: 20px; height: 20px; }
 .kdt-pager {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 8px 16px; min-height: 32px; margin-top: 16px; padding: 0 8px;
+  gap: 16px; min-height: 32px; margin-top: 32px; padding: 0 8px;
 }
 .kdt-count { color: var(--kdt-muted); }
 .kdt-pager-right { display: flex; align-items: center; gap: 16px; }

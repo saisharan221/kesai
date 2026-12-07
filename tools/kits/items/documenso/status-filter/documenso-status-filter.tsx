@@ -127,7 +127,7 @@ const CSS = `
   display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 8px 16px;
   border: 1px dashed var(--ksf-border); border-radius: 6px; background: transparent;
   color: var(--ksf-trigger-fg); font-family: var(--ksf-font); font-size: 14px; line-height: 20px;
-  font-weight: 500; white-space: nowrap; cursor: pointer; -webkit-font-smoothing: antialiased;
+  font-weight: 500; white-space: nowrap; cursor: pointer;
   transition: background-color 150ms;
 }
 .ksf-trigger:hover { background: var(--ksf-trigger-hover); }
@@ -140,7 +140,7 @@ const CSS = `
   border: 1px solid var(--ksf-border); border-radius: 6px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   font-family: var(--ksf-font); font-size: 14px; line-height: 20px;
-  -webkit-font-smoothing: antialiased;
+ 
   transform-origin: var(--radix-popover-content-transform-origin);
 }
 .ksf-content[data-state="open"] { animation: ksf-in 150ms ease-out; }

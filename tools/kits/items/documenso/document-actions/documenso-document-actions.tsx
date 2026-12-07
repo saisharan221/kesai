@@ -157,7 +157,6 @@ const CSS = `
   border: 1px solid var(--kda-border); border-radius: 6px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   font-family: var(--kda-font); font-size: 16px; line-height: 24px;
-  -webkit-font-smoothing: antialiased;
   transform-origin: var(--radix-dropdown-menu-content-transform-origin);
 }
 .kda-menu:focus { outline: none; }

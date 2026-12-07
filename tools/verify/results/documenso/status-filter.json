@@ -51,32 +51,32 @@
     ]
   },
   "visual": {
-    "score": 0.82,
+    "score": 0.84,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.83
+        "score": 0.84
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.81
+        "score": 0.83
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.82
-      },
-      {
-        "state": "hover",
-        "variant": "light",
         "score": 0.83
       },
       {
         "state": "hover",
+        "variant": "light",
+        "score": 0.85
+      },
+      {
+        "state": "hover",
         "variant": "dark",
-        "score": 0.81
+        "score": 0.85
       }
     ],
     "size": {
@@ -147,8 +147,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:59:23.019Z",
-  "kitHash": "kh1:sha256:37f9d36f9598b8bf6b1e143ff1c0ff83726ec29e76ad693ffe915860ad2f74da",
+  "checkedAt": "2026-12-07T05:13:07.733Z",
+  "kitHash": "kh1:sha256:6b9a9b25ab48aa7698344f0d152e231daef07ca14b61ea4a0c33699e9c44614b",
   "renders": [
     {
       "state": "default",
@@ -234,15 +234,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:59:27.700Z"
+    "checkedAt": "2026-12-07T05:13:12.418Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/status-filter&embed",
-      "checkedAt": "2026-12-07T04:59:23.019Z",
-      "kitHash": "kh1:sha256:37f9d36f9598b8bf6b1e143ff1c0ff83726ec29e76ad693ffe915860ad2f74da",
+      "checkedAt": "2026-12-07T05:13:07.733Z",
+      "kitHash": "kh1:sha256:6b9a9b25ab48aa7698344f0d152e231daef07ca14b61ea4a0c33699e9c44614b",
       "behaviour": {
         "passed": 9,
         "total": 9,
@@ -345,14 +345,14 @@
         ]
       },
       "visual": {
-        "score": 82,
+        "score": 84,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 83,
-            "structure": 0.897,
-            "colour": 0.99,
+            "score": 84,
+            "structure": 0.901,
+            "colour": 0.992,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -370,9 +370,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 81,
-            "structure": 0.881,
-            "colour": 0.989,
+            "score": 83,
+            "structure": 0.895,
+            "colour": 0.992,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -390,9 +390,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 82,
-            "structure": 0.882,
-            "colour": 0.992,
+            "score": 83,
+            "structure": 0.888,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -410,9 +410,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 83,
-            "structure": 0.897,
-            "colour": 0.99,
+            "score": 85,
+            "structure": 0.903,
+            "colour": 0.993,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -430,9 +430,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 81,
-            "structure": 0.88,
-            "colour": 0.989,
+            "score": 85,
+            "structure": 0.902,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -483,14 +483,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:59:27.683Z"
+        "checkedAt": "2026-12-07T05:13:12.401Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T04:59:27.700Z",
+      "checkedAt": "2026-12-07T05:13:12.418Z",
       "behaviour": {
         "passed": 5,
         "total": 9,

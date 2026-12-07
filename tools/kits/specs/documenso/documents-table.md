@@ -75,7 +75,7 @@ The part is the table and its pager.
   cell. [M][S]
 - **Row menu** (⋯): a dropdown menu. Keep it short in the kit: Edit, Download, Duplicate, a
   separator, Delete. (Its full look is a separate part.)
-- **Pager**: 32 tall, padding 0 8px, 16px below the frame. Left: "Showing 8 results." in the
+- **Pager**: 32 tall, padding 0 8px, 32px below the frame (16px between wrapped lines). Left: "Showing 8 results." in the
   muted colour, 14px. Right: "Rows per page" (14px weight 500) and a 70 × 32 select (1px border,
   radius 6px, padding 8px 12px) showing 10, then "Page 1 of 1" (14px weight 500), then four
   32 × 32 outline icon buttons (radius 6px): first, previous, next, last (« ‹ › »), disabled

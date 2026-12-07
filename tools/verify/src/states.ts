@@ -2,7 +2,7 @@
  * Drives a render of the part into each captured state, using only the adapter. These are the
  * same recipes the capture used on the original (see each state's note in site.json):
  *
- *   default   opened from the trigger (clicked when the note says it was "pressed")
+ *   default   opened from the trigger (clicked, in every state, when its note says "pressed")
  *   selected  Arrow Down ×3
  *   hover     pointer over the 4th row (a dialog: its first link or button)
  *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
@@ -239,6 +239,8 @@ export async function driveState(
   page: Page,
   a: Adapter,
   state: OriginalState,
+  /** Open with a click (as the capture did) rather than from the keyboard. */
+  clicked = false,
 ): Promise<string | null> {
   const phone = state.variant === "phone";
   if (phone && a.phonePart) a = { ...a, part: a.phonePart };
@@ -251,7 +253,6 @@ export async function driveState(
     await page.waitForTimeout(600);
     return null;
   }
-  const clicked = state.state === "default" && /\bpressed\b/i.test(state.note ?? "");
   await open(page, a, phone, clicked);
   const part = page.locator(a.part).first();
   if (state.state !== "default" && (await targetState(page, a, state.state))) {
