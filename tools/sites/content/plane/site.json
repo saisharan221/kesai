@@ -417,6 +417,7 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has([role=\"menuitemcheckbox\"])",
           "pad": 12,
+          "box": { "x": 0.6215, "y": 0.0819, "w": 0.2222, "h": 0.3667 },
           "builtWith": {
             "name": "@makeplane/propel Menu (Base UI)",
             "tag": "confirmed",
@@ -425,7 +426,47 @@
           },
           "notes": "296px menu: a wrap of 24px outlined chips (filled when shown), a hairline, Group by and Order by rows with the current value and a chevron, then two checkboxes.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx",
+            "line": 45,
+            "component": "FiltersDropdown",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx#L45"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Display opened: the property chips, then grouping and ordering"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Arrow Down twice: focus moves along the property chips"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Enter on the button opens it and moves focus into it", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T05:16:31.172Z"
+            }
+          }
         },
         {
           "slug": "filters",
