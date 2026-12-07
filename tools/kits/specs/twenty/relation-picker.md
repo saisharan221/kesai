@@ -51,16 +51,16 @@ The list shows about five rows (176px). The search and the footer stay put while
 
 ### 2.1 Panel surface [R]
 
-| Property        | Light                                                                         | Dark                                                            |
-| --------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Size            | 202×256 including the 1px border (200×254 inside)                             | same                                                            |
-| Background      | `color(display-p3 1 1 1 / 0.5)`                                               | `color(display-p3 0 0 0 / 0.5)`                                 |
-| Backdrop filter | `blur(12px) saturate(2) contrast(0.5) brightness(1.3)`                        | `blur(12px) saturate(2) contrast(1) brightness(1.3)`            |
-| Border          | 1px solid `color(display-p3 0.922 0.922 0.922)` (#ebebeb)                     | 1px solid `color(display-p3 0.133 0.133 0.133)` (#222222)       |
-| Radius          | **8px**                                                                       | 8px                                                             |
-| Shadow          | `2px 4px 16px 0 rgba(0,0,0,0.161), 0 2px 4px 0 rgba(0,0,0,0.078)`             | `2px 4px 16px 0 rgba(0,0,0,0.16), 0 2px 4px 0 rgba(0,0,0,0.08)` |
-| Text            | Inter, sans-serif, 13px, weight 400, `#333333`                                | `#ebebeb`                                                       |
-| Open motion     | none: it appears at once                                                      | same                                                            |
+| Property        | Light                                                             | Dark                                                            |
+| --------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- |
+| Size            | 202×256 including the 1px border (200×254 inside)                 | same                                                            |
+| Background      | `color(display-p3 1 1 1 / 0.5)`                                   | `color(display-p3 0 0 0 / 0.5)`                                 |
+| Backdrop filter | `blur(12px) saturate(2) contrast(0.5) brightness(1.3)`            | `blur(12px) saturate(2) contrast(1) brightness(1.3)`            |
+| Border          | 1px solid `color(display-p3 0.922 0.922 0.922)` (#ebebeb)         | 1px solid `color(display-p3 0.133 0.133 0.133)` (#222222)       |
+| Radius          | **8px**                                                           | 8px                                                             |
+| Shadow          | `2px 4px 16px 0 rgba(0,0,0,0.161), 0 2px 4px 0 rgba(0,0,0,0.078)` | `2px 4px 16px 0 rgba(0,0,0,0.16), 0 2px 4px 0 rgba(0,0,0,0.08)` |
+| Text            | Inter, sans-serif, 13px, weight 400, `#333333`                    | `#ebebeb`                                                       |
+| Open motion     | none: it appears at once                                          | same                                                            |
 
 The table shows through it, blurred: in the captures the company of a row further down ("Quartzline Energy") is faintly visible under "Add New". Keep the translucency and the blur.
 
@@ -92,21 +92,21 @@ The table shows through it, blurred: in the captures the company of a row furthe
 
 Order as the product lists them (No Company first, then the current company, then the rest):
 
-| #   | Row                  | Avatar background light          | Avatar letter light              | Avatar background dark           | Avatar letter dark               |
-| --- | -------------------- | -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| 1   | No Company           | (slash icon)                     |                                  |                                  |                                  |
-| 2   | Lumen Harbor Bank ✓  | `p3(0.914 0.904 0.865)` sand     | `p3(0.227 0.209 0.173)`          | `p3(0.177 0.17 0.152)`           | `p3(0.906 0.887 0.855)`          |
-| 3   | Tidewater Studio     | `p3(0.821 0.941 0.959)` cyan     | `p3(0.108 0.232 0.277)`          | `p3(0.063 0.216 0.277)`          | `p3(0.757 0.919 0.962)`          |
-| 4   | Halcyon Freight      | `p3(0.992 0.953 0.627)` yellow   | `p3(0.271 0.233 0.137)`          | `p3(0.209 0.169 0)`              | `p3(0.959 0.934 0.731)`          |
-| 5   | Aurora Kiln Ceramics | `p3(0.821 0.941 0.959)` cyan     | `p3(0.108 0.232 0.277)`          | `p3(0.063 0.216 0.277)`          | `p3(0.757 0.919 0.962)`          |
-| 6   | Northwind Robotics   | `p3(0.963 0.867 0.932)` pink     | `p3(0.363 0.101 0.279)`          | `p3(0.271 0.095 0.231)`          | `p3(0.964 0.826 0.912)`          |
-| 7   | Quartzline Energy    | `p3(0.842 0.937 0.977)` sky      | `p3(0.145 0.241 0.329)`          | `p3(0.106 0.207 0.323)`          | `p3(0.799 0.947 0.993)`          |
-| 8   | Bluefjord Analytics  | `p3(0.945 0.945 0.945)` grey     | `p3(0.2 0.2 0.2)`                | `p3(0.114 0.114 0.114)`          | `p3(0.922 0.922 0.922)`          |
-| 9   | Pinecrest Learning   | `p3(0.819 0.951 0.916)` mint     | `p3(0.136 0.259 0.236)`          | `p3(0.068 0.224 0.22)`           | `p3(0.807 0.955 0.887)`          |
-| 10  | Ironbark Security    | `p3(0.945 0.945 0.945)` grey     | `p3(0.2 0.2 0.2)`                | `p3(0.114 0.114 0.114)`          | `p3(0.922 0.922 0.922)`          |
-| 11  | Saffron Lane Retail  | `p3(0.963 0.867 0.932)` pink     | `p3(0.363 0.101 0.279)`          | `p3(0.271 0.095 0.231)`          | `p3(0.964 0.826 0.912)`          |
-| 12  | Marigold Health      | `p3(0.914 0.904 0.865)` sand     | `p3(0.227 0.209 0.173)`          | `p3(0.177 0.17 0.152)`           | `p3(0.906 0.887 0.855)`          |
-| 13  | Copperleaf Foods     | `p3(0.937 0.888 0.981)` violet   | `p3(0.234 0.132 0.363)`          | `p3(0.224 0.137 0.297)`          | `p3(0.913 0.854 0.971)`          |
+| #   | Row                  | Avatar background light        | Avatar letter light     | Avatar background dark  | Avatar letter dark      |
+| --- | -------------------- | ------------------------------ | ----------------------- | ----------------------- | ----------------------- |
+| 1   | No Company           | (slash icon)                   |                         |                         |                         |
+| 2   | Lumen Harbor Bank ✓  | `p3(0.914 0.904 0.865)` sand   | `p3(0.227 0.209 0.173)` | `p3(0.177 0.17 0.152)`  | `p3(0.906 0.887 0.855)` |
+| 3   | Tidewater Studio     | `p3(0.821 0.941 0.959)` cyan   | `p3(0.108 0.232 0.277)` | `p3(0.063 0.216 0.277)` | `p3(0.757 0.919 0.962)` |
+| 4   | Halcyon Freight      | `p3(0.992 0.953 0.627)` yellow | `p3(0.271 0.233 0.137)` | `p3(0.209 0.169 0)`     | `p3(0.959 0.934 0.731)` |
+| 5   | Aurora Kiln Ceramics | `p3(0.821 0.941 0.959)` cyan   | `p3(0.108 0.232 0.277)` | `p3(0.063 0.216 0.277)` | `p3(0.757 0.919 0.962)` |
+| 6   | Northwind Robotics   | `p3(0.963 0.867 0.932)` pink   | `p3(0.363 0.101 0.279)` | `p3(0.271 0.095 0.231)` | `p3(0.964 0.826 0.912)` |
+| 7   | Quartzline Energy    | `p3(0.842 0.937 0.977)` sky    | `p3(0.145 0.241 0.329)` | `p3(0.106 0.207 0.323)` | `p3(0.799 0.947 0.993)` |
+| 8   | Bluefjord Analytics  | `p3(0.945 0.945 0.945)` grey   | `p3(0.2 0.2 0.2)`       | `p3(0.114 0.114 0.114)` | `p3(0.922 0.922 0.922)` |
+| 9   | Pinecrest Learning   | `p3(0.819 0.951 0.916)` mint   | `p3(0.136 0.259 0.236)` | `p3(0.068 0.224 0.22)`  | `p3(0.807 0.955 0.887)` |
+| 10  | Ironbark Security    | `p3(0.945 0.945 0.945)` grey   | `p3(0.2 0.2 0.2)`       | `p3(0.114 0.114 0.114)` | `p3(0.922 0.922 0.922)` |
+| 11  | Saffron Lane Retail  | `p3(0.963 0.867 0.932)` pink   | `p3(0.363 0.101 0.279)` | `p3(0.271 0.095 0.231)` | `p3(0.964 0.826 0.912)` |
+| 12  | Marigold Health      | `p3(0.914 0.904 0.865)` sand   | `p3(0.227 0.209 0.173)` | `p3(0.177 0.17 0.152)`  | `p3(0.906 0.887 0.855)` |
+| 13  | Copperleaf Foods     | `p3(0.937 0.888 0.981)` violet | `p3(0.234 0.132 0.363)` | `p3(0.224 0.137 0.297)` | `p3(0.913 0.854 0.971)` |
 
 `p3(…)` is shorthand for `color(display-p3 …)`. The colour is picked per company from a small fixed palette; a stable hash of the name into eight tints is fine, as long as these twelve companies get the colours above.
 
@@ -116,13 +116,13 @@ Icons: the Tabler set (MIT) has these shapes as "forbid", "check" and "plus"; an
 
 Screenshots: `tools/sites/content/twenty/people.relation-picker.<state>.<light|dark>.webp`, whole-page at 1.5×. The part's box is in `content/twenty/site.json` under the `people` screen, `parts[slug=relation-picker].states[].box`.
 
-| State                | How it was reached                                  | Looks like                                                                                                   |
-| -------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| default (light, dark) | Enter on the first row's (Nadia Brannstrom) Company cell | Search focused and empty; Lumen Harbor Bank checked; **no row highlighted**; panel 200×254 inside             |
-| hover (light, dark)  | Pointer over the **fourth** row (Halcyon Freight)   | Halcyon Freight tinted                                                                                       |
-| focus (light, dark)  | Opened, then Arrow Down twice                       | The tint on the **second** row, Lumen Harbor Bank (the checked one); focus still in the search                |
-| filled (light, dark) | "cop" typed                                         | No Company, then Copperleaf Foods, **tinted** (the first match is highlighted); list 74px; panel 200×152      |
-| empty (light, dark)  | "zzz" typed                                         | No Company, then a grey line "No records found" (no icon), then the footer; list 74px; panel 200×152          |
+| State                 | How it was reached                                       | Looks like                                                                                               |
+| --------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| default (light, dark) | Enter on the first row's (Nadia Brannstrom) Company cell | Search focused and empty; Lumen Harbor Bank checked; **no row highlighted**; panel 200×254 inside        |
+| hover (light, dark)   | Pointer over the **fourth** row (Halcyon Freight)        | Halcyon Freight tinted                                                                                   |
+| focus (light, dark)   | Opened, then Arrow Down twice                            | The tint on the **second** row, Lumen Harbor Bank (the checked one); focus still in the search           |
+| filled (light, dark)  | "cop" typed                                              | No Company, then Copperleaf Foods, **tinted** (the first match is highlighted); list 74px; panel 200×152 |
+| empty (light, dark)   | "zzz" typed                                              | No Company, then a grey line "No records found" (no icon), then the footer; list 74px; panel 200×152     |
 
 The phone is not captured: on a 390px screen the Company column is off to the right of the table, out of view.
 
@@ -170,21 +170,21 @@ The product keeps **DOM focus in the search** and moves a visual highlight over 
 
 The verifier runs these checks on the rebuild and on the product. The product passes six of ten.
 
-| Check                 | Product                                                 | Rebuild must                                                                                                                                     |
-| --------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| open-focuses-input    | ✓                                                       | Enter on the focused cell opens the picker with focus in the search                                                                              |
-| search-labelled       | ✗ placeholder only                                      | Give the search an accessible name, e.g. `aria-label="Search companies"`                                                                          |
-| type-filters          | ✓                                                       | Typing narrows the rows                                                                                                                          |
-| arrows-browse         | ✓                                                       | Arrow Down highlights the first row, Down again the next, Up comes back (§4.2)                                                                    |
-| current-marked        | ✓ (`aria-selected` on the current company)              | The current company's option has `aria-selected="true"`; no other option does                                                                    |
-| highlight-announced   | ✗ visual only                                           | The search is a combobox: `aria-activedescendant` on it points at the highlighted option's `id` (keep DOM focus in the search)                    |
-| enter-runs            | ✓ (saves)                                               | Enter on the highlighted row fires `kesai:run` (§4.4)                                                                                            |
-| empty-announced       | ✗ "No records found" is shown but not announced         | Put the "No records found" line in a `role="status"` region (empty when there are matches)                                                       |
-| escape-closes         | ✓                                                       | Escape closes                                                                                                                                    |
-| escape-restores-focus | ✗ focus goes to the body                                | Escape (and choosing) returns DOM focus to the cell                                                                                              |
-| axe aria-required-children | ✗ the footer is a list with no options             | Don't give the footer a list role: "Add New" is a plain button below the listbox                                                                 |
-| axe aria-input-field-name  | ✗ the lists have no names                          | Name the listbox, e.g. `aria-label="Companies"`                                                                                                  |
-| axe color-contrast    | ✗ "No records found" `#999999` on the translucent panel | Darken the message to at least 4.5:1, e.g. `#6e6e6e` light and `#8f8f8f` dark; note it in the theme note                                         |
+| Check                      | Product                                                 | Rebuild must                                                                                                                   |
+| -------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| open-focuses-input         | ✓                                                       | Enter on the focused cell opens the picker with focus in the search                                                            |
+| search-labelled            | ✗ placeholder only                                      | Give the search an accessible name, e.g. `aria-label="Search companies"`                                                       |
+| type-filters               | ✓                                                       | Typing narrows the rows                                                                                                        |
+| arrows-browse              | ✓                                                       | Arrow Down highlights the first row, Down again the next, Up comes back (§4.2)                                                 |
+| current-marked             | ✓ (`aria-selected` on the current company)              | The current company's option has `aria-selected="true"`; no other option does                                                  |
+| highlight-announced        | ✗ visual only                                           | The search is a combobox: `aria-activedescendant` on it points at the highlighted option's `id` (keep DOM focus in the search) |
+| enter-runs                 | ✓ (saves)                                               | Enter on the highlighted row fires `kesai:run` (§4.4)                                                                          |
+| empty-announced            | ✗ "No records found" is shown but not announced         | Put the "No records found" line in a `role="status"` region (empty when there are matches)                                     |
+| escape-closes              | ✓                                                       | Escape closes                                                                                                                  |
+| escape-restores-focus      | ✗ focus goes to the body                                | Escape (and choosing) returns DOM focus to the cell                                                                            |
+| axe aria-required-children | ✗ the footer is a list with no options                  | Don't give the footer a list role: "Add New" is a plain button below the listbox                                               |
+| axe aria-input-field-name  | ✗ the lists have no names                               | Name the listbox, e.g. `aria-label="Companies"`                                                                                |
+| axe color-contrast         | ✗ "No records found" `#999999` on the translucent panel | Darken the message to at least 4.5:1, e.g. `#6e6e6e` light and `#8f8f8f` dark; note it in the theme note                       |
 
 ARIA to use:
 

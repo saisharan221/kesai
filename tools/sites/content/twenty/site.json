@@ -691,7 +691,46 @@
           "builtWith": null,
           "notes": "Opens only by pointer from the view name at the top left of the view bar: the button is a div with role=button and no tabindex, so Tab skips it. The current view's row is tinted (data-highlighted) but not exposed as selected; arrow keys do nothing and Escape drops focus to the page. Hovering a row shows its More options button; rows can be dragged to reorder.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "radix-themes/select",
+              "score": 0.629,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A trigger button showing the current choice opens a short list below it",
+                  "One choice is current and marked; picking another closes the list"
+                ],
+                "missing": [
+                  "An Add view action under a separator",
+                  "A per-row ⋮ menu that appears on hover",
+                  "The record count beside the view name on the trigger"
+                ],
+                "differs": [
+                  "Select positions its list over the trigger; Twenty drops a menu 8px below",
+                  "Select is a form field; Twenty switches the page to another saved view"
+                ]
+              }
+            },
+            {
+              "id": "diceui/listbox-demo",
+              "score": 0.781,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A short list of options with one selected and a visible highlight",
+                  "Arrow keys move through the rows"
+                ],
+                "missing": [
+                  "A trigger button that opens it in a popover",
+                  "Icons per view and an Add view footer row"
+                ],
+                "differs": [
+                  "Always on the page as a listbox; Twenty shows it as a dropdown menu from the view bar"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx",
             "line": 28,
@@ -753,7 +792,46 @@
           "builtWith": null,
           "notes": "Opens from Sort in the view bar. Focus goes to the labelled search; Arrow Down moves real focus onto the field rows (wrapping back to the search). Ascending/Descending is a nested select at the top. Enter adds an unsaved sort chip and closes; Escape closes and returns focus to Sort. A search with no match shows and announces nothing.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "mui/combobox",
+              "score": 0.605,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Search-as-you-type over a list of fields in a floating panel",
+                  "Arrow keys highlight; Enter chooses"
+                ],
+                "missing": [
+                  "An Ascending/Descending direction select above the search",
+                  "Visible and Hidden field groups with headings",
+                  "Header row with a close button and title"
+                ],
+                "differs": [
+                  "Opens from its own input; Twenty opens from a Sort text button with the search inside",
+                  "Material styling, not Twenty’s flat translucent 13px menu"
+                ]
+              }
+            },
+            {
+              "id": "diceui/combobox-demo",
+              "score": 0.584,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A filtered option list in a popover, narrowed as you type",
+                  "Keyboard highlight that moves while focus stays in the field"
+                ],
+                "missing": [
+                  "The sort direction choice",
+                  "Grouped sections and per-field icons"
+                ],
+                "differs": [
+                  "Choosing fills the combobox value; Twenty adds a sort to the view and closes"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx",
             "line": 30,
@@ -1241,7 +1319,6 @@
           "Inter"
         ],
         "spacing": [4, 5, 8],
-        "grid": 4,
         "radius": [4, 8],
         "accentCount": 6,
         "accents": [
@@ -1263,7 +1340,6 @@
           "typeSizes": "dom",
           "fonts": "dom",
           "spacing": "dom",
-          "grid": "dom",
           "radius": "dom",
           "accentCount": "dom",
           "accents": "dom",
@@ -1283,7 +1359,46 @@
           "builtWith": null,
           "notes": "Opens with Enter on a soft-focused Company cell. Focus goes to a search with only a placeholder; No Company comes first, then the companies (fetched on open), the current one checked, and Add New at the foot. Arrow keys move a highlight while focus stays in the search, with nothing announced. Enter chooses and saves; Escape closes and focus drops to the page.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "react-aria-components/combobox",
+              "score": 0.592,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filtering a list of records; the current one is checked",
+                  "Arrow keys move the highlight while focus stays in the field; Enter chooses"
+                ],
+                "missing": [
+                  "A No Company row to clear the link",
+                  "An Add New action at the foot",
+                  "Letter avatars per row"
+                ],
+                "differs": [
+                  "Opens from its own input; Twenty opens over a table cell on Enter",
+                  "Choosing fills the input; Twenty saves the link at once and closes"
+                ]
+              }
+            },
+            {
+              "id": "headless-ui/combobox",
+              "score": 0.573,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Search-as-you-type over options with a check on the selected one",
+                  "Escape closes and Enter picks the active option"
+                ],
+                "missing": [
+                  "The empty (No Company) choice and the Add New footer",
+                  "The soft-focused cell trigger it opens from"
+                ],
+                "differs": [
+                  "Unstyled; Twenty has a translucent, blurred 202px panel"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx",
             "line": 24,
