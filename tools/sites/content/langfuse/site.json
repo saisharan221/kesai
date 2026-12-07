@@ -148,6 +148,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T19:25:07.253Z"
             }
+          },
+          "noMatch": {
+            "reason": "An observability table needs span-type icons, one-line JSON previews of input and output, and trace columns together; a generic data table leaves all of that to build."
           }
         },
         {
@@ -200,6 +203,9 @@
               ],
               "checkedAt": "2026-12-07T19:25:56.562Z"
             }
+          },
+          "noMatch": {
+            "reason": "A trace filter rail mixes value lists with counts and an Only action, numeric ranges and text or select modes per field; a plain accordion or checkbox group covers one of these."
           }
         },
         {
@@ -249,6 +255,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T19:34:48.091Z"
             }
+          },
+          "noMatch": {
+            "reason": "The rail groups an LLM engineering product's sections under small headings beside its own organisation and project crumbs; a general app sidebar would need its structure replaced."
           }
         }
       ]
@@ -378,6 +387,9 @@
               ],
               "checkedAt": "2026-12-07T19:52:49.765Z"
             }
+          },
+          "noMatch": {
+            "reason": "The popover lists relative windows with short codes and takes typed expressions beside a calendar entry; a calendar-first date range picker is a different control."
           }
         }
       ]
@@ -508,6 +520,9 @@
               ],
               "checkedAt": "2026-12-07T19:53:31.879Z"
             }
+          },
+          "noMatch": {
+            "reason": "Column visibility here has search, a select-all count, locked columns and nested metadata groups with their own counts; a checkbox dropdown has none of the grouping."
           }
         }
       ]
@@ -638,6 +653,9 @@
               ],
               "checkedAt": "2026-12-07T19:54:12.988Z"
             }
+          },
+          "noMatch": {
+            "reason": "The menu searches projects inside one organisation and adds per-project settings and create actions; a plain dropdown or team switcher has no search with trailing actions."
           }
         }
       ]
@@ -698,7 +716,7 @@
         ],
         "controlHeight": 24,
         "palette": {
-          "background": "#ffffff",
+          "background": "#e4e4e4",
           "surface": "#fcfcfc",
           "text": "#27272a",
           "mutedText": "#3f3f46",
@@ -770,6 +788,9 @@
               ],
               "checkedAt": "2026-12-07T19:54:57.441Z"
             }
+          },
+          "noMatch": {
+            "reason": "The palette lists this product's pages and project actions under headings with its own row icons; a generic command component supplies the keys but none of this layout."
           }
         }
       ]
@@ -885,6 +906,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T19:32:30.461Z"
             }
+          },
+          "noMatch": {
+            "reason": "A trace tree shows nested spans with type icons, latency, tokens, cost and score chips on two lines; a file tree or timeline component carries none of these measures."
           }
         }
       ]
@@ -1005,6 +1029,9 @@
               ],
               "checkedAt": "2026-12-07T19:33:05.820Z"
             }
+          },
+          "noMatch": {
+            "reason": "A prompt version rail shows version numbers, deployment labels, commit messages and authors with a search; a generic timeline has no labels or version selection."
           }
         }
       ]
@@ -1128,6 +1155,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T19:33:43.837Z"
             }
+          },
+          "noMatch": {
+            "reason": "Score rows join a trace, a name, a source and a numeric, boolean or category value with comments; a generic data table leaves the typed value cells to build."
           }
         }
       ]

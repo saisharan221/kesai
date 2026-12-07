@@ -2,7 +2,7 @@
   "site": "langfuse",
   "repo": "https://github.com/langfuse/langfuse",
   "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9",
-  "generatedAt": "2026-12-07T19:41:56.528Z",
+  "generatedAt": "2026-12-07T20:06:50.120Z",
   "files": {
     "web/src/components/ProjectDropdownMenu/ProjectDropdownMenu.tsx": {
       "licence": "MIT",
@@ -25,10 +25,6 @@
       "evidence": "package.json at web"
     },
     "web/src/components/table/DataTableColumnVisibilityFilter.tsx": {
-      "licence": "MIT",
-      "evidence": "package.json at web"
-    },
-    "web/src/components/table/FacetHeader.tsx": {
       "licence": "MIT",
       "evidence": "package.json at web"
     },
@@ -60,10 +56,6 @@
       "licence": "MIT",
       "evidence": "package.json at web"
     },
-    "web/src/features/filters/components/CategoricalFilterSelect.tsx": {
-      "licence": "MIT",
-      "evidence": "package.json at web"
-    },
     "web/src/features/prompts/components/PromptHistoryNode.tsx": {
       "licence": "MIT",
       "evidence": "package.json at web"
@@ -72,15 +64,7 @@
       "licence": "MIT",
       "evidence": "package.json at web"
     },
-    "web/src/features/traces/components/SpanContent.tsx": {
-      "licence": "MIT",
-      "evidence": "package.json at web"
-    },
     "web/src/features/traces/components/VirtualizedTree.tsx": {
-      "licence": "MIT",
-      "evidence": "package.json at web"
-    },
-    "web/src/features/traces/components/VirtualizedTreeNodeWrapper.tsx": {
       "licence": "MIT",
       "evidence": "package.json at web"
     }

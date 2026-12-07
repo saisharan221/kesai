@@ -100,7 +100,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T20:05:52.987Z",
+  "checkedAt": "2026-12-07T20:07:40.417Z",
   "kitHash": "kh1:sha256:5ab23c6ca276b37b45beb2ebec0fd63f87253a776f06eedd46f4e8a39bf932dc",
   "renders": [
     {
@@ -150,14 +150,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T20:05:55.463Z"
+    "checkedAt": "2026-12-07T20:07:40.814Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4161/demo/?part=langfuse/sidebar&closed",
-      "checkedAt": "2026-12-07T20:05:52.987Z",
+      "checkedAt": "2026-12-07T20:07:40.417Z",
       "kitHash": "kh1:sha256:5ab23c6ca276b37b45beb2ebec0fd63f87253a776f06eedd46f4e8a39bf932dc",
       "behaviour": {
         "passed": 3,
@@ -363,7 +363,7 @@
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/langfuse/site.json",
-      "checkedAt": "2026-12-07T20:05:55.463Z",
+      "checkedAt": "2026-12-07T20:07:40.814Z",
       "behaviour": {
         "passed": 1,
         "total": 3,

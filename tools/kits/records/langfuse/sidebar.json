@@ -9,12 +9,7 @@
     "components/langfuse-sidebar.tsx",
     "tests/langfuse-sidebar.kesai.spec.ts"
   ],
-  "fixes": [
-    {
-      "check": "current-page-marked",
-      "note": "The current page's link carries aria-current."
-    }
-  ],
+  "fixes": [],
   "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
   "wiring": "Put <Sidebar> at the left of your shell and update current on navigation.",
   "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",

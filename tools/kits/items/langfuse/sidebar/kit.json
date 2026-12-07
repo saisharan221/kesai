@@ -7,12 +7,7 @@
   "kind": "extracted",
   "licence": "MIT",
   "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
-  "fixes": [
-    {
-      "check": "current-page-marked",
-      "note": "The current page's link carries aria-current."
-    }
-  ],
+  "fixes": [],
   "sourceFiles": [
     "web/src/features/app-shell/components/SidebarPanel.tsx",
     "web/src/features/app-shell/components/ShellSidebar.tsx",

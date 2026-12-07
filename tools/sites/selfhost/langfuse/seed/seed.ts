@@ -44,7 +44,10 @@ const sql = (q: string) =>
   ]);
 
 let state = 7;
-const rand = () => (state = (state * 48271) % 2147483647) / 2147483647;
+const rand = () => {
+  state = (state * 48271) % 2147483647;
+  return state / 2147483647;
+};
 const pick = <T>(xs: readonly T[]) => xs[Math.floor(rand() * xs.length)] as T;
 
 const USERS = [
@@ -101,7 +104,7 @@ async function ingest() {
   const scores: unknown[] = [];
   let n = 0;
   for (let i = 0; i < 90; i++) {
-    const flow = FLOWS[i % FLOWS.length]!;
+    const flow = FLOWS[i % FLOWS.length] as (typeof FLOWS)[number];
     const traceId = hex(`trace-${i}`, 32);
     const start = now - i * 47 * 60_000 - Math.floor(rand() * 600_000);
     const t = (ms: number) => new Date(start + ms).toISOString();
