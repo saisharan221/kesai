@@ -17,12 +17,14 @@ import {
 import {
   type AgentTokenLookup,
   type AuthenticatedPrincipal,
+  type AuthVerificationResult,
   buildAuthorizationServerFallback,
   buildProtectedResourceMetadata,
   buildWwwAuthenticateHeader,
   createDbAgentTokenLookup,
   extractBearerToken,
   isAgentBearerToken,
+  isUploadBearerToken,
   protectedResourceMetadataUrl,
   verifyAgentBearerToken,
   verifyClerkBearerToken,
@@ -414,20 +416,71 @@ export function createApp(options: AppOptions = {}) {
         });
       }
       const site = siteConfig(c.env);
-      const tokenKind = isAgentBearerToken(token)
-        ? "agent_token"
-        : token.split(".").length === 3
-          ? "jwt"
-          : "opaque";
-      const verified = isAgentBearerToken(token)
-        ? await verifyAgentBearerToken(token, makeAgentTokenLookup(c.env))
-        : await verifyClerkBearerToken(
-            token,
-            auth,
-            publicEndpoint(c.req.url),
-            site.siteUrl,
-            options.authFetch ?? globalThis.fetch,
-          );
+      const tokenKind = isUploadBearerToken(token)
+        ? "upload_token"
+        : isAgentBearerToken(token)
+          ? "agent_token"
+          : token.split(".").length === 3
+            ? "jwt"
+            : "opaque";
+      let verified: AuthVerificationResult;
+      if (isUploadBearerToken(token)) {
+        if (isRpc) {
+          verified = {
+            ok: false,
+            error: "invalid_token",
+            description:
+              "Upload tokens (kdu_...) are only valid for POST /design/audits, not /mcp.",
+          };
+        } else {
+          const designState = makeDesignState(c.env);
+          if (!designState.configured) {
+            verified = {
+              ok: false,
+              error: "invalid_token",
+              description: "Upload token verification is unavailable on this instance.",
+            };
+          } else {
+            try {
+              const uploadToken = await designState.verifyUploadToken(token);
+              if (!uploadToken?.principalId) {
+                verified = {
+                  ok: false,
+                  error: "invalid_token",
+                  description:
+                    "Invalid or expired upload token. Call get_design_playbook to mint a fresh upload token.",
+                };
+              } else {
+                verified = {
+                  ok: true,
+                  principal: {
+                    userId: uploadToken.principalId,
+                    scopes: ["design:audits:write"],
+                    tokenType: "upload_token",
+                  },
+                };
+              }
+            } catch (err) {
+              console.error("[mcp] upload token verification failed", safeErrorTag(err));
+              verified = {
+                ok: false,
+                error: "invalid_token",
+                description: "Upload token verification unreachable.",
+              };
+            }
+          }
+        }
+      } else if (isAgentBearerToken(token)) {
+        verified = await verifyAgentBearerToken(token, makeAgentTokenLookup(c.env));
+      } else {
+        verified = await verifyClerkBearerToken(
+          token,
+          auth,
+          publicEndpoint(c.req.url),
+          site.siteUrl,
+          options.authFetch ?? globalThis.fetch,
+        );
+      }
       if (!verified.ok) {
         if (ph) {
           const meta = readRequestMeta((name) => c.req.header(name));

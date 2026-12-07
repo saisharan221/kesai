@@ -1,5 +1,7 @@
+import { existsSync, readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { homedir } from "node:os";
 import path from "node:path";
 
 export const VERSION = "0.1.0";
@@ -38,7 +40,9 @@ Options:
   --mode <mode>          Optional mode (platform | website) passed to check_design with --check
   --mcp-url <url>        Kesai MCP origin (default: ${DEFAULT_MCP_URL})
   --audit-url <url>      Override audit.js URL (default: <mcp-url>/design/audit.js)
-  --token <bearer>       Bearer token for --upload / --check (default: KESAI_TOKEN env var)
+  --token <bearer>       Bearer token for --upload (kdu_... from get_design_playbook) or --check (ksm_... / KESAI_TOKEN)
+  --browser-path <path>  Explicit Chromium/Chrome executable path (or PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH / CHROME_PATH)
+  --channel <name>       Playwright browser channel (e.g. chrome, msedge, chromium)
   --json                 Emit compact machine-readable JSON to stdout
   -h, --help             Show this help
   -v, --version          Show version
@@ -122,6 +126,14 @@ export function parseArgs(argv, env = process.env) {
       typeof env?.KESAI_TOKEN === "string" && env.KESAI_TOKEN.trim()
         ? env.KESAI_TOKEN.trim()
         : undefined,
+    browserPath:
+      typeof env?.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH === "string" &&
+      env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH.trim()
+        ? env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH.trim()
+        : typeof env?.CHROME_PATH === "string" && env.CHROME_PATH.trim()
+          ? env.CHROME_PATH.trim()
+          : undefined,
+    channel: undefined,
     json: false,
     help: false,
     version: false,
@@ -273,6 +285,18 @@ export function parseArgs(argv, env = process.env) {
         options.token = value;
         break;
       }
+      case "--browser-path": {
+        const value = readValue().trim();
+        if (!value) throw new Error("Invalid --browser-path: executable path cannot be empty.");
+        options.browserPath = value;
+        break;
+      }
+      case "--channel": {
+        const value = readValue().trim();
+        if (!value) throw new Error("Invalid --channel: channel name cannot be empty.");
+        options.channel = value;
+        break;
+      }
       default:
         throw new Error(`Unknown option "${flag}". Run with --help to see supported options.`);
     }
@@ -391,7 +415,7 @@ export async function uploadAudits({
     const detail = await readErrorBody(response);
     if (response.status === 401) {
       throw new Error(
-        `Upload unauthorized (401) at ${endpoint}. Pass --token <ksm_...> or set KESAI_TOKEN (or point --mcp-url to a local dev server).${detail ? ` Server: ${detail}` : ""}`,
+        `Upload unauthorized (401). Pass --token <kdu_...> from get_design_playbook (or KESAI_TOKEN / --token <ksm_...>).${detail ? ` Server: ${detail}` : ""}`,
       );
     }
     if (response.status === 413) {
@@ -614,25 +638,248 @@ export function formatSummary({
   return lines.join("\n");
 }
 
+const PLAYWRIGHT_CHROMIUM_DIR_RE = /^chromium(?:_headless_shell)?-(\d+)$/;
+
+const PLAYWRIGHT_CHROMIUM_SUBPATHS = [
+  "chrome-linux/chrome",
+  "chrome-linux64/chrome",
+  "chrome-mac/Chromium.app/Contents/MacOS/Chromium",
+  "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "chrome-mac/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "chrome-win/chrome.exe",
+  "chrome-win64/chrome.exe",
+  "chrome-linux/headless_shell",
+  "chrome-linux64/headless_shell",
+  "chrome-headless-shell-linux64/chrome-headless-shell",
+  "chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "chrome-headless-shell-mac-x64/chrome-headless-shell",
+  "chrome-mac/headless_shell",
+  "chrome-win/headless_shell.exe",
+];
+
+const SYSTEM_BROWSERS_BY_PLATFORM = Object.freeze({
+  linux: [
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/snap/bin/chromium",
+  ],
+  darwin: [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+  ],
+  win32: [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+  ],
+});
+
+const FALLBACK_CHANNELS = ["chrome", "msedge", "chromium"];
+
 /**
- * Resolve `playwright` or `playwright-core` from the user's project (cwd) or global install.
+ * Discover installed Chromium / Chrome executables in priority order:
+ * 1. Explicit env overrides (`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, `CHROME_PATH`)
+ * 2. Cached Playwright Chromium builds (sorted newest build number first)
+ * 3. System Chrome / Chromium / Edge / Brave binaries for the current platform
+ */
+export function discoverChromiumExecutables(
+  env = process.env,
+  platform = process.platform,
+  existsSyncFn = existsSync,
+  readdirSyncFn = readdirSync,
+) {
+  const found = [];
+  const seen = new Set();
+
+  const tryAdd = (candidate) => {
+    if (!candidate || typeof candidate !== "string") return;
+    const trimmed = candidate.trim();
+    if (!trimmed || seen.has(trimmed)) return;
+    try {
+      if (existsSyncFn(trimmed)) {
+        seen.add(trimmed);
+        found.push(trimmed);
+      }
+    } catch {
+      // Ignore filesystem permission / stat errors.
+    }
+  };
+
+  // 1. Explicit environment overrides.
+  tryAdd(env?.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH);
+  tryAdd(env?.CHROME_PATH);
+
+  // 2. Cached Playwright browser directories (newest build first).
+  let home = "";
+  if (typeof env?.HOME === "string" && env.HOME.trim()) {
+    home = env.HOME.trim();
+  } else if (typeof env?.USERPROFILE === "string" && env.USERPROFILE.trim()) {
+    home = env.USERPROFILE.trim();
+  } else {
+    try {
+      home = homedir();
+    } catch {
+      home = "";
+    }
+  }
+
+  const rawCacheDirs = [
+    env?.PLAYWRIGHT_BROWSERS_PATH && env.PLAYWRIGHT_BROWSERS_PATH !== "0"
+      ? env.PLAYWRIGHT_BROWSERS_PATH
+      : null,
+    home ? path.join(home, ".cache", "ms-playwright") : null,
+    home ? path.join(home, "Library", "Caches", "ms-playwright") : null,
+    "/opt/ms-playwright",
+    env?.LOCALAPPDATA ? path.join(env.LOCALAPPDATA, "ms-playwright") : null,
+  ];
+  const cacheDirs = [];
+  const seenDirs = new Set();
+  for (const dir of rawCacheDirs) {
+    if (!dir || typeof dir !== "string") continue;
+    const trimmed = dir.trim();
+    if (!trimmed || seenDirs.has(trimmed)) continue;
+    seenDirs.add(trimmed);
+    cacheDirs.push(trimmed);
+  }
+
+  for (const cacheDir of cacheDirs) {
+    let entries;
+    try {
+      entries = readdirSyncFn(cacheDir);
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(entries)) continue;
+
+    const builds = [];
+    for (const rawEntry of entries) {
+      const name = typeof rawEntry === "string" ? rawEntry : rawEntry?.name;
+      if (typeof name !== "string") continue;
+      const match = PLAYWRIGHT_CHROMIUM_DIR_RE.exec(name);
+      if (!match) continue;
+      builds.push({
+        name,
+        build: Number(match[1]),
+        isHeadlessShell: name.startsWith("chromium_headless_shell-"),
+      });
+    }
+
+    builds.sort((a, b) => {
+      if (b.build !== a.build) return b.build - a.build;
+      return Number(a.isHeadlessShell) - Number(b.isHeadlessShell);
+    });
+
+    for (const entry of builds) {
+      for (const subpath of PLAYWRIGHT_CHROMIUM_SUBPATHS) {
+        tryAdd(path.join(cacheDir, entry.name, subpath));
+      }
+    }
+  }
+
+  // 3. System browser binaries.
+  const systemPaths = SYSTEM_BROWSERS_BY_PLATFORM[platform] ?? [];
+  for (const candidate of systemPaths) {
+    tryAdd(candidate);
+  }
+
+  return found;
+}
+
+/**
+ * Launch Chromium via Playwright, automatically falling back to cached Playwright builds or
+ * installed system browsers/channels when the default Playwright build is not installed.
+ */
+export async function launchBrowser(playwright, options = {}) {
+  const {
+    browserPath,
+    channel,
+    env = process.env,
+    platform = process.platform,
+    stderr,
+    existsSyncFn = existsSync,
+    readdirSyncFn = readdirSync,
+    discoverFn,
+  } = options;
+
+  if (browserPath) {
+    return playwright.chromium.launch({ headless: true, executablePath: browserPath });
+  }
+  if (channel) {
+    return playwright.chromium.launch({ headless: true, channel });
+  }
+
+  let defaultError;
+  try {
+    return await playwright.chromium.launch({ headless: true });
+  } catch (err) {
+    defaultError = err;
+  }
+
+  const candidates = (discoverFn ?? discoverChromiumExecutables)(
+    env,
+    platform,
+    existsSyncFn,
+    readdirSyncFn,
+  );
+  for (const executablePath of candidates) {
+    try {
+      const browser = await playwright.chromium.launch({ headless: true, executablePath });
+      stderr?.(`kesai-audit: using fallback browser ${executablePath}\n`);
+      return browser;
+    } catch {
+      // Keep trying remaining discovered executables.
+    }
+  }
+
+  for (const fallbackChannel of FALLBACK_CHANNELS) {
+    try {
+      const browser = await playwright.chromium.launch({
+        headless: true,
+        channel: fallbackChannel,
+      });
+      stderr?.(`kesai-audit: using fallback browser channel:${fallbackChannel}\n`);
+      return browser;
+    } catch {
+      // Keep trying remaining channels.
+    }
+  }
+
+  const detail = defaultError instanceof Error ? defaultError.message : String(defaultError);
+  throw new Error(
+    `Failed to launch Chromium (${detail}). Run \`npx playwright install chromium\` or pass \`--browser-path <path>\` / \`--channel chrome\`.`,
+  );
+}
+
+/**
+ * Resolve `playwright` or `playwright-core` by walking up from `cwd` (for monorepos),
+ * then falling back to global ESM import.
  */
 export async function loadPlaywright(cwd = process.cwd()) {
   const candidates = ["playwright", "playwright-core"];
 
-  // 1. Try resolving relative to the user's working directory first.
-  try {
-    const localRequire = createRequire(path.join(cwd, "package.json"));
-    for (const pkg of candidates) {
-      try {
-        const mod = localRequire(pkg);
-        if (mod?.chromium?.launch) return mod;
-      } catch {
-        // Not installed locally under this name; keep trying.
+  // 1. Walk up parent directories from cwd so monorepo subdirs resolve the project's Playwright.
+  let dir = path.resolve(cwd);
+  while (true) {
+    try {
+      const localRequire = createRequire(path.join(dir, "package.json"));
+      for (const pkg of candidates) {
+        try {
+          const mod = localRequire(pkg);
+          if (mod?.chromium?.launch) return mod;
+        } catch {
+          // Not installed at this directory under this name; keep trying.
+        }
       }
+    } catch {
+      // Ignore require creation issues at this directory level.
     }
-  } catch {
-    // Fallback to ESM resolution below.
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
   }
 
   // 2. Try global / standard ESM import resolution.
@@ -715,6 +962,7 @@ export async function runAuditCli(argv, deps = {}) {
   const cwd = deps.cwd ?? process.cwd();
   const fetchFn = deps.fetchFn ?? globalThis.fetch;
   const loadPlaywrightFn = deps.loadPlaywrightFn ?? loadPlaywright;
+  const launchBrowserFn = deps.launchBrowserFn ?? launchBrowser;
   const stdout = deps.stdout ?? ((text) => process.stdout.write(text));
   const stderr = deps.stderr ?? ((text) => process.stderr.write(text));
   const mkdirFn = deps.mkdirFn ?? mkdir;
@@ -743,7 +991,12 @@ export async function runAuditCli(argv, deps = {}) {
     const entries = expandMatrix(args.viewports, args.theme);
     const auditScript = await fetchAuditScript(args.auditUrl, fetchFn);
     const playwright = await loadPlaywrightFn(cwd);
-    browser = await playwright.chromium.launch({ headless: true });
+    browser = await launchBrowserFn(playwright, {
+      browserPath: args.browserPath,
+      channel: args.channel,
+      env,
+      stderr,
+    });
 
     if (args.screenshots) {
       await mkdirFn(args.screenshots, { recursive: true });

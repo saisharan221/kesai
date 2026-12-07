@@ -29,8 +29,10 @@ const RUNNER_SOURCE = String.raw`(async () => {
   const PRESETS = { desktop: [1440, 900], tablet: [820, 1180], phone: [390, 844] };
   const THEMES = new Set(["light", "dark", "both"]);
   const MODES = new Set(["platform", "website"]);
+  const { existsSync, readdirSync } = await import("node:fs");
   const { mkdir, writeFile } = await import("node:fs/promises");
   const { createRequire } = await import("node:module");
+  const { homedir } = await import("node:os");
   const path = (await import("node:path")).default;
 
   const HELP =
@@ -38,7 +40,8 @@ const RUNNER_SOURCE = String.raw`(async () => {
     "Flags: --viewports desktop,tablet,phone|WxH  --theme light|dark|both  --root <sel>\n" +
     "       --max-examples 1-20  --wait <ms>  --wait-for <sel>  --screenshots <dir>\n" +
     "       --out <file>  --upload  --check [--pattern <p>] [--mode platform|website]\n" +
-    "       --mcp-url <url>  --audit-url <url>  --token <bearer>  --json  -h  -v";
+    "       --mcp-url <url>  --audit-url <url>  --token <kdu_...|ksm_...>\n" +
+    "       --browser-path <path>  --channel <chrome|msedge|chromium>  --json  -h  -v";
 
   const validUrl = (raw, label) => {
     let u;
@@ -65,10 +68,12 @@ const RUNNER_SOURCE = String.raw`(async () => {
   const o = {
     url: undefined, viewports: ["desktop", "tablet", "phone"], theme: "light", wait: 300,
     mcpUrl: DEFAULT_MCP_URL, token: process.env.KESAI_TOKEN?.trim() || undefined,
+    browserPath: (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.CHROME_PATH || "").trim() || undefined,
+    channel: undefined,
     upload: false, check: false, json: false, help: false, version: false,
   };
   const BOOL = { "-h": "help", "--help": "help", "-v": "version", "--version": "version", "--upload": "upload", "--check": "check", "--json": "json" };
-  const STR = { "--root": "root", "--wait-for": "waitFor", "--screenshots": "screenshots", "--out": "out", "--pattern": "pattern", "--token": "token" };
+  const STR = { "--root": "root", "--wait-for": "waitFor", "--screenshots": "screenshots", "--out": "out", "--pattern": "pattern", "--token": "token", "--browser-path": "browserPath", "--channel": "channel" };
   for (let i = 0, pos = false; i < argv.length; i++) {
     const a = argv[i];
     if (!pos && a === "--") { pos = true; continue; }
@@ -107,14 +112,83 @@ const RUNNER_SOURCE = String.raw`(async () => {
 
   const loadPw = async () => {
     const pkgs = ["playwright", "playwright-core"];
-    try {
-      const req = createRequire(path.join(process.cwd(), "package.json"));
-      for (const p of pkgs) { try { const m = req(p); if (m?.chromium?.launch) return m; } catch {} }
-    } catch {}
+    let dir = path.resolve(process.cwd());
+    while (true) {
+      try {
+        const req = createRequire(path.join(dir, "package.json"));
+        for (const p of pkgs) { try { const m = req(p); if (m?.chromium?.launch) return m; } catch {} }
+      } catch {}
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
     for (const p of pkgs) {
       try { const m = await import(p); const r = m?.chromium?.launch ? m : m?.default; if (r?.chromium?.launch) return r; } catch {}
     }
     throw new Error("Playwright not found. Run: npm i -D playwright && npx playwright install chromium");
+  };
+  const discoverBrowsers = () => {
+    const found = [], seen = new Set();
+    const add = (p) => { const s = typeof p === "string" ? p.trim() : ""; if (s && !seen.has(s)) { try { if (existsSync(s)) { seen.add(s); found.push(s); } } catch {} } };
+    add(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH);
+    add(process.env.CHROME_PATH);
+    let home = process.env.HOME || process.env.USERPROFILE || "";
+    if (!home) { try { home = homedir(); } catch {} }
+    const dirs = [
+      process.env.PLAYWRIGHT_BROWSERS_PATH && process.env.PLAYWRIGHT_BROWSERS_PATH !== "0" ? process.env.PLAYWRIGHT_BROWSERS_PATH : "",
+      home ? path.join(home, ".cache", "ms-playwright") : "",
+      home ? path.join(home, "Library", "Caches", "ms-playwright") : "",
+      "/opt/ms-playwright",
+      process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, "ms-playwright") : "",
+    ].filter(Boolean);
+    const subpaths = [
+      "chrome-linux/chrome", "chrome-linux64/chrome",
+      "chrome-mac/Chromium.app/Contents/MacOS/Chromium",
+      "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "chrome-mac/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "chrome-win/chrome.exe", "chrome-win64/chrome.exe",
+      "chrome-linux/headless_shell", "chrome-linux64/headless_shell",
+      "chrome-headless-shell-linux64/chrome-headless-shell",
+      "chrome-headless-shell-mac-arm64/chrome-headless-shell",
+      "chrome-headless-shell-mac-x64/chrome-headless-shell",
+    ];
+    for (const d of new Set(dirs)) {
+      let ents;
+      try { ents = readdirSync(d); } catch { continue; }
+      const builds = ents
+        .map((n) => { const m = /^chromium(?:_headless_shell)?-(\d+)$/.exec(n); return m ? { n, b: Number(m[1]), h: n.startsWith("chromium_headless_shell-") } : null; })
+        .filter(Boolean)
+        .sort((a, b) => (b.b !== a.b ? b.b - a.b : Number(a.h) - Number(b.h)));
+      for (const e of builds) for (const sp of subpaths) add(path.join(d, e.n, sp));
+    }
+    const sys = {
+      linux: ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/snap/bin/chromium"],
+      darwin: ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"],
+      win32: ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"],
+    }[process.platform] || [];
+    for (const p of sys) add(p);
+    return found;
+  };
+  const launchBrowser = async (pw) => {
+    if (o.browserPath) return pw.chromium.launch({ headless: true, executablePath: o.browserPath });
+    if (o.channel) return pw.chromium.launch({ headless: true, channel: o.channel });
+    let err0;
+    try { return await pw.chromium.launch({ headless: true }); } catch (err) { err0 = err; }
+    for (const executablePath of discoverBrowsers()) {
+      try {
+        const b = await pw.chromium.launch({ headless: true, executablePath });
+        process.stderr.write("kesai-audit: using fallback browser " + executablePath + "\n");
+        return b;
+      } catch {}
+    }
+    for (const channel of ["chrome", "msedge", "chromium"]) {
+      try {
+        const b = await pw.chromium.launch({ headless: true, channel });
+        process.stderr.write("kesai-audit: using fallback browser channel:" + channel + "\n");
+        return b;
+      } catch {}
+    }
+    throw new Error("Failed to launch Chromium (" + (err0?.message || String(err0)) + "). Run 'npx playwright install chromium' or pass --browser-path <path> / --channel chrome.");
   };
   const readErr = async (res) => {
     try {
@@ -139,7 +213,7 @@ const RUNNER_SOURCE = String.raw`(async () => {
     }
   }
 
-  const browser = await (await loadPw()).chromium.launch({ headless: true });
+  const browser = await launchBrowser(await loadPw());
   const audits = [], screenshots = [], consoleErrors = [], seenErr = new Set();
   const addErr = (raw) => {
     const t = String(raw || "").trim().replace(/\s+/g, " ").slice(0, 500);
@@ -198,7 +272,11 @@ const RUNNER_SOURCE = String.raw`(async () => {
   if (o.upload) {
     const h = { "content-type": "application/json", accept: "application/json", ...(o.token ? { authorization: "Bearer " + o.token } : {}) };
     const r = await fetch(o.mcpUrl + "/design/audits", { method: "POST", headers: h, body: JSON.stringify({ audits }) });
-    if (!r.ok) throw new Error("Upload HTTP " + r.status + (r.status === 401 ? " (set KESAI_TOKEN or --token)" : "") + ": " + (await readErr(r)));
+    if (!r.ok) {
+      const detail = await readErr(r);
+      if (r.status === 401) throw new Error("Upload unauthorized (401). Pass --token <kdu_...> from get_design_playbook (or KESAI_TOKEN / --token <ksm_...>)." + (detail ? " Server: " + detail : ""));
+      throw new Error("Upload HTTP " + r.status + (detail ? ": " + detail : ""));
+    }
     const data = await r.json();
     if (!Array.isArray(data.auditIds) || !data.auditIds.length) throw new Error("Upload response missing auditIds.");
     up = { auditIds: data.auditIds, expiresAt: data.expiresAt || null };

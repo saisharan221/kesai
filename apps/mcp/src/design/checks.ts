@@ -154,6 +154,19 @@ export interface AuditReport {
     landingTemplate: number;
     dashboardTemplate: number;
   };
+  /** Visual focal points, canvas/video/SVG media, marquee tracks, and reduced-motion coverage (audit v8). */
+  visuals?: {
+    canvases: number;
+    canvasArea: number;
+    videos: number;
+    largeSvgs: number;
+    mediumImages?: number;
+    mediaCount: number;
+    marqueeTracks: number;
+    reducedMotionSafe: boolean;
+    totalSections: number;
+    mediaSections: number;
+  };
   layout: {
     overflowX: boolean;
     overflowXBy: number;
@@ -312,7 +325,7 @@ export interface CheckInput {
   aggressiveness?: Aggressiveness;
   dials?: Dials;
   specs?: Specs;
-  primaryAction?: string;
+  primaryAction?: string | string[];
   references?: string[];
   states?: string[];
   screens?: string[];
@@ -398,7 +411,7 @@ interface Ctx {
   pattern?: Pattern;
   dials: Dials;
   specs?: Specs;
-  primaryAction?: string;
+  primaryAction?: string | string[];
   phone: boolean;
   /** Console entries; only set for the first audit so they're counted once. */
   console: ConsoleEntry[];
@@ -571,14 +584,21 @@ export const CHECKS: CheckDef[] = [
       const labels = a.fold?.buttons;
       if (!labels) return null;
       if (c.primaryAction) {
-        const want = c.primaryAction.trim().toLowerCase();
-        const hit = labels.some((l) => (l ?? "").toLowerCase().includes(want));
-        return hit
-          ? pass(`"${c.primaryAction}" visible above the fold`)
-          : {
-              status: "fail",
-              measured: `"${c.primaryAction}" not among first-viewport buttons [${list(labels as string[], 6)}]`,
-            };
+        const wants = (Array.isArray(c.primaryAction) ? c.primaryAction : [c.primaryAction])
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (wants.length) {
+          const matched = wants.find((w) => {
+            const lower = w.toLowerCase();
+            return labels.some((l) => (l ?? "").toLowerCase().includes(lower));
+          });
+          if (matched) return pass(`"${matched}" visible above the fold`);
+          const expected = wants.map((w) => `"${w}"`).join(" / ");
+          return {
+            status: "fail",
+            measured: `${expected} not among first-viewport buttons [${list(labels as string[], 6)}]`,
+          };
+        }
       }
       if (c.mode === "website")
         return (a.fold?.filled ?? 0) >= 1
@@ -1028,8 +1048,8 @@ export const CHECKS: CheckDef[] = [
     id: "gradient-text",
     title: "No gradient or accented headline words",
     measures:
-      "background-clip:text gradients; a headline word in a second colour/italic/gradient; grey two-tone headings.",
-    fix: "Solid heading colour; let the words carry the emphasis.",
+      "background-clip:text gradients; in platform mode any accented/two-tone headline word; in website mode 2+ accented headline words (a single brand-accented word or intentional two-tone headline passes).",
+    fix: "Use a solid heading colour (in website mode at most one intentional brand-accented word or two-tone phrase); drop background-clip: text gradients.",
     run(a, c) {
       const g = a.gradients?.text;
       if (!isNum(g)) return null;
@@ -1040,6 +1060,15 @@ export const CHECKS: CheckDef[] = [
           status: c.mode === "website" && c.dials.expression === "expressive" ? "warn" : "fail",
           measured: `${g} gradient text`,
         };
+      if (c.mode === "website") {
+        if (aw >= 2)
+          return {
+            status: "warn",
+            measured: `${aw} accented headline words${tt ? `, ${tt} two-tone headings` : ""}`,
+          };
+        if (aw === 1 || tt >= 1) return pass("intentional website headline emphasis");
+        return pass("plain headings");
+      }
       if (aw >= 1 || tt >= 1)
         return {
           status: "warn",
@@ -1103,18 +1132,29 @@ export const CHECKS: CheckDef[] = [
     id: "motion",
     title: "Content visible without scrolling animations",
     measures:
-      "Text blocks stuck at opacity 0 (scroll-reveal), number of entrance animations, slow (>400ms) control transitions.",
-    fix: "Render content visible by default; animate only to orient/confirm/connect, 150–250ms, and respect reduced motion.",
+      "Text blocks stuck at opacity 0 (scroll-reveal), number of entrance animations, slow (>400ms) control transitions, and marquee/ticker reduced-motion safety.",
+    fix: "Render content visible by default; animate only to orient/confirm/connect, 150–250ms, and respect prefers-reduced-motion.",
     run(a) {
       const r = a.effects?.revealHidden;
       if (!isNum(r)) return null;
       const e = a.effects?.entrance ?? 0;
       const slow = a.effects?.slowTransitions ?? 0;
+      const marquees = a.visuals?.marqueeTracks ?? 0;
+      const canvases = a.visuals?.canvases ?? 0;
       if (r >= 1)
         return { status: "fail", measured: `${r} text blocks invisible until scroll/animation` };
-      if (e >= 8 || slow >= 3)
-        return { status: "warn", measured: `${e} entrance animations, ${slow} slow transitions` };
-      return pass("motion ok");
+      const warns: string[] = [];
+      if (marquees >= 1 && a.visuals?.reducedMotionSafe === false)
+        warns.push("marquee/ticker motion with no prefers-reduced-motion rule");
+      if (e >= 8 || slow >= 3) warns.push(`${e} entrance animations, ${slow} slow transitions`);
+      if (warns.length) return { status: "warn", measured: warns.join("; ") };
+      const notes: string[] = [];
+      if (canvases) notes.push(`${canvases} canvas${canvases === 1 ? "" : "es"}`);
+      if (marquees)
+        notes.push(
+          `${marquees} marquee${marquees === 1 ? "" : "s"}${a.visuals?.reducedMotionSafe ? " (reduced-motion safe)" : ""}`,
+        );
+      return pass(notes.length ? `motion ok (${notes.join(", ")})` : "motion ok");
     },
   },
   {
@@ -1181,12 +1221,29 @@ export const CHECKS: CheckDef[] = [
         hasReasonAndFrom && sh?.controlRadii?.length ? radiiStyle(sh.controlRadii) : null;
       const declaredContainerStyle =
         hasReasonAndFrom && sh?.containerRadii?.length ? radiiStyle(sh.containerRadii) : null;
+      const isAdjacentPair = (x: ShapeFamily, y: ShapeFamily) =>
+        (x === "middle" && (y === "round" || y === "sharp")) ||
+        (y === "middle" && (x === "round" || x === "sharp"));
       const isDeliberateRoleSplit =
         declaredControlStyle !== null &&
         declaredContainerStyle !== null &&
         declaredControlStyle !== declaredContainerStyle &&
-        ((declaredControlStyle === "middle" && declaredContainerStyle === "round") ||
-          (declaredControlStyle === "round" && declaredContainerStyle === "middle"));
+        isAdjacentPair(declaredControlStyle, declaredContainerStyle);
+      const validDeclaredRadii = (sh?.radii ?? []).filter((r) => isNum(r) && r >= 0);
+      const declaredRadiiBands = new Set(validDeclaredRadii.map(radiusBand));
+      const declaredSharpRoundClash =
+        declaredRadiiBands.has("sharp") && declaredRadiiBands.has("round");
+      const hasSharpRoundMix = sharp >= 2 && round >= 2 && Math.min(sharp, round) >= 0.15 * total;
+      const matchedRoleRadiiN = validDeclaredRadii.length
+        ? sum(roleRadii.filter(([r]) => validDeclaredRadii.some((d) => Math.abs(d - r) <= 1)))
+        : 0;
+      const matchesDeclaredRadiiScale =
+        hasReasonAndFrom &&
+        validDeclaredRadii.length > 0 &&
+        !declaredSharpRoundClash &&
+        !hasSharpRoundMix &&
+        total > 0 &&
+        matchedRoleRadiiN >= 0.75 * total;
       // A default is fine when it is a decision: declared, with where it comes from and why.
       const deliberate = (style: ShapeFamily) =>
         hasReasonAndFrom &&
@@ -1199,7 +1256,12 @@ export const CHECKS: CheckDef[] = [
       const rounded = ((a.shape?.radius ?? []) as Pair[]).filter(([r]) => r > 0);
       const roundedN = sum(rounded) + (a.shape?.pills ?? 0);
       const timidN = sum(rounded.filter(([r]) => r >= 3 && r <= 8));
-      if (roundedN >= 8 && timidN >= 0.85 * roundedN && !deliberate("middle")) {
+      if (
+        roundedN >= 8 &&
+        timidN >= 0.85 * roundedN &&
+        !deliberate("middle") &&
+        !matchesDeclaredRadiiScale
+      ) {
         issues.push(
           `${timidN} of ${roundedN} rounded surfaces at a timid 3–8px with no product-specific reason (middle band is 3–11px; use 9–11px, sharp 0–2px, round ≥12px, or record specs.shape.{style:"middle",from,reason})`,
         );
@@ -1208,13 +1270,18 @@ export const CHECKS: CheckDef[] = [
       // The other safe default: square (≤3px) on everything because it can't be wrong.
       const roleN = total;
       const squareN = sum(roleRadii.filter(([r]) => r <= 3));
-      if (roleN >= 8 && squareN >= 0.85 * roleN && !deliberate("sharp")) {
+      if (
+        roleN >= 8 &&
+        squareN >= 0.85 * roleN &&
+        !deliberate("sharp") &&
+        !matchesDeclaredRadiiScale
+      ) {
         issues.push(
           `${squareN} of ${roleN} controls/containers square (≤3px) with no product-specific reason (sharp band is 0–2px; record specs.shape.{style:"sharp",from,reason} if intentional)`,
         );
         evidence.push(roles);
       }
-      if (sharp >= 2 && round >= 2 && Math.min(sharp, round) >= 0.15 * total) {
+      if (hasSharpRoundMix) {
         issues.push(
           `mixed shape families: ${sharp} sharp (0–2px) and ${round} round (≥12px/pill) controls/containers`,
         );
@@ -1235,6 +1302,8 @@ export const CHECKS: CheckDef[] = [
           );
           evidence.push(roles);
         }
+      } else if (matchesDeclaredRadiiScale) {
+        // Brand kit radii token scale matched within ±1px across ≥75% of controls/containers.
       } else if (declared && total >= 4) {
         const fam = { sharp, middle, round }[declared];
         const band = SHAPE_BAND[declared];
@@ -1256,6 +1325,8 @@ export const CHECKS: CheckDef[] = [
         return pass(
           `per-role shape style: ${declaredControlStyle} controls + ${declaredContainerStyle} containers (${roles})`,
         );
+      if (matchesDeclaredRadiiScale)
+        return pass(`declared token radii (${validDeclaredRadii.join("/")}px; ${roles})`);
       const style =
         round >= sharp && round >= middle ? "round" : sharp >= middle ? "sharp" : "middle";
       return pass(`one ${declared ?? style} shape style (${roles})`);
@@ -1298,6 +1369,46 @@ export const CHECKS: CheckDef[] = [
         : n >= 4
           ? { status: "warn", measured: `${n}/8 template landing signals` }
           : pass(`${n}/8 template signals`);
+    },
+  },
+  {
+    id: "visual-appeal",
+    title: "Visual focal point and media balance",
+    measures:
+      "Website mode: presence of real visuals (images, canvases, videos, large SVGs/diagrams, tables) across sections, plus canvas/marquee/reduced-motion summary.",
+    fix: "A marketing page with zero visuals and only grey text boxes passes anti-slop rules yet reads as flat. Add a real product preview, interactive canvas/SVG visual, or data chart — inspect imageLight/imageDark in compare_components (hero, text-effect, bento, chart) before building.",
+    run(a, c) {
+      if (c.mode !== "website" || !a.visuals) return null;
+      const v = a.visuals;
+      const canvases = v.canvases ?? 0;
+      const videos = v.videos ?? 0;
+      const largeSvgs = v.largeSvgs ?? 0;
+      const bigImages = a.style?.bigImages ?? 0;
+      const madeVisuals = bigImages + canvases + videos + largeSvgs;
+      const totalSections = v.totalSections ?? 0;
+      const mediaSections = v.mediaSections ?? 0;
+      const marquees = v.marqueeTracks ?? 0;
+      const parts: string[] = [];
+      if (canvases) {
+        const vpPct = v.canvasArea ? ` (${fmt(v.canvasArea / 10)}% vp)` : "";
+        parts.push(`${canvases} canvas${canvases === 1 ? "" : "es"}${vpPct}`);
+      }
+      if (bigImages) parts.push(`${bigImages} hero image${bigImages === 1 ? "" : "s"}`);
+      if (videos) parts.push(`${videos} video${videos === 1 ? "" : "s"}`);
+      if (largeSvgs) parts.push(`${largeSvgs} large SVG${largeSvgs === 1 ? "" : "s"}`);
+      if (marquees) {
+        parts.push(
+          `${marquees} marquee${marquees === 1 ? "" : "s"}${v.reducedMotionSafe ? " (reduced-motion safe)" : " (no reduced-motion rule)"}`,
+        );
+      }
+      const secSummary =
+        totalSections > 0 ? `${mediaSections}/${totalSections} sections visual` : "";
+      const summary = [parts.join(", ") || "0 visuals", secSummary].filter(Boolean).join("; ");
+      const textOnlyFlat = (a.textChars ?? 0) >= 400 && madeVisuals === 0 && mediaSections === 0;
+      const monochromeFlat =
+        totalSections >= 4 && mediaSections === 0 && accentFamilies(a).brand.length === 0;
+      if (textOnlyFlat || monochromeFlat) return { status: "warn", measured: summary };
+      return pass(summary);
     },
   },
   {

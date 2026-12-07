@@ -144,7 +144,11 @@ describe("calibration: known slop is flagged", () => {
       const fails = ids(r, "fail");
       const flagged = [...fails, ...ids(r, "warn")];
       for (const id of calibration[name]?.mustFail ?? []) expect(fails).toContain(id);
-      for (const id of calibration[name]?.mustWarn ?? []) expect(flagged).toContain(id);
+      const mustWarn = (calibration[name]?.mustWarn ?? []).filter(
+        // v3.8 (Issue #5): website mode allows a single accented headline word; slop-tasteful still warns on tasteful-default & hype-copy and fails eyebrow.
+        (id) => !(name === "slop-tasteful" && id === "gradient-text"),
+      );
+      for (const id of mustWarn) expect(flagged).toContain(id);
       // Warn-only tells (no mustFail) only need their warnings; the rest must block.
       if (calibration[name]?.mustFail) {
         expect(r.verdict).toBe("fix");
@@ -907,5 +911,372 @@ describe("per-role shape specs and spec-type tolerances (playbook v3.7)", () => 
       verbose: true,
     });
     expect(failDesktop.findings.find((f) => f.id === "spec-type")?.status).toBe("fail");
+  });
+});
+
+describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook v3.8)", () => {
+  const makeAudit = (
+    // biome-ignore lint/suspicious/noExplicitAny: unit tests mutate individual audit fields
+    mutate: (a: Record<string, any>) => void,
+    fixtureName = "strong-landing",
+    vp: "desktop" | "phone" = "desktop",
+  ) => {
+    const a = JSON.parse(audit(fixtureName, vp));
+    mutate(a);
+    return JSON.stringify(a);
+  };
+
+  test("version and count invariants stay in sync", () => {
+    expect(CHECK_COUNT).toBe(66);
+    expect(CHECK_IDS.length).toBe(66);
+    expect(AUDIT_VERSION).toBe("kesai-audit/8");
+    expect(PLAYBOOK_VERSION).toBe("2026-12-06.v3.8");
+    expect(TELLS.length).toBe(30);
+    expect(CHECK_IDS).toContain("visual-appeal");
+  });
+
+  test("visual-appeal warns on zero-visual text-only website and passes with canvas/SVG/marquee metrics", () => {
+    const flatWebsite = makeAudit((a) => {
+      a.textChars = 900;
+      a.style.bigImages = 0;
+      a.visuals = {
+        canvases: 0,
+        canvasArea: 0,
+        videos: 0,
+        largeSvgs: 0,
+        mediumImages: 0,
+        mediaCount: 0,
+        marqueeTracks: 0,
+        reducedMotionSafe: true,
+        totalSections: 5,
+        mediaSections: 0,
+      };
+    });
+    const flatRes = checkDesign({ audits: [flatWebsite], mode: "website", verbose: true });
+    const flatFinding = flatRes.findings.find((f) => f.id === "visual-appeal");
+    expect(flatFinding?.status).toBe("warn");
+    expect(flatFinding?.measured).toContain("0/5 sections visual");
+    expect(flatFinding?.fix).toContain("imageLight/imageDark");
+
+    // Platform mode skips visual-appeal.
+    const platRes = checkDesign({ audits: [flatWebsite], mode: "platform", verbose: true });
+    expect(platRes.findings.find((f) => f.id === "visual-appeal")).toBeUndefined();
+
+    // Website with canvases, large SVG, and marquee passes and reports them explicitly.
+    const richWebsite = makeAudit((a) => {
+      a.textChars = 900;
+      a.style.bigImages = 0;
+      a.visuals = {
+        canvases: 2,
+        canvasArea: 180,
+        videos: 0,
+        largeSvgs: 1,
+        mediumImages: 0,
+        mediaCount: 3,
+        marqueeTracks: 1,
+        reducedMotionSafe: true,
+        totalSections: 5,
+        mediaSections: 3,
+      };
+    });
+    const richRes = checkDesign({ audits: [richWebsite], mode: "website", verbose: true });
+    const richFinding = richRes.findings.find((f) => f.id === "visual-appeal");
+    expect(richFinding?.status).toBe("pass");
+    expect(richFinding?.measured).toBe(
+      "2 canvases (18% vp), 1 large SVG, 1 marquee (reduced-motion safe); 3/5 sections visual",
+    );
+  });
+
+  test("gradient-text allows single accented word and two-tone headlines on websites, still flags gradient text & rainbow headings", () => {
+    const singleAccent = makeAudit((a) => {
+      a.gradients.text = 0;
+      a.type.accentWord = 1;
+      a.type.twoTone = 0;
+    });
+    const twoToneOnly = makeAudit((a) => {
+      a.gradients.text = 0;
+      a.type.accentWord = 0;
+      a.type.twoTone = 2;
+    });
+    const rainbowHeadings = makeAudit((a) => {
+      a.gradients.text = 0;
+      a.type.accentWord = 2;
+      a.type.twoTone = 0;
+    });
+    const cssGradText = makeAudit((a) => {
+      a.gradients.text = 1;
+      a.type.accentWord = 0;
+      a.type.twoTone = 0;
+    });
+
+    // Website mode: single accent & two-tone pass; multi-accent warns; CSS gradient fails (or warns in expressive).
+    expect(
+      checkDesign({ audits: [singleAccent], mode: "website", verbose: true }).findings.find(
+        (f) => f.id === "gradient-text",
+      ),
+    ).toMatchObject({ status: "pass", measured: "intentional website headline emphasis" });
+    expect(
+      checkDesign({ audits: [twoToneOnly], mode: "website", verbose: true }).findings.find(
+        (f) => f.id === "gradient-text",
+      ),
+    ).toMatchObject({ status: "pass", measured: "intentional website headline emphasis" });
+    expect(
+      checkDesign({ audits: [rainbowHeadings], mode: "website", verbose: true }).findings.find(
+        (f) => f.id === "gradient-text",
+      )?.status,
+    ).toBe("warn");
+    expect(
+      checkDesign({ audits: [cssGradText], mode: "website", verbose: true }).findings.find(
+        (f) => f.id === "gradient-text",
+      )?.status,
+    ).toBe("fail");
+    expect(
+      checkDesign({
+        audits: [cssGradText],
+        mode: "website",
+        dials: { expression: "expressive" },
+        verbose: true,
+      }).findings.find((f) => f.id === "gradient-text")?.status,
+    ).toBe("warn");
+
+    // Platform mode still warns on single accent word or two-tone heading.
+    expect(
+      checkDesign({ audits: [singleAccent], mode: "platform", verbose: true }).findings.find(
+        (f) => f.id === "gradient-text",
+      )?.status,
+    ).toBe("warn");
+    expect(
+      checkDesign({ audits: [twoToneOnly], mode: "platform", verbose: true }).findings.find(
+        (f) => f.id === "gradient-text",
+      )?.status,
+    ).toBe("warn");
+  });
+
+  test("motion checks prefers-reduced-motion on marquees and reports canvas/marquee summary", () => {
+    const unsafeMarquee = makeAudit((a) => {
+      a.effects.loops = 0;
+      a.text.flush = 0;
+      a.visuals = {
+        canvases: 1,
+        canvasArea: 120,
+        videos: 0,
+        largeSvgs: 0,
+        mediaCount: 1,
+        marqueeTracks: 1,
+        reducedMotionSafe: false,
+        totalSections: 3,
+        mediaSections: 2,
+      };
+    });
+    const rUnsafe = checkDesign({ audits: [unsafeMarquee], mode: "website", verbose: true });
+    const mUnsafe = rUnsafe.findings.find((f) => f.id === "motion");
+    expect(mUnsafe?.status).toBe("warn");
+    expect(mUnsafe?.measured).toContain("prefers-reduced-motion");
+    // Marquee did not trip pattern-bg or type-details.
+    expect(rUnsafe.findings.find((f) => f.id === "pattern-bg")?.status).toBe("pass");
+    expect(rUnsafe.findings.find((f) => f.id === "type-details")?.status).toBe("pass");
+
+    const safeMarquee = makeAudit((a) => {
+      a.effects.loops = 0;
+      a.text.flush = 0;
+      a.visuals = {
+        canvases: 1,
+        canvasArea: 120,
+        videos: 0,
+        largeSvgs: 0,
+        mediaCount: 1,
+        marqueeTracks: 1,
+        reducedMotionSafe: true,
+        totalSections: 3,
+        mediaSections: 2,
+      };
+    });
+    const mSafe = checkDesign({
+      audits: [safeMarquee],
+      mode: "website",
+      verbose: true,
+    }).findings.find((f) => f.id === "motion");
+    expect(mSafe?.status).toBe("pass");
+    expect(mSafe?.measured).toContain("1 canvas");
+    expect(mSafe?.measured).toContain("1 marquee (reduced-motion safe)");
+  });
+
+  test("audit script contains marquee guard, nested heading span scan, and numeric stat-row guard", () => {
+    expect(AUDIT_SCRIPT).toContain("marqueeRoot");
+    expect(AUDIT_SCRIPT).toContain("inMarquee(el)");
+    expect(AUDIT_SCRIPT).toContain('querySelectorAll("span,em,strong,mark")');
+    expect(AUDIT_SCRIPT).toContain("prefers-reduced-motion");
+    expect(AUDIT_SCRIPT).toContain("marqueeTracks");
+    expect(AUDIT_SCRIPT).toContain("mediaSections");
+  });
+
+  test("entity-marks: numeric stats list is skipped while real unmarked entity list warns", () => {
+    // Replicate the audit.ts numeric-stats filter directly on representative row sets.
+    const wordsOf = (t: string) => (t || "").toLowerCase().match(/[a-z0-9]+/g) || [];
+    const isNumericStatsList = (rows: string[]) =>
+      rows.filter((t) => /\d/.test(t) && wordsOf(t).length <= 6).length / rows.length >= 0.75;
+
+    expect(
+      isNumericStatsList(["42 GPUs available", "18 models ready", "$0.45/hr", "99.9% uptime"]),
+    ).toBe(true);
+    expect(
+      isNumericStatsList([
+        "Hartmann Logistik",
+        "Northfield Dental",
+        "Okafor & Partners",
+        "Brightwell Foods",
+      ]),
+    ).toBe(false);
+
+    // Real unmarked company list audit still warns in entity-marks.
+    const unmarked = run("slop-entities-unmarked");
+    expect(ids(unmarked, "warn")).toContain("entity-marks");
+  });
+
+  test("primaryAction accepts array of localized labels and passes if any matches", () => {
+    const svAudit = makeAudit((a) => {
+      a.fold.buttons = ["Logga in", "Hyr en GPU"];
+    }, "strong-landing");
+    const hit = checkDesign({
+      audits: [svAudit],
+      mode: "website",
+      primaryAction: ["Rent a GPU", "Hyr en GPU"],
+      verbose: true,
+    }).findings.find((f) => f.id === "primary-action");
+    expect(hit?.status).toBe("pass");
+    expect(hit?.measured).toBe('"Hyr en GPU" visible above the fold');
+
+    const miss = checkDesign({
+      audits: [svAudit],
+      mode: "website",
+      primaryAction: ["Rent a GPU", "Deploy cluster"],
+      verbose: true,
+    }).findings.find((f) => f.id === "primary-action");
+    expect(miss?.status).toBe("fail");
+    expect(miss?.measured).toContain('"Rent a GPU" / "Deploy cluster"');
+  });
+
+  test("shape-system accepts brand kit explicit radii [12, 8] and adjacent per-role pairs (middle+round, sharp+middle)", () => {
+    const brandKitAudit = makeAudit((a) => {
+      a.shape = {
+        ...a.shape,
+        surfaces: 12,
+        pills: 0,
+        radius: [
+          [8, 6],
+          [12, 6],
+        ],
+        topRadiusShare: 500,
+        roles: {
+          controls: [[8, 6]],
+          containers: [[12, 6]],
+          ctl: [6, 0],
+          box: [6, 0],
+        },
+        offCorner: 0,
+      };
+    }, "strong-table");
+
+    // 1. Explicit radii: [12, 8] with style: "middle", from, and reason passes cleanly.
+    const rRadii = checkDesign({
+      audits: [brandKitAudit],
+      specs: {
+        shape: {
+          style: "middle",
+          radii: [12, 8],
+          from: "brand kit",
+          reason: "Brand kit tokens use 8px controls and 12px cards",
+        },
+      },
+      verbose: true,
+    });
+    expect(rRadii.findings.find((f) => f.id === "shape-system")?.status).toBe("pass");
+    expect(rRadii.findings.find((f) => f.id === "spec-radius")?.status).toBe("pass");
+
+    // 2. Explicit controlRadii: [8] + containerRadii: [12] passes cleanly.
+    const rRoleSplit = checkDesign({
+      audits: [brandKitAudit],
+      specs: {
+        shape: {
+          style: "middle",
+          controlRadii: [8],
+          containerRadii: [12],
+          from: "brand kit",
+          reason: "Brand kit tokens use 8px controls and 12px cards",
+        },
+      },
+      verbose: true,
+    });
+    expect(rRoleSplit.findings.find((f) => f.id === "shape-system")?.status).toBe("pass");
+    expect(rRoleSplit.findings.find((f) => f.id === "spec-radius")?.status).toBe("pass");
+
+    // 3. Sharp controls (2px) + middle containers (8px) passes when deliberately declared.
+    const sharpMiddleAudit = makeAudit((a) => {
+      a.shape = {
+        ...a.shape,
+        surfaces: 12,
+        pills: 0,
+        radius: [
+          [2, 6],
+          [8, 6],
+        ],
+        topRadiusShare: 500,
+        roles: {
+          controls: [[2, 6]],
+          containers: [[8, 6]],
+          ctl: [6, 0],
+          box: [6, 0],
+        },
+        offCorner: 0,
+      };
+    }, "strong-table");
+    const rSharpMiddle = checkDesign({
+      audits: [sharpMiddleAudit],
+      specs: {
+        shape: {
+          style: "sharp",
+          controlRadii: [2],
+          containerRadii: [8],
+          from: "brand kit",
+          reason: "Crisp 2px technical inputs inside 8px card containers",
+        },
+      },
+      verbose: true,
+    });
+    expect(rSharpMiddle.findings.find((f) => f.id === "shape-system")?.status).toBe("pass");
+    expect(rSharpMiddle.findings.find((f) => f.id === "spec-radius")?.status).toBe("pass");
+  });
+
+  test("renderPlaybook section:patterns with pattern arg leads with that pattern and uploadToken renders --token command", () => {
+    const pricingOnly = renderPlaybook({
+      pattern: "pricing",
+      section: "patterns",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    const lines = pricingOnly.split("\n").filter(Boolean);
+    expect(lines[1]).toBe("## Pattern: pricing");
+    expect(pricingOnly).not.toContain("## Pattern: dashboard");
+    expect(pricingOnly).toContain("Other patterns:");
+    expect(pricingOnly).toContain("Omit `pattern` to list all.");
+
+    // Without pattern, all patterns are still listed.
+    const allPatterns = renderPlaybook({
+      section: "patterns",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    expect(allPatterns).toContain("## Pattern: dashboard");
+    expect(allPatterns).toContain("## Pattern: pricing");
+
+    // With uploadToken, auditSection includes --upload --token and 2h scoped note.
+    const withTok = renderPlaybook({
+      pattern: "landing",
+      auditUrl: "https://mcp.test/design/audit.js",
+      runnerUrl: "https://mcp.test/design/run.mjs",
+      uploadToken: "kdu_0123456789abcdef0123456789abcdef",
+    });
+    expect(withTok).toContain(
+      "curl -fsSL https://mcp.test/design/run.mjs | node - http://localhost:5173 --theme both --upload --token kdu_0123456789abcdef0123456789abcdef",
+    );
+    expect(withTok).toContain("Scoped upload token (valid 2h for POST /design/audits only");
   });
 });

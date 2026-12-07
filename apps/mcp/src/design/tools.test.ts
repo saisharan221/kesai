@@ -492,6 +492,12 @@ describe("design tools on MCP", () => {
       upsertSession: async () => {
         throw Object.assign(new Error(`Failed query with decision ${sentinel}`), { code: "57014" });
       },
+      mintUploadToken: async () => {
+        throw Object.assign(new Error(`Failed query minting upload token ${sentinel}`), {
+          code: "57014",
+        });
+      },
+      verifyUploadToken: async () => null,
     };
 
     const app = createApp({
@@ -625,5 +631,94 @@ describe("design tools on MCP", () => {
     expect(uris).toContain("kesai://design/playbook");
     const res = await rpc("resources/read", { uri: "kesai://design/audit.js" });
     expect(res.result.contents[0].text).toBe(AUDIT_SCRIPT);
+  });
+
+  test("get_design_playbook supports pattern-filtered section:patterns and mints uploadToken when provider supports it", async () => {
+    const baseState = createMemoryDesignState();
+    const stateWithMint = Object.assign(baseState, {
+      async mintUploadToken() {
+        return {
+          token: "kdu_abcdef0123456789abcdef0123456789",
+          expiresAt: "2026-12-07T02:00:00.000Z",
+        };
+      },
+    });
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      sites: () => createMemorySites(SITES),
+      designState: () => stateWithMint,
+      fetch: fakeFetch().fetch,
+    });
+    let id = 1;
+    // biome-ignore lint/suspicious/noExplicitAny: JSON-RPC payloads are untyped in tests.
+    const call = async (name: string, args: Record<string, unknown>): Promise<any> => {
+      const res = await app.request(
+        "https://mcp.kesai.dev/mcp",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: ACCEPT },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: id++,
+            method: "tools/call",
+            params: { name, arguments: args },
+          }),
+        },
+        TEST_ENV,
+      );
+      expect(res.status).toBe(200);
+      return ((await res.json()) as { result: unknown }).result;
+    };
+
+    // 1. section: "patterns" with pattern: "pricing" returns pricing immediately
+    const pat = await call("get_design_playbook", { pattern: "pricing", section: "patterns" });
+    const patLines = (pat.content[0].text as string).split("\n").filter(Boolean);
+    expect(patLines[1]).toBe("## Pattern: pricing");
+    expect(pat.structuredContent.uploadToken).toBeUndefined();
+
+    // 2. section: "start" mints uploadToken and injects --token command
+    const start = await call("get_design_playbook", { pattern: "landing", section: "start" });
+    expect(start.structuredContent.uploadToken).toBe("kdu_abcdef0123456789abcdef0123456789");
+    expect(start.structuredContent.uploadTokenExpiresAt).toBe("2026-12-07T02:00:00.000Z");
+    expect(start.content[0].text).toContain(
+      "--upload --token kdu_abcdef0123456789abcdef0123456789",
+    );
+
+    // 3. check_design with no audits (or expired auditIds) also returns a fresh uploadToken
+    const noAudits = await call("check_design", { pattern: "landing" });
+    expect(noAudits.structuredContent.uploadToken).toBe("kdu_abcdef0123456789abcdef0123456789");
+    expect(noAudits.content[0].text).toContain(
+      "--upload --token kdu_abcdef0123456789abcdef0123456789",
+    );
+
+    // 4. check_design accepts multi-language primaryAction array and carries it across sessionId
+    const svAudit = JSON.stringify({
+      ...JSON.parse(fixture("strong-landing.desktop")),
+      fold: {
+        ...JSON.parse(fixture("strong-landing.desktop")).fold,
+        buttons: ["Hyr en GPU"],
+      },
+    });
+    const i18n1 = await call("check_design", {
+      audits: [svAudit],
+      mode: "website",
+      primaryAction: ["Rent a GPU", "Hyr en GPU"],
+      verbose: true,
+    });
+    expect(i18n1.isError).toBeFalsy();
+    const pa1 = (i18n1.structuredContent.findings as { id: string; status: string }[]).find(
+      (f) => f.id === "primary-action",
+    );
+    expect(pa1?.status).toBe("pass");
+    const sid = i18n1.structuredContent.sessionId as string;
+    const i18n2 = await call("check_design", {
+      sessionId: sid,
+      audits: [svAudit],
+      verbose: true,
+    });
+    const pa2 = (i18n2.structuredContent.findings as { id: string; status: string }[]).find(
+      (f) => f.id === "primary-action",
+    );
+    expect(pa2?.status).toBe("pass");
   });
 });

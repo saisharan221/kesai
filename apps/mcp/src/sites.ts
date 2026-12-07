@@ -399,6 +399,8 @@ function matchView(c: ComponentRecord, score: number, site: SiteConfig) {
     installCmd: c.installCmd,
     similarity: Math.round(score * 100) / 100,
     previewUrl: previewAssetUrl(site.previewOrigin, c.previewPath),
+    imageLight: previewAssetUrl(site.previewOrigin, c.cardLight ?? c.thumbLight),
+    imageDark: previewAssetUrl(site.previewOrigin, c.cardDark ?? c.thumbDark),
     kesaiUrl: kesaiUrls(site.siteUrl).component(c.lib, c.item),
   };
 }
@@ -496,8 +498,21 @@ function guard<A>(fn: (args: A) => Promise<CallToolResult>) {
   };
 }
 
-function matchLine(m: { library: string; title: string; installCmd: string | null; id: string }) {
-  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}`;
+function matchLine(m: {
+  library: string;
+  title: string;
+  installCmd: string | null;
+  id: string;
+  imageLight?: string | null;
+  imageDark?: string | null;
+}) {
+  const imgs = [
+    m.imageLight ? `[img](${m.imageLight})` : null,
+    m.imageDark ? `[dark](${m.imageDark})` : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${imgs ? ` · ${imgs}` : ""}`;
 }
 
 /** Find a part by `<screen>/<part>`, by part slug, or by a words-in-label search. */
@@ -568,6 +583,7 @@ export function registerSiteTools(
           slug: s.slug,
           title: s.title,
           image: previewAssetUrl(site.previewOrigin, s.imageLight),
+          imageDark: previewAssetUrl(site.previewOrigin, s.imageDark),
           sourceUrl: s.sourceUrl,
           capturedAt: s.capturedAt,
         })),

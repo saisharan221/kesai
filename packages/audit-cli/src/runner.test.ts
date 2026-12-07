@@ -2,8 +2,10 @@ import { describe, expect, test } from "bun:test";
 import {
   callCheckDesign,
   DEFAULT_MCP_URL,
+  discoverChromiumExecutables,
   expandMatrix,
   formatSummary,
+  launchBrowser,
   parseArgs,
   runAuditCli,
   uploadAudits,
@@ -38,6 +40,8 @@ describe("parseArgs", () => {
       mcpUrl: DEFAULT_MCP_URL,
       auditUrl: `${DEFAULT_MCP_URL}/design/audit.js`,
       token: undefined,
+      browserPath: undefined,
+      channel: undefined,
       json: false,
       help: false,
       version: false,
@@ -106,6 +110,34 @@ describe("parseArgs", () => {
     );
     expect(parsed.token).toBe("ksm_cli");
     expect(parsed.auditUrl).toBe("https://cdn.example.com/audit.js");
+  });
+
+  test("parses --browser-path, --channel, and browser executable env vars with CLI precedence", () => {
+    const fromPwEnv = parseArgs(["http://localhost:3000"], {
+      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: "/opt/pw/chrome",
+      CHROME_PATH: "/usr/bin/google-chrome",
+    });
+    expect(fromPwEnv.browserPath).toBe("/opt/pw/chrome");
+    expect(fromPwEnv.channel).toBeUndefined();
+
+    const fromChromeEnv = parseArgs(["http://localhost:3000"], {
+      CHROME_PATH: "/usr/bin/google-chrome",
+    });
+    expect(fromChromeEnv.browserPath).toBe("/usr/bin/google-chrome");
+
+    const fromCli = parseArgs(
+      ["http://localhost:3000", "--browser-path=/custom/chromium", "--channel", "chrome"],
+      { PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: "/opt/pw/chrome" },
+    );
+    expect(fromCli.browserPath).toBe("/custom/chromium");
+    expect(fromCli.channel).toBe("chrome");
+
+    expect(() => parseArgs(["http://localhost:3000", "--browser-path", "   "], {})).toThrow(
+      /Invalid --browser-path/,
+    );
+    expect(() => parseArgs(["http://localhost:3000", "--channel", ""], {})).toThrow(
+      /Invalid --channel/,
+    );
   });
 
   test("allows --help and --version without a URL", () => {
@@ -217,7 +249,7 @@ describe("uploadAudits", () => {
         audits: ["{}"],
         fetchFn: async () => jsonResponse({ error: "Invalid token" }, 401),
       }),
-    ).rejects.toThrow(/401.*KESAI_TOKEN.*Invalid token/);
+    ).rejects.toThrow(/401.*kdu_\.\.\..*get_design_playbook.*KESAI_TOKEN.*Invalid token/);
 
     await expect(
       uploadAudits({
@@ -640,5 +672,154 @@ describe("runAuditCli (mocked browser end-to-end)", () => {
       await runAuditCli(["--version"], { stdout: (t) => verOut.push(t), stderr: () => {} }),
     ).toBe(0);
     expect(verOut.join("")).toContain(VERSION);
+  });
+});
+
+describe("discoverChromiumExecutables & launchBrowser", () => {
+  test("discovers env overrides, cached Playwright builds sorted descending, and system browsers", () => {
+    const existing = new Set([
+      "/custom/chrome",
+      "/home/dev/.cache/ms-playwright/chromium-1228/chrome-linux/chrome",
+      "/home/dev/.cache/ms-playwright/chromium-1217/chrome-linux/chrome",
+      "/home/dev/.cache/ms-playwright/chromium_headless_shell-1217/chrome-linux/headless_shell",
+      "/home/dev/.cache/ms-playwright/chromium-1140/chrome-linux64/chrome",
+      "/usr/bin/google-chrome",
+      "/usr/bin/chromium",
+    ]);
+
+    const dirs: Record<string, string[]> = {
+      "/home/dev/.cache/ms-playwright": [
+        "firefox-1400",
+        "chromium-1140",
+        "chromium_headless_shell-1217",
+        "chromium-1217",
+        "chromium-1228",
+      ],
+    };
+
+    const found = discoverChromiumExecutables(
+      {
+        HOME: "/home/dev",
+        CHROME_PATH: "/custom/chrome",
+      },
+      "linux",
+      (p) => existing.has(p),
+      (dir) => {
+        if (!(dir in dirs)) throw new Error("ENOENT");
+        return dirs[dir] ?? [];
+      },
+    );
+
+    expect(found).toEqual([
+      "/custom/chrome",
+      "/home/dev/.cache/ms-playwright/chromium-1228/chrome-linux/chrome",
+      "/home/dev/.cache/ms-playwright/chromium-1217/chrome-linux/chrome",
+      "/home/dev/.cache/ms-playwright/chromium_headless_shell-1217/chrome-linux/headless_shell",
+      "/home/dev/.cache/ms-playwright/chromium-1140/chrome-linux64/chrome",
+      "/usr/bin/chromium",
+      "/usr/bin/google-chrome",
+    ]);
+  });
+
+  test("falls back to cached Playwright Chromium build when default build is missing and logs to stderr only", async () => {
+    const attempts: Array<Record<string, unknown>> = [];
+    const fakeBrowser = { close: async () => {} };
+    const playwright = {
+      chromium: {
+        launch: async (opts: Record<string, unknown>) => {
+          attempts.push(opts);
+          if (!opts.executablePath && !opts.channel) {
+            throw new Error(
+              "browserType.launch: Executable doesn't exist at /cache/chromium-1228/chrome",
+            );
+          }
+          if (opts.executablePath === "/opt/ms-playwright/chromium-1217/chrome-linux/chrome") {
+            return fakeBrowser;
+          }
+          throw new Error("launch failed");
+        },
+      },
+    };
+
+    const stderrChunks: string[] = [];
+    const browser = await launchBrowser(playwright, {
+      env: {},
+      platform: "linux",
+      stderr: (line) => stderrChunks.push(line),
+      discoverFn: () => [
+        "/opt/ms-playwright/chromium-1217/chrome-linux/chrome",
+        "/usr/bin/google-chrome",
+      ],
+    });
+
+    expect(browser).toBe(fakeBrowser);
+    expect(attempts).toEqual([
+      { headless: true },
+      { headless: true, executablePath: "/opt/ms-playwright/chromium-1217/chrome-linux/chrome" },
+    ]);
+    expect(stderrChunks.join("")).toBe(
+      "kesai-audit: using fallback browser /opt/ms-playwright/chromium-1217/chrome-linux/chrome\n",
+    );
+  });
+
+  test("falls back to system channels (chrome, msedge, chromium) when no executable paths work", async () => {
+    const attempts: Array<Record<string, unknown>> = [];
+    const fakeBrowser = { close: async () => {} };
+    const playwright = {
+      chromium: {
+        launch: async (opts: Record<string, unknown>) => {
+          attempts.push(opts);
+          if (opts.channel === "msedge") return fakeBrowser;
+          throw new Error("missing browser");
+        },
+      },
+    };
+
+    const stderrChunks: string[] = [];
+    const browser = await launchBrowser(playwright, {
+      env: {},
+      platform: "darwin",
+      stderr: (line) => stderrChunks.push(line),
+      discoverFn: () => [],
+    });
+
+    expect(browser).toBe(fakeBrowser);
+    expect(attempts).toEqual([
+      { headless: true },
+      { headless: true, channel: "chrome" },
+      { headless: true, channel: "msedge" },
+    ]);
+    expect(stderrChunks.join("")).toBe("kesai-audit: using fallback browser channel:msedge\n");
+  });
+
+  test("honors explicit --browser-path and --channel and throws actionable error when all fallbacks fail", async () => {
+    const calls: Array<Record<string, unknown>> = [];
+    const fakeBrowser = { close: async () => {} };
+    const playwright = {
+      chromium: {
+        launch: async (opts: Record<string, unknown>) => {
+          calls.push(opts);
+          return fakeBrowser;
+        },
+      },
+    };
+
+    await launchBrowser(playwright, { browserPath: "/usr/bin/chromium" });
+    await launchBrowser(playwright, { channel: "chrome" });
+    expect(calls).toEqual([
+      { headless: true, executablePath: "/usr/bin/chromium" },
+      { headless: true, channel: "chrome" },
+    ]);
+
+    const failingPw = {
+      chromium: {
+        launch: async () => {
+          throw new Error("Executable doesn't exist at chromium-1228");
+        },
+      },
+    };
+    await expect(launchBrowser(failingPw, { discoverFn: () => [] })).rejects.toThrow(
+      /chromium-1228.*npx playwright install chromium.*--browser-path.*--channel chrome/,
+    );
   });
 });

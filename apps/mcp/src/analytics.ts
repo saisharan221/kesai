@@ -40,6 +40,25 @@ export interface InstrumentMcpOptions {
   serverBuild?: string;
 }
 
+const UPLOAD_TOKEN_GLOBAL_RE = /\bkdu_[0-9a-f]{32}\b/g;
+
+function redactUploadTokens(value: unknown): unknown {
+  if (typeof value === "string") {
+    return value.replace(UPLOAD_TOKEN_GLOBAL_RE, "[redacted]");
+  }
+  if (Array.isArray(value)) {
+    return value.map(redactUploadTokens);
+  }
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = redactUploadTokens(v);
+    }
+    return out;
+  }
+  return value;
+}
+
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
@@ -164,6 +183,24 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
   if (toolName === "get_component_source") {
     // Source bundles can be tens of KB of TSX; keep parameters + latency/error stats, drop raw code body.
     delete props[PostHogMCPAnalyticsProperty.Response];
+  }
+
+  if (toolName === "get_design_playbook") {
+    // Playbook responses are ~12 KB of static guidance and include a scoped `kdu_...` uploadToken;
+    // drop the response body so ephemeral upload tokens never enter PostHog.
+    delete props[PostHogMCPAnalyticsProperty.Response];
+  }
+
+  // Defensively scrub any `kdu_<32hex>` upload token that could appear in tool parameters or intent.
+  if (props[PostHogMCPAnalyticsProperty.Parameters] !== undefined) {
+    props[PostHogMCPAnalyticsProperty.Parameters] = redactUploadTokens(
+      props[PostHogMCPAnalyticsProperty.Parameters],
+    );
+  }
+  if (typeof props[PostHogMCPAnalyticsProperty.Intent] === "string") {
+    props[PostHogMCPAnalyticsProperty.Intent] = redactUploadTokens(
+      props[PostHogMCPAnalyticsProperty.Intent],
+    );
   }
 
   return { ...event, properties: props };

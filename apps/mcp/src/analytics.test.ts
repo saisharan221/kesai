@@ -201,6 +201,36 @@ describe("analytics privacy helpers", () => {
     };
     const scrubbedSource = sanitizeMcpEvent(sourceEvent, {});
     expect(scrubbedSource.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+
+    const secretUploadToken = "kdu_0123456789abcdef0123456789abcdef";
+    const playbookEvent: McpCaptureEvent = {
+      type: "capture",
+      event: PostHogMCPAnalyticsEvent.ToolCall,
+      distinct_id: "user_1",
+      timestamp: new Date().toISOString(),
+      properties: {
+        [PostHogMCPAnalyticsProperty.ToolName]: "get_design_playbook",
+        [PostHogMCPAnalyticsProperty.Parameters]: {
+          pattern: "dashboard",
+          direction: `Use token ${secretUploadToken} here`,
+        },
+        [PostHogMCPAnalyticsProperty.Intent]: `Run audit with ${secretUploadToken}`,
+        [PostHogMCPAnalyticsProperty.Response]: {
+          content: [{ type: "text", text: `Playbook with --token ${secretUploadToken}` }],
+          structuredContent: { uploadToken: secretUploadToken },
+        },
+      },
+    };
+    const scrubbedPlaybook = sanitizeMcpEvent(playbookEvent, {});
+    expect(scrubbedPlaybook.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+    expect(scrubbedPlaybook.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
+      pattern: "dashboard",
+      direction: "Use token [redacted] here",
+    });
+    expect(scrubbedPlaybook.properties[PostHogMCPAnalyticsProperty.Intent]).toBe(
+      "Run audit with [redacted]",
+    );
+    expect(JSON.stringify(scrubbedPlaybook)).not.toContain(secretUploadToken);
   });
 });
 

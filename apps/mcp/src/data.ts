@@ -67,6 +67,11 @@ export interface ComponentRecord {
   previewPath: string | null;
   /** Raw path of the `{ files: [{ path, content }] }` source JSON on the preview origin. */
   sourceFile: string | null;
+  /** Raw paths for static preview screenshots on the preview origin (light/dark cards and thumbs). */
+  cardLight?: string | null;
+  cardDark?: string | null;
+  thumbLight?: string | null;
+  thumbDark?: string | null;
 }
 
 export interface LibraryRecord {
@@ -194,6 +199,111 @@ export function searchTokens(query: string): string[] {
   ].slice(0, 6);
 }
 
+export const SEARCH_STOPWORDS = new Set([
+  "section",
+  "sections",
+  "page",
+  "pages",
+  "block",
+  "blocks",
+  "component",
+  "components",
+  "ui",
+  "widget",
+  "widgets",
+  "element",
+  "elements",
+  "kit",
+  "template",
+  "layout",
+  "screen",
+  "view",
+  "design",
+  "for",
+  "the",
+  "a",
+  "an",
+  "with",
+  "and",
+  "or",
+  "of",
+  "in",
+  "on",
+  "to",
+  "style",
+]);
+
+export const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
+  bento: ["bento", "feature", "grid", "card"],
+  hero: ["hero", "landing"],
+  landing: ["landing", "hero"],
+  plans: ["pricing", "plan"],
+  plan: ["pricing", "plan"],
+  pricing: ["pricing", "plan"],
+  table: ["table", "data-table", "pricing"],
+  counter: ["number", "ticker", "counter", "stat", "marquee"],
+  ticker: ["number", "ticker", "counter", "stat", "marquee"],
+  number: ["number", "ticker", "counter", "stat", "marquee"],
+  metric: ["number", "ticker", "counter", "stat", "marquee"],
+  stat: ["number", "ticker", "counter", "stat", "marquee"],
+  stats: ["number", "ticker", "counter", "stat", "marquee"],
+  nav: ["navigation", "nav", "navbar", "header"],
+  navbar: ["navigation", "nav", "navbar", "header"],
+  topbar: ["navigation", "nav", "navbar", "header"],
+  modal: ["modal", "dialog"],
+  popup: ["modal", "dialog"],
+  dropdown: ["dropdown", "select", "menu"],
+  toast: ["toast", "notification"],
+  snackbar: ["toast", "notification"],
+  spinner: ["spinner", "skeleton", "loader", "progress"],
+  loading: ["spinner", "skeleton", "loader", "progress"],
+  loader: ["spinner", "skeleton", "loader", "progress"],
+  tabs: ["tabs", "tab"],
+  cards: ["card"],
+  buttons: ["button"],
+  inputs: ["input"],
+  charts: ["chart"],
+  graph: ["chart"],
+  graphs: ["chart"],
+  forms: ["form"],
+  marquee: ["marquee", "ticker"],
+};
+
+function meaningfulQueryTokens(query: string): string[] {
+  const raw = [
+    ...new Set(
+      query
+        .toLowerCase()
+        .split(/[\s,]+/)
+        .map((t) => t.trim())
+        .filter(Boolean),
+    ),
+  ];
+  if (!raw.length) return [];
+  const filtered = raw.filter((t) => !SEARCH_STOPWORDS.has(t));
+  return (filtered.length ? filtered : raw).slice(0, 6);
+}
+
+/**
+ * Natural-language search token groups: strips UI filler stopwords (falling back to the raw tokens
+ * if every token is a stopword), expands each token via `SEARCH_SYNONYMS`, and deduplicates groups.
+ */
+export function searchTokenGroups(query: string): string[][] {
+  const tokens = meaningfulQueryTokens(query);
+  if (!tokens.length) return [];
+  const groups: string[][] = [];
+  const seenKeys = new Set<string>();
+  for (const token of tokens) {
+    const expanded = [...new Set(SEARCH_SYNONYMS[token] ?? [token])];
+    const key = [...expanded].sort().join("\0");
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    groups.push(expanded);
+    if (groups.length >= 6) break;
+  }
+  return groups;
+}
+
 /** "Date picker" → "date-picker" (component type slug form). */
 export function typeSlug(value: string): string {
   return value
@@ -214,7 +324,7 @@ export function parseComponentId(id: string): { lib: string; item: string } | nu
   return { lib, item };
 }
 
-export function componentMatches(record: ComponentRecord, search: ComponentSearch): boolean {
+export function componentPassesFilters(record: ComponentRecord, search: ComponentSearch): boolean {
   if (search.type && record.componentType !== search.type) return false;
   if (search.adapter && record.adapter !== search.adapter) return false;
   if (search.licenceClass && record.licenceClass !== search.licenceClass) return false;
@@ -227,7 +337,11 @@ export function componentMatches(record: ComponentRecord, search: ComponentSearc
     const needle = search.primitive.toLowerCase();
     if (!record.facts.primitives.some((p) => p.toLowerCase().includes(needle))) return false;
   }
-  const haystack = [
+  return true;
+}
+
+function componentHaystack(record: ComponentRecord): string {
+  return [
     record.title,
     record.item,
     record.componentType,
@@ -237,19 +351,58 @@ export function componentMatches(record: ComponentRecord, search: ComponentSearc
   ]
     .join(" ")
     .toLowerCase();
-  const tokens = searchTokens(search.query);
-  if (!tokens.length) return false;
-  return tokens.every((t) => haystack.includes(t));
 }
 
-/** Lower is better: exact type → title/item → type → anything else. */
+export function countMatchedGroups(
+  record: ComponentRecord,
+  groups: readonly (readonly string[])[],
+): number {
+  if (!groups.length) return 0;
+  const haystack = componentHaystack(record);
+  let matched = 0;
+  for (const group of groups) {
+    if (group.some((term) => haystack.includes(term))) matched += 1;
+  }
+  return matched;
+}
+
+export function componentMatches(record: ComponentRecord, search: ComponentSearch): boolean {
+  if (!componentPassesFilters(record, search)) return false;
+  const groups = searchTokenGroups(search.query);
+  if (!groups.length) return false;
+  return countMatchedGroups(record, groups) === groups.length;
+}
+
+/** Lower is better: exact type → phrase/all-original in title → original token in title/type → original token anywhere → synonym in type/title → other. */
 export function componentRank(record: ComponentRecord, query: string): number {
   const q = query.trim().toLowerCase();
-  if (record.componentType === typeSlug(q)) return 0;
-  if (record.title.toLowerCase().includes(q) || record.item.toLowerCase().includes(q)) return 1;
-  if (record.componentType.includes(typeSlug(q))) return 2;
-  if (record.library.toLowerCase().includes(q) || record.lib.includes(q)) return 3;
-  return 4;
+  const slug = typeSlug(q);
+  if (slug && record.componentType === slug) return 0;
+  const titleAndItem = `${record.title} ${record.item}`.toLowerCase();
+  const tokens = meaningfulQueryTokens(query);
+  if (
+    record.title.toLowerCase().includes(q) ||
+    record.item.toLowerCase().includes(q) ||
+    (tokens.length > 0 && tokens.every((t) => titleAndItem.includes(t)))
+  ) {
+    return 1;
+  }
+  if (
+    (slug && record.componentType.includes(slug)) ||
+    tokens.some((t) => titleAndItem.includes(t))
+  ) {
+    return 2;
+  }
+  const haystack = componentHaystack(record);
+  if (tokens.some((t) => haystack.includes(t))) return 3;
+  const groups = searchTokenGroups(query);
+  if (
+    groups.some((g) => g.some((t) => record.componentType === typeSlug(t))) ||
+    groups.some((g) => g.some((t) => titleAndItem.includes(t)))
+  ) {
+    return 4;
+  }
+  return 5;
 }
 
 export function libraryMatches(record: LibraryRecord, search: LibrarySearch): boolean {
@@ -457,6 +610,10 @@ export function toComponentRecord(p: Preview, lib: Library | null): ComponentRec
     installCmd: p.installCmd,
     previewPath: p.previewPath,
     sourceFile: p.sourceFile,
+    cardLight: p.cardLight ?? null,
+    cardDark: p.cardDark ?? null,
+    thumbLight: p.thumbLight ?? null,
+    thumbDark: p.thumbDark ?? null,
   };
 }
 
@@ -552,10 +709,11 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
 
     searchComponents: (search) =>
       cached(JSON.stringify(search), "searchComponents", async (db) => {
-        const tokens = searchTokens(search.query);
-        if (!tokens.length) return [];
-        const conditions: (SQL | undefined)[] = tokens.map((t) => {
-          const p = likePattern(t);
+        const groups = searchTokenGroups(search.query);
+        if (!groups.length) return [];
+
+        const termCondition = (term: string): SQL => {
+          const p = likePattern(term);
           return or(
             ilike(previews.title, p),
             ilike(previews.itemName, p),
@@ -563,28 +721,69 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
             ilike(previews.description, p),
             ilike(previews.librarySlug, p),
             ilike(libraries.name, p),
-          );
-        });
-        if (search.type) conditions.push(eq(previews.componentType, search.type));
-        if (search.adapter) conditions.push(eq(previews.adapter, search.adapter));
-        if (search.licenceClass) conditions.push(eq(libraries.licenceClass, search.licenceClass));
+          ) as SQL;
+        };
+        const groupCondition = (group: readonly string[]): SQL => {
+          const clauses = group.map(termCondition);
+          return (clauses.length === 1 ? clauses[0] : or(...clauses)) as SQL;
+        };
+        const titleOrItemGroupCondition = (group: readonly string[]): SQL => {
+          const clauses = group.flatMap((term) => {
+            const p = likePattern(term);
+            return [ilike(previews.title, p), ilike(previews.itemName, p)];
+          });
+          return (clauses.length === 1 ? clauses[0] : or(...clauses)) as SQL;
+        };
+
+        const groupConditions = groups.map(groupCondition);
+        const filterConditions: (SQL | undefined)[] = [];
+        if (search.type) filterConditions.push(eq(previews.componentType, search.type));
+        if (search.adapter) filterConditions.push(eq(previews.adapter, search.adapter));
+        if (search.licenceClass)
+          filterConditions.push(eq(libraries.licenceClass, search.licenceClass));
         if (search.maxSizeKb !== undefined)
-          conditions.push(sql`${sizeExpr} <= ${search.maxSizeKb}`);
-        if (search.primitive) conditions.push(primitiveCondition(search.primitive));
+          filterConditions.push(sql`${sizeExpr} <= ${search.maxSizeKb}`);
+        if (search.primitive) filterConditions.push(primitiveCondition(search.primitive));
 
         const phrase = likePattern(search.query.trim());
         const slug = typeSlug(search.query);
+        const origTokens = meaningfulQueryTokens(search.query);
+        const synonymSlugs = [...new Set(groups.flatMap((g) => g.map(typeSlug)).filter(Boolean))];
+        const origTitleAll = and(
+          ...origTokens.map((t) => {
+            const p = likePattern(t);
+            return or(ilike(previews.title, p), ilike(previews.itemName, p)) as SQL;
+          }),
+        ) as SQL;
+        const origTitleAny = or(
+          ...origTokens.flatMap((t) => {
+            const p = likePattern(t);
+            return [ilike(previews.title, p), ilike(previews.itemName, p)];
+          }),
+        ) as SQL;
+        const origAnywhere = or(...origTokens.map(termCondition)) as SQL;
+        const titleAnyGroup = or(...groups.map(titleOrItemGroupCondition)) as SQL;
+        const exactSlugMatch = slug ? eq(previews.componentType, slug) : sql`false`;
+        const partialSlugMatch = slug
+          ? ilike(previews.componentType, likePattern(slug))
+          : sql`false`;
+        const synonymTypeMatch = synonymSlugs.length
+          ? inArray(previews.componentType, synonymSlugs)
+          : sql`false`;
+
         const rank = sql<number>`case
-          when ${previews.componentType} = ${slug} then 0
-          when ${previews.title} ilike ${phrase} or ${previews.itemName} ilike ${phrase} then 1
-          when ${previews.componentType} ilike ${likePattern(slug)} then 2
-          when ${libraries.name} ilike ${phrase} or ${previews.librarySlug} ilike ${phrase} then 3
-          else 4 end`;
-        const rows = await db
+          when ${exactSlugMatch} then 0
+          when ${previews.title} ilike ${phrase} or ${previews.itemName} ilike ${phrase} or (${origTitleAll}) then 1
+          when ${partialSlugMatch} or (${origTitleAny}) then 2
+          when ${origAnywhere} then 3
+          when ${synonymTypeMatch} or (${titleAnyGroup}) then 4
+          else 5 end`;
+
+        const tier1Rows = await db
           .select({ preview: previews, library: libraries })
           .from(previews)
           .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
-          .where(and(...conditions))
+          .where(and(...groupConditions, ...filterConditions))
           .orderBy(
             asc(rank),
             desc(libraries.featured),
@@ -592,7 +791,37 @@ export function createDbCatalog(env: Env | undefined): CatalogProvider {
             asc(previews.id),
           )
           .limit(search.limit);
-        return rows.map((r) => toComponentRecord(r.preview, r.library));
+
+        const tier1 = tier1Rows.map((r) => toComponentRecord(r.preview, r.library));
+        const minTarget = Math.min(3, search.limit);
+        if (tier1.length >= minTarget || groups.length < 2) {
+          return tier1;
+        }
+
+        // Tier 2 (ranked OR fallback): match any synonym group, deduped against Tier 1.
+        const matchedCountSql = sql.join(
+          groupConditions.map((cond) => sql`(case when ${cond} then 1 else 0 end)`),
+          sql` + `,
+        );
+        const tier1Ids = tier1.map((c) => c.id);
+        const notInTier1 = tier1Ids.length
+          ? sql`not (${inArray(previews.id, tier1Ids)})`
+          : undefined;
+        const tier2Rows = await db
+          .select({ preview: previews, library: libraries })
+          .from(previews)
+          .leftJoin(libraries, eq(previews.librarySlug, libraries.slug))
+          .where(and(or(...groupConditions), notInTier1, ...filterConditions))
+          .orderBy(
+            desc(matchedCountSql),
+            asc(rank),
+            desc(libraries.featured),
+            desc(libraries.rankingScore),
+            asc(previews.id),
+          )
+          .limit(search.limit - tier1.length);
+
+        return [...tier1, ...tier2Rows.map((r) => toComponentRecord(r.preview, r.library))];
       }),
 
     compare: (type, { adapter, limit }) =>

@@ -7,11 +7,14 @@ import {
   type DesignSessionState,
   DesignStateError,
   emptyDesignState,
+  isUploadToken,
   MAX_AUDIT_LENGTH,
   MAX_AUDITS_PER_UPLOAD,
   MAX_EXCEPTIONS,
   mergeSessionState,
   SESSION_ID_RE,
+  UPLOAD_TOKEN_RE,
+  UPLOAD_TOKEN_TTL_MS,
   validateRawAudit,
 } from "./state.ts";
 
@@ -176,6 +179,20 @@ describe("mergeSessionState", () => {
       dials: { shape: "round" },
       exceptions: ["same-size-cards: three tiers require matched visual weight"],
     });
+  });
+
+  it("persists and clones multi-language primaryAction arrays without mutating inputs", () => {
+    const actions = ["New invoice", "Neue Rechnung"];
+    const first = mergeSessionState(null, { primaryAction: actions });
+    actions.push("Mutated");
+    expect(first.primaryAction).toEqual(["New invoice", "Neue Rechnung"]);
+
+    const second = mergeSessionState(first, { mode: "platform" });
+    expect(second.primaryAction).toEqual(["New invoice", "Neue Rechnung"]);
+    expect(second.primaryAction).not.toBe(first.primaryAction);
+
+    const replaced = mergeSessionState(second, { primaryAction: "Create report" });
+    expect(replaced.primaryAction).toBe("Create report");
   });
 });
 
@@ -388,6 +405,64 @@ describe("createMemoryDesignState", () => {
     expect(storedRaw).not.toContain("a@b.com");
     expect(storedRaw).not.toContain("#section");
   });
+
+  it("mints, hashes at rest, verifies, and expires scoped upload tokens without exposing them as sessions", async () => {
+    let clock = 1_700_000_000_000;
+    const store = createMemoryDesignState({ now: () => clock });
+
+    const minted = await store.mintUploadToken("user_alice");
+    expect(minted.token).toMatch(UPLOAD_TOKEN_RE);
+    expect(isUploadToken(minted.token)).toBe(true);
+    expect(isUploadToken("kdu_short")).toBe(false);
+    expect(isUploadToken("ksm_0123456789abcdef0123456789abcdef")).toBe(false);
+    expect(minted.expiresAt).toBe(new Date(clock + UPLOAD_TOKEN_TTL_MS).toISOString());
+
+    const verified = await store.verifyUploadToken(minted.token);
+    expect(verified).toEqual({
+      principalId: "user_alice",
+      expiresAt: minted.expiresAt,
+    });
+
+    // Compute the hash-at-rest row ID (`utok_<32hex>`) and confirm neither the raw token nor
+    // its hashed row ID can ever be read or overwritten through session APIs.
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(minted.token));
+    const hashHex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join(
+      "",
+    );
+    const hashedRowId = `utok_${hashHex.slice(0, 32)}`;
+    expect(hashedRowId).not.toContain(minted.token);
+
+    expect(await store.getSession(minted.token, "user_alice")).toBeNull();
+    expect(await store.getSession(hashedRowId, "user_alice")).toBeNull();
+
+    const overwriteAttempt = await store.upsertSession(
+      hashedRowId,
+      { pattern: "dashboard" },
+      "user_alice",
+    );
+    expect(overwriteAttempt.sessionReset).toBe(true);
+    expect(overwriteAttempt.sessionId).toMatch(SESSION_ID_RE);
+    expect(overwriteAttempt.sessionId).not.toBe(hashedRowId);
+    // Token remains completely untouched after session overwrite attempt.
+    expect(await store.verifyUploadToken(minted.token)).toEqual(verified);
+
+    // Unknown or malformed tokens never verify.
+    expect(await store.verifyUploadToken("kdu_00000000000000000000000000000000")).toBeNull();
+    expect(await store.verifyUploadToken("not-a-token")).toBeNull();
+
+    // Token expires at exact TTL boundary.
+    clock += UPLOAD_TOKEN_TTL_MS - 1;
+    expect(await store.verifyUploadToken(minted.token)).toEqual(verified);
+    clock += 1;
+    expect(await store.verifyUploadToken(minted.token)).toBeNull();
+
+    // Unauthenticated mint binds principalId: null.
+    const anonMinted = await store.mintUploadToken();
+    expect(await store.verifyUploadToken(anonMinted.token)).toEqual({
+      principalId: null,
+      expiresAt: anonMinted.expiresAt,
+    });
+  });
 });
 
 describe("emptyDesignState & unconfigured createDbDesignState", () => {
@@ -403,11 +478,16 @@ describe("emptyDesignState & unconfigured createDbDesignState", () => {
       audits: new Map(),
       missing: ["aud_000000000000000000000000"],
     });
+    expect(await dbStore.verifyUploadToken("kdu_0123456789abcdef0123456789abcdef")).toBeNull();
     await expect(dbStore.putAudits([makeAudit()])).rejects.toMatchObject({
       name: "DesignStateError",
       code: "UNCONFIGURED",
     });
     await expect(dbStore.upsertSession(undefined, { pattern: "dashboard" })).rejects.toMatchObject({
+      name: "DesignStateError",
+      code: "UNCONFIGURED",
+    });
+    await expect(dbStore.mintUploadToken("user_1")).rejects.toMatchObject({
       name: "DesignStateError",
       code: "UNCONFIGURED",
     });
