@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T08:44:22.247Z",
+  "capturedAt": "2026-12-07T09:29:14.497Z",
   "instance": {
     "tag": "6.2.4",
     "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
@@ -185,7 +185,7 @@
     "violations": [],
     "passes": 20,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T08:44:10.756Z"
+    "checkedAt": "2026-12-07T09:29:02.689Z"
   },
   "measured": {
     "values": [
@@ -525,7 +525,7 @@
         "trigger": "open"
       }
     ],
-    "checkedAt": "2026-12-07T08:44:10.780Z",
+    "checkedAt": "2026-12-07T09:29:02.722Z",
     "elements": [
       {
         "element": "menu",
@@ -628,7 +628,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8179
+      "durationMs": 8300
     }
   ],
   "screenReader": {
@@ -662,7 +662,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T08:44:22.247Z"
+    "checkedAt": "2026-12-07T09:29:14.497Z"
   },
   "refusedHosts": []
 }

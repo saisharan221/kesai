@@ -1,0 +1,315 @@
+{
+  "capturedAt": "2026-12-07T09:36:32.366Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx",
+      "line": 63,
+      "component": "ResponseTable",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx#L63",
+      "text": "export const ResponseTable = ({"
+    },
+    "tagged": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx",
+      "line": 179,
+      "component": "ResponseTable",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx#L179",
+      "element": "div",
+      "text": "<div>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "responses.responses-table.default.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.1061,
+        "w": 0.8222,
+        "h": 0.8658
+      },
+      "rect": {
+        "x": 248,
+        "y": 199,
+        "width": 1168,
+        "height": 1542.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#feffff",
+        "share": 0.947,
+        "distance": 8
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "responses.responses-table.hover.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.1061,
+        "w": 0.8222,
+        "h": 0.8658
+      },
+      "rect": {
+        "x": 248,
+        "y": 199,
+        "width": 1168,
+        "height": 1542.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#fefeff",
+        "share": 0.947,
+        "distance": 8
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "responses.responses-table.focus.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.1061,
+        "w": 0.8222,
+        "h": 0.8658
+      },
+      "rect": {
+        "x": 248,
+        "y": 199,
+        "width": 1168,
+        "height": 1542.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#feffff",
+        "share": 0.947,
+        "distance": 8
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "rows-are-a-table",
+      "check": "Rows are exposed as a table with column headers",
+      "pass": true,
+      "observed": {
+        "n": 19
+      }
+    },
+    {
+      "id": "checkbox-space",
+      "check": "Space toggles a row's checkbox",
+      "pass": true,
+      "observed": {
+        "on": "true"
+      }
+    },
+    {
+      "id": "row-checkbox-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": false,
+      "note": "19 controls without a name",
+      "observed": {
+        "bad": [
+          "<button data-kesai-src=\"apps/web/modules/ui/components/table-toolbar/components/",
+          "<button data-state=\"closed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" h",
+          "<button data-kesai-src=\"apps/web/modules/ui/components/table-toolbar/components/",
+          "<button data-kesai-src=\"apps/web/modules/ui/components/table-toolbar/components/"
+        ]
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Controls show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".gap-x-1\\.5.flex.items-center > button[data-state=\"closed\"]"
+        ]
+      }
+    ],
+    "passes": 20,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T09:36:21.999Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "1542.5px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1168px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/modules/ui/components/table/index.tsx",
+          "line": 44
+        }
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "57px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "5235px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "item",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+2 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T09:36:22.023Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0122,
+          "y": 0.0095,
+          "w": 0.9755,
+          "h": 0.9812
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0131,
+          "y": 0.0999,
+          "w": 0.9738,
+          "h": 0.0363
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/responses.responses-table.tab-through.light.webm",
+      "frames": [
+        "recordings/responses.responses-table.tab-through.01.light.webp",
+        "recordings/responses.responses-table.tab-through.02.light.webp",
+        "recordings/responses.responses-table.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus a control"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Shift+Tab",
+          "note": "Back"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6839
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "checkbox, Select all, on, not checked"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "spoken": [
+          "checkbox, Select all, on, not checked"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T09:36:32.366Z"
+  },
+  "refusedHosts": []
+}

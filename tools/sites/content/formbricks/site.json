@@ -65,7 +65,7 @@
         "dark": false,
         "phone": false
       },
-      "capturedAt": "2026-12-07T08:41:33.678Z",
+      "capturedAt": "2026-12-07T09:28:09.371Z",
       "width": 1440,
       "height": 900,
       "variants": [
@@ -119,7 +119,54 @@
           },
           "notes": "224px white sidebar with a right border and shadow; uppercase 12px section labels, 14px rows with 16px icons, the active row on a slate fill with a teal 2px bar on its right edge; three two-line rows (workspace, organisation, account) pinned to the bottom.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+            "line": 133,
+            "component": "MainNavigation",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx#L133"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As the page loads"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "links-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "2 controls without a name" },
+              { "id": "links-tab-order", "check": "Tab reaches the navigation links", "pass": true },
+              { "id": "current-page-exposed", "check": "The current page's link is marked aria-current", "pass": false, "note": "the active row is shown by colour only" },
+              { "id": "link-focus-visible", "check": "Links show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 3, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "svg-img-alt", "impact": "serious", "nodes": 1, "help": "<svg> elements with an img role must have alternative text" }
+              ],
+              "checkedAt": "2026-12-07T09:31:07.021Z"
+            }
+          }
         },
         {
           "slug": "workspace-switcher",
@@ -128,6 +175,7 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Choose workspace\")",
           "pad": 8,
+          "box": { "x": 0.1565, "y": 0.6444, "w": 0.1544, "h": 0.2167 },
           "builtWith": {
             "name": "Formbricks WorkspaceBreadcrumb",
             "tag": "confirmed",
@@ -136,7 +184,52 @@
           },
           "notes": "Opens under the breadcrumb's workspace name: 13px slate rows on white, a check icon beside the current workspace, an add row with a trailing plus, a divider, then Settings.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/settings/components/switcher-dropdown-body.tsx",
+            "line": 55,
+            "component": "SwitcherDropdownBody",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/settings/components/switcher-dropdown-body.tsx#L55"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened by pointer"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": false, "note": "highlight \"Settings\" → \"Settings\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": false, "note": "back on \"Add new workspace\", not \"Settings\"" },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:31:53.592Z"
+            }
+          }
         },
         {
           "slug": "survey-list",
@@ -144,8 +237,8 @@
           "summary": "Survey table: name, status pill, counts, type, dates, owner and an options button.",
           "type": "data-table",
           "selector": "[data-kesai-src$=\"list-table.tsx:222\"]",
-          "pad": 4,
-          "box": { "x": 0.1694, "y": 0.2189, "w": 0.8167, "h": 0.4217 },
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.2144, "w": 0.8222, "h": 0.4306 },
           "builtWith": {
             "name": "Formbricks SurveysList on ListTable",
             "tag": "confirmed",
@@ -154,7 +247,49 @@
           },
           "notes": "Rounded white table with 12px semibold headers and 55px rows; status is a tinted pill with a dot (green Active, slate Draft, Paused and Closed); each row ends in a 34px bordered options button.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/ui/components/table-toolbar/components/list-table.tsx",
+            "line": 37,
+            "component": "ListTable",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/list-table.tsx#L37"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As the page loads"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "rows-are-a-table", "check": "Rows are exposed as a table with column headers", "pass": true },
+              { "id": "row-links-reachable", "check": "Tab reaches each row's link", "pass": true },
+              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "7 controls without a name" },
+              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:32:28.394Z"
+            }
+          }
         },
         {
           "slug": "survey-filter",
@@ -163,6 +298,7 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Advanced filter\")",
           "pad": 8,
+          "box": { "x": 0.3556, "y": 0.2059, "w": 0.1556, "h": 0.2478 },
           "builtWith": {
             "name": "Formbricks TableToolbar filter",
             "tag": "confirmed",
@@ -171,7 +307,52 @@
           },
           "notes": "200px menu under the 32px funnel button: a bold 12px Filter heading, four rows with a right chevron that open checkbox submenus, a divider, then a plus row for advanced filters.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx",
+            "line": 257,
+            "component": "FilterMenu",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx#L257"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened by pointer"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:33:14.879Z"
+            }
+          }
         },
         {
           "slug": "survey-actions",
@@ -233,7 +414,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T08:44:10.756Z"
+              "checkedAt": "2026-12-07T09:29:02.689Z"
             }
           }
         }
@@ -265,7 +446,7 @@
         "dark": false,
         "phone": false
       },
-      "capturedAt": "2026-12-07T08:41:36.842Z",
+      "capturedAt": "2026-12-07T09:28:12.000Z",
       "width": 1440,
       "height": 1300,
       "variants": [
@@ -311,8 +492,8 @@
           "summary": "Status select: a coloured dot with Active, Paused or Closed.",
           "type": "select",
           "selector": "button[role=\"combobox\"]:has-text(\"Active\")",
-          "pad": 0,
-          "box": { "x": 0.6139, "y": 0.0615, "w": 0.1389, "h": 0.0277 },
+          "pad": 8,
+          "box": { "x": 0.6083, "y": 0.0862, "w": 0.1514, "h": 0.0938 },
           "builtWith": {
             "name": "Formbricks SurveyStatusDropdown",
             "tag": "confirmed",
@@ -321,7 +502,52 @@
           },
           "notes": "36px bordered trigger with a green dot, the status name and a chevron; the list opens below with the same dots (green, slate pause, slate check) and the current row on a grey fill.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/components/SurveyStatusDropdown.tsx",
+            "line": 22,
+            "component": "SurveyStatusDropdown",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/components/SurveyStatusDropdown.tsx#L22"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened by pointer"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "listbox",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:34:01.579Z"
+            }
+          }
         },
         {
           "slug": "summary-stats",
@@ -329,8 +555,8 @@
           "summary": "Five metric cards: impressions, starts, completed, drop-offs, time to complete.",
           "type": "card",
           "selector": "[data-kesai-src$=\"SummaryMetadata.tsx:62\"]",
-          "pad": 4,
-          "box": { "x": 0.1694, "y": 0.15, "w": 0.8167, "h": 0.1692 },
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.1469, "w": 0.8222, "h": 0.1754 },
           "builtWith": {
             "name": "Formbricks SummaryMetadata",
             "tag": "confirmed",
@@ -339,7 +565,48 @@
           },
           "notes": "Three-column grid of white 96px cards with a 14px slate label, a 24px bold number and a grey percentage pill; Impressions and Drop-Offs carry a 20px chevron button that expands a detail table.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx",
+            "line": 33,
+            "component": "SummaryMetadata",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx#L33"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As the page loads"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": true },
+              { "id": "tab-reaches-all", "check": "Tab reaches the part's controls", "pass": true },
+              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:34:32.698Z"
+            }
+          }
         },
         {
           "slug": "nps-summary",
@@ -347,8 +614,8 @@
           "summary": "NPS card: header chips, an aggregated/individual toggle and three share bars.",
           "type": "chart",
           "selector": "[data-kesai-src$=\"NPSSummary.tsx:80\"]",
-          "pad": 4,
-          "box": { "x": 0.1694, "y": 0.3746, "w": 0.8167, "h": 0.5423 },
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.3715, "w": 0.8222, "h": 0.5485 },
           "builtWith": {
             "name": "Formbricks NPSSummary",
             "tag": "confirmed",
@@ -357,7 +624,48 @@
           },
           "notes": "White card: 20px question heading, grey chips for type, response count and promoter share, a two-option segmented toggle, then three rows of label, percentage pill and response count over a 20px teal bar on a slate track.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+            "line": 39,
+            "component": "NPSSummary",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx#L39"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As the page loads"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": true },
+              { "id": "tab-reaches-all", "check": "Tab reaches the part's controls", "pass": true },
+              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:35:01.998Z"
+            }
+          }
         },
         {
           "slug": "share-modal",
@@ -365,7 +673,8 @@
           "summary": "Distribute modal: a channel menu on the left, the survey link with copy and preview.",
           "type": "dialog",
           "selector": "[role=\"dialog\"]",
-          "pad": 8,
+          "pad": 0,
+          "box": { "x": 0.1667, "y": 0.2308, "w": 0.6667, "h": 0.5385 },
           "builtWith": {
             "name": "Formbricks ShareSurveyModal",
             "tag": "confirmed",
@@ -374,7 +683,55 @@
           },
           "notes": "960px modal on a dimmed page: a 240px left column of icon rows grouped under Distribute via and Distribution settings (selected row on grey), a right pane with a switch row, the link field with Copy and a dark Preview button, and four help rows at the bottom.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/share-view.tsx",
+            "line": 43,
+            "component": "ShareView",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/share-view.tsx#L43"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened by pointer"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": false, "note": "Escape left the dialog open" },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to button \"Anonymous links\"" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "heading-order", "impact": "moderate", "nodes": 2, "help": "Heading levels should only increase by one" }
+              ],
+              "checkedAt": "2026-12-07T09:35:45.483Z"
+            }
+          }
         }
       ]
     },
@@ -399,14 +756,14 @@
         "redact": [],
         "viewport": {
           "width": 1440,
-          "height": 900
+          "height": 1800
         },
         "dark": false,
         "phone": false
       },
-      "capturedAt": "2026-12-07T08:41:40.418Z",
+      "capturedAt": "2026-12-07T09:28:14.868Z",
       "width": 1440,
-      "height": 900,
+      "height": 1800,
       "variants": [
         "light"
       ],
@@ -415,7 +772,7 @@
         "fonts": [
           "system-ui"
         ],
-        "spacing": [2, 4, 8, 10, 12, 16],
+        "spacing": [2, 4, 8, 10, 16],
         "radius": [6, 4],
         "accentCount": 1,
         "accents": [
@@ -447,8 +804,9 @@
           "label": "Responses table",
           "summary": "Wide responses table: select column, date, person, id chips and a column per question.",
           "type": "data-table",
-          "selector": "[data-kesai-src$=\"ResponseTable.tsx:263\"]",
-          "pad": 4,
+          "selector": "[data-kesai-src$=\"ResponseTable.tsx:179\"]",
+          "pad": 8,
+          "box": { "x": 0.1667, "y": 0.1061, "w": 0.8222, "h": 0.8658 },
           "builtWith": {
             "name": "Formbricks ResponseTable",
             "tag": "confirmed",
@@ -457,7 +815,52 @@
           },
           "notes": "Bordered white table that scrolls sideways: 16px checkbox column, 13px rows 57px tall with vertical cell dividers, response ids in small bordered chips with a copy icon, and one column per question.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx",
+            "line": 63,
+            "component": "ResponseTable",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx#L63"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As the page loads"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "rows-are-a-table", "check": "Rows are exposed as a table with column headers", "pass": true },
+              { "id": "checkbox-space", "check": "Space toggles a row's checkbox", "pass": true },
+              { "id": "row-checkbox-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "19 controls without a name" },
+              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T09:36:21.999Z"
+            }
+          }
         },
         {
           "slug": "response-filter",
@@ -466,6 +869,7 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has-text(\"Advanced filter\")",
           "pad": 8,
+          "box": { "x": 0.1944, "y": 0.1263, "w": 0.1556, "h": 0.1061 },
           "builtWith": {
             "name": "Formbricks response filter",
             "tag": "confirmed",
@@ -474,7 +878,52 @@
           },
           "notes": "200px menu under the funnel button: a bold Filter heading, Status, Date and Tags rows with right chevrons, a divider and an Advanced filter row with a plus.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx",
+            "line": 257,
+            "component": "FilterMenu",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx#L257"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "Opened by pointer"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": false, "note": "the highlighted row changes background only: no outline or ring" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:37:14.449Z"
+            }
+          }
         }
       ]
     },
@@ -499,14 +948,14 @@
         "redact": [],
         "viewport": {
           "width": 1440,
-          "height": 900
+          "height": 1100
         },
         "dark": false,
         "phone": false
       },
-      "capturedAt": "2026-12-07T08:41:44.034Z",
+      "capturedAt": "2026-12-07T09:28:17.812Z",
       "width": 1440,
-      "height": 900,
+      "height": 1100,
       "variants": [
         "light"
       ],
@@ -516,7 +965,7 @@
           "system-ui",
           "Inter"
         ],
-        "spacing": [8, 12, 16, 24],
+        "spacing": [8, 12, 16],
         "grid": 4,
         "radius": [6, 8],
         "accentCount": 2,
@@ -524,13 +973,13 @@
           "#1e3a8a",
           "#78350f"
         ],
-        "controlHeight": 36,
+        "controlHeight": 35,
         "palette": {
           "background": "#f8fafc",
           "surface": "#ffffff",
           "text": "#000000",
           "mutedText": "#62748e",
-          "border": "#cad5e2",
+          "border": "#e2e8f0",
           "accent": "#1e3a8a"
         },
         "method": {
@@ -616,7 +1065,7 @@
                 { "id": "button-name", "impact": "critical", "nodes": 5, "help": "Buttons must have discernible text" },
                 { "id": "aria-input-field-name", "impact": "serious", "nodes": 1, "help": "ARIA input fields must have an accessible name" }
               ],
-              "checkedAt": "2026-12-07T08:51:43.591Z"
+              "checkedAt": "2026-12-07T09:29:41.768Z"
             }
           }
         },
@@ -683,24 +1132,84 @@
               "rules": [
                 { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
               ],
-              "checkedAt": "2026-12-07T08:47:57.138Z"
+              "checkedAt": "2026-12-07T09:30:32.012Z"
             }
           }
         },
         {
-          "slug": "flow-outline",
-          "label": "Survey flow outline",
-          "summary": "Flow outline: a pre-question rule row, one collapsible row per block, then endings.",
-          "type": "accordion",
-          "selector": "[data-kesai-src*=\"flow\"]:has-text(\"Before the first question\")",
+          "slug": "editor-tabs",
+          "label": "Editor sections",
+          "summary": "Six-step tab row: Questions, Flow, Styling, Language, Settings, Follow-ups.",
+          "type": "tabs",
+          "selector": "nav[aria-label=\"Tabs\"]",
+          "pad": 8,
+          "box": { "x": 0.0195, "y": 0.0427, "w": 0.6277, "h": 0.0573 },
+          "builtWith": {
+            "name": "Formbricks SurveyEditorTabs",
+            "tag": "confirmed",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/survey-editor-tabs.tsx",
+            "note": "Its own editor component."
+          },
+          "notes": "14px icon and label tabs with chevrons between them; the current one in dark text over a 2px teal rule.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/survey/editor/components/survey-editor-tabs.tsx",
+            "line": 35,
+            "component": "SurveyEditorTabs",
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/survey-editor-tabs.tsx#L35"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As the page loads"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over one of its rows or controls"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Reached with the keyboard"
+            }
+          ],
+          "a11y": {
+            "role": "navigation",
+            "keyboard": [
+              { "id": "buttons-named", "check": "Every control in the part has an accessible name", "pass": true },
+              { "id": "tab-reaches-all", "check": "Tab reaches the part's controls", "pass": true },
+              { "id": "current-exposed", "check": "The current section is exposed (aria-current or aria-selected)", "pass": true },
+              { "id": "focus-visible", "check": "Controls show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T09:37:51.461Z"
+            }
+          }
+        },
+        {
+          "slug": "styling-panel",
+          "label": "Survey styling panel",
+          "summary": "Styling tab: a workspace-theme switch over collapsible styling cards.",
+          "type": "form",
+          "selector": "[data-kesai-src$=\"styling-view.tsx:228\"]",
           "pad": 4,
           "builtWith": {
-            "name": "Formbricks flow outline",
+            "name": "Formbricks StylingView",
             "tag": "confirmed",
-            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/flow-outline/index.tsx",
-            "note": "Its own collapsible rows; expanding a block shows its logic."
+            "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/styling-view.tsx",
+            "note": "Its own editor component."
           },
-          "notes": "A left rule and uppercase 11px section labels; 44px bordered white rows with a chevron, a dark 24px block icon, a muted Block n label, the block name in bold and its question count on the right.",
+          "notes": "A switch row for custom styles, then bordered cards for form, card and background styling that stay closed until the switch is on.",
           "status": "draft",
           "matches": []
         }

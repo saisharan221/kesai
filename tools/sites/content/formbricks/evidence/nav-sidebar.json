@@ -1,0 +1,357 @@
+{
+  "capturedAt": "2026-12-07T09:31:16.163Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+      "line": 133,
+      "component": "MainNavigation",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx#L133",
+      "text": "export const MainNavigation = ({"
+    },
+    "tagged": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+      "line": 425,
+      "component": "MainNavigation",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx#L425",
+      "element": "aside",
+      "text": "<aside",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "surveys.nav-sidebar.default.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1556,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.953,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "surveys.nav-sidebar.hover.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1556,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.951,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "surveys.nav-sidebar.focus.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1556,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.947,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "links-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": false,
+      "note": "2 controls without a name",
+      "observed": {
+        "bad": [
+          "<a class=\"flex items-center justify-center transition-opacity duration-100 opaci",
+          "<button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap t"
+        ]
+      }
+    },
+    {
+      "id": "links-tab-order",
+      "check": "Tab reaches the navigation links",
+      "pass": true,
+      "observed": {
+        "ok": true
+      }
+    },
+    {
+      "id": "current-page-exposed",
+      "check": "The current page's link is marked aria-current",
+      "pass": false,
+      "note": "the active row is shown by colour only",
+      "observed": {
+        "n": 0
+      }
+    },
+    {
+      "id": "link-focus-visible",
+      "check": "Links show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".focus\\:ring-transparent"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 3,
+        "targets": [
+          "li:nth-child(1) > .pb-1.tracking-wide.uppercase",
+          "li:nth-child(2) > .pb-1.tracking-wide.uppercase",
+          ".gap-2.inline-flex > span:nth-child(1)"
+        ]
+      },
+      {
+        "id": "svg-img-alt",
+        "impact": "serious",
+        "help": "<svg> elements with an img role must have alternative text",
+        "nodes": 1,
+        "targets": [
+          "svg[viewBox=\"0 0 80 80\"]"
+        ]
+      }
+    ],
+    "passes": 21,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T09:31:07.021Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "12px 0px 0px",
+        "source": {
+          "path": "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+          "line": 427
+        }
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "0px 12px 12px 0px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+          "line": 427
+        }
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+        "source": {
+          "path": "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx",
+          "line": 427
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "224px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#45556c"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "199px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "all",
+        "durationMs": 100,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T09:31:07.038Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0893,
+          "y": 0.1603,
+          "w": 0.8884,
+          "h": 0.0222
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/surveys.nav-sidebar.tab-through.light.webm",
+      "frames": [
+        "recordings/surveys.nav-sidebar.tab-through.01.light.webp",
+        "recordings/surveys.nav-sidebar.tab-through.02.light.webp",
+        "recordings/surveys.nav-sidebar.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus a control"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Shift+Tab",
+          "note": "Back"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6029
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Analysis"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Workflows"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "spoken": [
+          "link, Analysis"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T09:31:16.163Z"
+  },
+  "refusedHosts": []
+}
