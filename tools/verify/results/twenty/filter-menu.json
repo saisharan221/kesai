@@ -1,5 +1,1027 @@
 {
+  "behaviour": {
+    "passed": 14,
+    "total": 14,
+    "checks": [
+      {
+        "id": "open-with-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "search-labelled",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "type-filters",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-required-children",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-input-field-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "listitem",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.91,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.83
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.91
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.89
+      },
+      {
+        "state": "empty",
+        "variant": "light",
+        "score": 0.9
+      }
+    ],
+    "size": {
+      "score": 0.994,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 320,
+            "h": 606
+          },
+          "original": {
+            "w": 320,
+            "h": 604
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 320,
+            "h": 606
+          },
+          "original": {
+            "w": 320,
+            "h": 604
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 226,
+            "h": 652
+          },
+          "original": {
+            "w": 226,
+            "h": 650
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 320,
+            "h": 606
+          },
+          "original": {
+            "w": 320,
+            "h": 604
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 320,
+            "h": 606
+          },
+          "original": {
+            "w": 320,
+            "h": 604
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 320,
+            "h": 606
+          },
+          "original": {
+            "w": 320,
+            "h": 604
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 320,
+            "h": 606
+          },
+          "original": {
+            "w": 320,
+            "h": 604
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 320,
+            "h": 205
+          },
+          "original": {
+            "w": 320,
+            "h": 203
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 320,
+            "h": 205
+          },
+          "original": {
+            "w": 320,
+            "h": 203
+          }
+        },
+        {
+          "state": "empty",
+          "variant": "light",
+          "kit": {
+            "w": 320,
+            "h": 144
+          },
+          "original": {
+            "w": 320,
+            "h": 142
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T03:16:16.005Z",
+  "kitHash": "kh1:sha256:0a1062b859683f798692ae376815b70926948b653e70013bc452c575bd9ffaee",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/filter-menu/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/filter-menu/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/twenty/filter-menu/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/filter-menu/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/filter-menu/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/filter-menu/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/filter-menu/kit-focus-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/filter-menu/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/filter-menu/kit-filled-dark.webp"
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/filter-menu/kit-empty-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 7,
+      "total": 14,
+      "checks": [
+        {
+          "id": "open-with-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "search-labelled",
+          "pass": false,
+          "note": "The search field's only name is its placeholder (\"Search fields\"), which goes as soon as you type",
+          "kind": "keyboard"
+        },
+        {
+          "id": "type-filters",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": false,
+          "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-runs",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "Focus was on the trigger before Enter; after Escape it went to the document body",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-required-children",
+          "pass": false,
+          "note": "Still violated, as on the original. axe aria-required-children (critical, 2 nodes): Certain ARIA roles must contain particular children; in default.light, default.dark, default.phone, hover.light, …",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-input-field-name",
+          "pass": false,
+          "note": "Still violated, as on the original. axe aria-input-field-name (serious, 2 nodes): ARIA input fields must have an accessible name; in default.light, default.dark, default.phone, hover.light, …",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "Still violated, as on the original. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.phone, hover.light, focus.light, …",
+          "kind": "axe"
+        },
+        {
+          "id": "listitem",
+          "pass": false,
+          "note": "Still violated, as on the original. axe listitem (serious, 1 node): <li> elements must be contained in a <ul> or <ol>; in default.light, default.dark, default.phone, hover.light, …",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.98,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 0.94
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "empty",
+          "variant": "light",
+          "score": 0.93
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 320,
+              "h": 604
+            },
+            "original": {
+              "w": 320,
+              "h": 604
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 320,
+              "h": 604
+            },
+            "original": {
+              "w": 320,
+              "h": 604
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 226,
+              "h": 650
+            },
+            "original": {
+              "w": 226,
+              "h": 650
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 320,
+              "h": 604
+            },
+            "original": {
+              "w": 320,
+              "h": 604
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 320,
+              "h": 604
+            },
+            "original": {
+              "w": 320,
+              "h": 604
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 320,
+              "h": 604
+            },
+            "original": {
+              "w": 320,
+              "h": 604
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 320,
+              "h": 604
+            },
+            "original": {
+              "w": 320,
+              "h": 604
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "kit": {
+              "w": 320,
+              "h": 203
+            },
+            "original": {
+              "w": 320,
+              "h": 203
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "kit": {
+              "w": 320,
+              "h": 203
+            },
+            "original": {
+              "w": 320,
+              "h": 203
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "kit": {
+              "w": 320,
+              "h": 142
+            },
+            "original": {
+              "w": 320,
+              "h": 142
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T02:44:42.926Z"
+  },
   "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=twenty/filter-menu",
+      "checkedAt": "2026-12-07T03:16:16.005Z",
+      "kitHash": "kh1:sha256:0a1062b859683f798692ae376815b70926948b653e70013bc452c575bd9ffaee",
+      "behaviour": {
+        "passed": 14,
+        "total": 14,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search fields",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "search-labelled",
+            "pass": true,
+            "observed": {
+              "ariaLabel": "Search fields",
+              "labelledby": null,
+              "label": null,
+              "placeholder": "Search fields"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "type-filters",
+            "pass": true,
+            "observed": {
+              "query": "nam",
+              "before": 14,
+              "after": [
+                "Name",
+                "Domain Name",
+                "Search any field · nam",
+                "Advanced filter"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Name",
+              "to": "Domain Name"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Name"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": "_r_0_-option-domainName",
+              "highlightedId": "_r_0_-option-domainName",
+              "highlightedRole": "option",
+              "highlightedAriaSelected": "true",
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "Domain Name",
+              "runs": [
+                "domainName"
+              ],
+              "urlBefore": "http://localhost:3431/demo/?part=twenty/filter-menu",
+              "urlAfter": "http://localhost:3431/demo/?part=twenty/filter-menu",
+              "pageChanged": true,
+              "nextStep": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Filter",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "empty.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "empty.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "empty.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "listitem",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "empty.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 91,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 606
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.96,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 606
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 83,
+            "structure": 0.896,
+            "colour": 0.991,
+            "reached": true,
+            "size": 0.997,
+            "sizes": {
+              "kit": {
+                "w": 226,
+                "h": 652
+              },
+              "original": {
+                "w": 226,
+                "h": 650
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 606
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.961,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 606
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 606
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.96,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 606
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.945,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.99,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 205
+              },
+              "original": {
+                "w": 320,
+                "h": 203
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.935,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.99,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 205
+              },
+              "original": {
+                "w": 320,
+                "h": 203
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.94,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.986,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 144
+              },
+              "original": {
+                "w": 320,
+                "h": 142
+              }
+            },
+            "render": "kit-empty-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.994
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-enter-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Filter",
+              "combobox, Search fields, has popup listbox, expanded, active descendant Name, autocomplete in list, 1 control"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Domain Name, selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Created by, selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": [
+              "option, Domain Name, selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Filter, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T03:16:21.405Z"
+      }
+    },
     {
       "against": "original",
       "origin": "live",

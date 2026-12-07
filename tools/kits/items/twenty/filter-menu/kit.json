@@ -1,0 +1,56 @@
+{
+  "site": "twenty",
+  "screen": "companies",
+  "part": "filter-menu",
+  "title": "Twenty-style filter menu",
+  "description": "A view bar's Filter button that drops a searchable list of fields, grouped as Visible and Hidden, with Search any field and Advanced filter at the foot. The search field is named, the highlight is announced, and closing returns focus to the button.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "fixes": [
+    {
+      "check": "search-labelled",
+      "note": "The search field is named \"Search fields\" by aria-label; Twenty's only name is its placeholder, which goes as soon as you type."
+    },
+    {
+      "check": "highlight-announced",
+      "note": "The search field is a combobox whose aria-activedescendant follows the highlighted role=option row (aria-selected), inside a listbox grouped by section."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Every close (Escape, Close, choosing a field, a click outside) returns focus to the Filter button; Twenty dropped it to the page body."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/twenty/filter-menu.md",
+    "builderSawSource": false
+  },
+  "dependencies": [
+    "@radix-ui/react-popover@^1.1.6",
+    "@tabler/icons-react@^3.31.0",
+    "@fontsource-variable/inter@^5.2.5"
+  ],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "twenty-filter-menu.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "twenty-filter-menu-data.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "filter-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/filter-menu.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <FilterMenu />. Choosing a row fires kesai:run, calls onSelect(field, query), closes and refocuses Filter (no value step: open yours in onSelect). Pass fields, actions, open.",
+  "theme": "Twenty's look as scoped --kfm-* variables (light, dark); theme=\"host\" uses shadcn tokens. Deviation: section labels, placeholder and query are #6e6e6e (dark #8f8f8f), darker than Twenty's, for 4.5:1."
+}
