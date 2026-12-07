@@ -46,17 +46,17 @@
     ]
   },
   "visual": {
-    "score": 0.98,
+    "score": 1,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.98
+        "score": 1
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.98
+        "score": 1
       },
       {
         "state": "default",
@@ -66,12 +66,12 @@
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.98
+        "score": 1
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.98
+        "score": 1
       }
     ],
     "size": {
@@ -142,7 +142,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:55:01.871Z",
+  "checkedAt": "2026-12-07T09:23:14.048Z",
   "kitHash": "kh1:sha256:62697ed61572d994f78c10bd816f2020a387ce5bf8f9aa89893f04cbec6590ea",
   "renders": [
     {
@@ -323,8 +323,8 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3453/demo/?part=umami/date-filter",
-      "checkedAt": "2026-12-07T08:55:01.871Z",
+      "url": "http://localhost:3421/demo/?part=umami/date-filter",
+      "checkedAt": "2026-12-07T09:23:14.048Z",
       "kitHash": "kh1:sha256:62697ed61572d994f78c10bd816f2020a387ce5bf8f9aa89893f04cbec6590ea",
       "behaviour": {
         "passed": 8,
@@ -416,14 +416,14 @@
         ]
       },
       "visual": {
-        "score": 98,
+        "score": 100,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 98,
-            "structure": 0.989,
-            "colour": 0.998,
+            "score": 100,
+            "structure": 1,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -441,9 +441,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.988,
-            "colour": 0.998,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -481,9 +481,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 98,
-            "structure": 0.989,
-            "colour": 0.998,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -501,9 +501,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.988,
-            "colour": 0.998,
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -557,7 +557,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:55:07.254Z"
+        "checkedAt": "2026-12-07T09:23:19.449Z"
       }
     },
     {

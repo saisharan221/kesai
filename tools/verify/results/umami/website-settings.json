@@ -4,7 +4,7 @@
     "total": 10,
     "checks": [
       {
-        "id": "fields-labelled",
+        "id": "form-fields-labelled",
         "pass": true,
         "kind": "keyboard"
       },
@@ -186,8 +186,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:34:18.352Z",
-  "kitHash": "kh1:sha256:5d4988ce7528e17fedbf0c83279854dc5eede67d2cd4b0af684dd7bf74dba873",
+  "checkedAt": "2026-12-07T09:29:26.830Z",
+  "kitHash": "kh1:sha256:111ef38a17b6ed1ee718d09b662c8830d9205cb7f8dda08cb17cf264e5e6a6db",
   "renders": [
     {
       "state": "default",
@@ -231,7 +231,7 @@
       "total": 10,
       "checks": [
         {
-          "id": "fields-labelled",
+          "id": "form-fields-labelled",
           "pass": true,
           "kind": "keyboard"
         },
@@ -425,15 +425,15 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3453/demo/?part=umami/website-settings",
-      "checkedAt": "2026-12-07T08:34:18.352Z",
-      "kitHash": "kh1:sha256:5d4988ce7528e17fedbf0c83279854dc5eede67d2cd4b0af684dd7bf74dba873",
+      "url": "http://localhost:3421/demo/?part=umami/website-settings",
+      "checkedAt": "2026-12-07T09:29:26.830Z",
+      "kitHash": "kh1:sha256:111ef38a17b6ed1ee718d09b662c8830d9205cb7f8dda08cb17cf264e5e6a6db",
       "behaviour": {
         "passed": 10,
         "total": 10,
         "checks": [
           {
-            "id": "fields-labelled",
+            "id": "form-fields-labelled",
             "pass": true,
             "observed": [
               {
@@ -718,7 +718,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:34:22.639Z"
+        "checkedAt": "2026-12-07T09:29:30.824Z"
       }
     },
     {
@@ -731,7 +731,7 @@
         "total": 10,
         "checks": [
           {
-            "id": "fields-labelled",
+            "id": "form-fields-labelled",
             "pass": true,
             "observed": [
               {

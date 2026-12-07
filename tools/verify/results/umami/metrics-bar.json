@@ -166,7 +166,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:36:51.672Z",
+  "checkedAt": "2026-12-07T09:20:25.129Z",
   "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
   "renders": [
     {
@@ -383,8 +383,8 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3452/demo/?part=umami/metrics-bar",
-      "checkedAt": "2026-12-07T04:36:51.672Z",
+      "url": "http://localhost:3421/demo/?part=umami/metrics-bar",
+      "checkedAt": "2026-12-07T09:20:25.129Z",
       "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
       "behaviour": {
         "passed": 6,
@@ -622,7 +622,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T04:36:55.585Z"
+        "checkedAt": "2026-12-07T09:20:29.049Z"
       }
     },
     {

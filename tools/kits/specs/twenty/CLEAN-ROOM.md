@@ -277,3 +277,7 @@ Every value in `specs/twenty/sort-menu.md` comes from the running app ([R]) or t
 
 Every value in `specs/twenty/relation-picker.md` comes from the running app ([R]) or the
 screenshots ([S]); none was read from source.
+
+## filter-menu re-score fix (builder side, kits-more-2)
+
+The current verifier compares at one scale, and under it filter-menu scored 89: the kit box was 320×606 against the captured 320×604. The spec (§2/§3) gives a 320px content box with its 1px border outside it (outer 322×606). The kit had counted the border inside its box, so the panel's border is now drawn as a 1px box-shadow ring outside the box. The score is back to 93 (size 1.0, 14/14). Worked from the spec and the verifier's own report only; no Twenty source was read.

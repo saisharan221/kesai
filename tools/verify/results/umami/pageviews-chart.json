@@ -132,7 +132,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:33:16.328Z",
+  "checkedAt": "2026-12-07T09:22:30.834Z",
   "kitHash": "kh1:sha256:dd7458932460913d41beb0c13815ee06a6e66e31f318edb59d5c0befe7c07586",
   "renders": [
     {
@@ -305,8 +305,8 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3453/demo/?part=umami/pageviews-chart",
-      "checkedAt": "2026-12-07T08:33:16.328Z",
+      "url": "http://localhost:3421/demo/?part=umami/pageviews-chart",
+      "checkedAt": "2026-12-07T09:22:30.834Z",
       "kitHash": "kh1:sha256:dd7458932460913d41beb0c13815ee06a6e66e31f318edb59d5c0befe7c07586",
       "behaviour": {
         "passed": 6,
@@ -385,7 +385,7 @@
             "state": "default",
             "variant": "light",
             "score": 99,
-            "structure": 0.998,
+            "structure": 0.997,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -446,7 +446,7 @@
             "variant": "light",
             "score": 99,
             "structure": 0.998,
-            "colour": 0.998,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -466,7 +466,7 @@
             "variant": "dark",
             "score": 99,
             "structure": 0.995,
-            "colour": 0.999,
+            "colour": 0.998,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -508,7 +508,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:33:20.612Z"
+        "checkedAt": "2026-12-07T09:22:34.794Z"
       }
     },
     {

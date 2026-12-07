@@ -76,7 +76,7 @@
     ]
   },
   "visual": {
-    "score": 0.91,
+    "score": 0.93,
     "perState": [
       {
         "state": "default",
@@ -86,12 +86,12 @@
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.93
+        "score": 0.94
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.83
+        "score": 0.85
       },
       {
         "state": "hover",
@@ -101,7 +101,7 @@
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.93
+        "score": 0.94
       },
       {
         "state": "focus",
@@ -111,33 +111,33 @@
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.93
+        "score": 0.94
       },
       {
         "state": "filled",
         "variant": "light",
-        "score": 0.91
+        "score": 0.94
       },
       {
         "state": "filled",
         "variant": "dark",
-        "score": 0.89
+        "score": 0.94
       },
       {
         "state": "empty",
         "variant": "light",
-        "score": 0.9
+        "score": 0.95
       }
     ],
     "size": {
-      "score": 0.994,
+      "score": 1,
       "perState": [
         {
           "state": "default",
           "variant": "light",
           "kit": {
             "w": 320,
-            "h": 606
+            "h": 604
           },
           "original": {
             "w": 320,
@@ -149,7 +149,7 @@
           "variant": "dark",
           "kit": {
             "w": 320,
-            "h": 606
+            "h": 604
           },
           "original": {
             "w": 320,
@@ -161,7 +161,7 @@
           "variant": "phone",
           "kit": {
             "w": 226,
-            "h": 652
+            "h": 650
           },
           "original": {
             "w": 226,
@@ -173,7 +173,7 @@
           "variant": "light",
           "kit": {
             "w": 320,
-            "h": 606
+            "h": 604
           },
           "original": {
             "w": 320,
@@ -185,7 +185,7 @@
           "variant": "dark",
           "kit": {
             "w": 320,
-            "h": 606
+            "h": 604
           },
           "original": {
             "w": 320,
@@ -197,7 +197,7 @@
           "variant": "light",
           "kit": {
             "w": 320,
-            "h": 606
+            "h": 604
           },
           "original": {
             "w": 320,
@@ -209,7 +209,7 @@
           "variant": "dark",
           "kit": {
             "w": 320,
-            "h": 606
+            "h": 604
           },
           "original": {
             "w": 320,
@@ -221,7 +221,7 @@
           "variant": "light",
           "kit": {
             "w": 320,
-            "h": 205
+            "h": 203
           },
           "original": {
             "w": 320,
@@ -233,7 +233,7 @@
           "variant": "dark",
           "kit": {
             "w": 320,
-            "h": 205
+            "h": 203
           },
           "original": {
             "w": 320,
@@ -245,7 +245,7 @@
           "variant": "light",
           "kit": {
             "w": 320,
-            "h": 144
+            "h": 142
           },
           "original": {
             "w": 320,
@@ -257,8 +257,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T03:16:16.005Z",
-  "kitHash": "kh1:sha256:0a1062b859683f798692ae376815b70926948b653e70013bc452c575bd9ffaee",
+  "checkedAt": "2026-12-07T09:33:39.121Z",
+  "kitHash": "kh1:sha256:3792e275fdc49953c334e2df4df8d346c77d74a86a9c24491fa5797fb2729419",
   "renders": [
     {
       "state": "default",
@@ -583,9 +583,9 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3431/demo/?part=twenty/filter-menu",
-      "checkedAt": "2026-12-07T03:16:16.005Z",
-      "kitHash": "kh1:sha256:0a1062b859683f798692ae376815b70926948b653e70013bc452c575bd9ffaee",
+      "url": "http://localhost:3421/demo/?part=twenty/filter-menu",
+      "checkedAt": "2026-12-07T09:33:39.121Z",
+      "kitHash": "kh1:sha256:3792e275fdc49953c334e2df4df8d346c77d74a86a9c24491fa5797fb2729419",
       "behaviour": {
         "passed": 14,
         "total": 14,
@@ -672,10 +672,11 @@
               "runs": [
                 "domainName"
               ],
-              "urlBefore": "http://localhost:3431/demo/?part=twenty/filter-menu",
-              "urlAfter": "http://localhost:3431/demo/?part=twenty/filter-menu",
+              "urlBefore": "http://localhost:3421/demo/?part=twenty/filter-menu",
+              "urlAfter": "http://localhost:3421/demo/?part=twenty/filter-menu",
               "pageChanged": true,
-              "nextStep": false
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -774,20 +775,20 @@
         ]
       },
       "visual": {
-        "score": 91,
+        "score": 93,
         "perState": [
           {
             "state": "default",
             "variant": "light",
             "score": 94,
-            "structure": 0.965,
+            "structure": 0.968,
             "colour": 0.995,
             "reached": true,
-            "size": 0.996,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 606
+                "h": 604
               },
               "original": {
                 "w": 320,
@@ -799,15 +800,15 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.96,
+            "score": 94,
+            "structure": 0.963,
             "colour": 0.995,
             "reached": true,
-            "size": 0.996,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 606
+                "h": 604
               },
               "original": {
                 "w": 320,
@@ -819,15 +820,15 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 83,
-            "structure": 0.896,
+            "score": 85,
+            "structure": 0.91,
             "colour": 0.991,
             "reached": true,
-            "size": 0.997,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 226,
-                "h": 652
+                "h": 650
               },
               "original": {
                 "w": 226,
@@ -840,14 +841,14 @@
             "state": "hover",
             "variant": "light",
             "score": 94,
-            "structure": 0.965,
+            "structure": 0.968,
             "colour": 0.995,
             "reached": true,
-            "size": 0.996,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 606
+                "h": 604
               },
               "original": {
                 "w": 320,
@@ -859,15 +860,15 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.961,
+            "score": 94,
+            "structure": 0.964,
             "colour": 0.995,
             "reached": true,
-            "size": 0.996,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 606
+                "h": 604
               },
               "original": {
                 "w": 320,
@@ -880,14 +881,14 @@
             "state": "focus",
             "variant": "light",
             "score": 94,
-            "structure": 0.965,
+            "structure": 0.968,
             "colour": 0.995,
             "reached": true,
-            "size": 0.996,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 606
+                "h": 604
               },
               "original": {
                 "w": 320,
@@ -899,15 +900,15 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.96,
+            "score": 94,
+            "structure": 0.963,
             "colour": 0.995,
             "reached": true,
-            "size": 0.996,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 606
+                "h": 604
               },
               "original": {
                 "w": 320,
@@ -919,15 +920,15 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 91,
-            "structure": 0.945,
+            "score": 94,
+            "structure": 0.968,
             "colour": 0.995,
             "reached": true,
-            "size": 0.99,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 205
+                "h": 203
               },
               "original": {
                 "w": 320,
@@ -939,15 +940,15 @@
           {
             "state": "filled",
             "variant": "dark",
-            "score": 89,
-            "structure": 0.935,
-            "colour": 0.994,
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.995,
             "reached": true,
-            "size": 0.99,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 205
+                "h": 203
               },
               "original": {
                 "w": 320,
@@ -959,15 +960,15 @@
           {
             "state": "empty",
             "variant": "light",
-            "score": 90,
-            "structure": 0.94,
+            "score": 95,
+            "structure": 0.97,
             "colour": 0.995,
             "reached": true,
-            "size": 0.986,
+            "size": 1,
             "sizes": {
               "kit": {
                 "w": 320,
-                "h": 144
+                "h": 142
               },
               "original": {
                 "w": 320,
@@ -978,7 +979,7 @@
           }
         ],
         "missing": [],
-        "size": 0.994
+        "size": 1
       },
       "screenReader": {
         "tool": "@guidepup/virtual-screen-reader@0.33.0",
@@ -1019,7 +1020,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T03:16:21.405Z"
+        "checkedAt": "2026-12-07T09:33:44.558Z"
       }
     },
     {

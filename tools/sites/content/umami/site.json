@@ -1376,7 +1376,7 @@
           "a11y": {
             "role": "generic",
             "keyboard": [
-              { "id": "fields-labelled", "check": "Each field has a visible label tied to it", "pass": true },
+              { "id": "form-fields-labelled", "check": "Each field has a visible label tied to it", "pass": true },
               { "id": "required-exposed", "check": "Name and Domain are exposed as required", "pass": false, "note": "the rule lives in react-hook-form only: neither field has required or aria-required, so nothing says they must be filled until Save fails" },
               { "id": "enter-validates", "check": "Enter in an emptied Name shows Required and saves nothing", "pass": true },
               { "id": "errors-described", "check": "An invalid field is marked invalid and described by its error", "pass": true },

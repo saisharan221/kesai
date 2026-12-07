@@ -212,10 +212,10 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
   if (map !== undefined) return map;
   const board = await boardState(page, a, state);
   if (board !== undefined) return board;
-  const fields = await fieldsState(page, a, state);
-  if (fields !== undefined) return fields;
   const form = await settingsFormState(page, a, state);
   if (form !== undefined) return form;
+  const fields = await fieldsState(page, a, state);
+  if (fields !== undefined) return fields;
   const table = await tableState(page, a, state);
   if (table !== undefined) return table;
   switch (state.state) {

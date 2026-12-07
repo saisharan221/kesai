@@ -881,7 +881,7 @@ const sfContrast = (page: Page, sel: string) =>
     });
 
 export const SETTINGSFORM_CHECKS: Record<string, Check> = {
-  async "fields-labelled"(page, a) {
+  async "form-fields-labelled"(page, a) {
     await sfArrive(page, a);
     const fields = await page.locator(`${a.part} input:not([type="hidden"])`).evaluateAll((els) =>
       els.map((el) => ({
@@ -1069,7 +1069,7 @@ Object.assign(CHECKS, SETTINGSFORM_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    id: "fields-labelled",
+    id: "form-fields-labelled",
     check: "Each field has a visible label tied to it",
   },
   {

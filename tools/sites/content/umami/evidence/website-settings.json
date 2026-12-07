@@ -204,7 +204,7 @@
   },
   "keyboard": [
     {
-      "id": "fields-labelled",
+      "id": "form-fields-labelled",
       "check": "Each field has a visible label tied to it",
       "pass": true,
       "observed": [

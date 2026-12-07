@@ -76,7 +76,7 @@
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.99
+        "score": 1
       },
       {
         "state": "default",
@@ -264,7 +264,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:49:24.024Z",
+  "checkedAt": "2026-12-07T09:24:37.945Z",
   "kitHash": "kh1:sha256:4260233a722c0c9b347b293a0e3085f1c4e837c6a01bc5b9e458a81f578f42cf",
   "renders": [
     {
@@ -608,8 +608,8 @@
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:3454/demo/?part=twenty/kanban-board",
-      "checkedAt": "2026-12-07T08:49:24.024Z",
+      "url": "http://localhost:3421/demo/?part=twenty/kanban-board",
+      "checkedAt": "2026-12-07T09:24:37.945Z",
       "kitHash": "kh1:sha256:4260233a722c0c9b347b293a0e3085f1c4e837c6a01bc5b9e458a81f578f42cf",
       "behaviour": {
         "passed": 12,
@@ -748,7 +748,7 @@
               "name": "Lumen Harbor partner portal",
               "moved": false,
               "runs": 1,
-              "url": "http://localhost:3454/demo/?part=twenty/kanban-board"
+              "url": "http://localhost:3421/demo/?part=twenty/kanban-board"
             },
             "kind": "keyboard"
           },
@@ -1007,7 +1007,7 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 99,
+            "score": 100,
             "structure": 0.998,
             "colour": 0.999,
             "reached": true,
@@ -1088,7 +1088,7 @@
             "state": "focus",
             "variant": "light",
             "score": 99,
-            "structure": 0.992,
+            "structure": 0.993,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -1229,7 +1229,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T08:49:28.862Z"
+        "checkedAt": "2026-12-07T09:24:42.835Z"
       }
     },
     {
