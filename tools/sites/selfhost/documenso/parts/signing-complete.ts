@@ -40,11 +40,20 @@ const spec: PartSpec = {
       variants: ["light", "dark", "phone"],
       note: "Odile signed the mutual NDA: her signature on a card, Document Signed, and what happens next",
     },
+    {
+      state: "focus",
+      variants: ["light"],
+      note: "Tab to Share, the first action: its focus ring",
+      drive: async (page) => {
+        await page.keyboard.press("Tab");
+        await page.locator(`${PART} button`).first().focus();
+        await pause(page, 300);
+      },
+    },
   ],
   notApplicable: {
     open: "not applicable: the page is the part",
     hover: "not captured",
-    focus: "not captured separately: checked by keyboard",
     selected: "not applicable",
     empty: "not applicable",
     loading: "not captured",

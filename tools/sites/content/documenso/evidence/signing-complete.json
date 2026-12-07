@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T04:43:53.787Z",
+  "capturedAt": "2026-12-07T04:56:55.807Z",
   "instance": {
     "tag": "v2.22.0",
     "commit": "d32d049165db230820465b4f566061ba8fa27012"
@@ -94,13 +94,36 @@
         "share": 0.875,
         "distance": 3
       }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "complete.signing-complete.focus.light.webp",
+      "box": {
+        "x": 0.0111,
+        "y": 0.1067,
+        "w": 0.9778,
+        "h": 0.7556
+      },
+      "rect": {
+        "x": 32,
+        "y": 112,
+        "width": 1376,
+        "height": 648
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefd",
+        "share": 0.926,
+        "distance": 2
+      }
     }
   ],
   "skipped": [],
   "notApplicable": {
     "open": "not applicable: the page is the part",
     "hover": "not captured",
-    "focus": "not captured separately: checked by keyboard",
     "selected": "not applicable",
     "empty": "not applicable",
     "loading": "not captured",
@@ -142,7 +165,7 @@
     ],
     "passes": 23,
     "incomplete": 2,
-    "checkedAt": "2026-12-07T04:43:46.662Z"
+    "checkedAt": "2026-12-07T04:56:48.679Z"
   },
   "measured": {
     "values": [
@@ -237,7 +260,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-07T04:43:46.673Z",
+    "checkedAt": "2026-12-07T04:56:48.690Z",
     "elements": [
       {
         "element": "page",
@@ -305,7 +328,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 4744
+      "durationMs": 4749
     }
   ],
   "screenReader": {
@@ -331,7 +354,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T04:43:53.787Z"
+    "checkedAt": "2026-12-07T04:56:55.807Z"
   },
   "refusedHosts": []
 }

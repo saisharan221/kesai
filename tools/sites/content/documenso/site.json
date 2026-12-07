@@ -102,7 +102,7 @@
           "type": "data-table",
           "selector": "table",
           "pad": 4,
-          "box": { "x": 0.0757, "y": 0.5456, "w": 0.8486, "h": 0.4544 },
+          "box": { "x": 0.075, "y": 0.1667, "w": 0.85, "h": 0.7839 },
           "boxPhone": { "x": 0.0308, "y": 0.0735, "w": 0.9385, "h": 0.8928 },
           "builtWith": null,
           "notes": "rows 72px, avatar stack of initials, status with a coloured icon, a green primary action button per row",
@@ -360,6 +360,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T04:32:10.427Z"
             }
+          },
+          "noMatch": {
+            "reason": "The dropdown-menu previews show only a closed trigger, so none can be compared with a grouped action menu (Action, Share) with disabled share items."
           }
         },
         {
@@ -419,6 +422,9 @@
               ],
               "checkedAt": "2026-12-07T04:33:59.949Z"
             }
+          },
+          "noMatch": {
+            "reason": "The dropdown-menu previews show only a closed trigger, and none suggests a three-column menu of organisations, teams and account links."
           }
         },
         {
@@ -691,6 +697,9 @@
               ],
               "checkedAt": "2026-12-07T03:56:15.789Z"
             }
+          },
+          "noMatch": {
+            "reason": "No form previews in the catalogue to compare: nothing ships signing-order groups with drag handles, a role menu per recipient and a Receives Copy group."
           }
         }
       ]
@@ -810,6 +819,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T04:44:13.502Z"
             }
+          },
+          "noMatch": {
+            "reason": "No toolbar previews in the catalogue to compare: nothing offers a two-column grid of document field types to drag onto a page for the selected recipient."
           }
         }
       ]
@@ -1200,7 +1212,6 @@
           "Inter"
         ],
         "spacing": [6, 8, 12, 16, 24, 32, 48],
-        "grid": 4,
         "radius": [6, 8],
         "accentCount": 1,
         "accents": [
@@ -1219,7 +1230,6 @@
           "typeSizes": "dom",
           "fonts": "dom",
           "spacing": "dom",
-          "grid": "dom",
           "radius": "dom",
           "accentCount": "dom",
           "accents": "dom",
@@ -1256,6 +1266,13 @@
                 "phone"
               ],
               "note": "Odile signed the mutual NDA: her signature on a card, Document Signed, and what happens next"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Tab to Share, the first action: its focus ring"
             }
           ],
           "a11y": {
@@ -1269,8 +1286,11 @@
               "rules": [
                 { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
               ],
-              "checkedAt": "2026-12-07T04:43:46.662Z"
+              "checkedAt": "2026-12-07T04:56:48.679Z"
             }
+          },
+          "noMatch": {
+            "reason": "The card previews are generic content cards; none has a finished-signing layout: a signature card, a heading, a status line and follow-up actions."
           }
         }
       ]
