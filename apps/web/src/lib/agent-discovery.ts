@@ -111,25 +111,25 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "",
     "## Available MCP Tools",
     "",
-    "- `compare_components`: Compare measured implementations of a component type (for example `dialog`, `date-picker`, `button`, `tabs`, `table`) with incremental and total gzipped KB, primitive, licence, and install command.",
-    "- `search_components`: Full-text search across measured previews and indexed libraries with optional `maxSizeKb` and `licenceClass` filters.",
-    "- `get_component_source`: Fetch full TSX/CSS source files for a measured component with required author/licence attribution (`format`: `bundled`, `files`, or `both`).",
+    "- `compare_components`: Compare measured implementations of a component type (for example `dialog`, `date-picker`, `button`, `tabs`, `table`) with incremental and total gzipped KB, primitive, licence, install command, and static `imageLight` / `imageDark` preview URLs on `previews.kesai.dev` alongside live HTML `previewUrl`.",
+    "- `search_components`: Natural-language and keyword search (filler stripping, UI synonyms, ranked OR fallback) across measured previews and indexed libraries, returning static `imageLight` / `imageDark` preview URLs on `previews.kesai.dev` alongside `previewUrl`, with optional `maxSizeKb` and `licenceClass` filters.",
+    "- `get_component_source`: Fetch TSX/CSS source files for a measured component with required author/licence attribution (`format`: `bundled`, `files`, or `both`); auto-caps large multi-file bundles (default 24 KB) with a full file manifest (`file`, `files`, `summaryOnly`, `maxChars`) and surfaces React 19 `react-hooks` v7 static lint facts (`lintClean`, `lintNotes`).",
     "- `list_libraries`: Browse indexed UI component libraries (filter by `featuredOnly`, `hasPreviews`, or `framework`).",
     "- `get_library`: Inspect a single library's metadata, stars, licence, and measured previews.",
-    "- `get_shortlist`: Load a user-shared Kesai shortlist by share code.",
+    "- `get_shortlist`: Load a user-shared Kesai shortlist by share code, including static `imageLight` / `imageDark` preview URLs alongside live HTML `previewUrl`.",
     "- `get_site`: List real product UI teardowns on `/sites` (omit `slug`) or inspect one site's screens, outlined parts, evidence links, and closest installable components.",
-    "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu).",
+    "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu), returning static `imageLight` / `imageDark` preview URLs alongside `previewUrl`.",
     "- `find_references`: Find curated real-product reference screens by pattern, mode, theme, and density with measured specs and matched components.",
-    "- `get_design_playbook`: The anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`). Call before building or redesigning UI.",
-    "- `check_design`: Score a rendered page (inline audit JSON or ephemeral `auditId`) for AI-slop tells, task priority, accessibility basics, and spec drift; pass `sessionId` across rounds to track progress.",
+    "- `get_design_playbook`: Playbook v3.12 (`kesai-audit/13`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); automatically mints a scoped 2h `kdu_...` upload token for zero-401 audit uploads. Call before building or redesigning UI.",
+    '- `check_design`: Score a rendered page (inline `kesai-audit/13` JSON or ephemeral `auditId`) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across rounds to track progress.',
     "- `send_feedback`: Report bottlenecks, missing capabilities, weak UI refactoring results, or tool friction directly to the Kesai team.",
     "",
     "## Workflow",
     "",
-    "1. Call `compare_components` for a component type (e.g. `dialog` or `date-picker`) to inspect measured bundle cost and underlying primitive.",
+    "1. Call `compare_components` (or `search_components` with natural-language queries) to inspect measured bundle cost, underlying primitive, and static `imageLight` / `imageDark` previews on `previews.kesai.dev` directly without headless rendering.",
     "2. Prefer real library components (`isDemo: false`) over demo wrappers when comparing bundle sizes.",
-    '3. Call `get_component_source` with `format: "files"` when copying code, and preserve the licence and attribution header.',
-    "4. Building a screen? Call `get_design_playbook` with the pattern first, and finish with `check_design` on the rendered page.",
+    '3. Call `get_component_source` with `format: "files"` (or `summaryOnly` / `file` / `files` / `maxChars` for large bundles), review `lintClean` / `lintNotes`, and preserve the licence and attribution header.',
+    "4. Building a screen? Call `get_design_playbook` first (which returns a scoped `kdu_...` upload token), run `run.mjs --theme both --upload --token <kdu_...>`, and finish with `check_design` on the returned `auditId`.",
     "",
     "## HTTP Endpoints",
     "",
@@ -327,16 +327,17 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     {
       name: "search_components",
       description:
-        "Search measured UI components and open-source libraries with optional bundle size and licence filters.",
+        "Natural-language and keyword search (filler stripping, UI synonyms, ranked OR fallback) across measured UI components and libraries with static imageLight/imageDark preview URLs on previews.kesai.dev, live previewUrl, and optional bundle size and licence filters.",
     },
     {
       name: "compare_components",
-      description: "Compare live measured implementations of a component type across UI libraries.",
+      description:
+        "Compare live measured implementations of a component type across UI libraries, returning static imageLight/imageDark preview URLs on previews.kesai.dev alongside live HTML previewUrl.",
     },
     {
       name: "get_component_source",
       description:
-        "Retrieve full TSX/CSS source files for a measured component with attribution and licence notice.",
+        "Retrieve TSX/CSS source files for a measured component with attribution and licence notice; auto-caps large multi-file bundles (default 24 KB) with a file manifest (file, files, summaryOnly, maxChars) and React 19 react-hooks v7 static lint facts (lintClean, lintNotes).",
     },
     {
       name: "list_libraries",
@@ -348,7 +349,8 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     },
     {
       name: "get_shortlist",
-      description: "Fetch a saved Kesai shortlist by share code.",
+      description:
+        "Fetch a saved Kesai shortlist by share code, including static imageLight/imageDark preview URLs alongside live HTML previewUrl.",
     },
     {
       name: "get_site",
@@ -358,7 +360,7 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     {
       name: "find_components_like",
       description:
-        "Find open-source UI components matching a real product UI reference or component type across teardowns.",
+        "Find open-source UI components matching a real product UI reference or component type across teardowns, with static imageLight/imageDark preview URLs alongside live HTML previewUrl.",
     },
     {
       name: "find_references",
@@ -368,12 +370,12 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     {
       name: "get_design_playbook",
       description:
-        "Anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states and checks.",
+        "Playbook v3.12 (kesai-audit/13) anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states, checks, and an auto-minted scoped 2h kdu_ upload token for zero-401 audit uploads.",
     },
     {
       name: "check_design",
       description:
-        "Score a rendered page (via inline audit JSON or ephemeral auditId) for AI-slop tells, task priority, spec drift, and multi-round sessionId progress.",
+        "Score a rendered page (inline kesai-audit/13 JSON or ephemeral auditId) for AI-slop tells, multi-language primaryAction arrays, visual-appeal, brand-kit specs.shape (controlRadii/containerRadii/radii) drift, and multi-round sessionId progress.",
     },
     {
       name: "send_feedback",
@@ -381,18 +383,23 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     },
   ] as const;
   const toolSummaries: Record<string, string> = {
-    search_components: "Search measured UI components & libraries by keyword, size, or licence.",
-    compare_components: "Compare bundle size, primitive, and licence for a component type.",
-    get_component_source: "Fetch full TSX/CSS source with required author & licence attribution.",
+    search_components:
+      "Search UI components with natural language, size/licence filters, and static preview URLs.",
+    compare_components:
+      "Compare bundle size, primitive, licence, and static preview URLs for a component type.",
+    get_component_source:
+      "Fetch TSX/CSS source (24 KB auto-cap + file manifest), attribution, and React 19 lint facts.",
     list_libraries: "Browse indexed open-source UI libraries by framework or preview status.",
     get_library: "Inspect one library's metadata, stars, licence, and measured previews.",
-    get_shortlist: "Load a shared Kesai shortlist by share code.",
+    get_shortlist: "Load a shared Kesai shortlist by share code with static and live preview URLs.",
     get_site: "List or inspect real product UI teardowns and matched OSS components.",
-    find_components_like: "Match a real product UI pattern to installable open-source components.",
+    find_components_like:
+      "Match a real product UI pattern to OSS components with static and live preview URLs.",
     find_references: "Get diverse real-product reference screens and measured specs by pattern.",
-    get_design_playbook: "Get an anti-slop UI workflow, specs, and checks before building UI.",
+    get_design_playbook:
+      "Get Playbook v3.12 specs, checks, and a scoped 2h upload token before building UI.",
     check_design:
-      "Audit a rendered page via inline JSON or auditId; reuse sessionId across rounds.",
+      "Audit a page (kesai-audit/13 or auditId) for slop, visual-appeal, specs.shape, and rounds.",
     send_feedback: "Send tool friction, bug reports, or missing-capability feedback to Kesai.",
   };
   return {
@@ -706,23 +713,28 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
       : []),
     "## Zero-Token Audit Runner",
     "",
-    "Run the local DOM audit runner without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`:",
+    "Run the local DOM audit runner (`kesai-audit/13`, Playbook v3.12) without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`.",
+    "",
+    `- **Zero-401 OAuth MCP uploads (\`kdu_...\`):** \`get_design_playbook\` automatically mints and returns a scoped ephemeral upload token (\`kdu_...\`, 2-hour TTL, valid **only** for \`POST ${mcpOrigin}/design/audits\`, never accepted by \`POST ${site.mcpUrl}\`) so OAuth MCP clients (Claude Code, Cursor, VS Code, Codex) can upload audits without exporting credentials.`,
+    "- **Headless / CLI auth (`KESAI_TOKEN` / `ksm_...`):** Autonomous agents and scripts can also authenticate uploads via `KESAI_TOKEN=<ksm_...>` (or `--token <ksm_...>`).",
+    "- **Automatic browser fallback:** `run.mjs` and `@kesai/audit` automatically fall back to cached Playwright Chromium builds or installed system Chrome, Chromium, or Edge channels (`--browser-path` / `--channel` optional) when the pinned Chromium revision is not installed.",
     "",
     "```bash",
-    "# CLI package",
-    "npx @kesai/audit http://localhost:3000 --upload",
+    "# OAuth MCP clients — pass the scoped kdu_... upload token from get_design_playbook",
+    `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --theme both --upload --token <kdu_...>`,
     "",
-    "# Or zero-install runner streamed from the MCP origin",
+    "# Headless CLI / agents with KESAI_TOKEN (ksm_...)",
+    "npx @kesai/audit http://localhost:3000 --upload",
     `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --upload`,
     "```",
     "",
-    "Pass the returned `auditId` to `check_design`. Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.",
+    'Pass the returned `auditId` to `check_design` (Playbook v3.12 / `kesai-audit/13` supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.',
     "",
     "## Data & Privacy",
     "",
     "- **Stays on your machine:** Source code, screenshots, assets, and full local DOM/HTML never leave your machine. Both `npx @kesai/audit` and the streamed `run.mjs` runner execute locally against your browser or dev server.",
     `- **Reaches \`${mcpOrigin}\`:** Compact audit JSON from \`audit.js\` sent via \`check_design\` or \`POST ${mcpOrigin}/design/audits\` — layout/style metrics, sanitized page origin + pathname (URL query strings and fragments are stripped before upload), document title, visible headings, button labels, and short text excerpts flagged by checks — plus any console error strings or design brief/specs/decisions you submit to \`check_design\` (or \`--check\`), and any optional text sent via \`send_feedback\`.`,
-    "- **24-hour automatic expiry & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, console text, URLs, or IDs.",
+    "- **24-hour automatic expiry, scoped upload tokens & telemetry allowlist:** Uploaded audits (`auditId`) and multi-round `check_design` sessions (`sessionId`) expire automatically after 24 hours. Scoped `kdu_...` upload tokens expire after 2 hours, are stored only as SHA-256 hashes (`utok_<32hex>`), are rejected on `/mcp`, and are excluded from telemetry. PostHog MCP analytics allowlists only non-sensitive metadata (`pattern`, `mode`, `aggressiveness`, counts) and never records audit payloads, upload tokens, console text, URLs, or IDs.",
     "",
   ].join("\n");
 }

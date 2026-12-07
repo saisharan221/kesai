@@ -25,6 +25,7 @@
     "@cc/tsconfig": "workspace:*",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
+    "fast-check": "^4.5.3",
     "typescript": "catalog:",
     "wrangler": "catalog:"
   }
