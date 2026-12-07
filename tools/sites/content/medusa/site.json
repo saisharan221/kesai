@@ -17,6 +17,9 @@
     "fictional": true
   },
   "position": 130,
+  "logo": {
+    "source": "https://medusajs.com/favicon.png?v=2"
+  },
   "archived": false,
   "builtWith": [
     {
@@ -43,7 +46,12 @@
       "slug": "products",
       "title": "Products: add filter",
       "route": "/products",
-      "patterns": [],
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -72,7 +80,50 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:04:07.574Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 24],
+        "grid": 4,
+        "radius": [6, 4, 2],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f97316"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "sidebar",
@@ -189,7 +240,12 @@
       "slug": "search",
       "title": "Search",
       "route": "/orders",
-      "patterns": [],
+      "patterns": [
+        "search",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -218,7 +274,50 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:05:10.375Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 24],
+        "grid": 4,
+        "radius": [6, 2],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f43f5e"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "palette": "The search palette opens over the page, under the admin's grey scrim; the background is the page's, beneath it."
+        }
+      },
       "parts": [
         {
           "slug": "search",
@@ -303,7 +402,11 @@
       "slug": "date-filter",
       "title": "Orders: created date filter",
       "route": "/orders",
-      "patterns": [],
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -336,7 +439,49 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:04:17.445Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 24],
+        "grid": 4,
+        "radius": [2, 6],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f43f5e"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "date-filter",
@@ -418,7 +563,12 @@
       "slug": "product",
       "title": "Product detail",
       "route": "/products/prod_01M973CPVYJR0H6S00Z7FN9HZ8",
-      "patterns": [],
+      "patterns": [
+        "detail",
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -434,7 +584,47 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:04:25.632Z",
+      "width": 1440,
+      "height": 1600,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 16],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16, 24],
+        "radius": [6, 4, 8],
+        "accentCount": 1,
+        "accents": [
+          "#10b981"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "variants-table",
@@ -589,7 +779,11 @@
       "slug": "delete-prompt",
       "title": "Product detail: delete prompt",
       "route": "/products/prod_01M973CPVYJR0H6S00Z7FN9HZ8",
-      "patterns": [],
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -622,7 +816,51 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:04:35.919Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 16, 14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16, 24],
+        "radius": [6, 8],
+        "accentCount": 2,
+        "accents": [
+          "#e11d48",
+          "#10b981"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#e11d48"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "palette": "The delete prompt opens over the products list, under the admin's grey scrim; the background is the page's, beneath it."
+        }
+      },
       "parts": [
         {
           "slug": "prompt-dialog",
@@ -693,7 +931,11 @@
       "slug": "command-bar",
       "title": "Collection: products selected",
       "route": "/collections/pcol_01M973CPVKM3GRFTW6T5H4DCCK",
-      "patterns": [],
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -722,7 +964,51 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:04:45.987Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 3, 4],
+        "accentCount": 3,
+        "accents": [
+          "#3b82f6",
+          "#10b981",
+          "#f97316"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#3b82f6"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "command-bar",
@@ -791,7 +1077,11 @@
       "slug": "create-product",
       "title": "Create product",
       "route": "/products/create",
-      "patterns": [],
+      "patterns": [
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -807,7 +1097,50 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:04:54.642Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 4, 2],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f97316"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "create-product",
@@ -957,7 +1290,11 @@
       "slug": "order",
       "title": "Order detail",
       "route": "/orders/order_01M973CQ0Z7KTJRKF7B8Y3S256",
-      "patterns": [],
+      "patterns": [
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
       "reference": "draft",
       "why": [],
       "capture": {
@@ -973,7 +1310,49 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T09:05:03.089Z",
+      "width": 1440,
+      "height": 1400,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 16],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 8, 2],
+        "accentCount": 1,
+        "accents": [
+          "#3b82f6"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#3b82f6"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "order-summary",
