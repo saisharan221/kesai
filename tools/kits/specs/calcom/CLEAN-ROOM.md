@@ -30,6 +30,9 @@ defines the part's component (the part's `source` anchor), and a few excerpts:
 - apps/web/components/dialog/RejectionReasonDialog.tsx (component line)
 - packages/ui/components/navigation/tabs/VerticalTabs.tsx (component line)
 - apps/web/modules/shell/navigation/Navigation.tsx (a search for its exports, for the component line)
+- apps/web/modules/event-types/components/EventTypeLayout.tsx (lines 295–312, where the section nav is placed), apps/web/modules/event-types/views/event-types-listing-view.tsx (lines 686–700 and its exports, where the event type menu is composed): to anchor two parts in AGPL files
+- Import lines only, to confirm each part's `builtWith`: packages/ui/components/dialog/Dialog.tsx, dropdown/Dropdown.tsx, form/select/Select.tsx, form/toggleGroup/ToggleGroup.tsx, apps/web/modules/shell/Kbar.tsx, packages/features/form/components/LocationSelect.tsx
+- The root LICENSE (its preamble), to check the licence scan
 
 None of it is quoted in a spec. Measurements in the specs come from the running app (computed
 styles, boxes) and the screenshots.
@@ -47,6 +50,8 @@ styles, boxes) and the screenshots.
 | calcom/reject-dialog      | `t3/kit-calcom-reject-dialog`          | its spec; ten `bookings.reject-dialog.*.webp`; `site.json` (its part); the date-override kit (`kit.json`, component, spec head), the bookings-tabs `kit.json`; proof `App.tsx`, `states.ts`, two demos, `build-proof.sh`; `tools/kits/package.json`, parts of `src/serve.ts`, `build.ts`; `tools/verify/README.md`, `src/generate.ts`, `states.ts`, `axe.ts`, parts of `suite.ts`, `cli.ts` |
 | calcom/location-select    | `t3/kit-calcom-location-select`        | its spec; four `event-setup.location-select.*.webp`; `site.json` (its part); the command-menu kit, the event-type-menu `kit.json`, the Twenty command-menu `kit.json` head; proof `App.tsx`, `states.ts`, a demo, `build-proof.sh`; a search of `tools/kits/src/manifest.ts`; `tools/verify/README.md`, `src/suite.ts`, `states.ts`, parts of `generate.ts`, `cli.ts`, `run.ts`, `screenreader.ts` |
 | calcom/event-type-menu (polish) | `t3/kit-calcom-event-type-menu-2` | its spec; six `event-types.event-type-menu.*.webp`; `site.json` (its part); proof `states.ts`, its demo, `build-proof.sh`; `tools/verify/src/suite.ts`, searches of `cli.ts`, `visual.ts`, `kit.ts`, `tools/kits/src/serve.ts` |
+| calcom/event-setup-nav    | `t3/kit-calcom-event-setup-nav`        | its spec; eight `event-setup.event-setup-nav.*.webp`; `site.json` (lines 600–720: its part and the end of location-select); the bookings-tabs kit, the location-select `kit.json` head; proof `App.tsx`, `states.ts`, two demos, `build-proof.sh`; `tools/kits/package.json`, searches of `src/build.ts`, `manifest.ts`, `build.test.ts`; `tools/verify/src/nav.ts`, `cli.ts`, part of `run.ts`, `package.json`, searches of `generate.ts`, `format.ts`, `results.ts` |
+| calcom/embed-dialog       | `t3/kit-calcom-embed-dialog`           | its spec; six `event-types.embed-dialog.*.webp`; `site.json` (its part, printed without `source.url`); the reject-dialog kit (`kit.json`, component, spec head), the event-setup-nav `kit.json` head; proof two demos, `states.ts`, `App.tsx` lines, `build-proof.sh` head; `tools/kits/package.json` head; searches of `tools/verify/src/generate.ts`, `tools/kits/src/build.test.ts`, `provenance.ts` |
 
 ## Edits after the builders
 
