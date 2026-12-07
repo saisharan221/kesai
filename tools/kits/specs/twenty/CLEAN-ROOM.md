@@ -127,3 +127,61 @@ Names: `RecordTable` and `FilterMenu` come from the part slugs Kesai chose, not 
 | ------------ | -------------------------------------------------------------------------------------------------- | --- | ---- | ----- |
 | filter-menu  | 14/14 (7/14): fixes search-labelled, highlight-announced, escape-restores-focus and four axe rules | 0   | 0.91 | 0.994 |
 | record-table | 9/9 (4/6 plus 3 axe): fixes rows-are-a-table, row-checkbox-named and three axe rules               | 0   | 0.97 | 1.00  |
+
+# Clean-room log: Twenty navigation drawer, kanban board and record fields
+
+Same rules: a spec writer who saw Twenty, and builders who won't. Branch `t3/twenty-captures-2`
+wrote the captures, the verify modules (`nav.ts`, `board.ts`, `fields.ts`) and the specs; no kit
+code.
+
+## Navigation drawer
+
+The spec writer saw the running product on :3020 (DOM, computed styles, keyboard behaviour), the
+captures, and these Twenty files at `39f1800726f42361ac719098c9e96965cf490047` (`twenty/v2.68.1`):
+
+- `packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx`:
+  the defining line, for the capture's source link.
+- `packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawerItem.tsx`:
+  a search for `radius`, `height`, `padding`, `gap` and `font-weight` lines (values only), to
+  explain a 16px radius that renders like 8px.
+- `packages/twenty-ui/design-tokens/pipeline/__tests__/buildThemeCss.test.ts` and
+  `buildThemeCss.ts`: a search for the medium border radius, which showed the 16px squircle
+  variant (values only).
+
+The spec (`specs/twenty/navigation-drawer.md`) holds only what the product shows ([R]) and the
+screenshots measure ([S]), with no code and no Twenty identifiers.
+
+## Kanban board
+
+The spec writer saw the running product on :3020 (the Opportunities "By Stage" board: DOM,
+computed styles, keyboard moves left cancelled with Escape so no card changed stage), the
+captures, and these Twenty files at the same commit:
+
+- `packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx`: the
+  defining line, for the capture's source link.
+- `packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumnCardsContainer.tsx`:
+  lines 39–43, to confirm which element holds a column's cards (for the verify adapter's
+  selectors).
+
+The spec (`specs/twenty/kanban-board.md`) holds only what the product shows ([R]) and the
+screenshots measure ([S]), with no code and no Twenty identifiers.
+
+## Record fields
+
+The spec writer saw the running product on :3020 (Lumen Harbor Bank's record page: DOM, computed
+styles, each editor opened and left with Escape, which discards; checked by reloading), the
+captures, and one Twenty file at the same commit:
+
+- `packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx`: the
+  defining line (found with a search), for the capture's source link.
+
+The spec (`specs/twenty/record-fields.md`) holds only what the product shows ([R]) and the
+screenshots measure ([S]), with no code and no Twenty identifiers.
+
+## Verify fix found on the way
+
+Twenty's record fields scored 89 against itself: the stored box (four decimals) cropped the
+capture to 520px while the live render was 521px, and rescaling text by one pixel cost ~7%
+structure. `compare` in `tools/verify/src/visual.ts` now crops both images to their shared size
+when they differ by 2px or less, instead of rescaling one. Record fields scores 100 and the kanban
+phone 96 (was 86).

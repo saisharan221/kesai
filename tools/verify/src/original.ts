@@ -83,6 +83,53 @@ export const ORIGINALS: Record<string, Original> = {
       focusCell: { click: "text=Aarhus", keys: ["Escape", "ArrowLeft"] },
     },
   },
+  "twenty/navigation-drawer": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      // The drawer stands on the page: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src$="DefaultLayoutNavigationDrawer.tsx:21"]',
+      // Page links and collapsible group toggles share one row component.
+      item: '[data-kesai-src$="NavigationDrawerItem.tsx:320"]',
+      highlighted: '[data-kesai-src$="NavigationDrawerItem.tsx:320"][aria-current="page"]',
+      expand: '[data-kesai-src$="NavigationDrawerItem.tsx:320"][aria-expanded="false"]',
+      switcher: '[data-kesai-src$="MultiWorkspaceDropdownButton.tsx:56"]',
+      ready: '[data-kesai-src$="NavigationDrawerItem.tsx:320"]',
+    },
+  },
+  "twenty/kanban-board": {
+    url: "http://localhost:3020/objects/opportunities",
+    adapter: {
+      // The board stands on the page: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src$="RecordBoard.tsx:56"]',
+      // The cards: draggable buttons straight inside each column's card list.
+      item: '[data-kesai-src$="RecordBoardColumnCardsContainer.tsx:41"] > [role="button"]',
+      highlighted:
+        '[data-kesai-src$="RecordBoardColumnCardsContainer.tsx:41"] > [aria-pressed="true"]',
+      // Each column's stage tag opens the column menu.
+      expand: '[data-kesai-src$="RecordBoardColumnHeader.tsx:239"][aria-expanded="false"]',
+      column: '[data-kesai-src$="RecordBoardColumn.tsx:82"]',
+      ready: '[data-kesai-src$="RecordBoardColumnCardsContainer.tsx:41"] > [role="button"]',
+    },
+  },
+  "twenty/record-fields": {
+    url: "http://localhost:3020/object/company/2f487e24-ed82-4ae0-904f-45faa1e62b6b",
+    adapter: {
+      // The field list stands on the record page: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src$="FieldsWidget.tsx:124"]',
+      // Each field's value, beside its label in the same row.
+      item: '[data-kesai-src$="RecordInlineCellContainer.tsx:128"]',
+      expand: '[data-kesai-src$="FieldsWidgetGroupContainer.tsx:78"][aria-expanded="false"]',
+      // The empty value the edit checks type into (Linkedin); Escape leaves it empty.
+      focusCell: {
+        click:
+          '[data-kesai-src$="RecordInlineCellContainer.tsx:92"]:has-text("Linkedin") [data-kesai-src$="RecordInlineCellContainer.tsx:128"]',
+      },
+      ready: '[data-kesai-src$="RecordInlineCellContainer.tsx:128"]',
+    },
+  },
   "umami/website-switcher": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {

@@ -1,0 +1,424 @@
+{
+  "runs": [
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3020/object/company/2f487e24-ed82-4ae0-904f-45faa1e62b6b",
+      "checkedAt": "2026-12-07T08:16:01.793Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 9,
+        "checks": [
+          {
+            "id": "fields-labelled",
+            "pass": false,
+            "note": "7 of 7 values aren't tied to their label (no description list, aria-label or aria-labelledby)",
+            "observed": [
+              {
+                "tag": "div",
+                "named": false
+              },
+              {
+                "tag": "div",
+                "named": false
+              },
+              {
+                "tag": "div",
+                "named": false
+              },
+              {
+                "tag": "div",
+                "named": false
+              },
+              {
+                "tag": "div",
+                "named": false
+              },
+              {
+                "tag": "div",
+                "named": false
+              },
+              {
+                "tag": "div",
+                "named": false
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "fields-reachable",
+            "pass": false,
+            "note": "Tab reached 1 of 7 field values: the rest can only be edited with a pointer",
+            "observed": {
+              "total": 7,
+              "reached": 1
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-edits",
+            "pass": false,
+            "note": "the empty field's value can't take keyboard focus, so Enter can't edit it",
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-cancels-edit",
+            "pass": true,
+            "observed": {
+              "before": "Linkedin",
+              "after": "LinkedinLinkedin",
+              "editorStillOpen": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "edit-escape-returns-focus",
+            "pass": false,
+            "note": "after Escape focus is on body, not the field: a keyboard user loses their place",
+            "observed": {
+              "on": false,
+              "tag": "body"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "editor-labelled",
+            "pass": false,
+            "note": "the Linkedin editor is named \"URL\", not after its field",
+            "observed": {
+              "label": "Linkedin",
+              "name": "URL"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-collapses",
+            "pass": true,
+            "observed": {
+              "name": "General",
+              "before": 7,
+              "fewer": 5,
+              "collapsed": "false",
+              "reopened": "true"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"General\"",
+                "visible": true
+              },
+              {
+                "name": "span \"Domain Name\"",
+                "visible": true
+              },
+              {
+                "name": "a \"lumen-harbor.example\"",
+                "visible": true
+              },
+              {
+                "name": "span \"Account Owner\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Business\"",
+                "visible": true
+              },
+              {
+                "name": "span \"Annual Revenue\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Contact\"",
+                "visible": true
+              },
+              {
+                "name": "span \"Address\"",
+                "visible": true
+              },
+              {
+                "name": "span \"Linkedin\"",
+                "visible": true
+              },
+              {
+                "name": "button \"System\"",
+                "visible": true
+              },
+              {
+                "name": "span \"Creation date\"",
+                "visible": true
+              },
+              {
+                "name": "span \"Created by\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "Still violated, as on the original. axe color-contrast (serious, 9 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 100,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 439
+              },
+              "original": {
+                "w": 390,
+                "h": 439
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 347,
+                "h": 408
+              },
+              "original": {
+                "w": 347,
+                "h": 408
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-fields",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Northstar Demo, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Search"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Home, current item, not disabled"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, AI, not disabled"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:16:09.535Z"
+      }
+    }
+  ]
+}

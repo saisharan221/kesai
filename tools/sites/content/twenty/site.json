@@ -544,6 +544,507 @@
               "checkedAt": "2026-12-07T02:42:57.472Z"
             }
           }
+        },
+        {
+          "slug": "navigation-drawer",
+          "label": "Navigation drawer",
+          "summary": "The left sidebar: workspace switcher, Home / AI / Settings tabs and the object links.",
+          "type": "sidebar",
+          "selector": "[data-kesai-src$=\"DefaultLayoutNavigationDrawer.tsx:21\"]",
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.1528, "h": 1 },
+          "builtWith": null,
+          "notes": "A 220px column on a light grey surface. The workspace switcher (letter avatar, name, chevron) sits beside Search and Collapse icon buttons; a row of Home, AI and Settings tabs follows; then a Workspace section of object links with coloured icons, the current page on a grey pill, and two groups that expand in place.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "panelo/sidebars-4",
+              "score": 0.678,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A workspace switcher at the top, then Search and a short list of top-level links",
+                  "A highlighted current item on a light grey row",
+                  "Icon plus label rows at one small size"
+                ],
+                "missing": [
+                  "Twenty’s per-object coloured icons",
+                  "An Automations group that expands in place",
+                  "The icon buttons (search, settings) beside the workspace name"
+                ],
+                "differs": [
+                  "Three demo panels side by side; Twenty is one fixed-width drawer",
+                  "An upgrade card at the foot; Twenty has none"
+                ]
+              }
+            },
+            {
+              "id": "hextaui/sidebar-demo",
+              "score": 0.629,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Workspace name and switcher at the top",
+                  "Grouped navigation with a section label",
+                  "Collapsible sub-items under a parent"
+                ],
+                "missing": [
+                  "Coloured object icons",
+                  "Home, chat and settings icon buttons in one row"
+                ],
+                "differs": [
+                  "A user footer with name and email; Twenty puts nothing at the foot",
+                  "Larger rows and a darker active state"
+                ]
+              }
+            },
+            {
+              "id": "siteplane/sidebar-demo",
+              "score": 0.625,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Workspace switcher, then a Workspace section of links",
+                  "A plan or workspace card near the foot"
+                ],
+                "missing": [
+                  "Object list with coloured icons",
+                  "Expandable Automations and Campaigns groups"
+                ],
+                "differs": [
+                  "Breadcrumbed content panel shown beside it",
+                  "Bigger type and spacing than Twenty’s 13px rows"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx",
+            "line": 92,
+            "component": "NavigationDrawer",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx#L92"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Workspace list with Companies as the current page, both groups collapsed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the People link"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start until keyboard focus reaches the first link (Companies)"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The Automations group clicked open (its child links shown)"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "nav-landmark", "check": "The drawer is a named navigation landmark", "pass": false, "note": "the drawer is not a navigation landmark (no nav element or role): a screen reader can't jump to it" },
+              { "id": "current-page-marked", "check": "Exactly one link, the current page's, carries aria-current", "pass": true },
+              { "id": "nav-links-reachable", "check": "Tab from the page start reaches every link and group in the drawer", "pass": true },
+              { "id": "enter-follows-link", "check": "Enter on a focused link goes to its page", "pass": false, "note": "Enter on \"People\" neither navigated nor fired kesai:run" },
+              { "id": "group-expands", "check": "Enter on a collapsed group opens it and shows its links; Enter again closes it", "pass": true },
+              { "id": "switcher-opens", "check": "Enter on the workspace switcher opens its menu; Escape closes it and leaves focus on the switcher", "pass": true },
+              { "id": "controls-named", "check": "Every control in the drawer (links, icon buttons, resize handle) has a name", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop in the drawer shows a visible focus indicator", "pass": false, "note": "1 of 16 Tab stops show neither an outline nor a box-shadow (button \"Edit navigation\")" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:42:32.754Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "company",
+      "title": "Company record",
+      "route": "/object/company/2f487e24-ed82-4ae0-904f-45faa1e62b6b",
+      "patterns": [
+        "detail",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Annual Revenue",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:19:18.334Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 11],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16],
+        "grid": 4,
+        "radius": [4, 8],
+        "accentCount": 2,
+        "accents": [
+          "#5c271f",
+          "#1f2d5c"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#ffffff",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#d6d6d6",
+          "accent": "#5c271f"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "record-fields",
+          "label": "Record fields",
+          "summary": "A record page's field list: grouped label / value rows, each value edited in place.",
+          "type": "form",
+          "selector": "[data-kesai-src$=\"FieldsWidget.tsx:124\"]",
+          "pad": 0,
+          "box": { "x": 0.1535, "y": 0.0978, "w": 0.241, "h": 0.4533 },
+          "boxPhone": { "x": 0, "y": 0.1123, "w": 1, "h": 0.5204 },
+          "builtWith": null,
+          "notes": "Collapsible groups (General, Business, Contact, System) with a bold title and chevron. Each row pairs an icon and grey label in a fixed 110px column with a value: a link pill, a currency, plain text or a greyed placeholder for an empty field. Pressing a value opens an inline editor over it; Escape discards.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "panelo/settings-1",
+              "score": 0.3,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Labelled rows: a muted label on the left, the value or control on the right",
+                  "Sections separated with headings"
+                ],
+                "missing": [
+                  "Inline editing by clicking the value",
+                  "Collapsible groups (General, Business, Contact, System)",
+                  "An icon before each label"
+                ],
+                "differs": [
+                  "A settings form with Save and Cancel; Twenty saves each field as you leave it",
+                  "Real controls (swatches, toggles) instead of plain values"
+                ]
+              }
+            },
+            {
+              "id": "moduix-react/settings-page",
+              "score": 0.25,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Label and value pairs in sections",
+                  "Plain text values"
+                ],
+                "missing": [
+                  "Icons, collapsible groups and inline editing",
+                  "Placeholder labels for empty fields (Account Owner)"
+                ],
+                "differs": [
+                  "Tabs and a Save changes footer; Twenty has neither",
+                  "Label above value, not beside it"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx",
+            "line": 52,
+            "component": "FieldsWidget",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx#L52"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Four groups open; empty values (Account Owner, Linkedin) show their field name greyed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Address field (its value gets a grey pill)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the Contact group header"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The Address field's editor open (a pointer press on its value)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The Linkedin field's editor open with linkedin.com/company/lumen-harbor typed"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "fields-labelled", "check": "Each value is tied to its field's label for assistive tech", "pass": false, "note": "7 of 7 values aren't tied to their label (no description list, aria-label or aria-labelledby)" },
+              { "id": "fields-reachable", "check": "Tab reaches every field's value", "pass": false, "note": "Tab reached 1 of 7 field values: the rest can only be edited with a pointer" },
+              { "id": "enter-edits", "check": "Enter on a focused value opens its editor", "pass": false, "note": "the empty field's value can't take keyboard focus, so Enter can't edit it" },
+              { "id": "escape-cancels-edit", "check": "Escape in an editor closes it and discards what was typed", "pass": true },
+              { "id": "edit-escape-returns-focus", "check": "After Escape, focus returns to the field that was being edited", "pass": false, "note": "after Escape focus is on body, not the field: a keyboard user loses their place" },
+              { "id": "editor-labelled", "check": "The editor's input is named after its field", "pass": false, "note": "the Linkedin editor is named \"URL\", not after its field" },
+              { "id": "group-collapses", "check": "Enter on a group header collapses its fields; Enter again opens them", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop in the field list shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 9, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T05:17:20.302Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "opportunities",
+      "title": "Opportunities board",
+      "route": "/objects/opportunities",
+      "patterns": [
+        "gallery"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Lumen Harbor partner portal",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:19:56.751Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8],
+        "radius": [4, 8],
+        "accentCount": 6,
+        "accents": [
+          "#00826d",
+          "#a06e00",
+          "#8145b5",
+          "#5c271f"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#f9f9f9",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#ebebeb",
+          "accent": "#00826d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "kanban-board",
+          "label": "Kanban board",
+          "summary": "Opportunities by stage: a column per stage with a tag and total, and cards of fields.",
+          "type": "kanban",
+          "selector": "[data-kesai-src$=\"RecordBoard.tsx:56\"]",
+          "pad": 0,
+          "box": { "x": 0.159, "y": 0.0978, "w": 0.841, "h": 0.8933 },
+          "boxPhone": { "x": 0.0221, "y": 0.1122, "w": 0.9779, "h": 0.8776 },
+          "builtWith": null,
+          "notes": "Five fixed-width stage columns separated by hairlines. Each header shows the stage as a coloured tag and the column total; cards are white boxes with a title chip and a stack of icon-led fields (amount, created by, close date, company, contact). A New row closes each column. Cards are dragged with the pointer or picked up with Space.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "diceui/kanban-demo",
+              "score": 0.649,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Columns by status with a count beside the title",
+                  "Cards with a bold title and small metadata, movable between columns"
+                ],
+                "missing": [
+                  "Coloured stage pills and a column total (€550k)",
+                  "Per-field rows on each card: amount, owner, date, company, contact",
+                  "A + New row at the foot of each column"
+                ],
+                "differs": [
+                  "Priority and tag badges instead of record fields",
+                  "Rounded grey column wells; Twenty’s columns are flat with hairlines"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx",
+            "line": 41,
+            "component": "RecordBoard",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx#L41"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Five stage columns, fourteen cards, nothing selected"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Quartzline card (second in Screening)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the first card (Lumen Harbor partner portal)"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The first card's checkbox checked"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The New column's menu, opened from its stage tag"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "columns-named", "check": "Each column is a group named after its stage", "pass": false, "note": "5 of 5 columns are unnamed divs: a screen reader can't tell which stage a card is in" },
+              { "id": "cards-reachable", "check": "Tab from the first column's header reaches every card", "pass": true },
+              { "id": "card-named", "check": "Each card's accessible name is its record's name", "pass": false, "note": "a card reads as \"LLumen Harbor partner portal€145kKesai seed17 Mar, 2027 00:0…\" (96 characters): every field run together, not the record's name" },
+              { "id": "card-checkbox-named", "check": "A card's selection checkbox is named after its record", "pass": false, "note": "the checkbox on \"LLumen Harbor partner portal\" has no accessible name" },
+              { "id": "card-moves-by-keyboard", "check": "Space picks a focused card up, Arrow Right moves it to the next column, Escape puts it back", "pass": true },
+              { "id": "move-announced-by-name", "check": "Moving a card by keyboard is announced with the card's and column's names", "pass": false, "note": "the move is announced with internal ids (\"Draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2 was moved over droppable target fe9e14\"), not the card and column names" },
+              { "id": "column-menu-opens", "check": "Enter on a column's stage tag opens its menu with focus inside; Escape closes it and returns focus", "pass": true },
+              { "id": "card-title-opens", "check": "Enter on a card's title link opens the record", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop on the board shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-toggle-field-name", "impact": "serious", "nodes": 14, "help": "ARIA toggle fields must have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 7, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 19, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T04:51:49.265Z"
+            }
+          }
         }
       ]
     }

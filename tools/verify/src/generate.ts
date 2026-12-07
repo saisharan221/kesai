@@ -14,12 +14,15 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { BOARD_CHECKS } from "./board.ts";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { COMBOBOX_CHECKS } from "./combobox.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { FIELDS_CHECKS } from "./fields.ts";
 import { FILTERBAR_CHECKS } from "./filterbar.ts";
 import { METRICSBAR_CHECKS } from "./metricsbar.ts";
+import { NAV_CHECKS } from "./nav.ts";
 import { TABLE_CHECKS } from "./table.ts";
 import { TABS_CHECKS } from "./tabs.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
@@ -37,6 +40,9 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "filterbar.ts"), checks: FILTERBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "worldmap.ts"), checks: WORLDMAP_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "board.ts"), checks: BOARD_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "fields.ts"), checks: FIELDS_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 
@@ -49,8 +55,11 @@ export const generatedPath = (site: string, part: string) =>
  */
 function extraSource(part: PartData): string {
   const has = (checks: Record<string, unknown>) => part.checks.some((c) => c.id in checks);
-  // A standing panel (tabs) checks focus-visible from the page start: toolbar.ts carries that.
-  const standingFocus = has(TABS_CHECKS) && part.checks.some((c) => c.id === "focus-visible");
+  // A standing panel (tabs, a drawer, a board, a field list) checks focus-visible from the page start: toolbar.ts
+  // carries that.
+  const standingFocus =
+    (has(TABS_CHECKS) || has(NAV_CHECKS) || has(BOARD_CHECKS) || has(FIELDS_CHECKS)) &&
+    part.checks.some((c) => c.id === "focus-visible");
   return EXTRA_CHECKS.filter(
     ({ checks }) => has(checks) || (standingFocus && checks === TOOLBAR_CHECKS),
   )

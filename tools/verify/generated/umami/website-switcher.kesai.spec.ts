@@ -51,6 +51,10 @@ export interface Adapter {
    * then press the keys. Twenty opens a cell's editor on click: Escape, then Arrow Left.
    */
   focusCell?: { click: string; keys?: string[] };
+  /** A navigation drawer's workspace switcher. Default: `[data-kesai-switcher]`. */
+  switcher?: string;
+  /** A board's columns (each holds its cards). Default: `[data-kesai-column]`. */
+  column?: string;
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */

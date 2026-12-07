@@ -29,6 +29,18 @@ describe("visual score calibration", () => {
     expect((await compare(a, small)).score).toBeGreaterThanOrEqual(95);
   });
 
+  test("a crop a pixel narrower or shorter scores as the same image (100)", async () => {
+    const a = await crop("default", "light");
+    const { data, info } = await sharp(Buffer.from(a.data), {
+      raw: { width: a.width, height: a.height, channels: 3 },
+    })
+      .extract({ left: 0, top: 0, width: a.width - 1, height: a.height - 1 })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const b = { data: new Uint8Array(data), width: info.width, height: info.height };
+    expect((await compare(a, b)).score).toBe(100);
+  });
+
   test("a 2px offset is tolerated (85+): a rebuild is never pixel-aligned", async () => {
     const s = state("default", "light");
     const meta = await sharp(s.file).metadata();
