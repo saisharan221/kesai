@@ -1,1612 +1,1187 @@
 {
- "slug": "triggerdev",
- "name": "Trigger.dev",
- "url": "https://trigger.dev",
- "category": "developer-tools",
- "summary": "Open-source platform for background jobs; its dashboard lists runs, traces each one and manages schedules, keys and deployments.",
- "ossAlternativeTo": "Inngest",
- "captureMethod": "self-hosted",
- "licence": "Apache-2.0",
- "repo": "https://github.com/triggerdotdev/trigger.dev",
- "version": {
-  "tag": "v4.9.3",
-  "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
- },
- "seed": {
-  "description": "Fictional seed from selfhost/triggerdev/seed: the made-up organisation Tidepool Labs with two invented projects, tasks, deployments, schedules, runs in varied states and one order trace. API keys read FAKE and addresses end in .example. The dashboard has a dark theme only.",
-  "fictional": true
- },
- "position": 150,
- "logo": {
-  "source": "https://raw.githubusercontent.com/triggerdotdev/trigger.dev/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/public/images/logo.png"
- },
- "hero": "trace/trace-view",
- "archived": false,
- "builtWith": [
-  {
-   "name": "Remix, Radix UI, Ariakit and Tailwind CSS",
-   "tag": "confirmed",
-   "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/package.json",
-   "note": null
-  }
- ],
- "screens": [
-  {
-   "slug": "runs",
-   "title": "Runs",
-   "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
-   "patterns": [
-    "table"
-   ],
-   "mode": "platform",
-   "density": "dense",
-   "reference": "draft",
-   "why": [
-    "Filters sit directly above the table they filter",
-    "Each status pairs a colour with its own icon and word"
-   ],
-   "capture": {
-    "waitFor": "body",
-    "settleMs": 2000,
-    "steps": [],
-    "hide": [],
-    "redact": [],
-    "viewport": {
-     "width": 1440,
-     "height": 900
-    },
-    "dark": false,
-    "phone": true
-   },
-   "capturedAt": "2026-12-07T17:20:00.000Z",
-   "width": 1440,
-   "height": 900,
-   "phoneWidth": 390,
-   "phoneHeight": 844,
-   "variants": [
-    "light",
-    "phone"
-   ],
-   "specs": {
-    "typeSizes": [
-     12,
-     14.5,
-     10.5
-    ],
-    "fonts": [
-     "Geist Variable"
-    ],
-    "spacing": [
-     4,
-     6,
-     8,
-     12
-    ],
-    "radius": [
-     4,
-     3
-    ],
-    "accentCount": 3,
-    "accents": [
-     "#2b7fff",
-     "#28bf5c",
-     "#ec003f"
-    ],
-    "controlHeight": 24,
-    "palette": {
-     "background": "#15171a",
-     "surface": "#1a1b1f",
-     "text": "#d7d9dd",
-     "mutedText": "#878c99",
-     "border": "#3b3e45",
-     "accent": "#2b7fff"
-    },
-    "method": {
-     "typeSizes": "dom",
-     "fonts": "dom",
-     "spacing": "dom",
-     "radius": "dom",
-     "accentCount": "dom",
-     "accents": "dom",
-     "palette": "dom",
-     "controlHeight": "dom"
-    }
-   },
-   "parts": [
-    {
-     "slug": "runs-table",
-     "label": "Runs table",
-     "summary": "Run rows with status, version, timing, machine and queue columns.",
-     "type": "data-table",
-     "pad": 0,
-     "box": {
-      "x": 0.1556,
-      "y": 0.0889,
-      "w": 0.8424,
-      "h": 0.9111
-     },
-     "boxPhone": {
-      "x": 0.5744,
-      "y": 0.1303,
-      "w": 0.4256,
-      "h": 0.8697
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/runs/v3/TaskRunsTable.tsx",
-      "line": 615,
-      "component": "TaskRunsTable",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/TaskRunsTable.tsx#L615"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light",
-        "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the third row"
-      }
-     ],
-     "a11y": {
-      "role": "generic",
-      "keyboard": [
-       {
-        "id": "tab-reaches-all",
-        "check": "Tab reaches the controls in the part",
-        "pass": true
-       },
-       {
-        "id": "focus-visible",
-        "check": "The first control Tab reaches shows a focus indicator",
-        "pass": true
-       }
-      ],
-      "axe": {
-       "violations": 3,
-       "rules": [
-        {
-         "id": "button-name",
-         "impact": "critical",
-         "nodes": 31,
-         "help": "Buttons must have discernible text"
-        },
-        {
-         "id": "label",
-         "impact": "critical",
-         "nodes": 26,
-         "help": "Form elements must have labels"
-        },
-        {
-         "id": "empty-table-header",
-         "impact": "minor",
-         "nodes": 1,
-         "help": "Table header text should not be empty"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:22:02.609Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs a run list with status icons, split queue and compute durations and a current-version tag."
-     }
-    },
-    {
-     "slug": "status-filter",
-     "label": "Run status filter",
-     "summary": "Searchable list of run statuses, each with its colour, icon and number key.",
-     "type": "combobox",
-     "pad": 0,
-     "box": {
-      "x": 0.2875,
-      "y": 0.0859,
-      "w": 0.1271,
-      "h": 0.5667
-     },
-     "boxPhone": {
-      "x": 0.5923,
-      "y": 0.0912,
-      "w": 0.4077,
-      "h": 0.6043
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/runs/v3/RunFilters.tsx",
-      "line": 654,
-      "component": "StatusDropdown",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/RunFilters.tsx#L654"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light",
-        "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the second row"
-      }
-     ],
-     "a11y": {
-      "role": "dialog",
-      "keyboard": [
-       {
-        "id": "open-moves-focus",
-        "check": "Opening it from the keyboard moves focus into it",
-        "pass": true
-       },
-       {
-        "id": "escape-closes",
-        "check": "Escape closes it",
-        "pass": true
-       },
-       {
-        "id": "escape-restores-focus",
-        "check": "After Escape, focus is back on the trigger",
-        "pass": true
-       }
-      ],
-      "axe": {
-       "violations": 3,
-       "rules": [
-        {
-         "id": "aria-dialog-name",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "ARIA dialog and alertdialog nodes should have an accessible name"
-        },
-        {
-         "id": "color-contrast",
-         "impact": "serious",
-         "nodes": 9,
-         "help": "Elements must meet minimum color contrast ratio thresholds"
-        },
-        {
-         "id": "nested-interactive",
-         "impact": "serious",
-         "nodes": 13,
-         "help": "Interactive controls must not be nested"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:52:05.321Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs a searchable status list with one colour and icon per status and number-key shortcuts."
-     }
-    },
-    {
-     "slug": "more-filters",
-     "label": "More filters menu",
-     "summary": "The remaining run filters, each opened by a number key.",
-     "type": "dropdown-menu",
-     "pad": 0,
-     "box": {
-      "x": 0.5509,
-      "y": 0.0859,
-      "w": 0.1396,
-      "h": 0.4867
-     },
-     "boxPhone": {
-      "x": 0.4641,
-      "y": 0.1268,
-      "w": 0.5154,
-      "h": 0.519
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/runs/v3/RunFilters.tsx",
-      "line": 523,
-      "component": "FilterMenu",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/RunFilters.tsx#L523"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light",
-        "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the third row"
-      }
-     ],
-     "a11y": {
-      "role": "dialog",
-      "keyboard": [
-       {
-        "id": "open-moves-focus",
-        "check": "Opening it from the keyboard moves focus into it",
-        "pass": true
-       },
-       {
-        "id": "escape-closes",
-        "check": "Escape closes it",
-        "pass": true
-       },
-       {
-        "id": "escape-restores-focus",
-        "check": "After Escape, focus is back on the trigger",
-        "pass": true
-       }
-      ],
-      "axe": {
-       "violations": 1,
-       "rules": [
-        {
-         "id": "aria-dialog-name",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "ARIA dialog and alertdialog nodes should have an accessible name"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:44:00.447Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs a searchable list of filter types, each opened by a number key."
-     }
-    },
-    {
-     "slug": "date-filter",
-     "label": "Time filter",
-     "summary": "Relative presets, a custom duration and an absolute range in one popover.",
-     "type": "date-range-picker",
-     "pad": 0,
-     "box": {
-      "x": 0.3921,
-      "y": 0.0859,
-      "w": 0.2428,
-      "h": 0.4627
-     },
-     "boxPhone": {
-      "x": 0.5526,
-      "y": 0.0912,
-      "w": 0.4474,
-      "h": 0.4934
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/runs/v3/SharedFilters.tsx",
-      "line": 369,
-      "component": "TimeFilter",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/SharedFilters.tsx#L369"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light",
-        "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the third preset"
-      }
-     ],
-     "a11y": {
-      "role": "dialog",
-      "keyboard": [
-       {
-        "id": "open-moves-focus",
-        "check": "Opening it from the keyboard moves focus into it",
-        "pass": true
-       },
-       {
-        "id": "escape-closes",
-        "check": "Escape closes it",
-        "pass": true
-       },
-       {
-        "id": "escape-restores-focus",
-        "check": "After Escape, focus is back on the trigger",
-        "pass": true
-       }
-      ],
-      "axe": {
-       "violations": 3,
-       "rules": [
-        {
-         "id": "button-name",
-         "impact": "critical",
-         "nodes": 2,
-         "help": "Buttons must have discernible text"
-        },
-        {
-         "id": "aria-dialog-name",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "ARIA dialog and alertdialog nodes should have an accessible name"
-        },
-        {
-         "id": "color-contrast",
-         "impact": "serious",
-         "nodes": 4,
-         "help": "Elements must meet minimum color contrast ratio thresholds"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:44:52.507Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs relative presets, a custom duration and an absolute from-to range in one popover."
-     }
-    }
-   ]
+  "slug": "triggerdev",
+  "name": "Trigger.dev",
+  "url": "https://trigger.dev",
+  "category": "developer-tools",
+  "summary": "Open-source platform for background jobs; its dashboard lists runs, traces each one and manages schedules, keys and deployments.",
+  "ossAlternativeTo": "Inngest",
+  "captureMethod": "self-hosted",
+  "licence": "Apache-2.0",
+  "repo": "https://github.com/triggerdotdev/trigger.dev",
+  "version": {
+    "tag": "v4.9.3",
+    "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
   },
-  {
-   "slug": "navigation",
-   "title": "Side menu",
-   "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
-   "patterns": [
-    "navigation"
-   ],
-   "mode": "platform",
-   "density": "dense",
-   "reference": "draft",
-   "why": [
-    "Project and environment switchers sit above the links they scope",
-    "Links are grouped under small headings that can be collapsed"
-   ],
-   "capture": {
-    "waitFor": "body",
-    "settleMs": 2000,
-    "steps": [],
-    "hide": [],
-    "redact": [],
-    "viewport": {
-     "width": 1440,
-     "height": 900
-    },
-    "dark": false,
-    "phone": true
-   },
-   "capturedAt": "2026-12-07T17:20:00.000Z",
-   "width": 1440,
-   "height": 900,
-   "phoneWidth": 390,
-   "phoneHeight": 844,
-   "variants": [
-    "light",
-    "phone"
-   ],
-   "specs": {
-    "typeSizes": [
-     12,
-     14.5,
-     10.5
-    ],
-    "fonts": [
-     "Geist Variable"
-    ],
-    "spacing": [
-     4,
-     6,
-     8,
-     12
-    ],
-    "radius": [
-     4,
-     3
-    ],
-    "accentCount": 3,
-    "accents": [
-     "#2b7fff",
-     "#28bf5c",
-     "#ec003f"
-    ],
-    "controlHeight": 24,
-    "palette": {
-     "background": "#15171a",
-     "surface": "#1a1b1f",
-     "text": "#d7d9dd",
-     "mutedText": "#878c99",
-     "border": "#3b3e45",
-     "accent": "#2b7fff"
-    },
-    "method": {
-     "typeSizes": "dom",
-     "fonts": "dom",
-     "spacing": "dom",
-     "radius": "dom",
-     "accentCount": "dom",
-     "accents": "dom",
-     "palette": "dom",
-     "controlHeight": "dom"
-    }
-   },
-   "parts": [
-    {
-     "slug": "side-menu",
-     "label": "Side menu",
-     "summary": "Project and environment switchers above grouped links.",
-     "type": "sidebar",
-     "pad": 0,
-     "box": {
-      "x": 0,
-      "y": 0,
-      "w": 0.1549,
-      "h": 1
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/navigation/SideMenu.tsx",
-      "line": 297,
-      "component": "SideMenu",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/navigation/SideMenu.tsx#L297"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer on Batches"
-      }
-     ],
-     "a11y": {
-      "role": "generic",
-      "keyboard": [
-       {
-        "id": "tab-reaches-all",
-        "check": "Tab reaches the controls in the part",
-        "pass": true
-       },
-       {
-        "id": "focus-visible",
-        "check": "The first control Tab reaches shows a focus indicator",
-        "pass": true
-       }
-      ],
-      "axe": {
-       "violations": 2,
-       "rules": [
-        {
-         "id": "button-name",
-         "impact": "critical",
-         "nodes": 1,
-         "help": "Buttons must have discernible text"
-        },
-        {
-         "id": "color-contrast",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "Elements must meet minimum color contrast ratio thresholds"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:25:25.630Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs project and environment switchers above collapsible link groups."
-     }
-    },
-    {
-     "slug": "environment-switcher",
-     "label": "Environment switcher",
-     "summary": "Development, staging, preview and production, each in its own colour.",
-     "type": "dropdown-menu",
-     "pad": 0,
-     "box": {
-      "x": 0.0069,
-      "y": 0.1511,
-      "w": 0.1556,
-      "h": 0.1524
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/navigation/EnvironmentSelector.tsx",
-      "line": 41,
-      "component": "EnvironmentSelector",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/navigation/EnvironmentSelector.tsx#L41"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the third row"
-      }
-     ],
-     "a11y": {
-      "role": "dialog",
-      "keyboard": [
-       {
-        "id": "open-moves-focus",
-        "check": "Opening it from the keyboard moves focus into it",
-        "pass": true
-       },
-       {
-        "id": "escape-closes",
-        "check": "Escape closes it",
-        "pass": true
-       },
-       {
-        "id": "escape-restores-focus",
-        "check": "After Escape, focus is back on the trigger",
-        "pass": true
-       }
-      ],
-      "axe": {
-       "violations": 1,
-       "rules": [
-        {
-         "id": "aria-dialog-name",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "ARIA dialog and alertdialog nodes should have an accessible name"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:45:40.669Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs colour-coded deployment environments with branch submenus."
-     }
-    },
-    {
-     "slug": "project-switcher",
-     "label": "Project switcher",
-     "summary": "The organisation's projects with a link to make another.",
-     "type": "dropdown-menu",
-     "pad": 0,
-     "box": {
-      "x": 0.0069,
-      "y": 0.1111,
-      "w": 0.1556,
-      "h": 0.1973
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/navigation/SideMenu.tsx",
-      "line": 1855,
-      "component": "ProjectSelector",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/navigation/SideMenu.tsx#L1855"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the third row"
-      }
-     ],
-     "a11y": {
-      "role": "dialog",
-      "keyboard": [
-       {
-        "id": "open-moves-focus",
-        "check": "Opening it from the keyboard moves focus into it",
-        "pass": true
-       },
-       {
-        "id": "escape-closes",
-        "check": "Escape closes it",
-        "pass": false,
-        "note": "Still open after Escape"
-       },
-       {
-        "id": "escape-restores-focus",
-        "check": "After Escape, focus is back on the trigger",
-        "pass": false,
-        "note": "Focus is on Copy project ref proj_trakfhgzqflpbbrxoy"
-       }
-      ],
-      "axe": {
-       "violations": 1,
-       "rules": [
-        {
-         "id": "aria-dialog-name",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "ARIA dialog and alertdialog nodes should have an accessible name"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:46:31.955Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs project actions above the project list with a checked current row."
-     }
-    }
-   ]
+  "seed": {
+    "description": "Fictional seed from selfhost/triggerdev/seed: the made-up organisation Tidepool Labs with two invented projects, tasks, deployments, schedules, runs in varied states and one order trace. API keys read FAKE and addresses end in .example. The dashboard has a dark theme only.",
+    "fictional": true
   },
-  {
-   "slug": "trace",
-   "title": "Run trace",
-   "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs/run_kesaiorder0000000001",
-   "patterns": [
-    "detail"
-   ],
-   "mode": "platform",
-   "density": "dense",
-   "reference": "draft",
-   "why": [
-    "Each span's bar sits on the same row as its name, on one shared time axis",
-    "The inspector opens beside the tree and keeps the selected row highlighted"
-   ],
-   "capture": {
-    "waitFor": "body",
-    "settleMs": 2000,
-    "steps": [],
-    "hide": [],
-    "redact": [],
-    "viewport": {
-     "width": 1440,
-     "height": 900
-    },
-    "dark": false,
-    "phone": true
-   },
-   "capturedAt": "2026-12-07T17:20:00.000Z",
-   "width": 1440,
-   "height": 900,
-   "phoneWidth": 390,
-   "phoneHeight": 844,
-   "variants": [
-    "light",
-    "phone"
-   ],
-   "specs": {
-    "typeSizes": [
-     14,
-     12,
-     14.5,
-     10.5
-    ],
-    "fonts": [
-     "Geist Variable"
-    ],
-    "spacing": [
-     2,
-     4,
-     6,
-     7,
-     8,
-     10,
-     12
-    ],
-    "radius": [
-     4
-    ],
-    "accentCount": 4,
-    "accents": [
-     "#9b99ff",
-     "#ffb900",
-     "#28bf5c",
-     "#afec73"
-    ],
-    "controlHeight": 32,
-    "palette": {
-     "background": "#15171a",
-     "surface": "#1a1b1f",
-     "text": "#d7d9dd",
-     "mutedText": "#878c99",
-     "border": "#212327",
-     "accent": "#9b99ff"
-    },
-    "method": {
-     "typeSizes": "dom",
-     "fonts": "dom",
-     "spacing": "dom",
-     "radius": "dom",
-     "accentCount": "dom",
-     "accents": "dom",
-     "palette": "dom",
-     "controlHeight": "dom"
-    }
-   },
-   "parts": [
+  "position": 150,
+  "logo": {
+    "source": "https://raw.githubusercontent.com/triggerdotdev/trigger.dev/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/public/emails/logo.png"
+  },
+  "hero": "trace/trace-view",
+  "archived": false,
+  "builtWith": [
     {
-     "slug": "trace-view",
-     "label": "Run trace",
-     "summary": "A tree of spans and logs beside their bars on one time axis.",
-     "type": "timeline",
-     "pad": 0,
-     "box": {
-      "x": 0.1556,
-      "y": 0.0889,
-      "w": 0.4951,
-      "h": 0.9111
-     },
-     "boxPhone": {
-      "x": 0.5744,
-      "y": 0,
-      "w": 0.4256,
-      "h": 1
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx",
-      "line": 60,
-      "component": "TasksTreeView",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx#L60"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
+      "name": "Remix, Radix UI, Ariakit and Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/package.json",
+      "note": null
+    }
+  ],
+  "screens": [
+    {
+      "slug": "runs",
+      "title": "Runs",
+      "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Filters sit directly above the table they filter",
+        "Each status pairs a colour with its own icon and word"
+      ],
+      "capture": {
+        "waitFor": "body",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T17:20:00.000Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
         "light",
         "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the fourth row"
-      }
-     ],
-     "a11y": {
-      "role": "none",
-      "keyboard": [
-       {
-        "id": "tab-reaches-all",
-        "check": "Tab reaches the controls in the part",
-        "pass": true
-       },
-       {
-        "id": "focus-visible",
-        "check": "The first control Tab reaches shows a focus indicator",
-        "pass": true
-       }
       ],
-      "axe": {
-       "violations": 4,
-       "rules": [
-        {
-         "id": "button-name",
-         "impact": "critical",
-         "nodes": 1,
-         "help": "Buttons must have discernible text"
+      "specs": {
+        "typeSizes": [12, 14.5, 10.5],
+        "fonts": [
+          "Geist Variable"
+        ],
+        "spacing": [4, 6, 8, 12],
+        "radius": [4, 3],
+        "accentCount": 3,
+        "accents": [
+          "#2b7fff",
+          "#28bf5c",
+          "#ec003f"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#15171a",
+          "surface": "#1a1b1f",
+          "text": "#d7d9dd",
+          "mutedText": "#878c99",
+          "border": "#3b3e45",
+          "accent": "#2b7fff"
         },
-        {
-         "id": "aria-input-field-name",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "ARIA input fields must have an accessible name"
-        },
-        {
-         "id": "aria-treeitem-name",
-         "impact": "serious",
-         "nodes": 5,
-         "help": "ARIA treeitem nodes should have an accessible name"
-        },
-        {
-         "id": "color-contrast",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "Elements must meet minimum color contrast ratio thresholds"
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
         }
-       ],
-       "checkedAt": "2026-12-07T17:27:49.879Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs a keyboard span tree with duration bars on a shared time axis."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "environment-variables",
-   "title": "Environment variables",
-   "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/environment-variables",
-   "patterns": [
-    "table",
-    "settings"
-   ],
-   "mode": "platform",
-   "density": "dense",
-   "reference": "draft",
-   "why": [
-    "Secret values show a lock and the word Secret in place of the value",
-    "Environment tabs and the add action share one row above the table"
-   ],
-   "capture": {
-    "waitFor": "body",
-    "settleMs": 2000,
-    "steps": [],
-    "hide": [],
-    "redact": [],
-    "viewport": {
-     "width": 1440,
-     "height": 900
+      },
+      "parts": [
+        {
+          "slug": "runs-table",
+          "label": "Runs table",
+          "summary": "Run rows with status, version, timing, machine and queue columns.",
+          "type": "data-table",
+          "pad": 0,
+          "box": { "x": 0.1556, "y": 0.0889, "w": 0.8424, "h": 0.9111 },
+          "boxPhone": { "x": 0.5744, "y": 0.1303, "w": 0.4256, "h": 0.8697 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/runs/v3/TaskRunsTable.tsx",
+            "line": 615,
+            "component": "TaskRunsTable",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/TaskRunsTable.tsx#L615"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 31, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 26, "help": "Form elements must have labels" },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T17:22:02.609Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs a run list with status icons, split queue and compute durations and a current-version tag."
+          }
+        },
+        {
+          "slug": "status-filter",
+          "label": "Run status filter",
+          "summary": "Searchable list of run statuses, each with its colour, icon and number key.",
+          "type": "combobox",
+          "pad": 0,
+          "box": { "x": 0.2875, "y": 0.0859, "w": 0.1271, "h": 0.5667 },
+          "boxPhone": { "x": 0.5923, "y": 0.0912, "w": 0.4077, "h": 0.6043 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/runs/v3/RunFilters.tsx",
+            "line": 654,
+            "component": "StatusDropdown",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/RunFilters.tsx#L654"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the second row"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 9, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 13, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T17:52:05.321Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs a searchable status list with one colour and icon per status and number-key shortcuts."
+          }
+        },
+        {
+          "slug": "more-filters",
+          "label": "More filters menu",
+          "summary": "The remaining run filters, each opened by a number key.",
+          "type": "dropdown-menu",
+          "pad": 0,
+          "box": { "x": 0.5509, "y": 0.0859, "w": 0.1396, "h": 0.4867 },
+          "boxPhone": { "x": 0.4641, "y": 0.1268, "w": 0.5154, "h": 0.519 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/runs/v3/RunFilters.tsx",
+            "line": 523,
+            "component": "FilterMenu",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/RunFilters.tsx#L523"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T17:44:00.447Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs a searchable list of filter types, each opened by a number key."
+          }
+        },
+        {
+          "slug": "date-filter",
+          "label": "Time filter",
+          "summary": "Relative presets, a custom duration and an absolute range in one popover.",
+          "type": "date-range-picker",
+          "pad": 0,
+          "box": { "x": 0.3921, "y": 0.0859, "w": 0.2428, "h": 0.4627 },
+          "boxPhone": { "x": 0.5526, "y": 0.0912, "w": 0.4474, "h": 0.4934 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/runs/v3/SharedFilters.tsx",
+            "line": 369,
+            "component": "TimeFilter",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/SharedFilters.tsx#L369"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the third preset"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 2, "help": "Buttons must have discernible text" },
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 4, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T17:44:52.507Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs relative presets, a custom duration and an absolute from-to range in one popover."
+          }
+        }
+      ]
     },
-    "dark": false,
-    "phone": true
-   },
-   "capturedAt": "2026-12-07T17:20:00.000Z",
-   "width": 1440,
-   "height": 900,
-   "phoneWidth": 390,
-   "phoneHeight": 844,
-   "variants": [
-    "light",
-    "phone"
-   ],
-   "specs": {
-    "typeSizes": [
-     14,
-     12,
-     14.5
-    ],
-    "fonts": [
-     "Geist Variable",
-     "Geist Mono Variable"
-    ],
-    "spacing": [
-     2,
-     4,
-     6,
-     7,
-     8,
-     10,
-     12
-    ],
-    "radius": [
-     4,
-     3
-    ],
-    "accentCount": 4,
-    "accents": [
-     "#28bf5c",
-     "#6532f5",
-     "#2b7fff",
-     "#ff8904"
-    ],
-    "controlHeight": 24,
-    "palette": {
-     "background": "#15171a",
-     "surface": "#1a1b1f",
-     "text": "#ffffff",
-     "mutedText": "#878c99",
-     "border": "#272a2e",
-     "accent": "#28bf5c"
-    },
-    "method": {
-     "typeSizes": "dom",
-     "fonts": "dom",
-     "spacing": "dom",
-     "radius": "dom",
-     "accentCount": "dom",
-     "accents": "dom",
-     "palette": "dom",
-     "controlHeight": "dom"
-    }
-   },
-   "parts": [
     {
-     "slug": "env-vars-table",
-     "label": "Environment variables table",
-     "summary": "Keys with hidden secret values, their environment and last change.",
-     "type": "data-table",
-     "pad": 0,
-     "box": {
-      "x": 0.1556,
-      "y": 0.0889,
-      "w": 0.8424,
-      "h": 0.3678
-     },
-     "boxPhone": {
-      "x": 0.5103,
-      "y": 0.1303,
-      "w": 0.4897,
-      "h": 0.3922
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx",
-      "line": 687,
-      "component": "Page",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx#L687"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
+      "slug": "navigation",
+      "title": "Side menu",
+      "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
+      "patterns": [
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Project and environment switchers sit above the links they scope",
+        "Links are grouped under small headings that can be collapsed"
+      ],
+      "capture": {
+        "waitFor": "body",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T17:20:00.000Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
         "light",
         "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the third row"
-      }
-     ],
-     "a11y": {
-      "role": "none",
-      "keyboard": [
-       {
-        "id": "tab-reaches-all",
-        "check": "Tab reaches the controls in the part",
-        "pass": true
-       },
-       {
-        "id": "focus-visible",
-        "check": "The first control Tab reaches shows a focus indicator",
-        "pass": true
-       }
       ],
-      "axe": {
-       "violations": 0,
-       "checkedAt": "2026-12-07T17:28:36.694Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs secret values shown as locked, with environment and last-editor columns."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "new-schedule",
-   "title": "New schedule",
-   "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/schedules/new",
-   "patterns": [
-    "form"
-   ],
-   "mode": "platform",
-   "density": "dense",
-   "reference": "draft",
-   "why": [
-    "Each field carries its format rule as one line of help below it",
-    "Cancel and Create sit at opposite ends of a pinned footer"
-   ],
-   "capture": {
-    "waitFor": "body",
-    "settleMs": 2000,
-    "steps": [],
-    "hide": [],
-    "redact": [],
-    "viewport": {
-     "width": 1440,
-     "height": 900
-    },
-    "dark": false,
-    "phone": true
-   },
-   "capturedAt": "2026-12-07T17:20:00.000Z",
-   "width": 1440,
-   "height": 900,
-   "phoneWidth": 390,
-   "phoneHeight": 844,
-   "variants": [
-    "light",
-    "phone"
-   ],
-   "specs": {
-    "typeSizes": [
-     12,
-     14.5,
-     14
-    ],
-    "fonts": [
-     "Geist Variable"
-    ],
-    "spacing": [
-     4,
-     6,
-     7,
-     8,
-     10
-    ],
-    "radius": [
-     4
-    ],
-    "accentCount": 2,
-    "accents": [
-     "#826dff",
-     "#28bf5c"
-    ],
-    "controlHeight": 31,
-    "palette": {
-     "background": "#15171a",
-     "surface": "#1a1b1f",
-     "text": "#ffffff",
-     "mutedText": "#878c99",
-     "border": "#3b3e45",
-     "accent": "#826dff"
-    },
-    "method": {
-     "typeSizes": "dom",
-     "fonts": "dom",
-     "spacing": "dom",
-     "radius": "dom",
-     "accentCount": "dom",
-     "accents": "dom",
-     "palette": "dom",
-     "controlHeight": "dom"
-    }
-   },
-   "parts": [
-    {
-     "slug": "schedule-form",
-     "label": "New schedule form",
-     "summary": "Task, CRON pattern, timezone and optional identifiers for a schedule.",
-     "type": "form",
-     "pad": 0,
-     "box": {
-      "x": 0.1556,
-      "y": 0,
-      "w": 0.8444,
-      "h": 1
-     },
-     "boxPhone": {
-      "x": 0.5744,
-      "y": 0,
-      "w": 0.4256,
-      "h": 1
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx",
-      "line": 170,
-      "component": "UpsertScheduleForm",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx#L170"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light",
-        "phone"
-       ],
-       "note": "As it first appears"
+      "specs": {
+        "typeSizes": [12, 14.5, 10.5],
+        "fonts": [
+          "Geist Variable"
+        ],
+        "spacing": [4, 6, 8, 12],
+        "radius": [4, 3],
+        "accentCount": 3,
+        "accents": [
+          "#2b7fff",
+          "#28bf5c",
+          "#ec003f"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#15171a",
+          "surface": "#1a1b1f",
+          "text": "#d7d9dd",
+          "mutedText": "#878c99",
+          "border": "#3b3e45",
+          "accent": "#2b7fff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
       },
-      {
-       "state": "filled",
-       "variants": [
-        "light"
-       ],
-       "note": "A CRON pattern typed"
-      }
-     ],
-     "a11y": {
-      "role": "form",
-      "keyboard": [
-       {
-        "id": "tab-reaches-all",
-        "check": "Tab reaches the controls in the part",
-        "pass": true
-       },
-       {
-        "id": "focus-visible",
-        "check": "The first control Tab reaches shows a focus indicator",
-        "pass": true
-       }
-      ],
-      "axe": {
-       "violations": 2,
-       "rules": [
+      "parts": [
         {
-         "id": "color-contrast",
-         "impact": "serious",
-         "nodes": 2,
-         "help": "Elements must meet minimum color contrast ratio thresholds"
+          "slug": "side-menu",
+          "label": "Side menu",
+          "summary": "Project and environment switchers above grouped links.",
+          "type": "sidebar",
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.1549, "h": 1 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/navigation/SideMenu.tsx",
+            "line": 297,
+            "component": "SideMenu",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/navigation/SideMenu.tsx#L297"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Batches"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T17:25:25.630Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs project and environment switchers above collapsible link groups."
+          }
         },
         {
-         "id": "link-in-text-block",
-         "impact": "serious",
-         "nodes": 1,
-         "help": "Links must be distinguishable without relying on color"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:29:15.620Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs a task picker, CRON pattern with its rule, timezone and deduplication key."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "tasks",
-   "title": "Tasks",
-   "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod",
-   "patterns": [
-    "table"
-   ],
-   "mode": "platform",
-   "density": "dense",
-   "reference": "draft",
-   "why": [
-    "A task's source file path is set in a mono face beside its name",
-    "A day of run results is drawn as small bars in each row"
-   ],
-   "capture": {
-    "waitFor": "body",
-    "settleMs": 2000,
-    "steps": [],
-    "hide": [],
-    "redact": [],
-    "viewport": {
-     "width": 1440,
-     "height": 900
-    },
-    "dark": false,
-    "phone": true
-   },
-   "capturedAt": "2026-12-07T17:20:00.000Z",
-   "width": 1440,
-   "height": 900,
-   "phoneWidth": 390,
-   "phoneHeight": 844,
-   "variants": [
-    "light",
-    "phone"
-   ],
-   "specs": {
-    "typeSizes": [
-     12,
-     14,
-     10.5,
-     14.5,
-     16
-    ],
-    "fonts": [
-     "Geist Variable",
-     "Geist Mono Variable"
-    ],
-    "spacing": [
-     2,
-     4,
-     6,
-     7,
-     8,
-     10,
-     12
-    ],
-    "radius": [
-     4,
-     3
-    ],
-    "accentCount": 3,
-    "accents": [
-     "#afec73",
-     "#9c9af2",
-     "#e888f8"
-    ],
-    "controlHeight": 24,
-    "palette": {
-     "background": "#15171a",
-     "surface": "#1a1b1f",
-     "text": "#d7d9dd",
-     "mutedText": "#878c99",
-     "border": "#272a2e",
-     "accent": "#afec73"
-    },
-    "method": {
-     "typeSizes": "dom",
-     "fonts": "dom",
-     "spacing": "dom",
-     "radius": "dom",
-     "accentCount": "dom",
-     "accents": "dom",
-     "palette": "dom",
-     "controlHeight": "dom"
-    }
-   },
-   "parts": [
-    {
-     "slug": "tasks-table",
-     "label": "Tasks table",
-     "summary": "Tasks with type, file, running count and a day of activity bars.",
-     "type": "data-table",
-     "pad": 0,
-     "box": {
-      "x": 0.1556,
-      "y": 0.0889,
-      "w": 0.5646,
-      "h": 0.9111
-     },
-     "boxPhone": {
-      "x": 0.5744,
-      "y": 0.0948,
-      "w": 0.4256,
-      "h": 0.9052
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam._index/route.tsx",
-      "line": 293,
-      "component": "Page",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam._index/route.tsx#L293"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light",
-        "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the third row"
-      }
-     ],
-     "a11y": {
-      "role": "none",
-      "keyboard": [
-       {
-        "id": "tab-reaches-all",
-        "check": "Tab reaches the controls in the part",
-        "pass": true
-       },
-       {
-        "id": "focus-visible",
-        "check": "The first control Tab reaches shows a focus indicator",
-        "pass": false,
-        "note": "No outline or ring on the focused control"
-       }
-      ],
-      "axe": {
-       "violations": 1,
-       "rules": [
-        {
-         "id": "button-name",
-         "impact": "critical",
-         "nodes": 19,
-         "help": "Buttons must have discernible text"
-        }
-       ],
-       "checkedAt": "2026-12-07T17:29:49.948Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs task rows with source file path and a day of run-result bars."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "deployments",
-   "title": "Deployments",
-   "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/deployments",
-   "patterns": [
-    "table"
-   ],
-   "mode": "platform",
-   "density": "dense",
-   "reference": "draft",
-   "why": [
-    "The running version carries a Current tag beside its deploy id",
-    "Status words are coloured and paired with an icon"
-   ],
-   "capture": {
-    "waitFor": "body",
-    "settleMs": 2000,
-    "steps": [],
-    "hide": [],
-    "redact": [],
-    "viewport": {
-     "width": 1440,
-     "height": 900
-    },
-    "dark": false,
-    "phone": true
-   },
-   "capturedAt": "2026-12-07T17:20:00.000Z",
-   "width": 1440,
-   "height": 900,
-   "phoneWidth": 390,
-   "phoneHeight": 844,
-   "variants": [
-    "light",
-    "phone"
-   ],
-   "specs": {
-    "typeSizes": [
-     12,
-     14.5,
-     14
-    ],
-    "fonts": [
-     "Geist Variable"
-    ],
-    "spacing": [
-     4,
-     6,
-     7,
-     8,
-     10,
-     12
-    ],
-    "radius": [
-     4,
-     3
-    ],
-    "accentCount": 3,
-    "accents": [
-     "#28bf5c",
-     "#ec003f",
-     "#2b7fff"
-    ],
-    "controlHeight": 24,
-    "palette": {
-     "background": "#15171a",
-     "surface": "#1a1b1f",
-     "text": "#d7d9dd",
-     "mutedText": "#878c99",
-     "border": "#272a2e",
-     "accent": "#28bf5c"
-    },
-    "method": {
-     "typeSizes": "dom",
-     "fonts": "dom",
-     "spacing": "dom",
-     "radius": "dom",
-     "accentCount": "dom",
-     "accents": "dom",
-     "palette": "dom",
-     "controlHeight": "dom"
-    }
-   },
-   "parts": [
-    {
-     "slug": "deployments-table",
-     "label": "Deployments table",
-     "summary": "Deploys with version, status, runtime and who deployed.",
-     "type": "data-table",
-     "pad": 0,
-     "box": {
-      "x": 0.1556,
-      "y": 0.0889,
-      "w": 0.8444,
-      "h": 0.8967
-     },
-     "boxPhone": {
-      "x": 0.5744,
-      "y": 0.0948,
-      "w": 0.4256,
-      "h": 0.9052
-     },
-     "builtWith": null,
-     "status": "draft",
-     "matches": [],
-     "source": {
-      "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx",
-      "line": 243,
-      "component": "Page",
-      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx#L243"
-     },
-     "states": [
-      {
-       "state": "default",
-       "variants": [
-        "light",
-        "phone"
-       ],
-       "note": "As it first appears"
-      },
-      {
-       "state": "hover",
-       "variants": [
-        "light"
-       ],
-       "note": "Pointer over the second row"
-      }
-     ],
-     "a11y": {
-      "role": "none",
-      "keyboard": [
-       {
-        "id": "tab-reaches-all",
-        "check": "Tab reaches the controls in the part",
-        "pass": true
-       },
-       {
-        "id": "focus-visible",
-        "check": "The first control Tab reaches shows a focus indicator",
-        "pass": false,
-        "note": "No outline or ring on the focused control"
-       }
-      ],
-      "axe": {
-       "violations": 2,
-       "rules": [
-        {
-         "id": "button-name",
-         "impact": "critical",
-         "nodes": 4,
-         "help": "Buttons must have discernible text"
+          "slug": "environment-switcher",
+          "label": "Environment switcher",
+          "summary": "Development, staging, preview and production, each in its own colour.",
+          "type": "dropdown-menu",
+          "pad": 0,
+          "box": { "x": 0.0069, "y": 0.1511, "w": 0.1556, "h": 0.1524 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/navigation/EnvironmentSelector.tsx",
+            "line": 41,
+            "component": "EnvironmentSelector",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/navigation/EnvironmentSelector.tsx#L41"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T17:45:40.669Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs colour-coded deployment environments with branch submenus."
+          }
         },
         {
-         "id": "link-name",
-         "impact": "serious",
-         "nodes": 3,
-         "help": "Links must have discernible text"
+          "slug": "project-switcher",
+          "label": "Project switcher",
+          "summary": "The organisation's projects with a link to make another.",
+          "type": "dropdown-menu",
+          "pad": 0,
+          "box": { "x": 0.0069, "y": 0.1111, "w": 0.1556, "h": 0.1973 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/navigation/SideMenu.tsx",
+            "line": 1855,
+            "component": "ProjectSelector",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/navigation/SideMenu.tsx#L1855"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it from the keyboard moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": false, "note": "Still open after Escape" },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": false, "note": "Focus is on Copy project ref proj_trakfhgzqflpbbrxoy" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T17:46:31.955Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs project actions above the project list with a checked current row."
+          }
         }
-       ],
-       "checkedAt": "2026-12-07T17:30:29.693Z"
-      }
-     },
-     "noMatch": {
-      "reason": "No catalogue preview has been graded for this part. A fair match needs deploy rows with version, build status, runtime and a current tag."
-     }
+      ]
+    },
+    {
+      "slug": "trace",
+      "title": "Run trace",
+      "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs/run_kesaiorder0000000001",
+      "patterns": [
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Each span's bar sits on the same row as its name, on one shared time axis",
+        "The inspector opens beside the tree and keeps the selected row highlighted"
+      ],
+      "capture": {
+        "waitFor": "body",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T17:20:00.000Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 14.5, 10.5],
+        "fonts": [
+          "Geist Variable"
+        ],
+        "spacing": [2, 4, 6, 7, 8, 10, 12],
+        "radius": [4],
+        "accentCount": 4,
+        "accents": [
+          "#9b99ff",
+          "#ffb900",
+          "#28bf5c",
+          "#afec73"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#15171a",
+          "surface": "#1a1b1f",
+          "text": "#d7d9dd",
+          "mutedText": "#878c99",
+          "border": "#212327",
+          "accent": "#9b99ff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "trace-view",
+          "label": "Run trace",
+          "summary": "A tree of spans and logs beside their bars on one time axis.",
+          "type": "timeline",
+          "pad": 0,
+          "box": { "x": 0.1556, "y": 0.0889, "w": 0.4951, "h": 0.9111 },
+          "boxPhone": { "x": 0.5744, "y": 0, "w": 0.4256, "h": 1 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx",
+            "line": 60,
+            "component": "TasksTreeView",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx#L60"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the fourth row"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 4,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 1, "help": "ARIA input fields must have an accessible name" },
+                { "id": "aria-treeitem-name", "impact": "serious", "nodes": 5, "help": "ARIA treeitem nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T17:27:49.879Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs a keyboard span tree with duration bars on a shared time axis."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "environment-variables",
+      "title": "Environment variables",
+      "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/environment-variables",
+      "patterns": [
+        "table",
+        "settings"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Secret values show a lock and the word Secret in place of the value",
+        "Environment tabs and the add action share one row above the table"
+      ],
+      "capture": {
+        "waitFor": "body",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T17:20:00.000Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 14.5],
+        "fonts": [
+          "Geist Variable",
+          "Geist Mono Variable"
+        ],
+        "spacing": [2, 4, 6, 7, 8, 10, 12],
+        "radius": [4, 3],
+        "accentCount": 4,
+        "accents": [
+          "#28bf5c",
+          "#6532f5",
+          "#2b7fff",
+          "#ff8904"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#15171a",
+          "surface": "#1a1b1f",
+          "text": "#ffffff",
+          "mutedText": "#878c99",
+          "border": "#272a2e",
+          "accent": "#28bf5c"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "env-vars-table",
+          "label": "Environment variables table",
+          "summary": "Keys with hidden secret values, their environment and last change.",
+          "type": "data-table",
+          "pad": 0,
+          "box": { "x": 0.1556, "y": 0.0889, "w": 0.8424, "h": 0.3678 },
+          "boxPhone": { "x": 0.5103, "y": 0.1303, "w": 0.4897, "h": 0.3922 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx",
+            "line": 687,
+            "component": "Page",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx#L687"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T17:28:36.694Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs secret values shown as locked, with environment and last-editor columns."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "new-schedule",
+      "title": "New schedule",
+      "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/schedules/new",
+      "patterns": [
+        "form"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Each field carries its format rule as one line of help below it",
+        "Cancel and Create sit at opposite ends of a pinned footer"
+      ],
+      "capture": {
+        "waitFor": "body",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T17:20:00.000Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 14.5, 14],
+        "fonts": [
+          "Geist Variable"
+        ],
+        "spacing": [4, 6, 7, 8, 10],
+        "radius": [4],
+        "accentCount": 2,
+        "accents": [
+          "#826dff",
+          "#28bf5c"
+        ],
+        "controlHeight": 31,
+        "palette": {
+          "background": "#15171a",
+          "surface": "#1a1b1f",
+          "text": "#ffffff",
+          "mutedText": "#878c99",
+          "border": "#3b3e45",
+          "accent": "#826dff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "schedule-form",
+          "label": "New schedule form",
+          "summary": "Task, CRON pattern, timezone and optional identifiers for a schedule.",
+          "type": "form",
+          "pad": 0,
+          "box": { "x": 0.1556, "y": 0, "w": 0.8444, "h": 1 },
+          "boxPhone": { "x": 0.5744, "y": 0, "w": 0.4256, "h": 1 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx",
+            "line": 170,
+            "component": "UpsertScheduleForm",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx#L170"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "A CRON pattern typed"
+            }
+          ],
+          "a11y": {
+            "role": "form",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "link-in-text-block", "impact": "serious", "nodes": 1, "help": "Links must be distinguishable without relying on color" }
+              ],
+              "checkedAt": "2026-12-07T17:29:15.620Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs a task picker, CRON pattern with its rule, timezone and deduplication key."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tasks",
+      "title": "Tasks",
+      "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "A task's source file path is set in a mono face beside its name",
+        "A day of run results is drawn as small bars in each row"
+      ],
+      "capture": {
+        "waitFor": "body",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T17:20:00.000Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 14, 10.5, 14.5, 16],
+        "fonts": [
+          "Geist Variable",
+          "Geist Mono Variable"
+        ],
+        "spacing": [2, 4, 6, 7, 8, 10, 12],
+        "radius": [4, 3],
+        "accentCount": 3,
+        "accents": [
+          "#afec73",
+          "#9c9af2",
+          "#e888f8"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#15171a",
+          "surface": "#1a1b1f",
+          "text": "#d7d9dd",
+          "mutedText": "#878c99",
+          "border": "#272a2e",
+          "accent": "#afec73"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "tasks-table",
+          "label": "Tasks table",
+          "summary": "Tasks with type, file, running count and a day of activity bars.",
+          "type": "data-table",
+          "pad": 0,
+          "box": { "x": 0.1556, "y": 0.0889, "w": 0.5646, "h": 0.9111 },
+          "boxPhone": { "x": 0.5744, "y": 0.0948, "w": 0.4256, "h": 0.9052 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam._index/route.tsx",
+            "line": 293,
+            "component": "Page",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam._index/route.tsx#L293"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 19, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T17:29:49.948Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs task rows with source file path and a day of run-result bars."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "deployments",
+      "title": "Deployments",
+      "route": "/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/deployments",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "The running version carries a Current tag beside its deploy id",
+        "Status words are coloured and paired with an icon"
+      ],
+      "capture": {
+        "waitFor": "body",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T17:20:00.000Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 14.5, 14],
+        "fonts": [
+          "Geist Variable"
+        ],
+        "spacing": [4, 6, 7, 8, 10, 12],
+        "radius": [4, 3],
+        "accentCount": 3,
+        "accents": [
+          "#28bf5c",
+          "#ec003f",
+          "#2b7fff"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#15171a",
+          "surface": "#1a1b1f",
+          "text": "#d7d9dd",
+          "mutedText": "#878c99",
+          "border": "#272a2e",
+          "accent": "#28bf5c"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "deployments-table",
+          "label": "Deployments table",
+          "summary": "Deploys with version, status, runtime and who deployed.",
+          "type": "data-table",
+          "pad": 0,
+          "box": { "x": 0.1556, "y": 0.0889, "w": 0.8444, "h": 0.8967 },
+          "boxPhone": { "x": 0.5744, "y": 0.0948, "w": 0.4256, "h": 0.9052 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx",
+            "line": 243,
+            "component": "Page",
+            "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx#L243"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the second row"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 4, "help": "Buttons must have discernible text" },
+                { "id": "link-name", "impact": "serious", "nodes": 3, "help": "Links must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T17:30:29.693Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview has been graded for this part. A fair match needs deploy rows with version, build status, runtime and a current tag."
+          }
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

@@ -146,7 +146,10 @@ const TASKS: Record<(typeof PROJECTS)[number], Task[]> = {
 
 // A fixed generator, so every seed run has the same mix.
 let n = 7;
-const rand = () => (n = (n * 48271) % 2147483647) / 2147483647;
+const rand = () => {
+  n = (n * 48271) % 2147483647;
+  return n / 2147483647;
+};
 const ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
 const id = (len = 21) =>
   Array.from({ length: len }, () => ALPHABET[Math.floor(rand() * ALPHABET.length)]).join("");
@@ -177,7 +180,7 @@ function seedData() {
     out += `delete from "${t}" where "projectId" in ${inProjects};\n`;
 
   for (const name of PROJECTS) {
-    const [projectId, , orgId] = projectRow(name);
+    const [projectId = "", , orgId = ""] = projectRow(name);
     const envs = sql(
       `select id, type, slug from "RuntimeEnvironment" where "projectId"=${lit(projectId)};`,
     )
@@ -545,10 +548,10 @@ function seedData() {
       const count = prod && name === PROJECTS[0] ? 70 : 18;
       const tagSets = [["region:eu"], ["region:us", "priority"], [], ["customer:tidepool"], []];
       for (let i = 0; i < count; i++) {
-        const task = tasks[(i * 4 + 1) % tasks.length];
+        const task = tasks[(i * 4 + 1) % tasks.length] as Task;
         const status =
           i < states.length
-            ? states[i]
+            ? (states[i] as string)
             : rand() > 0.88
               ? "COMPLETED_WITH_ERRORS"
               : "COMPLETED_SUCCESSFULLY";
@@ -576,14 +579,14 @@ function seedData() {
       if (prod && name === PROJECTS[0]) {
         const age = 90_000;
         const order = addRun({
-          task: tasks[0],
+          task: tasks[0] as Task,
           status: "COMPLETED_SUCCESSFULLY",
           age,
           ms: 8420,
           tags: ["region:eu", "customer:tidepool"],
           friendly: "run_kesaiorder0000000001",
         });
-        const at = (ms: number) => new Date(order.started!.getTime() + ms);
+        const at = (ms: number) => new Date((order.started as Date).getTime() + ms);
         const attempt = hex(16);
         event(order, "fulfil-order", order.spanId, "", at(0), 8420, "fulfil-order", "SPAN", "OK", {
           icon: "task",
@@ -625,7 +628,7 @@ function seedData() {
           items: 3,
         });
         const child = (slug: string, offset: number, ms: number, delay: number) => {
-          const task = tasks.find((t) => t.slug === slug)!;
+          const task = tasks.find((t) => t.slug === slug) as Task;
           const trigger = hex(16);
           const c = addRun({
             task,
