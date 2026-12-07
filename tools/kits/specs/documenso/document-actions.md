@@ -61,25 +61,25 @@ disabled? }`. For a draft both Share items are disabled. `onAction(id)` is calle
 
 ## 4. States (what the captures show)
 
-| State   | Variants           | What                                                                 |
-| ------- | ------------------ | -------------------------------------------------------------------- |
-| default | light, dark, phone | The menu open from the first row (a draft); no row highlighted        |
-| hover   | light, dark        | Pointer over Duplicate: the row filled, dark text/icon in green      |
+| State   | Variants           | What                                                            |
+| ------- | ------------------ | --------------------------------------------------------------- |
+| default | light, dark, phone | The menu open from the first row (a draft); no row highlighted  |
+| hover   | light, dark        | Pointer over Duplicate: the row filled, dark text/icon in green |
 
 ## 5. Keyboard and accessibility
 
 The verify suite runs these on the kit. Documenso passes all eight; the kit must too.
 
-| id                      | Must hold                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------------ |
-| `open-moves-focus`      | Enter on the focused trigger opens the menu with focus on the first enabled item (Edit)          |
-| `arrow-down-moves`      | Arrow Down moves the highlight (and focus) to the next enabled item                              |
-| `arrow-up-moves`        | Arrow Up moves it back                                                                           |
-| `highlight-announced`   | The highlighted item has focus (`role="menuitem"`, roving focus)                                 |
-| `enter-runs`            | Enter on the highlighted item fires `kesai:run` with its id, and the menu closes                 |
-| `escape-closes`         | Escape closes the menu                                                                           |
-| `escape-restores-focus` | After Escape focus is back on the trigger                                                        |
-| `focus-visible`         | Every Tab stop in the part shows a ring                                                          |
+| id                      | Must hold                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| `open-moves-focus`      | Enter on the focused trigger opens the menu with focus on the first enabled item (Edit) |
+| `arrow-down-moves`      | Arrow Down moves the highlight (and focus) to the next enabled item                     |
+| `arrow-up-moves`        | Arrow Up moves it back                                                                  |
+| `highlight-announced`   | The highlighted item has focus (`role="menuitem"`, roving focus)                        |
+| `enter-runs`            | Enter on the highlighted item fires `kesai:run` with its id, and the menu closes        |
+| `escape-closes`         | Escape closes the menu                                                                  |
+| `escape-restores-focus` | After Escape focus is back on the trigger                                               |
+| `focus-visible`         | Every Tab stop in the part shows a ring                                                 |
 
 Also: `role="menu"` on the menu, `role="menuitem"` on items, disabled items carry
 `aria-disabled="true"` and are skipped by the arrows, Home/End jump to the ends, typing a letter
@@ -96,35 +96,35 @@ No axe violations in light or dark.
 
 ### Light [M]
 
-| Token          | Value                         |
-| -------------- | ----------------------------- |
-| menu fill      | #ffffff                       |
-| border         | 1px #e2e8f0                   |
-| text and icons | #0f172a                       |
-| row highlight  | #f1f5f9 fill, text unchanged  |
-| disabled       | opacity 0.5                   |
-| trigger icon   | #0f172a, 16px, ghost button   |
+| Token          | Value                        |
+| -------------- | ---------------------------- |
+| menu fill      | #ffffff                      |
+| border         | 1px #e2e8f0                  |
+| text and icons | #0f172a                      |
+| row highlight  | #f1f5f9 fill, text unchanged |
+| disabled       | opacity 0.5                  |
+| trigger icon   | #0f172a, 16px, ghost button  |
 
 ### Dark [M]
 
-| Token          | Value                                 |
-| -------------- | ------------------------------------- |
-| menu fill      | #262626                               |
-| border         | 1px #474747                           |
-| text and icons | #e6e6e6                               |
-| row highlight  | #474747 fill, text and icon #a2e771   |
+| Token          | Value                               |
+| -------------- | ----------------------------------- |
+| menu fill      | #262626                             |
+| border         | 1px #474747                         |
+| text and icons | #e6e6e6                             |
+| row highlight  | #474747 fill, text and icon #a2e771 |
 
 Font: Inter (system sans fallback), 14/20 in rows; the menu itself inherits 16/24.
 
 ## 7. Test hooks (required)
 
-| Hook                                 | On                                                |
-| ------------------------------------ | ------------------------------------------------- |
-| `data-kesai-trigger`                 | the ⋯ button                                      |
-| `data-kesai-part="document-actions"` | the open menu (`role="menu"`)                     |
-| `data-kesai-item`                    | every item (enabled and disabled)                 |
-| `data-highlighted`                   | the highlighted item (present only when it is)    |
-| `data-kesai-target="hover"`          | the Duplicate item                                |
+| Hook                                 | On                                             |
+| ------------------------------------ | ---------------------------------------------- |
+| `data-kesai-trigger`                 | the ⋯ button                                   |
+| `data-kesai-part="document-actions"` | the open menu (`role="menu"`)                  |
+| `data-kesai-item`                    | every item (enabled and disabled)              |
+| `data-highlighted`                   | the highlighted item (present only when it is) |
+| `data-kesai-target="hover"`          | the Duplicate item                             |
 
 Fire `kesai:run` (a bubbling CustomEvent on `document`, `detail: { value }`) with the item id.
 

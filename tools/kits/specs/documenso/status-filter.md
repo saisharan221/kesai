@@ -44,15 +44,15 @@ The part is the button and the open list.
   fill; dark #474747 fill with the name and tick in #a2e771. [M]
 - **Status icons** (16px line icons, coloured) [M]:
 
-  | Status    | Icon (Lucide)    | Light   | Dark    |
-  | --------- | ---------------- | ------- | ------- |
-  | Inbox     | signature        | #64748b | #d9d9d9 |
-  | Pending   | clock            | #2563eb | #93c5fd |
-  | Completed | circle-check     | #22c55e | #86efac |
-  | Canceled  | circle-x         | #ef4444 | #fca5a5 |
-  | Draft     | file             | #eab308 | #fef08a |
-  | Rejected  | circle-x         | #ef4444 | #fca5a5 |
-  | Expired   | timer-off        | #f97316 | #fdba74 |
+  | Status    | Icon (Lucide) | Light   | Dark    |
+  | --------- | ------------- | ------- | ------- |
+  | Inbox     | signature     | #64748b | #d9d9d9 |
+  | Pending   | clock         | #2563eb | #93c5fd |
+  | Completed | circle-check  | #22c55e | #86efac |
+  | Canceled  | circle-x      | #ef4444 | #fca5a5 |
+  | Draft     | file          | #eab308 | #fef08a |
+  | Rejected  | circle-x      | #ef4444 | #fca5a5 |
+  | Expired   | timer-off     | #f97316 | #fdba74 |
 
 - **Counts**: 12/16 muted, left padding 16, pushed to the right edge of the row. [M]
 - **Trigger with a pick**: the label gains the picked statuses (not captured; keep simple: show
@@ -66,8 +66,8 @@ The part is the button and the open list.
 
 ## 4. States (what the captures show)
 
-| State   | Variants           | What                                                         |
-| ------- | ------------------ | ------------------------------------------------------------ |
+| State   | Variants           | What                                                          |
+| ------- | ------------------ | ------------------------------------------------------------- |
 | default | light, dark, phone | Status pressed: the list open, Inbox highlighted, none ticked |
 | hover   | light, dark        | Pointer over Completed: it takes the highlight                |
 
@@ -76,16 +76,16 @@ The part is the button and the open list.
 The verify suite runs these on the kit. Documenso fails three (its focus lands on the popover
 itself, so the arrows do nothing and Enter runs nothing); the kit must pass all eight.
 
-| id                      | Must hold                                                                                              | Documenso |
-| ----------------------- | ------------------------------------------------------------------------------------------------------ | --------- |
-| `open-moves-focus`      | Enter on the focused trigger opens the list and moves focus into it                                    | passes    |
-| `arrow-down-moves`      | Arrow Down moves the highlight to the next status                                                       | fails     |
-| `arrow-up-moves`        | Arrow Up moves it back                                                                                  | passes (nothing moved) |
-| `highlight-announced`   | The highlighted row has focus, or is the `aria-activedescendant` of the focused list, with `role="option"` | fails     |
-| `enter-runs`            | Enter on the highlighted row ticks it, fires `kesai:run` with its id                                    | fails     |
-| `escape-closes`         | Escape closes the list                                                                                  | passes    |
-| `escape-restores-focus` | After Escape focus is back on the trigger                                                               | passes    |
-| `focus-visible`         | Every Tab stop shows a ring                                                                             | passes    |
+| id                      | Must hold                                                                                                  | Documenso              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `open-moves-focus`      | Enter on the focused trigger opens the list and moves focus into it                                        | passes                 |
+| `arrow-down-moves`      | Arrow Down moves the highlight to the next status                                                          | fails                  |
+| `arrow-up-moves`        | Arrow Up moves it back                                                                                     | passes (nothing moved) |
+| `highlight-announced`   | The highlighted row has focus, or is the `aria-activedescendant` of the focused list, with `role="option"` | fails                  |
+| `enter-runs`            | Enter on the highlighted row ticks it, fires `kesai:run` with its id                                       | fails                  |
+| `escape-closes`         | Escape closes the list                                                                                     | passes                 |
+| `escape-restores-focus` | After Escape focus is back on the trigger                                                                  | passes                 |
+| `focus-visible`         | Every Tab stop shows a ring                                                                                | passes                 |
 
 Use `role="listbox"` with `aria-multiselectable="true"` and `role="option"` rows carrying
 `aria-selected` for the tick; the highlight is separate (`data-highlighted`), moved with the
@@ -98,35 +98,35 @@ No axe violations in light or dark.
 
 ### Light [M]
 
-| Token          | Value                                                  |
-| -------------- | ------------------------------------------------------ |
+| Token          | Value                                                   |
+| -------------- | ------------------------------------------------------- |
 | trigger        | transparent, 1px dashed #e2e8f0, text and icons #64748b |
-| list fill      | #ffffff, 1px #e2e8f0                                   |
-| row text, tick | #0f172a                                                |
-| highlight      | #f1f5f9                                                |
-| count          | #64748b                                                |
+| list fill      | #ffffff, 1px #e2e8f0                                    |
+| row text, tick | #0f172a                                                 |
+| highlight      | #f1f5f9                                                 |
+| count          | #64748b                                                 |
 
 ### Dark [M]
 
-| Token          | Value                                                  |
-| -------------- | ------------------------------------------------------ |
+| Token          | Value                                                   |
+| -------------- | ------------------------------------------------------- |
 | trigger        | transparent, 1px dashed #474747, text and icons #d9d9d9 |
-| list fill      | #262626, 1px #474747                                   |
-| row text, tick | #f7f7f7                                                |
-| highlight      | #474747 fill, text and tick #a2e771                    |
-| count          | #d9d9d9                                                |
+| list fill      | #262626, 1px #474747                                    |
+| row text, tick | #f7f7f7                                                 |
+| highlight      | #474747 fill, text and tick #a2e771                     |
+| count          | #d9d9d9                                                 |
 
 Font: Inter (system sans fallback). Motion: the list fades and scales in over 150ms.
 
 ## 7. Test hooks (required)
 
-| Hook                              | On                                          |
-| --------------------------------- | ------------------------------------------- |
-| `data-kesai-trigger`              | the Status button                           |
-| `data-kesai-part="status-filter"` | the open list's outer element               |
-| `data-kesai-item`                 | each status row                             |
-| `data-highlighted`                | the highlighted row, only while it is       |
-| `data-kesai-target="hover"`       | the Completed row                           |
+| Hook                              | On                                    |
+| --------------------------------- | ------------------------------------- |
+| `data-kesai-trigger`              | the Status button                     |
+| `data-kesai-part="status-filter"` | the open list's outer element         |
+| `data-kesai-item`                 | each status row                       |
+| `data-highlighted`                | the highlighted row, only while it is |
+| `data-kesai-target="hover"`       | the Completed row                     |
 
 Fire `kesai:run` (a bubbling CustomEvent on `document`, `detail: { value }`) with the status id
 whenever a row is toggled.
