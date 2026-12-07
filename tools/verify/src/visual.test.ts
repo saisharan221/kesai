@@ -29,6 +29,18 @@ describe("visual score calibration", () => {
     expect((await compare(a, small)).score).toBeGreaterThanOrEqual(95);
   });
 
+  test("one extra row at the bottom costs nothing: both scale by the same factor", async () => {
+    // Cal.com's embed dialog: a 1748x771 crop at 1.5x, where scaling 771 and 772 rows separately
+    // drifted the rows apart (a 97 became a 90).
+    const embed = loadPart("calcom", "embed-dialog");
+    const s = embed.states.find((x) => x.state === "default" && x.variant === "light");
+    if (!s) throw new Error("no default.light");
+    const crop = (rows: number) =>
+      sharp(s.file).extract({ left: 206, top: 290, width: 1748, height: rows }).toBuffer();
+    const a = await rasterOf(await crop(771));
+    expect((await compare(a, await rasterOf(await crop(772)))).score).toBeGreaterThanOrEqual(98);
+  });
+
   test("a 2px offset is tolerated (85+): a rebuild is never pixel-aligned", async () => {
     const s = state("default", "light");
     const meta = await sharp(s.file).metadata();

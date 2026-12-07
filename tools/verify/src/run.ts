@@ -261,15 +261,28 @@ async function renderPart(
   const top = Math.round(Math.max(0, r.y - m) * dpr);
   const right = Math.round(Math.min(vp.width, r.x + r.w + m) * dpr);
   const bottom = Math.round(Math.min(vp.height, r.y + r.h + m) * dpr);
-  const cx = Math.floor(left / dpr);
-  const cy = Math.floor(top / dpr);
+  // The covering area's edges must be CSS px that are also whole device px (even CSS px at
+  // 1.5x): a clip starting mid device pixel makes Chrome resample, and soften, the whole shot.
+  const aligned = (c: number) => Math.abs(c * dpr - Math.round(c * dpr)) < 1e-6;
+  const down = (devicePx: number) => {
+    let c = Math.floor(devicePx / dpr);
+    while (c > 0 && !aligned(c)) c--;
+    return c;
+  };
+  const up = (devicePx: number, limit: number) => {
+    let c = Math.ceil(devicePx / dpr);
+    while (c < limit && !aligned(c)) c++;
+    return Math.min(c, limit);
+  };
+  const cx = down(left);
+  const cy = down(top);
   const area = await page.screenshot({
     animations: "disabled",
     clip: {
       x: cx,
       y: cy,
-      width: Math.min(vp.width, Math.ceil(right / dpr)) - cx,
-      height: Math.min(vp.height, Math.ceil(bottom / dpr)) - cy,
+      width: up(right, vp.width) - cx,
+      height: up(bottom, vp.height) - cy,
     },
   });
   const meta = await sharp(area).metadata();
