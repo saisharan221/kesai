@@ -1,0 +1,40 @@
+{
+  "site": "docmost",
+  "screen": "navigation",
+  "part": "page-tree",
+  "title": "Docmost-style page tree",
+  "description": "A sidebar tree of a space's pages: chevrons or dots, an emoji and a title per row, menu and add buttons on the current or hovered page. One Tab stop; the arrow keys move, expand and collapse.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "collapsible"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/page-tree.md",
+    "builderSawSource": false
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "devDependencies": [
+    "@playwright/test",
+    "@axe-core/playwright"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-page-tree.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-page-tree.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-page-tree.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <PageTree /> keeps its own current page and open folders. Pass pages, currentId and onOpen to own it; onMenu and onAddChild for the row buttons.",
+  "theme": "Docmost's measured light and dark looks as scoped --kdt-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px."
+}

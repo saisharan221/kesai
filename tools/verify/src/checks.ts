@@ -27,6 +27,7 @@ import "./chartpanel.ts";
 import "./datefilter.ts";
 import "./fields.ts";
 import "./drawer.ts";
+import "./docmost.ts";
 import "./documenso.ts";
 import "./schedule.ts";
 import "./sidebar.ts";

@@ -16,6 +16,10 @@ import CalcomNewEventTypeDemo from "./demos/calcom-new-event-type";
 import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
 import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
+import DocmostCommentThreadDemo from "./demos/docmost-comment-thread";
+import DocmostFormattingToolbarDemo from "./demos/docmost-formatting-toolbar";
+import DocmostMembersTableDemo from "./demos/docmost-members-table";
+import DocmostPageTreeDemo from "./demos/docmost-page-tree";
 import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
@@ -85,6 +89,10 @@ const TITLES: Record<string, string> = {
   "documenso/documents-table": "Documenso documents table",
   "documenso/send-dialog": "Documenso send dialog",
   "documenso/command-menu": "Documenso command menu",
+  "docmost/page-tree": "Docmost page tree",
+  "docmost/formatting-toolbar": "Docmost formatting toolbar",
+  "docmost/members-table": "Docmost members table",
+  "docmost/comment-thread": "Docmost comment thread",
   "calcom/booker": "Cal.com booker",
   "calcom/weekly-schedule": "Cal.com weekly hours",
   "calcom/date-override": "Cal.com date override",
@@ -139,6 +147,10 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "documenso/documents-table": DocumensoDocumentsTableDemo,
   "documenso/send-dialog": DocumensoSendDialogDemo,
   "documenso/command-menu": DocumensoCommandMenuDemo,
+  "docmost/page-tree": DocmostPageTreeDemo,
+  "docmost/formatting-toolbar": DocmostFormattingToolbarDemo,
+  "docmost/members-table": DocmostMembersTableDemo,
+  "docmost/comment-thread": DocmostCommentThreadDemo,
   "calcom/booker": CalcomBookerDemo,
   "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
   "calcom/date-override": CalcomDateOverrideDemo,
