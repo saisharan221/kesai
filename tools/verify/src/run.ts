@@ -253,15 +253,19 @@ async function renderPart(
     : padded(bb, st.pad, vp);
   // The same margin build-sites gives the original crop, in CSS px at this density.
   const m = st.margin / dpr;
-  const x = Math.max(0, r.x - m);
-  const y = Math.max(0, r.y - m);
+  // Edges on whole device pixels, as build-sites crops the original in image px: a fractional
+  // clip (a part on the viewport edge, 238.67 CSS px at 1.5x) comes back a pixel short with a
+  // blank last column, which stretches the render against the original.
+  const snap = (v: number) => Math.round(v * dpr) / dpr;
+  const x = snap(Math.max(0, r.x - m));
+  const y = snap(Math.max(0, r.y - m));
   const shot = await page.screenshot({
     animations: "disabled",
     clip: {
       x,
       y,
-      width: Math.min(vp.width, r.x + r.w + m) - x,
-      height: Math.min(vp.height, r.y + r.h + m) - y,
+      width: snap(Math.min(vp.width, r.x + r.w + m)) - x,
+      height: snap(Math.min(vp.height, r.y + r.h + m)) - y,
     },
   });
   return { shot, box };

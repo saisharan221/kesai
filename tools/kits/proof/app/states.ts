@@ -133,6 +133,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: TARGET("hover") }],
     focus: [{ focus: TARGET("focus") }],
   },
+  "calcom/shell-sidebar": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    open: [{ click: TARGET("open") }],
+  },
 };
 
 let hoverRulesAdded = false;
