@@ -4,10 +4,7 @@
   "registryUrl": "http://localhost:3421/r/umami/website-switcher.json",
   "registryPath": "r/umami/website-switcher.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/website-switcher.json",
-  "files": [
-    "components/umami-website-switcher.tsx",
-    "tests/website-switcher.kesai.spec.ts"
-  ],
+  "files": ["components/umami-website-switcher.tsx", "tests/website-switcher.kesai.spec.ts"],
   "fixes": [
     {
       "check": "empty-announced",
@@ -34,5 +31,5 @@
       "note": "Select, ListItem and SearchField structure and styles"
     }
   ],
-  "hash": "kh1:sha256:d17d84fc85ca13bf152c47515065713b872de13a7b53f20b6ce5f5e70aa8fbbd"
+  "hash": "kh1:sha256:6722a0b43618ebcd8576477adb82949196d3b33b59fa0ffaafccaa79ef704e1b"
 }

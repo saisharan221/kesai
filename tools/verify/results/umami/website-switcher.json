@@ -225,8 +225,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T03:17:06.757Z",
-  "kitHash": "kh1:sha256:d17d84fc85ca13bf152c47515065713b872de13a7b53f20b6ce5f5e70aa8fbbd",
+  "checkedAt": "2026-12-07T04:19:16.227Z",
+  "kitHash": "kh1:sha256:6722a0b43618ebcd8576477adb82949196d3b33b59fa0ffaafccaa79ef704e1b",
   "renders": [
     {
       "state": "default",
@@ -510,8 +510,8 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=umami/website-switcher",
-      "checkedAt": "2026-12-07T03:17:06.757Z",
-      "kitHash": "kh1:sha256:d17d84fc85ca13bf152c47515065713b872de13a7b53f20b6ce5f5e70aa8fbbd",
+      "checkedAt": "2026-12-07T04:19:16.227Z",
+      "kitHash": "kh1:sha256:6722a0b43618ebcd8576477adb82949196d3b33b59fa0ffaafccaa79ef704e1b",
       "behaviour": {
         "passed": 11,
         "total": 11,
@@ -860,7 +860,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T03:17:12.820Z"
+        "checkedAt": "2026-12-07T04:19:22.350Z"
       }
     },
     {
@@ -1172,6 +1172,48 @@
         ],
         "missing": [],
         "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "combobox, has popup listbox, not expanded",
+              "searchbox, Search"
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": [
+              "option, Fernway Journal, not selected, position 2, set size 3"
+            ]
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": [
+              "option, Brightmoor Shop, not selected, position 1, set size 3"
+            ]
+          },
+          {
+            "key": "f",
+            "spoken": [
+              "option, Fernway Journal, not selected, position 2, set size 3"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-06T22:18:32.033Z"
       }
     }
   ]

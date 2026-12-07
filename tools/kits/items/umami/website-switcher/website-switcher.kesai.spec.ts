@@ -1442,49 +1442,49 @@ Object.assign(CHECKS, COMBOBOX_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "open-with-keyboard",
-    "check": "Enter on the focused switcher opens the list"
+    id: "open-with-keyboard",
+    check: "Enter on the focused switcher opens the list",
   },
   {
-    "id": "open-moves-focus",
-    "check": "Opening moves focus into the list"
+    id: "open-moves-focus",
+    check: "Opening moves focus into the list",
   },
   {
-    "id": "open-focus-consistent",
-    "check": "Every open lands focus in the same place (the search field)"
+    id: "open-focus-consistent",
+    check: "Every open lands focus in the same place (the search field)",
   },
   {
-    "id": "search-reachable",
-    "check": "From the list, Shift+Tab reaches the search field"
+    id: "search-reachable",
+    check: "From the list, Shift+Tab reaches the search field",
   },
   {
-    "id": "search-labelled",
-    "check": "The search field has an accessible name"
+    id: "search-labelled",
+    check: "The search field has an accessible name",
   },
   {
-    "id": "type-filters",
-    "check": "Typing in the search narrows the list"
+    id: "type-filters",
+    check: "Typing in the search narrows the list",
   },
   {
-    "id": "arrows-move",
-    "check": "Arrow Up and Down move between websites"
+    id: "arrows-move",
+    check: "Arrow Up and Down move between websites",
   },
   {
-    "id": "current-exposed",
-    "check": "The current website is marked selected for assistive tech"
+    id: "current-exposed",
+    check: "The current website is marked selected for assistive tech",
   },
   {
-    "id": "empty-announced",
-    "check": "\"No results found\" is announced when a search matches nothing"
+    id: "empty-announced",
+    check: '"No results found" is announced when a search matches nothing',
   },
   {
-    "id": "escape-restores-focus",
-    "check": "Escape closes the list and returns focus to the switcher"
+    id: "escape-restores-focus",
+    check: "Escape closes the list and returns focus to the switcher",
   },
   {
-    "id": "enter-chooses",
-    "check": "Enter on a website switches to it"
-  }
+    id: "enter-chooses",
+    check: "Enter on a website switches to it",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1498,7 +1498,12 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Website switcher behaviour (kesai umami/website-switcher)", () => {

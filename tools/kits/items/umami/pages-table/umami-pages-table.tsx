@@ -181,7 +181,7 @@ const ARIA = {
 function ListTable({ tab, metric, hintId }: { tab: PagesTab; metric: string; hintId: string }) {
   const rows = tab.rows ?? [];
   return (
-    <div {...ARIA.table} aria-label={tab.title} className="flex flex-col gap-3">
+    <div {...ARIA.table} className="flex flex-col gap-3">
       <div {...ARIA.rowgroup}>
         <div
           {...ARIA.row}

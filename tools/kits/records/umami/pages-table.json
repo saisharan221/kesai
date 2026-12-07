@@ -4,10 +4,7 @@
   "registryUrl": "http://localhost:3421/r/umami/pages-table.json",
   "registryPath": "r/umami/pages-table.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/pages-table.json",
-  "files": [
-    "components/umami-pages-table.tsx",
-    "tests/pages-table.kesai.spec.ts"
-  ],
+  "files": ["components/umami-pages-table.tsx", "tests/pages-table.kesai.spec.ts"],
   "fixes": [
     {
       "check": "rows-are-a-table",
@@ -44,5 +41,5 @@
       "note": "Tabs, Grid, Button and Loading structure and styles"
     }
   ],
-  "hash": "kh1:sha256:eba83b3812279d55b60dffba57a96d8acc623b002b6ee1bb2c65c7f794620702"
+  "hash": "kh1:sha256:46dde1f06027ccef43a7c52ce3659b12eeb5c53b9de9237ea52011d56c0d29c0"
 }
