@@ -113,6 +113,27 @@ export const ORIGINALS: Record<string, Original> = {
       ready: "text=Lumen Harbor Bank",
     },
   },
+  "twenty/relation-picker": {
+    url: "http://localhost:3020/objects/people",
+    adapter: {
+      part: '[data-kesai-component="RecordTableCellEditMode"][data-kesai-el="StyledOverlayPortalLayer"] [data-kesai-component="LegacyDropdownContent"]',
+      // The soft-focus frame on the first row's Company cell; Enter opens the picker from it.
+      trigger: '[data-kesai-src*="RecordTableCellFocusedPortalContent"]',
+      openKey: "Enter",
+      input: '[data-kesai-component="LegacyDropdownContent"] input[placeholder="Search"]',
+      // The label, not the whole row: a row's first text line is the avatar's letter.
+      item: '[data-kesai-component="LegacyDropdownContent"] button[role="option"] > span:nth-child(2)',
+      highlighted:
+        '[data-kesai-component="LegacyDropdownContent"] button[role="option"][data-highlighted] > span:nth-child(2)',
+      expand: "[data-kesai-none]",
+      ready: "text=Nadia Brannstrom",
+      // A click on the Company chip opens the company; click the empty Phones cell beside it,
+      // leave its editor, and step left onto Company.
+      before: { click: { x: 995, y: 137 }, keys: ["Escape", "ArrowLeft"] },
+      // Choosing a company saves it: abort GraphQL mutations so the instance never changes.
+      blockWrites: true,
+    },
+  },
   "umami/website-switcher": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {

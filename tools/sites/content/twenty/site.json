@@ -702,6 +702,162 @@
           }
         }
       ]
+    },
+    {
+      "slug": "people",
+      "title": "People table",
+      "route": "/objects/people",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Nadia Brannstrom",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:26:12.284Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 5, 8],
+        "grid": 4,
+        "radius": [4, 8],
+        "accentCount": 6,
+        "accents": [
+          "#3e63dd",
+          "#651249",
+          "#0d3c48",
+          "#402060"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#f9f9f9",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#d6d6d6",
+          "accent": "#3e63dd"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "relation-picker",
+          "label": "Relation picker",
+          "summary": "A searchable list of records to link from a table cell, the current one checked.",
+          "type": "combobox",
+          "selector": "[data-kesai-component=\"RecordTableCellEditMode\"][data-kesai-el=\"StyledOverlayPortalLayer\"] [data-kesai-component=\"LegacyDropdownContent\"]",
+          "pad": 16,
+          "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.3178 },
+          "builtWith": null,
+          "notes": "Opens with Enter on a soft-focused Company cell. Focus goes to a search with only a placeholder; No Company comes first, then the companies (fetched on open), the current one checked, and Add New at the foot. Arrow keys move a highlight while focus stays in the search, with nothing announced. Enter chooses and saves; Escape closes and focus drops to the page.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx",
+            "line": 24,
+            "component": "SingleRecordPickerMenuItemsWithSearch",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx#L24"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Opened with Enter on Nadia Brannstrom's Company cell: search focused, Lumen Harbor Bank checked, no row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row (Halcyon Freight)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: the highlight on the second row (Lumen Harbor Bank, the checked one)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"cop\" typed in the search: No Company and Copperleaf Foods remain",
+              "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.2044 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"zzz\" typed: No Company, then a grey \"No records found\" line, then Add New",
+              "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.2044 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the soft-focused Company cell opens the picker with focus in the search", "pass": true },
+              { "id": "search-labelled", "check": "The search field has an accessible name of its own (not only a placeholder)", "pass": false, "note": "only a placeholder (\"Search\"), which goes as soon as you type" },
+              { "id": "type-filters", "check": "Typing in the search narrows the companies", "pass": true },
+              { "id": "arrows-browse", "check": "Arrow Down highlights a row, Down again the next, and Up comes back", "pass": true },
+              { "id": "current-marked", "check": "The current company's row is exposed as selected", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive tech (focus, aria-activedescendant or a selected option)", "pass": false, "note": "focus stays in the search and the highlight is only data-highlighted; aria-selected marks the saved company, not the highlight" },
+              { "id": "enter-runs", "check": "Enter on a highlighted company chooses it (the picker closes and the record is saved)", "pass": true },
+              { "id": "empty-announced", "check": "When nothing matches, a live region says so", "pass": false, "note": "\"No records found\" appears in the list, but not in a live region, so nothing is announced" },
+              { "id": "escape-closes", "check": "Escape closes the picker", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns keyboard focus to the cell it opened from", "pass": false, "note": "the cell keeps its soft-focus frame, but DOM focus went to the document body" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 2, "help": "ARIA input fields must have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T09:04:42.478Z"
+            }
+          }
+        }
+      ]
     }
   ]
 }

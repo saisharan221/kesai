@@ -49,6 +49,11 @@ export interface Adapter {
    * open it with a click. Never set for a kit, which must open from the keyboard.
    */
   clickOpen?: boolean;
+  /**
+   * The original saves what is chosen (a record's relation): abort its writes (GraphQL
+   * mutations) so the checks change nothing on the instance. Never set for a kit.
+   */
+  blockWrites?: boolean;
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -134,13 +139,27 @@ async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
   return { key, hasInput };
 }
 
-/** Make sure the page is ready and the part closed, with the trigger on screen. */
+/** Writes aborted per page under `blockWrites`: a save the original sent counts as a choice. */
+const blockedWrites = new WeakMap<Page, { count: number }>();
+const isWrite = (body: string) =>
+  /^\s*mutation\b/m.test(body) || /"query"\s*:\s*"\s*mutation\b/.test(body);
+
 /** The adapter's `before` steps, which make the trigger appear. */
 export async function runBefore(page: Page, a: Adapter): Promise<void> {
+  if (a.blockWrites && !blockedWrites.has(page)) {
+    const blocked = { count: 0 };
+    blockedWrites.set(page, blocked);
+    await page.route("**/graphql", (route) => {
+      if (!isWrite(route.request().postData() ?? "")) return route.continue();
+      blocked.count++;
+      return route.abort("blockedbyclient");
+    });
+  }
   if (a.before?.click) await page.mouse.click(a.before.click.x, a.before.click.y);
   for (const key of a.before?.keys ?? []) await page.keyboard.press(key);
 }
 
+/** Make sure the page is ready and the part closed, with the trigger on screen. */
 async function prepare(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   await runBefore(page, a);
@@ -441,6 +460,7 @@ export const CHECKS: Record<string, Check> = {
     await tagPart(page, a);
     const textBefore = await outsideText(page);
     const listShown = () => visible(page, `${a.part} :is(${a.item})`);
+    const writesBefore = blockedWrites.get(page)?.count ?? 0;
     await page.keyboard.press("Enter");
     await wait(page, 1500);
     // A menu whose item opens a next step in place (a field's value input) stays open with the
@@ -456,8 +476,19 @@ export const CHECKS: Record<string, Check> = {
     );
     const urlAfter = page.url();
     const pageChanged = (await outsideText(page)) !== textBefore;
-    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep);
-    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged, nextStep };
+    // An original whose writes are blocked: the save it sent (and the page may then roll back).
+    const saved = (blockedWrites.get(page)?.count ?? 0) > writesBefore;
+    const pass =
+      !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep || saved);
+    const observed = {
+      highlighted: target,
+      runs,
+      urlBefore,
+      urlAfter,
+      pageChanged,
+      nextStep,
+      saved,
+    };
     return pass
       ? { pass, observed }
       : {

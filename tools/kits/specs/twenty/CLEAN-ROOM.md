@@ -156,3 +156,14 @@ Every value in `specs/twenty/view-picker.md` comes from the running app ([R]) or
 
 Every value in `specs/twenty/sort-menu.md` comes from the running app ([R]) or the screenshots
 ([S]).
+
+## Relation picker: files the spec writer opened in Twenty's source
+
+- A text search of `packages/twenty-front/src/modules/object-record/record-picker` for the names
+  of the search field and skeleton row elements seen in the running app's DOM tags, which named
+  `packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx`.
+- That file: only the line declaring the exported component and the line that opens the search
+  field element, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/relation-picker.md` comes from the running app ([R]) or the
+screenshots ([S]); none was read from source.
