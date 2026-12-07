@@ -6,7 +6,7 @@
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/date-filter.json",
   "files": [
     "components/umami-date-filter.tsx",
-    "tests/date-filter.kesai.spec.ts"
+    "tests/umami-date-filter.kesai.spec.ts"
   ],
   "fixes": [
     {
@@ -37,5 +37,5 @@
       "note": "Select, ListItem, ListSeparator and useBreakpoint structure and styles"
     }
   ],
-  "hash": "kh1:sha256:62697ed61572d994f78c10bd816f2020a387ce5bf8f9aa89893f04cbec6590ea"
+  "hash": "kh1:sha256:5679e822960340a2f7702198f06105ca036553ba2e0a42f9f5ba093197a6b02f"
 }

@@ -23,6 +23,15 @@ import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
+import MedusaCommandBarDemo from "./demos/medusa-command-bar";
+import MedusaCreateProductDemo from "./demos/medusa-create-product";
+import MedusaDateFilterDemo from "./demos/medusa-date-filter";
+import MedusaFilterMenuDemo from "./demos/medusa-filter-menu";
+import MedusaOrderSummaryDemo from "./demos/medusa-order-summary";
+import MedusaOrderTimelineDemo from "./demos/medusa-order-timeline";
+import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
+import MedusaSearchDemo from "./demos/medusa-search";
+import MedusaSidebarDemo from "./demos/medusa-sidebar";
 import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
@@ -56,6 +65,15 @@ const TITLES: Record<string, string> = {
   "umami/date-filter": "Umami date filter",
   "umami/filter-bar": "Umami filter bar",
   "umami/metrics-bar": "Umami metrics bar",
+  "medusa/command-bar": "Medusa command bar",
+  "medusa/create-product": "Medusa create product",
+  "medusa/date-filter": "Medusa date filter",
+  "medusa/filter-menu": "Medusa filter menu",
+  "medusa/order-summary": "Medusa order summary",
+  "medusa/order-timeline": "Medusa order timeline",
+  "medusa/prompt-dialog": "Medusa delete prompt",
+  "medusa/search": "Medusa search",
+  "medusa/sidebar": "Medusa sidebar",
   "plane/kanban-board": "Plane kanban board",
   "documenso/recipients-editor": "Documenso recipients editor",
   "documenso/documents-table": "Documenso documents table",
@@ -95,6 +113,15 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/date-filter": UmamiDateFilterDemo,
   "umami/filter-bar": UmamiFilterBarDemo,
   "umami/metrics-bar": UmamiMetricsBarDemo,
+  "medusa/command-bar": MedusaCommandBarDemo,
+  "medusa/create-product": MedusaCreateProductDemo,
+  "medusa/date-filter": MedusaDateFilterDemo,
+  "medusa/filter-menu": MedusaFilterMenuDemo,
+  "medusa/order-summary": MedusaOrderSummaryDemo,
+  "medusa/order-timeline": MedusaOrderTimelineDemo,
+  "medusa/prompt-dialog": MedusaPromptDialogDemo,
+  "medusa/search": MedusaSearchDemo,
+  "medusa/sidebar": MedusaSidebarDemo,
   "plane/kanban-board": PlaneKanbanBoardDemo,
   "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
   "documenso/documents-table": DocumensoDocumentsTableDemo,

@@ -1,0 +1,61 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/filter-menu.json",
+  "registryPath": "r/medusa/filter-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/filter-menu.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-filter-menu.tsx",
+    "tests/medusa-filter-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "open-focuses-first",
+      "note": "Opening puts focus on the first field; Medusa's rows are divs that take no focus."
+    },
+    {
+      "check": "arrow-down-moves",
+      "note": "Arrow Down moves to the next field: the list is a Radix DropdownMenu, not a Popover of click-only rows."
+    },
+    {
+      "check": "arrow-up-moves",
+      "note": "Arrow Up moves back."
+    },
+    {
+      "check": "enter-runs",
+      "note": "Enter (or Space) adds the focused field; Medusa's rows answer only a click."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <FilterMenu> in your table's toolbar with the fields not yet filtered on; add the chosen one in onSelect.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
+  "sourceFiles": [
+    "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:502c99ae438b6a8999f0c593f95e2022cc4bcf91ac33d3db9ecaff444272a167"
+}

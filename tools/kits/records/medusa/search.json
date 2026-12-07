@@ -1,0 +1,57 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/search.json",
+  "registryPath": "r/medusa/search.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/search.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-search.tsx",
+    "tests/search.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape, focus goes back to what had it when the search opened (the Search button); in the admin it falls to the page body."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Tabbing to the search field rings its row with Medusa's interactive ring (the admin's field has outline-hidden and nothing in its place); the area badge, now a button, rings too."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Keep `open` in state, call useSearchShortcut(setOpen) for ⌘K and render <SearchButton>. Pass groups and areas; feed `results` from onQueryChange(q, area); act in onSelect.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
+  "sourceFiles": [
+    "packages/admin/dashboard/src/components/search/search.tsx",
+    "packages/admin/dashboard/src/providers/search-provider/search-provider.tsx",
+    "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+    "packages/admin/dashboard/src/components/common/skeleton/skeleton.tsx",
+    "packages/design-system/ui/src/components/dropdown-menu/dropdown-menu.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "DropdownMenu, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:22ad1d807b8782fcfc9885fca7f28cb36198f8c5f56fabafb3db8f45fbe5b79a"
+}

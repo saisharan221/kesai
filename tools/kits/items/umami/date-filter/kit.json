@@ -42,9 +42,9 @@
       "type": "registry:component"
     },
     {
-      "path": "date-filter.kesai.spec.ts",
+      "path": "umami-date-filter.kesai.spec.ts",
       "type": "registry:file",
-      "target": "~/tests/date-filter.kesai.spec.ts"
+      "target": "~/tests/umami-date-filter.kesai.spec.ts"
     }
   ],
   "wiring": "Render <DateFilter value=\"24hour\" onChange onCustomRange />; open umami/date-range's DateRangeDialog from onCustomRange and pass its range value back.",

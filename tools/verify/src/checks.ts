@@ -11,6 +11,11 @@ import { CHECKS } from "./suite.ts";
 import "./board.ts";
 import "./booker.ts";
 import "./colourpicker.ts";
+import "./commandbar.ts";
+import "./datepicker.ts";
+import "./disclosure.ts";
+import "./nav.ts";
+import "./presets.ts";
 import "./combobox.ts";
 import "./table.ts";
 import "./tabs.ts";
@@ -20,12 +25,11 @@ import "./worldmap.ts";
 import "./settingsform.ts";
 import "./chartpanel.ts";
 import "./datefilter.ts";
-import "./datepicker.ts";
 import "./fields.ts";
 import "./drawer.ts";
 import "./documenso.ts";
-import "./nav.ts";
 import "./schedule.ts";
+import "./sidebar.ts";
 import "./toolbar.ts";
 
 export interface RecordedCheck {
