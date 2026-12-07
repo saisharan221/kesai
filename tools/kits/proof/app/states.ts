@@ -106,6 +106,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     ],
     filled: [{ type: INPUT, text: "avail" }],
   },
+  "calcom/event-type-menu": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
 };
 
 let hoverRulesAdded = false;
