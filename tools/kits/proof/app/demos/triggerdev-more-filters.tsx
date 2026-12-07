@@ -11,7 +11,7 @@ export default function TriggerdevMoreFiltersDemo() {
     if (!new URLSearchParams(location.search).has("closed")) setOpen(true);
   }, []);
   return (
-    <div className="fixed inset-0 bg-[#15171a] pt-16 pl-[33px]">
+    <div className="fixed inset-0 bg-[#15171a] pt-16 pl-[33px] md:pt-[48px] md:pl-[793px]">
       <MoreFilters open={open} onOpenChange={setOpen} />
     </div>
   );

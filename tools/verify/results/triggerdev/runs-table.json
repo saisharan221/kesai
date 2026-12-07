@@ -31,7 +31,7 @@
     ]
   },
   "visual": {
-    "score": 0.9,
+    "score": 0.91,
     "perState": [
       {
         "state": "default",
@@ -46,7 +46,7 @@
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.93
+        "score": 0.94
       }
     ],
     "size": {
@@ -93,7 +93,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T18:00:13.520Z",
+  "checkedAt": "2026-12-07T18:20:39.467Z",
   "kitHash": "kh1:sha256:900e18425c905810ff36875573b273bc72762cf651e2d72e457870f17412b21e",
   "renders": [
     {
@@ -149,14 +149,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T18:00:44.876Z"
+    "checkedAt": "2026-12-07T18:20:43.166Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4151/demo/?part=triggerdev/runs-table",
-      "checkedAt": "2026-12-07T18:00:13.520Z",
+      "checkedAt": "2026-12-07T18:20:39.467Z",
       "kitHash": "kh1:sha256:900e18425c905810ff36875573b273bc72762cf651e2d72e457870f17412b21e",
       "behaviour": {
         "passed": 5,
@@ -353,7 +353,7 @@
         ]
       },
       "visual": {
-        "score": 90,
+        "score": 91,
         "perState": [
           {
             "state": "default",
@@ -398,8 +398,8 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 93,
-            "structure": 0.96,
+            "score": 94,
+            "structure": 0.962,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -436,14 +436,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T18:00:16.815Z"
+        "checkedAt": "2026-12-07T18:20:43.048Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/triggerdev/site.json",
-      "checkedAt": "2026-12-07T18:00:44.876Z",
+      "checkedAt": "2026-12-07T18:20:43.166Z",
       "behaviour": {
         "passed": 2,
         "total": 5,

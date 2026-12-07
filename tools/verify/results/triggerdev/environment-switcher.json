@@ -71,7 +71,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T17:59:07.471Z",
+  "checkedAt": "2026-12-07T18:19:58.470Z",
   "kitHash": "kh1:sha256:a91412ebf1bd835e33ba6c51cee5e9cc6753958cd7de898189f823adf994fe1e",
   "renders": [
     {
@@ -115,14 +115,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T18:00:44.191Z"
+    "checkedAt": "2026-12-07T18:20:02.127Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4151/demo/?part=triggerdev/environment-switcher",
-      "checkedAt": "2026-12-07T17:59:07.471Z",
+      "checkedAt": "2026-12-07T18:19:58.470Z",
       "kitHash": "kh1:sha256:a91412ebf1bd835e33ba6c51cee5e9cc6753958cd7de898189f823adf994fe1e",
       "behaviour": {
         "passed": 4,
@@ -233,14 +233,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T17:59:10.512Z"
+        "checkedAt": "2026-12-07T18:20:02.072Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/triggerdev/site.json",
-      "checkedAt": "2026-12-07T18:00:44.191Z",
+      "checkedAt": "2026-12-07T18:20:02.127Z",
       "behaviour": {
         "passed": 3,
         "total": 4,

@@ -20,8 +20,8 @@ const VARIABLES = [
 
 export default function TriggerdevEnvVarsTableDemo() {
   return (
-    <div className="fixed inset-0 bg-[#15171a] pt-20 max-md:pl-[199px]">
-      <div className="mx-auto w-full max-w-[1213px]">
+    <div className="fixed inset-0 bg-[#15171a] pt-20 max-md:pl-[199px] in-data-kesai-embed:max-md:pt-0 in-data-kesai-embed:max-md:pl-0">
+      <div className="mx-auto md:mx-0 md:ml-[224px] w-full max-w-[1213px]">
         <EnvVarsTable variables={VARIABLES} />
       </div>
     </div>

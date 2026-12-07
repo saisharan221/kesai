@@ -3,7 +3,7 @@
   "name": "Trigger.dev",
   "url": "https://trigger.dev",
   "category": "developer-tools",
-  "summary": "Open-source platform for background jobs; its dashboard lists runs, traces each one and manages schedules, keys and deployments.",
+  "summary": "Background jobs platform with a dashboard for runs and traces.",
   "ossAlternativeTo": "Inngest",
   "captureMethod": "self-hosted",
   "licence": "Apache-2.0",

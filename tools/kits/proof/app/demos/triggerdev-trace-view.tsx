@@ -77,8 +77,8 @@ const SPANS: Span[] = [
 
 export default function TriggerdevTraceViewDemo() {
   return (
-    <div className="fixed inset-0 bg-[#15171a] pt-20 max-md:pt-0 max-md:pl-[224px]">
-      <div className="mx-auto h-[820px] max-md:h-[844px] w-full max-w-[713px]">
+    <div className="fixed inset-0 bg-[#15171a] pt-20 max-md:pt-0 max-md:pl-[224px] in-data-kesai-embed:max-md:pt-0 in-data-kesai-embed:max-md:pl-0">
+      <div className="mx-auto md:mx-0 md:ml-[224px] h-[820px] max-md:h-[844px] w-full max-w-[713px]">
         <TraceView spans={SPANS} />
       </div>
     </div>
