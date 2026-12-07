@@ -18,6 +18,7 @@ import { CHARTPANEL_CHECKS } from "./chartpanel.ts";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { COMBOBOX_CHECKS } from "./combobox.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
+import { DATEFILTER_CHECKS } from "./datefilter.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
 import { FILTERBAR_CHECKS } from "./filterbar.ts";
 import { METRICSBAR_CHECKS } from "./metricsbar.ts";
@@ -40,6 +41,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "worldmap.ts"), checks: WORLDMAP_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "settingsform.ts"), checks: SETTINGSFORM_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "chartpanel.ts"), checks: CHARTPANEL_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "datefilter.ts"), checks: DATEFILTER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");

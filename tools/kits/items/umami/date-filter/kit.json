@@ -1,0 +1,52 @@
+{
+  "site": "umami",
+  "screen": "date-filter",
+  "part": "date-filter",
+  "title": "Umami date filter",
+  "description": "Umami's overview date select: an outlined trigger with the preset's name, opening twelve presets in five groups split by rules, the current one checked, Custom range last; full screen on a phone. Standalone: Base UI's Select directly, no react-zen, English inlined.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "trigger-named",
+      "note": "The select is named Date range as well as its value. In Umami it has no name at all (axe: button-name): a combobox doesn't take one from its text."
+    },
+    {
+      "check": "list-named",
+      "note": "The open list is named Date range too. In Umami it is announced as an unnamed list."
+    }
+  ],
+  "sourceFiles": [
+    "src/components/input/DateFilter.tsx",
+    "src/components/input/WebsiteDateFilter.tsx",
+    "src/components/common/DateDisplay.tsx",
+    "src/components/hooks/useMobile.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Select, ListItem, ListSeparator and useBreakpoint structure and styles"
+    }
+  ],
+  "dependencies": ["@base-ui/react@^1.8.0", "date-fns@^4.1.0", "@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "umami-date-filter.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "date-filter.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/date-filter.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <DateFilter value=\"24hour\" onChange onCustomRange />; open umami/date-range's DateRangeDialog from onCustomRange and pass its range value back.",
+  "theme": "Umami's colours as --umami-* variables on the select and its list (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami."
+}

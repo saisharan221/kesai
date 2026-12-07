@@ -110,6 +110,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     filled: [{ type: INPUT, text: "fern" }],
     empty: [{ type: INPUT, text: "zzz" }],
   },
+  "umami/date-filter": {
+    // Last 7 days, the fourth preset.
+    hover: [{ point: () => document.querySelectorAll("[data-kesai-part] [data-kesai-item]")[3] }],
+  },
   "umami/filter-bar": {
     hover: [
       {

@@ -1,0 +1,799 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 8,
+    "checks": [
+      {
+        "id": "open-with-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "trigger-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "list-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrows-move",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "current-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-chooses",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.98,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 1
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.98
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 200,
+            "h": 511
+          },
+          "original": {
+            "w": 200,
+            "h": 511
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 200,
+            "h": 511
+          },
+          "original": {
+            "w": 200,
+            "h": 511
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 482
+          },
+          "original": {
+            "w": 390,
+            "h": 482
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 200,
+            "h": 511
+          },
+          "original": {
+            "w": 200,
+            "h": 511
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 200,
+            "h": 511
+          },
+          "original": {
+            "w": 200,
+            "h": 511
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:55:01.871Z",
+  "kitHash": "kh1:sha256:62697ed61572d994f78c10bd816f2020a387ce5bf8f9aa89893f04cbec6590ea",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/umami/date-filter/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/date-filter/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/umami/date-filter/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/umami/date-filter/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/date-filter/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 6,
+      "total": 8,
+      "checks": [
+        {
+          "id": "open-with-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "trigger-named",
+          "pass": false,
+          "note": "The combobox is named \"\": nothing says it picks dates",
+          "kind": "keyboard"
+        },
+        {
+          "id": "list-named",
+          "pass": false,
+          "note": "The open list has no accessible name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrows-move",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "current-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-chooses",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.98,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 0.98
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.98
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 200,
+              "h": 511
+            },
+            "original": {
+              "w": 200,
+              "h": 511
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 200,
+              "h": 511
+            },
+            "original": {
+              "w": 200,
+              "h": 511
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 390,
+              "h": 482
+            },
+            "original": {
+              "w": 390,
+              "h": 482
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 200,
+              "h": 511
+            },
+            "original": {
+              "w": 200,
+              "h": 511
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 200,
+              "h": 511
+            },
+            "original": {
+              "w": 200,
+              "h": 511
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T08:54:22.376Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3453/demo/?part=umami/date-filter",
+      "checkedAt": "2026-12-07T08:55:01.871Z",
+      "kitHash": "kh1:sha256:62697ed61572d994f78c10bd816f2020a387ce5bf8f9aa89893f04cbec6590ea",
+      "behaviour": {
+        "passed": 8,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Last 24 hours",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "trigger-named",
+            "pass": true,
+            "observed": {
+              "role": "combobox",
+              "name": "Date range Last 24 hours"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "list-named",
+            "pass": true,
+            "observed": {
+              "role": "listbox",
+              "name": "Date range"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrows-move",
+            "pass": true,
+            "observed": {
+              "first": "This week",
+              "up": "Last 24 hours",
+              "down": "This week"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-exposed",
+            "pass": true,
+            "observed": {
+              "label": "Last 24 hours",
+              "pressed": null,
+              "checked": null,
+              "current": null,
+              "selected": "true"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Last 24 hours",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-chooses",
+            "pass": true,
+            "observed": {
+              "before": "Last 24 hours",
+              "target": "This week",
+              "after": "This week",
+              "runs": [
+                "0week"
+              ]
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 98,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 482
+              },
+              "original": {
+                "w": 390,
+                "h": 482
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "option, Last 24 hours, selected, position 2, set size 12"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, This week, not selected, position 3, set size 12"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Last 7 days, not selected, position 4, set size 12"
+            ]
+          },
+          {
+            "key": "t",
+            "spoken": [
+              "option, This week, not selected, position 3, set size 12"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "combobox, Date range Last 24 hours, has popup listbox, not expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:55:07.254Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+      "checkedAt": "2026-12-07T08:54:22.376Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Last 24 hours",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "trigger-named",
+            "pass": false,
+            "note": "The combobox is named \"\": nothing says it picks dates",
+            "observed": {
+              "role": "combobox",
+              "name": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "list-named",
+            "pass": false,
+            "note": "The open list has no accessible name",
+            "observed": {
+              "role": "listbox",
+              "name": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrows-move",
+            "pass": true,
+            "observed": {
+              "first": "This week",
+              "up": "Last 24 hours",
+              "down": "This week"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-exposed",
+            "pass": true,
+            "observed": {
+              "label": "Last 24 hours",
+              "pressed": null,
+              "checked": null,
+              "current": null,
+              "selected": "true"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Last 24 hours",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-chooses",
+            "pass": true,
+            "observed": {
+              "before": "Last 24 hours",
+              "target": "This week",
+              "after": "This week",
+              "runs": []
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 98,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 1,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 482
+              },
+              "original": {
+                "w": 390,
+                "h": 482
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 511
+              },
+              "original": {
+                "w": 200,
+                "h": 511
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "combobox, has popup listbox, not expanded",
+              "option, Last 24 hours, selected, position 2, set size 12"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, This week, not selected, position 3, set size 12"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Last 7 days, not selected, position 4, set size 12"
+            ]
+          },
+          {
+            "key": "t",
+            "spoken": [
+              "option, This week, not selected, position 3, set size 12"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "combobox, has popup listbox, not expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:53:38.336Z"
+      }
+    }
+  ]
+}

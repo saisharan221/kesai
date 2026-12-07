@@ -17,6 +17,7 @@ import "./filterbar.ts";
 import "./worldmap.ts";
 import "./settingsform.ts";
 import "./chartpanel.ts";
+import "./datefilter.ts";
 import "./datepicker.ts";
 import "./toolbar.ts";
 

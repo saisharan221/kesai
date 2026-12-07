@@ -99,6 +99,23 @@ export const ORIGINALS: Record<string, Original> = {
       ready: 'button[role="combobox"]:has-text("Tidepool Docs")',
     },
   },
+  "umami/date-filter": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The date list has no search field (the website switcher's has one).
+      part: '[data-slot="select-content"]:not(:has(input[type="search"]))',
+      // DateFilter's wrapper (min-w-[200px] from WebsiteDateFilter); the page's other selects are
+      // the website switcher and, after a longer range, the unit filter.
+      trigger: '[class~="min-w-[200px]"] > button[data-slot="select-trigger"]',
+      openKey: "Enter",
+      input: "[data-kesai-none]",
+      item: '[data-kesai-src="src/components/input/DateFilter.tsx:138"]',
+      highlighted:
+        '[data-kesai-src="src/components/input/DateFilter.tsx:138"]:is([data-highlighted], [aria-selected="true"])',
+      expand: "[data-kesai-none]",
+      ready: '[class~="min-w-[200px]"] > button[data-slot="select-trigger"]',
+    },
+  },
   "umami/pages-table": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {

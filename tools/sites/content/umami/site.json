@@ -809,6 +809,189 @@
       ]
     },
     {
+      "slug": "date-filter",
+      "title": "Date filter open",
+      "route": "/websites/00000000-0000-4000-8000-00000000a002",
+      "patterns": [
+        "analytics",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "The overview with the date list open; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "button[role=\"combobox\"]",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[role=\"combobox\"]:has-text(\"Last 24 hours\")"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[data-slot=\"select-content\"] [role=\"listbox\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T08:42:21.256Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 30],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#fb2c36"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#171717",
+          "border": "#d4d4d4",
+          "accent": "#fb2c36"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "date-filter",
+          "label": "Date filter",
+          "summary": "The overview's date range select: presets in groups, the current one checked.",
+          "type": "select",
+          "selector": "[data-slot=\"select-content\"]:not(:has(input[type=\"search\"]))",
+          "pad": 0,
+          "box": { "x": 0.8579, "y": 0.237, "w": 0.1389, "h": 0.5678 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 0.5711 },
+          "builtWith": {
+            "name": "react-zen Select",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/DateFilter.tsx",
+            "note": "DateFilter wraps zen Select (Base UI) with ListItem and ListSeparator; Custom range opens DatePickerForm."
+          },
+          "notes": "Outlined trigger with the preset's name; the list groups twelve presets with rules, ending in Custom range.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "ns-ui/listbox-sticky-groups",
+              "score": 0.899,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A bordered list of short options with the highlighted one on a grey fill",
+                  "Options split into groups, one choice at a time"
+                ],
+                "missing": [
+                  "A trigger that shows the current preset and opens the list",
+                  "A check mark on the current option, and Custom range opening a calendar"
+                ],
+                "differs": [
+                  "Group headings that stick while the list scrolls; Umami separates its groups with thin rules",
+                  "A standing list of time zones; Umami's presets close the list once chosen"
+                ]
+              }
+            },
+            {
+              "id": "headless-ui/select",
+              "score": 0.575,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "An outlined trigger with the value and a chevron opens a list of options",
+                  "Arrow keys move through the options; Escape closes back on the trigger"
+                ],
+                "missing": [
+                  "Rules between groups of presets",
+                  "Full screen on a phone, and a last option that opens a date range dialog"
+                ],
+                "differs": [
+                  "One flat list of names with no rules; Umami groups its presets and checks the current one"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/input/DateFilter.tsx",
+            "line": 17,
+            "component": "DateFilter",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/DateFilter.tsx#L17"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: twelve presets in five groups, Last 24 hours checked and highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth preset (Last 7 days)"
+            }
+          ],
+          "a11y": {
+            "role": "listbox",
+            "keyboard": [
+              { "id": "open-with-keyboard", "check": "Enter on the focused date select opens the list", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the list", "pass": true },
+              { "id": "trigger-named", "check": "The select is named for what it picks, not only by its value", "pass": false, "note": "the combobox has no name: a combobox doesn't take one from its text, so a screen reader says \"combobox, Last 24 hours\" with nothing about dates (axe: button-name)" },
+              { "id": "list-named", "check": "The open list has an accessible name", "pass": false, "note": "the listbox has no name or labelledby: it is announced as an unnamed list" },
+              { "id": "arrows-move", "check": "Arrow Up and Down move between presets", "pass": true },
+              { "id": "current-exposed", "check": "The current preset is marked selected for assistive tech", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape closes the list and returns focus to the select", "pass": true },
+              { "id": "enter-chooses", "check": "Enter on a preset switches to it", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:53:28.993Z"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "date-range",
       "title": "Custom date range",
       "route": "/websites/00000000-0000-4000-8000-00000000a002",
