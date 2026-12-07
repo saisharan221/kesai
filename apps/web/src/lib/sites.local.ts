@@ -6,8 +6,8 @@
 //
 // Two differences from production, both visible on the page:
 // - Draft parts are shown (production serves approved parts only). Their stored gate fails until
-//   a reviewer signs them off, so the page says "in review" and /sites lists them under
-//   "Earlier captures".
+//   a reviewer signs them off, so the page says "in review". Earlier captures (legacy parts) are
+//   dropped by the same row → view mapping, as in production.
 // - Matches resolve against the database catalogue when one is configured (DATABASE_URL), as in
 //   production; only without a database do they fall back to LOCAL_PREVIEWS, a small copy of
 //   live catalogue entries.

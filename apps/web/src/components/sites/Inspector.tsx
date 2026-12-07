@@ -1,5 +1,5 @@
-// The selected part's sections, each one job, each fact said once: what it is and the primary
-// action (PartIntro), where it lives in the source as label/value rows (SourceRows), how it behaves
+// The selected part's Details, each fact said once: the build prompt for a part without a kit
+// (partPrompt), where it lives in the source as label/value rows (SourceRows), how it behaves
 // (Behaviour), and the closest installable match (MatchSection). The page lays them out under one
 // heading each; nothing here carries its own section heading.
 import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@cc/core";
@@ -19,11 +19,9 @@ import { canonicalUrl } from "../../lib/seo.ts";
 import { site as siteConfig } from "../../lib/site.ts";
 import type { MatchEntry, PartView, ScreenView } from "../../lib/sites.server.ts";
 import { captureDate, sitePath } from "../../lib/sites.ts";
-import { copyText } from "../../lib/store.ts";
 import {
   type GradedMatch,
   gradeOf,
-  isVerified,
   licenceShort,
   licenceUrl,
   type PartA11y,
@@ -37,7 +35,6 @@ import { CAPTURE_SCALE } from "./Crop.tsx";
 import { MeasuredTable, ScreenReaderSteps, screenReaderLine } from "./Deep.tsx";
 import { GradeBadge, PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
-import { kitDemoUrl } from "./useKitDemo.ts";
 
 const EVIDENCE_TIP: Record<BuiltWithClaim["tag"], string> = {
   confirmed: "Confirmed from a primary source: the product's own code, design system or blog",
@@ -170,169 +167,39 @@ function teardownPrompt(base: string, part: PartView, site: TeardownSite | null,
 // ---------------------------------------------------------------------------------------------
 // Part: what it is, and the one primary action.
 
-export interface PartIntroProps {
+/** The build prompt for a part with no kit: the part, its matches, and what the teardown knows. */
+export function partPrompt({
+  siteSlug,
+  siteName,
+  siteUrl,
+  site,
+  part,
+}: {
   siteSlug: string;
   siteName: string;
   siteUrl: string;
   site: TeardownSite | null;
   part: PartView;
-  /** The kit's running demo can load here (so "Open live demo" is offered). */
-  demo: boolean;
-}
-
-/** "9/9": a pass count as the scorecard says it. */
-function score(b: { passed: number; total: number }): string {
-  return `${b.passed}/${b.total}`;
-}
-
-/**
- * The verdict, in numbers, under the part's name: the kit's checks, the original's on the same
- * checks, and how alike they look. The detail behind each is in "Check it".
- */
-function Scorecard({ part }: { part: PartView }) {
-  const t = part.teardown;
-  const v = t?.verification;
-  if (!t || !v) return null;
-  const keyboard = t.a11y?.keyboard ?? [];
-  const original = v.original?.behaviour ?? {
-    passed: keyboard.filter((k) => k.pass).length,
-    total: keyboard.length,
-  };
-  const stats = [
-    { value: score(v.behaviour), label: "Kit checks pass" },
-    ...(original.total ? [{ value: score(original), label: "Original checks pass" }] : []),
-    ...(v.visual ? [{ value: `${Math.round(v.visual.score * 100)}%`, label: "Looks alike" }] : []),
-    // How close its rendered size is, apart from the look (the gate wants 95% or more).
-    ...(v.visual?.size
-      ? [{ value: `${Math.round(v.visual.size.score * 100)}%`, label: "Same size" }]
-      : []),
-  ];
-  return (
-    <dl className="grid w-full grid-cols-2 gap-x-6 gap-y-6 sm:flex sm:gap-x-12">
-      {stats.map((s) => (
-        <div key={s.label} className="flex min-w-0 flex-col-reverse gap-1">
-          <dt className="text-caption text-fg-muted">{s.label}</dt>
-          <dd className="text-3xl leading-none font-medium tracking-[-0.03em] text-fg tabular-nums">
-            {s.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-export function PartIntro({ siteSlug, siteName, siteUrl, site, part, demo }: PartIntroProps) {
-  const t = part.teardown;
-  const prompt = () =>
-    teardownPrompt(
-      buildPartPrompt({
-        site: siteName,
-        siteUrl,
-        label: part.label,
-        componentType: part.type,
-        notes: part.notes,
-        builtWith: part.builtWith,
-        matches: part.matches.map((m) => ({
-          library: m.library,
-          title: m.title,
-          install: m.install || null,
-          licence: m.licence,
-        })),
-        kesaiUrl: canonicalUrl(siteConfig.SITE_URL, sitePath(siteSlug, part.key)),
-      }),
-      part,
-      site,
-      siteName,
-    );
-  // Each fact once: the type only when it isn't the part's own name ("Command menu" twice), and
-  // "in review" only when the header hasn't already said it for the whole site.
-  const showType = part.typeLabel.toLowerCase() !== part.label.toLowerCase();
-  const status = t?.gate?.pass
-    ? `Reviewed ${captureDate(t.review?.at ?? t.gate.checkedAt)}`
-    : t && isVerified(site?.gate)
-      ? "In review"
-      : "";
-  const kit = t?.kit ?? null;
-  const closest = part.matches[0] ?? null;
-  return (
-    <div className="flex flex-col items-start gap-6">
-      {(part.summary ?? (t ? null : part.notes)) || showType || status ? (
-        <div className="flex flex-col items-start gap-3">
-          {/* Plain words up top; the technical note is in "How it's built". Older parts have
-              only the note, so it stays here for them. */}
-          {(part.summary ?? (t ? null : part.notes)) && (
-            <p className="max-w-prose text-ui leading-relaxed text-fg">
-              {part.summary ?? firstSentence(part.notes ?? "")}
-            </p>
-          )}
-          {(showType || status) && (
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-caption text-fg-muted">
-              {showType && (
-                <Link
-                  to="/compare/$type"
-                  params={{ type: part.type }}
-                  className={chip(false, "text-fg")}
-                  data-tip={`Every ${part.typeLabel.toLowerCase()} compared`}
-                >
-                  {part.typeLabel}
-                </Link>
-              )}
-              {status && <span>{status}</span>}
-            </p>
-          )}
-        </div>
-      ) : null}
-      <Scorecard part={part} />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        {kit ? (
-          <>
-            <button
-              type="button"
-              className={button("accent", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
-              data-tip="Copies the shadcn command that adds this kit to your project"
-              onClick={() => copyText(kit.installCmd, "Install command copied")}
-            >
-              <Icon name="copy" size={15} />
-              Copy install command
-            </button>
-            {demo && (
-              <a
-                href={kitDemoUrl(kit) ?? undefined}
-                target="_blank"
-                rel="noreferrer noopener"
-                className={linkClass}
-              >
-                Open live demo
-                <Icon name="arrowUpRight" size={12} className="shrink-0 text-fg-muted" />
-              </a>
-            )}
-          </>
-        ) : (
-          <>
-            <button
-              type="button"
-              className={button("accent", "md", "max-sm:min-h-11 pointer-coarse:min-h-11")}
-              data-tip="Copies a prompt for Claude or Cursor with this part, the match to install, what to change and the states to cover"
-              onClick={() => copyText(prompt(), "Prompt copied")}
-            >
-              <Icon name="copy" size={15} />
-              Copy build prompt
-            </button>
-            {t && (
-              <p className="text-ui text-fg-muted">
-                No kit yet
-                {closest && (
-                  <>
-                    {". Closest match: "}
-                    <span className="font-medium text-fg">{closest.library}</span>
-                  </>
-                )}
-              </p>
-            )}
-          </>
-        )}
-      </div>
-    </div>
+}): string {
+  return teardownPrompt(
+    buildPartPrompt({
+      site: siteName,
+      siteUrl,
+      label: part.label,
+      componentType: part.type,
+      notes: part.notes,
+      builtWith: part.builtWith,
+      matches: part.matches.map((m) => ({
+        library: m.library,
+        title: m.title,
+        install: m.install || null,
+        licence: m.licence,
+      })),
+      kesaiUrl: canonicalUrl(siteConfig.SITE_URL, sitePath(siteSlug, part.key)),
+    }),
+    part,
+    site,
+    siteName,
   );
 }
 

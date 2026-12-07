@@ -1,10 +1,15 @@
 // Client-safe helpers for /sites (no database imports).
 import { encodePathSegment } from "./seo.ts";
 
-/** `/sites/<slug>`, or the deep link to one part: `/sites/<slug>?part=<screen>/<part>`. */
+/** A part's own URL segment: the last part of its `<screen>/<part>` key. */
+export function partSlug(partKey: string): string {
+  return partKey.split("/").pop() ?? partKey;
+}
+
+/** `/sites/<slug>`, or one component's page: `/sites/<slug>/<part>`. */
 export function sitePath(slug: string, partKey?: string): string {
   const base = `/sites/${encodePathSegment(slug)}`;
-  return partKey ? `${base}?part=${encodeURIComponent(partKey)}` : base;
+  return partKey ? `${base}/${encodePathSegment(partSlug(partKey))}` : base;
 }
 
 /** "3 Dec 2026" in UTC, the same on the server and in every browser. */

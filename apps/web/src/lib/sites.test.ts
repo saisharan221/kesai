@@ -6,7 +6,7 @@ describe("sites helpers", () => {
   it("builds page and part deep links", () => {
     expect(sitePath("grafana")).toBe("/sites/grafana");
     expect(sitePath("grafana", "dashboard/time-range-picker")).toBe(
-      "/sites/grafana?part=dashboard%2Ftime-range-picker",
+      "/sites/grafana/time-range-picker",
     );
   });
 

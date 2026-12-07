@@ -34,6 +34,11 @@ export interface Adapter {
   phonePart?: string;
   /** The part stays mounted (and visible to Playwright) while closed; judge open by its contents. */
   mountedWhenClosed?: boolean;
+  /**
+   * Steps that make the trigger appear, once the page is ready: a click at a point, then keys.
+   * Excalidraw shows its Stroke swatch only while shapes are selected (click the canvas, ⌘A).
+   */
+  before?: { click?: { x: number; y: number }; keys?: string[] };
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -119,9 +124,16 @@ async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
   return { key, hasInput };
 }
 
+/** The adapter's `before` steps, which make the trigger appear. */
+export async function runBefore(page: Page, a: Adapter): Promise<void> {
+  if (a.before?.click) await page.mouse.click(a.before.click.x, a.before.click.y);
+  for (const key of a.before?.keys ?? []) await page.keyboard.press(key);
+}
+
 /** Make sure the page is ready and the part closed, with the trigger on screen. */
 async function prepare(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  await runBefore(page, a);
   const trigger = page.locator(a.trigger).first();
   await trigger.waitFor({ state: "visible", timeout: 30_000 });
   await ensureClosed(page, a);

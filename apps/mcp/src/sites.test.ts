@@ -20,6 +20,7 @@ const part = (
     builtWith: null,
     notes: null,
     matches: [],
+    legacy: false,
     ...extra,
   };
 };
@@ -138,7 +139,7 @@ describe("get_site", () => {
 
   test("returns approved parts with live matches, evidence and credit", async () => {
     const call = setup();
-    const res = await call("get_site", { includeLegacy: true, slug: "grafana" });
+    const res = await call("get_site", { slug: "grafana" });
     const data = res.structuredContent;
     expect(data.parts.map((p: { label: string }) => p.label)).toEqual(["Settings dialog"]);
     const [settings] = data.parts;
@@ -165,9 +166,9 @@ describe("get_site", () => {
 
   test("hides archived sites and errors on unknown ones", async () => {
     const call = setup();
-    const gone = await call("get_site", { includeLegacy: true, slug: "gone" });
+    const gone = await call("get_site", { slug: "gone" });
     expect(gone.isError).toBe(true);
-    const bad = await call("get_site", { includeLegacy: true, slug: "Not A Slug" });
+    const bad = await call("get_site", { slug: "Not A Slug" });
     expect(bad.isError).toBe(true);
   });
 });
@@ -176,7 +177,6 @@ describe("find_components_like", () => {
   test("site + part returns matches and a ready prompt", async () => {
     const call = setup();
     const res = await call("find_components_like", {
-      includeLegacy: true,
       site: "grafana",
       part: "settings dialog",
     });
@@ -189,7 +189,7 @@ describe("find_components_like", () => {
 
   test("type finds parts across live sites only", async () => {
     const call = setup();
-    const res = await call("find_components_like", { includeLegacy: true, type: "Dialog" });
+    const res = await call("find_components_like", { type: "Dialog" });
     expect(res.structuredContent.type).toBe("dialog");
     expect(res.structuredContent.parts.map((p: { id: string }) => p.id)).toEqual([
       "grafana/dashboard/settings",
@@ -200,19 +200,18 @@ describe("find_components_like", () => {
     const call = setup();
     expect((await call("find_components_like", {})).isError).toBe(true);
     const unknown = await call("find_components_like", {
-      includeLegacy: true,
       site: "grafana",
       part: "nope",
     });
     expect(unknown.isError).toBe(true);
     expect(unknown.content[0]?.text).toContain("dashboard/settings");
-    const none = await call("find_components_like", { includeLegacy: true, type: "kanban" });
+    const none = await call("find_components_like", { type: "kanban" });
     expect(none.content[0]?.text).toContain("No site part of type `kanban`");
   });
 
   test("says so when no database is configured", async () => {
     const call = setup(() => emptySites);
-    const res = await call("find_components_like", { includeLegacy: true, type: "dialog" });
+    const res = await call("find_components_like", { type: "dialog" });
     expect(res.structuredContent.dbConfigured).toBe(false);
   });
 });
@@ -306,7 +305,7 @@ describe("Sites v2 fields", () => {
 
   test("get_site carries licence, the copy verdict, source, states and graded matches", async () => {
     const call = setup(twenty);
-    const res = await call("get_site", { includeLegacy: true, slug: "twenty" });
+    const res = await call("get_site", { slug: "twenty" });
     const data = res.structuredContent;
     expect(data.source).toMatchObject({
       licence: "AGPL-3.0",
@@ -340,7 +339,6 @@ describe("Sites v2 fields", () => {
   test("the prompt names the source, the licence verdict, the states and the gaps", async () => {
     const call = setup(twenty);
     const res = await call("find_components_like", {
-      includeLegacy: true,
       site: "twenty",
       part: "delete modal",
     });
@@ -351,7 +349,6 @@ describe("Sites v2 fields", () => {
     expect(prompt).toContain("a close match");
     expect(prompt).toContain("It lacks, so add: Danger footer.");
     const none = await call("find_components_like", {
-      includeLegacy: true,
       site: "twenty",
       part: "field editor",
     });
