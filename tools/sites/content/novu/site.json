@@ -297,7 +297,7 @@
           "type": "select",
           "selector": "[data-radix-popper-content-wrapper] > div",
           "pad": 12,
-          "box": { "x": 0, "y": 0.0956, "w": 0.1924, "h": 0.1356 },
+          "box": { "x": 0, "y": 0.06, "w": 0.1924, "h": 0.1712 },
           "builtWith": null,
           "notes": "The editable environment first, live ones under a labelled rule; the current one is checked.",
           "status": "draft",
@@ -314,14 +314,16 @@
               "variants": [
                 "light"
               ],
-              "note": "As it first appears"
+              "note": "As it first appears",
+              "box": { "x": 0, "y": 0.0956, "w": 0.1924, "h": 0.1356 }
             },
             {
               "state": "hover",
               "variants": [
                 "light"
               ],
-              "note": "Pointer on Production"
+              "note": "Pointer on Production",
+              "box": { "x": 0, "y": 0.0956, "w": 0.1924, "h": 0.1356 }
             }
           ],
           "a11y": {

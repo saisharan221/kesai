@@ -72,8 +72,9 @@ function Field({
         {label}
         <RiQuestionLine aria-hidden className="size-4 text-[#99a0ad]" />
       </label>
-      <div className="flex items-center gap-2">
-        <div className="flex h-[38px] w-full divide-x divide-[#e1e4ea] overflow-hidden rounded-lg border border-[#e1e4ea] shadow-xs">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
+        {/* Narrow: the field keeps room for its buttons; what follows it wraps below. */}
+        <div className="flex h-[38px] min-w-[140px] flex-1 divide-x divide-[#e1e4ea] overflow-hidden rounded-lg border border-[#e1e4ea] shadow-xs">
           <input
             id={id}
             readOnly

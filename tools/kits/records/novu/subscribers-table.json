@@ -49,5 +49,5 @@
       "note": "Most icons are imported from react-icons/ri; novu-ui.tsx also copies four SVG icons from Novu's dashboard, some of which carry Remix Icon names"
     }
   ],
-  "hash": "kh1:sha256:762a718c20b164febaf5ee64817c1a5e6ef974f9fc95386aa47a3bc5e4f1fb3a"
+  "hash": "kh1:sha256:dbae5e8e14e853099f279440126da97c9da4bfe4dd71a945dafb52119042db87"
 }

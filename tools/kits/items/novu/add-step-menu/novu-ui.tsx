@@ -6,6 +6,10 @@
 // MIT License
 //
 // Copyright (c) 2019 Noti-fire Apps Ltd.
+// shadcn/ui, which the dashboard's primitives are built on: Copyright (c) 2023 shadcn (MIT, the
+// terms below).
+// Icons from Remix Icon (https://github.com/Remix-Design/RemixIcon), Apache-2.0
+// (http://www.apache.org/licenses/LICENSE-2.0); its licence names no copyright holder.
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 // and associated documentation files (the "Software"), to deal in the Software without
