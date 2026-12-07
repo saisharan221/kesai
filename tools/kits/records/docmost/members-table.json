@@ -1,0 +1,29 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "table"
+  },
+  "registryUrl": "http://localhost:3421/r/docmost/members-table.json",
+  "registryPath": "r/docmost/members-table.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/members-table.json",
+  "files": [
+    "components/docmost-members-table.tsx",
+    "tests/docmost-members-table.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "empty-table-header",
+      "note": "The actions column has a visually hidden header; the original's was empty."
+    }
+  ],
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "wiring": "Works unwired: <MembersTable /> shows five fictional members and keeps role changes and removals itself. Pass members, onRoleChange and onRemove to own them.",
+  "theme": "Docmost's measured light and dark looks as scoped --kdm-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/members-table.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:54c41548a5d3462d0a12874de25695caf138944bf8907ad4eed211bc0f707818"
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "toggle-group"
+  },
+  "registryUrl": "http://localhost:3421/r/docmost/formatting-toolbar.json",
+  "registryPath": "r/docmost/formatting-toolbar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/formatting-toolbar.json",
+  "files": [
+    "components/docmost-formatting-toolbar.tsx",
+    "tests/docmost-formatting-toolbar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "toolbar-role",
+      "note": "The buttons sit in a toolbar named \"Text formatting\"; the original had no toolbar role."
+    },
+    {
+      "check": "toggle-state",
+      "note": "Bold, Italic, Underline, Strike and Code expose aria-pressed; the original exposed no state."
+    },
+    {
+      "check": "buttons-named",
+      "note": "Every button has a name; one in the original had none."
+    },
+    {
+      "check": "button-name",
+      "note": "No button without discernible text (axe)."
+    }
+  ],
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "wiring": "Works unwired: <FormattingToolbar /> keeps its own marks. Pass value and onValueChange to bind your editor, onAction for the buttons that open your own menus.",
+  "theme": "Docmost's measured light and dark looks as scoped --kdf-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/formatting-toolbar.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:0b7d84a62b9442384b0c0c26676d6b31cf67d9283269f641966d4b680760a449"
+}

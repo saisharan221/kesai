@@ -1,0 +1,57 @@
+{
+  "site": "docmost",
+  "screen": "editor",
+  "part": "formatting-toolbar",
+  "title": "Docmost-style formatting toolbar",
+  "description": "The floating bar over selected text: block type, alignment, bold, italic, underline, strike, code, text colour, link and comment. A named toolbar with one Tab stop and pressed states.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "toggle-group"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [
+    {
+      "check": "toolbar-role",
+      "note": "The buttons sit in a toolbar named \"Text formatting\"; the original had no toolbar role."
+    },
+    {
+      "check": "toggle-state",
+      "note": "Bold, Italic, Underline, Strike and Code expose aria-pressed; the original exposed no state."
+    },
+    {
+      "check": "buttons-named",
+      "note": "Every button has a name; one in the original had none."
+    },
+    {
+      "check": "button-name",
+      "note": "No button without discernible text (axe)."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/formatting-toolbar.md",
+    "builderSawSource": false
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "devDependencies": [
+    "@playwright/test",
+    "@axe-core/playwright"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-formatting-toolbar.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-formatting-toolbar.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-formatting-toolbar.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <FormattingToolbar /> keeps its own marks. Pass value and onValueChange to bind your editor, onAction for the buttons that open your own menus.",
+  "theme": "Docmost's measured light and dark looks as scoped --kdf-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px."
+}

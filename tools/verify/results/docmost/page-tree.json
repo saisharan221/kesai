@@ -1,0 +1,374 @@
+{
+  "behaviour": {
+    "passed": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "tree-arrows",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tree-expands",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.91,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.88
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.9
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 280,
+            "h": 288
+          },
+          "original": {
+            "w": 280,
+            "h": 288
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 280,
+            "h": 288
+          },
+          "original": {
+            "w": 280,
+            "h": 288
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 330,
+            "h": 288
+          },
+          "original": {
+            "w": 330,
+            "h": 288
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 280,
+            "h": 288
+          },
+          "original": {
+            "w": 280,
+            "h": 288
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 280,
+            "h": 288
+          },
+          "original": {
+            "w": 280,
+            "h": 288
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T14:37:48.805Z",
+  "kitHash": "kh1:sha256:83b7bc2cc36294e30c69d74c3967f6ce5da06d116b6abeefff9f150564ef6804",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/page-tree/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/page-tree/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/docmost/page-tree/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/page-tree/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/page-tree/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 3,
+      "checks": [
+        {
+          "id": "tree-arrows",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tree-expands",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T14:47:28.134Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4142/demo/?part=docmost/page-tree",
+      "checkedAt": "2026-12-07T14:37:48.805Z",
+      "kitHash": "kh1:sha256:83b7bc2cc36294e30c69d74c3967f6ce5da06d116b6abeefff9f150564ef6804",
+      "behaviour": {
+        "passed": 3,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tree-arrows",
+            "pass": true,
+            "observed": {
+              "from": "⚓Harbour handbook",
+              "to": "🌅Opening checklist"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tree-expands",
+            "pass": true,
+            "observed": {
+              "before": {
+                "name": "🛠️Maintenance log",
+                "expanded": "false",
+                "pressed": null
+              },
+              "after": {
+                "name": "🛠️Maintenance log",
+                "expanded": "true",
+                "pressed": null
+              }
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "div \"🌅Opening checklist\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 91,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.956,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 288
+              },
+              "original": {
+                "w": 280,
+                "h": 288
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.954,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 288
+              },
+              "original": {
+                "w": 280,
+                "h": 288
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 88,
+            "structure": 0.931,
+            "colour": 0.99,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 330,
+                "h": 288
+              },
+              "original": {
+                "w": 330,
+                "h": 288
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.946,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 288
+              },
+              "original": {
+                "w": 280,
+                "h": 288
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.963,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 288
+              },
+              "original": {
+                "w": 280,
+                "h": 288
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/docmost/site.json",
+      "checkedAt": "2026-12-07T14:47:28.134Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tree-arrows",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tree-expands",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Expand, not expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T14:04:57.339Z"
+      }
+    }
+  ]
+}
