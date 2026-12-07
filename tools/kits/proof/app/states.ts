@@ -10,7 +10,9 @@ type Find = () => Element | null | undefined;
 type Step =
   | { focus: Find }
   | { hover: Find }
-  | { click: Find }
+  /** With `until`: skip the click when `until` already finds something (a toggle, or a step a
+   * second run of applyState would repeat, as React's StrictMode does in development). */
+  | { click: Find; until?: Find }
   /** Press `code` until `until` finds something (at most 20 times). */
   | { key: Find; code: string; until: Find }
   | { type: Find; text: string }
@@ -34,6 +36,12 @@ const dayIn = (month: number, day: RegExp) => () =>
   ].find((b) => day.test(b.getAttribute("aria-label") ?? ""));
 
 const INPUT = q("[data-kesai-input]");
+const RECIPIENTS = '[data-kesai-part="recipients-editor"]';
+/** The n-th recipient row's input (0-based row; `field` is the placeholder, Email or Name). */
+const recipientInput = (n: number, field: string) => () =>
+  document
+    .querySelectorAll(`${RECIPIENTS} [data-kesai-item]`)
+    [n]?.querySelector(`input[placeholder="${field}"]`);
 const TYPE_TAB = q('[data-kesai-part="signature-pad"] [data-kesai-target~="selected"]');
 
 export const STATES: Record<string, Record<string, Step[]>> = {
@@ -85,6 +93,24 @@ export const STATES: Record<string, Record<string, Step[]>> = {
           return [0.17 + 0.5 * t, 0.52 - 0.17 * Math.sin(t * 5.5 * Math.PI + 0.5) * (1 - 0.6 * t)];
         }),
       },
+    ],
+  },
+  "documenso/recipients-editor": {
+    hover: [{ hover: q(`${RECIPIENTS} [data-kesai-target~="hover"]`) }],
+    focus: [{ focus: q(`${RECIPIENTS} [data-kesai-target~="focus"]`) }],
+    open: [
+      {
+        click: q(`${RECIPIENTS} [data-kesai-target~="open"]`),
+        until: q(`${RECIPIENTS} [role="listbox"]`),
+      },
+    ],
+    filled: [
+      {
+        click: q(`${RECIPIENTS} [data-kesai-add]`),
+        until: () => document.querySelectorAll(`${RECIPIENTS} [data-kesai-item]`)[4],
+      },
+      { type: recipientInput(3, "Email"), text: "rui@achterberg.example" },
+      { type: recipientInput(3, "Name"), text: "Rui Achterberg" },
     ],
   },
   "umami/date-range": {
@@ -159,8 +185,9 @@ async function run(step: Step) {
     emulateHover();
     // A hovered element's ancestors match :hover too.
     for (let n: Element | null = el; n; n = n.parentElement) n.setAttribute("data-kesai-hover", "");
-  } else if ("click" in step) el.click();
-  else if ("key" in step) {
+  } else if ("click" in step) {
+    if (!step.until?.()) el.click();
+  } else if ("key" in step) {
     el.focus();
     for (let i = 0; i < 20 && !step.until(); i++) {
       el.dispatchEvent(
