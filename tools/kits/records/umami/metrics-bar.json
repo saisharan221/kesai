@@ -1,0 +1,48 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/umami/metrics-bar.json",
+  "registryPath": "r/umami/metrics-bar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/metrics-bar.json",
+  "files": [
+    "components/umami-metrics-bar.tsx",
+    "tests/metrics-bar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "metrics-grouped",
+      "note": "The bar is a description list: each card's label is a <dt> and its value a <dd>. In Umami the cards are plain divs, so a number is read with no name."
+    },
+    {
+      "check": "change-direction-named",
+      "note": "Each change says up, down or no change to a screen reader. In Umami the direction is only the arrow's rotation and the pill's colour."
+    },
+    {
+      "check": "change-detail-reachable",
+      "note": "The raw difference is in the text a screen reader reads. In Umami it is only a hover title on a div that never takes focus."
+    }
+  ],
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <MetricsBar metrics={websiteMetrics(stats)} /> with Umami's stats response, or pass your own { label, value, change, format }. isLoading shows the dots while they load.",
+  "theme": "Umami's colours as --umami-* variables on the bar (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami.",
+  "sourceFiles": [
+    "src/app/(main)/websites/[websiteId]/WebsiteMetricsBar.tsx",
+    "src/components/metrics/MetricsBar.tsx",
+    "src/components/metrics/MetricsBar.module.css",
+    "src/components/metrics/MetricCard.tsx",
+    "src/components/metrics/ChangeLabel.tsx",
+    "src/components/common/LoadingPanel.tsx",
+    "src/lib/format.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Grid, Column, Row, Text, Icon and Loading structure and styles"
+    }
+  ],
+  "hash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948"
+}

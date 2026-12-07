@@ -1,0 +1,69 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/umami/pageviews-chart.json",
+  "registryPath": "r/umami/pageviews-chart.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/pageviews-chart.json",
+  "files": [
+    "components/umami-pageviews-chart.tsx",
+    "tests/pageviews-chart.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "chart-named",
+      "note": "The canvas is one image named Visitors and views by hour. In Umami it has no role and no name, so a screen reader skips the chart."
+    },
+    {
+      "check": "chart-data-reachable",
+      "note": "Each bucket's visitors and views are also a visually hidden table. In Umami they are only on the canvas and in a tooltip that follows the mouse."
+    },
+    {
+      "check": "legend-toggle-reachable",
+      "note": "The legend items are buttons. In Umami they are divs with a click handler: a click hides a series, the keyboard cannot."
+    },
+    {
+      "check": "legend-toggle-state",
+      "note": "Each legend button says aria-pressed. In Umami a hidden series only greys its legend text."
+    }
+  ],
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <PageviewsChart unit=\"hour\" minDate={…} maxDate={…} data={{ pageviews, sessions }} /> with Umami's /pageviews response; onBarClick drills in, onNotes shows Notes.",
+  "theme": "Umami's colours as --umami-* variables on the panel (light, and .dark), read into the canvas; theme=\"host\" uses your shadcn tokens. Inter, as in Umami.",
+  "sourceFiles": [
+    "src/components/metrics/PageviewsChart.tsx",
+    "src/components/charts/BarChart.tsx",
+    "src/components/charts/Chart.tsx",
+    "src/components/charts/ChartTooltip.tsx",
+    "src/components/metrics/Legend.tsx",
+    "src/app/(main)/websites/[websiteId]/WebsitePage.tsx",
+    "src/components/common/Panel.tsx",
+    "src/lib/charts.ts",
+    "src/lib/colors.ts",
+    "src/lib/constants.ts",
+    "src/lib/date.ts",
+    "src/lib/format.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Column, Row, StatusLight, Button and FloatingTooltip structure and styles"
+    },
+    {
+      "package": "colord",
+      "version": "2.14.0",
+      "licence": "MIT",
+      "note": "alpha variants of the primary colour, re-implemented as rgba()"
+    },
+    {
+      "package": "lucide-react",
+      "version": "0.543.0",
+      "licence": "ISC",
+      "note": "the message-square-text icon on Notes, inlined as SVG"
+    }
+  ],
+  "hash": "kh1:sha256:dd7458932460913d41beb0c13815ee06a6e66e31f318edb59d5c0befe7c07586"
+}

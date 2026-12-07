@@ -29,6 +29,18 @@ describe("visual score calibration", () => {
     expect((await compare(a, small)).score).toBeGreaterThanOrEqual(95);
   });
 
+  test("a crop a pixel narrower or shorter scores as the same image (100)", async () => {
+    const a = await crop("default", "light");
+    const { data, info } = await sharp(Buffer.from(a.data), {
+      raw: { width: a.width, height: a.height, channels: 3 },
+    })
+      .extract({ left: 0, top: 0, width: a.width - 1, height: a.height - 1 })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const b = { data: new Uint8Array(data), width: info.width, height: info.height };
+    expect((await compare(a, b)).score).toBe(100);
+  });
+
   test("one extra row at the bottom costs nothing: both scale by the same factor", async () => {
     // Cal.com's embed dialog: a 1748x771 crop at 1.5x, where scaling 771 and 772 rows separately
     // drifted the rows apart (a 97 became a 90).

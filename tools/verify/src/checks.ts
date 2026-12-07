@@ -8,6 +8,7 @@
  */
 import { CHECKS } from "./suite.ts";
 // Loaded for what it adds to CHECKS: a toolbar's checks.
+import "./board.ts";
 import "./booker.ts";
 import "./colourpicker.ts";
 import "./commandbar.ts";
@@ -18,6 +19,14 @@ import "./presets.ts";
 import "./combobox.ts";
 import "./table.ts";
 import "./tabs.ts";
+import "./metricsbar.ts";
+import "./filterbar.ts";
+import "./worldmap.ts";
+import "./settingsform.ts";
+import "./chartpanel.ts";
+import "./datefilter.ts";
+import "./fields.ts";
+import "./drawer.ts";
 import "./documenso.ts";
 import "./schedule.ts";
 import "./sidebar.ts";

@@ -161,10 +161,11 @@ ${PHONE} {
 .kfm {
   display: flex; flex-direction: column; box-sizing: border-box; z-index: 50;
   max-height: var(--radix-popover-content-available-height, 100vh); margin: 0; padding: 0;
-  border: 1px solid var(--kfm-border); border-radius: ${u(16)};
+  border: 0; border-radius: ${u(16)};
   background: var(--kfm-bg); color: var(--kfm-text-secondary);
   -webkit-backdrop-filter: var(--kfm-backdrop); backdrop-filter: var(--kfm-backdrop);
-  box-shadow: var(--kfm-shadow); overflow: hidden; outline: none;
+  /* the 1px border sits outside the 320px box (outer 322×606), drawn as a ring */
+  box-shadow: 0 0 0 1px var(--kfm-border), var(--kfm-shadow); overflow: hidden; outline: none;
   font-family: var(--kfm-font-family); font-size: ${u(13)}; font-weight: 400;
   line-height: normal; letter-spacing: normal; text-align: left;
 }

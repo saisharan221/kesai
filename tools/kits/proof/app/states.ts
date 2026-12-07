@@ -11,8 +11,11 @@ type Step =
   /** With `select`: also select the field's text, as a capture of a focused, filled input. */
   | { focus: Find; select?: boolean }
   | { hover: Find }
-  /** Pointer events on the target, for a highlight that JS keeps (Base UI's list rows). */
-  | { point: Find }
+  /**
+   * Pointer events on the target, for a highlight that JS keeps (Base UI's list rows): at its
+   * centre, or `at` [x, y] from its top-left (a bar on a canvas), after `delay` ms.
+   */
+  | { point: Find; at?: [number, number]; delay?: number }
   /** With `until`: skip the click when `until` already finds something (a toggle, or a step a
    * second run of applyState would repeat, as React's StrictMode does in development). */
   | { click: Find; until?: Find }
@@ -50,6 +53,18 @@ const recipientInput = (n: number, field: string) => () =>
 /** The control a kit marks for a state with data-kesai-target. */
 const TARGET = (state: string) => q(`[data-kesai-part] [data-kesai-target~="${state}"]`);
 const TABLE = '[data-kesai-part="record-table"]';
+const DRAWER = '[data-kesai-part="navigation-drawer"]';
+const BOARD = '[data-kesai-part="kanban-board"]';
+const FIELDS = '[data-kesai-part="record-fields"]';
+/** A field's value (its <dd>), by the label in its row. */
+const fieldValue = (label: string) => () =>
+  [...document.querySelectorAll(`${FIELDS} [data-kesai-item]`)].find((dd) =>
+    dd.parentElement?.querySelector("dt")?.textContent?.includes(label),
+  );
+/** Open a field's editor; run again, it clicks the open editor instead (a no-op). */
+const openField = (label: string) => () =>
+  fieldValue(label)()?.querySelector(".trf-editor") ?? fieldValue(label)()?.querySelector("button");
+const firstCard = () => document.querySelector(`${BOARD} [data-kesai-item]`);
 
 export const STATES: Record<string, Record<string, Step[]>> = {
   "twenty/command-menu": {
@@ -90,6 +105,57 @@ export const STATES: Record<string, Record<string, Step[]>> = {
         key: withText(`${TABLE} [data-kesai-item]`, "Aarhus"),
         code: "ArrowLeft",
         until: q('[data-kesai-item][data-highlighted][data-col="linkedin"]'),
+      },
+    ],
+  },
+  "twenty/navigation-drawer": {
+    hover: [{ hover: withText(`${DRAWER} [data-kesai-item]`, "People") }],
+    focus: [{ focus: withText(`${DRAWER} [data-kesai-item]`, "Companies") }],
+    // A click (not Enter): opening Automations also makes Workflows current. Run again, the
+    // step clicks Workflows itself, so it never closes the group.
+    open: [
+      {
+        click: () =>
+          document.querySelector(`${DRAWER} a[href="#workflows"]`) ??
+          withText(`${DRAWER} [data-kesai-expand]`, "Automations")(),
+      },
+    ],
+  },
+  "twenty/kanban-board": {
+    // The pointer sat over the card's close date, which gets its grey pill too.
+    hover: [
+      {
+        hover: () =>
+          withText(`${BOARD} [data-kesai-item]`, "Quartzline")()?.querySelectorAll(".tkb-value")[2],
+      },
+    ],
+    focus: [{ focus: firstCard }],
+    // Run again, these click something inert instead of undoing themselves.
+    selected: [
+      {
+        click: () => {
+          const box = firstCard()?.querySelector('[role="checkbox"]');
+          return box?.getAttribute("aria-checked") === "true" ? firstCard() : box;
+        },
+      },
+    ],
+    open: [
+      {
+        click: () =>
+          document.querySelector(`${BOARD} [role="menu"]`) ??
+          document.querySelector(`${BOARD} [data-kesai-expand]`),
+      },
+    ],
+  },
+  "twenty/record-fields": {
+    hover: [{ hover: fieldValue("Address") }],
+    focus: [{ focus: withText(`${FIELDS} [data-kesai-expand]`, "Contact") }],
+    open: [{ click: openField("Address") }],
+    filled: [
+      { click: openField("Linkedin") },
+      {
+        type: () => fieldValue("Linkedin")()?.querySelector("input"),
+        text: "linkedin.com/company/lumen-harbor",
       },
     ],
   },
@@ -209,6 +275,55 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ point: q("[data-kesai-part] [data-kesai-item]") }],
     filled: [{ type: INPUT, text: "fern" }],
     empty: [{ type: INPUT, text: "zzz" }],
+  },
+  "umami/date-filter": {
+    // Last 7 days, the fourth preset.
+    hover: [{ point: () => document.querySelectorAll("[data-kesai-part] [data-kesai-item]")[3] }],
+  },
+  "umami/filter-bar": {
+    hover: [
+      {
+        hover: () =>
+          withText('[data-kesai-part="filter-bar"] [data-kesai-item]', "Path")()?.querySelector(
+            "[data-kesai-remove]",
+          ),
+      },
+    ],
+    focus: [{ focus: q('[data-kesai-part="filter-bar"] [data-kesai-save]') }],
+  },
+  "umami/website-settings": {
+    focus: [{ focus: q('[data-kesai-part="website-settings"] input[name="name"]') }],
+    // Name emptied, then the form submitted as Enter in the field does: Required shows under it.
+    error: [
+      { type: q('[data-kesai-part="website-settings"] input[name="name"]'), text: "" },
+      { click: q('[data-kesai-part="website-settings"] button[type="submit"]') },
+    ],
+  },
+  "umami/world-map": {
+    // Germany: the 41st country path. Pointer events place the tooltip, as a real pointer does.
+    hover: [
+      {
+        point: () =>
+          document.querySelectorAll('[data-kesai-part="world-map"] [data-kesai-item]')[40],
+      },
+    ],
+  },
+  "umami/pageviews-chart": {
+    // The 10 AM bar's Views, above its Visitors, where the capture's pointer was; once the bars
+    // have grown in (300ms).
+    hover: [{ point: q('[data-kesai-part="pageviews-chart"] canvas'), at: [140, 60], delay: 700 }],
+  },
+  "umami/metrics-bar": {
+    hover: [
+      {
+        hover: () =>
+          withText('[data-kesai-part="metrics-bar"] [data-kesai-item]', "Views")()?.querySelector(
+            "[data-kesai-change]",
+          ),
+      },
+    ],
+    // The demo holds its stats back for ?state=loading from the start.
+    loading: [],
   },
   "umami/pages-table": {
     hover: [{ hover: q('[data-kesai-part="pages-table"] [data-kesai-item]:nth-child(2)') }],
@@ -427,8 +542,10 @@ async function run(step: Step) {
     // A hovered element's ancestors match :hover too.
     for (let n: Element | null = el; n; n = n.parentElement) n.setAttribute("data-kesai-hover", "");
   } else if ("point" in step) {
+    if (step.delay) await wait(step.delay);
     const r = el.getBoundingClientRect();
-    const at = { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
+    const [dx, dy] = step.at ?? [r.width / 2, r.height / 2];
+    const at = { bubbles: true, clientX: r.x + dx, clientY: r.y + dy };
     for (const type of ["pointerover", "pointerenter", "pointermove"])
       el.dispatchEvent(new PointerEvent(type, { ...at, pointerType: "mouse" }));
     for (const type of ["mouseover", "mouseenter", "mousemove"])

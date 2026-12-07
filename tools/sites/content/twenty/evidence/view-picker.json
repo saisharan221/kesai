@@ -1,0 +1,764 @@
+{
+  "capturedAt": "2026-12-07T04:48:26.658Z",
+  "instance": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx",
+      "line": 28,
+      "component": "ViewPickerListContent",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx#L28",
+      "text": "export const ViewPickerListContent = () => {"
+    },
+    "tagged": {
+      "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/LegacyDropdownContent.tsx",
+      "line": 28,
+      "component": "LegacyDropdownContent",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/layout/dropdown/components/LegacyDropdownContent.tsx#L28",
+      "element": "StyledInternalBaseDropdownContent",
+      "text": "<StyledInternalBaseDropdownContent",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "companies.view-picker.default.light.webp",
+      "box": {
+        "x": 0.1516,
+        "y": 0.0804,
+        "w": 0.1611,
+        "h": 0.1611
+      },
+      "rect": {
+        "x": 234.3333282470703,
+        "y": 88.33333587646484,
+        "width": 199.99998474121094,
+        "height": 113.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f6f7f7",
+        "share": 0.788,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "companies.view-picker.default.dark.webp",
+      "box": {
+        "x": 0.1516,
+        "y": 0.0804,
+        "w": 0.1611,
+        "h": 0.1611
+      },
+      "rect": {
+        "x": 234.3333282470703,
+        "y": 88.33333587646484,
+        "width": 199.99998474121094,
+        "height": 113.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#1a1a1a",
+        "share": 0.693,
+        "distance": 19
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "companies.view-picker.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.093,
+        "w": 0.6292,
+        "h": 0.182
+      },
+      "rect": {
+        "x": 14,
+        "y": 94.5,
+        "width": 215.375,
+        "height": 121.609375
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f6f7f7",
+        "share": 0.835,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "companies.view-picker.hover.light.webp",
+      "box": {
+        "x": 0.1516,
+        "y": 0.0804,
+        "w": 0.1611,
+        "h": 0.1611
+      },
+      "rect": {
+        "x": 234.3333282470703,
+        "y": 88.33333587646484,
+        "width": 199.99998474121094,
+        "height": 113.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f5f7f7",
+        "share": 0.555,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "companies.view-picker.hover.dark.webp",
+      "box": {
+        "x": 0.1516,
+        "y": 0.0804,
+        "w": 0.1611,
+        "h": 0.1611
+      },
+      "rect": {
+        "x": 234.3333282470703,
+        "y": 88.33333587646484,
+        "width": 199.99998474121094,
+        "height": 113.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#1a1a1a",
+        "share": 0.468,
+        "distance": 19
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the menu is the part: default is its open state",
+    "focus": "not reachable: the rows take no keyboard focus (Tab leaves the menu for Filter) and the arrow keys do nothing",
+    "selected": "shown in default: the current view's row is the highlighted one; choosing another view switches the page",
+    "filled": "not applicable: the menu has no search field",
+    "empty": "not applicable: an object always has at least one view",
+    "loading": "not captured: the views are in memory before the menu opens",
+    "error": "not applicable: nothing is fetched when it opens",
+    "disabled": "not applicable: the picker is never disabled"
+  },
+  "keyboard": [
+    {
+      "id": "trigger-tabbable",
+      "check": "Tab from the page start reaches the view picker button",
+      "pass": false,
+      "note": "Tab skips the button (it is a div with role=button and no tabindex): the menu opens only by pointer",
+      "observed": {
+        "passed": [
+          "NNorthstar Demo",
+          "Search",
+          "Collapse sidebar",
+          "Home",
+          "AI",
+          "Settings",
+          "Edit navigation",
+          "Companies",
+          "People",
+          "Opportunities",
+          "Tasks",
+          "Notes"
+        ]
+      }
+    },
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": false,
+      "note": "focus stayed on the document body",
+      "observed": {
+        "focused": {
+          "tag": "body",
+          "name": "",
+          "src": null
+        }
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next view",
+      "pass": false,
+      "note": "the highlight stayed on \"All Companies\"",
+      "observed": {
+        "from": "All Companies",
+        "to": "All Companies"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves the highlight back",
+      "pass": false,
+      "note": "the highlight never left \"All Companies\"",
+      "observed": {
+        "first": "All Companies",
+        "back": "All Companies",
+        "moved": false
+      }
+    },
+    {
+      "id": "current-marked",
+      "check": "The current view's row is exposed as selected (aria-selected, aria-checked or aria-current)",
+      "pass": false,
+      "note": "\"All Companies\" is a plain button inside a draggable role=button wrapper; only its tint says it is current",
+      "observed": {
+        "row": "All Companies",
+        "role": null,
+        "ariaSelected": null,
+        "ariaCurrent": null
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted view is exposed to assistive tech (focus or a selected option)",
+      "pass": false,
+      "note": "focus stays on the page body and the highlight is only data-highlighted",
+      "observed": {
+        "role": null,
+        "ariaSelected": null,
+        "focusOnHighlighted": false
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter on a highlighted view switches to it",
+      "pass": false,
+      "note": "Enter did nothing: the highlight was on \"All Companies\" and the view is still \"All Companies\"",
+      "observed": {
+        "target": "All Companies",
+        "trigger": "All Companies\n· 12",
+        "url": "http://localhost:3020/objects/companies"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "stillOpen": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "Escape returns focus to the view picker button",
+      "pass": false,
+      "note": "focus went to the document body",
+      "observed": {
+        "after": {
+          "tag": "body",
+          "name": "",
+          "src": null
+        }
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-input-field-name",
+        "impact": "serious",
+        "help": "ARIA input fields must have an accessible name",
+        "nodes": 2,
+        "targets": [
+          ".s1u0tjra > .s1tp9jof[data-kesai-el=\"StyledExternalContainer\"][role=\"listbox\"]",
+          ".s1207e8j > .s1tp9jof[data-kesai-el=\"StyledExternalContainer\"][role=\"listbox\"]"
+        ]
+      },
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 2,
+        "targets": [
+          ".s1u0tjra > .s1tp9jof[data-kesai-el=\"StyledExternalContainer\"][role=\"listbox\"]",
+          ".s1207e8j > .s1tp9jof[data-kesai-el=\"StyledExternalContainer\"][role=\"listbox\"]"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 2,
+        "targets": [
+          ".s5e6ds0[aria-describedby=\"dnd-kit-description-3\"][data-kesai-component=\"DragDropItemSortableCell\"]:nth-child(2)",
+          ".s5e6ds0[aria-describedby=\"dnd-kit-description-3\"][data-kesai-component=\"DragDropItemSortableCell\"]:nth-child(4)"
+        ]
+      }
+    ],
+    "passes": 16,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T04:47:45.867Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "113px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "trigger",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "trigger",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "trigger",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "trigger",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "trigger",
+        "property": "width",
+        "value": "164.3px"
+      },
+      {
+        "element": "item",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "12px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "152px"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "radius",
+        "value": "12px"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "width",
+        "value": "152px"
+      },
+      {
+        "element": "item-icon",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item-icon",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item-icon",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item-icon",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item-icon",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "item-icon",
+        "property": "width",
+        "value": "16px"
+      },
+      {
+        "element": "item-options",
+        "property": "radius",
+        "value": "16px"
+      },
+      {
+        "element": "item-options",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item-options",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "item-options",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item-options",
+        "property": "color",
+        "value": "#999999"
+      },
+      {
+        "element": "item-options",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "item-options",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "item-options",
+        "property": "width",
+        "value": "24px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "item-icon",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "item-options",
+        "property": "color",
+        "value": "#818181",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "item",
+        "property": "background",
+        "durationMs": 75,
+        "easing": "ease",
+        "trigger": "state change"
+      },
+      {
+        "element": "item-highlighted",
+        "property": "background",
+        "durationMs": 75,
+        "easing": "ease",
+        "trigger": "state change"
+      },
+      {
+        "element": "item-options",
+        "property": "background",
+        "durationMs": 100,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:47:45.971Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0937,
+          "y": 0.1414,
+          "w": 0.8152,
+          "h": 0.7152
+        },
+        "variant": "light"
+      },
+      {
+        "element": "trigger",
+        "rect": {
+          "x": 0.0883,
+          "y": 0,
+          "w": 0.6696,
+          "h": 0.0854
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.3692,
+          "w": 0.6196,
+          "h": 0.2025
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-highlighted",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.1667,
+          "w": 0.6196,
+          "h": 0.2025
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-icon",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.2173,
+          "w": 0.0652,
+          "h": 0.1013
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-options",
+        "rect": {
+          "x": 0.7785,
+          "y": 0.192,
+          "w": 0.0978,
+          "h": 0.1519
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0937,
+          "y": 0.1414,
+          "w": 0.8152,
+          "h": 0.7152
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "trigger",
+        "rect": {
+          "x": 0.0883,
+          "y": 0,
+          "w": 0.6696,
+          "h": 0.0854
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.3692,
+          "w": 0.6196,
+          "h": 0.2025
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-highlighted",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.1667,
+          "w": 0.6196,
+          "h": 0.2025
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-icon",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.2173,
+          "w": 0.0652,
+          "h": 0.1013
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-options",
+        "rect": {
+          "x": 0.7785,
+          "y": 0.192,
+          "w": 0.0978,
+          "h": 0.1519
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "click-arrow-tab-escape",
+      "file": "recordings/companies.view-picker.click-arrow-tab-escape.light.webm",
+      "frames": [
+        "recordings/companies.view-picker.click-arrow-tab-escape.01.light.webp",
+        "recordings/companies.view-picker.click-arrow-tab-escape.02.light.webp",
+        "recordings/companies.view-picker.click-arrow-tab-escape.03.light.webp",
+        "recordings/companies.view-picker.click-arrow-tab-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Click",
+          "note": "Open with a click (the button takes no keyboard focus)"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Nothing moves: the menu has no keyboard navigation"
+        },
+        {
+          "key": "Tab",
+          "note": "Focus goes to the page's next control (Filter), outside the menu"
+        },
+        {
+          "key": "Escape",
+          "note": "Close; focus is left where Tab put it, not returned to the button"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21991
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "click-arrow-tab-escape",
+    "steps": [
+      {
+        "key": "Click",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Filter"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T04:48:26.658Z"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
+}

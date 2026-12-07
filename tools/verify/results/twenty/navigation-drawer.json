@@ -1,0 +1,1212 @@
+{
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "nav-landmark",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "current-page-marked",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "nav-links-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-follows-link",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "group-expands",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "switcher-opens",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "controls-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.92
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.97
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 220,
+            "h": 900
+          },
+          "original": {
+            "w": 220,
+            "h": 900
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T10:48:49.050Z",
+  "kitHash": "kh1:sha256:fc316e5ab60fcdb0fe30175d93c585b45854c07d99843873ef41bfa301f53755",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-focus-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/navigation-drawer/kit-open-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 5,
+      "total": 9,
+      "checks": [
+        {
+          "id": "nav-landmark",
+          "pass": false,
+          "note": "the drawer is not a navigation landmark (no nav element or role): a screen reader can't jump to it",
+          "kind": "keyboard"
+        },
+        {
+          "id": "current-page-marked",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "nav-links-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-follows-link",
+          "pass": false,
+          "note": "Enter on \"People\" neither navigated nor fired kesai:run",
+          "kind": "keyboard"
+        },
+        {
+          "id": "group-expands",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "switcher-opens",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "controls-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "1 of 16 Tab stops show neither an outline nor a box-shadow (button \"Edit navigation\")",
+          "kind": "keyboard"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "Still violated, as on the original. axe color-contrast (serious, 1 node): Elements must meet minimum color contrast ratio thresholds; in default.light, hover.light, focus.light, open.light",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "score": 0.99
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "kit": {
+              "w": 220,
+              "h": 900
+            },
+            "original": {
+              "w": 220,
+              "h": 900
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T08:12:43.249Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=twenty/navigation-drawer",
+      "checkedAt": "2026-12-07T10:48:49.050Z",
+      "kitHash": "kh1:sha256:fc316e5ab60fcdb0fe30175d93c585b45854c07d99843873ef41bfa301f53755",
+      "behaviour": {
+        "passed": 9,
+        "total": 9,
+        "checks": [
+          {
+            "id": "nav-landmark",
+            "pass": true,
+            "observed": {
+              "landmark": true,
+              "name": "Main"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-marked",
+            "pass": true,
+            "observed": {
+              "marked": [
+                "Companies"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "nav-links-reachable",
+            "pass": true,
+            "observed": {
+              "reached": [
+                "Companies",
+                "People",
+                "Opportunities",
+                "Tasks",
+                "Notes",
+                "Dashboards",
+                "Automations",
+                "Campaigns"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-follows-link",
+            "pass": true,
+            "observed": {
+              "name": "People",
+              "moved": false,
+              "runs": 1,
+              "url": "http://localhost:3421/demo/?part=twenty/navigation-drawer"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-expands",
+            "pass": true,
+            "observed": {
+              "name": "Automations",
+              "before": 8,
+              "after": 11,
+              "expanded": "true",
+              "collapsed": "false"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "switcher-opens",
+            "pass": true,
+            "observed": {
+              "opened": "true",
+              "menu": true,
+              "closed": "false",
+              "focus": {
+                "on": true,
+                "tag": "button",
+                "name": "NNorthstar Demo"
+              }
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "controls-named",
+            "pass": true,
+            "observed": {
+              "total": 15,
+              "unnamed": []
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"NNorthstar Demo\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Search\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Collapse sidebar\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Home\"",
+                "visible": true
+              },
+              {
+                "name": "button \"AI\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Settings\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Edit navigation\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Companies\"",
+                "visible": true
+              },
+              {
+                "name": "a \"People\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Opportunities\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Tasks\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Notes\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Dashboards\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Automations\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Campaigns\"",
+                "visible": true
+              },
+              {
+                "name": "hr \"Resize navigation drawer\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "open.light",
+                "open.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.953,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.953,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            },
+            "render": "kit-open-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-drawer",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Northstar Demo, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Search"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Home, current item"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, AI"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T10:48:54.410Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3020/objects/companies",
+      "checkedAt": "2026-12-07T08:12:43.249Z",
+      "behaviour": {
+        "passed": 5,
+        "total": 9,
+        "checks": [
+          {
+            "id": "nav-landmark",
+            "pass": false,
+            "note": "the drawer is not a navigation landmark (no nav element or role): a screen reader can't jump to it",
+            "observed": {
+              "landmark": false,
+              "name": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-marked",
+            "pass": true,
+            "observed": {
+              "marked": [
+                "Companies"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "nav-links-reachable",
+            "pass": true,
+            "observed": {
+              "reached": [
+                "Companies",
+                "People",
+                "Opportunities",
+                "Tasks",
+                "Notes",
+                "Dashboards",
+                "Automations",
+                "Campaigns"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-follows-link",
+            "pass": false,
+            "note": "Enter on \"People\" neither navigated nor fired kesai:run",
+            "observed": {
+              "name": "People",
+              "moved": false,
+              "runs": 0,
+              "url": "http://localhost:3020/objects/companies"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-expands",
+            "pass": true,
+            "observed": {
+              "name": "Automations",
+              "before": 8,
+              "after": 11,
+              "expanded": "true",
+              "collapsed": "false"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "switcher-opens",
+            "pass": true,
+            "observed": {
+              "opened": "true",
+              "menu": true,
+              "closed": "false",
+              "focus": {
+                "on": true,
+                "tag": "div",
+                "name": "NNorthstar Demo"
+              }
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "controls-named",
+            "pass": true,
+            "observed": {
+              "total": 16,
+              "unnamed": []
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "1 of 16 Tab stops show neither an outline nor a box-shadow (button \"Edit navigation\")",
+            "observed": [
+              {
+                "name": "div \"NNorthstar Demo\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Search\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Collapse sidebar\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Home\"",
+                "visible": true
+              },
+              {
+                "name": "button \"AI\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Settings\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Edit navigation\"",
+                "visible": false
+              },
+              {
+                "name": "a \"Companies\"",
+                "visible": true
+              },
+              {
+                "name": "a \"People\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Opportunities\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Tasks\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Notes\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Dashboards\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Automations\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Campaigns\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Resize navigation drawer\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "Still violated, as on the original. axe color-contrast (serious, 1 node): Elements must meet minimum color contrast ratio thresholds; in default.light, hover.light, focus.light, open.light",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 100,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 220,
+                "h": 900
+              },
+              "original": {
+                "w": 220,
+                "h": 900
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-drawer",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Northstar Demo, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Search"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Home, current item, not disabled"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, AI, not disabled"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:12:50.430Z"
+      }
+    }
+  ]
+}

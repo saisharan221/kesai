@@ -38,11 +38,18 @@
  *   focus     keyboard focus put on a cell (the adapter's `focusCell`, else a click)
  */
 import type { Page } from "playwright";
+import { boardState } from "./board.ts";
+import { chartPanelState } from "./chartpanel.ts";
 import type { OriginalState } from "./data.ts";
+import { fieldsState } from "./fields.ts";
+import { filterBarState } from "./filterbar.ts";
+import { metricsBarState } from "./metricsbar.ts";
+import { settingsFormState } from "./settingsform.ts";
 import { type Adapter, ensureClosed, openPart } from "./suite.ts";
 import { tbFocusCell } from "./table.ts";
 import { tabsState } from "./tabs.ts";
 import { standing } from "./toolbar.ts";
+import { worldMapState } from "./worldmap.ts";
 
 export const FREEZE_CSS =
   "*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}";
@@ -99,7 +106,7 @@ export function ordinalOf(note: string | undefined): number | null {
 export function toolOf(note: string | undefined): string | null {
   const n = note ?? "";
   return (
-    /over the ([\w-]+(?: [\w-]+)?) (?:tool|card)/i.exec(n)?.[1] ??
+    /over the ([\w-]+(?: [\w-]+)?) (?:tool|link|card)\b/i.exec(n)?.[1] ??
     /^([\w-]+(?: [\w-]+)?) made the active tool/i.exec(n)?.[1] ??
     null
   );
@@ -207,8 +214,22 @@ async function tableState(
 
 async function standingState(page: Page, a: Adapter, state: OriginalState): Promise<string | null> {
   const phone = state.variant === "phone";
+  const chart = await chartPanelState(page, a, state);
+  if (chart !== undefined) return chart;
   const tabs = await tabsState(page, a, state);
   if (tabs !== undefined) return tabs;
+  const bar = await metricsBarState(page, a, state);
+  if (bar !== undefined) return bar;
+  const filters = await filterBarState(page, a, state);
+  if (filters !== undefined) return filters;
+  const map = await worldMapState(page, a, state);
+  if (map !== undefined) return map;
+  const board = await boardState(page, a, state);
+  if (board !== undefined) return board;
+  const form = await settingsFormState(page, a, state);
+  if (form !== undefined) return form;
+  const fields = await fieldsState(page, a, state);
+  if (fields !== undefined) return fields;
   const table = await tableState(page, a, state);
   if (table !== undefined) return table;
   switch (state.state) {
@@ -246,7 +267,7 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
       return null;
     }
     case "open": {
-      // A card with a fold (a breakdown, "Show more"): its first collapsed toggle, clicked.
+      // A card or drawer with a fold (a breakdown, a collapsed group): its first toggle, clicked.
       const toggle = page.locator(a.part).first().locator(a.expand).first();
       if (!(await toggle.count())) return "the part has no collapsible section (no expand toggle)";
       await toggle.click();
