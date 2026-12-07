@@ -163,22 +163,68 @@ function designCard() {
 }
 
 // -----------------------------------------------------------------------------
-// 3. /design/tells: one tell, framed as a specimen so the card itself never reads as slop.
+// 3. /design/tells: the index of tells itself, set as plain type. No slop imagery, so the card can
+// never be mistaken for the thing it warns about. Names and numbers are the first tells in
+// packages/core/src/design-playbook.ts, in order.
 // -----------------------------------------------------------------------------
+const TELL_NAMES = [
+  "Eyebrow above every heading",
+  "Heading + subtitle + description",
+  "Same fact said twice",
+  "Orphan labels and sprinkled pills",
+  "Text where it doesn't earn its place",
+  "Sentence-length buttons",
+  "Hype vocabulary and AI rhythm",
+  "Fake specificity",
+  "Dot separators and status dots",
+];
+
 function tellsCard() {
+  const rows = TELL_NAMES.map(
+    (n, i) =>
+      `<li><span class="n">${String(i + 1).padStart(2, "0")}</span>${n}</li>`,
+  ).join("");
   return page(
     "Kesai Tells",
     /* html */ `
-    <img src="${media("tell-glow.webp")}" style="left:340px; top:60px; width:900px; height:570px; object-fit:cover; object-position:0% 50%; border-radius:14px 0 0 0" alt="" />
+    <ol class="tells">${rows}</ol>
     <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:26px">
       <div style="display:flex; align-items:center; gap:16px">
         ${mark(52)}
         <span class="wordmark" style="font-size:56px">Kesai</span>
       </div>
-      <p class="line" style="font-size:26px; color:#b4b8c2; width:220px">
-        30 patterns that give AI-made UI away. This is one.
+      <p class="line" style="font-size:26px; color:#b4b8c2; width:270px">
+        30 tells of AI&#8209;generated UI, and the fix for each.
       </p>
     </div>`,
+    /* css */ `
+      .tells {
+        position: absolute;
+        left: 440px;
+        top: 60px;
+        right: 0;
+        list-style: none;
+        border-top: 1px solid #262931;
+      }
+      .tells li {
+        display: flex;
+        align-items: baseline;
+        gap: 28px;
+        padding: 15px 0;
+        border-bottom: 1px solid #262931;
+        font-size: 30px;
+        font-weight: 550;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .tells .n {
+        width: 36px;
+        font-size: 20px;
+        font-weight: 600;
+        color: #6f7380;
+        font-variant-numeric: tabular-nums;
+      }
+    `,
   );
 }
 
