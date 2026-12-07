@@ -1,0 +1,355 @@
+{
+  "capturedAt": "2026-12-07T12:08:13.776Z",
+  "instance": {
+    "tag": "v0.167.23",
+    "commit": "9e9493b037fd86566ba61561c6d06420885b0e05"
+  },
+  "source": {
+    "chosen": {
+      "path": "frontend/src/pages/secret-manager/OverviewPage/components/EnvironmentSelect/EnvironmentSelect.tsx",
+      "line": 42,
+      "component": "EnvironmentSelect",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/pages/secret-manager/OverviewPage/components/EnvironmentSelect/EnvironmentSelect.tsx#L42",
+      "text": "export function EnvironmentSelect({"
+    },
+    "tagged": {
+      "path": "frontend/src/components/v3/generic/Command/Command.tsx",
+      "line": 86,
+      "component": "CommandInput",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/components/v3/generic/Command/Command.tsx#L86",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "environments.environment-select.default.light.webp",
+      "box": {
+        "x": 0.212,
+        "y": 0.3126,
+        "w": 0.2389,
+        "h": 0.3067
+      },
+      "rect": {
+        "x": 317.3333435058594,
+        "y": 293.3333435058594,
+        "width": 320.0000305175781,
+        "height": 252.00003051757812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.892,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "environments.environment-select.default.dark.webp",
+      "box": {
+        "x": 0.212,
+        "y": 0.3126,
+        "w": 0.2389,
+        "h": 0.3067
+      },
+      "rect": {
+        "x": 317.3333435058594,
+        "y": 293.3333435058594,
+        "width": 320.0000305175781,
+        "height": 252.00003051757812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#141617",
+        "observed": "#141617",
+        "share": 0.809,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "environments.environment-select.default.phone.webp",
+      "box": {
+        "x": 0.0846,
+        "y": 0.295,
+        "w": 0.8821,
+        "h": 0.327
+      },
+      "rect": {
+        "x": 45,
+        "y": 261,
+        "width": 320,
+        "height": 252
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.934,
+        "distance": 3
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "environments.environment-select.filled.light.webp",
+      "box": {
+        "x": 0.212,
+        "y": 0.3126,
+        "w": 0.2389,
+        "h": 0.19
+      },
+      "rect": {
+        "x": 317.3333435058594,
+        "y": 293.3333435058594,
+        "width": 320.0000305175781,
+        "height": 147
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfcfc",
+        "share": 0.878,
+        "distance": 5
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "environments.environment-select.filled.dark.webp",
+      "box": {
+        "x": 0.212,
+        "y": 0.3126,
+        "w": 0.2389,
+        "h": 0.19
+      },
+      "rect": {
+        "x": 317.3333435058594,
+        "y": 293.3333435058594,
+        "width": 320.0000305175781,
+        "height": 147
+      },
+      "background": {
+        "pass": true,
+        "measured": "#141617",
+        "observed": "#141617",
+        "share": 0.715,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-moves-in",
+      "check": "Opening it from the keyboard moves focus into it",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_2p_"
+        ]
+      },
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_jp_"
+        ]
+      },
+      {
+        "id": "aria-required-parent",
+        "impact": "critical",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_kc_"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 3,
+        "targets": [
+          "#radix-_r_k1_",
+          "#radix-_r_k4_",
+          "#radix-_r_k7_"
+        ]
+      }
+    ],
+    "passes": 22,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T12:07:55.127Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#19191c"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #d6d6d7"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "252px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "320px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#141617",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #2b2c30",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T12:07:55.174Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0522,
+          "y": 0.0645,
+          "w": 0.8955,
+          "h": 0.871
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0522,
+          "y": 0.0645,
+          "w": 0.8955,
+          "h": 0.871
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/environments.environment-select.keys.light.webm",
+      "frames": [
+        "recordings/environments.environment-select.keys.01.light.webp",
+        "recordings/environments.environment-select.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 9410
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Brightfern Labs, current page"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T12:08:13.776Z"
+  },
+  "refusedHosts": []
+}

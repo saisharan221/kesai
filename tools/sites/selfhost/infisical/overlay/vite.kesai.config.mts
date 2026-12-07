@@ -11,7 +11,11 @@ const API = `http://127.0.0.1:${process.env.INFISICAL_API_PORT ?? 13100}`;
 
 export default defineConfig((env) =>
   mergeConfig(
-    { plugins: [kesaiSourceTags({ repoRoot: path.resolve(__dirname, ".."), include: ["frontend/src"] })] },
+    {
+      plugins: [
+        kesaiSourceTags({ repoRoot: path.resolve(__dirname, ".."), include: ["frontend/src"] }),
+      ],
+    },
     mergeConfig((base as (e: typeof env) => object)(env), {
       server: {
         host: "127.0.0.1",

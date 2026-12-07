@@ -48,7 +48,8 @@ const SECRETS: [string, string, string[]][] = [
 ];
 const value = (key: string, env: string) => {
   if (key === "API_BASE_URL") return `https://api.${env}.lantern.example`;
-  if (key === "DATABASE_URL") return `postgres://lantern:fake-password@db.${env}.example:5432/lantern`;
+  if (key === "DATABASE_URL")
+    return `postgres://lantern:fake-password@db.${env}.example:5432/lantern`;
   if (key === "REDIS_URL") return `redis://cache.${env}.example:6379`;
   if (key === "LOG_LEVEL") return env === "prod" ? "warn" : "debug";
   if (key === "FEATURE_WAITLIST") return "true";
@@ -89,8 +90,17 @@ async function main() {
   const token = boot.identity.credentials.token;
   // The first-run wizard is skipped: this instance is configured by the seed.
   await call(token, "PATCH", "/v1/admin/config", { onboardingCompleted: true }).catch(() =>
-    execFileSync("docker", ["exec", "kesai-pg", "psql", "-U", "postgres", "-d", "infisical", "-c",
-      'update super_admin set "onboardingCompleted" = true']),
+    execFileSync("docker", [
+      "exec",
+      "kesai-pg",
+      "psql",
+      "-U",
+      "postgres",
+      "-d",
+      "infisical",
+      "-c",
+      'update super_admin set "onboardingCompleted" = true',
+    ]),
   );
   for (const [i, p] of PROJECTS.entries()) {
     const { project } = await call(token, "POST", "/v1/projects", {

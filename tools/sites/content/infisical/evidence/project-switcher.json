@@ -1,0 +1,346 @@
+{
+  "capturedAt": "2026-12-07T12:09:34.864Z",
+  "instance": {
+    "tag": "v0.167.23",
+    "commit": "9e9493b037fd86566ba61561c6d06420885b0e05"
+  },
+  "source": {
+    "chosen": {
+      "path": "frontend/src/layouts/ProjectLayout/components/ProjectSelect/ProjectSelect.tsx",
+      "line": 241,
+      "component": "ProjectSelect",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/layouts/ProjectLayout/components/ProjectSelect/ProjectSelect.tsx#L241",
+      "text": "export const ProjectSelect = () => {"
+    },
+    "tagged": {
+      "path": "frontend/src/components/v3/generic/Command/Command.tsx",
+      "line": 86,
+      "component": "CommandInput",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/components/v3/generic/Command/Command.tsx#L86",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "projects-switch.project-switcher.default.light.webp",
+      "box": {
+        "x": 0.3884,
+        "y": 0.0326,
+        "w": 0.2833,
+        "h": 0.3135
+      },
+      "rect": {
+        "x": 571.3333129882812,
+        "y": 41.33333206176758,
+        "width": 384,
+        "height": 258.1093864440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.926,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "projects-switch.project-switcher.default.dark.webp",
+      "box": {
+        "x": 0.3884,
+        "y": 0.0326,
+        "w": 0.2833,
+        "h": 0.3135
+      },
+      "rect": {
+        "x": 571.3333129882812,
+        "y": 41.33333206176758,
+        "width": 384,
+        "height": 258.1093864440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#141617",
+        "observed": "#141617",
+        "share": 0.755,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "projects-switch.project-switcher.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.035,
+        "w": 1,
+        "h": 0.3343
+      },
+      "rect": {
+        "x": 8,
+        "y": 41.5,
+        "width": 384,
+        "height": 258.109375
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.954,
+        "distance": 3
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "projects-switch.project-switcher.filled.light.webp",
+      "box": {
+        "x": 0.3884,
+        "y": 0.0326,
+        "w": 0.2833,
+        "h": 0.2074
+      },
+      "rect": {
+        "x": 571.3333129882812,
+        "y": 41.33333206176758,
+        "width": 384,
+        "height": 162.70312118530273
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfbfb",
+        "share": 0.956,
+        "distance": 7
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "projects-switch.project-switcher.filled.dark.webp",
+      "box": {
+        "x": 0.3884,
+        "y": 0.0326,
+        "w": 0.2833,
+        "h": 0.2074
+      },
+      "rect": {
+        "x": 571.3333129882812,
+        "y": 41.33333206176758,
+        "width": 384,
+        "height": 162.70312118530273
+      },
+      "background": {
+        "pass": true,
+        "measured": "#141617",
+        "observed": "#141617",
+        "share": 0.685,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-moves-in",
+      "check": "Opening it from the keyboard moves focus into it",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_2_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_ia_ > .flex-1.flex-col[data-kesai-component=\"ProjectSelectInner\"] > .text-\\[11px\\].text-muted[data-kesai-component=\"ProjectSelectInner\"]"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 3,
+        "targets": [
+          "#radix-_r_ia_",
+          "#radix-_r_ib_",
+          "#radix-_r_ic_"
+        ]
+      }
+    ],
+    "passes": 24,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T12:09:16.620Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#19191c"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #d6d6d7"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "258.1px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "384px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#141617",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #2b2c30",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T12:09:16.644Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0443,
+          "y": 0.0632,
+          "w": 0.9114,
+          "h": 0.874
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0443,
+          "y": 0.0632,
+          "w": 0.9114,
+          "h": 0.874
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/projects-switch.project-switcher.keys.light.webm",
+      "frames": [
+        "recordings/projects-switch.project-switcher.keys.01.light.webp",
+        "recordings/projects-switch.project-switcher.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 9539
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Brightfern Labs, current page"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T12:09:34.863Z"
+  },
+  "refusedHosts": []
+}

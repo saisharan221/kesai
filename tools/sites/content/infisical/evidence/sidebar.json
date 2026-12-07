@@ -1,0 +1,260 @@
+{
+  "capturedAt": "2026-12-07T12:04:31.868Z",
+  "instance": {
+    "tag": "v0.167.23",
+    "commit": "9e9493b037fd86566ba61561c6d06420885b0e05"
+  },
+  "source": {
+    "chosen": {
+      "path": "frontend/src/components/v3/generic/Sidebar/Sidebar.tsx",
+      "line": 169,
+      "component": "Sidebar",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/components/v3/generic/Sidebar/Sidebar.tsx#L169",
+      "text": "function Sidebar({"
+    },
+    "tagged": {
+      "path": "frontend/src/components/v3/generic/Sidebar/Sidebar.tsx",
+      "line": 229,
+      "component": "Sidebar",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/components/v3/generic/Sidebar/Sidebar.tsx#L229",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "secrets.sidebar.default.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 0.1778,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "width": 256,
+        "height": 852
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f5f5f5",
+        "observed": "#f5f5f5",
+        "share": 0.943,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "secrets.sidebar.default.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 0.1778,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "width": 256,
+        "height": 852
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0e1014",
+        "observed": "#141615",
+        "share": 0.824,
+        "distance": 9
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "secrets.sidebar.hover.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 0.1778,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "width": 256,
+        "height": 852
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f5f5f5",
+        "observed": "#f5f5f5",
+        "share": 0.943,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "secrets.sidebar.hover.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 0.1778,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "width": 256,
+        "height": 852
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0e1014",
+        "observed": "#141715",
+        "share": 0.829,
+        "distance": 9
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches",
+      "check": "Tab reaches a control in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          "span[data-kesai-component=\"ProjectNav\"]",
+          ".truncate[data-kesai-component=\"SidebarCollapsibleGroup\"]"
+        ]
+      }
+    ],
+    "passes": 13,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T12:04:13.263Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#19191c"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "852px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "256px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T12:04:13.359Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/secrets.sidebar.keys.light.webm",
+      "frames": [
+        "recordings/secrets.sidebar.keys.01.light.webp",
+        "recordings/secrets.sidebar.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8509
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Brightfern Labs, current page"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, switch-org, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T12:04:31.868Z"
+  },
+  "refusedHosts": []
+}

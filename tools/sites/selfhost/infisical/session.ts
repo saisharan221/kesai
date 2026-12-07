@@ -5,9 +5,15 @@ import { ADMIN } from "./seed/seed.ts";
 
 export const origin = `http://localhost:${process.env.INFISICAL_PORT ?? 3100}`;
 
+/** Its refresh cookie rotates on use: a saved session works once. */
+export const freshLogin = true;
+
 export async function login(page: Page): Promise<void> {
   await page.goto(`${origin}/login`, { waitUntil: "load" });
-  await page.locator('input[type="email"], input[name="email"], input[placeholder*="mail" i]').first().fill(ADMIN.email);
+  await page
+    .locator('input[type="email"], input[name="email"], input[placeholder*="mail" i]')
+    .first()
+    .fill(ADMIN.email);
   const password = page.locator('input[type="password"]');
   if (!(await password.isVisible())) await page.keyboard.press("Enter");
   await password.fill(ADMIN.password);

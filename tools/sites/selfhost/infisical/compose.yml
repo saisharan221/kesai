@@ -2,6 +2,7 @@
 services:
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--maxmemory", "200mb", "--maxmemory-policy", "noeviction"]
+    command:
+      ["redis-server", "--save", "", "--maxmemory", "200mb", "--maxmemory-policy", "noeviction"]
     ports: ["127.0.0.1:16100:6379"]
     mem_limit: 256m

@@ -1,0 +1,32 @@
+{
+  "site": "infisical",
+  "repo": "https://github.com/Infisical/infisical",
+  "commit": "9e9493b037fd86566ba61561c6d06420885b0e05",
+  "generatedAt": "2026-12-07T12:25:46.589Z",
+  "files": {
+    "frontend/src/components/v3/generic/Sheet/Sheet.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "frontend/src/components/v3/generic/Sidebar/Sidebar.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "frontend/src/layouts/ProjectLayout/components/ProjectSelect/ProjectSelect.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "frontend/src/pages/project/AccessControlPage/components/MembersTab/components/MembersSection.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "frontend/src/pages/secret-manager/OverviewPage/components/EnvironmentSelect/EnvironmentSelect.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    }
+  }
+}
