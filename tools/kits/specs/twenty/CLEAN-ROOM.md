@@ -185,3 +185,50 @@ capture to 520px while the live render was 521px, and rescaling text by one pixe
 structure. `compare` in `tools/verify/src/visual.ts` now crops both images to their shared size
 when they differ by 2px or less, instead of rescaling one. Record fields scores 100 and the kanban
 phone 96 (was 86).
+
+## The builder (navigation drawer, kanban board, record fields)
+
+One builder agent, in its own worktree, built all three kits from the specs above. The orchestrator checked the three specs for Twenty identifiers before handing them over; the only file paths in them are Kesai's demo pages.
+
+**What it was allowed to open:**
+- the specs;
+- the three parts' state screenshots;
+- the three parts' `box`, `boxPhone` and `states` in `site.json`;
+- Kesai's own MIT code: the other clean-room kits, the proof app, and the verify suite except `original.ts`.
+
+**What it was barred from:**
+- Twenty's source in any form;
+- `tools/sites/selfhost/`;
+- the capture evidence and recordings;
+- `original.ts`;
+- the original runs in the results files;
+- this log.
+
+**What it reported opening:**
+- **Specs:** `navigation-drawer.md`, `kanban-board.md` and `record-fields.md`, plus `record-table.md` for its avatar colours.
+- **Captures:** the three parts' webp files in `content/twenty/`, and those parts' boxes and states in `site.json`.
+- **Kesai kits:** `items/twenty/record-table/` and the kit.json of `command-menu`, `filter-menu` and `umami/world-map`.
+- **Proof app:** App.tsx, states.ts, and the record-table and filter-menu demos.
+- **Kit tooling:** `create-demo.sh`, `build-proof.sh`, `serve.ts` and `manifest.ts`.
+- **Verify suite:** `nav.ts`, `board.ts`, `fields.ts`, `states.ts`, `visual.ts`, `run.ts` (lines 95–260), `toolbar.ts` and `cli.ts`.
+- **Other:** `node_modules`. It did no web searches.
+
+**Three slips, none of them source:**
+- **Navigation drawer:** its first CLI run printed five lines of the original's screen-reader transcript (Tab-stop names). That showed the workspace switcher is named "Northstar Demo", and the builder dropped an extra aria-label it had added. After that it filtered the CLI output.
+- **Kanban board:** a `jq` query on its own scratch result printed the original's colour-contrast note (a node count and state names).
+- **All three:** the CLI's summary line shows the original's pass count.
+
+**Departures from the specs:**
+- **Kanban stage tags:** axe failed the Proposal and Customer tags in light mode (about 4.3:1 and 4.15:1), though the spec says tags pass. The builder darkened their text to `#007560` and `#8f6200`.
+- **Navigation drawer focus ring:** it is 1.34px at a −0.67px offset, not the spec's 2px outside. That matches the captured pixels; the spec's ring scored 83 on the focus state.
+- **Spec files:** biome reformatted the three spec files (whitespace only), so that lint passes.
+
+### Result
+
+| Kit | Checks (kit / original) | Look | Size |
+|---|---|---|---|
+| twenty/navigation-drawer | 9/9 / 5/9 | 92–99 | 1.00 |
+| twenty/kanban-board | 12/12 / 5/13 | 97–99 | ≥0.999 |
+| twenty/record-fields | 9/9 / 3/9 | 91–97 | 1.00 |
+
+All three have axe 0, and the gate fails only on review and kit-host.
