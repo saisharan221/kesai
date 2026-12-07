@@ -2,7 +2,7 @@ import { THEME_COLOR } from "@cc/ui";
 import { ClerkProvider, useUser } from "@clerk/tanstack-react-start";
 import { PostHogProvider, usePostHog } from "@posthog/react";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AppSidebar } from "../components/AppSidebar.tsx";
 import { CommandMenu } from "../components/CommandMenu.tsx";
 import { ConsentBanner } from "../components/ConsentBanner.tsx";
@@ -13,24 +13,23 @@ import { ShortlistTray } from "../components/ShortlistTray.tsx";
 import { THEME_BOOT_SCRIPT } from "../components/ThemeToggle.tsx";
 import { Toaster } from "../components/Toaster.tsx";
 import { fetchRootShell } from "../lib/catalog.functions.ts";
-import { buildGtmConsentBootScript } from "../lib/consent.ts";
+import {
+  buildGtmConsentBootScript,
+  CONSENT_CHANGE_EVENT,
+  type ConsentRecord,
+  hasAnalyticsConsent,
+} from "../lib/consent.ts";
+import {
+  onPostHogReady,
+  POSTHOG_OPTIONS,
+  POSTHOG_TOKEN,
+  syncPostHogConsent,
+} from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { registerWebMcpTools } from "../lib/webmcp.ts";
 import appCss from "../styles/app.css?url";
 
 const GTM_BOOT_SCRIPT = buildGtmConsentBootScript();
-const rawPostHogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
-const postHogToken =
-  typeof rawPostHogToken === "string" && rawPostHogToken.trim() ? rawPostHogToken.trim() : undefined;
-const rawPostHogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
-const postHogHost =
-  typeof rawPostHogHost === "string" && rawPostHogHost.trim() ? rawPostHogHost.trim() : undefined;
-
-if (typeof window !== "undefined" && !postHogToken && import.meta.env.DEV) {
-  console.error(
-    "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
-  );
-}
 
 /** Kesai says "Log in" (not "Sign in", which is one glance away from "Sign up"); Clerk's own
  *  dialogs follow so the button and the dialog it opens use the same words. */
@@ -114,21 +113,9 @@ function RootComponent() {
       <Outlet />
     </RootDocument>
   );
-  const appWithPostHog = postHogToken ? (
-    <PostHogProvider
-      apiKey={postHogToken}
-      options={{
-        ...(postHogHost ? { api_host: postHogHost } : {}),
-        capture_exceptions: true,
-        debug: import.meta.env.DEV,
-        logs: {
-          serviceName: "kesai-web",
-          environment: import.meta.env.MODE,
-        },
-        tracing_headers: typeof window !== "undefined" ? [window.location.hostname] : [],
-      }}
-    >
-      {clerkPublishableKey ? <PostHogIdentity /> : null}
+  const appWithPostHog = POSTHOG_TOKEN ? (
+    <PostHogProvider apiKey={POSTHOG_TOKEN} options={POSTHOG_OPTIONS}>
+      <PostHogBridge clerkEnabled={Boolean(clerkPublishableKey)} />
       {app}
     </PostHogProvider>
   ) : (
@@ -144,6 +131,34 @@ function RootComponent() {
   );
 }
 
+function PostHogBridge({ clerkEnabled }: { clerkEnabled: boolean }) {
+  const posthog = usePostHog();
+  const [ready, setReady] = useState(false);
+  const [analyticsConsent, setAnalyticsConsent] = useState(false);
+
+  useEffect(() => {
+    setAnalyticsConsent(hasAnalyticsConsent());
+    const unsubscribeReady = onPostHogReady(() => {
+      setReady(true);
+    });
+    const onConsentChange = (event: Event) => {
+      const detail = (event as CustomEvent<ConsentRecord | undefined>).detail;
+      const allowed =
+        typeof detail?.analytics === "boolean" ? detail.analytics : hasAnalyticsConsent();
+      setAnalyticsConsent(allowed);
+      if (posthog) syncPostHogConsent(posthog, allowed);
+    };
+    window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+    return () => {
+      unsubscribeReady();
+      window.removeEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+    };
+  }, [posthog]);
+
+  if (!ready || !clerkEnabled || !analyticsConsent) return null;
+  return <PostHogIdentity />;
+}
+
 function PostHogIdentity() {
   const { isLoaded, user } = useUser();
   const posthog = usePostHog();
@@ -154,16 +169,24 @@ function PostHogIdentity() {
   const username = user?.username;
 
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!isLoaded || !posthog || !hasAnalyticsConsent()) return;
+
+    const resetPreservingConsent = () => {
+      posthog.reset();
+      if (hasAnalyticsConsent()) {
+        // `reset()` restores the default opted-out state under `opt_out_capturing_by_default`.
+        posthog.opt_in_capturing({ captureEventName: false });
+      }
+    };
 
     if (!userId) {
-      if (identifiedUserId.current) posthog.reset();
+      if (identifiedUserId.current) resetPreservingConsent();
       identifiedUserId.current = null;
       return;
     }
 
     if (identifiedUserId.current === userId) return;
-    if (identifiedUserId.current) posthog.reset();
+    if (identifiedUserId.current) resetPreservingConsent();
 
     posthog.identify(userId, {
       ...(email ? { email } : {}),

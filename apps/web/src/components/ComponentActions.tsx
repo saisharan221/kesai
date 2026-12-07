@@ -2,11 +2,10 @@ import { bundleSource, type CompareEntry, type SourceFile } from "@cc/core";
 import { button, cn, Icon, iconButton, menuItem } from "@cc/ui";
 import { usePostHog } from "@posthog/react";
 import { useEffect, useRef, useState } from "react";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { creditOf, loadSourceFiles } from "./CompareGrid.tsx";
-
-const postHogConfigured = Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim());
 
 /** The prompt that hands this component to a coding agent through the Kesai MCP server. */
 export function mcpPrompt(e: Pick<CompareEntry, "lib" | "item" | "library" | "title">): string {
@@ -65,16 +64,19 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
       bundleSource(credit, files, site.SITE_NAME, lang),
     ].join("\n");
 
+  const eventProps = { lib: e.lib, item: e.item, adapter: e.adapter };
   const htmlOnly = e.adapter === "html" || !e.install;
   const primary = () => {
     if (htmlOnly) {
       return withFiles((f) => {
         copyText(bundleSource(credit, f, site.SITE_NAME, lang), "Code copied with credit");
-        if (postHogConfigured) posthog.capture("component_source_copied", { copy_type: "source" });
+        if (POSTHOG_ENABLED) {
+          posthog?.capture("component_source_copied", { ...eventProps, copy_type: "source" });
+        }
       });
     }
     copyText(e.install, "Install command copied");
-    if (postHogConfigured) posthog.capture("component_install_copied");
+    if (POSTHOG_ENABLED) posthog?.capture("component_install_copied", eventProps);
   };
 
   return (
@@ -94,8 +96,11 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
           data-tip={picked ? "Shortlisted" : "Shortlist"}
           onClick={() => {
             const added = shortlist.toggle(e.id);
-            if (postHogConfigured) {
-              posthog.capture(added ? "shortlist_item_added" : "shortlist_item_removed");
+            if (POSTHOG_ENABLED) {
+              posthog?.capture(
+                added ? "shortlist_item_added" : "shortlist_item_removed",
+                eventProps,
+              );
             }
             toast(added ? "Shortlisted" : "Removed", "ok");
           }}
@@ -141,9 +146,15 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
                 onClick={() => {
                   setMenu(false);
                   withFiles((f) => {
-                    copyText(bundleSource(credit, f, site.SITE_NAME, lang), "Code copied with credit");
-                    if (postHogConfigured) {
-                      posthog.capture("component_source_copied", { copy_type: "source" });
+                    copyText(
+                      bundleSource(credit, f, site.SITE_NAME, lang),
+                      "Code copied with credit",
+                    );
+                    if (POSTHOG_ENABLED) {
+                      posthog?.capture("component_source_copied", {
+                        ...eventProps,
+                        copy_type: "source",
+                      });
                     }
                   });
                 }}
@@ -160,8 +171,11 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
                 setMenu(false);
                 withFiles((f) => {
                   copyText(forClaude(f), "Prompt copied for Claude");
-                  if (postHogConfigured) {
-                    posthog.capture("component_source_copied", { copy_type: "agent_prompt" });
+                  if (POSTHOG_ENABLED) {
+                    posthog?.capture("component_source_copied", {
+                      ...eventProps,
+                      copy_type: "agent_prompt",
+                    });
                   }
                 });
               }}
@@ -177,7 +191,7 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
         className={button("secondary", "md", "w-full")}
         onClick={() => {
           copyText(mcpPrompt(e), "MCP prompt copied");
-          if (postHogConfigured) posthog.capture("component_mcp_prompt_copied");
+          if (POSTHOG_ENABLED) posthog?.capture("component_mcp_prompt_copied", eventProps);
         }}
         data-tip="Paste into Claude Code, Cursor or any agent with the Kesai MCP server"
       >

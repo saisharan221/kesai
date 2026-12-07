@@ -127,6 +127,36 @@ describe("security headers", () => {
     expect(directive("frame-src")).toContain("https://www.googletagmanager.com");
   });
 
+  it("allows PostHog ingestion and asset hosts only when postHogHost is configured", () => {
+    const without = contentSecurityPolicy(prod);
+    expect(without).not.toContain("posthog.com");
+
+    const euCsp = contentSecurityPolicy({
+      ...prod,
+      postHogHost: "https://eu.i.posthog.com",
+    });
+    const directive = (csp: string, name: string) =>
+      csp.split("; ").find((d) => d.startsWith(`${name} `)) ?? "";
+    expect(directive(euCsp, "script-src")).toContain("https://eu-assets.i.posthog.com");
+    expect(directive(euCsp, "connect-src")).toContain(
+      "https://eu.i.posthog.com https://eu-assets.i.posthog.com",
+    );
+
+    // Custom proxy origin is deduplicated cleanly and invalid URLs are ignored.
+    const proxyCsp = contentSecurityPolicy({
+      ...prod,
+      postHogHost: "https://ph.kesai.dev/ingest",
+    });
+    expect(directive(proxyCsp, "script-src")).toContain("https://ph.kesai.dev");
+    expect(directive(proxyCsp, "connect-src").match(/https:\/\/ph\.kesai\.dev/g)?.length).toBe(1);
+
+    const invalid = contentSecurityPolicy({
+      ...prod,
+      postHogHost: "javascript:alert(1)",
+    });
+    expect(invalid).not.toContain("javascript:");
+  });
+
   it("sets HSTS and CSP on self-hosted HTTPS hosts and skips localhost", () => {
     const selfHosted = securityHeaders({
       ...prod,
