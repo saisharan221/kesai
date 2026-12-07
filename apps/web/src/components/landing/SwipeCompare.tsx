@@ -7,7 +7,7 @@
 // screenshot in the same place until its live preview has rendered, so the frame is never empty.
 import { button, chip, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { animate } from "motion";
+import { animate, inView } from "motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PREVIEW_SANDBOX } from "../../lib/preview-sandbox.ts";
 import { EASE_IN_OUT, onceInView, reduceMotion, useReveal } from "../../lib/reveal.ts";
@@ -61,14 +61,29 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
     intro.current = null;
   };
 
-  // Previews load only once the frame is near; the intro sweep then shows what the line does.
+  // The live previews start loading a screen ahead, so they've usually rendered by the time the
+  // frame is seen and the placeholder screenshot never shows.
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const stop = inView(
+      el,
+      () => {
+        setArmed(true);
+        stop();
+      },
+      { margin: "100% 0px 100% 0px" },
+    );
+    return stop;
+  }, []);
+
+  // The intro sweep shows what the line does once the frame is actually in view.
   useEffect(() => {
     const el = frameRef.current;
     if (!el) return;
     return onceInView(
       el,
       () => {
-        setArmed(true);
         if (reduceMotion()) return;
         intro.current = animate(50, [50, 74, 28, 50], {
           duration: 2.6,
@@ -177,7 +192,6 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
             title={`${s.library} ${pair.label.toLowerCase()}, live`}
             src={s.src}
             sandbox={PREVIEW_SANDBOX}
-            loading="lazy"
             referrerPolicy="no-referrer"
             data-loaded={loaded[side] ? "" : undefined}
             onLoad={() => {
@@ -235,6 +249,13 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
         style={{ "--pos": "50%", "--h": `${frameH}px` } as React.CSSProperties}
         data-reveal="lead"
       >
+        {/* Once this pair is live, warm the other pairs' pages so switching tabs is quick. */}
+        {loaded.left && loaded.right
+          ? pairs
+              .filter((p) => p !== pair)
+              .flatMap((p) => [p.left.src, p.right.src])
+              .map((src) => <link key={src} rel="prefetch" href={src} />)
+          : null}
         {/* Right sits underneath; left is on top, clipped at the line. */}
         {sideFrame("right")}
         {sideFrame("left")}
