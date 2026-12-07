@@ -1,0 +1,58 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/command-bar.json",
+  "registryPath": "r/medusa/command-bar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/command-bar.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-command-bar.tsx",
+    "tests/command-bar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "count-announced",
+      "note": "The selection count is a polite live region (role=\"status\"), so the new count is spoken; Medusa's is plain text."
+    },
+    {
+      "check": "shortcut-exposed",
+      "note": "Each command carries aria-keyshortcuts with its key; Medusa shows the key in a <kbd> only."
+    },
+    {
+      "check": "command-focus-visible",
+      "note": "A focused command shows an inset ring in Medusa's interactive blue; Medusa only lightens its background, a small step on the dark pill."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Open <CommandBar> while rows are selected; inside its Bar put a Value with the count, a Seperator and one Command per action, each with its own key.",
+  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "sourceFiles": [
+    "packages/design-system/ui/src/components/command-bar/command-bar.tsx",
+    "packages/design-system/ui/src/utils/is-input-element.ts",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "CommandBar, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:3297ab852ccee15245e1eaa4766a0e526c4dd088028a1874a2fdbf2e5c908f66"
+}

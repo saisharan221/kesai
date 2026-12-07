@@ -69,6 +69,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
   },
+  "medusa/command-bar": {
+    hover: [{ hover: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
+    focus: [{ focus: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
+  },
   "medusa/prompt-dialog": {
     hover: [{ hover: withText("[data-kesai-part] button", "Cancel") }],
     focus: [{ focus: withText("[data-kesai-part] button", "Delete") }],
