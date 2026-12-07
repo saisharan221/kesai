@@ -130,13 +130,15 @@ function mainCard() {
     "Kesai",
     /* html */ `
     <img src="${dataUri(WALL_PATH)}" style="top:-24px; right:-200px; width:1420px" alt="" />
-    <div class="brand" style="left:80px; top:240px; flex-direction:column; align-items:flex-start; gap:28px">
+    <div class="brand" style="left:80px; top:196px; flex-direction:column; align-items:flex-start; gap:28px">
       <div style="display:flex; align-items:center; gap:22px">
         ${mark(76)}
         <span class="wordmark" style="font-size:88px">Kesai</span>
       </div>
-      <p class="line" style="font-size:28px; color:#b4b8c2; max-width:420px">
-        Open&#8209;source UI components,<br />compared across libraries.
+      <!-- Numbers from the live catalogue (649 libraries, 125,904 components on 2026-12-07),
+           rounded down so the card stays true as it grows. -->
+      <p class="line" style="font-size:30px; color:#c4c8d2; max-width:470px">
+        <b style="color:#f4f5f8; font-weight:650">125,000+</b> open&#8209;source UI components from 600+ libraries. Compare them, and your AI agent installs the one you pick.
       </p>
     </div>`,
   );
