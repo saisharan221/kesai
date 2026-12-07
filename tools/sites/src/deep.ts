@@ -20,6 +20,7 @@ import { cropMargin, cropRect } from "./build.ts";
 import { newCaptureContext, WEBP } from "./capture.ts";
 import { CONTENT_DIR } from "./paths.ts";
 import { screenReaderTool, spokenSince, startScreenReader } from "./screenreader.ts";
+import { findFfmpeg, slimRecording } from "./slim.ts";
 import { parseColor, toHex } from "./specs.ts";
 
 // ---------------------------------------------------------------------------------------------
@@ -853,6 +854,8 @@ export async function recordFlow(
 ): Promise<{ recording: Recording; screenReader: ScreenReaderRun }> {
   const variant = opts.variant ?? "light";
   const viewport = opts.viewport ?? { width: 1440, height: 900 };
+  // Before recording, not after: the raw webm is re-encoded to fit the budget (slim.ts).
+  const ffmpeg = findFfmpeg();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kesai-rec-"));
   const context = await newCaptureContext(browser, opts.site, variant, viewport, {
     recordVideo: { dir: tmp, size: { width: 960, height: 600 } },
@@ -909,6 +912,8 @@ export async function recordFlow(
   const file = path.join(dir, `${base}.${variant}.webm`);
   if (!video || !fs.existsSync(video)) throw new Error(`${base}: no video was recorded`);
   fs.copyFileSync(video, file);
+  const slim = slimRecording(file, ffmpeg);
+  if (slim) fs.writeFileSync(file, slim.data);
   fs.rmSync(tmp, { recursive: true, force: true });
   return {
     recording: {

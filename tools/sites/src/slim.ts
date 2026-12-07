@@ -11,6 +11,9 @@
  * Keyboard-flow recordings (`recordings/*.webm`) over the budget's 300 KB are re-encoded as VP9
  * at a higher CRF (same size and frame rate; needs ffmpeg), the smallest CRF that fits.
  *
+ * Capture runs both on what it writes (teardown.ts `screenshotState`, deep.ts `recordFlow`), so
+ * a new capture lands within budget without running this by hand.
+ *
  * Idempotent: a screenshot whose outside is already flat is left alone. Screen screenshots
  * (`<screen>.<variant>.webp`, the page's hero and gallery card) are not touched.
  */
@@ -34,26 +37,30 @@ interface Slimmed {
   data: Buffer;
 }
 
-/** True when every pixel outside `rect` is one colour. */
+/** True when the image outside `rect` is already one colour. Lossy webp rings a little where the
+ * fill meets the part, so a sample may sit a few levels off the tone and 1 in 100 may stray. */
 async function outsideIsFlat(
   img: Buffer,
   rect: { left: number; top: number; width: number; height: number },
 ): Promise<boolean> {
   const { data, info } = await sharp(img).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width, height, channels } = info;
-  let first: number | null = null;
+  let tone: number[] | null = null;
+  let samples = 0;
+  let off = 0;
   for (let y = 0; y < height; y += 3) {
     for (let x = 0; x < width; x += 3) {
       const inside =
         x >= rect.left && x < rect.left + rect.width && y >= rect.top && y < rect.top + rect.height;
       if (inside) continue;
       const i = (y * width + x) * channels;
-      const v = ((data[i] ?? 0) << 16) | ((data[i + 1] ?? 0) << 8) | (data[i + 2] ?? 0);
-      if (first === null) first = v;
-      else if (Math.abs(v - first) > 0x030303) return false;
+      const v = [data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0];
+      tone ??= v;
+      samples++;
+      if (v.some((c, k) => Math.abs(c - (tone?.[k] ?? 0)) > 6)) off++;
     }
   }
-  return true;
+  return off <= samples / 100;
 }
 
 export async function slimFile(
@@ -80,14 +87,34 @@ export async function slimFile(
 /** The budget's cap for one recording; re-encode above this. */
 const WEBM_MAX = 300 * 1024;
 
+export const FFMPEG_PATHS = [
+  "/opt/homebrew/bin/ffmpeg",
+  "/usr/local/bin/ffmpeg",
+  "/usr/bin/ffmpeg",
+];
+
+/** ffmpeg to run: `$FFMPEG`, a usual install path, or `ffmpeg` on PATH. Throws, saying how to
+ * get it, when none runs: a raw Playwright webm is several times the budget. */
+export function findFfmpeg(): string {
+  const tried = [process.env.FFMPEG, ...FFMPEG_PATHS, "ffmpeg"].filter((c): c is string => !!c);
+  for (const bin of tried) {
+    if (spawnSync(bin, ["-hide_banner", "-version"], { stdio: "ignore" }).status === 0) return bin;
+  }
+  throw new Error(
+    "ffmpeg not found: recordings are re-encoded with it to fit the 300 KB budget. Install it " +
+      `(brew install ffmpeg, apt-get install ffmpeg) or set FFMPEG to its path. Tried: ${tried.join(", ")}`,
+  );
+}
+
 /** Re-encode a recording at the lowest CRF that fits under WEBM_MAX, or null if it already fits. */
-export function slimRecording(file: string): Slimmed | null {
+export function slimRecording(file: string, ffmpeg?: string): Slimmed | null {
   const before = fs.statSync(file).size;
   if (before <= WEBM_MAX) return null;
+  const bin = ffmpeg ?? findFfmpeg();
   const tmp = path.join(os.tmpdir(), `kesai-slim-${process.pid}.webm`);
   for (const crf of [36, 40, 44, 48, 52]) {
     const r = spawnSync(
-      "ffmpeg",
+      bin,
       [
         "-v",
         "error",

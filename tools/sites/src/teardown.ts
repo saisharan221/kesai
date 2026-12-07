@@ -13,10 +13,12 @@ import { normalizeBox, type PartBox, type PartState, type ScreenVariant } from "
 import axe from "axe-core";
 import type { Page } from "playwright";
 import sharp from "sharp";
+import { cropMargin } from "./build.ts";
 import { WEBP } from "./capture.ts";
 import { stateImageFile } from "./content.ts";
 import { type BackgroundCheck, type Box, crossCheckBackground } from "./crosscheck.ts";
 import { CONTENT_DIR } from "./paths.ts";
+import { slimFile } from "./slim.ts";
 
 export type { PartState };
 export type Variant = ScreenVariant;
@@ -109,6 +111,9 @@ export async function shootState(
   const file = stateImageFile(opts.site, opts.screen, opts.part, opts.state, opts.variant);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await sharp(png).webp(WEBP).toFile(file);
+  // Only the box crop is ever read: flatten the rest now so the file fits the budget (slim.ts).
+  const slim = await slimFile(file, box, cropMargin({ pad }));
+  if (slim) fs.writeFileSync(file, slim.data);
   const inner: Box = {
     x: rect.x / vp.width,
     y: rect.y / vp.height,
