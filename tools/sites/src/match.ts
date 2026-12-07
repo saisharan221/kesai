@@ -44,15 +44,31 @@ export class ThumbStore {
 
   async fetch(thumb: string): Promise<string | null> {
     const file = this.file(thumb);
-    if (fs.existsSync(file)) return file;
+    // Cached: open it rather than test for it, so there is no check-then-use gap.
+    try {
+      fs.closeSync(fs.openSync(file, "r"));
+      return file;
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
+    }
     const url = new URL(thumb.replace(/^\/+/, ""), `${this.origin.replace(/\/+$/, "")}/`);
+    // Thumbnails come from the configured previews origin only, never another host.
+    if (url.origin !== new URL(this.origin).origin) {
+      console.warn(`[match] ${thumb} is not on ${this.origin}`);
+      return null;
+    }
     const res = await fetch(url);
     if (!res.ok) {
       console.warn(`[match] ${url} returned ${res.status}`);
       return null;
     }
     fs.mkdirSync(this.dir, { recursive: true });
-    fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+    try {
+      // "wx": never overwrite a file another run wrote meanwhile.
+      fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()), { flag: "wx" });
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+    }
     return file;
   }
 

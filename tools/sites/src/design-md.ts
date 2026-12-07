@@ -241,7 +241,8 @@ const lineUrl = (base: string, line: number) => `${base}#L${line}`;
 function cell(t: Token): string {
   const v =
     t.resolved && t.resolved !== t.value ? `\`${t.resolved}\` (\`${t.value}\`)` : `\`${t.value}\``;
-  return v.replace(/\|/g, "\\|");
+  // Escape backslashes too, so a value ending in `\` cannot un-escape the next pipe.
+  return v.replace(/[\\|]/g, "\\$&");
 }
 
 export function renderDesignMd(input: DesignMdInput, urls: Map<string, string>): string {
@@ -457,11 +458,9 @@ function buildExcalidraw(root: string): Built {
   }));
   // open-color is a dependency (MIT), not in the repo: read the installed copy and link its tag.
   const ocPkg = JSON.parse(
-    execFileSync("cat", [join(dir, "node_modules/open-color/package.json")], { encoding: "utf8" }),
+    readFileSync(join(dir, "node_modules/open-color/package.json"), "utf8"),
   ) as { version: string };
-  const ocText = execFileSync("cat", [join(dir, "node_modules/open-color/open-color.scss")], {
-    encoding: "utf8",
-  });
+  const ocText = readFileSync(join(dir, "node_modules/open-color/open-color.scss"), "utf8");
   const palette = parseScssVariables(ocText);
   const tokens = resolveTokens(
     files.flatMap((f) => parseCustomProperties(f, product.darkBlock)),

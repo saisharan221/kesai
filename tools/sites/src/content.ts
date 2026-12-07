@@ -425,11 +425,7 @@ export function formatSite(site: Site): string {
   // Collapse small objects ({ x, y, w, h } and { id, score }) onto one line for readable diffs.
   return `${json.replace(
     /\{\n\s+"(x|id)": ([^\n]+)\n(?:\s+"[a-z]+": [^\n{}[\]]+\n)+\s+\}/g,
-    (block) =>
-      block
-        .replace(/\s*\n\s*/g, " ")
-        .replace("{ ", "{ ")
-        .replace(" }", " }"),
+    (block) => block.replace(/\s*\n\s*/g, " "),
   )}\n`;
 }
 
