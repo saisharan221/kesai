@@ -136,7 +136,7 @@ function mainCard() {
         <span class="wordmark" style="font-size:88px">Kesai</span>
       </div>
       <p class="line" style="font-size:28px; color:#b4b8c2; max-width:420px">
-        Every UI component,<br />compared across libraries.
+        Open&#8209;source UI components,<br />compared across libraries.
       </p>
     </div>`,
   );
