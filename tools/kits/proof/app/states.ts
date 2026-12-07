@@ -211,6 +211,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     ],
     selected: [{ click: TARGET("selected") }],
   },
+  "formbricks/share-modal": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+  },
   "calcom/new-event-type": {
     focus: [{ focus: TARGET("focus") }],
     filled: [{ type: TARGET("filled"), text: "Portfolio review" }],
