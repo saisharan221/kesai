@@ -36,38 +36,38 @@ Phone (390×844): the table root is 390 wide and about 749 tall, starting at abo
 
 ## 3. Columns, left to right [R]
 
-| x | width | Header | Header icon (Tabler set, MIT) | Body content |
-| --- | --- | --- | --- | --- |
-| 221 | 12 | (gutter, empty) | | |
-| 233 | 28 | checkbox | | row checkbox |
-| 261 | 180 | Name | building-skyscraper | record chip (avatar + name), a link |
-| 441 | 104 | Domain Name (truncates to "Domain …") | link | pill with the domain, truncated ("lumen-har…") |
-| 545 | 150 | Created by | creative-commons-sa | "API" glyph + "Kesai seed" |
-| 695 | 150 | Account Owner | user-circle | empty |
-| 845 | 150 | Creation date | calendar | "about 9 hours ago" (relative) |
-| 995 | 170 | Linkedin | brand-linkedin | empty |
-| 1165 | 170 | Address | map | city |
-| 1335 | 32 | "+" (add column) | plus | empty |
-| 1367 | rest | (filler) | | |
+| x    | width | Header                                | Header icon (Tabler set, MIT) | Body content                                   |
+| ---- | ----- | ------------------------------------- | ----------------------------- | ---------------------------------------------- |
+| 221  | 12    | (gutter, empty)                       |                               |                                                |
+| 233  | 28    | checkbox                              |                               | row checkbox                                   |
+| 261  | 180   | Name                                  | building-skyscraper           | record chip (avatar + name), a link            |
+| 441  | 104   | Domain Name (truncates to "Domain …") | link                          | pill with the domain, truncated ("lumen-har…") |
+| 545  | 150   | Created by                            | creative-commons-sa           | "API" glyph + "Kesai seed"                     |
+| 695  | 150   | Account Owner                         | user-circle                   | empty                                          |
+| 845  | 150   | Creation date                         | calendar                      | "about 9 hours ago" (relative)                 |
+| 995  | 170   | Linkedin                              | brand-linkedin                | empty                                          |
+| 1165 | 170   | Address                               | map                           | city                                           |
+| 1335 | 32    | "+" (add column)                      | plus                          | empty                                          |
+| 1367 | rest  | (filler)                              |                               |                                                |
 
 The widths include each cell's 1px right border. Header and body cells line up exactly.
 
 Data rows, top to bottom. Each is name, then domain, then city; letter = avatar letter.
 
-| # | Letter | Name | Domain | City |
-| --- | --- | --- | --- | --- |
-| 1 | L | Lumen Harbor Bank | lumen-harbor.example | Luxembourg |
-| 2 | A | Aurora Kiln Ceramics | aurora-kiln.example | Aarhus |
-| 3 | P | Pinecrest Learning | pinecrest-learning.example | Ghent |
-| 4 | S | Saffron Lane Retail | saffron-lane.example | Milan |
-| 5 | I | Ironbark Security | ironbark-sec.example | Tallinn |
-| 6 | T | Tidewater Studio | tidewater-studio.example | Galway |
-| 7 | Q | Quartzline Energy | quartzline.example | Porto |
-| 8 | M | Marigold Health | marigold-health.example | Leeds |
-| 9 | H | Halcyon Freight | halcyon-freight.example | Hamburg |
-| 10 | C | Copperleaf Foods | copperleaf-foods.example | Lyon |
-| 11 | B | Bluefjord Analytics | bluefjord.example | Bergen |
-| 12 | N | Northwind Robotics | northwind-robotics.example | Rotterdam |
+| #   | Letter | Name                 | Domain                     | City       |
+| --- | ------ | -------------------- | -------------------------- | ---------- |
+| 1   | L      | Lumen Harbor Bank    | lumen-harbor.example       | Luxembourg |
+| 2   | A      | Aurora Kiln Ceramics | aurora-kiln.example        | Aarhus     |
+| 3   | P      | Pinecrest Learning   | pinecrest-learning.example | Ghent      |
+| 4   | S      | Saffron Lane Retail  | saffron-lane.example       | Milan      |
+| 5   | I      | Ironbark Security    | ironbark-sec.example       | Tallinn    |
+| 6   | T      | Tidewater Studio     | tidewater-studio.example   | Galway     |
+| 7   | Q      | Quartzline Energy    | quartzline.example         | Porto      |
+| 8   | M      | Marigold Health      | marigold-health.example    | Leeds      |
+| 9   | H      | Halcyon Freight      | halcyon-freight.example    | Hamburg    |
+| 10  | C      | Copperleaf Foods     | copperleaf-foods.example   | Lyon       |
+| 11  | B      | Bluefjord Analytics  | bluefjord.example          | Bergen     |
+| 12  | N      | Northwind Robotics   | northwind-robotics.example | Rotterdam  |
 
 These are fictional seed companies (reserved `.example` domains). Every row has Created by "Kesai seed" and Creation date "about 9 hours ago". The domain pill links to `https://<domain>`.
 
@@ -86,16 +86,16 @@ These are fictional seed companies (reserved `.example` domains). Every row has 
   - Inside it a 14×14 square avatar, radius 4px, with the record's first letter at 10px, weight 500, centred.
   - Avatar colours are picked per record from a pastel set (light background / dark foreground):
 
-    | Letters | Light bg | Light fg | Dark bg | Dark fg |
-    | --- | --- | --- | --- | --- |
-    | L, M | p3(0.914 0.904 0.865) | p3(0.227 0.209 0.173) | p3(0.177 0.17 0.152) | p3(0.906 0.887 0.855) |
-    | A, T | p3(0.821 0.941 0.959) | p3(0.108 0.232 0.277) | p3(0.063 0.216 0.277) | p3(0.757 0.919 0.962) |
-    | P | p3(0.819 0.951 0.916) | p3(0.136 0.259 0.236) | p3(0.068 0.224 0.22) | p3(0.807 0.955 0.887) |
-    | S, N | p3(0.963 0.867 0.932) | p3(0.363 0.101 0.279) | p3(0.271 0.095 0.231) | p3(0.964 0.826 0.912) |
-    | I, B | p3(0.945 0.945 0.945) | p3(0.2 0.2 0.2) | p3(0.114 0.114 0.114) | p3(0.922 0.922 0.922) |
-    | Q | p3(0.842 0.937 0.977) | p3(0.145 0.241 0.329) | p3(0.106 0.207 0.323) | p3(0.799 0.947 0.993) |
-    | H | p3(0.992 0.953 0.627) | p3(0.271 0.233 0.137) | p3(0.209 0.169 0) | p3(0.959 0.934 0.731) |
-    | C | p3(0.937 0.888 0.981) | p3(0.234 0.132 0.363) | p3(0.224 0.137 0.297) | p3(0.913 0.854 0.971) |
+    | Letters | Light bg              | Light fg              | Dark bg               | Dark fg               |
+    | ------- | --------------------- | --------------------- | --------------------- | --------------------- |
+    | L, M    | p3(0.914 0.904 0.865) | p3(0.227 0.209 0.173) | p3(0.177 0.17 0.152)  | p3(0.906 0.887 0.855) |
+    | A, T    | p3(0.821 0.941 0.959) | p3(0.108 0.232 0.277) | p3(0.063 0.216 0.277) | p3(0.757 0.919 0.962) |
+    | P       | p3(0.819 0.951 0.916) | p3(0.136 0.259 0.236) | p3(0.068 0.224 0.22)  | p3(0.807 0.955 0.887) |
+    | S, N    | p3(0.963 0.867 0.932) | p3(0.363 0.101 0.279) | p3(0.271 0.095 0.231) | p3(0.964 0.826 0.912) |
+    | I, B    | p3(0.945 0.945 0.945) | p3(0.2 0.2 0.2)       | p3(0.114 0.114 0.114) | p3(0.922 0.922 0.922) |
+    | Q       | p3(0.842 0.937 0.977) | p3(0.145 0.241 0.329) | p3(0.106 0.207 0.323) | p3(0.799 0.947 0.993) |
+    | H       | p3(0.992 0.953 0.627) | p3(0.271 0.233 0.137) | p3(0.209 0.169 0)     | p3(0.959 0.934 0.731) |
+    | C       | p3(0.937 0.888 0.981) | p3(0.234 0.132 0.363) | p3(0.224 0.137 0.297) | p3(0.913 0.854 0.971) |
 
 - **Domain pill:** inline, 20px tall, padding 4px 8px, gap 4px, radius 999px, 1px border `#d6d6d6`, background `color(display-p3 0 0 0 / 0.02)`. Text 13px `#333333`, truncated with an ellipsis to the cell width.
 - **Created by:** an "API" glyph (Tabler `api`, 14px, primary text colour), 4px gap, then "Kesai seed".
@@ -109,12 +109,12 @@ These are fictional seed companies (reserved `.example` domains). Every row has 
 
 Screenshots: `tools/sites/content/twenty/companies.record-table.<state>.<light|dark|phone>.webp` (whole page at 1.5×). Boxes are in `content/twenty/site.json`.
 
-| State | How | What changes |
-| --- | --- | --- |
-| default (light, dark, phone) | Loaded | As above |
-| hover (light, dark) | Pointer over the **third** row's name chip | That row's cells get background `color(display-p3 0 0 0 / 0.039)` light / `color(display-p3 1 1 1 / 0.059)` dark. The row's avatar keeps its colour. The hovered cell also shows the hover frame (below). |
-| selected (light, dark) | The first two rows' checkboxes clicked | Those rows' cells get background p3(0.971 0.977 0.998) light / p3(0.081 0.089 0.144) dark, a faint accent tint. Their checkboxes are checked. The header checkbox shows **indeterminate** (accent fill, white minus). |
-| focus (light, dark) | Click "Aarhus" (row 2, Address), Escape, Arrow Left | Soft focus on row 2's **Linkedin** cell. The Address cell, clicked last, still shows the hover frame with its pencil button. |
+| State                        | How                                                 | What changes                                                                                                                                                                                                          |
+| ---------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| default (light, dark, phone) | Loaded                                              | As above                                                                                                                                                                                                              |
+| hover (light, dark)          | Pointer over the **third** row's name chip          | That row's cells get background `color(display-p3 0 0 0 / 0.039)` light / `color(display-p3 1 1 1 / 0.059)` dark. The row's avatar keeps its colour. The hovered cell also shows the hover frame (below).             |
+| selected (light, dark)       | The first two rows' checkboxes clicked              | Those rows' cells get background p3(0.971 0.977 0.998) light / p3(0.081 0.089 0.144) dark, a faint accent tint. Their checkboxes are checked. The header checkbox shows **indeterminate** (accent fill, white minus). |
+| focus (light, dark)          | Click "Aarhus" (row 2, Address), Escape, Arrow Left | Soft focus on row 2's **Linkedin** cell. The Address cell, clicked last, still shows the hover frame with its pencil button.                                                                                          |
 
 **Checkbox:**
 
@@ -165,14 +165,14 @@ Every record chip link must be reachable by Tab.
 
 The verifier runs these on the rebuild and on the product. The product fails two (✗), and the rebuild must pass all.
 
-| Check | Product | Rebuild must |
-| --- | --- | --- |
-| rows-are-a-table | ✗ divs only | Expose table semantics: `role="grid"` (or a real `<table>`) with `role="row"` rows, `role="columnheader"` headers and `role="gridcell"` cells. A `<table>` with `<th scope="col">` also passes |
-| select-all | ✓ | A checkbox named "Select all rows" (`aria-label`) that checks every row |
-| row-checkbox-named | ✗ every row is "Select row" | Name each row's checkbox after its record: `aria-label="Select Lumen Harbor Bank"` |
-| checkbox-space | ✓ | Row checkboxes are focusable; Space toggles them. Native `<input type="checkbox">` or `role="checkbox"` with `aria-checked` |
-| cell-arrows | ✓ | With a cell focused (see §8 for the start), Arrow Left and Arrow Down move the focused cell |
-| row-links-reachable | ✓ | Tab reaches every record link. If you use a grid with a roving tabindex, keep the record links and checkboxes in the Tab order anyway (tabindex 0), as the product does |
+| Check               | Product                     | Rebuild must                                                                                                                                                                                   |
+| ------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| rows-are-a-table    | ✗ divs only                 | Expose table semantics: `role="grid"` (or a real `<table>`) with `role="row"` rows, `role="columnheader"` headers and `role="gridcell"` cells. A `<table>` with `<th scope="col">` also passes |
+| select-all          | ✓                           | A checkbox named "Select all rows" (`aria-label`) that checks every row                                                                                                                        |
+| row-checkbox-named  | ✗ every row is "Select row" | Name each row's checkbox after its record: `aria-label="Select Lumen Harbor Bank"`                                                                                                             |
+| checkbox-space      | ✓                           | Row checkboxes are focusable; Space toggles them. Native `<input type="checkbox">` or `role="checkbox"` with `aria-checked`                                                                    |
+| cell-arrows         | ✓                           | With a cell focused (see §8 for the start), Arrow Left and Arrow Down move the focused cell                                                                                                    |
+| row-links-reachable | ✓                           | Tab reaches every record link. If you use a grid with a roving tabindex, keep the record links and checkboxes in the Tab order anyway (tabindex 0), as the product does                        |
 
 **axe**, scoped to the table: the product has three violations (aria-command-name, color-contrast, nested-interactive). The rebuild must have **zero**:
 

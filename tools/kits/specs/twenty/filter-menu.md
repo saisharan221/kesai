@@ -47,15 +47,15 @@ With the seed data the panel is 604px tall and nothing scrolls. If the list were
 
 ### 2.1 Panel surface [R]
 
-| Property | Light | Dark |
-| --- | --- | --- |
-| Size | 320px content width; the outer box is 322×606 with its border | same |
-| Background | `color(display-p3 1 1 1 / 0.5)` | `color(display-p3 0 0 0 / 0.5)` |
-| Backdrop filter | `blur(12px) saturate(2) contrast(0.5) brightness(1.3)` | `blur(12px) saturate(2) contrast(1) brightness(1.3)` |
-| Border | 1px solid `color(display-p3 0.922 0.922 0.922)` (#ebebeb) | 1px solid `color(display-p3 0.133 0.133 0.133)` (#222222) |
-| Radius | 16px | 16px |
-| Shadow | `2px 4px 16px 0 rgba(0,0,0,0.161), 0 2px 4px 0 rgba(0,0,0,0.078)` | `2px 4px 16px 0 rgba(0,0,0,0.16), 0 2px 4px 0 rgba(0,0,0,0.08)` |
-| Text | Inter, sans-serif, 13px, weight 400, `#333333` | Inter, 13px, `#ebebeb` |
+| Property        | Light                                                             | Dark                                                            |
+| --------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- |
+| Size            | 320px content width; the outer box is 322×606 with its border     | same                                                            |
+| Background      | `color(display-p3 1 1 1 / 0.5)`                                   | `color(display-p3 0 0 0 / 0.5)`                                 |
+| Backdrop filter | `blur(12px) saturate(2) contrast(0.5) brightness(1.3)`            | `blur(12px) saturate(2) contrast(1) brightness(1.3)`            |
+| Border          | 1px solid `color(display-p3 0.922 0.922 0.922)` (#ebebeb)         | 1px solid `color(display-p3 0.133 0.133 0.133)` (#222222)       |
+| Radius          | 16px                                                              | 16px                                                            |
+| Shadow          | `2px 4px 16px 0 rgba(0,0,0,0.161), 0 2px 4px 0 rgba(0,0,0,0.078)` | `2px 4px 16px 0 rgba(0,0,0,0.16), 0 2px 4px 0 rgba(0,0,0,0.08)` |
+| Text            | Inter, sans-serif, 13px, weight 400, `#333333`                    | Inter, 13px, `#ebebeb`                                          |
 
 The table behind the panel shows through blurred. That is visible in every screenshot, so the translucent background and the blur matter for the look.
 
@@ -83,22 +83,22 @@ The table behind the panel shows through blurred. That is visible in every scree
 - **Row:** 312×32, padding 0 4px, items centred, gap 8px, radius 12px. Text 13px, weight 400, `#666666` (dark `#b3b3b3`).
 - **Icon:** 16×16 line icon, stroke width 1.6, in the row's text colour. The icon per field, all from the Tabler icon set (MIT):
 
-  | Row | Icon |
-  | --- | --- |
-  | Name | building-skyscraper |
-  | Domain Name | link |
-  | Created by | creative-commons-sa |
-  | Account Owner | user-circle |
-  | Creation date | calendar |
-  | Linkedin | brand-linkedin |
-  | Address | map |
-  | Annual Revenue | moneybag |
-  | Deleted at | calendar-minus |
-  | ID | number-123 (a "123" glyph) |
-  | Last update | calendar-clock |
-  | Updated by | user-circle |
-  | Search any field | search |
-  | Advanced filter | filter |
+  | Row              | Icon                       |
+  | ---------------- | -------------------------- |
+  | Name             | building-skyscraper        |
+  | Domain Name      | link                       |
+  | Created by       | creative-commons-sa        |
+  | Account Owner    | user-circle                |
+  | Creation date    | calendar                   |
+  | Linkedin         | brand-linkedin             |
+  | Address          | map                        |
+  | Annual Revenue   | moneybag                   |
+  | Deleted at       | calendar-minus             |
+  | ID               | number-123 (a "123" glyph) |
+  | Last update      | calendar-clock             |
+  | Updated by       | user-circle                |
+  | Search any field | search                     |
+  | Advanced filter  | filter                     |
 
   (Match the screenshots; any icon set with these shapes will do.)
 - **Label:** fills the remaining width (280px) and truncates with an ellipsis.
@@ -120,13 +120,13 @@ On the phone capture the same panel opens below the view bar. It is narrower (ab
 
 The screenshots are in `tools/sites/content/twenty/` as `companies.filter-menu.<state>.<light|dark|phone>.webp`. They are whole-page screenshots at 1.5×. The part's box is in `content/twenty/site.json` under `parts[slug=filter-menu].states[].box`, as fractions of the page.
 
-| State | How it was reached | Looks like |
-| --- | --- | --- |
-| default (light, dark, phone) | Clicked Filter | Search focused and empty; **Name** (the first row) highlighted |
-| hover (light, dark) | Pointer over the **third** row (Created by) | Name highlighted and Created by tinted |
-| focus (light, dark) | Opened, then Arrow Down twice | Highlight on the third row (Created by) |
-| filled (light, dark) | "dom" typed | Only **Domain Name** under Visible fields. Hidden fields and its label are gone. Search any field shows the query (see §4.3). Panel 320×203 |
-| empty (light) | "zzz" typed | No field rows and no section labels. Only the two footer rows; **Search any field** is highlighted |
+| State                        | How it was reached                          | Looks like                                                                                                                                  |
+| ---------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| default (light, dark, phone) | Clicked Filter                              | Search focused and empty; **Name** (the first row) highlighted                                                                              |
+| hover (light, dark)          | Pointer over the **third** row (Created by) | Name highlighted and Created by tinted                                                                                                      |
+| focus (light, dark)          | Opened, then Arrow Down twice               | Highlight on the third row (Created by)                                                                                                     |
+| filled (light, dark)         | "dom" typed                                 | Only **Domain Name** under Visible fields. Hidden fields and its label are gone. Search any field shows the query (see §4.3). Panel 320×203 |
+| empty (light)                | "zzz" typed                                 | No field rows and no section labels. Only the two footer rows; **Search any field** is highlighted                                          |
 
 ## 4. Behaviour
 
@@ -167,17 +167,17 @@ The screenshots are in `tools/sites/content/twenty/` as `companies.filter-menu.<
 
 The verifier runs these checks on the rebuild and on the product. The product fails three of them (marked ✗), and the rebuild must pass all of them.
 
-| Check | Product | Rebuild must |
-| --- | --- | --- |
-| open-with-keyboard | ✓ | Enter on the focused Filter button opens the menu |
-| open-moves-focus | ✓ | Opening puts focus in the search field |
-| search-labelled | ✗ placeholder only | Give the search field an accessible name of its own: `aria-label="Search fields"` (or a visually hidden `<label>`) |
-| type-filters | ✓ | Typing narrows the rows |
-| arrow-down-moves / arrow-up-moves | ✓ | Arrow keys move the highlight (`data-highlighted` on the row) |
-| highlight-announced | ✗ visual only | Combobox pattern: the input has `role="combobox"`, `aria-expanded`, `aria-controls` (the listbox) and `aria-activedescendant` (the highlighted row's id). Rows are `role="option"` with an `id` and `aria-selected="true"` on the highlighted one, inside `role="listbox"`. Group the sections with `role="group"` and `aria-labelledby` on their label |
-| enter-runs | ✓ | Enter on the highlighted row does §4.4 (fires `kesai:run`) |
-| escape-closes | ✓ | Escape closes |
-| escape-restores-focus | ✗ goes to body | Escape (and the close button, and choosing if it closes) returns focus to the Filter button |
+| Check                             | Product            | Rebuild must                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| open-with-keyboard                | ✓                  | Enter on the focused Filter button opens the menu                                                                                                                                                                                                                                                                                                       |
+| open-moves-focus                  | ✓                  | Opening puts focus in the search field                                                                                                                                                                                                                                                                                                                  |
+| search-labelled                   | ✗ placeholder only | Give the search field an accessible name of its own: `aria-label="Search fields"` (or a visually hidden `<label>`)                                                                                                                                                                                                                                      |
+| type-filters                      | ✓                  | Typing narrows the rows                                                                                                                                                                                                                                                                                                                                 |
+| arrow-down-moves / arrow-up-moves | ✓                  | Arrow keys move the highlight (`data-highlighted` on the row)                                                                                                                                                                                                                                                                                           |
+| highlight-announced               | ✗ visual only      | Combobox pattern: the input has `role="combobox"`, `aria-expanded`, `aria-controls` (the listbox) and `aria-activedescendant` (the highlighted row's id). Rows are `role="option"` with an `id` and `aria-selected="true"` on the highlighted one, inside `role="listbox"`. Group the sections with `role="group"` and `aria-labelledby` on their label |
+| enter-runs                        | ✓                  | Enter on the highlighted row does §4.4 (fires `kesai:run`)                                                                                                                                                                                                                                                                                              |
+| escape-closes                     | ✓                  | Escape closes                                                                                                                                                                                                                                                                                                                                           |
+| escape-restores-focus             | ✗ goes to body     | Escape (and the close button, and choosing if it closes) returns focus to the Filter button                                                                                                                                                                                                                                                             |
 
 **axe**, scoped to the open menu: the product has four violations (aria-required-children, aria-input-field-name, color-contrast, listitem). The rebuild must have **zero**. That means:
 
