@@ -3,7 +3,7 @@
   "name": "Plane",
   "url": "https://plane.so",
   "category": "productivity",
-  "summary": "Self-hostable project management: work items with state, priority, assignee and label pills, in list, board and table layouts.",
+  "summary": "Self-hostable project management: work items with property pills, shown as a list, board or table.",
   "ossAlternativeTo": "Jira",
   "captureMethod": "self-hosted",
   "licence": "AGPL-3.0",
@@ -17,6 +17,9 @@
     "fictional": true
   },
   "position": 40,
+  "logo": {
+    "source": "https://plane.so/favicon/apple-touch-icon.png"
+  },
   "hero": "work-items/state-select",
   "archived": false,
   "builtWith": [
