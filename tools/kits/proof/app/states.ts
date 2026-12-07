@@ -10,8 +10,11 @@ type Find = () => Element | null | undefined;
 type Step =
   | { focus: Find }
   | { hover: Find }
-  /** Pointer events on the target, for a highlight that JS keeps (Base UI's list rows). */
-  | { point: Find }
+  /**
+   * Pointer events on the target, for a highlight that JS keeps (Base UI's list rows): at its
+   * centre, or `at` [x, y] from its top-left (a bar on a canvas), after `delay` ms.
+   */
+  | { point: Find; at?: [number, number]; delay?: number }
   | { click: Find }
   /** Press `code` until `until` finds something (at most 20 times). */
   | { key: Find; code: string; until: Find }
@@ -135,6 +138,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       },
     ],
   },
+  "umami/pageviews-chart": {
+    // The 10 AM bar's Views, above its Visitors, where the capture's pointer was; once the bars
+    // have grown in (300ms).
+    hover: [{ point: q('[data-kesai-part="pageviews-chart"] canvas'), at: [140, 60], delay: 700 }],
+  },
   "umami/metrics-bar": {
     hover: [
       {
@@ -245,8 +253,10 @@ async function run(step: Step) {
     // A hovered element's ancestors match :hover too.
     for (let n: Element | null = el; n; n = n.parentElement) n.setAttribute("data-kesai-hover", "");
   } else if ("point" in step) {
+    if (step.delay) await wait(step.delay);
     const r = el.getBoundingClientRect();
-    const at = { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
+    const [dx, dy] = step.at ?? [r.width / 2, r.height / 2];
+    const at = { bubbles: true, clientX: r.x + dx, clientY: r.y + dy };
     for (const type of ["pointerover", "pointerenter", "pointermove"])
       el.dispatchEvent(new PointerEvent(type, { ...at, pointerType: "mouse" }));
     for (const type of ["mouseover", "mouseenter", "mousemove"])

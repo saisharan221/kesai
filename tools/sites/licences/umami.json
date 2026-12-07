@@ -2,7 +2,7 @@
   "site": "umami",
   "repo": "https://github.com/umami-software/umami",
   "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b",
-  "generatedAt": "2026-12-07T05:11:34.959Z",
+  "generatedAt": "2026-12-07T08:27:31.916Z",
   "files": {
     "public/datamaps.world.json": {
       "licence": "MIT",
@@ -24,6 +24,10 @@
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
+    "src/app/(main)/websites/[websiteId]/WebsitePage.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
@@ -33,6 +37,18 @@
       "evidence": "LICENSE at /"
     },
     "src/app/(main)/websites/[websiteId]/settings/WebsiteSettings.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/charts/BarChart.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/charts/Chart.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/components/charts/ChartTooltip.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
@@ -76,6 +92,10 @@
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
+    "src/components/metrics/Legend.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "src/components/metrics/ListTable.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
@@ -96,11 +116,19 @@
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
+    "src/components/metrics/PageviewsChart.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "src/components/metrics/WorldMap.module.css": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
     "src/components/metrics/WorldMap.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "src/lib/charts.ts": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },

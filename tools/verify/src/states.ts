@@ -27,6 +27,7 @@
  *   focus     keyboard focus put on a cell (the adapter's `focusCell`, else a click)
  */
 import type { Page } from "playwright";
+import { chartPanelState } from "./chartpanel.ts";
 import type { OriginalState } from "./data.ts";
 import { filterBarState } from "./filterbar.ts";
 import { metricsBarState } from "./metricsbar.ts";
@@ -192,6 +193,8 @@ async function tableState(
 
 async function standingState(page: Page, a: Adapter, state: OriginalState): Promise<string | null> {
   const phone = state.variant === "phone";
+  const chart = await chartPanelState(page, a, state);
+  if (chart !== undefined) return chart;
   const tabs = await tabsState(page, a, state);
   if (tabs !== undefined) return tabs;
   const bar = await metricsBarState(page, a, state);

@@ -15,6 +15,7 @@ import UmamiDateRangeDemo from "./demos/umami-date-range";
 import UmamiFilterBarDemo from "./demos/umami-filter-bar";
 import UmamiMetricsBarDemo from "./demos/umami-metrics-bar";
 import UmamiPagesTableDemo from "./demos/umami-pages-table";
+import UmamiPageviewsChartDemo from "./demos/umami-pageviews-chart";
 import UmamiWebsiteSettingsDemo from "./demos/umami-website-settings";
 import UmamiWebsiteSwitcherDemo from "./demos/umami-website-switcher";
 import UmamiWorldMapDemo from "./demos/umami-world-map";
@@ -31,6 +32,7 @@ const TITLES: Record<string, string> = {
   "umami/filter-bar": "Umami filter bar",
   "umami/metrics-bar": "Umami metrics bar",
   "umami/pages-table": "Umami pages table",
+  "umami/pageviews-chart": "Umami pageviews chart",
   "umami/website-settings": "Umami website settings form",
   "umami/website-switcher": "Umami website switcher",
   "umami/world-map": "Umami world map",
@@ -48,6 +50,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/filter-bar": UmamiFilterBarDemo,
   "umami/metrics-bar": UmamiMetricsBarDemo,
   "umami/pages-table": UmamiPagesTableDemo,
+  "umami/pageviews-chart": UmamiPageviewsChartDemo,
   "umami/website-settings": UmamiWebsiteSettingsDemo,
   "umami/website-switcher": UmamiWebsiteSwitcherDemo,
   "umami/world-map": UmamiWorldMapDemo,

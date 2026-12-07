@@ -499,6 +499,105 @@
               "checkedAt": "2026-12-07T04:47:49.895Z"
             }
           }
+        },
+        {
+          "slug": "pageviews-chart",
+          "label": "Pageviews chart",
+          "summary": "Hourly Visitors bars over paler Views bars in a panel, a centred legend, a Notes button.",
+          "type": "chart",
+          "selector": "[data-kesai-src=\"src/components/common/Panel.tsx:52\"]:has(canvas[data-kesai-src=\"src/components/charts/Chart.tsx:229\"])",
+          "pad": 8,
+          "box": { "x": 0.1889, "y": 0.2135, "w": 0.8, "h": 0.3165 },
+          "boxPhone": { "x": 0.0103, "y": 0.372, "w": 0.9795, "h": 0.628 },
+          "builtWith": {
+            "name": "Chart.js in Umami PageviewsChart",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/PageviewsChart.tsx",
+            "note": "Two overlapping bar datasets on a timeseries axis (chartjs-adapter-date-fns); tooltip is an external zen FloatingTooltip."
+          },
+          "notes": "Both series share one x slot: Visitors at 60% primary sits in front of Views at 40%, so the views overflow shows as a paler cap; hover lifts both to 90% and 70%.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "panelo/balance-chart",
+              "score": 0.764,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Vertical bars over a time axis in a bordered card, with light horizontal gridlines",
+                  "A dark-edged tooltip on hover naming the period and its values"
+                ],
+                "missing": [
+                  "Two overlapping series: Umami draws Visitors over paler Views in one primary blue",
+                  "A legend that hides a series on click",
+                  "Hourly buckets: Umami's axis follows the range, by hour, day or month"
+                ],
+                "differs": [
+                  "Stacked categories in several colours under a balance summary; Umami's card is the chart alone",
+                  "A tooltip listing every category; Umami's names one bar's count"
+                ]
+              }
+            },
+            {
+              "id": "organui/chart-bar-turnaround",
+              "score": 0.758,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Bars by time in a bordered card, value axis on the left",
+                  "Hover shows one bar's date and value"
+                ],
+                "missing": [
+                  "A second series drawn behind the first, as Umami's Views behind Visitors",
+                  "A legend row with a Notes button"
+                ],
+                "differs": [
+                  "Grey bars with dark ones for missed targets and a target line; Umami's bars are blue by series",
+                  "A title, summary and footer note; Umami's panel has none"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/charts/Chart.tsx",
+            "line": 48,
+            "component": "Chart",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/charts/Chart.tsx#L48"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Visitors bars over Views bars by hour from 8:00 AM on 6 December, the busiest 10 AM (5 visitors, 12 views)"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the 10 AM bar's Views (third bucket): both bars darken and a tooltip reads 10:00 AM - Dec 6, 2026, 12 Views"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "chart-named", "check": "The chart is exposed as one named image", "pass": false, "note": "the canvas has no role, no name and no fallback content: a screen reader skips the chart" },
+              { "id": "chart-data-reachable", "check": "Each hour's visitors and views can be read without a pointer", "pass": false, "note": "the numbers exist only on the canvas and in a pointer tooltip; the panel reads \"Visitors Views Notes\"" },
+              { "id": "legend-toggle-reachable", "check": "Tab reaches each legend item that shows or hides a series", "pass": false, "note": "the legend items are divs with a click handler: a click hides a series, the keyboard cannot" },
+              { "id": "legend-toggle-state", "check": "Each legend toggle says whether its series is shown", "pass": false, "note": "a hidden series only greys its legend text: no aria-pressed or checked state" },
+              { "id": "bar-hover-tooltip", "check": "Pointer over a bar shows its hour and count", "pass": true },
+              { "id": "notes-named", "check": "Tab reaches Notes, named by its text", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:14:50.291Z"
+            }
+          }
         }
       ]
     },

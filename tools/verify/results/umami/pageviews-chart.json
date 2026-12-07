@@ -1,0 +1,722 @@
+{
+  "behaviour": {
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      {
+        "id": "chart-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "chart-data-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "legend-toggle-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "legend-toggle-state",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "bar-hover-tooltip",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "notes-named",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.99,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.99
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 522
+          },
+          "original": {
+            "w": 1136,
+            "h": 522
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 522
+          },
+          "original": {
+            "w": 1136,
+            "h": 522
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 366,
+            "h": 522
+          },
+          "original": {
+            "w": 366,
+            "h": 522
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1136,
+            "h": 522
+          },
+          "original": {
+            "w": 1136,
+            "h": 522
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1136,
+            "h": 522
+          },
+          "original": {
+            "w": 1136,
+            "h": 522
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:33:16.328Z",
+  "kitHash": "kh1:sha256:dd7458932460913d41beb0c13815ee06a6e66e31f318edb59d5c0befe7c07586",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/umami/pageviews-chart/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/pageviews-chart/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/umami/pageviews-chart/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/umami/pageviews-chart/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/pageviews-chart/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 6,
+      "checks": [
+        {
+          "id": "chart-named",
+          "pass": false,
+          "note": "The chart's canvas has no image role or no name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "chart-data-reachable",
+          "pass": false,
+          "note": "No bar's numbers are in the panel's text: only the canvas and a pointer tooltip",
+          "kind": "keyboard"
+        },
+        {
+          "id": "legend-toggle-reachable",
+          "pass": false,
+          "note": "Tab does not reach the legend items that hide a series",
+          "kind": "keyboard"
+        },
+        {
+          "id": "legend-toggle-state",
+          "pass": false,
+          "note": "The legend items don't say whether their series is shown",
+          "kind": "keyboard"
+        },
+        {
+          "id": "bar-hover-tooltip",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "notes-named",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "visual": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 1
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 522
+            },
+            "original": {
+              "w": 1136,
+              "h": 522
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 522
+            },
+            "original": {
+              "w": 1136,
+              "h": 522
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 366,
+              "h": 522
+            },
+            "original": {
+              "w": 366,
+              "h": 522
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 1136,
+              "h": 522
+            },
+            "original": {
+              "w": 1136,
+              "h": 522
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 1136,
+              "h": 522
+            },
+            "original": {
+              "w": 1136,
+              "h": 522
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T08:26:45.801Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3453/demo/?part=umami/pageviews-chart",
+      "checkedAt": "2026-12-07T08:33:16.328Z",
+      "kitHash": "kh1:sha256:dd7458932460913d41beb0c13815ee06a6e66e31f318edb59d5c0befe7c07586",
+      "behaviour": {
+        "passed": 6,
+        "total": 6,
+        "checks": [
+          {
+            "id": "chart-named",
+            "pass": true,
+            "observed": {
+              "role": "img",
+              "name": "Visitors and views by hour"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "chart-data-reachable",
+            "pass": true,
+            "observed": {
+              "text": "Visitors and views by hour Series Visitors Views Notes Visitors and views by hour Time Visitors Views 8:00 AM - Dec 6, 2026 3 5 9:00 AM - Dec 6, 2026 3 5 10:00 AM - Dec 6, 2026 5 12 11:00 AM - Dec 6, 2026 5 10 12:00 PM - Dec 6, 2026 4 5 1:0"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "legend-toggle-reachable",
+            "pass": true,
+            "observed": [
+              {
+                "tab": 0,
+                "tag": "button"
+              },
+              {
+                "tab": 0,
+                "tag": "button"
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "legend-toggle-state",
+            "pass": true,
+            "observed": [
+              {
+                "pressed": "true",
+                "checked": null
+              },
+              {
+                "pressed": "true",
+                "checked": null
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "bar-hover-tooltip",
+            "pass": true,
+            "observed": {
+              "tip": "10:00 AM - Dec 6, 2026 12 Views"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "notes-named",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Notes"
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 522
+              },
+              "original": {
+                "w": 366,
+                "h": 522
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-past-the-chart",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Visitors, pressed"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Views, pressed"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notes"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:33:20.612Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002?date=range:1796544000000:1796633999999",
+      "checkedAt": "2026-12-07T08:26:45.801Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 6,
+        "checks": [
+          {
+            "id": "chart-named",
+            "pass": false,
+            "note": "The chart's canvas has no image role or no name",
+            "observed": {
+              "role": null,
+              "name": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "chart-data-reachable",
+            "pass": false,
+            "note": "No bar's numbers are in the panel's text: only the canvas and a pointer tooltip",
+            "observed": {
+              "text": "Visitors Views Notes"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "legend-toggle-reachable",
+            "pass": false,
+            "note": "Tab does not reach the legend items that hide a series",
+            "observed": [
+              {
+                "tab": -1,
+                "tag": "div"
+              },
+              {
+                "tab": -1,
+                "tag": "div"
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "legend-toggle-state",
+            "pass": false,
+            "note": "The legend items don't say whether their series is shown",
+            "observed": [
+              {
+                "pressed": null,
+                "checked": null
+              },
+              {
+                "pressed": null,
+                "checked": null
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "bar-hover-tooltip",
+            "pass": true,
+            "observed": {
+              "tip": "11:00 AM - Dec 6, 2026 12 Views"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "notes-named",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Notes"
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 100,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 522
+              },
+              "original": {
+                "w": 366,
+                "h": 522
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1136,
+                "h": 522
+              },
+              "original": {
+                "w": 1136,
+                "h": 522
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-past-the-chart",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notes, not expanded, has popup dialog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Path, selected, 1 control, not disabled, position 1, set size 4"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:16:00.672Z"
+      }
+    }
+  ]
+}
