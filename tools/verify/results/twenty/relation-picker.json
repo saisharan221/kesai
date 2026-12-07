@@ -1,0 +1,372 @@
+{
+  "runs": [
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3020/objects/people",
+      "checkedAt": "2026-12-07T09:08:45.898Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 13,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "search-labelled",
+            "pass": false,
+            "note": "The search field's only name is its placeholder (\"Search\"), which goes as soon as you type",
+            "observed": {
+              "ariaLabel": null,
+              "labelledby": null,
+              "label": null,
+              "placeholder": "Search"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "type-filters",
+            "pass": true,
+            "observed": {
+              "query": "noc",
+              "before": 13,
+              "after": [
+                "No Company"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrows-browse",
+            "pass": true,
+            "observed": [
+              "",
+              "No Company",
+              "Lumen Harbor Bank",
+              "No Company"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-marked",
+            "pass": true,
+            "observed": {
+              "row": "Lumen Harbor Bank",
+              "role": "option",
+              "ariaSelected": "true",
+              "ariaChecked": null,
+              "ariaCurrent": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+            "observed": {
+              "activeDescendant": null,
+              "highlightedId": null,
+              "highlightedRole": null,
+              "highlightedAriaSelected": null,
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "No Company",
+              "runs": [],
+              "urlBefore": "http://localhost:3020/objects/people",
+              "urlAfter": "http://localhost:3020/objects/people",
+              "pageChanged": true,
+              "nextStep": false,
+              "saved": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "empty-announced",
+            "pass": false,
+            "note": "Nothing says the search matched nothing",
+            "observed": {
+              "text": "No CompanyNo records foundAdd New",
+              "live": []
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus was on the trigger before Enter; after Escape it went to the document body",
+            "observed": {
+              "tag": "body",
+              "name": "",
+              "inPart": false,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": false,
+            "note": "Still violated, as on the original. axe aria-required-children (critical, 1 node): Certain ARIA roles must contain particular children; in default.light, default.dark, hover.light, hover.dark, …",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": false,
+            "note": "Still violated, as on the original. axe aria-input-field-name (serious, 2 nodes): ARIA input fields must have an accessible name; in default.light, default.dark, hover.light, hover.dark, …",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "New: the original did not violate this. axe color-contrast (serious, 1 node): Elements must meet minimum color contrast ratio thresholds; in empty.light",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 96,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 254
+              },
+              "original": {
+                "w": 200,
+                "h": 254
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 254
+              },
+              "original": {
+                "w": 200,
+                "h": 254
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.968,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 254
+              },
+              "original": {
+                "w": 200,
+                "h": 254
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.941,
+            "colour": 0.99,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 254
+              },
+              "original": {
+                "w": 200,
+                "h": 254
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 254
+              },
+              "original": {
+                "w": 200,
+                "h": 254
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 254
+              },
+              "original": {
+                "w": 200,
+                "h": 254
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 152
+              },
+              "original": {
+                "w": 200,
+                "h": 152
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.979,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 152
+              },
+              "original": {
+                "w": 200,
+                "h": 152
+              }
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 152
+              },
+              "original": {
+                "w": 200,
+                "h": 152
+              }
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.979,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 152
+              },
+              "original": {
+                "w": 200,
+                "h": 152
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "textbox, placeholder Search"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T09:08:52.695Z"
+      }
+    }
+  ]
+}

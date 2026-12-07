@@ -127,3 +127,157 @@ Names: `RecordTable` and `FilterMenu` come from the part slugs Kesai chose, not 
 | ------------ | -------------------------------------------------------------------------------------------------- | --- | ---- | ----- |
 | filter-menu  | 14/14 (7/14): fixes search-labelled, highlight-announced, escape-restores-focus and four axe rules | 0   | 0.91 | 0.994 |
 | record-table | 9/9 (4/6 plus 3 axe): fixes rows-are-a-table, row-checkbox-named and three axe rules               | 0   | 0.97 | 1.00  |
+
+# Clean-room log: Twenty navigation drawer, kanban board and record fields
+
+Same rules: a spec writer who saw Twenty, and builders who won't. Branch `t3/twenty-captures-2`
+wrote the captures, the verify modules (`nav.ts`, `board.ts`, `fields.ts`) and the specs; no kit
+code.
+
+## Navigation drawer
+
+The spec writer saw the running product on :3020 (DOM, computed styles, keyboard behaviour), the
+captures, and these Twenty files at `39f1800726f42361ac719098c9e96965cf490047` (`twenty/v2.68.1`):
+
+- `packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx`:
+  the defining line, for the capture's source link.
+- `packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawerItem.tsx`:
+  a search for `radius`, `height`, `padding`, `gap` and `font-weight` lines (values only), to
+  explain a 16px radius that renders like 8px.
+- `packages/twenty-ui/design-tokens/pipeline/__tests__/buildThemeCss.test.ts` and
+  `buildThemeCss.ts`: a search for the medium border radius, which showed the 16px squircle
+  variant (values only).
+
+The spec (`specs/twenty/navigation-drawer.md`) holds only what the product shows ([R]) and the
+screenshots measure ([S]), with no code and no Twenty identifiers.
+
+## Kanban board
+
+The spec writer saw the running product on :3020 (the Opportunities "By Stage" board: DOM,
+computed styles, keyboard moves left cancelled with Escape so no card changed stage), the
+captures, and these Twenty files at the same commit:
+
+- `packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx`: the
+  defining line, for the capture's source link.
+- `packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumnCardsContainer.tsx`:
+  lines 39–43, to confirm which element holds a column's cards (for the verify adapter's
+  selectors).
+
+The spec (`specs/twenty/kanban-board.md`) holds only what the product shows ([R]) and the
+screenshots measure ([S]), with no code and no Twenty identifiers.
+
+## Record fields
+
+The spec writer saw the running product on :3020 (Lumen Harbor Bank's record page: DOM, computed
+styles, each editor opened and left with Escape, which discards; checked by reloading), the
+captures, and one Twenty file at the same commit:
+
+- `packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx`: the
+  defining line (found with a search), for the capture's source link.
+
+The spec (`specs/twenty/record-fields.md`) holds only what the product shows ([R]) and the
+screenshots measure ([S]), with no code and no Twenty identifiers.
+
+## Verify fix found on the way
+
+Twenty's record fields scored 89 against itself: the stored box (four decimals) cropped the
+capture to 520px while the live render was 521px, and rescaling text by one pixel cost ~7%
+structure. `compare` in `tools/verify/src/visual.ts` now crops both images to their shared size
+when they differ by 2px or less, instead of rescaling one. Record fields scores 100 and the kanban
+phone 96 (was 86).
+
+## The builder (navigation drawer, kanban board, record fields)
+
+One builder agent, in its own worktree, built all three kits from the specs above. The orchestrator checked the three specs for Twenty identifiers before handing them over; the only file paths in them are Kesai's demo pages.
+
+**What it was allowed to open:**
+
+- the specs;
+- the three parts' state screenshots;
+- the three parts' `box`, `boxPhone` and `states` in `site.json`;
+- Kesai's own MIT code: the other clean-room kits, the proof app, and the verify suite except `original.ts`.
+
+**What it was barred from:**
+
+- Twenty's source in any form;
+- `tools/sites/selfhost/`;
+- the capture evidence and recordings;
+- `original.ts`;
+- the original runs in the results files;
+- this log.
+
+**What it reported opening:**
+
+- **Specs:** `navigation-drawer.md`, `kanban-board.md` and `record-fields.md`, plus `record-table.md` for its avatar colours.
+- **Captures:** the three parts' webp files in `content/twenty/`, and those parts' boxes and states in `site.json`.
+- **Kesai kits:** `items/twenty/record-table/` and the kit.json of `command-menu`, `filter-menu` and `umami/world-map`.
+- **Proof app:** App.tsx, states.ts, and the record-table and filter-menu demos.
+- **Kit tooling:** `create-demo.sh`, `build-proof.sh`, `serve.ts` and `manifest.ts`.
+- **Verify suite:** `nav.ts`, `board.ts`, `fields.ts`, `states.ts`, `visual.ts`, `run.ts` (lines 95–260), `toolbar.ts` and `cli.ts`.
+- **Other:** `node_modules`. It did no web searches.
+
+**Three slips, none of them source:**
+
+- **Navigation drawer:** its first CLI run printed five lines of the original's screen-reader transcript (Tab-stop names). That showed the workspace switcher is named "Northstar Demo", and the builder dropped an extra aria-label it had added. After that it filtered the CLI output.
+- **Kanban board:** a `jq` query on its own scratch result printed the original's colour-contrast note (a node count and state names).
+- **All three:** the CLI's summary line shows the original's pass count.
+
+**Departures from the specs:**
+
+- **Kanban stage tags:** axe failed the Proposal and Customer tags in light mode (about 4.3:1 and 4.15:1), though the spec says tags pass. The builder darkened their text to `#007560` and `#8f6200`.
+- **Navigation drawer focus ring:** it is 1.34px at a −0.67px offset, not the spec's 2px outside. That matches the captured pixels; the spec's ring scored 83 on the focus state.
+- **Spec files:** biome reformatted the three spec files (whitespace only), so that lint passes.
+
+### Result
+
+| Kit                      | Checks (kit / original) | Look  | Size   |
+| ------------------------ | ----------------------- | ----- | ------ |
+| twenty/navigation-drawer | 9/9 / 5/9               | 92–99 | 1.00   |
+| twenty/kanban-board      | 12/12 / 5/13            | 97–99 | ≥0.999 |
+| twenty/record-fields     | 9/9 / 3/9               | 91–97 | 1.00   |
+
+All three have axe 0, and the gate fails only on review and kit-host.
+
+# Clean-room log: Twenty view picker, sort menu and relation picker
+
+Same rules. Thread "Twenty captures" captured the three parts and wrote one spec each; builders
+come later, each from the spec and the screenshots only.
+
+## View picker: files the spec writer opened in Twenty's source
+
+All paths relative to the Twenty repo at `39f1800726f42361ac719098c9e96965cf490047`.
+
+- A directory listing of `packages/twenty-front/src/modules/views/view-picker/components/`, to find
+  the capture's source link.
+- `packages/twenty-front/src/modules/views/view-picker/components/ViewPickerDropdown.tsx` and
+  `ViewPickerListContent.tsx`: only the lines that declare the exported component, and (for the
+  list) the lines that render elements, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/view-picker.md` comes from the running app ([R]) or the screenshots
+([S]); none was read from source.
+
+## Sort menu: files the spec writer opened in Twenty's source
+
+- A text search of `packages/twenty-front/src` for the rows' test id, which named
+  `packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx`
+  (and its stories file, not opened).
+- `ObjectSortDropdownButton.tsx`: only the line declaring the exported component and the lines
+  that open elements, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/sort-menu.md` comes from the running app ([R]) or the screenshots
+([S]).
+
+## Relation picker: files the spec writer opened in Twenty's source
+
+- A text search of `packages/twenty-front/src/modules/object-record/record-picker` for the names
+  of the search field and skeleton row elements seen in the running app's DOM tags, which named
+  `packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx`.
+- That file: only the line declaring the exported component and the line that opens the search
+  field element, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/relation-picker.md` comes from the running app ([R]) or the
+screenshots ([S]); none was read from source.
+
+## filter-menu re-score fix (builder side, kits-more-2)
+
+The current verifier compares at one scale, and under it filter-menu scored 89: the kit box was 320×606 against the captured 320×604. The spec (§2/§3) gives a 320px content box with its 1px border outside it (outer 322×606). The kit had counted the border inside its box, so the panel's border is now drawn as a 1px box-shadow ring outside the box. The score is back to 93 (size 1.0, 14/14). Worked from the spec and the verifier's own report only; no Twenty source was read.

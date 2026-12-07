@@ -1,0 +1,62 @@
+{
+  "site": "umami",
+  "screen": "overview",
+  "part": "filter-bar",
+  "title": "Umami filter bar",
+  "description": "Umami's applied-filter bar: a sunken strip of bordered chips (bold label, muted operator, bold value, an x), with icon-only Save segment and Clear all and their tooltips. Standalone: plain elements with zen's classes, no react-zen, English inlined.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "filters-listed",
+      "note": "The chips are a list, so a screen reader says how many filters apply. In Umami they are divs."
+    },
+    {
+      "check": "filter-remove-reachable",
+      "note": "Each chip's x is a button that Tab reaches. In Umami it is an icon with only a click handler."
+    },
+    {
+      "check": "filter-remove-keyboard",
+      "note": "Enter or Space on a chip's x removes that filter. In Umami the x cannot take focus, so the keyboard cannot remove one filter."
+    },
+    {
+      "check": "filter-remove-named",
+      "note": "The x is named for its filter (Remove filter: Path is /guides/sync). In Umami it has no name."
+    },
+    {
+      "check": "clear-all-named",
+      "note": "Clear all is named Clear all. In Umami the words are only in its tooltip, so the button has no name."
+    }
+  ],
+  "sourceFiles": [
+    "src/components/input/FilterBar.tsx",
+    "src/app/(main)/websites/[websiteId]/WebsiteControls.tsx",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Row, Text, Icon, Button and Tooltip structure and styles"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "umami-filter-bar.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "filter-bar.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/filter-bar.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <FilterBar filters={[{ name, label, operator, value }]} onRemove onClearAll onSaveSegment /> under your Filter button; it renders nothing with no filters.",
+  "theme": "Umami's colours as --umami-* variables on the bar (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami."
+}

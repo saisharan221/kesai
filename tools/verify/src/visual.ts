@@ -274,7 +274,30 @@ export function align(
   return best;
 }
 
+/** The top-left `width`×`height` of a raster. */
+function cropTo(r: Raster, width: number, height: number): Raster {
+  if (r.width === width && r.height === height) return r;
+  const data = new Uint8Array(width * height * 3);
+  for (let y = 0; y < height; y++)
+    data.set(r.data.subarray(y * r.width * 3, (y * r.width + width) * 3), y * width * 3);
+  return { data, width, height };
+}
+
+/** Sizes this close are the same box rounded differently: crop, don't rescale one of them. */
+export const SAME_SIZE_PX = 2;
+
 export async function compare(a: Raster, b: Raster): Promise<VisualScore> {
+  // A box stored to four decimals and a live render can round a pixel apart (520 vs 521 wide).
+  // Rescaling text by one pixel costs ~7% structure, so crop both to the size they share.
+  if (
+    (a.width !== b.width || a.height !== b.height) &&
+    Math.abs(a.width - b.width) <= SAME_SIZE_PX &&
+    Math.abs(a.height - b.height) <= SAME_SIZE_PX
+  ) {
+    const w = Math.min(a.width, b.width);
+    const h = Math.min(a.height, b.height);
+    [a, b] = [cropTo(a, w, h), cropTo(b, w, h)];
+  }
   const [na, nb] = await normalise(a, b);
   // Limits from the original's own height at this width, not the padded one.
   const ownHeight = Math.max(1, Math.round((a.height * na.width) / a.width));

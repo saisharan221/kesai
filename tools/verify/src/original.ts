@@ -83,6 +83,104 @@ export const ORIGINALS: Record<string, Original> = {
       focusCell: { click: "text=Aarhus", keys: ["Escape", "ArrowLeft"] },
     },
   },
+  "twenty/navigation-drawer": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      // The drawer stands on the page: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src$="DefaultLayoutNavigationDrawer.tsx:21"]',
+      // Page links and collapsible group toggles share one row component.
+      item: '[data-kesai-src$="NavigationDrawerItem.tsx:320"]',
+      highlighted: '[data-kesai-src$="NavigationDrawerItem.tsx:320"][aria-current="page"]',
+      expand: '[data-kesai-src$="NavigationDrawerItem.tsx:320"][aria-expanded="false"]',
+      switcher: '[data-kesai-src$="MultiWorkspaceDropdownButton.tsx:56"]',
+      ready: '[data-kesai-src$="NavigationDrawerItem.tsx:320"]',
+    },
+  },
+  "twenty/kanban-board": {
+    url: "http://localhost:3020/objects/opportunities",
+    adapter: {
+      // The board stands on the page: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src$="RecordBoard.tsx:56"]',
+      // The cards: draggable buttons straight inside each column's card list.
+      item: '[data-kesai-src$="RecordBoardColumnCardsContainer.tsx:41"] > [role="button"]',
+      highlighted:
+        '[data-kesai-src$="RecordBoardColumnCardsContainer.tsx:41"] > [aria-pressed="true"]',
+      // Each column's stage tag opens the column menu.
+      expand: '[data-kesai-src$="RecordBoardColumnHeader.tsx:239"][aria-expanded="false"]',
+      column: '[data-kesai-src$="RecordBoardColumn.tsx:82"]',
+      ready: '[data-kesai-src$="RecordBoardColumnCardsContainer.tsx:41"] > [role="button"]',
+    },
+  },
+  "twenty/record-fields": {
+    url: "http://localhost:3020/object/company/2f487e24-ed82-4ae0-904f-45faa1e62b6b",
+    adapter: {
+      // The field list stands on the record page: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src$="FieldsWidget.tsx:124"]',
+      // Each field's value, beside its label in the same row.
+      item: '[data-kesai-src$="RecordInlineCellContainer.tsx:128"]',
+      expand: '[data-kesai-src$="FieldsWidgetGroupContainer.tsx:78"][aria-expanded="false"]',
+      // The empty value the edit checks type into (Linkedin); Escape leaves it empty.
+      focusCell: {
+        click:
+          '[data-kesai-src$="RecordInlineCellContainer.tsx:92"]:has-text("Linkedin") [data-kesai-src$="RecordInlineCellContainer.tsx:128"]',
+      },
+      ready: '[data-kesai-src$="RecordInlineCellContainer.tsx:128"]',
+    },
+  },
+  "twenty/view-picker": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      part: 'div[id^="view-picker-"]:not([id$="-options"])',
+      trigger: '[aria-controls^="view-picker-"][aria-controls$="-options"]',
+      openKey: "Enter",
+      // The button takes no keyboard focus: the original opens only by pointer.
+      clickOpen: true,
+      input: "[data-kesai-none]",
+      item: 'div[id^="view-picker-"] button:not([aria-label="More options"])',
+      highlighted: 'div[id^="view-picker-"] button[data-highlighted]',
+      expand: "[data-kesai-none]",
+      ready: "text=Lumen Harbor Bank",
+    },
+  },
+  "twenty/sort-menu": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      part: '[role="dialog"][data-dropdown-content]:has(input[aria-label="Search fields"])',
+      trigger: '[data-kesai-el="StyledRightSection"] > button[aria-haspopup="dialog"]',
+      openKey: "Enter",
+      input: 'input[aria-label="Search fields"]',
+      item: "[data-dropdown-option-item]",
+      // The highlight is real focus on the row (roving focus), not an attribute.
+      highlighted: "[data-dropdown-option-item]:focus",
+      // The Ascending / Descending select at the top of the menu.
+      expand: '[role="button"][aria-haspopup="dialog"][aria-expanded="false"]',
+      ready: "text=Lumen Harbor Bank",
+    },
+  },
+  "twenty/relation-picker": {
+    url: "http://localhost:3020/objects/people",
+    adapter: {
+      part: '[data-kesai-component="RecordTableCellEditMode"][data-kesai-el="StyledOverlayPortalLayer"] [data-kesai-component="LegacyDropdownContent"]',
+      // The soft-focus frame on the first row's Company cell; Enter opens the picker from it.
+      trigger: '[data-kesai-src*="RecordTableCellFocusedPortalContent"]',
+      openKey: "Enter",
+      input: '[data-kesai-component="LegacyDropdownContent"] input[placeholder="Search"]',
+      // The label, not the whole row: a row's first text line is the avatar's letter.
+      item: '[data-kesai-component="LegacyDropdownContent"] button[role="option"] > span:nth-child(2)',
+      highlighted:
+        '[data-kesai-component="LegacyDropdownContent"] button[role="option"][data-highlighted] > span:nth-child(2)',
+      expand: "[data-kesai-none]",
+      ready: "text=Nadia Brannstrom",
+      // A click on the Company chip opens the company; click the empty Phones cell beside it,
+      // leave its editor, and step left onto Company.
+      before: { click: { x: 995, y: 137 }, keys: ["Escape", "ArrowLeft"] },
+      // Choosing a company saves it: abort GraphQL mutations so the instance never changes.
+      blockWrites: true,
+    },
+  },
   "umami/website-switcher": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {
@@ -99,6 +197,23 @@ export const ORIGINALS: Record<string, Original> = {
       ready: 'button[role="combobox"]:has-text("Tidepool Docs")',
     },
   },
+  "umami/date-filter": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The date list has no search field (the website switcher's has one).
+      part: '[data-slot="select-content"]:not(:has(input[type="search"]))',
+      // DateFilter's wrapper (min-w-[200px] from WebsiteDateFilter); the page's other selects are
+      // the website switcher and, after a longer range, the unit filter.
+      trigger: '[class~="min-w-[200px]"] > button[data-slot="select-trigger"]',
+      openKey: "Enter",
+      input: "[data-kesai-none]",
+      item: '[data-kesai-src="src/components/input/DateFilter.tsx:138"]',
+      highlighted:
+        '[data-kesai-src="src/components/input/DateFilter.tsx:138"]:is([data-highlighted], [aria-selected="true"])',
+      expand: "[data-kesai-none]",
+      ready: '[class~="min-w-[200px]"] > button[data-slot="select-trigger"]',
+    },
+  },
   "umami/pages-table": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {
@@ -107,6 +222,56 @@ export const ORIGINALS: Record<string, Original> = {
       part: '[data-kesai-src^="src/components/common/Panel.tsx"]:has(> [data-kesai-src="src/app/(main)/websites/[websiteId]/WebsitePanels.tsx:25"])',
       item: '[data-kesai-src="src/components/metrics/ListTable.tsx:130"]',
       ready: '[data-kesai-src="src/components/metrics/ListTable.tsx:130"]',
+    },
+  },
+  "umami/metrics-bar": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The metrics bar stands on the overview: nothing opens it. Its slot is the bar, or the
+      // LoadingPanel column in its place while the stats load.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/app/(main)/websites/[websiteId]/WebsitePage.tsx:20"] > :nth-child(2)',
+      item: '[data-kesai-src="src/components/metrics/MetricCard.tsx:75"]',
+      ready: '[data-kesai-src="src/components/metrics/MetricCard.tsx:75"]',
+    },
+  },
+  "umami/filter-bar": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002?path=eq.%2Fguides%2Fsync&country=eq.FR",
+    adapter: {
+      // The filter bar stands on the overview once filters are in the URL: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/input/FilterBar.tsx:92"]',
+      item: '[data-kesai-src="src/components/input/FilterBar.tsx:225"]',
+      ready: '[data-kesai-src="src/components/input/FilterBar.tsx:225"]',
+    },
+  },
+  "umami/world-map": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The map card stands on the overview: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(> [data-kesai-component="WorldMap"])',
+      item: "path.rsm-geography",
+      ready: "path.rsm-geography",
+    },
+  },
+  "umami/website-settings": {
+    url: "http://localhost:3040/settings/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The form stands on the settings page: nothing opens it. Its checks refuse API writes.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(> form[data-kesai-component="WebsiteEditForm"])',
+      ready: 'form[data-kesai-component="WebsiteEditForm"] input[name="name"]',
+    },
+  },
+  "umami/pageviews-chart": {
+    // The window the capture pinned: 25 hours from 08:00 UTC on 6 December 2026.
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002?date=range:1796544000000:1796633999999",
+    adapter: {
+      // The chart panel stands on the overview: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(canvas[data-kesai-src="src/components/charts/Chart.tsx:229"])',
+      ready: 'canvas[data-kesai-src="src/components/charts/Chart.tsx:229"]',
     },
   },
   "excalidraw/toolbar": {

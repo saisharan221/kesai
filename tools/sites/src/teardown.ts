@@ -36,7 +36,12 @@ export interface StateShot {
   note?: string;
 }
 
-/** Resolve the painted background behind an element: its own, or the nearest painted ancestor's. */
+/**
+ * Resolve the painted background behind an element: its own, or the nearest painted ancestor's.
+ * A half-transparent background (a frosted popover, portalled to the body) is laid over the
+ * painted ancestors behind it until the colour is opaque, rather than read as if it were solid:
+ * black at 50% over a dark page is a dark grey, not black.
+ */
 export function effectiveBackground(page: Page, selector: string): Promise<string> {
   return page
     .locator(selector)

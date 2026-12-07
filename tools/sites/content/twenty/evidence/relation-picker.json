@@ -1,0 +1,844 @@
+{
+  "capturedAt": "2026-12-07T09:05:25.393Z",
+  "instance": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx",
+      "line": 24,
+      "component": "SingleRecordPickerMenuItemsWithSearch",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx#L24",
+      "text": "export const SingleRecordPickerMenuItemsWithSearch = ({"
+    },
+    "tagged": {
+      "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx",
+      "line": 64,
+      "component": "DropdownMenuSearchInput",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx#L64",
+      "element": "StyledDropdownMenuSearchInputContainer",
+      "text": "<StyledDropdownMenuSearchInputContainer>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "people.relation-picker.default.light.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.3178
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 254
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f6f8f8",
+        "share": 0.914,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "people.relation-picker.default.dark.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.3178
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 254
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#1a1a1a",
+        "share": 0.527,
+        "distance": 19
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "people.relation-picker.hover.light.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.3178
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 254
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f6f7f8",
+        "share": 0.832,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "people.relation-picker.hover.dark.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.3178
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 254
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#1a1a1b",
+        "share": 0.481,
+        "distance": 20
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "people.relation-picker.focus.light.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.3178
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 254
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f6f7f8",
+        "share": 0.833,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "people.relation-picker.focus.dark.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.3178
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 254
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#1a1a1b",
+        "share": 0.476,
+        "distance": 20
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "people.relation-picker.filled.light.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.2044
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 152
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f6f7f7",
+        "share": 0.795,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "people.relation-picker.filled.dark.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.2044
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 152
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#191a1a",
+        "share": 0.464,
+        "distance": 18
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "file": "people.relation-picker.empty.light.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.2044
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 152
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f6f7f8",
+        "share": 0.942,
+        "distance": 2
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "dark",
+      "file": "people.relation-picker.empty.dark.webp",
+      "box": {
+        "x": 0.5229,
+        "y": 0.1167,
+        "w": 0.1611,
+        "h": 0.2044
+      },
+      "rect": {
+        "x": 769,
+        "y": 121,
+        "width": 200,
+        "height": 152
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#191a1a",
+        "share": 0.552,
+        "distance": 18
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the picker is the part: default is its open state",
+    "selected": "shown in default: the current company is checked; choosing another one saves the record",
+    "loading": "not captured: the skeleton rows show for a moment while the companies load; the states wait past them",
+    "error": "not captured: needs a failed request",
+    "disabled": "not applicable: a read-only field opens no picker"
+  },
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "Enter on the soft-focused Company cell opens the picker with focus in the search",
+      "pass": true,
+      "observed": {
+        "focused": {
+          "tag": "input",
+          "name": "",
+          "src": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx:65"
+        }
+      }
+    },
+    {
+      "id": "search-labelled",
+      "check": "The search field has an accessible name of its own (not only a placeholder)",
+      "pass": false,
+      "note": "only a placeholder (\"Search\"), which goes as soon as you type",
+      "observed": {
+        "ariaLabel": null,
+        "labelledby": null,
+        "label": 0,
+        "placeholder": "Search"
+      }
+    },
+    {
+      "id": "type-filters",
+      "check": "Typing in the search narrows the companies",
+      "pass": true,
+      "observed": {
+        "shown": [
+          "No Company",
+          "Copperleaf Foods"
+        ]
+      }
+    },
+    {
+      "id": "arrows-browse",
+      "check": "Arrow Down highlights a row, Down again the next, and Up comes back",
+      "pass": true,
+      "observed": {
+        "seen": [
+          "",
+          "No Company",
+          "Lumen Harbor Bank",
+          "No Company"
+        ]
+      }
+    },
+    {
+      "id": "current-marked",
+      "check": "The current company's row is exposed as selected",
+      "pass": true,
+      "observed": {
+        "selected": [
+          "LLumen Harbor Bank"
+        ]
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed to assistive tech (focus, aria-activedescendant or a selected option)",
+      "pass": false,
+      "note": "focus stays in the search and the highlight is only data-highlighted; aria-selected marks the saved company, not the highlight",
+      "observed": {
+        "activeDescendant": null,
+        "highlightedId": null,
+        "ariaSelected": "false",
+        "focusOnHighlighted": false
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter on a highlighted company chooses it (the picker closes and the record is saved)",
+      "pass": true,
+      "observed": {
+        "target": "Tidewater Studio",
+        "closed": true,
+        "saves": [
+          "UpdateOnePerson"
+        ]
+      }
+    },
+    {
+      "id": "empty-announced",
+      "check": "When nothing matches, a live region says so",
+      "pass": false,
+      "note": "\"No records found\" appears in the list, but not in a live region, so nothing is announced",
+      "observed": {
+        "text": "No CompanyNo records foundAdd New",
+        "live": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the picker",
+      "pass": true,
+      "observed": {
+        "stillOpen": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "Escape returns keyboard focus to the cell it opened from",
+      "pass": false,
+      "note": "the cell keeps its soft-focus frame, but DOM focus went to the document body",
+      "observed": {
+        "after": {
+          "tag": "body",
+          "name": "",
+          "src": null
+        }
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-input-field-name",
+        "impact": "serious",
+        "help": "ARIA input fields must have an accessible name",
+        "nodes": 2,
+        "targets": [
+          ".s1u0tjra > .s1tp9jof[data-kesai-el=\"StyledExternalContainer\"][role=\"listbox\"]",
+          ".s1207e8j > .s1tp9jof[data-kesai-el=\"StyledExternalContainer\"][role=\"listbox\"]"
+        ]
+      },
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 1,
+        "targets": [
+          ".s1207e8j > .s1tp9jof[data-kesai-el=\"StyledExternalContainer\"][role=\"listbox\"]"
+        ]
+      }
+    ],
+    "passes": 22,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T09:04:42.478Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "254px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "search-input",
+        "property": "padding",
+        "value": "0px 8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx",
+          "line": 39
+        }
+      },
+      {
+        "element": "search-input",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx",
+          "line": 27
+        }
+      },
+      {
+        "element": "search-input",
+        "property": "fontWeight",
+        "value": "400",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx",
+          "line": 29
+        }
+      },
+      {
+        "element": "search-input",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#333333",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx",
+          "line": 25
+        }
+      },
+      {
+        "element": "search-input",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "search-input",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "0px 4px"
+      },
+      {
+        "element": "item",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "12px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "192px"
+      },
+      {
+        "element": "item-selected",
+        "property": "padding",
+        "value": "0px 4px"
+      },
+      {
+        "element": "item-selected",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "item-selected",
+        "property": "radius",
+        "value": "12px"
+      },
+      {
+        "element": "item-selected",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item-selected",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item-selected",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item-selected",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item-selected",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item-selected",
+        "property": "width",
+        "value": "192px"
+      },
+      {
+        "element": "item-avatar",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item-avatar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item-avatar",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item-avatar",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item-avatar",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "item-avatar",
+        "property": "width",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuSearchInput.tsx",
+          "line": 25
+        }
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "item-selected",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "item-avatar",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "item",
+        "property": "background",
+        "durationMs": 75,
+        "easing": "ease",
+        "trigger": "state change"
+      },
+      {
+        "element": "item-selected",
+        "property": "background",
+        "durationMs": 75,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T09:04:42.573Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0938,
+          "y": 0.0746,
+          "w": 0.8152,
+          "h": 0.8486
+        },
+        "variant": "light"
+      },
+      {
+        "element": "search-input",
+        "rect": {
+          "x": 0.0938,
+          "y": 0.108,
+          "w": 0.8152,
+          "h": 0.0535
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.1101,
+          "y": 0.2116,
+          "w": 0.7826,
+          "h": 0.1069
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-selected",
+        "rect": {
+          "x": 0.1101,
+          "y": 0.3252,
+          "w": 0.7826,
+          "h": 0.1069
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-avatar",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.2383,
+          "w": 0.0652,
+          "h": 0.0535
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0938,
+          "y": 0.0746,
+          "w": 0.8152,
+          "h": 0.8486
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "search-input",
+        "rect": {
+          "x": 0.0938,
+          "y": 0.108,
+          "w": 0.8152,
+          "h": 0.0535
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.1101,
+          "y": 0.2116,
+          "w": 0.7826,
+          "h": 0.1069
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-selected",
+        "rect": {
+          "x": 0.1101,
+          "y": 0.3252,
+          "w": 0.7826,
+          "h": 0.1069
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-avatar",
+        "rect": {
+          "x": 0.1264,
+          "y": 0.2383,
+          "w": 0.0652,
+          "h": 0.0535
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/people.relation-picker.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/people.relation-picker.open-arrow-escape.01.light.webp",
+        "recordings/people.relation-picker.open-arrow-escape.02.light.webp",
+        "recordings/people.relation-picker.open-arrow-escape.03.light.webp",
+        "recordings/people.relation-picker.open-arrow-escape.04.light.webp",
+        "recordings/people.relation-picker.open-arrow-escape.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the soft-focused Company cell: focus in the search"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Highlight No Company (silent: focus stays in the search)"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Highlight Lumen Harbor Bank, the checked one"
+        },
+        {
+          "key": "ArrowUp",
+          "note": "Back one"
+        },
+        {
+          "key": "Escape",
+          "note": "Close; the cell keeps its frame, focus drops to the page"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 24075
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "textbox, placeholder Phone",
+          "textbox, placeholder Search"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowUp",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T09:05:25.392Z"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
+}

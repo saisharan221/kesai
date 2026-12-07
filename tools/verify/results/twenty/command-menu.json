@@ -317,7 +317,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-06T23:08:38.401Z",
+  "checkedAt": "2026-12-07T10:51:26.016Z",
   "kitHash": "kh1:sha256:fbb4cdd74465755eeb6b3cea676435b562e9498cb0e4318d2e19384884273afb",
   "renders": [
     {
@@ -730,7 +730,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/command-menu",
-      "checkedAt": "2026-12-06T23:08:38.401Z",
+      "checkedAt": "2026-12-07T10:51:26.016Z",
       "kitHash": "kh1:sha256:fbb4cdd74465755eeb6b3cea676435b562e9498cb0e4318d2e19384884273afb",
       "behaviour": {
         "passed": 9,
@@ -786,7 +786,9 @@
               ],
               "urlBefore": "http://localhost:3421/demo/?part=twenty/command-menu",
               "urlAfter": "http://localhost:3421/demo/?part=twenty/command-menu",
-              "pageChanged": true
+              "pageChanged": true,
+              "nextStep": false,
+              "saved": false
             },
             "kind": "keyboard"
           },
@@ -968,7 +970,7 @@
             "variant": "light",
             "score": 95,
             "structure": 0.971,
-            "colour": 0.998,
+            "colour": 0.997,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -1167,7 +1169,7 @@
             "state": "filled",
             "variant": "dark",
             "score": 96,
-            "structure": 0.974,
+            "structure": 0.973,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -1257,7 +1259,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-06T23:08:45.726Z"
+        "checkedAt": "2026-12-07T10:51:33.416Z"
       }
     },
     {
