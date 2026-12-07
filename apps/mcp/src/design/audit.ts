@@ -167,7 +167,7 @@ const SOURCE = String.raw`(() => {
   let textChars = 0, smallChars = 0, upperChars = 0, monoChars = 0, headChars = 0, serifHead = 0, tightBody = 0;
   let centered = 0, flush = 0, tightLeading = 0, greyOnTint = 0, italicDisplay = 0, titleCase = 0, titleCands = 0, slogans = 0, arrowLinks = 0;
   let checked = 0, fails = 0, longLines = 0, sepDots = 0, bareDeltas = 0, emoji = 0, eyebrows = 0, indices = 0, paragraphs = 0;
-  const worst = [], smallEx = [], eyebrowEx = [], deltaEx = [], emojiEx = [];
+  const worst = [], smallEx = [], eyebrowEx = [], deltaEx = [], emojiEx = [], longLineEx = [];
   const emojiRe = /\p{Extended_Pictographic}/u;
   const deltaRe = /^[↑↓▲▼↗↘⬆⬇]\s?[+−-]?\d|^[+−-]\d+(?:[.,]\d+)?\s?%$/;
   for (const el of visible) {
@@ -206,7 +206,10 @@ const SOURCE = String.raw`(() => {
     }
     if (isHeading(el) && /^[A-Z][\w' ]{2,24}\.\s+[A-Z][\w' ]{2,24}\.?$/.test(t)) slogans++;
     if (el.closest("a,button") && /(→|›|»|->)\s*$/.test(t)) arrowLinks++;
-    if ((el.tagName === "P" || el.tagName === "LI") && !/flex|grid/.test(s.display) && n >= 120 && rects.get(el).width / (px(s.fontSize) * 0.5) > 90) longLines++;
+    if ((el.tagName === "P" || el.tagName === "LI") && !/flex|grid/.test(s.display) && n >= 120) {
+      const ch = rects.get(el).width / (px(s.fontSize) * 0.5);
+      if (ch > 90) { longLines++; ex2(longLineEx, at(el) + " ~" + Math.round(ch) + "ch"); }
+    }
     if (fg && !el.closest("[disabled],[aria-disabled=true]")) {
       const bg = effBg(el);
       if (bg) {
@@ -1083,7 +1086,7 @@ const SOURCE = String.raw`(() => {
     elements: all.length, truncated: all.length > MAX, textChars,
     type: { sizes: top(sizes, 16), weights: top(weights, 6), families: top(fams, 5), bodyPx: (top(sizes, 1)[0] || [null])[0], h1Px: h1 && rects.has(h1) ? r1(px(st(h1).fontSize)) : null,
       small: per(smallChars, textChars), smallExamples: smallEx, upper: per(upperChars, textChars), mono: per(monoChars, textChars), serifHeadings: per(serifHead, headChars), italicDisplay, tightBody, tightLeading, twoTone, accentWord, h1Share, titleCase: per(titleCase, titleCands), largest },
-    text: { centered: per(centered, textChars), flush, slogans, arrowLinks, heroPill: pillText, eyebrows, eyebrowExamples: eyebrowEx, indices, subStacks, subExamples: subEx, echoes, explainers, explainerExamples: explEx, paragraphs, longLines, ...copy },
+    text: { centered: per(centered, textChars), flush, slogans, arrowLinks, heroPill: pillText, eyebrows, eyebrowExamples: eyebrowEx, indices, subStacks, subExamples: subEx, echoes, explainers, explainerExamples: explEx, paragraphs, longLines, longLineExamples: longLineEx, ...copy },
     color: { families: famRows.slice(0, 10) },
     gradients: { n: gradN, area: per(gradArea, pageArea), text: gradText, purple: gradPurple, families: Array.from(gradFams) },
     effects: { borderShadow, hardShadows, loops, shadows, distinctShadows: shadowSet.size, glows, glowExamples: glowEx, glass, textGlow, blobs, patternBg, infinite, entrance, revealHidden, slowTransitions: slowT },
