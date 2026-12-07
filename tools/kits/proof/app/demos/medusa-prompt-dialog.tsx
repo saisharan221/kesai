@@ -6,8 +6,8 @@
 // The page around the kit uses Medusa's subtle and base colours as plain values (the kit itself
 // brings only the tokens its own classes use).
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/medusa-ui";
 import { usePrompt } from "@/components/medusa-prompt";
+import { Button } from "@/components/medusa-ui";
 
 export default function MedusaPromptDialogDemo() {
   const prompt = usePrompt();

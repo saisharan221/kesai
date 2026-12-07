@@ -73,6 +73,17 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: withText("[data-kesai-part] button", "Cancel") }],
     focus: [{ focus: withText("[data-kesai-part] button", "Delete") }],
   },
+  "medusa/search": {
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][data-selected="true"]', "Customer Groups"),
+      },
+    ],
+    hover: [{ hover: withText("[data-kesai-item]", "Customer Groups") }],
+    filled: [{ type: INPUT, text: "ashby" }],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
