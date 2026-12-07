@@ -41,6 +41,11 @@ export interface Adapter {
   phonePart?: string;
   /** The part stays mounted (and visible to Playwright) while closed; judge open by its contents. */
   mountedWhenClosed?: boolean;
+  /**
+   * Steps that make the trigger appear, once the page is ready: a click at a point, then keys.
+   * Excalidraw shows its Stroke swatch only while shapes are selected (click the canvas, ⌘A).
+   */
+  before?: { click?: { x: number; y: number }; keys?: string[] };
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -126,9 +131,16 @@ async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
   return { key, hasInput };
 }
 
+/** The adapter's `before` steps, which make the trigger appear. */
+export async function runBefore(page: Page, a: Adapter): Promise<void> {
+  if (a.before?.click) await page.mouse.click(a.before.click.x, a.before.click.y);
+  for (const key of a.before?.keys ?? []) await page.keyboard.press(key);
+}
+
 /** Make sure the page is ready and the part closed, with the trigger on screen. */
 async function prepare(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  await runBefore(page, a);
   const trigger = page.locator(a.trigger).first();
   await trigger.waitFor({ state: "visible", timeout: 30_000 });
   await ensureClosed(page, a);
@@ -917,7 +929,10 @@ export const DATEPICKER_CHECKS: Record<string, Check> = {
       () => (document.activeElement as HTMLElement | null)?.dataset.kesaiVerifyId ?? "",
     );
     const at = group.ids.indexOf(to);
-    const observed = { from: group.names[from], to: at < 0 ? await dpWhere(page, a) : group.names[at] };
+    const observed = {
+      from: group.names[from],
+      to: at < 0 ? await dpWhere(page, a) : group.names[at],
+    };
     if (at >= 0 && at !== from) return { pass: true, observed };
     return {
       pass: false,
@@ -935,7 +950,9 @@ export const DATEPICKER_CHECKS: Record<string, Check> = {
     if (!start?.date) {
       return {
         pass: false,
-        note: start ? "The focused day has no date (data-day or a date in its name)" : "Tab never reached a day in the calendar",
+        note: start
+          ? "The focused day has no date (data-day or a date in its name)"
+          : "Tab never reached a day in the calendar",
       };
     }
     await page.keyboard.press("ArrowRight");
@@ -953,7 +970,8 @@ export const DATEPICKER_CHECKS: Record<string, Check> = {
       note = right
         ? `Arrow Right moved from ${start.date} to ${right.date ?? "a day with no date"}, not the next day`
         : `Arrow Right moved focus out of the calendar, to ${await dpWhere(page, a)}`;
-    else if (!down) note = `Arrow Down moved focus out of the calendar, to ${await dpWhere(page, a)}`;
+    else if (!down)
+      note = `Arrow Down moved focus out of the calendar, to ${await dpWhere(page, a)}`;
     return { pass: false, note, observed };
   },
 
