@@ -88,6 +88,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     open: [{ click: TARGET("open") }],
     filled: [{ click: TARGET("filled") }],
   },
+  "calcom/date-override": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    selected: [{ click: TARGET("selected") }],
+  },
 };
 
 let hoverRulesAdded = false;
