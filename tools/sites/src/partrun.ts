@@ -173,6 +173,16 @@ function elementsOn(page: Page, spec: PartSpec, variant: ScreenVariant, box: Par
   });
 }
 
+/** The file's text, or null when it does not exist (read directly: no exists-then-read race). */
+function readIfExists(file: string): string | null {
+  try {
+    return fs.readFileSync(file, "utf8");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw e;
+  }
+}
+
 /**
  * Only the element boxes: opens the default state as the screenshots were taken (frozen, open
  * animations finished) and writes `measured.elements` into the evidence already on disk.
@@ -184,7 +194,8 @@ export async function runElements(spec: PartSpec): Promise<void> {
   const def = part?.states?.find((s) => s.state === "default");
   const box = def?.box ?? part?.box;
   const file = path.join(CONTENT_DIR, spec.site, "evidence", `${spec.part}.json`);
-  if (!def || !box || !fs.existsSync(file)) {
+  const text = readIfExists(file);
+  if (!def || !box || text === null) {
     throw new Error(`${spec.site}/${spec.part}: run the full capture first`);
   }
   const browser = await chromium.launch();
@@ -204,7 +215,7 @@ export async function runElements(spec: PartSpec): Promise<void> {
   } finally {
     await browser.close();
   }
-  const evidence = JSON.parse(fs.readFileSync(file, "utf8")) as { measured?: Measured };
+  const evidence = JSON.parse(text) as { measured?: Measured };
   if (!evidence.measured) throw new Error(`${spec.site}/${spec.part}: no measured values yet`);
   evidence.measured.elements = elements;
   fs.writeFileSync(file, `${JSON.stringify(evidence, null, 2)}\n`);

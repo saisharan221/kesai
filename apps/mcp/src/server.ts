@@ -1,7 +1,14 @@
 // The Kesai MCP server definition: read-only tools, resources and prompts over the Kesai component
 // catalog, site teardowns (sites.ts) and the design workflow (design/). A fresh `McpServer` is built per HTTP request (see index.ts), so nothing here
 // may hold request state at module scope.
-import { ADAPTERS, bundleSource, type CreditInfo, LICENCE_CLASSES, typeLabel } from "@cc/core";
+import {
+  ADAPTERS,
+  bundleSource,
+  type CreditInfo,
+  LICENCE_CLASSES,
+  type SourceFile,
+  typeLabel,
+} from "@cc/core";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/cfworker";
@@ -129,6 +136,341 @@ const componentIdSchema = z
   .regex(/^[A-Za-z0-9@._-]+\/[A-Za-z0-9@._/-]+$/, "Expected `<lib>/<item>`, e.g. `shadcn/button`")
   .describe("Component id `<lib>/<item>`, e.g. `shadcn/button`.");
 
+export const TYPE_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  counter: ["number-ticker", "marquee", "stat", "stats"],
+  number: ["number-ticker", "marquee", "stat"],
+  "number-ticker": ["marquee", "stat"],
+  metric: ["stat", "stats", "kpi", "marquee"],
+  "hero-section": ["hero"],
+  "landing-page": ["hero"],
+  "bento-grid": ["bento", "feature", "card"],
+  "feature-section": ["feature", "bento"],
+  "pricing-table": ["pricing", "table"],
+  "pricing-plans": ["pricing"],
+  modal: ["dialog"],
+  popup: ["dialog"],
+  snackbar: ["toast"],
+  loader: ["spinner", "skeleton"],
+  loading: ["spinner", "skeleton"],
+  navbar: ["navigation", "header"],
+  topbar: ["navigation", "header"],
+  dropdown: ["select", "menu", "dropdown-menu"],
+};
+
+export interface SourceFileManifestEntry {
+  path: string;
+  bytes: number;
+  lines: number;
+  isDemo: boolean;
+}
+
+export interface SourceAnalysis {
+  filesManifest: SourceFileManifestEntry[];
+  totalChars: number;
+  lintClean: boolean;
+  lintNotes: string[];
+}
+
+const JS_TS_EXT = /\.(?:[cm]?[jt]sx?)$/i;
+const DEMO_FILE_RE =
+  /(?:^|[/._-])(demo|example|examples|preview|story|stories)(?:[/._-]|\.[a-z0-9]+$)/i;
+const NON_STATE_SETTERS = new Set(["setTimeout", "setInterval", "setImmediate"]);
+const CONTROL_FLOW_KEYWORDS = new Set(["if", "for", "while", "switch", "catch", "with"]);
+
+type JsToken = { kind: "ident" | "punct"; value: string };
+
+function tokenizeJs(code: string): JsToken[] {
+  const tokens: JsToken[] = [];
+  let i = 0;
+  const n = code.length;
+  while (i < n) {
+    const ch = code[i] ?? "";
+    // Whitespace
+    if (/\s/.test(ch)) {
+      i += 1;
+      continue;
+    }
+    // Line comment
+    if (ch === "/" && code[i + 1] === "/") {
+      i += 2;
+      while (i < n && code[i] !== "\n") i += 1;
+      continue;
+    }
+    // Block comment
+    if (ch === "/" && code[i + 1] === "*") {
+      i += 2;
+      while (i < n && !(code[i] === "*" && code[i + 1] === "/")) i += 1;
+      i += 2;
+      continue;
+    }
+    // String or template literal
+    if (ch === "'" || ch === '"' || ch === "`") {
+      const quote = ch;
+      i += 1;
+      while (i < n) {
+        if (code[i] === "\\") {
+          i += 2;
+          continue;
+        }
+        if (code[i] === quote) {
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+    // Arrow =>
+    if (ch === "=" && code[i + 1] === ">") {
+      tokens.push({ kind: "punct", value: "=>" });
+      i += 2;
+      continue;
+    }
+    // Identifier
+    if (/[A-Za-z_$]/.test(ch)) {
+      let j = i + 1;
+      while (j < n && /[A-Za-z0-9_$]/.test(code[j] ?? "")) j += 1;
+      tokens.push({ kind: "ident", value: code.slice(i, j) });
+      i = j;
+      continue;
+    }
+    // Punctuation of interest
+    if ("(){}[];,.:".includes(ch)) {
+      tokens.push({ kind: "punct", value: ch });
+    }
+    i += 1;
+  }
+  return tokens;
+}
+
+function skipBalanced(
+  tokens: readonly JsToken[],
+  start: number,
+  open: string,
+  close: string,
+): number {
+  let depth = 0;
+  let i = start;
+  while (i < tokens.length) {
+    const v = tokens[i]?.value;
+    if (v === open) depth += 1;
+    else if (v === close) {
+      depth -= 1;
+      if (depth === 0) return i + 1;
+    }
+    i += 1;
+  }
+  return tokens.length;
+}
+
+function skipExpression(tokens: readonly JsToken[], start: number): number {
+  let paren = 0;
+  let brace = 0;
+  let bracket = 0;
+  let i = start;
+  while (i < tokens.length) {
+    const v = tokens[i]?.value;
+    if (v === "(") paren += 1;
+    else if (v === ")") {
+      if (paren === 0 && brace === 0 && bracket === 0) return i;
+      paren = Math.max(0, paren - 1);
+    } else if (v === "{") brace += 1;
+    else if (v === "}") {
+      if (paren === 0 && brace === 0 && bracket === 0) return i;
+      brace = Math.max(0, brace - 1);
+    } else if (v === "[") bracket += 1;
+    else if (v === "]") bracket = Math.max(0, bracket - 1);
+    else if ((v === ";" || v === ",") && paren === 0 && brace === 0 && bracket === 0) {
+      return i;
+    }
+    i += 1;
+  }
+  return tokens.length;
+}
+
+function scanEffectBodyForSyncSetState(
+  tokens: readonly JsToken[],
+  start: number,
+  end: number,
+): boolean {
+  let i = start;
+  while (i < end) {
+    const tok = tokens[i];
+    if (!tok) break;
+    // Skip nested `function ... (...) { ... }` declarations/expressions.
+    if (tok.kind === "ident" && tok.value === "function") {
+      let j = i + 1;
+      while (j < end && tokens[j]?.value !== "(") j += 1;
+      if (j < end && tokens[j]?.value === "(") j = skipBalanced(tokens, j, "(", ")");
+      while (j < end && tokens[j]?.value !== "{") j += 1;
+      if (j < end && tokens[j]?.value === "{") {
+        i = skipBalanced(tokens, j, "{", "}");
+        continue;
+      }
+    }
+    // Skip nested arrow functions `=> { ... }` or `=> expr`.
+    if (tok.kind === "punct" && tok.value === "=>") {
+      const next = tokens[i + 1];
+      if (next?.value === "{") {
+        i = skipBalanced(tokens, i + 1, "{", "}");
+      } else {
+        i = skipExpression(tokens, i + 1);
+      }
+      continue;
+    }
+    // Skip object shorthand method bodies `methodName(...) { ... }` (not control-flow blocks).
+    if (
+      tok.kind === "ident" &&
+      !CONTROL_FLOW_KEYWORDS.has(tok.value) &&
+      tokens[i + 1]?.value === "("
+    ) {
+      const afterParens = skipBalanced(tokens, i + 1, "(", ")");
+      if (afterParens < end && tokens[afterParens]?.value === "{") {
+        i = skipBalanced(tokens, afterParens, "{", "}");
+        continue;
+      }
+    }
+    // Detect direct synchronous `setXxx(` calls at effect top level (not `obj.setXxx(`).
+    if (
+      tok.kind === "ident" &&
+      /^set[A-Z]\w*$/.test(tok.value) &&
+      !NON_STATE_SETTERS.has(tok.value) &&
+      tokens[i + 1]?.value === "(" &&
+      tokens[i - 1]?.value !== "." &&
+      tokens[i - 1]?.value !== "function"
+    ) {
+      return true;
+    }
+    i += 1;
+  }
+  return false;
+}
+
+function hasSyncSetStateInUseEffect(code: string): boolean {
+  if (!code.includes("useEffect")) return false;
+  const tokens = tokenizeJs(code);
+  for (let i = 0; i < tokens.length; i += 1) {
+    const tok = tokens[i];
+    if (tok?.kind !== "ident" || tok.value !== "useEffect") continue;
+    if (tokens[i + 1]?.value !== "(") continue;
+    const callEnd = skipBalanced(tokens, i + 1, "(", ")");
+    let j = i + 2;
+    if (tokens[j]?.kind === "ident" && tokens[j]?.value === "async") j += 1;
+
+    // Form 1: useEffect(function() { ... })
+    if (tokens[j]?.kind === "ident" && tokens[j]?.value === "function") {
+      while (j < callEnd && tokens[j]?.value !== "(") j += 1;
+      if (j < callEnd && tokens[j]?.value === "(") j = skipBalanced(tokens, j, "(", ")");
+      while (j < callEnd && tokens[j]?.value !== "{") j += 1;
+      if (j < callEnd && tokens[j]?.value === "{") {
+        const bodyEnd = skipBalanced(tokens, j, "{", "}") - 1;
+        if (scanEffectBodyForSyncSetState(tokens, j + 1, Math.min(bodyEnd, callEnd))) return true;
+      }
+      continue;
+    }
+
+    // Form 2: useEffect(() => { ... }) or useEffect(() => expr)
+    if (tokens[j]?.value === "(") {
+      j = skipBalanced(tokens, j, "(", ")");
+    } else if (tokens[j]?.kind === "ident") {
+      j += 1;
+    }
+    // Skip optional TypeScript return type before `=>`
+    while (j < callEnd && tokens[j]?.value !== "=>" && tokens[j]?.value !== ",") j += 1;
+    if (tokens[j]?.value !== "=>") continue;
+    const bodyStart = j + 1;
+    if (tokens[bodyStart]?.value === "{") {
+      const bodyEnd = skipBalanced(tokens, bodyStart, "{", "}") - 1;
+      if (scanEffectBodyForSyncSetState(tokens, bodyStart + 1, Math.min(bodyEnd, callEnd))) {
+        return true;
+      }
+    } else {
+      const exprEnd = skipExpression(tokens, bodyStart);
+      if (scanEffectBodyForSyncSetState(tokens, bodyStart, Math.min(exprEnd, callEnd))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+const textEncoder = new TextEncoder();
+
+export function analyzeComponentSource(files: readonly SourceFile[]): SourceAnalysis {
+  const filesManifest: SourceFileManifestEntry[] = [];
+  let totalChars = 0;
+  const lintNotes: string[] = [];
+
+  for (const file of files) {
+    totalChars += file.content.length;
+    filesManifest.push({
+      path: file.path,
+      bytes: textEncoder.encode(file.content).byteLength,
+      lines: file.content.length === 0 ? 0 : file.content.split(/\r?\n/).length,
+      isDemo: DEMO_FILE_RE.test(file.path),
+    });
+    if (JS_TS_EXT.test(file.path) && hasSyncSetStateInUseEffect(file.content)) {
+      lintNotes.push(
+        `${file.path}: calls setState synchronously inside useEffect (eslint-plugin-react-hooks v7 flags this in React 19; prefer useSyncExternalStore or lazy initializer)`,
+      );
+    }
+  }
+
+  return {
+    filesManifest,
+    totalChars,
+    lintClean: lintNotes.length === 0,
+    lintNotes,
+  };
+}
+
+function matchRequestedFiles(
+  allFiles: readonly SourceFile[],
+  requested: readonly string[],
+): SourceFile[] {
+  const matchedIndices = new Set<number>();
+  for (const raw of requested) {
+    const norm = raw.trim().replace(/^\.?\//, "");
+    if (!norm) continue;
+    const normLower = norm.toLowerCase();
+    let idx = allFiles.findIndex((f) => f.path.replace(/^\.?\//, "") === norm);
+    if (idx === -1) {
+      idx = allFiles.findIndex((f) => {
+        const fp = f.path.replace(/^\.?\//, "").toLowerCase();
+        return fp === normLower || fp.endsWith(`/${normLower}`);
+      });
+    }
+    if (idx === -1) {
+      idx = allFiles.findIndex((f) => {
+        const base = f.path.split("/").pop()?.toLowerCase() ?? "";
+        return base === normLower;
+      });
+    }
+    if (idx !== -1) matchedIndices.add(idx);
+  }
+  return allFiles.filter((_, i) => matchedIndices.has(i));
+}
+
+function truncateFileAtLineBoundary(
+  file: SourceFile,
+  maxChars: number,
+  componentId: string,
+): SourceFile {
+  const notice = `\n// ... truncated at ${maxChars} chars (${file.content.length} chars total). Fetch full file with get_component_source({ id: "${componentId}", file: "${file.path}" }).`;
+  const budget = Math.max(200, maxChars - notice.length);
+  const slice = file.content.slice(0, budget);
+  const lastNewline = slice.lastIndexOf("\n");
+  const cut = lastNewline > budget * 0.5 ? slice.slice(0, lastNewline) : slice;
+  return { path: file.path, content: `${cut}${notice}` };
+}
+
+function formatImageLinks(v: { imageLight?: string | null; imageDark?: string | null }): string {
+  const links: string[] = [];
+  if (v.imageLight) links.push(`[img](${v.imageLight})`);
+  if (v.imageDark) links.push(`[dark](${v.imageDark})`);
+  return links.join(" ");
+}
+
 // ---------------------------------------------------------------------------------------------
 // Views (what agents see)
 
@@ -142,6 +484,10 @@ function isDemoItem(item: string): boolean {
 
 function componentView(c: ComponentRecord, site: SiteConfig) {
   const urls = kesaiUrls(site.siteUrl);
+  const imageLight = previewAssetUrl(site.previewOrigin, c.cardLight ?? c.thumbLight);
+  const imageDark = previewAssetUrl(site.previewOrigin, c.cardDark ?? c.thumbDark);
+  const thumbLight = previewAssetUrl(site.previewOrigin, c.thumbLight);
+  const thumbDark = previewAssetUrl(site.previewOrigin, c.thumbDark);
   return {
     id: c.id,
     title: c.title,
@@ -161,6 +507,10 @@ function componentView(c: ComponentRecord, site: SiteConfig) {
     filesAdded: c.facts.filesAdded,
     installCmd: c.installCmd,
     previewUrl: previewAssetUrl(site.previewOrigin, c.previewPath),
+    ...(imageLight ? { imageLight } : {}),
+    ...(imageDark ? { imageDark } : {}),
+    ...(thumbLight ? { thumbLight } : {}),
+    ...(thumbDark ? { thumbDark } : {}),
     kesaiUrl: urls.component(c.lib, c.item),
   };
 }
@@ -183,6 +533,8 @@ function compareRow(c: ComponentRecord, site: SiteConfig) {
     sizeTotalKB: v.sizeTotalKB,
     installCmd: v.installCmd,
     previewUrl: v.previewUrl,
+    ...(v.imageLight ? { imageLight: v.imageLight } : {}),
+    ...(v.imageDark ? { imageDark: v.imageDark } : {}),
     kesaiUrl: v.kesaiUrl,
   };
 }
@@ -302,7 +654,8 @@ function bullet(v: ReturnType<typeof componentView>): string {
   const facts = [v.componentType, kb(v.sizeKB), v.primitives.join("/") || null, v.licence]
     .filter(Boolean)
     .join(" · ");
-  return `- **${v.title}** — ${v.library} (\`${v.id}\`) · ${facts}${v.installCmd ? ` · \`${v.installCmd}\`` : ""} · ${v.kesaiUrl}`;
+  const imgs = formatImageLinks(v);
+  return `- **${v.title}** — ${v.library} (\`${v.id}\`) · ${facts}${v.installCmd ? ` · \`${v.installCmd}\`` : ""}${imgs ? ` · ${imgs}` : ""} · ${v.kesaiUrl}`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -404,17 +757,44 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     guard(async (args) => {
       const type = typeSlug(args.type);
       if (!type) return fail("type must be a component type slug, e.g. `date-picker`.");
-      const record = await catalog.compare(type, { adapter: args.adapter, limit: args.limit });
+      let record = await catalog.compare(type, { adapter: args.adapter, limit: args.limit });
+      let resolvedFrom: string | undefined;
+      if (!record && catalog.configured) {
+        for (const candidate of TYPE_ALIASES[type] ?? []) {
+          const hit = await catalog.compare(candidate, {
+            adapter: args.adapter,
+            limit: args.limit,
+          });
+          if (hit) {
+            record = hit;
+            resolvedFrom = type;
+            break;
+          }
+        }
+      }
       if (!record) {
         if (!catalog.configured)
           return ok(`No comparison for \`${type}\`.`, { type, components: [] }, catalog);
+        const suggestions = await catalog.searchComponents({
+          query: type.replace(/-/g, " "),
+          adapter: args.adapter,
+          limit: 5,
+        });
+        if (suggestions.length) {
+          const types = [...new Set(suggestions.map((s) => `\`${s.componentType}\``))].join(", ");
+          const ids = suggestions.map((s) => `\`${s.id}\` (${s.componentType})`).join(", ");
+          return fail(
+            `No component type \`${type}\` on Kesai. Closest matches: ${ids}. Try compare_components with type ${types}, use search_components, or read the kesai://types resource.`,
+          );
+        }
         return fail(
           `No component type \`${type}\` on Kesai. Read the kesai://types resource or use search_components to find valid types.`,
         );
       }
-      const data = compareData(record, site);
+      const baseData = compareData(record, site);
+      const data = resolvedFrom ? { ...baseData, resolvedFrom } : baseData;
       const md = [
-        `**${data.label}** — ${data.summary.count} components from ${data.summary.libraries} libraries (${data.kesaiUrl})`,
+        `**${data.label}**${resolvedFrom ? ` (resolved from \`${resolvedFrom}\`)` : ""} — ${data.summary.count} components from ${data.summary.libraries} libraries (${data.kesaiUrl})`,
         data.summary.lightest
           ? `Lightest: ${data.summary.lightest.library} (${kb(data.summary.lightest.sizeKB)}).`
           : null,
@@ -422,11 +802,11 @@ export function createMcpServer(deps: ServerDeps): McpServer {
           ? `Most common primitive: ${data.summary.mostCommonPrimitive.name} (${data.summary.mostCommonPrimitive.count}).`
           : null,
         "",
-        "| Library | Size | Primitives | Licence | Install |",
-        "| --- | --- | --- | --- | --- |",
+        "| Library | Size | Primitives | Licence | Install | Preview |",
+        "| --- | --- | --- | --- | --- | --- |",
         ...data.components.map(
           (r) =>
-            `| ${r.library} (\`${r.id}\`) | ${kb(r.sizeKB)} | ${r.primitives.join(", ") || "—"} | ${r.licence} | ${r.installCmd ? `\`${r.installCmd}\`` : "—"} |`,
+            `| ${r.library} (\`${r.id}\`) | ${kb(r.sizeKB)} | ${r.primitives.join(", ") || "—"} | ${r.licence} | ${r.installCmd ? `\`${r.installCmd}\`` : "—"} | ${formatImageLinks(r) || "—"} |`,
         ),
       ]
         .filter((l) => l !== null)
@@ -441,7 +821,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     {
       title: "Get component source",
       description:
-        "Component metadata, measured facts, install command, canonical Kesai URL and its source files (bundled under a credit header by default). Use the `id` from search/compare results.",
+        "Component metadata, measured facts, install command, canonical Kesai URL, React 19 lint hints, file manifest, and source files (bundled under a credit header by default). Automatically slices large bundles over `maxChars`; pass `file`, `files`, or `summaryOnly: true` for targeted reads.",
       inputSchema: {
         id: componentIdSchema,
         includeCredit: z
@@ -453,6 +833,33 @@ export function createMcpServer(deps: ServerDeps): McpServer {
           .default("bundled")
           .describe(
             "Payload shape for source code: `bundled` (single string, fewest tokens), `files` (per-file array), or `both`.",
+          ),
+        file: z
+          .string()
+          .min(1)
+          .max(300)
+          .optional()
+          .describe("Fetch a single file path (exact, suffix, or basename match)."),
+        files: z
+          .array(z.string().min(1).max(300))
+          .min(1)
+          .max(20)
+          .optional()
+          .describe("Fetch specific file paths from the component bundle."),
+        summaryOnly: z
+          .boolean()
+          .default(false)
+          .describe(
+            "Return metadata, filesManifest, totalChars, and React 19 lint hints without source code.",
+          ),
+        maxChars: z
+          .number()
+          .int()
+          .min(2000)
+          .max(120_000)
+          .default(24_000)
+          .describe(
+            "Max total source characters to return inline when no `file`/`files` filter is given.",
           ),
       },
       annotations: { title: "Get component source", ...READ_ONLY, openWorldHint: false },
@@ -488,14 +895,94 @@ export function createMcpServer(deps: ServerDeps): McpServer {
           .join("\n");
         return ok(md, { ...meta, source: null, sourceNote: source.reason }, catalog);
       }
-      const files = source.files;
-      const bundled = args.includeCredit ? bundleSource(credit, files, site.siteName, lang) : null;
+
+      const analysis = analyzeComponentSource(source.files);
+      const lintLine = analysis.lintClean
+        ? "Lint: clean"
+        : `Lint: ${analysis.lintNotes.join("; ")}`;
+
+      if (args.summaryOnly) {
+        const md = [
+          `**${c.title}** — ${c.library} · ${kb(c.sizeKB)} · ${c.licence} (${meta.kesaiUrl})`,
+          c.installCmd ? `Install: \`${c.installCmd}\`` : null,
+          lintLine,
+          `Files (${analysis.filesManifest.length}, ${analysis.totalChars} chars total):`,
+          ...analysis.filesManifest.map(
+            (f) => `- \`${f.path}\` (${f.lines} lines, ${f.bytes} B${f.isDemo ? ", demo" : ""})`,
+          ),
+          `Fetch specific files with \`get_component_source({ id: "${c.id}", file: "<path>" })\`.`,
+        ]
+          .filter((l) => l !== null)
+          .join("\n");
+        return {
+          content: [{ type: "text", text: md }],
+          structuredContent: {
+            ...meta,
+            source: {
+              filesManifest: analysis.filesManifest,
+              totalChars: analysis.totalChars,
+              truncated: false,
+              lintClean: analysis.lintClean,
+              lintNotes: analysis.lintNotes,
+              bundled: null,
+            },
+          },
+        };
+      }
+
+      const requested = [...(args.file ? [args.file] : []), ...(args.files ?? [])];
+      let selectedFiles: SourceFile[];
+      let truncated = false;
+      let omittedFiles: string[] = [];
+
+      if (requested.length > 0) {
+        selectedFiles = matchRequestedFiles(source.files, requested);
+        if (!selectedFiles.length) {
+          return fail(
+            `No matching file for ${requested.map((r) => `"${r}"`).join(", ")} in \`${c.id}\`. Available files: ${source.files.map((f) => f.path).join(", ")}`,
+          );
+        }
+      } else if (analysis.totalChars > args.maxChars) {
+        truncated = true;
+        const manifestByPath = new Map(analysis.filesManifest.map((m) => [m.path, m]));
+        const prioritized = [
+          ...source.files.filter((f) => !manifestByPath.get(f.path)?.isDemo),
+          ...source.files.filter((f) => manifestByPath.get(f.path)?.isDemo),
+        ];
+        selectedFiles = [];
+        let usedChars = 0;
+        for (const f of prioritized) {
+          if (usedChars + f.content.length <= args.maxChars) {
+            selectedFiles.push(f);
+            usedChars += f.content.length;
+          }
+        }
+        if (selectedFiles.length === 0 && prioritized[0]) {
+          selectedFiles = [truncateFileAtLineBoundary(prioritized[0], args.maxChars, c.id)];
+        }
+        const includedPaths = new Set(selectedFiles.map((f) => f.path));
+        omittedFiles = source.files.filter((f) => !includedPaths.has(f.path)).map((f) => f.path);
+      } else {
+        selectedFiles = source.files;
+      }
+
+      const bundled = args.includeCredit
+        ? bundleSource(credit, selectedFiles, site.siteName, lang)
+        : null;
       const fence = lang === "html" ? "html" : "tsx";
-      const body = bundled ?? files.map((f) => `// ${f.path}\n${f.content.trim()}\n`).join("\n");
+      const body =
+        bundled ?? selectedFiles.map((f) => `// ${f.path}\n${f.content.trim()}\n`).join("\n");
+      const truncationNote = truncated
+        ? omittedFiles.length
+          ? `Truncated to fit ${args.maxChars} chars (${analysis.totalChars} chars total). Omitted: ${omittedFiles.map((p) => `\`${p}\``).join(", ")}. Fetch any omitted file with \`get_component_source({ id: "${c.id}", file: "<path>" })\`.`
+          : `Truncated to fit ${args.maxChars} chars (${analysis.totalChars} chars total). Fetch full file with \`get_component_source({ id: "${c.id}", file: "${selectedFiles[0]?.path ?? ""}" })\`.`
+        : null;
       const md = [
-        `**${c.title}** — ${c.library} · ${c.licence} (${meta.kesaiUrl})`,
+        `**${c.title}** — ${c.library} · ${kb(c.sizeKB)} · ${c.licence} (${meta.kesaiUrl})`,
         c.installCmd ? `Install: \`${c.installCmd}\`` : null,
-        `Files: ${files.map((f) => f.path).join(", ")}`,
+        lintLine,
+        `Files: ${selectedFiles.map((f) => f.path).join(", ")}`,
+        truncationNote,
         "",
         `\`\`\`${fence}`,
         body.trimEnd(),
@@ -503,13 +990,28 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       ]
         .filter((l) => l !== null)
         .join("\n");
+
+      const commonSource = {
+        filesManifest: analysis.filesManifest,
+        totalChars: analysis.totalChars,
+        truncated,
+        ...(omittedFiles.length ? { omittedFiles } : {}),
+        lintClean: analysis.lintClean,
+        lintNotes: analysis.lintNotes,
+      };
       const sourcePayload =
         args.format === "both"
-          ? { files, bundled, creditIncluded: args.includeCredit }
+          ? { ...commonSource, files: selectedFiles, bundled, creditIncluded: args.includeCredit }
           : args.format === "files" || !bundled
-            ? { files, bundled: null, creditIncluded: args.includeCredit }
+            ? {
+                ...commonSource,
+                files: selectedFiles,
+                bundled: null,
+                creditIncluded: args.includeCredit,
+              }
             : {
-                filePaths: files.map((f) => f.path),
+                ...commonSource,
+                filePaths: selectedFiles.map((f) => f.path),
                 bundled,
                 creditIncluded: args.includeCredit,
               };
@@ -608,6 +1110,8 @@ export function createMcpServer(deps: ServerDeps): McpServer {
           sizeKB: v.sizeKB,
           installCmd: v.installCmd,
           previewUrl: v.previewUrl,
+          ...(v.imageLight ? { imageLight: v.imageLight } : {}),
+          ...(v.imageDark ? { imageDark: v.imageDark } : {}),
           kesaiUrl: v.kesaiUrl,
         };
       });
@@ -615,7 +1119,10 @@ export function createMcpServer(deps: ServerDeps): McpServer {
         `**${library.name}** (\`${library.slug}\`) · ${library.adapter} · ${library.licence} · ${library.kesaiUrl}`,
         library.description ?? null,
         `${items.length} of ${library.previewCount} previews:`,
-        ...items.map((i) => `- ${i.title} (\`${i.id}\`) · ${i.componentType} · ${kb(i.sizeKB)}`),
+        ...items.map((i) => {
+          const imgs = formatImageLinks(i);
+          return `- ${i.title} (\`${i.id}\`) · ${i.componentType} · ${kb(i.sizeKB)}${imgs ? ` · ${imgs}` : ""}`;
+        }),
       ]
         .filter((l) => l !== null)
         .join("\n");
@@ -652,16 +1159,18 @@ export function createMcpServer(deps: ServerDeps): McpServer {
           sizeKB: v.sizeKB,
           installCmd: v.installCmd,
           previewUrl: v.previewUrl,
+          ...(v.imageLight ? { imageLight: v.imageLight } : {}),
+          ...(v.imageDark ? { imageDark: v.imageDark } : {}),
           kesaiUrl: v.kesaiUrl,
         };
       });
       const url = urls.shortlist(list.slug);
       const md = [
         `**${list.title}** — ${components.length} components (${url})`,
-        ...components.map(
-          (c) =>
-            `${c.position}. ${c.title} — ${c.library} (\`${c.id}\`) · ${c.licence}${c.installCmd ? ` · \`${c.installCmd}\`` : ""}`,
-        ),
+        ...components.map((c) => {
+          const imgs = formatImageLinks(c);
+          return `${c.position}. ${c.title} — ${c.library} (\`${c.id}\`) · ${c.licence}${c.installCmd ? ` · \`${c.installCmd}\`` : ""}${imgs ? ` · ${imgs}` : ""}`;
+        }),
       ].join("\n");
       return ok(md, { slug: list.slug, title: list.title, url, components }, catalog);
     }),

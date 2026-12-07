@@ -194,6 +194,10 @@ export async function fetchContent(
   for (const name of shotNames(raw, part)) {
     const bytes = await get(`${site}/${name}`);
     const file = path.join(dir, name);
+    // Names come from the downloaded site.json: keep every write inside the cache folder.
+    if (path.relative(dir, file).startsWith("..") || path.isAbsolute(path.relative(dir, file))) {
+      throw new Error(`${site}/site.json names a file outside its folder: ${name}`);
+    }
     if (bytes) fs.writeFileSync(file, bytes);
     else fs.rmSync(file, { force: true });
   }

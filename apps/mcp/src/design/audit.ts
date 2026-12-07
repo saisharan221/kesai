@@ -7,10 +7,10 @@
 // template literals, no `${`. Bump AUDIT_VERSION whenever the output shape changes; checks.ts
 // reads the same shape (AuditReport).
 
-export const AUDIT_VERSION = "kesai-audit/12";
+export const AUDIT_VERSION = "kesai-audit/13";
 
 const SOURCE = String.raw`(() => {
-  const VERSION = "kesai-audit/12";
+  const VERSION = "kesai-audit/13";
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
   const scopeSel = typeof globalThis.__kesaiAuditRoot === "string" && globalThis.__kesaiAuditRoot.trim() ? globalThis.__kesaiAuditRoot.trim() : null;
@@ -142,6 +142,21 @@ const SOURCE = String.raw`(() => {
   const inTabs = (el) => !!el.closest("[role=tab],[role=tablist],[aria-selected=true],[aria-current],progress,meter,[role=progressbar],[role=slider],nav");
   const words = (t) => (t || "").toLowerCase().match(/[a-z0-9]+/g) || [];
   const inScrollX = (el) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll/.test(st(a).overflowX)) return true; return false; };
+  const mqC = new Map();
+  const marqueeRoot = (el) => {
+    if (mqC.has(el)) return mqC.get(el);
+    let res = null;
+    for (let i = 0, n = el; i <= 5 && n && n.nodeType === 1 && n !== document.body && n !== root; i++, n = n.parentElement) {
+      if (n.hasAttribute("data-marquee") || /marquee|ticker/i.test((typeof n.className === "string" ? n.className : "") + " " + (n.getAttribute("aria-roledescription") || ""))) { res = n; break; }
+      const ns = st(n);
+      if ((ns.overflowX === "hidden" || ns.overflowX === "clip") && n !== el) {
+        const nr = rects.get(n) || n.getBoundingClientRect();
+        if (nr.width >= 120 && Array.from(n.children).some((k) => { const ks = st(k), kr = rects.get(k) || k.getBoundingClientRect(); return ks.animationName !== "none" && ks.animationIterationCount === "infinite" && (kr.width > nr.width + 20 || k.scrollWidth > nr.width + 20); })) { res = n; break; }
+      }
+    }
+    mqC.set(el, res); return res;
+  };
+  const inMarquee = (el) => !!marqueeRoot(el);
 
   // Text: type roles, colour, contrast, copy marks -------------------------------------------------
   const SERIF = /serif|playfair|fraunces|garamond|cormorant|lora|newsreader|baskerville|crimson|tiempos|sectra|canela|instrument serif|dm serif|merriweather|caslon|georgia|times|recoleta|ivar|editorial/i;
@@ -181,7 +196,7 @@ const SOURCE = String.raw`(() => {
     if (el.tagName === "P" && words(t).length >= 20) paragraphs++;
     if (s.textAlign === "center" && n > 20) centered += n;
     const rr = rects.get(el);
-    if (n > 20 && (rr.left < 6 || rr.right > W - 6) && rr.width < W - 12 && !inScrollX(el)) flush++;
+    if (n > 20 && (rr.left < 6 || rr.right > W - 6) && rr.width < W - 12 && !inScrollX(el) && !inMarquee(el)) flush++;
     if (el.tagName === "P" && n > 80 && px(s.lineHeight) > 0 && px(s.lineHeight) / px(s.fontSize) < 1.3) tightLeading++;
     if (isHeading(el) && s.fontStyle === "italic") italicDisplay++;
     if (el.closest("h1,h2,h3,button,[role=button]")) {
@@ -221,9 +236,10 @@ const SOURCE = String.raw`(() => {
       if (hw.size >= 2 && tw.filter((w) => hw.has(w)).length / hw.size >= 0.6) { echoes++; ex(subEx, h); }
     }
     if (subs >= 2) { subStacks++; ex(subEx, h); }
-    const spans = Array.from(h.children).filter((c) => rects.has(c) && directText(c));
+    const spans = Array.from(h.querySelectorAll("span,em,strong,mark")).filter((c) => rects.has(c) && directText(c));
     if (spans.length && spans.some((c) => st(c).color !== st(h).color) && !spans.some((c) => family(rgba(st(c).color)))) twoTone++;
-    if (spans.some((c) => !rgba(st(c).backgroundColor) && ((family(rgba(st(c).color)) && st(c).color !== st(h).color) || (st(c).fontStyle === "italic" && st(h).fontStyle !== "italic") || /gradient/.test(st(c).backgroundImage)))) accentWord++;
+    const accSpans = spans.filter((c) => !rgba(st(c).backgroundColor) && ((family(rgba(st(c).color)) && st(c).color !== st(h).color) || (st(c).fontStyle === "italic" && st(h).fontStyle !== "italic") || /gradient/.test(st(c).backgroundImage)));
+    accentWord += accSpans.length;
   }
 
   // Surfaces: colour, gradients, effects, radius, spacing, frames, marks -------------------------
@@ -232,7 +248,7 @@ const SOURCE = String.raw`(() => {
   let borderShadow = 0, hardShadows = 0, loops = 0;
   let infinite = 0, entrance = 0, slowT = 0, statusDots = 0, bareDots = 0, stripes = 0, hairlines = 0, iconTiles = 0, steppers = 0, badges = 0, rowBadges = 0, hypePills = 0, bulletIcons = 0;
   const badgeFams = new Set(), dotEx = [], stripeEx = [], tileEx = [], badgeEx = [];
-  const frames = new Set();
+  const frames = new Set(), marqueeSet = new Set(), mAnim = [];
   const shapeEls = new Map();
   const HYPE = /^(new|beta|alpha|pro|hot|soon|coming soon|preview|v\d[\w.]*|ai|✨.*)$/i;
   for (const el of visible) {
@@ -317,8 +333,10 @@ const SOURCE = String.raw`(() => {
     if (/blur\(/.test(s.backdropFilter || s.webkitBackdropFilter || "")) glass++;
     if (s.animationName !== "none") {
       if (s.animationIterationCount === "infinite") {
+        const mRoot = marqueeRoot(el);
         const busy = el.closest("[aria-busy=true],[role=progressbar],[role=status]") || /spin|rotat|loader|progress/i.test(s.animationName);
-        if (!busy) { loops++; if (r.width > 48) infinite++; }
+        if (mRoot) { marqueeSet.add(mRoot); mAnim.push(el); }
+        else if (!busy) { loops++; if (r.width > 48) infinite++; }
       }
       else entrance++;
     }
@@ -629,7 +647,8 @@ const SOURCE = String.raw`(() => {
             }
             if (!o || layered(o)) continue;
             let op = 1; for (let n = o; n && n.nodeType === 1; n = n.parentElement) op *= px(st(n).opacity);
-            if (op < 0.3) continue; // a faint wash, text still reads
+            // a faint wash, text still reads
+            if (op < 0.3) continue;
             const pin = pinned(o);
             if (pin) {
               const pr = pin.getBoundingClientRect(), mid = (pr.top + pr.bottom) / 2;
@@ -641,7 +660,8 @@ const SOURCE = String.raw`(() => {
               if (!anchored) floatingBars.add(pin);
             }
             let host = el; while (host && !paints(host)) host = host.parentElement;
-            if (host && circle(host) && circle(o)) continue; // stacked avatars
+            // stacked avatars
+            if (host && circle(host) && circle(o)) continue;
             hit++; by = o;
           }
         }
@@ -659,9 +679,11 @@ const SOURCE = String.raw`(() => {
   // 2) Blocks that collide: cards and controls whose boxes intersect without being nested.
   const block = (el) => {
     const r = rects.get(el);
-    if (!r || (r.left <= 1 && r.right >= W - 1) || pinned(el) || layered(el) || !shown(el) || el.closest("[aria-hidden=true],[inert]")) return false; // full-bleed bands are backdrops; aria-hidden is decoration
+    // full-bleed bands are backdrops; aria-hidden is decoration
+    if (!r || (r.left <= 1 && r.right >= W - 1) || pinned(el) || layered(el) || !shown(el) || el.closest("[aria-hidden=true],[inert]")) return false;
     if (el.matches("button,input,select,textarea,[role=button]")) return r.width >= 12 && r.height >= 12;
-    if (r.width * r.height < 2500 || !(clip(el.textContent, 2) || el.querySelector("img,svg,video,canvas,input,button,select,textarea"))) return false; // empty boxes are decoration
+    // empty boxes are decoration
+    if (r.width * r.height < 2500 || !(clip(el.textContent, 2) || el.querySelector("img,svg,video,canvas,input,button,select,textarea"))) return false;
     const s = st(el), c = rgba(s.backgroundColor);
     const bordered = px(s.borderTopWidth) >= 1 && px(s.borderBottomWidth) >= 1 && px(s.borderLeftWidth) >= 1 && px(s.borderRightWidth) >= 1;
     return !!((c && c.a >= 0.35) || bordered || s.boxShadow !== "none");
@@ -676,15 +698,16 @@ const SOURCE = String.raw`(() => {
       if (ix < 3 || iy < 3 || A.el.contains(B.el) || B.el.contains(A.el)) continue;
       const aa = (A.r - A.l) * (A.b - A.t), ba = (B.r - B.l) * (B.b - B.t), small = Math.min(aa, ba);
       const inside = (P, Q) => P.l >= Q.l - 1 && P.r <= Q.r + 1 && P.t >= Q.t - 1 && P.b <= Q.b + 1;
-      if ((inside(A, B) || inside(B, A)) && Math.max(aa, ba) >= 3 * small) continue; // placed on top on purpose
-      if (circle(A.el) && circle(B.el)) continue; // avatar stack
+      // placed on top on purpose / avatar stack / deliberate stack / rotated / placed / same grid cell
+      if ((inside(A, B) || inside(B, A)) && Math.max(aa, ba) >= 3 * small) continue;
+      if (circle(A.el) && circle(B.el)) continue;
       const ra = rects.get(A.el), rb = rects.get(B.el);
-      if (Math.abs(ra.width - rb.width) <= 4 && Math.abs(ra.height - rb.height) <= 4 && Math.abs(ra.left - rb.left) >= 3 && Math.abs(ra.top - rb.top) >= 3) continue; // a deliberate stack of identical sheets
+      if (Math.abs(ra.width - rb.width) <= 4 && Math.abs(ra.height - rb.height) <= 4 && Math.abs(ra.left - rb.left) >= 3 && Math.abs(ra.top - rb.top) >= 3) continue;
       let common = A.el.parentElement; while (common && !common.contains(B.el)) common = common.parentElement;
-      if (rotated(A.el, common) || rotated(B.el, common)) continue; // fanned / tilted compositions
-      if (placed(A.el, common) || placed(B.el, common)) continue; // absolute layering is deliberate; covered text is caught above
+      if (rotated(A.el, common) || rotated(B.el, common)) continue;
+      if (placed(A.el, common) || placed(B.el, common)) continue;
       const sa = st(A.el), sb = st(B.el);
-      if (sa.gridRowStart !== "auto" && sa.gridRowStart === sb.gridRowStart && sa.gridColumnStart === sb.gridColumnStart) continue; // stacked in one grid cell
+      if (sa.gridRowStart !== "auto" && sa.gridRowStart === sb.gridRowStart && sa.gridColumnStart === sb.gridColumnStart) continue;
       collisions++;
       ex2(collEx, at(A.el) + " overlaps " + at(B.el) + " by " + Math.round(ix) + "×" + Math.round(iy));
     }
@@ -726,10 +749,11 @@ const SOURCE = String.raw`(() => {
     const hx = s.overflowX === "hidden" || s.overflowX === "clip", hy = (s.overflowY === "hidden" || s.overflowY === "clip") && el !== document.body;
     if (!hx && !hy) continue;
     const r = rects.get(el);
-    if (r.width < 24 || r.height < 12) continue; // visually-hidden helpers
+    // visually-hidden helpers / faded on purpose
+    if (r.width < 24 || r.height < 12) continue;
     if ((!hx || el.scrollWidth <= el.clientWidth + 1) && (!hy || el.scrollHeight <= el.clientHeight + 1)) continue;
     if (s.textOverflow === "ellipsis" || (s.webkitLineClamp && s.webkitLineClamp !== "none")) continue;
-    if (/gradient/.test((s.maskImage || "") + (s.webkitMaskImage || "")) || pseudoPaint(el)) continue; // faded on purpose
+    if (/gradient/.test((s.maskImage || "") + (s.webkitMaskImage || "")) || pseudoPaint(el)) continue;
     if (CAROUSEL.test((typeof el.className === "string" ? el.className : "") + " " + (el.getAttribute("aria-roledescription") || "")) || s.scrollSnapType !== "none" || Array.from(el.children).some((k) => st(k).transform !== "none" && Array.from(k.children).length >= 2)) continue;
     const more = el.parentElement && Array.from(el.parentElement.querySelectorAll("button,[aria-expanded=false],summary,a")).some((b) => b.getAttribute("aria-expanded") === "false" || /show more|read more|see more|show all|expand/i.test(clip(b.innerText || b.getAttribute("aria-label"), 40)));
     if (more) continue;
@@ -878,6 +902,8 @@ const SOURCE = String.raw`(() => {
     if (rows.length < 4) continue;
     // Skip plain navigation/link lists where every item is just an anchor.
     if (box.matches("ul,ol,[role=list]") && rows.every((r) => { const a = r.querySelector("a[href]"); return a && clip(r.innerText, 80) === clip(a.innerText, 80); })) continue;
+    const isTbl = box.matches("table,[role=table],[role=grid]");
+    if (rows.filter((r) => { const t = clip(r.innerText, 80); if (!/\d/.test(t) || words(t).length > 6) return false; if (!isTbl) return true; const cs = r.matches("tr") ? r.children : r.querySelectorAll("[role=cell],[role=gridcell],[role=rowheader]"); return cs.length < 2 || /\d/.test(clip(cs[0] && cs[0].innerText, 60)); }).length / rows.length >= 0.75) continue;
     let h = box, head = "";
     for (let i = 0; i < 4 && h && !head; i++, h = h.parentElement) { const x = h.querySelector("h1,h2,h3,h4,caption,thead"); head = x ? x.innerText : ""; }
     if (!ENT.test((box.getAttribute("aria-label") || "") + " " + head)) continue;
@@ -981,13 +1007,14 @@ const SOURCE = String.raw`(() => {
     const s = st(el), r = rects.get(el);
     if (s.textAlign === "justify" && directText(el).length > 40) justified++;
     if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth < 56 && (s.textOverflow === "ellipsis" || s.overflow !== "visible") && clip(el.textContent, 40).length >= 4) { crushed++; ex(crushedEx, el); }
-    if (/^(BUTTON|A)$/.test(el.tagName) && rgba(s.backgroundColor) && (px(s.paddingLeft) < 8 || r.height < 26) && clip(el.innerText, 2) && !(el.querySelector("svg,img") && /^\d{1,3}\+?$/.test(clip(el.innerText, 8)))) cramped++; // icon buttons with a count badge aren't cramped text
+    // icon buttons with a count badge aren't cramped text
+    if (/^(BUTTON|A)$/.test(el.tagName) && rgba(s.backgroundColor) && (px(s.paddingLeft) < 8 || r.height < 26) && clip(el.innerText, 2) && !(el.querySelector("svg,img") && /^\d{1,3}\+?$/.test(clip(el.innerText, 8)))) cramped++;
     if (/cubic-bezier\([^)]*,\s*(1\.[1-9]|[2-9])/.test(s.transitionTimingFunction + s.animationTimingFunction)) bounce++;
     if (s.textTransform !== "uppercase" && px(s.letterSpacing) > 0.1 * px(s.fontSize) && directText(el).length > 12) wideTrack++;
     if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) overflowText++;
     if (/radial-gradient/.test(s.backgroundImage) && r.width * r.height >= 40000 && (s.backgroundImage.match(colorRe) || []).some((m) => family(rgba(m)))) halos++;
     if (/path\(|polygon\(.{40,}/.test(s.clipPath) || /%.*%.*\/.*%/.test(s.borderRadius)) blobShapes++;
-    if (frames.has(el) && (r.left < 2 || r.right > W - 2) && r.width < W - 4) flushCards++;
+    if (frames.has(el) && (r.left < 2 || r.right > W - 2) && r.width < W - 4 && !inMarquee(el)) flushCards++;
   }
   const brokenImages = mine("img").filter((im) => im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 0).length;
 
@@ -1054,6 +1081,41 @@ const SOURCE = String.raw`(() => {
     let box = el; for (let i = 0; i < 2 && box.parentElement && box.parentElement.getBoundingClientRect().height <= rects.get(el).height + 80; i++) box = box.parentElement;
     if (!Array.from(box.querySelectorAll("button,[role=button]")).some((b) => /copy/i.test((b.innerText || "") + (b.getAttribute("aria-label") || "") + (b.getAttribute("title") || "")))) { cmdNoCopy++; ex(cmdEx, "no copy: " + desc(el)); }
   }
+
+  // Visuals: canvases, videos, large SVGs, medium images, marquees, reduced-motion, section media
+  const rs = scopeEl || document, isVis = (el) => { const s = st(el); return s.visibility !== "hidden" && px(s.opacity) >= 0.05 && !el.closest("[data-kesai-ignore]"); };
+  let canvases = 0, cPx = 0, videos = 0, largeSvgs = 0, mediumImages = 0, rmSafe = null, rmUnk = false;
+  for (const m of rs.querySelectorAll("canvas,video,svg,img,picture")) {
+    if (!isVis(m)) continue;
+    const t = m.tagName, r = m.getBoundingClientRect();
+    if (t === "CANVAS" && r.width >= 64 && r.height >= 48) { canvases++; cPx += r.width * r.height; }
+    else if (t === "VIDEO" && r.width >= 64 && r.height >= 48) videos++;
+    else if (m instanceof SVGElement && !(m.parentElement && m.parentElement.closest("svg")) && r.width >= 120 && r.height >= 80) largeSvgs++;
+    else if ((t === "IMG" || t === "PICTURE") && !(t === "IMG" && m.parentElement && m.parentElement.tagName === "PICTURE") && r.width >= 120 && r.height >= 80) mediumImages++;
+  }
+  if (mAnim.length) {
+    const cov = new Set();
+    const stops = (z) => z && (z.animationName === "none" || z.animation === "none" || z.animationPlayState === "paused" || /^0(?:\.0+)?m?s$/.test((z.animationDuration || "").trim()));
+    const scanRM = (rules, hit) => {
+      if (!rules) return;
+      for (const u of Array.from(rules)) {
+        const rm = hit || /prefers-reduced-motion\s*:\s*reduce/i.test(u.conditionText || (u.media && u.media.mediaText) || "");
+        if (rm && u.selectorText && stops(u.style)) for (const el of mAnim) { try { if (el.matches(u.selectorText)) cov.add(el); } catch {} }
+        if (u.cssRules && u.cssRules.length) scanRM(u.cssRules, rm);
+      }
+    };
+    try { for (const sh of Array.from(document.styleSheets || [])) { try { scanRM(sh.cssRules, false); } catch { rmUnk = true; } } } catch { rmUnk = true; }
+    rmSafe = cov.size === mAnim.length ? true : (rmUnk ? null : false);
+  }
+  const rawSec = Array.from(rs.querySelectorAll("section")).filter((el) => rects.has(el) && rects.get(el).height >= 160);
+  const mKids = Array.from(mainEl.children).filter((el) => rects.has(el) && rects.get(el).height >= 160 && !/^(HEADER|FOOTER|NAV|ASIDE)$/.test(el.tagName));
+  const secEls = rawSec.length >= 2 ? rawSec : (mKids.length ? mKids : rawSec);
+  const totalSections = secEls.length;
+  const mediaSections = secEls.filter((sec) => Array.from(sec.querySelectorAll("img,canvas,video,svg,table")).some((m) => {
+    if (!isVis(m)) return false;
+    const t = m.tagName, r = m.getBoundingClientRect();
+    return (t === "TABLE" && r.width >= 120 && r.height >= 48) || (t === "IMG" && r.width >= 96 && r.height >= 64) || ((t === "CANVAS" || t === "VIDEO") && r.width >= 64 && r.height >= 48) || (m instanceof SVGElement && !(m.parentElement && m.parentElement.closest("svg")) && r.width >= 120 && r.height >= 80);
+  })).length;
 
   const h1 = document.querySelector("h1");
   const h1Share = h1 && rects.has(h1) ? per(rects.get(h1).height, H) : 0;
@@ -1263,6 +1325,7 @@ const SOURCE = String.raw`(() => {
     focus: { tested, none: noRing, fv, examples: focusEx },
     fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), anchors, filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
     style: { warmNeutralBg: warmNeutral, bigImages, lucide: svgs.filter((g) => /lucide/.test(cls(g))).length, svgIcons: svgs.length, landingTemplate: landing, dashboardTemplate: dashboard },
+    visuals: { canvases, canvasArea: per(cPx, W * H), videos, largeSvgs, mediumImages, mediaCount: bigImages + canvases + videos + largeSvgs, marqueeTracks: marqueeSet.size, reducedMotionSafe: rmSafe, totalSections, mediaSections },
     layout: { overflowX: root.scrollWidth > W + 1, overflowXBy: Math.max(0, root.scrollWidth - W), overflowXExamples: overXEx, overflowText, overflowTextExamples: overTextEx, flushCards, brokenImages, brokenImageExamples: brokenEx, distorted, distortedExamples: distortEx, cropped, croppedExamples: cropEx, crushed, crushedExamples: crushedEx },
     overlap: { sampled, text: occl.size, textExamples: occlEx, floatingBars: floatingBars.size, boxes: collisions, boxExamples: collEx, seams, seamExamples: seamEx },
     clip: { text: cutText.size, textExamples: cutEx, scrollNoCue, scrollCued, scrollExamples: scrollEx, chartCut, chartEdge, chartSpill, chartCollide, chartOnLine, chartExamples: chartEx },

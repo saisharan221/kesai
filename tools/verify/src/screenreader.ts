@@ -250,6 +250,16 @@ export function withRecordedTranscript(part: PartData, original: Run): Run {
   return captured ? { ...original, screenReader: captured } : original;
 }
 
+/** The file's text, or null when it does not exist (read directly: no exists-then-read race). */
+function readIfExists(file: string): string | null {
+  try {
+    return fs.readFileSync(file, "utf8");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw e;
+  }
+}
+
 /**
  * Add a kit transcript to the stored results without running anything else: the kit run keeps
  * its checks, scores and renders, and the original run gets the capture's transcript beside it.
@@ -260,8 +270,9 @@ export function addTranscript(
   transcript: Transcript,
   file = resultsPath(part),
 ): { file: string; kit: Run; original?: Run } | null {
-  if (!fs.existsSync(file)) return null;
-  const stored = JSON.parse(fs.readFileSync(file, "utf8")) as { runs?: Run[] };
+  const text = readIfExists(file);
+  if (text === null) return null;
+  const stored = JSON.parse(text) as { runs?: Run[] };
   const kit = stored.runs?.find((r) => r.against === "kit");
   if (!kit) return null;
   kit.screenReader = transcript;

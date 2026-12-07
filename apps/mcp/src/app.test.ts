@@ -1,7 +1,8 @@
 // End-to-end tests of the Worker app: real Hono routing + real MCP Streamable HTTP transport over
 // `app.request()`, with a deterministic in-memory catalog and a fake preview-origin fetch.
 import { describe, expect, test } from "bun:test";
-import { createApp } from "./app.ts";
+import { createApp, DESIGN_AUDITS_PATH } from "./app.ts";
+import { createMemoryDesignState } from "./design/state.ts";
 import type { Env } from "./env.ts";
 import { PROMPT_NAMES, TOOL_NAMES } from "./server.ts";
 import { fakeFetch, fixtureCatalog, TEST_ENV } from "./testing.ts";
@@ -389,7 +390,11 @@ describe("MCP protocol over Streamable HTTP", () => {
     const tools = result.tools as any[];
     expect(tools.map((t) => t.name).sort()).toEqual([...TOOL_NAMES].sort());
     for (const tool of tools) {
-      if (tool.name === "send_feedback" || tool.name === "check_design") {
+      if (
+        tool.name === "send_feedback" ||
+        tool.name === "check_design" ||
+        tool.name === "get_design_playbook"
+      ) {
         expect(tool.annotations.readOnlyHint).toBe(false);
         expect(tool.annotations.destructiveHint).toBe(false);
         expect(tool.annotations.idempotentHint).toBe(false);
@@ -915,5 +920,235 @@ describe("DB not configured", () => {
   test("kesai://types reports dbConfigured: false", async () => {
     const body = await rpc("resources/read", { uri: "kesai://types" });
     expect(JSON.parse(body.result.contents[0].text)).toEqual({ dbConfigured: false, types: [] });
+  });
+});
+
+describe("Scoped upload tokens (kdu_...)", () => {
+  const sampleAudit = JSON.stringify({
+    v: "kesai-audit/7",
+    url: "https://app.example.com/dashboard",
+    vp: { w: 1440, h: 900 },
+    theme: "light",
+  });
+
+  test("accepts valid kdu_ token on POST /design/audits bound to its principal and rejects kdu_ on POST /mcp", async () => {
+    let clock = 1_700_000_000_000;
+    const designState = createMemoryDesignState({
+      uploadTokenTtlMs: 60_000,
+      now: () => clock,
+    });
+    const edgeEvents: { event: string; properties?: Record<string, unknown> }[] = [];
+    const analyticsFetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+      const parsed = JSON.parse(String(init?.body ?? "{}")) as {
+        batch?: { event: string; properties?: Record<string, unknown> }[];
+        event?: string;
+        properties?: Record<string, unknown>;
+      };
+      if (Array.isArray(parsed.batch)) edgeEvents.push(...parsed.batch);
+      else if (parsed.event)
+        edgeEvents.push({ event: parsed.event, properties: parsed.properties });
+      return new Response(JSON.stringify({ status: 1 }), { status: 200 });
+    }) as typeof fetch;
+
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      designState: () => designState,
+      analyticsFetch,
+      // Clerk OAuth verification stub: alice_oauth_tok -> user_alice, bob_oauth_tok -> user_bob
+      authFetch: (async (_url: string | URL | Request, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body ?? "{}")) as { secret?: string };
+        if (body.secret === "oat_alice") {
+          return new Response(JSON.stringify({ active: true, subject: "user_alice" }), {
+            status: 200,
+            headers: { "content-type": "application/json" },
+          });
+        }
+        if (body.secret === "oat_bob") {
+          return new Response(JSON.stringify({ active: true, subject: "user_bob" }), {
+            status: 200,
+            headers: { "content-type": "application/json" },
+          });
+        }
+        return new Response(JSON.stringify({ active: false }), { status: 401 });
+      }) as typeof fetch,
+    });
+
+    const authedEnv: Env = {
+      ...TEST_ENV,
+      CLERK_ISSUER: "https://clerk.kesai.test",
+      CLERK_SECRET_KEY: "sk_test_secret",
+      POSTHOG_API_KEY: "phc_test_upload_auth",
+    };
+
+    const minted = await designState.mintUploadToken("user_alice");
+
+    // 1. Valid kdu_ token is ALWAYS rejected on POST /mcp (scoped strictly to POST /design/audits).
+    const mcpAttempt = await app.request(
+      "/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          authorization: `Bearer ${minted.token}`,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      },
+      authedEnv,
+    );
+    expect(mcpAttempt.status).toBe(401);
+    const mcpErrBody = (await mcpAttempt.json()) as { error: { code: number; message: string } };
+    expect(mcpErrBody.error.code).toBe(-32001);
+    expect(mcpErrBody.error.message).toContain("POST /design/audits");
+
+    // 2. Valid kdu_ token succeeds on POST /design/audits and binds stored auditIds to user_alice.
+    const uploadRes = await app.request(
+      DESIGN_AUDITS_PATH,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${minted.token}`,
+        },
+        body: JSON.stringify({ audits: [sampleAudit] }),
+      },
+      authedEnv,
+    );
+    expect(uploadRes.status).toBe(201);
+    const uploaded = (await uploadRes.json()) as { auditIds: string[] };
+    expect(uploaded.auditIds).toHaveLength(1);
+
+    // 3. Principal isolation: Alice can read her uploaded audit via OAuth check_design; Bob cannot.
+    const aliceStored = await designState.getAudits(uploaded.auditIds, "user_alice");
+    expect(aliceStored.audits.size).toBe(1);
+    expect(aliceStored.missing).toEqual([]);
+
+    const bobStored = await designState.getAudits(uploaded.auditIds, "user_bob");
+    expect(bobStored.audits.size).toBe(0);
+    expect(bobStored.missing).toEqual(uploaded.auditIds);
+
+    const aliceCheck = await app.request(
+      "/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          authorization: "Bearer oat_alice",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 2,
+          method: "tools/call",
+          params: { name: "check_design", arguments: { auditIds: uploaded.auditIds } },
+        }),
+      },
+      authedEnv,
+    );
+    expect(aliceCheck.status).toBe(200);
+    const aliceBody = (await aliceCheck.json()) as {
+      result: { structuredContent: { missing?: string[] } };
+    };
+    expect(aliceBody.result.structuredContent.missing ?? []).not.toContain(uploaded.auditIds[0]);
+
+    const bobCheck = await app.request(
+      "/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          authorization: "Bearer oat_bob",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 3,
+          method: "tools/call",
+          params: { name: "check_design", arguments: { auditIds: uploaded.auditIds } },
+        }),
+      },
+      authedEnv,
+    );
+    expect(bobCheck.status).toBe(200);
+    const bobBody = (await bobCheck.json()) as {
+      result: { structuredContent: { missing: string[] } };
+    };
+    expect(bobBody.result.structuredContent.missing.join(" ")).toContain("auditIds not found");
+
+    // 4. Unknown kdu_ token rejected with 401 on POST /design/audits.
+    const unknownRes = await app.request(
+      DESIGN_AUDITS_PATH,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: "Bearer kdu_00000000000000000000000000000000",
+        },
+        body: JSON.stringify({ audits: [sampleAudit] }),
+      },
+      authedEnv,
+    );
+    expect(unknownRes.status).toBe(401);
+    expect((await unknownRes.json()).error).toContain("get_design_playbook");
+
+    // 5. Expired kdu_ token rejected with 401 on POST /design/audits.
+    clock += 60_000;
+    const expiredRes = await app.request(
+      DESIGN_AUDITS_PATH,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${minted.token}`,
+        },
+        body: JSON.stringify({ audits: [sampleAudit] }),
+      },
+      authedEnv,
+    );
+    expect(expiredRes.status).toBe(401);
+    expect((await expiredRes.json()).error).toContain("Invalid or expired upload token");
+
+    // 6. Unbound (null principal) kdu_ token rejected when Clerk auth is enabled.
+    const anonToken = await designState.mintUploadToken();
+    const anonRes = await app.request(
+      DESIGN_AUDITS_PATH,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${anonToken.token}`,
+        },
+        body: JSON.stringify({ audits: [sampleAudit] }),
+      },
+      authedEnv,
+    );
+    expect(anonRes.status).toBe(401);
+
+    // 7. Edge auth failure telemetry classifies kdu_ rejections as token_kind="upload_token" and never leaks raw tokens.
+    await new Promise((r) => setTimeout(r, 20));
+    const uploadAuthFailures = edgeEvents.filter(
+      (e) => e.event === "mcp_auth_failed" && e.properties?.token_kind === "upload_token",
+    );
+    expect(uploadAuthFailures.length).toBeGreaterThanOrEqual(1);
+    expect(JSON.stringify(edgeEvents)).not.toContain(minted.token);
+    expect(JSON.stringify(edgeEvents)).not.toContain(anonToken.token);
+
+    // 8. Even when Clerk OAuth is unconfigured, POST /mcp still rejects kdu_ upload tokens unconditionally.
+    const unconfiguredMcpRes = await app.request(
+      "/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          authorization: `Bearer ${minted.token}`,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+      },
+      TEST_ENV,
+    );
+    expect(unconfiguredMcpRes.status).toBe(401);
+    const unconfiguredBody = await unconfiguredMcpRes.json();
+    expect(unconfiguredBody.error.message).toContain("only valid for POST /design/audits");
   });
 });

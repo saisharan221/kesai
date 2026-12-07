@@ -8,10 +8,10 @@
 //   CONTEXT_RULES the same element is right or wrong depending on the screen
 //   DIALS         style choices the agent sets from the brief, never defaults
 
-export const PLAYBOOK_VERSION = "2026-12-06.v3.11";
+export const PLAYBOOK_VERSION = "2026-12-07.v3.12";
 
 /** How many checks `check_design` runs (apps/mcp checks.ts; a test keeps the two equal). */
-export const CHECK_COUNT = 91;
+export const CHECK_COUNT = 92;
 
 export const AGGRESSIVENESS_LEVELS = ["subtle", "bold", "overhaul"] as const;
 export type Aggressiveness = (typeof AGGRESSIVENESS_LEVELS)[number];
@@ -37,10 +37,11 @@ export const AGGRESSIVENESS_GUIDE: Record<Aggressiveness, AggressivenessGuide> =
     label: "Bold (structural de-slop — default)",
     when: "Redesigning, un-slopping, or building a screen from scratch.",
     structuralBar:
-      "No timid CSS tweaks on a sloppy skeleton. Transform ≥3 of: layout hierarchy, type scale, surface/shape system, catalog components, clutter cuts.",
+      "No timid CSS tweaks. Transform ≥3 of: layout hierarchy, type scale, surface/shape, catalog components, clutter cuts.",
     rules: [
-      "Audit BEFORE first on existing UIs; tear down generated templates (KPI rows, card soup, icon tiles, 4–6px defaults) around your references.",
-      "Resolve BOTH `fail` and non-excepted `warn` in `check_design`; pass the 2-second Before/After squint test at 50% zoom.",
+      "Audit BEFORE on existing UIs; tear down template KPI rows, card soup, icon tiles & 4–6px defaults around references.",
+      "Clear BOTH `fail` and non-excepted `warn` in `check_design`; pass the 2-second Before/After squint test at 50% zoom.",
+      "Zero tells ≠ appeal: inspect `imageLight`/`imageDark` in `compare_components`/`search_components` and build a visual focal point (preview, canvas/SVG, chart).",
     ],
   },
   overhaul: {
@@ -51,6 +52,7 @@ export const AGGRESSIVENESS_GUIDE: Record<Aggressiveness, AggressivenessGuide> =
     rules: [
       "Re-sequence the first viewport around the working surface, replace weak blocks with catalog components, commit to new scale/surface/shape/accent.",
       "Resolve every `fail` and `warn` in `check_design`; Before vs After must read as a different tier of product.",
+      "Zero tells ≠ appeal: inspect `imageLight`/`imageDark` previews (`compare_components`/`search_components`) and commit to a real visual focal point (preview, canvas/SVG, chart).",
     ],
   },
 };
@@ -678,12 +680,12 @@ export const SELF_CHECK = [
   "Red used for something that isn't a real error?",
   "Boring or barren: is there one visual reason to look? Three or more same-kind cards in a row?",
   "Could this section belong to any other product? What does it show that only this product would?",
-  "Can you say why each visible choice is there? Does anything wait on a spinner that could update at once? Any animation without a job?",
+  "Can you justify each choice? Anything waiting on a spinner that can update immediately? Any decorative motion?",
   "Is any button a sentence or unclear about what it does? Does it have a tooltip?",
   "Does the first viewport serve the main job, with the primary action visible without scrolling?",
   "Did text shrink anywhere to fit? Did you check every page and state you changed?",
-  "At phone width: is anything covered, overlapping or cut off? Does every sideways-scrolling table show that it scrolls?",
-  "At `bold`/`overhaul`: side-by-side at 50% zoom, is Before→After an unmistakable structural upgrade or just subtle CSS tweaks?",
+  "At phone width: anything overlapping or cut off? Does every sideways table show a scroll cue?",
+  "At `bold`/`overhaul`: at 50% zoom, is Before→After an unmistakable structural upgrade, not subtle CSS tweaks?",
 ];
 
 /** Small named patterns that recur across screens, each with the check that measures it. */
@@ -913,11 +915,11 @@ export const PATTERN_GUIDES: Record<Pattern, PatternGuide> = {
   },
   landing: {
     job: "Make a visitor understand what this is, believe it, and try it.",
-    keep: "The headline and the product itself in the first screen, then sections that answer the visitor's next questions.",
+    keep: "Headline and product in the first screen, then sections answering the visitor's next questions.",
     structure: [
-      "Headline says what it does for whom in plain words; the product (real UI or a made visual of the idea) appears in the first viewport.",
-      "Sections follow the visitor's questions for this product, each with one idea and one visual; vary scale and rhythm.",
-      "One primary CTA repeated, specific ('Start a free audit'), not a generic pair.",
+      "Plain headline (what it does, for whom); real product UI or made visual in the first viewport.",
+      "Order sections by visitor questions, one idea + visual each; vary scale and rhythm.",
+      "One specific primary CTA ('Start a free audit'), not a generic pair.",
     ],
     avoid: [
       "landing-template",
@@ -991,9 +993,9 @@ export const MODE_GUIDE: Record<Mode, string[]> = {
     "Immediate feedback for the user's own actions; motion only to orient, confirm or connect.",
   ],
   website: [
-    "A visitor decides in seconds whether to care: make the offer, the proof and the next action obvious.",
-    "Expressive is allowed, tells are not. One strong visual idea per section beats many effects.",
-    "Real, specific copy; real product UI or a made visual of the idea; truthful claims only.",
+    "Visitors decide in seconds: make the offer, proof and next action obvious.",
+    "Expressive is allowed, tells are not; one strong visual idea per section beats many effects.",
+    "Specific, truthful copy; zero tells ≠ appeal — check `imageLight`/`imageDark` previews and anchor with real product UI, canvas/SVG, or live data visuals.",
   ],
 };
 

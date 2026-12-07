@@ -148,6 +148,16 @@ export function verificationFile(kit: Run, original?: Run, rendersDir?: string) 
 export const resultsPath = (part: PartData, dir = RESULTS_DIR) =>
   path.join(dir, part.site, `${part.part}.json`);
 
+/** The file's text, or null when it does not exist (read directly: no exists-then-read race). */
+function readIfExists(file: string): string | null {
+  try {
+    return fs.readFileSync(file, "utf8");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw e;
+  }
+}
+
 interface Stored {
   runs?: Run[];
 }
@@ -166,7 +176,8 @@ export function writeResults(
   currentKitHash: string | null = repoKitHash(part.site, part.part),
 ): string {
   const file = resultsPath(part, dir);
-  const prev: Stored = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+  const text = readIfExists(file);
+  const prev: Stored = text === null ? {} : JSON.parse(text);
   if (next.kit && !next.kit.visual) {
     throw new Error("A kit run without its visual score (--no-visual) can't be written as results");
   }
