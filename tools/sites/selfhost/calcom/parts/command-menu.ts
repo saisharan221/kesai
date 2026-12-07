@@ -63,15 +63,17 @@ const spec: PartSpec = {
     {
       state: "hover",
       variants: ["light", "dark"],
-      note: "Pointer over the fourth row: the highlight follows the pointer",
+      note: "Pointer over the fourth booking (Ines Calloway): the highlight follows the pointer",
       drive: async (page) => {
-        await page.locator(OPTION).nth(3).hover();
+        // Group headings are options too, so pick the row by its text, not its index.
+        await page.locator(OPTION).filter({ hasText: "Ines Calloway" }).first().hover();
+        await pause(page, 300);
       },
     },
     {
       state: "selected",
       variants: ["light", "dark"],
-      note: "Arrow Down three times: the highlight on the third booking",
+      note: "Arrow Down three times: the highlight on the fourth booking (Ines Calloway)",
       drive: async (page) => {
         for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
       },

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T02:08:58.514Z",
+  "capturedAt": "2026-12-07T02:44:37.296Z",
   "instance": {
     "tag": "v6.2.0",
     "commit": "1c193cca8682b33b9866c792186033f7ef886682"
@@ -43,7 +43,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#ffffff",
-        "share": 0.937,
+        "share": 0.742,
         "distance": 0
       }
     },
@@ -67,7 +67,7 @@
         "pass": true,
         "measured": "#0f0f0f",
         "observed": "#0f0f0f",
-        "share": 0.925,
+        "share": 0.729,
         "distance": 0
       }
     },
@@ -163,7 +163,7 @@
         "pass": true,
         "measured": "#0f0f0f",
         "observed": "#0f0f0f",
-        "share": 0.723,
+        "share": 0.72,
         "distance": 0
       }
     }
@@ -256,7 +256,7 @@
     "violations": [],
     "passes": 19,
     "incomplete": 0,
-    "checkedAt": "2026-12-07T02:08:47.976Z"
+    "checkedAt": "2026-12-07T02:44:26.491Z"
   },
   "measured": {
     "values": [
@@ -338,7 +338,12 @@
       {
         "element": "item",
         "property": "color",
-        "value": "#3c3e44"
+        "value": "#070a0d"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#eeeff2"
       },
       {
         "element": "item",
@@ -471,7 +476,13 @@
       {
         "element": "item",
         "property": "color",
-        "value": "#d4d4d4",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#262626",
         "variant": "dark"
       },
       {
@@ -500,7 +511,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-07T02:08:48.009Z",
+    "checkedAt": "2026-12-07T02:44:26.532Z",
     "elements": [
       {
         "element": "menu",
@@ -643,7 +654,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 7969
+      "durationMs": 7987
     }
   ],
   "screenReader": {
@@ -689,7 +700,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T02:08:58.514Z"
+    "checkedAt": "2026-12-07T02:44:37.296Z"
   },
   "refusedHosts": []
 }

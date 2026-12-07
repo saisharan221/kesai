@@ -30,11 +30,13 @@ const spec: PartSpec = {
   checkout: CHECKOUT,
   route: "/event-types",
   ready: TRIGGER,
+  // Opened with the keyboard, as the verify suite opens a kit: the first row is highlighted.
   open: async (page) => {
-    await page.locator(TRIGGER).first().click();
-    await page.locator(MENU).waitFor({ state: "visible" });
-    await pause(page, 500);
     await page.mouse.move(2, 2);
+    await page.locator(TRIGGER).first().focus();
+    await page.keyboard.press("Enter");
+    await page.locator(MENU).waitFor({ state: "visible" });
+    await pause(page, 600);
   },
   pad: 12,
   selector: () => MENU,
@@ -42,7 +44,7 @@ const spec: PartSpec = {
     {
       state: "default",
       variants: ["light", "dark"],
-      note: "Intro call's … button clicked: Edit, Duplicate, Embed, a rule, Delete in red",
+      note: "Enter on Intro call's … button: Edit, Duplicate, Embed, a rule, Delete in red; Edit highlighted",
     },
     {
       state: "hover",
@@ -50,6 +52,7 @@ const spec: PartSpec = {
       note: "Pointer over Duplicate: a grey row",
       drive: async (page) => {
         await page.locator(ITEM).nth(1).hover();
+        await pause(page, 300);
       },
     },
     {
@@ -57,12 +60,10 @@ const spec: PartSpec = {
       variants: ["light", "dark"],
       note: "Arrow Down twice from the keyboard-opened menu: Embed highlighted",
       drive: async (page) => {
-        await page.keyboard.press("Escape");
-        await page.locator(TRIGGER).first().focus();
-        await page.keyboard.press("Enter");
-        await pause(page, 400);
         await page.keyboard.press("ArrowDown");
+        await pause(page, 200);
         await page.keyboard.press("ArrowDown");
+        await pause(page, 300);
       },
     },
   ],

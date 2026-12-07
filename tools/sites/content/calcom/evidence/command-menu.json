@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T02:10:52.830Z",
+  "capturedAt": "2026-12-07T02:46:05.524Z",
   "instance": {
     "tag": "v6.2.0",
     "commit": "1c193cca8682b33b9866c792186033f7ef886682"
@@ -266,7 +266,7 @@
       "check": "Enter runs the highlighted row",
       "pass": true,
       "observed": {
-        "url": "http://localhost:3050/booking/kesai-1-design-review"
+        "url": "http://localhost:3050/booking/kesai-0-intro-call"
       }
     },
     {
@@ -322,7 +322,7 @@
     ],
     "passes": 21,
     "incomplete": 0,
-    "checkedAt": "2026-12-07T02:10:42.288Z"
+    "checkedAt": "2026-12-07T02:45:54.964Z"
   },
   "measured": {
     "values": [
@@ -780,7 +780,7 @@
         "trigger": "highlight"
       }
     ],
-    "checkedAt": "2026-12-07T02:10:42.324Z",
+    "checkedAt": "2026-12-07T02:45:54.998Z",
     "elements": [
       {
         "element": "panel",
@@ -918,7 +918,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 7772
+      "durationMs": 7759
     }
   ],
   "screenReader": {
@@ -951,7 +951,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T02:10:52.830Z"
+    "checkedAt": "2026-12-07T02:46:05.524Z"
   },
   "refusedHosts": []
 }

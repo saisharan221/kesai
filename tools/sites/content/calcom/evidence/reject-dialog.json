@@ -1,0 +1,1101 @@
+{
+  "capturedAt": "2026-12-07T02:43:08.487Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/components/dialog/RejectionReasonDialog.tsx",
+      "line": 17,
+      "component": "RejectionReasonDialog",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/components/dialog/RejectionReasonDialog.tsx#L17",
+      "text": "export function RejectionReasonDialog({"
+    },
+    "tagged": {
+      "path": "apps/web/components/dialog/RejectionReasonDialog.tsx",
+      "line": 42,
+      "component": "RejectionReasonDialog",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/components/dialog/RejectionReasonDialog.tsx#L42",
+      "element": "div",
+      "text": "<div className=\"min-h-0 max-h-[40vh] overflow-y-auto\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "bookings.reject-dialog.default.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.902,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "bookings.reject-dialog.default.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.76,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "bookings.reject-dialog.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.2713,
+        "w": 1,
+        "h": 0.4573
+      },
+      "rect": {
+        "x": 9.75,
+        "y": 245,
+        "width": 370.5,
+        "height": 354
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.885,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "bookings.reject-dialog.focus.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.902,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "bookings.reject-dialog.focus.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.76,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "bookings.reject-dialog.filled.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.906,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "bookings.reject-dialog.filled.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.755,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "phone",
+      "file": "bookings.reject-dialog.filled.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.2713,
+        "w": 1,
+        "h": 0.4573
+      },
+      "rect": {
+        "x": 9.75,
+        "y": 245,
+        "width": 370.5,
+        "height": 354
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.891,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "bookings.reject-dialog.hover.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.902,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "bookings.reject-dialog.hover.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.2967,
+        "w": 0.4111,
+        "h": 0.4067
+      },
+      "rect": {
+        "x": 440,
+        "y": 283,
+        "width": 560,
+        "height": 334
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.76,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the dialog is the part: default is its open state",
+    "loading": "not captured: Reject the booking was never pressed",
+    "empty": "the default state is the empty reason",
+    "error": "not applicable: the reason is optional",
+    "selected": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": true,
+      "observed": {
+        "tag": "textarea",
+        "name": "",
+        "src": "packages/ui/components/form/inputs/Input.tsx:89"
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": false,
+      "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+      "observed": {
+        "role": "dialog",
+        "label": null,
+        "labelledbyText": ""
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog",
+      "pass": true,
+      "observed": {
+        "out": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": false,
+      "note": "focus went to the page body",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control in the dialog shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "missing": []
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_1u_"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 1,
+        "targets": [
+          "textarea"
+        ]
+      }
+    ],
+    "passes": 17,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T02:42:57.662Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "padding",
+        "value": "32px 32px 0px"
+      },
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "334px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "560px"
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "20px",
+        "source": {
+          "path": "packages/ui/components/dialog/Dialog.tsx",
+          "line": 132
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "28px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "subtitle",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui/components/dialog/Dialog.tsx",
+          "line": 137
+        }
+      },
+      {
+        "element": "subtitle",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "subtitle",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "subtitle",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "subtitle",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "subtitle",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "label",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui/components/form/inputs/Label.tsx",
+          "line": 8
+        }
+      },
+      {
+        "element": "label",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/ui/components/form/inputs/Label.tsx",
+          "line": 8
+        }
+      },
+      {
+        "element": "label",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "label",
+        "property": "height",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "reason",
+        "property": "padding",
+        "value": "8px 12px"
+      },
+      {
+        "element": "reason",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "reason",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "reason",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "reason",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "reason",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "reason",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "reason",
+        "property": "border",
+        "value": "1px solid #9ca3b0"
+      },
+      {
+        "element": "reason",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(59, 130, 246, 0.5) 0px 0px 0px 0px, rgba(255, 255, 255, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 0px 0px 2px"
+      },
+      {
+        "element": "reason",
+        "property": "height",
+        "value": "80px"
+      },
+      {
+        "element": "reason",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "footer",
+        "property": "padding",
+        "value": "16px 32px",
+        "source": {
+          "path": "packages/ui/components/dialog/Dialog.tsx",
+          "line": 160
+        }
+      },
+      {
+        "element": "footer",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "footer",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "footer",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "footer",
+        "property": "height",
+        "value": "64px"
+      },
+      {
+        "element": "footer",
+        "property": "width",
+        "value": "558px"
+      },
+      {
+        "element": "close",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "close",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "close",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "close",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "close",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "close",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "close",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "close",
+        "property": "border",
+        "value": "1px solid #d1d5db"
+      },
+      {
+        "element": "close",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.03) 0px 2px 3px 0px, rgba(0, 0, 0, 0.03) 0px 2px 2px -1px"
+      },
+      {
+        "element": "close",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "close",
+        "property": "width",
+        "value": "60px"
+      },
+      {
+        "element": "reject",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "reject",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "reject",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "reject",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "reject",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "reject",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "reject",
+        "property": "color",
+        "value": "#ffffff"
+      },
+      {
+        "element": "reject",
+        "property": "background",
+        "value": "#292929"
+      },
+      {
+        "element": "reject",
+        "property": "border",
+        "value": "1px solid #292929"
+      },
+      {
+        "element": "reject",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.06) 0px 2px 3px 0px, rgba(0, 0, 0, 0.08) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 1px 4px 8px 0px, rgba(255, 255, 255, 0.12) 0px 2px 0.4px 0px inset, rgba(0, 0, 0, 0.04) 0px -3px 2px 0px inset"
+      },
+      {
+        "element": "reject",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "reject",
+        "property": "width",
+        "value": "146.6px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "subtitle",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "reason",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "reason",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "reason",
+        "property": "border",
+        "value": "1px solid #737373",
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "property": "border",
+        "value": "1px solid #4d4d4d",
+        "variant": "dark"
+      },
+      {
+        "element": "reject",
+        "property": "color",
+        "value": "#000000",
+        "variant": "dark"
+      },
+      {
+        "element": "reject",
+        "property": "background",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "reject",
+        "property": "border",
+        "value": "1px solid #fafafa",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "dialog",
+        "property": "animation fadeIn",
+        "durationMs": 300,
+        "easing": "ease-in-out",
+        "trigger": "open"
+      },
+      {
+        "element": "reason",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "close",
+        "property": "box-shadow",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "reject",
+        "property": "transform",
+        "durationMs": 100,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "reject",
+        "property": "translate",
+        "durationMs": 100,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "reject",
+        "property": "scale",
+        "durationMs": 100,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "reject",
+        "property": "rotate",
+        "durationMs": 100,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:42:57.713Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0374,
+          "y": 0.0589,
+          "w": 0.9251,
+          "h": 0.8805
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.1432,
+          "w": 0.8194,
+          "h": 0.0738
+        },
+        "variant": "light"
+      },
+      {
+        "element": "subtitle",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.2276,
+          "w": 0.8194,
+          "h": 0.1054
+        },
+        "variant": "light"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.3752,
+          "w": 0.8194,
+          "h": 0.0369
+        },
+        "variant": "light"
+      },
+      {
+        "element": "reason",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.4332,
+          "w": 0.8194,
+          "h": 0.2109
+        },
+        "variant": "light"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0391,
+          "y": 0.768,
+          "w": 0.9218,
+          "h": 0.1687
+        },
+        "variant": "light"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.5535,
+          "y": 0.8102,
+          "w": 0.0992,
+          "h": 0.0844
+        },
+        "variant": "light"
+      },
+      {
+        "element": "reject",
+        "rect": {
+          "x": 0.6659,
+          "y": 0.8102,
+          "w": 0.2422,
+          "h": 0.0844
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0374,
+          "y": 0.0589,
+          "w": 0.9251,
+          "h": 0.8805
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.1432,
+          "w": 0.8194,
+          "h": 0.0738
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "subtitle",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.2276,
+          "w": 0.8194,
+          "h": 0.1054
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.3752,
+          "w": 0.8194,
+          "h": 0.0369
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "reason",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.4332,
+          "w": 0.8194,
+          "h": 0.2109
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0391,
+          "y": 0.768,
+          "w": 0.9218,
+          "h": 0.1687
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.5535,
+          "y": 0.8102,
+          "w": 0.0992,
+          "h": 0.0844
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "reject",
+        "rect": {
+          "x": 0.6659,
+          "y": 0.8102,
+          "w": 0.2422,
+          "h": 0.0844
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-type-escape",
+      "file": "recordings/bookings.reject-dialog.open-type-escape.light.webm",
+      "frames": [
+        "recordings/bookings.reject-dialog.open-type-escape.01.light.webp",
+        "recordings/bookings.reject-dialog.open-type-escape.02.light.webp",
+        "recordings/bookings.reject-dialog.open-type-escape.03.light.webp",
+        "recordings/bookings.reject-dialog.open-type-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from Reject"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "And the next"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7377
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-type-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Reject",
+          "dialog",
+          "textbox"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Close"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Reject the booking"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:43:08.487Z"
+  },
+  "refusedHosts": []
+}
