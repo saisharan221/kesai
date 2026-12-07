@@ -3,7 +3,9 @@
 //
 // Demo for the Documenso signature pad kit, written by the clean-room builder: a signing page
 // with a made-up agreement and the signature field near its foot. The dialog is open on load
-// (?closed: not). ?embed hides the page header.
+// (?closed: not). ?embed hides the page header. On a wide screen the page sits where a signing
+// page shows its document (a third of the way across, 800 wide), so the margin around the open
+// dialog looks like the original's.
 import { DocumensoSignaturePad } from "@/components/documenso-signature-pad";
 
 const LINES = [
@@ -20,8 +22,8 @@ export default function DocumensoSignaturePadDemo() {
         <p className="text-sm font-medium">Photography licence – Spring catalogue</p>
         <p className="text-sm text-[#64748b] dark:text-[#d9d9d9]">Signing as Jonah Bramwell</p>
       </header>
-      <main className="mx-auto max-w-3xl p-4 sm:p-8">
-        <article className="rounded-lg border border-[#e2e8f0] bg-white p-6 shadow-sm sm:p-10 dark:border-[#474747] dark:bg-[#2b2b2b]">
+      <main className="mx-auto max-w-3xl p-4 sm:p-8 xl:mx-0 xl:max-w-none xl:pt-[60px] xl:pr-0 xl:pb-0 xl:pl-[480px]">
+        <article className="rounded-lg border border-[#e2e8f0] bg-white p-6 shadow-sm sm:p-10 xl:min-h-[730px] xl:w-[800px] xl:rounded-none xl:border-0 xl:shadow-none dark:border-[#474747] dark:bg-[#2b2b2b] xl:dark:bg-[#4b4b4b]">
           <h1 className="mb-6 text-xl font-semibold">Photography licence – Spring catalogue</h1>
           <div className="space-y-4 text-sm leading-6 text-[#334155] dark:text-[#d9d9d9]">
             {LINES.map((l) => (

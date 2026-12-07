@@ -275,7 +275,7 @@ const spec: PartSpec = {
       },
     },
     {
-      id: "focus-visible",
+      id: "rec-focus-visible",
       check: "Every Tab stop in the editor shows a visible focus ring",
       run: async (page) => {
         await ready(page);

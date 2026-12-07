@@ -368,7 +368,7 @@
       }
     },
     {
-      "id": "focus-visible",
+      "id": "rec-focus-visible",
       "check": "Every Tab stop in the editor shows a visible focus ring",
       "pass": true,
       "observed": {

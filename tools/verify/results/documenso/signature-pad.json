@@ -1,0 +1,1034 @@
+{
+  "behaviour": {
+    "passed": 13,
+    "total": 13,
+    "checks": [
+      {
+        "id": "field-keyboard-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "sig-tabs-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "sig-tab-arrows",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "sig-type-with-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "sig-sign-needs-signature",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.78,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.82
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.75
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.9
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.82
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.75
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.83
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.73
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.55
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.59
+      },
+      {
+        "state": "filled",
+        "variant": "phone",
+        "score": 0.89
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.89
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.8
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 528
+          },
+          "original": {
+            "w": 390,
+            "h": 528
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 528
+          },
+          "original": {
+            "w": 390,
+            "h": 528
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 512,
+            "h": 501
+          },
+          "original": {
+            "w": 512,
+            "h": 501
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:15:02.770Z",
+  "kitHash": "kh1:sha256:825b30e16728823116ed41bd8987eadf5f361777152b9e02f6c0397bc637d79d",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/signature-pad/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/signature-pad/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/documenso/signature-pad/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/signature-pad/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/signature-pad/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/signature-pad/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/signature-pad/kit-focus-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/signature-pad/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/signature-pad/kit-filled-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "phone",
+      "key": "tools/verify/results/documenso/signature-pad/kit-filled-phone.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/signature-pad/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/signature-pad/kit-selected-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 8,
+      "total": 13,
+      "checks": [
+        {
+          "id": "field-keyboard-reachable",
+          "pass": false,
+          "note": "the fields are drawn on a canvas with no focusable element: Tab passes the sidebar and toolbar, never the field",
+          "kind": "keyboard"
+        },
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "focus went to the page body",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "sig-tabs-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "sig-tab-arrows",
+          "pass": false,
+          "note": "focus went to \"Draw\": the tabs only answer Tab and Enter",
+          "kind": "keyboard"
+        },
+        {
+          "id": "sig-type-with-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "sig-sign-needs-signature",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T04:15:09.098Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3496/demo/?part=documenso/signature-pad&embed",
+      "checkedAt": "2026-12-07T04:15:02.770Z",
+      "kitHash": "kh1:sha256:825b30e16728823116ed41bd8987eadf5f361777152b9e02f6c0397bc637d79d",
+      "behaviour": {
+        "passed": 13,
+        "total": 13,
+        "checks": [
+          {
+            "id": "field-keyboard-reachable",
+            "pass": true,
+            "observed": {
+              "stops": [
+                "body \"\"",
+                "button \"Signature field, Jonah Bramwell\""
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Sign Signature FieldDrawTypeUploadBlackClear SignatureBy pro",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Sign Signature Field",
+              "labelledby": "radix-_r_1_"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Signature field, Jonah Bramwell",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Draw\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Pen colour: Black\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Clear Signature\"",
+                "visible": true
+              },
+              {
+                "name": "a \"signature disclosure\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cancel\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Close\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-tabs-exposed",
+            "pass": true,
+            "observed": {
+              "tablists": 1,
+              "tabs": [
+                {
+                  "name": "Draw",
+                  "selected": "true"
+                },
+                {
+                  "name": "Type",
+                  "selected": "false"
+                },
+                {
+                  "name": "Upload",
+                  "selected": "false"
+                }
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-tab-arrows",
+            "pass": true,
+            "observed": {
+              "now": "Type"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-type-with-keyboard",
+            "pass": true,
+            "observed": {
+              "field": "Jonah Bramwell"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-sign-needs-signature",
+            "pass": true,
+            "observed": {
+              "before": true,
+              "after": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "filled.phone",
+                "selected.light",
+                "selected.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "filled.light",
+                "filled.dark",
+                "filled.phone",
+                "selected.light",
+                "selected.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 78,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 82,
+            "structure": 0.888,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 75,
+            "structure": 0.842,
+            "colour": 0.986,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 90,
+            "structure": 0.943,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 528
+              },
+              "original": {
+                "w": 390,
+                "h": 528
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 82,
+            "structure": 0.888,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 75,
+            "structure": 0.842,
+            "colour": 0.986,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 83,
+            "structure": 0.889,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 73,
+            "structure": 0.829,
+            "colour": 0.985,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 55,
+            "structure": 0.677,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 59,
+            "structure": 0.723,
+            "colour": 0.983,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "phone",
+            "score": 89,
+            "structure": 0.937,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 528
+              },
+              "original": {
+                "w": 390,
+                "h": 528
+              }
+            },
+            "render": "kit-filled-phone.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 89,
+            "structure": 0.935,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 80,
+            "structure": 0.882,
+            "colour": 0.984,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 501
+              },
+              "original": {
+                "w": 512,
+                "h": 501
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-type-escape",
+        "steps": [
+          {
+            "key": "Click",
+            "spoken": [
+              "dialog, Sign Signature Field"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Draw, selected, 1 control, position 1, set size 3"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "tab, Type, not selected, position 2, set size 3"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Pen colour: Black, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": [
+              "menuitemradio, Black, checked, position 1, set size 4",
+              "menu, Pen colour: Black, orientated vertically"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "dialog, Sign Signature Field",
+              "button, Pen colour: Black, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:15:09.077Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/documenso/site.json",
+      "checkedAt": "2026-12-07T04:15:09.098Z",
+      "behaviour": {
+        "passed": 8,
+        "total": 13,
+        "checks": [
+          {
+            "id": "field-keyboard-reachable",
+            "pass": false,
+            "note": "the fields are drawn on a canvas with no focusable element: Tab passes the sidebar and toolbar, never the field",
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "focus went to the page body",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-tabs-exposed",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-tab-arrows",
+            "pass": false,
+            "note": "focus went to \"Draw\": the tabs only answer Tab and Enter",
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-type-with-keyboard",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "sig-sign-needs-signature",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-type-escape",
+        "steps": [
+          {
+            "key": "Click",
+            "spoken": [
+              "button, Next Field, not expanded, has popup dialog",
+              "dialog, Sign Signature Field"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Draw, selected, position 1, set size 3"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Type, not selected, position 2, set size 3"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T03:32:19.496Z"
+      }
+    }
+  ]
+}

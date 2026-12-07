@@ -113,7 +113,7 @@
               { "id": "tbl-row-menu-named", "check": "Each row's more-actions button has an accessible name", "pass": false, "note": "8 of 8 row menu buttons have no name (an icon only ⋯)" },
               { "id": "tbl-row-menu-keyboard", "check": "Enter on a row's ⋯ opens its menu with focus inside; Escape closes it and returns focus", "pass": true },
               { "id": "tbl-pager-named", "check": "The pager's page buttons have names and the rows-per-page select is labelled", "pass": true },
-              { "id": "focus-visible", "check": "Every Tab stop in the table shows a visible focus ring", "pass": true }
+              { "id": "tbl-focus-visible", "check": "Every Tab stop in the table shows a visible focus ring", "pass": true }
             ],
             "axe": {
               "violations": 2,
@@ -297,7 +297,7 @@
               { "id": "rec-add-focuses", "check": "Enter on Add Signer adds a recipient and moves focus to its email field", "pass": false, "note": "recipients 4 → 5; focus stayed on button \"Add Signer\", so a keyboard user has to Tab back up to the new row" },
               { "id": "rec-reorder-keyboard", "check": "A recipient can be moved down the signing order with the keyboard (Space, Arrow Down, Space on its handle)", "pass": true },
               { "id": "rec-order-toggle", "check": "Space on Enable signing order turns it off and the numbered groups go away", "pass": true },
-              { "id": "focus-visible", "check": "Every Tab stop in the editor shows a visible focus ring", "pass": true }
+              { "id": "rec-focus-visible", "check": "Every Tab stop in the editor shows a visible focus ring", "pass": true }
             ],
             "axe": {
               "violations": 2,

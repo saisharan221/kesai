@@ -350,7 +350,7 @@
       }
     },
     {
-      "id": "focus-visible",
+      "id": "tbl-focus-visible",
       "check": "Every Tab stop in the table shows a visible focus ring",
       "pass": true,
       "observed": {

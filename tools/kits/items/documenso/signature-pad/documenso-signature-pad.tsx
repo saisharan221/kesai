@@ -430,6 +430,7 @@ function DrawPad({
         role="img"
         aria-label="Signature pad"
         data-kesai-pad=""
+        data-kesai-target="filled"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={end}
