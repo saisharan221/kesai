@@ -113,6 +113,9 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       { type: recipientInput(3, "Name"), text: "Rui Achterberg" },
     ],
   },
+  "documenso/status-filter": {
+    hover: [{ hover: q('[data-kesai-part="status-filter"] [data-kesai-target~="hover"]') }],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],

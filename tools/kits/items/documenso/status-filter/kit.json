@@ -1,0 +1,29 @@
+{
+  "site": "documenso",
+  "screen": "documents",
+  "part": "status-filter",
+  "title": "Documenso-style status filter",
+  "description": "A dashed Status button over a documents table that opens a multi-select list of statuses, each with a coloured icon and a count. Choosing one ticks it, choosing it again clears it.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/status-filter.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-popover@^1.1.6", "lucide-react"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "documenso-status-filter.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "wiring": "Works unwired: <DocumensoStatusFilter /> renders the button and its list with seven example statuses. Pass options, value and onChange to filter your own table.",
+  "theme": "Documenso's measured look as scoped --ksf-* variables (light, and dark via .dark or the system), so the host's shadcn tokens don't restyle it."
+}
