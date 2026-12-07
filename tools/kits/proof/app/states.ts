@@ -144,7 +144,6 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     })),
   },
 
-
   "documenso/send-dialog": {
     focus: [
       { focus: q('[data-kesai-part="send-dialog"] [data-kesai-target~="focus"]'), select: true },
