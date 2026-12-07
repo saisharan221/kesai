@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/makeplane/plane",
+  "tag": "v1.5.1",
+  "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86",
+  "licence": "AGPL-3.0",
+  "licenceNotes": "LICENSE.txt at the repo root is the GNU AGPL v3; COPYRIGHT.txt and every source header say SPDX-License-Identifier: AGPL-3.0-only. No ee/, enterprise/ or commercial/ folders at this tag. Its UI kit @makeplane/propel 0.9.7 is a separate package, also AGPL-3.0-only (package.json). Clean-room rebuilds only."
+}

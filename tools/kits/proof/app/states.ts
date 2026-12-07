@@ -115,6 +115,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
   },
+  "plane/kanban-board": {
+    hover: [{ hover: withText("[data-kesai-item]", "ORB-17") }],
+    focus: [{ focus: q('[data-kesai-item][data-value="ORB-17"] .kkb-card-link') }],
+  },
   "documenso/recipients-editor": {
     hover: [{ hover: q(`${RECIPIENTS} [data-kesai-target~="hover"]`) }],
     focus: [{ focus: q(`${RECIPIENTS} [data-kesai-target~="focus"]`) }],

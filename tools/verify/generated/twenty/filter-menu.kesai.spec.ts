@@ -716,6 +716,30 @@ export const CHECKS: Record<string, Check> = {
       observed: results,
     };
   },
+
+  /**
+   * Enter on what opens the part opens it, whatever its own shortcut is. In Cal.com that is the
+   * "…" menu's Embed row (which ignores Enter); in a kit, its trigger.
+   */
+  async "menu-enter-opens"(page, a) {
+    const trigger = await prepare(page, a);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const opened = await page
+      .locator(a.part)
+      .first()
+      .waitFor({ state: "visible", timeout: 3_000 })
+      .then(() => true)
+      .catch(() => false);
+    const f = await describeFocus(page, a);
+    return opened
+      ? { pass: true, observed: f }
+      : {
+          pass: false,
+          note: `Enter on the trigger left the part closed (focus on ${f.tag} "${f.name}")`,
+          observed: f,
+        };
+  },
 };
 
 // A part without a search field ("opening moves focus into the dialog") is the same check.

@@ -23,6 +23,7 @@ import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
+import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
@@ -40,6 +41,7 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
+  "plane/kanban-board": "Plane kanban board",
   "documenso/recipients-editor": "Documenso recipients editor",
   "documenso/documents-table": "Documenso documents table",
   "documenso/send-dialog": "Documenso send dialog",
@@ -69,6 +71,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
+  "plane/kanban-board": PlaneKanbanBoardDemo,
   "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
   "documenso/documents-table": DocumensoDocumentsTableDemo,
   "documenso/send-dialog": DocumensoSendDialogDemo,

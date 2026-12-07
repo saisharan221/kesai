@@ -1,0 +1,526 @@
+{
+  "behaviour": {
+    "passed": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "link-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.95
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1172,
+            "h": 802
+          },
+          "original": {
+            "w": 1172,
+            "h": 802
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1172,
+            "h": 802
+          },
+          "original": {
+            "w": 1172,
+            "h": 802
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1172,
+            "h": 802
+          },
+          "original": {
+            "w": 1172,
+            "h": 802
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 1172,
+            "h": 802
+          },
+          "original": {
+            "w": 1172,
+            "h": 802
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:59:46.827Z",
+  "kitHash": "kh1:sha256:1d1c991130f343f9597ae079d605cba688e0efd3d69e94269f54f290a0ce37bc",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/plane/kanban-board/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/plane/kanban-board/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/plane/kanban-board/kit-hover-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/plane/kanban-board/kit-focus-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 1,
+      "total": 3,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "no ring on 2 of 15: ORB-17Cache job attachme, ORB-12Badge count on the",
+          "kind": "keyboard"
+        },
+        {
+          "id": "link-name",
+          "pass": false,
+          "note": "axe link-name (serious): Links must have discernible text",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T08:59:50.834Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4421/demo/?part=plane/kanban-board",
+      "checkedAt": "2026-12-07T08:59:46.827Z",
+      "kitHash": "kh1:sha256:1d1c991130f343f9597ae079d605cba688e0efd3d69e94269f54f290a0ce37bc",
+      "behaviour": {
+        "passed": 3,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 187,
+              "reached": 187
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Collapse Backlog\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add work item to Backlog\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More actions, ORB-17\"",
+                "visible": true
+              },
+              {
+                "name": "button \"State, Backlog\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Priority, Medium\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Dates, Dec 08 - 16, 2026\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Assignees, priya\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Module, Offline sync\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cycle, Sprint 15\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Labels, 2 labels: Performance, Offline\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More actions, ORB-12\"",
+                "visible": true
+              },
+              {
+                "name": "button \"State, Backlog\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Priority, None\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Start date, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Due date, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Assignees, ilya\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Module, Push notifications\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cycle, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Labels, Feature\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More actions, ORB-11\"",
+                "visible": true
+              },
+              {
+                "name": "button \"State, Backlog\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Priority, Low\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Start date, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Due date, Dec 31, 2026\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Assignees, sela\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Module, Onboarding v2\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cycle, Sprint 16\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Labels, Design\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More actions, ORB-9\"",
+                "visible": true
+              },
+              {
+                "name": "button \"State, Backlog\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Priority, Low\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Start date, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Due date, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Assignees, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Module, none\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cycle, none\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "link-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "focus.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.982,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1172,
+                "h": 802
+              },
+              "original": {
+                "w": 1172,
+                "h": 802
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1172,
+                "h": 802
+              },
+              "original": {
+                "w": 1172,
+                "h": 802
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.98,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1172,
+                "h": 802
+              },
+              "original": {
+                "w": 1172,
+                "h": 802
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.968,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1172,
+                "h": 802
+              },
+              "original": {
+                "w": 1172,
+                "h": 802
+              }
+            },
+            "render": "kit-focus-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-card",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse Backlog, expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Add work item to Backlog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, ORB-17 Cache job attachments for offline viewing, Enter opens the work item. Space picks it up; then the arrow keys move it, Space drops it and Escape cancels."
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:59:50.819Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/plane/site.json",
+      "checkedAt": "2026-12-07T08:59:50.834Z",
+      "behaviour": {
+        "passed": 1,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "no ring on 2 of 15: ORB-17Cache job attachme, ORB-12Badge count on the",
+            "kind": "keyboard"
+          },
+          {
+            "id": "link-name",
+            "pass": false,
+            "note": "axe link-name (serious): Links must have discernible text",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-card",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Add",
+              "link, ORB-17 Cache job attachments for offline viewing Backlog Medium Dec 08 - 16, 2026 priya Offline sync Sprint 15 2 labels"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, More actions, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, State, Backlog, not expanded, has popup listbox"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T05:10:23.219Z"
+      }
+    }
+  ]
+}

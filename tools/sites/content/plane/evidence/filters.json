@@ -1,0 +1,524 @@
+{
+  "capturedAt": "2026-12-07T08:09:01.480Z",
+  "instance": {
+    "tag": "v1.5.1",
+    "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/components/rich-filters/add-filters/dropdown.tsx",
+      "line": 44,
+      "component": "AddFilterDropdown",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/rich-filters/add-filters/dropdown.tsx#L44",
+      "text": "export const AddFilterDropdown = observer(function AddFilterDropdown<"
+    },
+    "tagged": {
+      "path": "apps/web/components/rich-filters/add-filters/dropdown.tsx",
+      "line": 127,
+      "component": "AddFilterDropdown",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/rich-filters/add-filters/dropdown.tsx#L127",
+      "element": "div",
+      "text": "<div className=\"relative flex-shrink-0 text-left transition-all duration-200 ease-in-out\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "work-items.filters.default.light.webp",
+      "box": {
+        "x": 0.7556,
+        "y": 0.0785,
+        "w": 0.1583,
+        "h": 0.5411
+      },
+      "rect": {
+        "x": 1100,
+        "y": 82.66666412353516,
+        "width": 204,
+        "height": 463.0156478881836
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.945,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "work-items.filters.default.dark.webp",
+      "box": {
+        "x": 0.7556,
+        "y": 0.0785,
+        "w": 0.1583,
+        "h": 0.5411
+      },
+      "rect": {
+        "x": 1100,
+        "y": 82.66666412353516,
+        "width": 204,
+        "height": 463.0156478881836
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1f20",
+        "observed": "#1d1f20",
+        "share": 0.938,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "work-items.filters.focus.light.webp",
+      "box": {
+        "x": 0.7556,
+        "y": 0.0785,
+        "w": 0.1583,
+        "h": 0.5411
+      },
+      "rect": {
+        "x": 1100,
+        "y": 82.66666412353516,
+        "width": 204,
+        "height": 463.0156478881836
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.944,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "work-items.filters.filled.light.webp",
+      "box": {
+        "x": 0.7556,
+        "y": 0.0785,
+        "w": 0.1583,
+        "h": 0.1856
+      },
+      "rect": {
+        "x": 1100,
+        "y": 82.66666412353516,
+        "width": 204,
+        "height": 143.01561737060547
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.924,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the list is the part: default is its open state",
+    "hover": "not captured: a pointer over a row gives the same tint as the keyboard highlight",
+    "loading": "not applicable",
+    "empty": "not captured",
+    "error": "not applicable",
+    "selected": "picking a property opens its value list, a different element",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "Enter on the pill opens the list and puts focus in its search field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "name": "Search",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to another row",
+      "pass": true,
+      "observed": {
+        "from": "",
+        "to": "State"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "State",
+        "back": "State"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option",
+      "pass": true,
+      "observed": {
+        "focusOnHighlighted": false,
+        "activeDescendant": "base-ui-_r_b0_-0",
+        "highlightedId": "base-ui-_r_b0_-0",
+        "role": "option",
+        "ariaSelected": "false"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Filters",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused button and the field or row in focus show a visible focus ring",
+      "pass": false,
+      "note": "ring on the trigger false, on input \"Search\" inside false",
+      "observed": {
+        "trigger": false,
+        "inside": false,
+        "focused": {
+          "tag": "input",
+          "name": "Search",
+          "src": null
+        }
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 1,
+        "targets": [
+          "#_r_b1_"
+        ]
+      }
+    ],
+    "passes": 23,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T08:08:50.904Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "popover",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "popover",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "popover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "popover",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "popover",
+        "property": "border",
+        "value": "1px solid #eaebec"
+      },
+      {
+        "element": "popover",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 47, 61, 0.04) 0px 10px 10px -10px, rgba(41, 47, 61, 0.1) 0px 30px 60px -12px"
+      },
+      {
+        "element": "popover",
+        "property": "height",
+        "value": "463px"
+      },
+      {
+        "element": "popover",
+        "property": "width",
+        "value": "204px"
+      },
+      {
+        "element": "search",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "search",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "search",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "search",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "search",
+        "property": "width",
+        "value": "156px"
+      },
+      {
+        "element": "option",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "option",
+        "property": "gap",
+        "value": "6px"
+      },
+      {
+        "element": "option",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "option",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "option",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "option",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "option",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "option",
+        "property": "width",
+        "value": "194px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#1d1f20",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "border",
+        "value": "1px solid #222425",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "popover",
+        "property": "transform",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "popover",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)",
+        "trigger": "open"
+      }
+    ],
+    "checkedAt": "2026-12-07T08:08:50.961Z",
+    "elements": [
+      {
+        "element": "popover",
+        "rect": {
+          "x": 0.0773,
+          "y": 0.0373,
+          "w": 0.8453,
+          "h": 0.926
+        },
+        "variant": "light"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.2224,
+          "y": 0.0553,
+          "w": 0.6464,
+          "h": 0.04
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1214,
+          "w": 0.8039,
+          "h": 0.064
+        },
+        "variant": "light"
+      },
+      {
+        "element": "popover",
+        "rect": {
+          "x": 0.0773,
+          "y": 0.0373,
+          "w": 0.8453,
+          "h": 0.926
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.2224,
+          "y": 0.0553,
+          "w": 0.6464,
+          "h": 0.04
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.0981,
+          "y": 0.1214,
+          "w": 0.8039,
+          "h": 0.064
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/work-items.filters.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/work-items.filters.open-arrow-escape.01.light.webp",
+        "recordings/work-items.filters.open-arrow-escape.02.light.webp",
+        "recordings/work-items.filters.open-arrow-escape.03.light.webp",
+        "recordings/work-items.filters.open-arrow-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Enter on the filter button opens the list, focus in the search field"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "Escape",
+          "note": "Close; focus back on the button"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6781
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "combobox, Filters, has popup dialog, not expanded",
+          "dialog, Filters",
+          "combobox, Search, has popup listbox, expanded, autocomplete in list, 1 control"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "combobox, Filters, has popup dialog, not expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T08:09:01.479Z"
+  },
+  "refusedHosts": []
+}

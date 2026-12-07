@@ -1,0 +1,44 @@
+{
+  "site": "plane",
+  "repo": "https://github.com/makeplane/plane",
+  "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86",
+  "generatedAt": "2026-12-07T08:54:52.567Z",
+  "files": {
+    "apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "apps/web/components/issues/issue-layouts/list/block.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "apps/web/components/issues/peek-overview/view.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "apps/web/components/rich-filters/add-filters/dropdown.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "packages/blocks/src/property-select/label-select/label-select.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "packages/blocks/src/property-select/member-select.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "packages/blocks/src/property-select/priority-select.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    },
+    "packages/blocks/src/property-select/state-select.tsx": {
+      "licence": "AGPL-3.0-only",
+      "evidence": "header"
+    }
+  }
+}
