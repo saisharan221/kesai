@@ -20,8 +20,7 @@ export function CellLabel({ children }: { children: string }) {
 }
 
 export function SeenIn({ parts, typeLabel }: { parts: readonly SeenInPart[]; typeLabel: string }) {
-  // Teardowns only: earlier public-page captures are behind a link on the pattern page.
-  const rows = parts.filter((p) => !p.legacy);
+  const rows = parts;
   if (!rows.length) return null;
   return (
     <section aria-labelledby="seen-in" className="frame mt-24">

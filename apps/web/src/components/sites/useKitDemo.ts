@@ -20,7 +20,9 @@ export function kitDemoUrl(
   const path = kit.registryPath ?? u.pathname.replace(/^\//, "");
   const id = path.match(/^(?:.*\/)?r\/(.+)\.json$/)?.[1];
   if (!id) return null;
-  const demo = new URL("/demo/", u.origin);
+  // Dev only: point demos at another local kit server (a fresh proof build on a spare port).
+  const override = import.meta.env?.DEV ? import.meta.env.VITE_KITS_ORIGIN : undefined;
+  const demo = new URL("/demo/", typeof override === "string" && override ? override : u.origin);
   demo.searchParams.set("part", id);
   if (opts.theme) demo.searchParams.set("theme", opts.theme);
   if (opts.state) demo.searchParams.set("state", opts.state);

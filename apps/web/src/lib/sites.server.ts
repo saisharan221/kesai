@@ -124,8 +124,6 @@ export interface GalleryPart {
   builtWith: BuiltWithClaim | null;
   /** Teardown facts (v2 only): grade of `match`, pinned source and the product's licence. */
   teardown: TeardownSummary | null;
-  /** A public capture without source, states or a11y (`isLegacyPart`): hidden unless asked. */
-  legacy: boolean;
 }
 
 export interface SiteSummary {
@@ -144,8 +142,6 @@ export interface SiteSummary {
   patterns: string[];
   /** v2 teardown facts; null for sites captured before teardowns. */
   teardown: TeardownSite | null;
-  /** Every part is legacy: listed under "Earlier captures", hidden by default. */
-  legacy: boolean;
   /** The parts to show on the index, best first (teardowns show several, v1 sites their hero). */
   showcase: GalleryPart[];
   /** Captured states across all parts (0 for v1 sites). */
@@ -199,8 +195,6 @@ export interface PartView {
   notes: string | null;
   /** One plain sentence on what the part is, for the part line (B's `partSummarySchema`). */
   summary: string | null;
-  /** A public capture without source, states or a11y: the page says so and claims no match. */
-  legacy: boolean;
   /** Up to three closest live previews of the same type, best first. */
   matches: MatchEntry[];
   /** v2 teardown of this part; null for parts captured before teardowns. */
@@ -363,7 +357,10 @@ function teardownOf(
   };
 }
 
-/** B's stored flag; bundles built before it existed fall back to the same rule. */
+/**
+ * A public capture without source, states or a11y (B's stored flag; older bundles fall back to the
+ * same rule). Earlier captures are not teardowns and are never served.
+ */
 function legacyOf(part: PartRow): boolean {
   return typeof part.legacy === "boolean" ? part.legacy : isLegacyPart(part);
 }
@@ -414,7 +411,7 @@ export function galleryPartsOf(
   const live = (id: string) => byId.has(id);
   return rows.flatMap(({ part, screen, siteName, siteLogo, ...site }) => {
     const crop = cropOf(part.crop, asset);
-    if (!crop) return [];
+    if (!crop || legacyOf(part)) return [];
     return [
       {
         site: part.siteSlug,
@@ -428,8 +425,6 @@ export function galleryPartsOf(
         match: bestMatch(part.matches, byId),
         builtWith: claimOf(part),
         teardown: summaryOf(part, teardownSite(site), live),
-        // B's rule, the one build-sites writes to `legacy`; computed so older bundles agree.
-        legacy: legacyOf(part),
       },
     ];
   });
@@ -456,6 +451,7 @@ async function galleryParts(db: Database, type?: string, limit = 200): Promise<G
     .where(
       and(
         eq(siteParts.status, "approved"),
+        eq(siteParts.legacy, false),
         eq(sites.archived, false),
         type ? eq(siteParts.componentType, type) : undefined,
       ),
@@ -500,7 +496,6 @@ export function galleryOf(
         hero,
         patterns: patternsOf(s.slug),
         teardown,
-        legacy: own.every((p) => p.legacy),
         showcase: teardown ? own.filter((p) => p.teardown).slice(0, 6) : hero ? [hero] : [],
         stateCount: stateCounts.get(s.slug) ?? 0,
       },
@@ -514,7 +509,7 @@ async function gallery(db: Database): Promise<SitesGallery> {
     db
       .select()
       .from(sites)
-      .where(eq(sites.archived, false))
+      .where(and(eq(sites.archived, false), eq(sites.legacy, false)))
       .orderBy(asc(sites.position), asc(sites.name)),
     galleryParts(db),
     db
@@ -561,7 +556,7 @@ export async function getSiteDesignMd(slug: string): Promise<string | null> {
         const [row] = await db
           .select({ designMd: sites.designMd })
           .from(sites)
-          .where(and(eq(sites.slug, slug), eq(sites.archived, false)))
+          .where(and(eq(sites.slug, slug), eq(sites.archived, false), eq(sites.legacy, false)))
           .limit(1);
         return row?.designMd ?? null;
       })
@@ -583,9 +578,13 @@ export function sitePageOf(
   more: SiteSummary[],
   asset: AssetUrl,
 ): SitePage | null {
-  if (!screenRows.length) return null;
   const live = (id: string) => byId.has(id);
-  const parts: PartView[] = partRows.map(({ part, screen }) => ({
+  // Earlier captures are never served: a site of only those is not found.
+  const kept = partRows.filter(({ part }) => !legacyOf(part));
+  const shown = new Set(kept.map((r) => r.screen));
+  const screensShown = screenRows.filter((s) => shown.has(s.slug));
+  if (!kept.length || !screensShown.length) return null;
+  const parts: PartView[] = kept.map(({ part, screen }) => ({
     key: `${screen}/${part.slug}`,
     screen,
     slug: part.slug,
@@ -598,7 +597,6 @@ export function sitePageOf(
     builtWith: claimOf(part),
     notes: part.notes,
     summary: part.summary ?? null,
-    legacy: legacyOf(part),
     matches: liveMatches(part.matches ?? [], live).flatMap((m) => {
       const e = byId.get(m.id);
       return e ? [e] : [];
@@ -621,7 +619,7 @@ export function sitePageOf(
       logo: logoOf(site.logo, asset),
       teardown: teardownSite(site),
     },
-    screens: screenRows.map((s) => ({
+    screens: screensShown.map((s) => ({
       slug: s.slug,
       title: s.title,
       imageLight: asset(s.imageLight),
@@ -652,7 +650,7 @@ function getLiveSitePage(slug: string): Promise<SitePage | null> {
       const [site] = await db
         .select()
         .from(sites)
-        .where(and(eq(sites.slug, slug), eq(sites.archived, false)))
+        .where(and(eq(sites.slug, slug), eq(sites.archived, false), eq(sites.legacy, false)))
         .limit(1);
       if (!site) return null;
       const [screenRows, partRows] = await Promise.all([
@@ -791,6 +789,7 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
         .where(
           and(
             eq(sites.archived, false),
+            eq(sites.legacy, false),
             or(
               ilike(sites.name, pattern),
               ilike(sites.slug, pattern),
@@ -814,6 +813,7 @@ export function searchSites(term: string, limit = 6): Promise<SiteSearchHit[]> {
         .where(
           and(
             eq(siteParts.status, "approved"),
+            eq(siteParts.legacy, false),
             eq(sites.archived, false),
             or(
               ilike(siteParts.label, pattern),
@@ -853,7 +853,7 @@ export function getSitesSitemapEntries(): Promise<{ path: string; lastmod: strin
       const rows = await db
         .select({ slug: sites.slug, updatedAt: sites.updatedAt })
         .from(sites)
-        .where(eq(sites.archived, false));
+        .where(and(eq(sites.archived, false), eq(sites.legacy, false)));
       return rows.map((r) => ({ path: sitePath(r.slug), lastmod: r.updatedAt.toISOString() }));
     }),
   );

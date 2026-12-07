@@ -1,13 +1,11 @@
 // One component type across real products: every product's version, one row each, with its
 // keyboard score, the product's licence and the kit when there is one. The library side of the
-// same type is /compare/<type>; each page links to the other. Earlier (legacy) captures wait
-// behind a quiet link, as on /sites.
+// same type is /compare/<type>; each page links to the other.
 import { typeLabel } from "@cc/core";
 import { Icon } from "@cc/ui";
-import { createFileRoute, Link, notFound, type SearchSchemaInput } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
 import { CropStage } from "../../components/sites/Crop.tsx";
-import { EarlierToggle } from "../../components/sites/EarlierToggle.tsx";
 import { CellLabel } from "../../components/sites/SeenIn.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
 import { TeardownCard } from "../../components/sites/TeardownCard.tsx";
@@ -20,10 +18,6 @@ import { licenceShort } from "../../lib/teardown.ts";
 const TYPE = /^[a-z0-9-]{1,40}$/;
 
 export const Route = createFileRoute("/sites/patterns/$type")({
-  validateSearch: (search: Record<string, unknown> & SearchSchemaInput): { earlier?: true } =>
-    search.earlier === true || search.earlier === 1 || search.earlier === "1"
-      ? { earlier: true }
-      : {},
   loader: async ({ params }) => {
     if (!TYPE.test(params.type)) throw notFound();
     const { parts } = await fetchSites();
@@ -44,7 +38,7 @@ export const Route = createFileRoute("/sites/patterns/$type")({
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: title(label, loaderData?.rows.filter((p) => !p.legacy).length ?? 2),
+        title: title(label, loaderData?.rows.length ?? 2),
         description: `How real open-source products build a ${label.toLowerCase()}: each one's keyboard checks, licence and installable kit, side by side.`,
         path,
       }),
@@ -133,45 +127,39 @@ function ProductRow({ p }: { p: GalleryPart }) {
           </span>
         </span>
         {/* The part's own name only when it says more than the page heading does. */}
-        {(p.legacy || p.label.toLowerCase() !== p.typeLabel.toLowerCase()) && (
+        {p.label.toLowerCase() !== p.typeLabel.toLowerCase() && (
           <span className="mt-1 block truncate text-ui text-fg-muted" title={p.label}>
-            {p.legacy ? "Public pages, not traced to source" : p.label}
+            {p.label}
           </span>
         )}
       </Link>
-      {!p.legacy && (
-        <>
-          <div className="col-span-2 min-w-0 lg:col-span-1">
-            <CellLabel>Keyboard</CellLabel>
-            <span className="text-ui text-fg">
-              {t?.keyboard ? `${t.keyboard.pass} of ${t.keyboard.total}` : "Not checked"}
-            </span>
-          </div>
-          <div className="col-span-2 min-w-0 lg:col-span-1">
-            <CellLabel>Licence</CellLabel>
-            <span className="text-ui text-fg">{t ? licenceShort(t.licence) : "Not checked"}</span>
-          </div>
-          <div className="col-span-2 min-w-0 lg:col-span-1">
-            <CellLabel>Kit</CellLabel>
-            <span className={kit ? "text-ui text-fg" : "text-ui text-fg-muted"}>
-              {kit
-                ? `${kit.kind === "rebuild" ? "Clean-room rebuild" : "Extracted"}, ${licenceShort(kit.licence)}`
-                : "No kit yet"}
-            </span>
-          </div>
-        </>
-      )}
+
+      <div className="col-span-2 min-w-0 lg:col-span-1">
+        <CellLabel>Keyboard</CellLabel>
+        <span className="text-ui text-fg">
+          {t?.keyboard ? `${t.keyboard.pass} of ${t.keyboard.total}` : "Not checked"}
+        </span>
+      </div>
+      <div className="col-span-2 min-w-0 lg:col-span-1">
+        <CellLabel>Licence</CellLabel>
+        <span className="text-ui text-fg">{t ? licenceShort(t.licence) : "Not checked"}</span>
+      </div>
+      <div className="col-span-2 min-w-0 lg:col-span-1">
+        <CellLabel>Kit</CellLabel>
+        <span className={kit ? "text-ui text-fg" : "text-ui text-fg-muted"}>
+          {kit
+            ? `${kit.kind === "rebuild" ? "Clean-room rebuild" : "Extracted"}, ${licenceShort(kit.licence)}`
+            : "No kit yet"}
+        </span>
+      </div>
     </li>
   );
 }
 
 function PatternPage() {
   const { type } = Route.useParams();
-  const { earlier: showEarlier } = Route.useSearch();
-  const { rows } = Route.useLoaderData();
+  const { rows: teardowns } = Route.useLoaderData();
   const label = typeLabel(type);
-  const teardowns = rows.filter((p) => !p.legacy);
-  const earlier = rows.filter((p) => p.legacy);
   return (
     <div className="frame pt-10 pb-16 lg:pt-8 [&_:focus-visible]:outline-fg">
       <Breadcrumbs
@@ -231,21 +219,6 @@ function PatternPage() {
             <p className="text-ui text-fg-muted">No teardown of a {label.toLowerCase()} yet.</p>
           )}
         </section>
-      )}
-
-      {earlier.length > 0 && (
-        <div className="mt-16 flex flex-col gap-8">
-          <div>
-            <EarlierToggle shown={Boolean(showEarlier)} count={earlier.length} />
-          </div>
-          {showEarlier && (
-            <ul aria-label="Earlier captures" className="flex flex-col gap-8 lg:gap-6">
-              {earlier.map((p) => (
-                <ProductRow key={p.site} p={p} />
-              ))}
-            </ul>
-          )}
-        </div>
       )}
     </div>
   );

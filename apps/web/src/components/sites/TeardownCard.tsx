@@ -14,7 +14,7 @@ const STAGE = "aspect-[16/10] shadow-tile transition-shadow duration-200 group-h
  */
 export function darkPartFor(part: GalleryPart, others: readonly GalleryPart[]): GalleryPart {
   if (part.crop.dark) return part;
-  return others.find((p) => !p.legacy && p.crop.dark) ?? part;
+  return others.find((p) => p.crop.dark) ?? part;
 }
 
 export function TeardownCard({

@@ -55,7 +55,13 @@ export default function App() {
     const root = document.documentElement;
     root.setAttribute("data-kesai-reproduction", part);
     if (params.has("embed")) root.setAttribute("data-kesai-embed", "");
-    void applyState(part, state);
+    void applyState(part, state).finally(() => {
+      // Tell the framing page this part is really here: a stale or wrong demo build never says
+      // so, and the page keeps its screenshot.
+      if (params.has("embed") && window.parent !== window) {
+        window.parent.postMessage({ source: "kesai-kit", part, ready: true }, "*");
+      }
+    });
   }, [known, part, params]);
   if (Demo && known)
     return (
