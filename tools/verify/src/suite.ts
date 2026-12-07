@@ -124,13 +124,13 @@ async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
   return { key, hasInput };
 }
 
-/** Make sure the page is ready and the part closed, with the trigger on screen. */
 /** The adapter's `before` steps, which make the trigger appear. */
 export async function runBefore(page: Page, a: Adapter): Promise<void> {
   if (a.before?.click) await page.mouse.click(a.before.click.x, a.before.click.y);
   for (const key of a.before?.keys ?? []) await page.keyboard.press(key);
 }
 
+/** Make sure the page is ready and the part closed, with the trigger on screen. */
 async function prepare(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   await runBefore(page, a);
