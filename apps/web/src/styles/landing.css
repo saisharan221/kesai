@@ -973,60 +973,63 @@
   }
 }
 
-/* "Start comparing": the button fills with Kesai's pill mark rising from its floor (CompareCta). */
+/* "Start comparing": cobalt pills rise, fuse and catch the light (CompareCta). */
 .cta-fill {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   transition:
-    transform 0.25s var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)),
-    color 0.2s ease 0.18s;
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.3s ease,
+    box-shadow 0.5s ease;
 }
-.cta-pills {
+.cta-fill[data-full] {
+  color: #fff;
+  box-shadow:
+    0 14px 40px -14px color-mix(in oklab, var(--accent) 80%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.cta-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.cta-mass {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.cta-pills > span {
+.cta-mass > span {
   position: absolute;
-  /* Rooted below the floor so only the rounded tops ever show. */
-  bottom: -35%;
-  left: calc(var(--i) * (100% / 8) - 2%);
-  width: 16.5%;
-  height: 205%;
   border-radius: 999px;
+  will-change: transform;
+}
+/* Deep cobalt at the root, brighter toward the crest, like light through coloured glass. */
+.cta-pill {
   background: linear-gradient(
     to bottom,
-    color-mix(in oklab, var(--accent) 70%, white) 0,
-    var(--accent) 1.1rem
+    color-mix(in oklab, var(--accent) 78%, white) 0,
+    var(--accent) 22%,
+    color-mix(in oklab, var(--accent) 70%, black) 100%
   );
-  transform: translateY(101%);
-  /* Draining: a touch quicker, in the reverse order. */
-  transition: transform 0.45s cubic-bezier(0.5, 0, 0.75, 0) calc((4 - var(--o)) * 30ms);
+}
+.cta-bubble {
+  background: color-mix(in oklab, var(--accent) 85%, white);
 }
 .cta-label,
 .cta-arrow {
   position: relative;
   display: inline-flex;
 }
+.cta-label {
+  transition: text-shadow 0.4s ease;
+}
+.cta-fill[data-full] .cta-label {
+  text-shadow: 0 1px 10px color-mix(in oklab, var(--accent) 50%, black);
+}
 .cta-arrow {
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.cta-fill:hover,
-.cta-fill:focus-visible,
-.cta-fill:active {
-  color: var(--accent-fg);
-  transition:
-    transform 0.25s var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)),
-    color 0.25s ease 0.38s;
-}
-.cta-fill:hover .cta-pills > span,
-.cta-fill:focus-visible .cta-pills > span,
-.cta-fill:active .cta-pills > span {
-  transform: translateY(0);
-  /* Rising: each pill springs up past the brim and settles. */
-  transition: transform 0.85s cubic-bezier(0.42, 0, 0.25, 1.15) calc(var(--o) * 55ms);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .cta-fill:hover .cta-arrow,
 .cta-fill:focus-visible .cta-arrow {
@@ -1036,16 +1039,13 @@
   transform: scale(0.97);
 }
 @media (prefers-reduced-motion: reduce) {
-  .cta-pills > span,
-  .cta-fill:hover .cta-pills > span,
-  .cta-fill:focus-visible .cta-pills > span {
-    transform: none;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+  .cta-mass {
+    display: none;
   }
-  .cta-fill:hover .cta-pills > span,
-  .cta-fill:focus-visible .cta-pills > span {
-    opacity: 1;
+  .cta-fill:hover,
+  .cta-fill:focus-visible {
+    background: var(--accent);
+    color: #fff;
   }
   .cta-arrow,
   .cta-fill:active {
