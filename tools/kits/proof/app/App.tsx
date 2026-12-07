@@ -21,6 +21,7 @@ import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import FormbricksAddQuestionDemo from "./demos/formbricks-add-question";
 import FormbricksQuestionCardDemo from "./demos/formbricks-question-card";
+import FormbricksResponseFilterDemo from "./demos/formbricks-response-filter";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
@@ -52,6 +53,7 @@ const TITLES: Record<string, string> = {
   "calcom/new-event-type": "Cal.com new event type",
   "formbricks/question-card": "Formbricks question card",
   "formbricks/add-question": "Formbricks add question menu",
+  "formbricks/response-filter": "Formbricks response filter",
   "umami/pages-table": "Umami pages table",
   "umami/website-switcher": "Umami website switcher",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
@@ -79,6 +81,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/new-event-type": CalcomNewEventTypeDemo,
   "formbricks/question-card": FormbricksQuestionCardDemo,
   "formbricks/add-question": FormbricksAddQuestionDemo,
+  "formbricks/response-filter": FormbricksResponseFilterDemo,
   "umami/pages-table": UmamiPagesTableDemo,
   "umami/website-switcher": UmamiWebsiteSwitcherDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
