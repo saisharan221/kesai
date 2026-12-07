@@ -165,6 +165,7 @@ async function main() {
       const et = eventIds.get(slug);
       if (!et) throw new Error(`unknown event type ${slug}`);
       const guest = GUESTS[i % GUESTS.length];
+      if (!guest) throw new Error("no guests");
       const start = new Date();
       start.setUTCHours(hour, 0, 0, 0);
       start.setUTCDate(start.getUTCDate() + inDays);
