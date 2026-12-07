@@ -1,31 +1,26 @@
+// A product's page (/sites/excalidraw): its name and links, then every component as a card. Each
+// card opens that component's own page (/sites/<slug>/<part>).
 import { humanizeSlug } from "@cc/core";
-import { button, buttonRow, cn, Icon } from "@cc/ui";
-import { createFileRoute, Link, notFound, type SearchSchemaInput } from "@tanstack/react-router";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
-import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { button, buttonRow, Icon } from "@cc/ui";
 import {
-  MatchSection,
-  matchHeading,
-  partPrompt,
-  Row,
-  Rows,
-  SourceRows,
-} from "../../components/sites/Inspector.tsx";
-import { PartFacts } from "../../components/sites/PartFacts.tsx";
-import { PartHero } from "../../components/sites/PartHero.tsx";
+  createFileRoute,
+  Link,
+  notFound,
+  redirect,
+  type SearchSchemaInput,
+} from "@tanstack/react-router";
+import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
+import { CropStage } from "../../components/sites/Crop.tsx";
 import { SiteLogo } from "../../components/sites/SiteLogo.tsx";
-import { initialState, StateStage } from "../../components/sites/StateStage.tsx";
-import { CheckIt, KitRows } from "../../components/sites/Steps.tsx";
 import { breadcrumbJsonLd, canonicalUrl, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSitePage } from "../../lib/sites.functions.ts";
 import type { PartView, SitePage } from "../../lib/sites.server.ts";
-import { captureDate, shortUrl, sitePath } from "../../lib/sites.ts";
-import { copyText } from "../../lib/store.ts";
+import { partSlug, shortUrl, sitePath } from "../../lib/sites.ts";
 import { repoLabel } from "../../lib/teardown.ts";
 
 interface SiteSearch {
-  /** `<screen>/<part>`: the selected part, shareable. */
+  /** `<screen>/<part>`: an old part link, redirected to `/sites/<slug>/<part>`. */
   part?: string;
 }
 
@@ -35,6 +30,16 @@ const KEY = /^[a-z0-9-]{1,60}\/[a-z0-9-]{1,60}$/;
 export const Route = createFileRoute("/sites/$slug")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SiteSearch =>
     typeof search.part === "string" && KEY.test(search.part) ? { part: search.part } : {},
+  // Old part links (?part=<screen>/<part>) moved to the component's own page.
+  beforeLoad: ({ params, search }) => {
+    if (search.part && SLUG.test(params.slug)) {
+      throw redirect({
+        to: "/sites/$slug/$part",
+        params: { slug: params.slug, part: partSlug(search.part) },
+        statusCode: 301,
+      });
+    }
+  },
   loader: async ({ params }) => {
     if (!SLUG.test(params.slug)) throw notFound();
     const result = await fetchSitePage({ data: { slug: params.slug } });
@@ -88,82 +93,40 @@ export const Route = createFileRoute("/sites/$slug")({
   component: SitePageView,
 });
 
-/**
- * The part's name as the page body's heading. With several parts, the names are links, one per
- * part's own URL (so each opens in a new tab), and the selected one is marked as the current page.
- */
-function PartTabs({
-  slug,
-  parts,
-  selected,
-}: {
-  slug: string;
-  parts: readonly PartView[];
-  selected: PartView;
-}) {
-  const name = "text-2xl leading-tight font-medium tracking-[-0.03em]";
-  if (parts.length < 2) return <h2 className={cn(name, "text-fg")}>{selected.label}</h2>;
+/** One component as a card: what it looks like, its name, and "Live" when it has a kit. */
+function PartCard({ slug, part, eager }: { slug: string; part: PartView; eager: boolean }) {
+  const live = Boolean(part.teardown?.kit);
   return (
-    <div>
-      <nav aria-label="Parts">
-        <ul className="-mx-(--frame-x) flex gap-x-8 overflow-x-auto px-(--frame-x) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-y-3 sm:overflow-visible sm:px-0">
-          {parts.map((p) => {
-            const on = p.key === selected.key;
-            return (
-              <li key={p.key} className="shrink-0">
-                <Link
-                  to="/sites/$slug"
-                  params={{ slug }}
-                  search={{ part: p.key }}
-                  replace
-                  resetScroll={false}
-                  aria-current={on ? "page" : undefined}
-                  className={cn(
-                    name,
-                    "inline-flex min-h-11 items-center rounded-mini whitespace-nowrap underline-offset-8 outline-offset-4 transition-colors max-sm:text-lg",
-                    on
-                      ? "text-fg underline decoration-fg decoration-2"
-                      : "text-fg-muted hover:text-fg",
-                  )}
-                >
-                  {p.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </div>
+    <Link
+      to="/sites/$slug/$part"
+      params={{ slug, part: partSlug(part.key) }}
+      className="group flex min-w-0 flex-col gap-4 rounded-card outline-offset-4"
+    >
+      {part.crop ? (
+        <CropStage
+          crop={part.crop}
+          alt=""
+          eager={eager}
+          pad="p-6"
+          fit
+          className="aspect-[16/10] shadow-tile transition-shadow duration-200 group-hover:shadow-lift"
+        />
+      ) : (
+        <span className="aspect-[16/10] rounded-stage bg-stage shadow-tile" />
+      )}
+      <span className="flex min-w-0 items-baseline gap-3 px-1">
+        <span className="truncate text-ui font-medium text-fg">{part.label}</span>
+        {live && (
+          <span
+            className="shrink-0 text-meta text-fg-muted"
+            data-tip="Runs live, with a kit to install"
+          >
+            Live
+          </span>
+        )}
+      </span>
+    </Link>
   );
-}
-
-/** A titled block inside Details: a plain heading above its content. */
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-5">
-      <h3 className="text-lg font-semibold tracking-[-0.02em] text-fg">{title}</h3>
-      <div className="min-w-0">{children}</div>
-    </section>
-  );
-}
-
-/** A match, or a reviewed "no match" (an empty search isn't "no match"). */
-function hasMatchSection(part: PartView): boolean {
-  return part.matches.length > 0 || Boolean(part.teardown?.noMatch);
-}
-
-/** "Reviewed 6 Dec 2026" or "In review": whether a person signed the part off. */
-function reviewLine(part: PartView): string | null {
-  const t = part.teardown;
-  if (!t) return null;
-  return t.gate?.pass ? `Reviewed ${captureDate(t.review?.at ?? t.gate.checkedAt)}` : "In review";
-}
-
-/** What Details holds, in a few words: "Source, states and 12 checks". */
-function detailsLine(part: PartView): string {
-  const t = part.teardown;
-  const checks = t?.verification?.behaviour.checks.length ?? t?.a11y?.keyboard.length ?? 0;
-  return checks ? `Source, states and ${checks} checks` : "Source and states";
 }
 
 /** The first sentence of the product's summary: what it is, in one line. */
@@ -226,25 +189,8 @@ function ProductHeader({ page }: { page: SitePage }) {
 function SitePageView() {
   const { slug } = Route.useParams();
   const { page, dbConfigured } = Route.useLoaderData();
-  const search = Route.useSearch();
-  const navigate = Route.useNavigate();
 
-  const parts = page?.parts ?? [];
-  const hero = parts.find((p) => `${slug}/${p.key}` === page?.site.hero);
-  // Something is always selected, so the answer is on screen before any click.
-  const selected = parts.find((p) => p.key === search.part) ?? hero ?? parts[0] ?? null;
-  const screen = page?.screens.find((s) => s.slug === selected?.screen) ?? page?.screens[0] ?? null;
-
-  // One selected state for the part, shared by States and the kit comparison in Details.
-  const first = selected ? initialState(selected) : "";
-  const [state, setState] = useState(first);
-  useEffect(() => setState(first), [first]);
-  const select = useCallback(
-    (key: string) => navigate({ search: { part: key }, replace: true, resetScroll: false }),
-    [navigate],
-  );
-
-  if (!page || !screen) {
+  if (!page) {
     return (
       <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
         <h1 className="text-4xl font-medium tracking-[-0.035em]">{humanizeSlug(slug)}</h1>
@@ -262,11 +208,6 @@ function SitePageView() {
     );
   }
 
-  const { site: s } = page;
-  const screenParts = parts.filter((p) => p.screen === screen.slug);
-  const t = selected?.teardown ?? null;
-  const review = selected ? reviewLine(selected) : null;
-
   return (
     <div className="frame pt-10 pb-24 lg:pt-8 [&_:focus-visible]:outline-fg">
       <Breadcrumbs
@@ -276,91 +217,22 @@ function SitePageView() {
             Teardowns
           </Link>,
         ]}
-        current={s.name}
+        current={page.site.name}
       />
       <ProductHeader page={page} />
-
-      {!selected ? (
-        <p className="mt-16 text-ui text-fg-muted">No reviewed parts yet.</p>
+      {page.parts.length ? (
+        <ul
+          aria-label="Components"
+          className="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {page.parts.map((p, i) => (
+            <li key={p.key} className="min-w-0">
+              <PartCard slug={slug} part={p} eager={i < 3} />
+            </li>
+          ))}
+        </ul>
       ) : (
-        <div className="mt-10 flex max-w-5xl min-w-0 flex-col gap-8 sm:mt-12">
-          <PartTabs slug={slug} parts={parts} selected={selected} />
-          {/* With several parts the names above are links; the selected one heads what follows. */}
-          {parts.length > 1 && <h2 className="sr-only">{selected.label}</h2>}
-          <PartHero key={selected.key} part={selected} screen={screen} siteName={s.name} />
-          <PartFacts
-            key={`facts-${selected.key}`}
-            part={selected}
-            siteName={s.name}
-            site={s.teardown}
-            onCopyPrompt={() =>
-              copyText(
-                partPrompt({
-                  siteSlug: s.slug,
-                  siteName: s.name,
-                  siteUrl: s.url,
-                  site: s.teardown,
-                  part: selected,
-                }),
-                "Prompt copied",
-              )
-            }
-          />
-          <details className="group/details mt-4 border-t border-line pt-2">
-            <summary className="-mx-3 flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-item px-3 text-ui font-medium text-fg transition-colors hover:bg-surface [&::-webkit-details-marker]:hidden">
-              <span className="flex min-w-0 flex-wrap items-baseline gap-x-3">
-                Details
-                <span className="font-normal text-fg-muted">{detailsLine(selected)}</span>
-              </span>
-              <Icon
-                name="chevronDown"
-                size={18}
-                className="shrink-0 text-fg-muted transition-transform duration-150 group-open/details:rotate-180"
-              />
-            </summary>
-            <div className="flex flex-col gap-14 pt-8">
-              <Block title="Source">
-                <div className="flex flex-col gap-3">
-                  <SourceRows site={s.teardown} part={selected} screen={screen} />
-                  {t?.kit && <KitRows siteName={s.name} site={s.teardown} part={selected} />}
-                  {review && (
-                    <Rows>
-                      <Row label="Review">{review}</Row>
-                    </Rows>
-                  )}
-                </div>
-              </Block>
-              <Block title="States">
-                <StateStage
-                  key={selected.key}
-                  siteName={s.name}
-                  screen={screen}
-                  screenParts={screenParts}
-                  part={selected}
-                  onSelectPart={select}
-                  current={state}
-                  onCurrent={setState}
-                  source={
-                    s.teardown?.version.commit
-                      ? { repo: s.teardown.repo, commit: s.teardown.version.commit }
-                      : null
-                  }
-                />
-              </Block>
-              {t?.kit && t.verification ? (
-                <Block title="Kit against the original">
-                  <CheckIt siteName={s.name} part={selected} current={state} onCurrent={setState} />
-                </Block>
-              ) : (
-                hasMatchSection(selected) && (
-                  <Block title={matchHeading(selected)}>
-                    <MatchSection key={selected.key} siteName={s.name} part={selected} />
-                  </Block>
-                )
-              )}
-            </div>
-          </details>
-        </div>
+        <p className="mt-16 text-ui text-fg-muted">No reviewed parts yet.</p>
       )}
     </div>
   );

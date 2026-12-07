@@ -13,6 +13,7 @@ import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
 import type { GalleryPart } from "../../lib/sites.server.ts";
+import { partSlug } from "../../lib/sites.ts";
 import { licenceShort } from "../../lib/teardown.ts";
 
 const TYPE = /^[a-z0-9-]{1,40}$/;
@@ -87,6 +88,7 @@ function ProductCard({ p, eager }: { p: GalleryPart; eager: boolean }) {
       detail={detail || null}
       eager={eager}
       heading="h2"
+      opens="part"
     />
   );
 }
@@ -101,9 +103,8 @@ function ProductRow({ p }: { p: GalleryPart }) {
       className={`grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-8 ${COLS}`}
     >
       <Link
-        to="/sites/$slug"
-        params={{ slug: p.site }}
-        search={{ part: p.key }}
+        to="/sites/$slug/$part"
+        params={{ slug: p.site, part: partSlug(p.key) }}
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -115,9 +116,8 @@ function ProductRow({ p }: { p: GalleryPart }) {
         />
       </Link>
       <Link
-        to="/sites/$slug"
-        params={{ slug: p.site }}
-        search={{ part: p.key }}
+        to="/sites/$slug/$part"
+        params={{ slug: p.site, part: partSlug(p.key) }}
         className="group/part flex min-h-11 min-w-0 flex-col justify-center rounded-mini"
       >
         <span className="flex min-w-0 items-center gap-2">

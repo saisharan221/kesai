@@ -566,13 +566,6 @@ export async function buildAll(
   };
   for (const site of sites) {
     const built = await buildSite(site, files);
-    // Only teardowns are built: a public capture without source, states or a11y is not one.
-    const legacy = built.parts.filter((p) => p.legacy && p.status !== "hidden");
-    if (legacy.length) {
-      throw new Error(
-        `Not teardowns (no source, states or a11y), remove them from content/:\n  ${legacy.map((p) => p.id).join("\n  ")}`,
-      );
-    }
     rows.sites.push(...built.sites);
     rows.screens.push(...built.screens);
     rows.parts.push(...built.parts);

@@ -678,6 +678,8 @@ export interface DesignReference {
   /** `site/screen`: the id agents pass to `check_design({ references })`. */
   id: string;
   site: { slug: string; name: string; logo: LogoView | null };
+  /** The site has a teardown page on /sites (earlier captures only feed references). */
+  teardown: boolean;
   title: string;
   image: string;
   imageDark: string | null;
@@ -728,6 +730,7 @@ export function getDesignReferences(
         .map(({ screen: s, site }) => ({
           id: `${site.slug}/${s.slug}`,
           site: { slug: site.slug, name: site.name, logo: logoOf(site.logo, previewAsset) },
+          teardown: !site.legacy,
           title: s.title,
           image: previewAsset(s.imageLight),
           imageDark: previewAsset(s.imageDark) || null,

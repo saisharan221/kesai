@@ -5,6 +5,7 @@
 import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { SeenInPart } from "../../lib/sites.server.ts";
+import { partSlug } from "../../lib/sites.ts";
 import { LibMark } from "../CompareGrid.tsx";
 import { CropStage } from "./Crop.tsx";
 import { Claim } from "./Inspector.tsx";
@@ -57,9 +58,8 @@ export function SeenIn({ parts, typeLabel }: { parts: readonly SeenInPart[]; typ
               className={`grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 sm:gap-x-8 ${COLS}`}
             >
               <Link
-                to="/sites/$slug"
-                params={{ slug: p.site }}
-                search={{ part: p.key }}
+                to="/sites/$slug/$part"
+                params={{ slug: p.site, part: partSlug(p.key) }}
                 tabIndex={-1}
                 aria-hidden="true"
                 className="self-center"
@@ -73,9 +73,8 @@ export function SeenIn({ parts, typeLabel }: { parts: readonly SeenInPart[]; typ
               </Link>
               <div className="min-w-0">
                 <Link
-                  to="/sites/$slug"
-                  params={{ slug: p.site }}
-                  search={{ part: p.key }}
+                  to="/sites/$slug/$part"
+                  params={{ slug: p.site, part: partSlug(p.key) }}
                   className="group/part block min-w-0 rounded-mini"
                 >
                   <span className="flex min-w-0 items-center gap-2">

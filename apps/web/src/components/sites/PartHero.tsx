@@ -280,6 +280,9 @@ export function PartHero({
             <Icon name="arrowUpRight" size={13} />
           </a>
         )}
+        {!kit && view === "component" && part.crop && (
+          <span className="text-meta text-fg-muted">Screenshot, no kit yet</span>
+        )}
       </div>
       <div
         id={`${id}-panel`}

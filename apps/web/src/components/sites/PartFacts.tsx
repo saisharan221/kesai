@@ -105,7 +105,7 @@ export function PartFacts({
     ? { text: licenceLine(kit, siteName, site), tip: licenceTip(kit.licence) }
     : site
       ? {
-          text: `${licenceShort(site.licence)} original, no kit yet`,
+          text: `${licenceShort(site.licence)} licence, the original`,
           tip: licenceTip(site.licence),
         }
       : null;
