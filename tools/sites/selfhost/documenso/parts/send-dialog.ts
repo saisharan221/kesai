@@ -31,7 +31,9 @@ const ready = async (page: Page) => {
   await pause(page, 1200);
 };
 const fieldsLoaded = (page: Page) =>
-  page.locator(`${DIALOG} input[name="meta.subject"]`).waitFor({ state: "visible", timeout: 15_000 });
+  page
+    .locator(`${DIALOG} input[name="meta.subject"]`)
+    .waitFor({ state: "visible", timeout: 15_000 });
 
 const spec: PartSpec = {
   site: "documenso",

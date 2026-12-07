@@ -17,6 +17,9 @@
     "fictional": true
   },
   "position": 36,
+  "logo": {
+    "source": "https://framerusercontent.com/images/n1YjYo5anGvu7ELsJPaFfluXGvE.png"
+  },
   "archived": false,
   "builtWith": [],
   "screens": [
@@ -46,7 +49,51 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T04:45:43.949Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 16, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [1, 8, 16],
+        "grid": 8,
+        "radius": [6, 4, 8],
+        "accentCount": 3,
+        "accents": [
+          "#a2e771",
+          "#fef08a",
+          "#4764ae"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#e6e5e2",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "documents-table",
@@ -55,7 +102,7 @@
           "type": "data-table",
           "selector": "table",
           "pad": 4,
-          "box": { "x": 0.075, "y": 0.1667, "w": 0.85, "h": 0.7839 },
+          "box": { "x": 0.0757, "y": 0.5456, "w": 0.8486, "h": 0.4544 },
           "boxPhone": { "x": 0.0308, "y": 0.0735, "w": 0.9385, "h": 0.8928 },
           "builtWith": null,
           "notes": "rows 72px, avatar stack of initials, status with a coloured icon, a green primary action button per row",
@@ -155,20 +202,19 @@
               "note": "Status pressed: Inbox, Pending, Completed, Canceled, Draft, Rejected and Expired, each with its count"
             },
             {
-              "state": "selected",
+              "state": "hover",
               "variants": [
                 "light",
                 "dark"
               ],
-              "note": "Arrow Down twice: the highlight on Completed",
-              "box": { "x": 0.2333, "y": 0.42, "w": 0.1556, "h": 0.2778 }
+              "note": "Pointer over Completed. The arrows can't move this highlight: focus lands on the popover, not the list"
             }
           ],
           "a11y": {
             "role": "dialog",
             "keyboard": [
               { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
-              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": false, "note": "highlight \"Inbox0\" → \"Inbox0\"" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": false, "note": "highlight \"1. Inbox0\" → \"1. Inbox0\"" },
               { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
               { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": false, "note": "focus is not on the highlighted row" },
               { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": false, "note": "Enter on the first row did nothing visible" },
@@ -181,7 +227,7 @@
               "rules": [
                 { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
               ],
-              "checkedAt": "2026-12-07T04:31:15.202Z"
+              "checkedAt": "2026-12-07T04:39:02.353Z"
             }
           }
         },
@@ -306,11 +352,61 @@
           "summary": "⌘K search over documents, templates and settings, with scope chips.",
           "type": "command-menu",
           "selector": "[role=\"dialog\"]:has([cmdk-input])",
-          "pad": 4,
+          "pad": 16,
+          "box": { "x": 0.2736, "y": 0.0922, "w": 0.4528, "h": 0.6578 },
+          "boxPhone": { "x": 0, "y": 0.091, "w": 1, "h": 0.7014 },
           "builtWith": null,
           "notes": "modal 620px, scope chips with counts, grouped rows with icon tiles, footer legend",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/general/app-command-menu.tsx",
+            "line": 71,
+            "component": "AppCommandMenu",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/app-command-menu.tsx#L71"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "⌘K on the documents page: the search field, All and Settings chips, then the team's rows"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"lease\": the rows narrow to the studio lease renewal",
+              "box": { "x": 0.2736, "y": 0.0922, "w": 0.4528, "h": 0.3944 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "⌘K opens the menu and focus lands in the search field", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "named \"\"" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to where it was before ⌘K", "pass": false, "note": "focus went to body \"\"" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 9, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T04:42:56.472Z"
+            }
+          }
         }
       ]
     },
@@ -340,7 +436,51 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T04:45:52.484Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 18],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 8, 2],
+        "accentCount": 3,
+        "accents": [
+          "#14532d",
+          "#a2e771",
+          "#854d0e"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#14532d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "recipients-editor",
@@ -451,7 +591,49 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T04:46:01.876Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [6, 8, 12, 16],
+        "radius": [6, 8, 5],
+        "accentCount": 3,
+        "accents": [
+          "#14532d",
+          "#a2e771",
+          "#854d0e"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#14532d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "field-palette",
@@ -459,11 +641,47 @@
           "summary": "A two-column grid of field types to drag onto the page, under the recipient they are for.",
           "type": "toolbar",
           "selector": "div:has(> div > div > button:has-text(\"Signature\"))",
-          "pad": 4,
+          "pad": 8,
+          "box": { "x": 0.7729, "y": 0.2344, "w": 0.2271, "h": 0.4178 },
           "builtWith": null,
           "notes": "2-column grid of 48px tiles with icon and label; Signature in a script face",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+            "line": 93,
+            "component": "EnvelopeEditorFieldDragDrop",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx#L93"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Add Fields for Jonah Bramwell: Signature in the signing script, then Email, Name, Initials, Date and the rest"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over Name"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "fld-controls-named", "check": "Every control in the part has an accessible name", "pass": true },
+              { "id": "fld-focus-visible", "check": "Every Tab stop in the part shows a visible focus ring", "pass": true },
+              { "id": "fld-selected-exposed", "check": "After Enter on a field type, the picked button says so (aria-pressed or similar)", "pass": false, "note": "only data-selected=\"true\" marks it" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:44:13.502Z"
+            }
+          }
         }
       ]
     },
@@ -493,7 +711,51 @@
         "dark": true,
         "phone": true
       },
-      "variants": [],
+      "capturedAt": "2026-12-07T04:46:10.707Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 18],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 8, 2],
+        "accentCount": 3,
+        "accents": [
+          "#14532d",
+          "#a2e771",
+          "#854d0e"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#14532d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
       "parts": [
         {
           "slug": "send-dialog",
@@ -501,11 +763,55 @@
           "summary": "Confirms sending: Email or None, reply-to, subject and message, then Send.",
           "type": "dialog",
           "selector": "[role=\"dialog\"]",
-          "pad": 4,
+          "pad": 8,
+          "box": { "x": 0.3167, "y": 0.2156, "w": 0.3667, "h": 0.5689 },
           "builtWith": null,
           "notes": "512px dialog, segmented Email/None, optional fields with grey (Optional) labels, Cancel and green Send",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx",
+            "line": 64,
+            "component": "EnvelopeDistributeDialog",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx#L64"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Send Document on the venue hire draft: Email chosen, the subject and message filled from the document"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Tab to the subject field: a green ring, and the text selected"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true },
+              { "id": "send-tabs-arrows", "check": "Arrow Right moves from Email to None (the choice is a tab list)", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 1, "help": "ARIA attributes must conform to valid values" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:41:26.799Z"
+            }
+          }
         }
       ]
     },
@@ -744,12 +1050,44 @@
           "summary": "The finished state: a signature card, a heading, a status line and three actions.",
           "type": "card",
           "selector": "div:has(> h2:has-text(\"Document Signed\"))",
-          "pad": 4,
-          "box": { "x": 0.0611, "y": 0.2267, "w": 0.477, "h": 0.6222 },
+          "pad": 16,
+          "box": { "x": 0.0111, "y": 0.1067, "w": 0.9778, "h": 0.7556 },
+          "boxPhone": { "x": 0, "y": 0.0948, "w": 1, "h": 0.9052 },
           "builtWith": null,
           "notes": "3D-tilted signature card on a dotted radial background, 36px heading, green check line, three buttons",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx",
+            "line": 105,
+            "component": "CompletedSigningPage",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx#L105"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Odile signed the mutual NDA: her signature on a card, Document Signed, and what happens next"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "done-controls-named", "check": "Every control in the part has an accessible name", "pass": true },
+              { "id": "done-focus-visible", "check": "Every Tab stop in the part shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:43:46.662Z"
+            }
+          }
         }
       ]
     },
@@ -828,12 +1166,51 @@
           "summary": "Each template with its date, title, type and a Use action.",
           "type": "data-table",
           "selector": "table",
-          "pad": 4,
-          "box": { "x": 0.0757, "y": 0.5367, "w": 0.8486, "h": 0.305 },
+          "pad": 8,
+          "box": { "x": 0.0722, "y": 0.5311, "w": 0.8556, "h": 0.3872 },
+          "boxPhone": { "x": 0.0205, "y": 0.6564, "w": 0.959, "h": 0.3436 },
           "builtWith": null,
           "notes": "rows with created date, title, type icon and label, Use button and ⋯ menu",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/tables/templates-table.tsx",
+            "line": 41,
+            "component": "TemplatesTable",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/templates-table.tsx#L41"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Three seeded templates, newest first, each with its type and a Use button"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the second row"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tpl-controls-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "5 of 19 controls have no name" },
+              { "id": "tpl-focus-visible", "check": "Every Tab stop in the part shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 5, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T04:43:25.114Z"
+            }
+          }
         }
       ]
     }

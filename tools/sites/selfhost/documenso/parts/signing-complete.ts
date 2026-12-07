@@ -63,6 +63,23 @@ const spec: PartSpec = {
     { element: "page", selector: PART },
     { element: "heading", selector: `${PART} h2 >> nth=0` },
   ],
+  flow: {
+    name: "tab-through",
+    frameSelector: PART,
+    framePad: 16,
+    steps: [
+      {
+        key: "Tab",
+        note: "Focus the first action",
+        run: async (page) => {
+          await page.locator(`${PART} a, ${PART} button`).first().focus();
+        },
+        settleMs: 300,
+      },
+      { key: "Tab", note: "Next action" },
+      { key: "Tab", note: "Next action" },
+    ],
+  },
 };
 
 if (import.meta.main) await runPart(spec);

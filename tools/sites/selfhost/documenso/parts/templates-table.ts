@@ -74,6 +74,23 @@ const spec: PartSpec = {
     { element: "row-hover", selector: `${PART} tbody tr >> nth=1`, trigger: "hover" },
     { element: "action", selector: `${PART} tbody tr >> nth=0 >> button >> nth=0` },
   ],
+  flow: {
+    name: "tab-through",
+    frameSelector: PART,
+    framePad: 16,
+    steps: [
+      {
+        key: "Tab",
+        note: "Focus the first title",
+        run: async (page) => {
+          await page.locator(`${PART} tbody tr >> nth=0 >> a >> nth=0`).first().focus();
+        },
+        settleMs: 300,
+      },
+      { key: "Tab", note: "Next control in the row" },
+      { key: "Tab", note: "Next control in the row" },
+    ],
+  },
 };
 
 if (import.meta.main) await runPart(spec);

@@ -259,7 +259,11 @@ export function menuChecks(o: {
         const h =
           rows.find((r) => r.contains(document.activeElement)) ??
           rows.find((r) => r.hasAttribute("data-highlighted")) ??
-          rows.find((r) => r.getAttribute("data-selected") === "true" || r.getAttribute("aria-selected") === "true");
+          rows.find(
+            (r) =>
+              r.getAttribute("data-selected") === "true" ||
+              r.getAttribute("aria-selected") === "true",
+          );
         // The row's position as well as its text: two rows can share a label (an organisation and
         // its team are both "Harbourline Studio").
         return h ? `${rows.indexOf(h) + 1}. ${(h.textContent ?? "").trim()}` : "";
@@ -643,7 +647,8 @@ export function standingChecks(o: {
   part: string;
   prefix: string;
 }): KCheck[] {
-  const CONTROLS = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [tabindex="0"]';
+  const CONTROLS =
+    'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [tabindex="0"]';
   return [
     {
       id: `${o.prefix}-controls-named`,
@@ -657,8 +662,12 @@ export function standingChecks(o: {
           const el = all.nth(i);
           if (!(await el.isVisible().catch(() => false))) continue;
           await el.focus().catch(() => {});
-          if (!(await el.evaluate((e) => e === document.activeElement).catch(() => false))) continue;
-          if (!(await focusedName(page))) unnamed.push(await el.evaluate((e) => e.getAttribute("data-kesai-src") ?? e.tagName.toLowerCase()));
+          if (!(await el.evaluate((e) => e === document.activeElement).catch(() => false)))
+            continue;
+          if (!(await focusedName(page)))
+            unnamed.push(
+              await el.evaluate((e) => e.getAttribute("data-kesai-src") ?? e.tagName.toLowerCase()),
+            );
         }
         return {
           pass: unnamed.length === 0,
@@ -676,7 +685,10 @@ export function standingChecks(o: {
         const missing: string[] = [];
         let stops = 0;
         for (let i = 0; i < 60; i++) {
-          const inside = await page.evaluate((s) => !!document.querySelector(s)?.contains(document.activeElement), o.part);
+          const inside = await page.evaluate(
+            (s) => !!document.querySelector(s)?.contains(document.activeElement),
+            o.part,
+          );
           if (!inside) break;
           stops++;
           if (!(await ring(page))) {

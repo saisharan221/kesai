@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T04:31:25.105Z",
+  "capturedAt": "2026-12-07T04:39:12.041Z",
   "instance": {
     "tag": "v2.22.0",
     "commit": "d32d049165db230820465b4f566061ba8fa27012"
@@ -96,42 +96,42 @@
       }
     },
     {
-      "state": "selected",
+      "state": "hover",
       "variant": "light",
-      "file": "documents.status-filter.selected.light.webp",
+      "file": "documents.status-filter.hover.light.webp",
       "box": {
         "x": 0.2333,
-        "y": 0.42,
+        "y": 0.5089,
         "w": 0.1556,
         "h": 0.2778
       },
       "rect": {
         "x": 344,
-        "y": 386,
+        "y": 466,
         "width": 208,
         "height": 234
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
-        "observed": "#fdfdfe",
-        "share": 0.939,
-        "distance": 3
+        "observed": "#fdfefe",
+        "share": 0.938,
+        "distance": 2
       }
     },
     {
-      "state": "selected",
+      "state": "hover",
       "variant": "dark",
-      "file": "documents.status-filter.selected.dark.webp",
+      "file": "documents.status-filter.hover.dark.webp",
       "box": {
         "x": 0.2333,
-        "y": 0.42,
+        "y": 0.5089,
         "w": 0.1556,
         "h": 0.2778
       },
       "rect": {
         "x": 344,
-        "y": 386,
+        "y": 466,
         "width": 208,
         "height": 234
       },
@@ -139,7 +139,7 @@
         "pass": true,
         "measured": "#262626",
         "observed": "#262626",
-        "share": 0.807,
+        "share": 0.816,
         "distance": 0
       }
     }
@@ -147,8 +147,8 @@
   "skipped": [],
   "notApplicable": {
     "open": "the list is the part: default is its open state",
-    "hover": "not captured: the highlight follows the pointer the same way it follows the arrows (selected)",
-    "focus": "not captured separately: the highlight is the selected state",
+    "selected": "not applicable: a pick closes the list and filters the table",
+    "focus": "not captured: focus lands on the popover itself, which shows no ring",
     "empty": "not applicable: the statuses are fixed",
     "loading": "not captured: the counts arrive with the page",
     "error": "not applicable",
@@ -170,10 +170,10 @@
       "id": "arrow-down-moves",
       "check": "Arrow Down moves the highlight to the next row",
       "pass": false,
-      "note": "highlight \"Inbox0\" → \"Inbox0\"",
+      "note": "highlight \"1. Inbox0\" → \"1. Inbox0\"",
       "observed": {
-        "from": "Inbox0",
-        "to": "Inbox0"
+        "from": "1. Inbox0",
+        "to": "1. Inbox0"
       }
     },
     {
@@ -181,8 +181,8 @@
       "check": "Arrow Up moves it back",
       "pass": true,
       "observed": {
-        "first": "Inbox0",
-        "back": "Inbox0"
+        "first": "1. Inbox0",
+        "back": "1. Inbox0"
       }
     },
     {
@@ -246,7 +246,7 @@
     ],
     "passes": 19,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T04:31:15.202Z"
+    "checkedAt": "2026-12-07T04:39:02.353Z"
   },
   "measured": {
     "values": [
@@ -480,7 +480,7 @@
         "trigger": "mount"
       }
     ],
-    "checkedAt": "2026-12-07T04:31:15.237Z",
+    "checkedAt": "2026-12-07T04:39:02.379Z",
     "elements": [
       {
         "element": "list",
@@ -593,7 +593,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 6792
+      "durationMs": 6637
     }
   ],
   "screenReader": {
@@ -622,7 +622,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T04:31:25.104Z"
+    "checkedAt": "2026-12-07T04:39:12.041Z"
   },
   "refusedHosts": []
 }

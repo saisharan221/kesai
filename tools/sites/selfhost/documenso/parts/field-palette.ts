@@ -13,8 +13,10 @@ import { CHECKOUT, LOCK } from "../lock.ts";
 import { ENVELOPES, TEAM } from "../session.ts";
 import { pause, readOnly, standingChecks } from "./common.ts";
 
-const PAGE_FILE = "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx";
-const FILE = "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx";
+const PAGE_FILE =
+  "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx";
+const FILE =
+  "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx";
 const PART = `section[data-kesai-src="${PAGE_FILE}:434"]`;
 const BUTTONS = `${PART} [data-kesai-src="${FILE}:254"]`;
 
@@ -58,7 +60,8 @@ const spec: PartSpec = {
   notApplicable: {
     open: "not applicable: the palette stands in the sidebar",
     focus: "not captured separately: checked by keyboard",
-    selected: "not captured: a picked type follows the pointer as a ghost field until it is dropped",
+    selected:
+      "not captured: a picked type follows the pointer as a ghost field until it is dropped",
     empty: "not applicable",
     loading: "not captured",
     error: "not applicable",
@@ -100,6 +103,23 @@ const spec: PartSpec = {
     { element: "button", selector: `${BUTTONS} >> nth=1` },
     { element: "button-hover", selector: `${BUTTONS}:has-text("Name")`, trigger: "hover" },
   ],
+  flow: {
+    name: "tab-through",
+    frameSelector: PART,
+    framePad: 16,
+    steps: [
+      {
+        key: "Tab",
+        note: "Focus Signature",
+        run: async (page) => {
+          await page.locator(BUTTONS).first().focus();
+        },
+        settleMs: 300,
+      },
+      { key: "Tab", note: "Next field type" },
+      { key: "Tab", note: "Next field type" },
+    ],
+  },
 };
 
 if (import.meta.main) await runPart(spec);

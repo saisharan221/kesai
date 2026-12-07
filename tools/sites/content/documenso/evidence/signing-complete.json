@@ -1,0 +1,337 @@
+{
+  "capturedAt": "2026-12-07T04:43:53.787Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx",
+      "line": 105,
+      "component": "CompletedSigningPage",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx#L105",
+      "text": "export default function CompletedSigningPage({ loaderData }: Route.ComponentProps) {"
+    },
+    "tagged": {
+      "path": "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx",
+      "line": 160,
+      "component": "CompletedSigningPage",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx#L160",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "complete.signing-complete.default.light.webp",
+      "box": {
+        "x": 0.0111,
+        "y": 0.1067,
+        "w": 0.9778,
+        "h": 0.7556
+      },
+      "rect": {
+        "x": 32,
+        "y": 112,
+        "width": 1376,
+        "height": 648
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefd",
+        "share": 0.927,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "complete.signing-complete.default.dark.webp",
+      "box": {
+        "x": 0.0111,
+        "y": 0.1067,
+        "w": 0.9778,
+        "h": 0.7556
+      },
+      "rect": {
+        "x": 32,
+        "y": 112,
+        "width": 1376,
+        "height": 648
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.884,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "complete.signing-complete.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0948,
+        "w": 1,
+        "h": 0.9052
+      },
+      "rect": {
+        "x": 16,
+        "y": 96,
+        "width": 358,
+        "height": 1100.703125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefd",
+        "share": 0.875,
+        "distance": 3
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the page is the part",
+    "hover": "not captured",
+    "focus": "not captured separately: checked by keyboard",
+    "selected": "not applicable",
+    "empty": "not applicable",
+    "loading": "not captured",
+    "error": "not applicable",
+    "filled": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "done-controls-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": true,
+      "observed": {
+        "unnamed": [],
+        "total": 8
+      }
+    },
+    {
+      "id": "done-focus-visible",
+      "check": "Every Tab stop in the part shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "stops": 8,
+        "missing": []
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".max-w-\\[55ch\\]"
+        ]
+      }
+    ],
+    "passes": 23,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T04:43:46.662Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "page",
+        "property": "padding",
+        "value": "96px 0px 0px",
+        "source": {
+          "path": "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx",
+          "line": 162
+        }
+      },
+      {
+        "element": "page",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "page",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "page",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "page",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "page",
+        "property": "height",
+        "value": "648px"
+      },
+      {
+        "element": "page",
+        "property": "width",
+        "value": "1376px"
+      },
+      {
+        "element": "heading",
+        "property": "fontSize",
+        "value": "36px",
+        "source": {
+          "path": "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx",
+          "line": 184
+        }
+      },
+      {
+        "element": "heading",
+        "property": "fontWeight",
+        "value": "600",
+        "source": {
+          "path": "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx",
+          "line": 184
+        }
+      },
+      {
+        "element": "heading",
+        "property": "lineHeight",
+        "value": "40px"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "heading",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "heading",
+        "property": "width",
+        "value": "292.5px"
+      },
+      {
+        "element": "page",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T04:43:46.673Z",
+    "elements": [
+      {
+        "element": "page",
+        "rect": {
+          "x": 0.0159,
+          "y": 0.0327,
+          "w": 0.9681,
+          "h": 0.9346
+        },
+        "variant": "light"
+      },
+      {
+        "element": "heading",
+        "rect": {
+          "x": 0.1941,
+          "y": 0.6298,
+          "w": 0.2058,
+          "h": 0.0577
+        },
+        "variant": "light"
+      },
+      {
+        "element": "page",
+        "rect": {
+          "x": 0.0159,
+          "y": 0.0327,
+          "w": 0.9681,
+          "h": 0.9346
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "heading",
+        "rect": {
+          "x": 0.1941,
+          "y": 0.6298,
+          "w": 0.2058,
+          "h": 0.0577
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/complete.signing-complete.tab-through.light.webm",
+      "frames": [
+        "recordings/complete.signing-complete.tab-through.01.light.webp",
+        "recordings/complete.signing-complete.tab-through.02.light.webp",
+        "recordings/complete.signing-complete.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the first action"
+        },
+        {
+          "key": "Tab",
+          "note": "Next action"
+        },
+        {
+          "key": "Tab",
+          "note": "Next action"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 4744
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Share, not expanded, has popup dialog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Download, not expanded, has popup dialog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Go Back Home"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:43:53.787Z"
+  },
+  "refusedHosts": []
+}

@@ -16,8 +16,11 @@ const FILE = "apps/remix/app/components/general/app-command-menu.tsx";
 const ROOT = '[role="dialog"]:has([cmdk-input])';
 const INPUT = `${ROOT} [cmdk-input]`;
 const OPTION = `${ROOT} [cmdk-item]`;
-/** Where focus sits before ⌘K: the documents search field on the page. */
-const ANCHOR = 'input[placeholder^="Search documents"]';
+/**
+ * Where focus sits before ⌘K: the header's Search button (⌘K does nothing while focus is in a
+ * text field, such as the page's own document search).
+ */
+const ANCHOR = 'header button:has-text("Search"):visible';
 
 const ready = async (page: Page) => {
   await page.locator("table").first().waitFor({ state: "visible", timeout: 30_000 });
@@ -33,7 +36,9 @@ const open = async (page: Page) => {
 };
 const highlighted = (page: Page) =>
   page.evaluate((sel) => {
-    const o = [...document.querySelectorAll(sel)].find((x) => x.getAttribute("aria-selected") === "true");
+    const o = [...document.querySelectorAll(sel)].find(
+      (x) => x.getAttribute("aria-selected") === "true",
+    );
     return (o?.textContent ?? "").trim().slice(0, 60);
   }, OPTION);
 
@@ -87,7 +92,11 @@ const spec: PartSpec = {
       run: async (page) => {
         await open(page);
         const inInput = await page.evaluate((s) => !!document.activeElement?.matches(s), INPUT);
-        return { pass: inInput, note: `focus on ${(await activeInfo(page)).tag}`, observed: { inInput } };
+        return {
+          pass: inInput,
+          note: `focus on ${(await activeInfo(page)).tag}`,
+          observed: { inInput },
+        };
       },
     },
     {
@@ -95,14 +104,17 @@ const spec: PartSpec = {
       check: "The dialog has an accessible name",
       run: async (page) => {
         await open(page);
-        const name = await page.locator(ROOT).first().evaluate((d) => {
-          const by = (d.getAttribute("aria-labelledby") ?? "")
-            .split(/\s+/)
-            .map((id) => document.getElementById(id)?.textContent ?? "")
-            .join(" ")
-            .trim();
-          return by || d.getAttribute("aria-label") || "";
-        });
+        const name = await page
+          .locator(ROOT)
+          .first()
+          .evaluate((d) => {
+            const by = (d.getAttribute("aria-labelledby") ?? "")
+              .split(/\s+/)
+              .map((id) => document.getElementById(id)?.textContent ?? "")
+              .join(" ")
+              .trim();
+            return by || d.getAttribute("aria-label") || "";
+          });
         return { pass: !!name, note: `named "${name}"`, observed: { name } };
       },
     },
@@ -129,12 +141,17 @@ const spec: PartSpec = {
         await page.keyboard.press("ArrowUp");
         await pause(page);
         const back = await highlighted(page);
-        return { pass: !!first && back === first, note: `"${back}", not "${first}"`, observed: { first, back } };
+        return {
+          pass: !!first && back === first,
+          note: `"${back}", not "${first}"`,
+          observed: { first, back },
+        };
       },
     },
     {
       id: "highlight-announced",
-      check: "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)",
+      check:
+        "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)",
       run: async (page) => {
         await open(page);
         await page.keyboard.press("ArrowDown");
@@ -142,7 +159,9 @@ const spec: PartSpec = {
         const o = await page.evaluate(
           ({ input, option }) => {
             const i = document.querySelector(input);
-            const h = [...document.querySelectorAll(option)].find((x) => x.getAttribute("aria-selected") === "true");
+            const h = [...document.querySelectorAll(option)].find(
+              (x) => x.getAttribute("aria-selected") === "true",
+            );
             return { ad: i?.getAttribute("aria-activedescendant") ?? null, id: h?.id ?? null };
           },
           { input: INPUT, option: OPTION },
@@ -163,7 +182,11 @@ const spec: PartSpec = {
         await page.keyboard.press("ArrowDown");
         await page.keyboard.press("Enter");
         await pause(page, 2500);
-        return { pass: page.url() !== url, note: "Enter left the page as it was", observed: { url: page.url() } };
+        return {
+          pass: page.url() !== url,
+          note: "Enter left the page as it was",
+          observed: { url: page.url() },
+        };
       },
     },
     {
@@ -187,7 +210,9 @@ const spec: PartSpec = {
         await open(page);
         await page.keyboard.press("Escape");
         await pause(page, 600);
-        const back = await page.evaluate(() => !!document.activeElement?.hasAttribute("data-kesai-opener"));
+        const back = await page.evaluate(
+          () => !!document.activeElement?.hasAttribute("data-kesai-opener"),
+        );
         const now = await activeInfo(page);
         return { pass: back, note: `focus went to ${now.tag} "${now.name}"`, observed: now };
       },
