@@ -24,6 +24,12 @@
 // Picking a state dispatches a bubbling `kesai:run` CustomEvent ({ detail: { value } }, value =
 // the state's id) from the popover, calls `onChange(state)`, closes, and returns focus to the pill.
 //
+// Keyboard: Enter, Space or ArrowDown on the pill opens it with the highlight on the current state
+// (a pointer open highlights nothing until the first arrow key). Arrows, Home and End move the
+// highlight; Enter picks; Escape closes. While open, Tab and Shift+Tab cycle between the search
+// field and the list, each with a visible focus ring. The highlighted row carries
+// aria-selected="true" (aria-activedescendant points at it); the current state is aria-checked.
+//
 // Styling ships with the kit (a scoped <style> keyed on `.kss`), so it looks the same in any host
 // app. theme="auto" follows a `.dark` class on an ancestor (else the system preference);
 // theme="host" maps everything onto the host's shadcn tokens instead.
@@ -191,9 +197,11 @@ const KIT_CSS = `
 .kss-pop .kss-input:focus, .kss-pop .kss-input:focus-visible { outline: none; box-shadow: none; }
 
 .kss-pop .kss-list {
-  display: flex; flex-direction: column; margin: 0; padding: 4px;
+  display: flex; flex-direction: column; margin: 0; padding: 4px; border-radius: 0 0 7px 7px;
   max-height: 264px; overflow-x: hidden; overflow-y: auto; outline: none; list-style: none;
 }
+/* The list is the popover's second Tab stop; it shows an inset ring when it has focus. */
+.kss-pop .kss-list:focus-visible { box-shadow: inset 0 0 0 2px var(--kss-ring); }
 .kss-pop .kss-option {
   display: flex; flex: 0 0 auto; align-items: center; gap: 6px;
   height: 32px; margin: 0; padding: 0 8px; border-radius: 6px;
@@ -318,17 +326,12 @@ export function StateIcon({
 const TABBABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/** The first tabbable element after `from` in document order, outside `skip`. */
-function nextTabbable(from: HTMLElement, skip: HTMLElement | null): HTMLElement | null {
-  const all = [...document.querySelectorAll<HTMLElement>(TABBABLE)].filter(
-    (el) =>
-      el.tabIndex >= 0 &&
-      !skip?.contains(el) &&
-      el.getClientRects().length > 0 &&
-      !el.closest("[inert]"),
+/** The popover's own Tab stops, in document order (the search field, then the list). */
+function tabbablesIn(root: HTMLElement | null): HTMLElement[] {
+  if (!root) return [];
+  return [...root.querySelectorAll<HTMLElement>(TABBABLE)].filter(
+    (el) => el.tabIndex >= 0 && el.getClientRects().length > 0 && !el.closest("[inert]"),
   );
-  const index = all.indexOf(from);
-  return index >= 0 ? (all[index + 1] ?? null) : null;
 }
 
 export function StateSelect({
@@ -370,11 +373,17 @@ export function StateSelect({
   const [highlight, setHighlight] = React.useState<string | null>(null);
   const visible = React.useMemo(() => filterStates(states, query), [states, query]);
 
-  // Every open starts fresh: empty search, nothing highlighted.
+  // Opened from the keyboard (Enter, Space or ArrowDown on the pill)? Then the highlight starts on
+  // the current state, so the arrow keys move from where you are (the ARIA combobox pattern).
+  // Opened by pointer or open on mount: nothing is highlighted until the first arrow key.
+  const keyboardOpenRef = React.useRef(false);
+
+  // Every open starts fresh: empty search, highlight as above (only a new open resets it).
   React.useLayoutEffect(() => {
     if (!isOpen) return;
     setQuery("");
-    setHighlight(null);
+    setHighlight(keyboardOpenRef.current ? (value ?? null) : null);
+    keyboardOpenRef.current = false;
   }, [isOpen]);
 
   const baseId = React.useId();
@@ -386,7 +395,6 @@ export function StateSelect({
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const tabAwayRef = React.useRef(false);
 
   // Keep the highlighted row in view.
   React.useEffect(() => {
@@ -409,8 +417,10 @@ export function StateSelect({
     setHighlight(visible[index]?.id ?? null);
   };
 
-  const onInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  // Keys for the whole popover: the search field and the list share them.
+  const onContentKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.nativeEvent.isComposing) return;
+    const onList = e.target !== inputRef.current;
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
@@ -431,30 +441,38 @@ export function StateSelect({
         e.preventDefault();
         move(visible.length - 1);
         break;
-      case "Enter": {
+      case "Enter":
+      case " ": {
+        if (e.key === " " && !onList) break; // a space in the search field is text
         const state = highlightIndex >= 0 ? visible[highlightIndex] : undefined;
         if (!state) break;
         e.preventDefault();
         select(state);
         break;
       }
-      case "Tab":
-        // Close without a change. Tab moves on past the pill; Shift+Tab lands on the pill.
+      case "Tab": {
+        // Focus stays in the popover while it is open: Tab and Shift+Tab cycle over its own stops
+        // (the search field and the list). Escape, a pick or a click outside closes it.
         e.preventDefault();
-        tabAwayRef.current = !e.shiftKey;
-        setOpen(false);
+        const stops = tabbablesIn(contentRef.current);
+        if (stops.length === 0) break;
+        const at = stops.indexOf(document.activeElement as HTMLElement);
+        const next = e.shiftKey
+          ? (at <= 0 ? stops.length : at) - 1
+          : at < 0 || at === stops.length - 1
+            ? 0
+            : at + 1;
+        const target = stops[next];
+        // After the event: the popover's own focus loop handles the same Tab key on this element
+        // after this handler and would otherwise send focus back to the first stop.
+        if (target) queueMicrotask(() => target.focus({ preventScroll: true }));
         break;
-    }
-  };
-
-  const onCloseAutoFocus = (e: Event) => {
-    if (!tabAwayRef.current) return; // Radix returns focus to the pill.
-    tabAwayRef.current = false;
-    const trigger = triggerRef.current;
-    const next = trigger ? nextTabbable(trigger, contentRef.current) : null;
-    if (next) {
-      e.preventDefault();
-      next.focus();
+      }
+      default:
+        // Typing on the list goes back to the search field, which takes the character.
+        if (onList && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          inputRef.current?.focus({ preventScroll: true });
+        }
     }
   };
 
@@ -476,8 +494,13 @@ export function StateSelect({
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !isOpen) {
             e.preventDefault();
+            keyboardOpenRef.current = true;
             setOpen(true);
           }
+        }}
+        onClick={(e) => {
+          // A click with detail 0 came from Enter or Space on the pill.
+          keyboardOpenRef.current = !isOpen && e.detail === 0;
         }}
         className={cn("kss kss-pill", className)}
       >
@@ -498,7 +521,16 @@ export function StateSelect({
             e.preventDefault();
             inputRef.current?.focus({ preventScroll: true });
           }}
-          onCloseAutoFocus={onCloseAutoFocus}
+          onKeyDown={onContentKeyDown}
+          onCloseAutoFocus={(e) => {
+            // Escape, a pick or a click outside: focus goes back to the pill, unless the click
+            // outside put it on another control.
+            e.preventDefault();
+            const active = document.activeElement;
+            if (!active || active === document.body || contentRef.current?.contains(active)) {
+              triggerRef.current?.focus({ preventScroll: true });
+            }
+          }}
           className={cn("kss kss-pop", contentClassName)}
         >
           <div className="kss-search">
@@ -521,7 +553,6 @@ export function StateSelect({
                 setQuery(e.target.value);
                 setHighlight(null);
               }}
-              onKeyDown={onInputKeyDown}
               data-kesai-input=""
               className="kss-input"
             />
@@ -529,7 +560,14 @@ export function StateSelect({
           {visible.length === 0 ? (
             <div className="kss-empty">{emptyText}</div>
           ) : (
-            <div id={listId} role="listbox" aria-label={label} className="kss-list">
+            <div
+              id={listId}
+              role="listbox"
+              aria-label={label}
+              aria-activedescendant={activeId}
+              tabIndex={0}
+              className="kss-list"
+            >
               {visible.map((state, index) => {
                 const highlighted = index === highlightIndex;
                 const selected = state.id === value;
@@ -542,7 +580,10 @@ export function StateSelect({
                     id={optionId(index)}
                     role="option"
                     tabIndex={-1}
-                    aria-selected={selected}
+                    // The ARIA listbox pattern: aria-selected follows the highlight (the row
+                    // aria-activedescendant points at); the current value is aria-checked.
+                    aria-selected={highlighted}
+                    aria-checked={selected}
                     data-kesai-item=""
                     data-value={state.id}
                     data-highlighted={highlighted ? "" : undefined}

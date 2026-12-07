@@ -16,11 +16,11 @@
   "fixes": [
     {
       "check": "highlight-announced",
-      "note": "The search field is a combobox whose aria-activedescendant follows the highlighted option, which also carries data-highlighted and the fill."
+      "note": "The search field's aria-activedescendant follows the highlighted option, which alone has aria-selected=\"true\", data-highlighted and the fill; the current state is aria-checked."
     },
     {
       "check": "focus-visible",
-      "note": "The search row shows a 2px underline while the field has focus, and the pill shows an outline ring when focused by keyboard."
+      "note": "While open, Tab stays inside, cycling the search field (2px underline) and the list (inset 2px ring); the pill shows an outline ring when focused by keyboard."
     }
   ],
   "credit": "Behaviour modelled on Plane (AGPL-3.0); no Plane code",
@@ -30,5 +30,5 @@
     "specPath": "tools/kits/specs/plane/state-select.md",
     "builderSawSource": false
   },
-  "hash": "kh1:sha256:a63e0e4474aa743815cc040a979b2fef0a89147f48e09b926ec28435362cddf5"
+  "hash": "kh1:sha256:cfb28b9c9e1669017829fe0de5eac54fbc18c96644a9963f9557755ca4b5ba7e"
 }

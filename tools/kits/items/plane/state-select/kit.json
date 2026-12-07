@@ -14,11 +14,11 @@
   "fixes": [
     {
       "check": "highlight-announced",
-      "note": "The search field is a combobox whose aria-activedescendant follows the highlighted option, which also carries data-highlighted and the fill."
+      "note": "The search field's aria-activedescendant follows the highlighted option, which alone has aria-selected=\"true\", data-highlighted and the fill; the current state is aria-checked."
     },
     {
       "check": "focus-visible",
-      "note": "The search row shows a 2px underline while the field has focus, and the pill shows an outline ring when focused by keyboard."
+      "note": "While open, Tab stays inside, cycling the search field (2px underline) and the list (inset 2px ring); the pill shows an outline ring when focused by keyboard."
     }
   ],
   "cleanRoom": {
