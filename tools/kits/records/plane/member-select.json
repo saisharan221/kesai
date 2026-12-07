@@ -1,0 +1,21 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "registryUrl": "http://localhost:3421/r/plane/member-select.json",
+  "registryPath": "r/plane/member-select.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/plane/member-select.json",
+  "files": ["components/plane-member-select.tsx", "tests/member-select.kesai.spec.ts"],
+  "fixes": [],
+  "credit": "Behaviour modelled on Plane (AGPL-3.0); no Plane code",
+  "wiring": "Works unwired with example members: <MemberSelect />. Pass members, currentUserId and value/onChange(ids) for real data; every toggle also dispatches kesai:run with { value, checked }.",
+  "theme": "Plane's measured look as scoped --kms-* variables: theme=\"auto\" follows .dark or the system, \"light\"/\"dark\" force one, \"host\" uses your shadcn tokens. Adds a visible focus underline Plane lacks.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/plane/member-select.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:fa756a351ff398f471f916890fc7cda174451d587745681f9ebae27439fe07fd"
+}
