@@ -143,86 +143,96 @@ function mainCard() {
 }
 
 // -----------------------------------------------------------------------------
-// 2. /design: a real dashboard built with Kesai, shown flat and large. No before/after theatre.
+// 2. /design: the real dashboard built with Kesai, set on the site's own dunes photograph.
 // -----------------------------------------------------------------------------
 function designCard() {
   return page(
     "Kesai Design",
     /* html */ `
-    <img src="${media("dashboard-kesai.webp")}" style="left:340px; top:60px; width:1100px; border-radius:14px 0 0 0" alt="" />
-    <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:26px">
+    <img src="${dataUri(path.join(PUBLIC_DIR, "media", "dunes.webp"))}" style="inset:0; width:1200px; height:630px; object-fit:cover; object-position:50% 70%" alt="" />
+    <div class="sky"></div>
+    <img class="dash" src="${media("dashboard-kesai.webp")}" alt="" />
+    <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:24px">
       <div style="display:flex; align-items:center; gap:16px">
         ${mark(52)}
         <span class="wordmark" style="font-size:56px">Kesai</span>
       </div>
-      <p class="line" style="font-size:26px; color:#b4b8c2; width:220px">
-        Built by an agent, from real product references.
+      <p class="line" style="font-size:26px; color:#d5dbea; width:250px">
+        Designed by an agent, from real product references.
       </p>
     </div>`,
+    /* css */ `
+      .sky {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgb(6 10 22 / 82%) 0%, rgb(6 10 22 / 45%) 30%, rgb(6 10 22 / 0%) 50%);
+      }
+      .dash {
+        left: 400px; top: 96px; width: 900px;
+        border-radius: 12px;
+        outline: 1px solid rgb(255 255 255 / 30%);
+        box-shadow: 0 30px 70px -10px rgb(2 6 20 / 70%);
+      }
+    `,
   );
 }
 
 // -----------------------------------------------------------------------------
-// 3. /design/tells: the index of tells itself, set as plain type. No slop imagery, so the card can
-// never be mistaken for the thing it warns about. Names and numbers are the first tells in
-// packages/core/src/design-playbook.ts, in order.
+// 3. /design/tells: every fix on the page is a real component. They're laid out as a tilted wall,
+// the same treatment as the homepage hero, with the brand's fluid tiles between them. No slop.
+// The tiles are captured from kesai.dev/design/tells (the "Fixed" side of each tell).
 // -----------------------------------------------------------------------------
-const TELL_NAMES = [
-  "Eyebrow above every heading",
-  "Heading + subtitle + description",
-  "Same fact said twice",
-  "Orphan labels and sprinkled pills",
-  "Text where it doesn't earn its place",
-  "Sentence-length buttons",
-  "Hype vocabulary and AI rhythm",
-  "Fake specificity",
-  "Dot separators and status dots",
+const TELL_TILES = [
+  "f01", "f09", "f23", "f04", "f02",
+  "f15", "f28", "f20", "f13", "f29",
+  "f03", "f22", "f30", "f16", "f11",
 ];
 
 function tellsCard() {
-  const rows = TELL_NAMES.map(
-    (n, i) =>
-      `<li><span class="n">${String(i + 1).padStart(2, "0")}</span>${n}</li>`,
-  ).join("");
+  const tile = (f) => `<img src="${dataUri(path.join(ASSET_DIR, "tells", `${f}.jpg`))}" alt="" />`;
+  const fluid = (k) =>
+    `<img class="fluid" src="${dataUri(path.join(PUBLIC_DIR, "media", `fluid-${k}.webp`))}" alt="" />`;
+  // Five columns of six, filled round-robin like the hero; a fluid tile in alternate columns.
+  const cols = [0, 1, 2, 3, 4].map((c) => {
+    const items = [0, 1, 2, 3, 4, 5].map((r) => tile(TELL_TILES[(r * 5 + c * 2) % TELL_TILES.length]));
+    if (c % 2 === 0) items[[1, 4, 2][c / 2]] = fluid(c / 2 + 1);
+    return `<div class="col" style="translate:0 ${c % 2 ? -14 : 0}%">${items.join("")}</div>`;
+  });
   return page(
     "Kesai Tells",
     /* html */ `
-    <ol class="tells">${rows}</ol>
-    <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:26px">
+    <div class="plane">${cols.join("")}</div>
+    <div class="fade"></div>
+    <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:24px">
       <div style="display:flex; align-items:center; gap:16px">
         ${mark(52)}
         <span class="wordmark" style="font-size:56px">Kesai</span>
       </div>
-      <p class="line" style="font-size:26px; color:#b4b8c2; width:270px">
+      <p class="line" style="font-size:26px; color:#b4b8c2; width:290px">
         30 tells of AI&#8209;generated UI, and the fix for each.
       </p>
     </div>`,
     /* css */ `
-      .tells {
+      .plane {
         position: absolute;
-        left: 440px;
-        top: 60px;
-        right: 0;
-        list-style: none;
-        border-top: 1px solid #262931;
+        left: 64%; top: 50%;
+        display: flex; gap: 22px;
+        width: 1500px;
+        align-items: flex-start;
+        transform: translate(-50%, -50%) rotateX(50deg) rotateZ(-34deg) scale(0.74);
       }
-      .tells li {
-        display: flex;
-        align-items: baseline;
-        gap: 28px;
-        padding: 15px 0;
-        border-bottom: 1px solid #262931;
-        font-size: 30px;
-        font-weight: 550;
-        letter-spacing: -0.02em;
-        white-space: nowrap;
+      .col { display: flex; flex: 1; flex-direction: column; gap: 22px; }
+      .col img {
+        position: static; display: block; width: 100%;
+        
+        border-radius: 18px;
+        outline: 1px solid rgb(255 255 255 / 12%);
       }
-      .tells .n {
-        width: 36px;
-        font-size: 20px;
-        font-weight: 600;
-        color: #6f7380;
-        font-variant-numeric: tabular-nums;
+      .col img.fluid { outline: none; aspect-ratio: 16 / 10; object-fit: cover; }
+      .fade {
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(90deg, #0b0c0f 0%, #0b0c0f 26%, rgb(11 12 15 / 0%) 52%),
+          linear-gradient(0deg, rgb(11 12 15 / 60%) 0%, rgb(11 12 15 / 0%) 30%);
       }
     `,
   );
