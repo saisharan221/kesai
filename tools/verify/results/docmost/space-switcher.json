@@ -105,7 +105,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T15:02:03.660Z",
+  "checkedAt": "2026-12-07T15:26:43.951Z",
   "kitHash": "kh1:sha256:d1176c61457709e756efa9134e3e953fc8a92b9b8574770dafb7eddbd93c28ab",
   "renders": [
     {
@@ -158,14 +158,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T15:02:06.414Z"
+    "checkedAt": "2026-12-07T15:26:46.724Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4141/demo/?part=docmost/space-switcher",
-      "checkedAt": "2026-12-07T15:02:03.660Z",
+      "checkedAt": "2026-12-07T15:26:43.951Z",
       "kitHash": "kh1:sha256:d1176c61457709e756efa9134e3e953fc8a92b9b8574770dafb7eddbd93c28ab",
       "behaviour": {
         "passed": 4,
@@ -307,14 +307,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T15:02:06.164Z"
+        "checkedAt": "2026-12-07T15:26:46.371Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T15:02:06.414Z",
+      "checkedAt": "2026-12-07T15:26:46.724Z",
       "behaviour": {
         "passed": 4,
         "total": 4,

@@ -137,8 +137,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T15:01:45.443Z",
-  "kitHash": "kh1:sha256:0306a35f15972a892051711fcb5821af71b81ad66803223aa539ee9f050a67cb",
+  "checkedAt": "2026-12-07T15:26:25.387Z",
+  "kitHash": "kh1:sha256:2734bc0c69d172ec031fa16f6c5c666bf241f2fb105be7e41e73cdbd797c96cc",
   "renders": [
     {
       "state": "default",
@@ -211,15 +211,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T15:01:48.113Z"
+    "checkedAt": "2026-12-07T15:26:28.203Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4141/demo/?part=docmost/page-actions-menu",
-      "checkedAt": "2026-12-07T15:01:45.443Z",
-      "kitHash": "kh1:sha256:0306a35f15972a892051711fcb5821af71b81ad66803223aa539ee9f050a67cb",
+      "checkedAt": "2026-12-07T15:26:25.387Z",
+      "kitHash": "kh1:sha256:2734bc0c69d172ec031fa16f6c5c666bf241f2fb105be7e41e73cdbd797c96cc",
       "behaviour": {
         "passed": 7,
         "total": 7,
@@ -303,7 +303,7 @@
             "state": "default",
             "variant": "light",
             "score": 96,
-            "structure": 0.977,
+            "structure": 0.976,
             "colour": 0.998,
             "reached": true,
             "size": 0.999,
@@ -323,7 +323,7 @@
             "state": "default",
             "variant": "dark",
             "score": 90,
-            "structure": 0.937,
+            "structure": 0.936,
             "colour": 0.995,
             "reached": true,
             "size": 0.999,
@@ -343,7 +343,7 @@
             "state": "default",
             "variant": "phone",
             "score": 77,
-            "structure": 0.85,
+            "structure": 0.849,
             "colour": 0.99,
             "reached": true,
             "size": 0.999,
@@ -363,8 +363,8 @@
             "state": "hover",
             "variant": "light",
             "score": 96,
-            "structure": 0.977,
-            "colour": 0.998,
+            "structure": 0.976,
+            "colour": 0.997,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -383,7 +383,7 @@
             "state": "hover",
             "variant": "dark",
             "score": 89,
-            "structure": 0.937,
+            "structure": 0.936,
             "colour": 0.994,
             "reached": true,
             "size": 0.999,
@@ -414,14 +414,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T15:01:47.833Z"
+        "checkedAt": "2026-12-07T15:26:27.806Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T15:01:48.113Z",
+      "checkedAt": "2026-12-07T15:26:28.203Z",
       "behaviour": {
         "passed": 6,
         "total": 7,

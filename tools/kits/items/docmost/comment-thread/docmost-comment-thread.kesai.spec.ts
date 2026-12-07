@@ -1676,13 +1676,13 @@ Object.assign(CHECKS, SCHEDULE_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    id: "buttons-named",
-    check: "Every icon button has an accessible name",
+    "id": "buttons-named",
+    "check": "Every icon button has an accessible name"
   },
   {
-    id: "focus-visible",
-    check: "Every Tab stop shows a focus mark",
-  },
+    "id": "focus-visible",
+    "check": "Every Tab stop shows a focus mark"
+  }
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1696,12 +1696,7 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({
-    id: v.id,
-    impact: v.impact ?? null,
-    help: v.help,
-    nodes: v.nodes.length,
-  }));
+  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
 };
 
 test.describe("Comment thread behaviour (kesai docmost/comment-thread)", () => {

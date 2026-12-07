@@ -913,25 +913,25 @@ export async function runCheck(
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    id: "arrow-down-moves",
-    check: "Arrow Down moves the highlight to the next row",
+    "id": "arrow-down-moves",
+    "check": "Arrow Down moves the highlight to the next row"
   },
   {
-    id: "arrow-up-moves",
-    check: "Arrow Up moves the highlight back",
+    "id": "arrow-up-moves",
+    "check": "Arrow Up moves the highlight back"
   },
   {
-    id: "highlight-announced",
-    check: "The highlighted row is exposed to assistive tech",
+    "id": "highlight-announced",
+    "check": "The highlighted row is exposed to assistive tech"
   },
   {
-    id: "enter-runs",
-    check: "Enter runs the highlighted row",
+    "id": "enter-runs",
+    "check": "Enter runs the highlighted row"
   },
   {
-    id: "escape-closes",
-    check: "Escape closes it",
-  },
+    "id": "escape-closes",
+    "check": "Escape closes it"
+  }
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -943,21 +943,16 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    id: "aria-required-children",
-    impact: "critical",
-    nodes: 1,
-    help: "Certain ARIA roles must contain particular children",
-  },
+    "id": "aria-required-children",
+    "impact": "critical",
+    "nodes": 1,
+    "help": "Certain ARIA roles must contain particular children"
+  }
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({
-    id: v.id,
-    impact: v.impact ?? null,
-    help: v.help,
-    nodes: v.nodes.length,
-  }));
+  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
 };
 
 test.describe("Slash command menu behaviour (kesai docmost/slash-menu)", () => {
