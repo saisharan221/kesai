@@ -95,8 +95,7 @@ describe("blogPostingJsonLd", () => {
       article: { author: byline },
     });
     expect(meta.filter((m) => m.property === "article:author").map((m) => m.content)).toEqual([
-      "Keenan Arsianto",
-      "Saisharan Raja",
+      "Keenan Arsianto and Saisharan Raja",
     ]);
 
     const ld = blogPostingJsonLd("https://kesai.dev", {
@@ -105,11 +104,15 @@ describe("blogPostingJsonLd", () => {
       publishedAt: "2026-12-01T10:00:00.000Z",
       updatedAt: "2026-12-01T10:00:00.000Z",
       authorName: byline,
+      authors: [
+        { name: "Keenan Arsianto", role: "Design & Product, Kesai" },
+        { name: "Saisharan Raja", role: "Engineering & Founder, Kesai" },
+      ],
       siteName: "Kesai",
     });
     expect(ld.author).toEqual([
-      { "@type": "Person", name: "Keenan Arsianto" },
-      { "@type": "Person", name: "Saisharan Raja" },
+      { "@type": "Person", name: "Keenan Arsianto", jobTitle: "Design & Product, Kesai" },
+      { "@type": "Person", name: "Saisharan Raja", jobTitle: "Engineering & Founder, Kesai" },
     ]);
   });
 });

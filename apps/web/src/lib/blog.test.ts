@@ -1,13 +1,19 @@
 import { describe, expect, it } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PoweredByVidenticCta, VIDENTIC_CTA_URL } from "../components/BlogCards.tsx";
 import {
+  AuthorBylineCard,
+  PoweredByVidenticCta,
+  VIDENTIC_CTA_URL,
+} from "../components/BlogCards.tsx";
+import {
+  BLOG_AUTHORS,
   blogImageSrcSet,
   blogImageUrl,
   DEFAULT_BLOG_BYLINE,
   formatBlogDate,
   normalizeBlogAuthorName,
+  resolveBlogAuthors,
   splitAuthorNames,
   wasUpdated,
 } from "./blog.ts";
@@ -47,12 +53,40 @@ describe("blog helpers", () => {
     expect(html).not.toMatch(/rel="[^"]*(nofollow|ugc|sponsored)/i);
   });
 
-  it("normalizes default/legacy author bylines and splits co-authors", () => {
+  it("resolves separate author profiles for Keenan, Saisharan, co-authored, and guest posts", () => {
+    expect(resolveBlogAuthors("Keenan")).toEqual([BLOG_AUTHORS.keenan]);
+    expect(resolveBlogAuthors("Keenan Arsianto")).toEqual([BLOG_AUTHORS.keenan]);
+    expect(resolveBlogAuthors("Sai")).toEqual([BLOG_AUTHORS.saisharan]);
+    expect(resolveBlogAuthors("Sai Sharan")).toEqual([BLOG_AUTHORS.saisharan]);
+    expect(resolveBlogAuthors("Saisharan Raja")).toEqual([BLOG_AUTHORS.saisharan]);
+    expect(resolveBlogAuthors("Keenan, Sai")).toEqual([
+      BLOG_AUTHORS.keenan,
+      BLOG_AUTHORS.saisharan,
+    ]);
+    expect(resolveBlogAuthors(null)).toEqual([BLOG_AUTHORS.keenan, BLOG_AUTHORS.saisharan]);
+    expect(resolveBlogAuthors("")).toEqual([BLOG_AUTHORS.keenan, BLOG_AUTHORS.saisharan]);
+    expect(resolveBlogAuthors("Kesai Team")).toEqual([BLOG_AUTHORS.keenan, BLOG_AUTHORS.saisharan]);
+    expect(normalizeBlogAuthorName("Sai Sharan")).toBe("Saisharan Raja");
+    expect(normalizeBlogAuthorName("Keenan")).toBe("Keenan Arsianto");
     expect(normalizeBlogAuthorName(null)).toBe(DEFAULT_BLOG_BYLINE);
-    expect(normalizeBlogAuthorName("")).toBe(DEFAULT_BLOG_BYLINE);
-    expect(normalizeBlogAuthorName("Sai Sharan")).toBe(DEFAULT_BLOG_BYLINE);
-    expect(normalizeBlogAuthorName("Kesai Team")).toBe(DEFAULT_BLOG_BYLINE);
     expect(normalizeBlogAuthorName("Ada Lovelace")).toBe("Ada Lovelace");
     expect(splitAuthorNames(DEFAULT_BLOG_BYLINE)).toEqual(["Keenan Arsianto", "Saisharan Raja"]);
+  });
+
+  it("renders separate compact author byline cards for single and co-authored posts", () => {
+    const soloHtml = renderToStaticMarkup(
+      createElement(AuthorBylineCard, { authors: [BLOG_AUTHORS.keenan] }),
+    );
+    expect(soloHtml).toContain("Keenan Arsianto");
+    expect(soloHtml).toContain("Design &amp; Product, Kesai");
+    expect(soloHtml).not.toContain("Saisharan Raja");
+
+    const dualHtml = renderToStaticMarkup(
+      createElement(AuthorBylineCard, {
+        authors: [BLOG_AUTHORS.keenan, BLOG_AUTHORS.saisharan],
+      }),
+    );
+    expect(dualHtml).toContain("Keenan Arsianto");
+    expect(dualHtml).toContain("Saisharan Raja");
   });
 });
