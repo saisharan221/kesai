@@ -51,6 +51,11 @@ export interface Adapter {
    * then press the keys. Twenty opens a cell's editor on click: Escape, then Arrow Left.
    */
   focusCell?: { click: string; keys?: string[] };
+  /**
+   * The original opens only by pointer (its trigger takes no keyboard focus): states and checks
+   * open it with a click. Never set for a kit, which must open from the keyboard.
+   */
+  clickOpen?: boolean;
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -155,6 +160,10 @@ async function prepare(page: Page, a: Adapter) {
 /** Focus the trigger and open the part with the keyboard. */
 export async function openPart(page: Page, a: Adapter): Promise<Opened> {
   const trigger = await prepare(page, a);
+  if (a.clickOpen) {
+    await trigger.click();
+    return afterOpen(page, a, "a click");
+  }
   await trigger.focus();
   const key = await openKeyOf(page, a);
   await page.keyboard.press(key);
@@ -374,16 +383,21 @@ export const CHECKS: Record<string, Check> = {
     const first = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowDown");
     await wait(page, 200);
+    const down = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowUp");
     await wait(page, 200);
     const back = await highlightedLabel(page, a);
-    const pass = !!first && back === first;
+    // Up only counts once Down has moved: a highlight that never moves is not "moved back".
+    const pass = !!first && down !== first && back === first;
     return pass
       ? { pass, observed: { now: back } }
       : {
           pass,
-          note: `After Down then Up the highlight is on "${back}", not "${first}"`,
-          observed: { first, back },
+          note:
+            down === first
+              ? `The highlight never left "${first}", so Up had nothing to move back from`
+              : `After Down then Up the highlight is on "${back}", not "${first}"`,
+          observed: { first, down, back },
         };
   },
 
@@ -1430,6 +1444,100 @@ export const COMBOBOX_CHECKS: Record<string, Check> = {
           pass,
           note: `After typing "${query}" the list went from ${before.length} to ${after.length} rows${target && !after.includes(target) ? `, without "${target}"` : ""}`,
           observed: { query, before, after },
+        };
+  },
+
+  async "arrows-browse"(page, a) {
+    // Arrow Down reaches a row whether the list highlights one on open or the first Down enters
+    // the list; Down again moves on and Up comes back. Works for roving focus and for a highlight.
+    await openPart(page, a);
+    const seen: string[] = [await cbActive(page, a)];
+    for (const key of ["ArrowDown", "ArrowDown", "ArrowUp"]) {
+      await page.keyboard.press(key);
+      await cbPause(page, 200);
+      seen.push(await cbActive(page, a));
+    }
+    const [, first, next, back] = seen;
+    const pass = !!first && !!next && next !== first && back === first;
+    return pass
+      ? { pass, observed: seen }
+      : {
+          pass,
+          note: !first
+            ? "Arrow Down from the opened part highlighted no row"
+            : next === first
+              ? `A second Arrow Down left the highlight on "${first}"`
+              : `Arrow Up went to "${back}", not back to "${first}"`,
+          observed: seen,
+        };
+  },
+
+  async "trigger-tabbable"(page, a) {
+    // From the top of the page, Tab until the trigger has focus (a view bar sits early in the order).
+    if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+    await page.locator(a.trigger).first().waitFor({ state: "visible", timeout: 30_000 });
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.mouse.click(2, 2);
+    const seen: string[] = [];
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press("Tab");
+      await cbPause(page, 60);
+      const on = await page.evaluate(
+        (sel) => !!document.activeElement?.closest(sel) || !!document.activeElement?.matches(sel),
+        a.trigger,
+      );
+      if (on) return { pass: true, observed: { presses: i + 1 } };
+      seen.push((await describeFocus(page, a)).name);
+    }
+    return {
+      pass: false,
+      note: "Tab from the page start never put focus on the trigger: it opens only by pointer",
+      observed: { passed: seen.slice(0, 12) },
+    };
+  },
+
+  async "current-marked"(page, a) {
+    // The row for the current choice says so to assistive tech, not only by its tint.
+    await openPart(page, a);
+    const before = (
+      (await page
+        .locator(a.trigger)
+        .first()
+        .textContent()
+        .catch(() => "")) ?? ""
+    ).trim();
+    const info = await page.evaluate(
+      ({ part, item, current }) => {
+        const rows = [...document.querySelectorAll<HTMLElement>(`${part} :is(${item})`)];
+        const row = rows.find((r) => {
+          // biome-ignore lint/performance/useDomNodeTextContent: the rendered label, split on line breaks
+          const t = (r.innerText || r.textContent || "").trim().split("\n")[0] ?? "";
+          return !!t && current.includes(t);
+        });
+        const host = row?.closest('[role="option"], [role="menuitemradio"], [aria-current]') ?? row;
+        return {
+          row: (row?.innerText ?? "").trim().split("\n")[0] ?? null,
+          role: host?.getAttribute("role") ?? null,
+          ariaSelected: host?.getAttribute("aria-selected") ?? null,
+          ariaChecked: host?.getAttribute("aria-checked") ?? null,
+          ariaCurrent: host?.getAttribute("aria-current") ?? null,
+        };
+      },
+      { part: a.part, item: a.item, current: before },
+    );
+    const pass =
+      !!info.row &&
+      ((info.role === "option" && info.ariaSelected === "true") ||
+        (info.role === "menuitemradio" && info.ariaChecked === "true") ||
+        (!!info.ariaCurrent && info.ariaCurrent !== "false"));
+    return pass
+      ? { pass, observed: info }
+      : {
+          pass,
+          note: info.row
+            ? `The current row "${info.row}" is marked only visually (no aria-selected, aria-checked or aria-current)`
+            : `No row matches the trigger's "${before}"`,
+          observed: info,
         };
   },
 };

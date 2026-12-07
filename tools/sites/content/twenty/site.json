@@ -544,6 +544,68 @@
               "checkedAt": "2026-12-07T02:42:57.472Z"
             }
           }
+        },
+        {
+          "slug": "view-picker",
+          "label": "View picker",
+          "summary": "The current view's name and count; opens a menu of the object's saved views.",
+          "type": "select",
+          "selector": "div[id^=\"view-picker-\"]:not([id$=\"-options\"])",
+          "pad": 16,
+          "box": { "x": 0.1516, "y": 0.0804, "w": 0.1611, "h": 0.1611 },
+          "boxPhone": { "x": 0, "y": 0.093, "w": 0.6292, "h": 0.182 },
+          "builtWith": null,
+          "notes": "Opens only by pointer from the view name at the top left of the view bar: the button is a div with role=button and no tabindex, so Tab skips it. The current view's row is tinted (data-highlighted) but not exposed as selected; arrow keys do nothing and Escape drops focus to the page. Hovering a row shows its More options button; rows can be dragged to reorder.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx",
+            "line": 28,
+            "component": "ViewPickerListContent",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx#L28"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: the current view, All Companies, tinted as highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row (Key accounts): its tint and its More options button"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "trigger-tabbable", "check": "Tab from the page start reaches the view picker button", "pass": false, "note": "Tab skips the button (it is a div with role=button and no tabindex): the menu opens only by pointer" },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": false, "note": "focus stayed on the document body" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next view", "pass": false, "note": "the highlight stayed on \"All Companies\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": false, "note": "the highlight never left \"All Companies\"" },
+              { "id": "current-marked", "check": "The current view's row is exposed as selected (aria-selected, aria-checked or aria-current)", "pass": false, "note": "\"All Companies\" is a plain button inside a draggable role=button wrapper; only its tint says it is current" },
+              { "id": "highlight-announced", "check": "The highlighted view is exposed to assistive tech (focus or a selected option)", "pass": false, "note": "focus stays on the page body and the highlight is only data-highlighted" },
+              { "id": "enter-runs", "check": "Enter on a highlighted view switches to it", "pass": false, "note": "Enter did nothing: the highlight was on \"All Companies\" and the view is still \"All Companies\"" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the view picker button", "pass": false, "note": "focus went to the document body" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 2, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 2, "help": "ARIA input fields must have an accessible name" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 2, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T04:47:45.867Z"
+            }
+          }
         }
       ]
     }

@@ -51,6 +51,11 @@ export interface Adapter {
    * then press the keys. Twenty opens a cell's editor on click: Escape, then Arrow Left.
    */
   focusCell?: { click: string; keys?: string[] };
+  /**
+   * The original opens only by pointer (its trigger takes no keyboard focus): states and checks
+   * open it with a click. Never set for a kit, which must open from the keyboard.
+   */
+  clickOpen?: boolean;
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -155,6 +160,10 @@ async function prepare(page: Page, a: Adapter) {
 /** Focus the trigger and open the part with the keyboard. */
 export async function openPart(page: Page, a: Adapter): Promise<Opened> {
   const trigger = await prepare(page, a);
+  if (a.clickOpen) {
+    await trigger.click();
+    return afterOpen(page, a, "a click");
+  }
   await trigger.focus();
   const key = await openKeyOf(page, a);
   await page.keyboard.press(key);
@@ -374,16 +383,21 @@ export const CHECKS: Record<string, Check> = {
     const first = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowDown");
     await wait(page, 200);
+    const down = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowUp");
     await wait(page, 200);
     const back = await highlightedLabel(page, a);
-    const pass = !!first && back === first;
+    // Up only counts once Down has moved: a highlight that never moves is not "moved back".
+    const pass = !!first && down !== first && back === first;
     return pass
       ? { pass, observed: { now: back } }
       : {
           pass,
-          note: `After Down then Up the highlight is on "${back}", not "${first}"`,
-          observed: { first, back },
+          note:
+            down === first
+              ? `The highlight never left "${first}", so Up had nothing to move back from`
+              : `After Down then Up the highlight is on "${back}", not "${first}"`,
+          observed: { first, down, back },
         };
   },
 

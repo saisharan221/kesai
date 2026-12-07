@@ -1,0 +1,273 @@
+{
+  "runs": [
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3020/objects/companies",
+      "checkedAt": "2026-12-07T04:49:47.224Z",
+      "behaviour": {
+        "passed": 1,
+        "total": 12,
+        "checks": [
+          {
+            "id": "trigger-tabbable",
+            "pass": false,
+            "note": "Tab from the page start never put focus on the trigger: it opens only by pointer",
+            "observed": {
+              "passed": [
+                "NNorthstar Demo",
+                "Search",
+                "Collapse sidebar",
+                "Home",
+                "AI",
+                "Settings",
+                "Edit navigation",
+                "Companies",
+                "People",
+                "Opportunities",
+                "Tasks",
+                "Notes"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": false,
+            "note": "After a click, focus was on body \"\", not the part",
+            "observed": {
+              "tag": "body",
+              "name": "",
+              "inPart": false,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": false,
+            "note": "The highlight stayed on \"All Companies\"",
+            "observed": {
+              "from": "All Companies",
+              "to": "All Companies"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": false,
+            "note": "The highlight never left \"All Companies\", so Up had nothing to move back from",
+            "observed": {
+              "first": "All Companies",
+              "down": "All Companies",
+              "back": "All Companies"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-marked",
+            "pass": false,
+            "note": "The current row \"All Companies\" is marked only visually (no aria-selected, aria-checked or aria-current)",
+            "observed": {
+              "row": "All Companies",
+              "role": null,
+              "ariaSelected": null,
+              "ariaChecked": null,
+              "ariaCurrent": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+            "observed": {
+              "activeDescendant": null,
+              "highlightedId": null,
+              "highlightedRole": null,
+              "highlightedAriaSelected": null,
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": false,
+            "note": "Enter on \"All Companies\" fired no kesai:run event, changed neither the URL nor anything outside the part, and opened no next step for it",
+            "observed": {
+              "highlighted": "All Companies",
+              "runs": [],
+              "urlBefore": "http://localhost:3020/objects/companies",
+              "urlAfter": "http://localhost:3020/objects/companies",
+              "pageChanged": false,
+              "nextStep": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus was on the trigger before a click; after Escape it went to the document body",
+            "observed": {
+              "tag": "body",
+              "name": "",
+              "inPart": false,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": false,
+            "note": "Still violated, as on the original. axe aria-required-children (critical, 2 nodes): Certain ARIA roles must contain particular children; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": false,
+            "note": "Still violated, as on the original. axe aria-input-field-name (serious, 2 nodes): ARIA input fields must have an accessible name; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          },
+          {
+            "id": "nested-interactive",
+            "pass": false,
+            "note": "Still violated, as on the original. axe nested-interactive (serious, 2 nodes): Interactive controls must not be nested; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 95,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 113
+              },
+              "original": {
+                "w": 200,
+                "h": 113
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 113
+              },
+              "original": {
+                "w": 200,
+                "h": 113
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 94,
+            "structure": 0.966,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 215,
+                "h": 122
+              },
+              "original": {
+                "w": 215,
+                "h": 122
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.973,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 113
+              },
+              "original": {
+                "w": 200,
+                "h": 113
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 91,
+            "structure": 0.95,
+            "colour": 0.99,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 200,
+                "h": 113
+              },
+              "original": {
+                "w": 200,
+                "h": 113
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "click-arrow-tab-escape",
+        "steps": [
+          {
+            "key": "Click",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Filter"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T04:49:54.052Z"
+      }
+    }
+  ]
+}

@@ -83,6 +83,21 @@ export const ORIGINALS: Record<string, Original> = {
       focusCell: { click: "text=Aarhus", keys: ["Escape", "ArrowLeft"] },
     },
   },
+  "twenty/view-picker": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      part: 'div[id^="view-picker-"]:not([id$="-options"])',
+      trigger: '[aria-controls^="view-picker-"][aria-controls$="-options"]',
+      openKey: "Enter",
+      // The button takes no keyboard focus: the original opens only by pointer.
+      clickOpen: true,
+      input: "[data-kesai-none]",
+      item: 'div[id^="view-picker-"] button:not([aria-label="More options"])',
+      highlighted: 'div[id^="view-picker-"] button[data-highlighted]',
+      expand: "[data-kesai-none]",
+      ready: "text=Lumen Harbor Bank",
+    },
+  },
   "umami/website-switcher": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {

@@ -34,18 +34,51 @@ export interface StateShot {
   note?: string;
 }
 
-/** Resolve the painted background behind an element: its own, or the nearest painted ancestor's. */
+/**
+ * Resolve the painted background behind an element: its own, or the nearest painted ancestor's.
+ * A half-transparent background (a frosted popover, portalled to the body) is laid over the
+ * painted ancestors behind it until the colour is opaque, rather than read as if it were solid:
+ * black at 50% over a dark page is a dark grey, not black.
+ */
 export function effectiveBackground(page: Page, selector: string): Promise<string> {
   return page
     .locator(selector)
     .first()
     .evaluate((el) => {
-      const painted = (c: string) => c && c !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(c);
+      // rgb()/rgba() in 0–255, or color(srgb|display-p3 r g b / a) in 0–1.
+      const parse = (c: string): [number, number, number, number] | null => {
+        const nums = (c.replace(/^color\(\s*[\w-]+/, "").match(/-?[\d.]+%?/g) ?? []).map((n) =>
+          n.endsWith("%") ? Number.parseFloat(n) / 100 : Number.parseFloat(n),
+        );
+        if (/^rgba?\(/.test(c) && nums.length >= 3) {
+          return [nums[0] ?? 0, nums[1] ?? 0, nums[2] ?? 0, nums[3] ?? 1];
+        }
+        if (/^color\(/.test(c) && nums.length >= 3) {
+          return [(nums[0] ?? 0) * 255, (nums[1] ?? 0) * 255, (nums[2] ?? 0) * 255, nums[3] ?? 1];
+        }
+        return null;
+      };
+      const layers: [number, number, number, number][] = [];
       for (let n: Element | null = el; n; n = n.parentElement) {
-        const bg = getComputedStyle(n).backgroundColor;
-        if (painted(bg)) return bg;
+        const raw = getComputedStyle(n).backgroundColor;
+        const c = raw ? parse(raw) : null;
+        if (!c || c[3] <= 0) continue;
+        // An unparseable but painted colour: keep the old answer, the colour as given.
+        if (layers.length === 0 && c[3] >= 1) return raw;
+        layers.push(c);
+        if (c[3] >= 1) break;
       }
-      return "rgb(255, 255, 255)";
+      if (layers.length === 0) return "rgb(255, 255, 255)";
+      let [r, g, b] = [255, 255, 255];
+      const last = layers[layers.length - 1];
+      if (last && last[3] >= 1) [r, g, b] = [last[0], last[1], last[2]];
+      for (let i = layers.length - (last && last[3] >= 1 ? 2 : 1); i >= 0; i--) {
+        const [lr, lg, lb, la] = layers[i] ?? [0, 0, 0, 0];
+        r = lr * la + r * (1 - la);
+        g = lg * la + g * (1 - la);
+        b = lb * la + b * (1 - la);
+      }
+      return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
     });
 }
 

@@ -127,3 +127,21 @@ Names: `RecordTable` and `FilterMenu` come from the part slugs Kesai chose, not 
 | ------------ | -------------------------------------------------------------------------------------------------- | --- | ---- | ----- |
 | filter-menu  | 14/14 (7/14): fixes search-labelled, highlight-announced, escape-restores-focus and four axe rules | 0   | 0.91 | 0.994 |
 | record-table | 9/9 (4/6 plus 3 axe): fixes rows-are-a-table, row-checkbox-named and three axe rules               | 0   | 0.97 | 1.00  |
+
+# Clean-room log: Twenty view picker, sort menu and relation picker
+
+Same rules. Thread "Twenty captures" captured the three parts and wrote one spec each; builders
+come later, each from the spec and the screenshots only.
+
+## View picker: files the spec writer opened in Twenty's source
+
+All paths relative to the Twenty repo at `39f1800726f42361ac719098c9e96965cf490047`.
+
+- A directory listing of `packages/twenty-front/src/modules/views/view-picker/components/`, to find
+  the capture's source link.
+- `packages/twenty-front/src/modules/views/view-picker/components/ViewPickerDropdown.tsx` and
+  `ViewPickerListContent.tsx`: only the lines that declare the exported component, and (for the
+  list) the lines that render elements, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/view-picker.md` comes from the running app ([R]) or the screenshots
+([S]); none was read from source.
