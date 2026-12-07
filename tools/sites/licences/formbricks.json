@@ -1,0 +1,60 @@
+{
+  "site": "formbricks",
+  "repo": "https://github.com/formbricks/formbricks",
+  "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96",
+  "generatedAt": "2026-12-07T10:20:35.298Z",
+  "files": {
+    "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/responses/components/ResponseTable.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/SummaryMetadata.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/share-view.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/components/SurveyStatusDropdown.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/settings/components/switcher-dropdown-body.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/survey/editor/components/add-element-to-block-button.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/survey/editor/components/block-card.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/survey/editor/components/survey-editor-tabs.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/survey/list/components/survey-dropdown-menu.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/ui/components/table-toolbar/components/list-table.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}
