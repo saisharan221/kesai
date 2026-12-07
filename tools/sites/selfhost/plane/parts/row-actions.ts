@@ -10,7 +10,7 @@ import { popupPart } from "./popup-part.ts";
 
 const SLOT = `${ROW} [data-kesai-src="apps/web/components/issues/issue-layouts/list/block.tsx:310"]`;
 const TRIGGER = `${SLOT} button[aria-label="More actions"]`;
-const MENU = '[role="menu"]:has([role="menuitem"]:has-text("Make a copy"))';
+const MENU = '[role="menu"]:has([role="menuitem"])';
 
 const spec = popupPart({
   part: "row-actions",
@@ -24,7 +24,7 @@ const spec = popupPart({
   // Enter on "Make a copy" would open the create form with a copy; checked on Escape instead.
   skip: ["enter-runs"],
   states: [
-    { state: "default", variants: ["light", "dark", "phone"], note: "More actions on ORB-17: edit, copy, open, link, archive, delete" },
+    { state: "default", variants: ["light", "dark"], note: "More actions on ORB-17 (hidden at phone width): edit, copy, open, link, archive, delete" },
     {
       state: "focus",
       variants: ["light"],

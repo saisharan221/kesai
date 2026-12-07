@@ -475,6 +475,7 @@
           "type": "combobox",
           "selector": "[role=\"dialog\"][aria-label=\"Filters\"]",
           "pad": 12,
+          "box": { "x": 0.7556, "y": 0.0785, "w": 0.1583, "h": 0.5411 },
           "builtWith": {
             "name": "@plane/blocks select on Base UI",
             "tag": "confirmed",
@@ -483,7 +484,57 @@
           },
           "notes": "Search field over 32px rows, one per filterable property (State, Assignees, Priority, Label, Cycle, dates…).",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/rich-filters/add-filters/dropdown.tsx",
+            "line": 44,
+            "component": "AddFilterDropdown",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/rich-filters/add-filters/dropdown.tsx#L44"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The filter button clicked (hidden at phone width): the filterable properties"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Arrow Down twice from the search field"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Typed \"da\": the date properties are left",
+              "box": { "x": 0.7556, "y": 0.0785, "w": 0.1583, "h": 0.1856 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the pill opens the list and puts focus in its search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger false, on input \"Search\" inside false" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
+              ],
+              "checkedAt": "2026-12-07T08:08:50.904Z"
+            }
+          }
         },
         {
           "slug": "row-actions",
@@ -492,6 +543,7 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]:has([role=\"menuitem\"])",
           "pad": 12,
+          "box": { "x": 0.715, "y": 0.1878, "w": 0.2715, "h": 0.2693 },
           "builtWith": {
             "name": "@makeplane/propel Menu (Base UI)",
             "tag": "confirmed",
@@ -500,7 +552,46 @@
           },
           "notes": "Menu of 32px rows with a 16px icon and label; destructive Delete in red at the foot.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/issues/issue-layouts/list/block.tsx",
+            "line": 56,
+            "component": "IssueBlock",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/list/block.tsx#L56"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "More actions on ORB-17: edit, copy, open, link, archive, delete"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Arrow Down twice: focus on the third item"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Enter on the button opens it and moves focus into it", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger true, on div \"Make a copy\" inside false" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:10:28.462Z"
+            }
+          }
         },
         {
           "slug": "command-palette",

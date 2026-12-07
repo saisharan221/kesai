@@ -18,8 +18,10 @@ const spec = popupPart({
   item: `${POPUP} [role="option"]`,
   highlighted: '[role="option"][data-highlighted]',
   input: `${POPUP} input[role="combobox"]`,
+  // Enter on a property opens its value list (a second step), so nothing is applied yet.
+  skip: ["enter-runs"],
   states: [
-    { state: "default", variants: ["light", "dark", "phone"], note: "The filter button clicked: the filterable properties with their icons" },
+    { state: "default", variants: ["light", "dark"], note: "The filter button clicked (hidden at phone width): the filterable properties" },
     {
       state: "focus",
       variants: ["light"],

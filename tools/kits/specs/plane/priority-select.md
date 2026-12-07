@@ -110,3 +110,11 @@ part. So the kit follows the ARIA combobox/listbox pattern strictly:
   instead of closing it; each of those stops shows a visible focus indicator. Escape, picking a
   single value, or clicking outside still close it and return focus to the pill. (This departs from
   the original, where Tab closes the list.)
+
+- Highlight on open (settled after round 2 of state-select): opening **from the keyboard** (Enter,
+  Space or ArrowDown on the pill) puts the highlight on the current value (the first checked row
+  in a multi-pick list, else the first row), as the ARIA combobox pattern does; the suite's
+  arrow checks need that starting row. Opening **with the pointer** (or a `defaultOpen` demo)
+  highlights nothing, as in the screenshots.
+- The list itself may be a second Tab stop next to the search field (an inset ring when it has
+  focus); Enter or Space there acts on the highlighted row, and typing there goes to the search.
