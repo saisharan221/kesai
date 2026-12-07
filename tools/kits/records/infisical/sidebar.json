@@ -1,0 +1,34 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/infisical/sidebar.json",
+  "registryPath": "r/infisical/sidebar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/infisical/sidebar.json",
+  "files": [
+    "components/infisical-ui.tsx",
+    "components/infisical-sidebar.tsx",
+    "tests/infisical-sidebar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "color-contrast",
+      "note": "The muted labels take a colour that meets contrast."
+    }
+  ],
+  "credit": "From Infisical v0.167.23 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your items and current path; hand renderLink your router link.",
+  "theme": "Infisical's colour tokens as --color-inf-* theme entries over --inf-* values (light, and .dark); IBM Plex Sans 400/500.",
+  "sourceFiles": [
+    "frontend/src/components/v3/generic/Sidebar/Sidebar.tsx",
+    "frontend/src/index.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The v3 components these files come from started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:7fa6b03af75590a8b45dd0aa296d230bcfeb1e44df8cbb9ddefbf6cbef520547"
+}

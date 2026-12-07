@@ -1,0 +1,113 @@
+{
+  "site": "infisical",
+  "screen": "secrets",
+  "part": "secrets-table",
+  "title": "Infisical secrets table",
+  "description": "Folders and secrets in one table: masked values with reveal, copy and edit actions, row selection, and an inline row that adds a secret.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Infisical v0.167.23 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "tab-reaches-all",
+      "note": "Tab reaches every control in the table; in Infisical it stops before the table."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Each of those controls shows a ring when focused."
+    }
+  ],
+  "sourceFiles": [
+    "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx",
+    "frontend/src/components/v3/generic/Table/Table.tsx",
+    "frontend/src/components/v3/generic/Checkbox/Checkbox.tsx",
+    "frontend/src/components/v3/generic/IconButton/IconButton.tsx",
+    "frontend/src/index.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The v3 components these files come from started as shadcn/ui's"
+    }
+  ],
+  "dependencies": [
+    "@fontsource/ibm-plex-sans@^5.3.0",
+    "radix-ui@^1.8.1",
+    "lucide-react@^0.544.0",
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.3.1"
+  ],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "infisical-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "infisical-secrets-table.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "infisical-secrets-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/infisical-secrets-table.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your folders and secrets; save the inline row in onAdd, and wire onOpenFolder, onEdit and onMore.",
+  "theme": "Infisical's colour tokens as --color-inf-* theme entries over --inf-* values (light, and .dark); IBM Plex Sans 400/500.",
+  "cssVars": {
+    "theme": {
+      "color-inf-border": "var(--inf-border)",
+      "color-inf-container": "var(--inf-container)",
+      "color-inf-container-hover": "var(--inf-container-hover)",
+      "color-inf-folder": "var(--inf-folder)",
+      "color-inf-foreground": "var(--inf-foreground)",
+      "color-inf-label": "var(--inf-label)",
+      "color-inf-muted": "var(--inf-muted)",
+      "color-inf-neutral": "var(--inf-neutral)",
+      "color-inf-popover": "var(--inf-popover)",
+      "color-inf-project": "var(--inf-project)",
+      "color-inf-ring": "var(--inf-ring)",
+      "color-inf-secret": "var(--inf-secret)"
+    },
+    "light": {
+      "inf-border": "oklch(0.8764 0.0014 286.4)",
+      "inf-container": "oklch(0.9761 0.0000 0)",
+      "inf-container-hover": "oklch(0.9521 0.0000 0)",
+      "inf-folder": "oklch(0.5226 0.0930 88.0)",
+      "inf-foreground": "oklch(0.2147 0.0058 285.9)",
+      "inf-label": "oklch(0.4420 0.0035 264.5)",
+      "inf-muted": "oklch(0.5487 0.0048 271.3)",
+      "inf-neutral": "oklch(0.4420 0.0035 264.5)",
+      "inf-popover": "oklch(1.0000 0.0000 0)",
+      "inf-project": "oklch(0.6046 0.1440 123.9)",
+      "inf-ring": "oklch(0.5487 0.0048 271.3)",
+      "inf-secret": "oklch(0.4420 0.0035 264.5)"
+    },
+    "dark": {
+      "inf-border": "oklch(29.36955% 0.007358 274.7154)",
+      "inf-container": "oklch(22.51505% 0.004934 248.0473)",
+      "inf-container-hover": "oklch(24.64789% 0.004824 248.0237)",
+      "inf-folder": "oklch(63.56204% 0.0983323 87.63144)",
+      "inf-foreground": "oklch(94.00701% 0 0)",
+      "inf-label": "oklch(75.06158% 0.0030629 264.5385)",
+      "inf-muted": "oklch(54.87373% 0.0047733 271.3273)",
+      "inf-neutral": "oklch(75.06158% 0.0030629 264.5385)",
+      "inf-popover": "oklch(19.84221% 0.0037251 229.0053)",
+      "inf-project": "oklch(90.6745% 0.19075 113.8155)",
+      "inf-ring": "oklch(30.47636% 0.0077146 264.4536)",
+      "inf-secret": "oklch(59.50979% 0.0028503 228.8129)"
+    }
+  },
+  "css": {
+    ".infisical-ui": {
+      "font-family": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "color": "var(--inf-foreground)",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

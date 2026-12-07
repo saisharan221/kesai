@@ -73,6 +73,8 @@ export interface SelfHostSession {
   origin: string;
   /** Log in with the seeded fictional account; leave the page on a signed-in screen. */
   login(page: Page): Promise<void>;
+  /** The product rotates its refresh token on use, so every context needs its own sign-in. */
+  freshLogin?: boolean;
 }
 
 type StorageState = Awaited<ReturnType<BrowserContext["storageState"]>>;
@@ -89,7 +91,8 @@ export async function loadSession(slug: string): Promise<SelfHostSession> {
 }
 
 /** Log in once per run; every capture context starts from this storage state. */
-export function selfHostedSession(browser: Browser, slug: string): Promise<StorageState> {
+export async function selfHostedSession(browser: Browser, slug: string): Promise<StorageState> {
+  if ((await loadSession(slug)).freshLogin) sessions.delete(slug);
   let state = sessions.get(slug);
   if (!state) {
     state = (async () => {

@@ -1,0 +1,848 @@
+{
+  "slug": "infisical",
+  "name": "Infisical",
+  "url": "https://infisical.com",
+  "category": "developer-tools",
+  "summary": "Open-source secrets manager; its dashboard lists secrets and folders per environment and edits them in place.",
+  "ossAlternativeTo": "Doppler",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/Infisical/infisical",
+  "version": {
+    "tag": "v0.167.23",
+    "commit": "9e9493b037fd86566ba61561c6d06420885b0e05"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/infisical/seed: a made-up organisation, Brightfern Labs, with three invented projects, dev, staging and production environments, folders, secrets whose values say they are fake, and invitees on example.com.",
+    "fictional": true
+  },
+  "position": 140,
+  "logo": {
+    "source": "https://raw.githubusercontent.com/Infisical/infisical/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/public/images/gradientLogo.svg"
+  },
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Radix UI and Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/package.json",
+      "note": "The v3 components wrap Radix primitives and style them with Tailwind CSS 4."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "secrets",
+      "title": "Project secrets",
+      "route": "/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Environment, search, filter and Add New sit in one row directly above the table they act on",
+        "The first table row is an empty name and value field, so a secret is added without opening anything"
+      ],
+      "capture": {
+        "waitFor": "[data-slot=table-container] tbody tr:nth-child(6)",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T11:57:49.788Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 16],
+        "fonts": [
+          "IBM Plex Sans"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#708f13"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f5f5f5",
+          "surface": "#ffffff",
+          "text": "#19191c",
+          "mutedText": "#525355",
+          "border": "#d6d6d7",
+          "accent": "#708f13"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "secrets-table",
+          "label": "Secrets table",
+          "summary": "Folders and secrets with masked values, inline add row and breadcrumb path.",
+          "type": "data-table",
+          "selector": "[data-slot=table-container]",
+          "pad": 0,
+          "box": { "x": 0.2201, "y": 0.3878, "w": 0.7375, "h": 0.6122 },
+          "boxPhone": { "x": 0.1154, "y": 0.4277, "w": 0.7692, "h": 0.5723 },
+          "builtWith": null,
+          "notes": "40px rows split into name and value columns; folders list first with an amber icon; values are dots until revealed.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "spectrumui/data-table-demo",
+              "score": 0.795,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Rows with a leading checkbox and a sortable column"
+                ],
+                "missing": [],
+                "differs": [
+                  "Filter tabs and totals instead of a name and value split",
+                  "No folder or add row"
+                ]
+              }
+            },
+            {
+              "id": "hextaui/data-table-demo",
+              "score": 0.788,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Dense rows with a checkbox column",
+                  "A table with its actions above the rows"
+                ],
+                "missing": [],
+                "differs": [
+                  "No inline add row or folder rows",
+                  "Values are not masked"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx",
+            "line": 5957,
+            "component": "OverviewPage",
+            "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx#L5957"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on the fourth secret row, which shows its row actions"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": false, "note": "Tab from the page start never reached the part" },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": false, "note": "Tab never landed on a control inside the part" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 12, "help": "Interactive controls must not be nested" },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T12:18:41.842Z"
+            }
+          }
+        },
+        {
+          "slug": "sidebar",
+          "label": "Project sidebar",
+          "summary": "Project navigation with the current page marked by an accent bar.",
+          "type": "sidebar",
+          "selector": "[data-slot=sidebar]",
+          "pad": 0,
+          "box": { "x": 0, "y": 0.0533, "w": 0.1778, "h": 0.9467 },
+          "builtWith": null,
+          "notes": "256px column; 40px rows with a 16px icon; the current row has a 2px accent bar on its left edge and a tinted fill; a collapse toggle sits at the foot.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "siteplane/sidebar-demo",
+              "score": 0.619,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Icon and label links in grouped sections"
+                ],
+                "missing": [],
+                "differs": [
+                  "Workspace switcher, search and an upgrade card the original lacks"
+                ]
+              }
+            },
+            {
+              "id": "ballmac/sidebar-demo",
+              "score": 0.609,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A column of icon and label links with the current one filled",
+                  "Collapses to icons"
+                ],
+                "missing": [],
+                "differs": [
+                  "A workspace switcher on top; no accent bar on the current row"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "frontend/src/components/v3/generic/Sidebar/Sidebar.tsx",
+            "line": 169,
+            "component": "Sidebar",
+            "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/components/v3/generic/Sidebar/Sidebar.tsx#L169"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer on Integrations"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T12:04:13.263Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "new-secret",
+      "title": "New secret sheet",
+      "route": "/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
+      "patterns": [
+        "form"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "The form opens as a side sheet, so the secret list stays visible beside it"
+      ],
+      "capture": {
+        "waitFor": "[data-slot=table-container] tbody tr:nth-child(6)",
+        "settleMs": 2000,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button:has-text('Add New')"
+          },
+          {
+            "do": "click",
+            "selector": "[role=menuitem]:has-text('New Secret')"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T11:59:14.769Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 16],
+        "fonts": [
+          "IBM Plex Sans"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#708f13"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#7a7a7a",
+          "surface": "#ffffff",
+          "text": "#19191c",
+          "mutedText": "#525355",
+          "border": "#d6d6d7",
+          "accent": "#708f13"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "manual",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "new-secret",
+          "label": "New secret sheet",
+          "summary": "Side sheet that creates a secret across chosen environments.",
+          "type": "drawer",
+          "selector": "[data-slot=sheet-content]",
+          "pad": 0,
+          "box": { "x": 0.6444, "y": 0, "w": 0.3556, "h": 1 },
+          "boxPhone": { "x": 0.25, "y": 0, "w": 0.75, "h": 1 },
+          "builtWith": null,
+          "notes": "512px sheet from the right with a title block, stacked fields and a footer holding the submit and cancel buttons.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "frontend/src/components/v3/generic/Sheet/Sheet.tsx",
+            "line": 57,
+            "component": "SheetContent",
+            "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/components/v3/generic/Sheet/Sheet.tsx#L57"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Focus in the first field, Environments"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T12:17:11.593Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's drawer and sheet thumbnails show a trigger button or a demo index, not a right-hand sheet holding a create form with environments, key, value and comment."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "environments",
+      "title": "Environment picker",
+      "route": "/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
+      "patterns": [
+        "table",
+        "search"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "The environment control is a searchable list, so it still works with many environments"
+      ],
+      "capture": {
+        "waitFor": "[data-slot=table-container] tbody tr:nth-child(6)",
+        "settleMs": 2000,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[role=combobox]:has-text('Development')"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T11:59:56.089Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 16],
+        "fonts": [
+          "IBM Plex Sans"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#708f13"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f5f5f5",
+          "surface": "#ffffff",
+          "text": "#19191c",
+          "mutedText": "#525355",
+          "border": "#d6d6d7",
+          "accent": "#708f13"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "environment-select",
+          "label": "Environment picker",
+          "summary": "Searchable list choosing which environments the table shows.",
+          "type": "combobox",
+          "selector": "[data-slot=popover-content]",
+          "pad": 12,
+          "box": { "x": 0.212, "y": 0.3126, "w": 0.2389, "h": 0.3067 },
+          "boxPhone": { "x": 0.0846, "y": 0.295, "w": 0.8821, "h": 0.327 },
+          "builtWith": null,
+          "notes": "320px popover: search field on top, one 36px row per environment, a check on the chosen ones.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "frontend/src/pages/secret-manager/OverviewPage/components/EnvironmentSelect/EnvironmentSelect.tsx",
+            "line": 42,
+            "component": "EnvironmentSelect",
+            "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/pages/secret-manager/OverviewPage/components/EnvironmentSelect/EnvironmentSelect.tsx#L42"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"prod\" into its search field",
+              "box": { "x": 0.212, "y": 0.3126, "w": 0.2389, "h": 0.19 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 4,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must be contained by particular parents" },
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 3, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T12:07:55.127Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's combobox thumbnails show a closed field; none shows an open searchable list with an All row, a checkbox per row and an add action."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "projects-switch",
+      "title": "Project switcher",
+      "route": "/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
+      "patterns": [
+        "navigation",
+        "search"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "The switcher hangs off the breadcrumb, so changing project does not lose the current section"
+      ],
+      "capture": {
+        "waitFor": "[data-slot=table-container] tbody tr:nth-child(6)",
+        "settleMs": 2000,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-label=switch-project]"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T12:00:57.095Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 11, 16],
+        "fonts": [
+          "IBM Plex Sans"
+        ],
+        "spacing": [4, 6, 8, 12, 16],
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#708f13"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#f5f5f5",
+          "surface": "#f7f7f7",
+          "text": "#19191c",
+          "mutedText": "#707174",
+          "border": "#d6d6d7",
+          "accent": "#708f13"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "project-switcher",
+          "label": "Project switcher",
+          "summary": "Breadcrumb popover that searches and switches projects.",
+          "type": "combobox",
+          "selector": "[data-slot=popover-content]",
+          "pad": 12,
+          "box": { "x": 0.3884, "y": 0.0326, "w": 0.2833, "h": 0.3135 },
+          "boxPhone": { "x": 0, "y": 0.035, "w": 1, "h": 0.3343 },
+          "builtWith": null,
+          "notes": "Popover under the breadcrumb with a search field and one row per project, the current one checked.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "frontend/src/layouts/ProjectLayout/components/ProjectSelect/ProjectSelect.tsx",
+            "line": 241,
+            "component": "ProjectSelect",
+            "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/layouts/ProjectLayout/components/ProjectSelect/ProjectSelect.tsx#L241"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"tide\" into its search field",
+              "box": { "x": 0.3884, "y": 0.0326, "w": 0.2833, "h": 0.2074 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 3, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T12:09:16.620Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's combobox thumbnails show a closed field; none shows a project switcher with two-line rows, a favourite star per row and a New Project footer."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "members",
+      "title": "Project access",
+      "route": "/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/access-management",
+      "patterns": [
+        "table",
+        "settings"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "Tabs for users, groups, identities and roles sit above one table, so access types share a layout"
+      ],
+      "capture": {
+        "waitFor": "table",
+        "settleMs": 2000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T12:01:29.687Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 16, 12, 24],
+        "fonts": [
+          "IBM Plex Sans"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16],
+        "radius": [4, 6],
+        "accentCount": 2,
+        "accents": [
+          "#0e7490",
+          "#708f13"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#f5f5f5",
+          "surface": "#ffffff",
+          "text": "#19191c",
+          "mutedText": "#525355",
+          "border": "#d6d6d7",
+          "accent": "#0e7490"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "members-table",
+          "label": "Members table",
+          "summary": "Searchable table of project members and their roles.",
+          "type": "data-table",
+          "selector": "[data-slot=card]:has(table)",
+          "pad": 0,
+          "box": { "x": 0.2056, "y": 0.2844, "w": 0.7667, "h": 0.3033 },
+          "boxPhone": { "x": 0.0615, "y": 0.3412, "w": 0.8769, "h": 0.3756 },
+          "builtWith": null,
+          "notes": "A card holding the title, add button, search field and a table of name, email and role with a row menu.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "uiable/checkbox-table",
+              "score": 0.759,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Name, email and role columns for team members"
+                ],
+                "missing": [],
+                "differs": [
+                  "No card header, invite button, search or pagination",
+                  "Adds a checkbox column"
+                ]
+              }
+            },
+            {
+              "id": "radix-themes/data-table",
+              "score": 0.664,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A plain table of name, email and group"
+                ],
+                "missing": [],
+                "differs": [
+                  "No search, sorting, row menu or pagination"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "frontend/src/pages/project/AccessControlPage/components/MembersTab/components/MembersSection.tsx",
+            "line": 36,
+            "component": "MembersSection",
+            "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/pages/project/AccessControlPage/components/MembersTab/components/MembersSection.tsx#L36"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"admin\" into the member search"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the part", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches shows a focus indicator", "pass": false, "note": "1 of 9 Tab stops show neither an outline nor a box-shadow (a \"admin@kesai.example\")" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T12:10:23.638Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

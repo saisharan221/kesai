@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/Infisical/infisical",
+  "tag": "v0.167.23",
+  "commit": "9e9493b037fd86566ba61561c6d06420885b0e05",
+  "licence": "MIT",
+  "licenceNotes": "Root LICENSE: MIT Expat (Copyright (c) 2022 Infisical Inc.) for everything outside \"ee/\" directories, which carry ee/LICENSE (commercial). No part or kit uses a file under an ee/ directory."
+}
