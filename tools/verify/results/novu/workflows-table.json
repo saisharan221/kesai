@@ -31,22 +31,22 @@
     ]
   },
   "visual": {
-    "score": 0.92,
+    "score": 0.9,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.95
+        "score": 0.94
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.87
+        "score": 0.83
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.95
+        "score": 0.94
       }
     ],
     "size": {
@@ -93,8 +93,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T22:44:44.483Z",
-  "kitHash": "kh1:sha256:3e37208da00f55e85a75057d69b0616d5dce6c816d920911e62f8fce115f9446",
+  "checkedAt": "2026-12-07T23:18:00.001Z",
+  "kitHash": "kh1:sha256:c5c8a131941252644a1edb702cb31a707e28705babe0c22e812f98c40f2e1602",
   "renders": [
     {
       "state": "default",
@@ -149,15 +149,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T22:44:47.734Z"
+    "checkedAt": "2026-12-07T23:18:03.457Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4171/demo/?part=novu/workflows-table",
-      "checkedAt": "2026-12-07T22:44:44.483Z",
-      "kitHash": "kh1:sha256:3e37208da00f55e85a75057d69b0616d5dce6c816d920911e62f8fce115f9446",
+      "url": "http://localhost:3421/demo/?part=novu/workflows-table",
+      "checkedAt": "2026-12-07T23:18:00.001Z",
+      "kitHash": "kh1:sha256:c5c8a131941252644a1edb702cb31a707e28705babe0c22e812f98c40f2e1602",
       "behaviour": {
         "passed": 5,
         "total": 5,
@@ -297,14 +297,14 @@
         ]
       },
       "visual": {
-        "score": 92,
+        "score": 90,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 95,
-            "structure": 0.968,
-            "colour": 0.997,
+            "score": 94,
+            "structure": 0.962,
+            "colour": 0.996,
             "reached": true,
             "size": 0.998,
             "sizes": {
@@ -322,9 +322,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 87,
-            "structure": 0.917,
-            "colour": 0.994,
+            "score": 83,
+            "structure": 0.894,
+            "colour": 0.993,
             "reached": true,
             "size": 0.998,
             "sizes": {
@@ -342,9 +342,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 95,
-            "structure": 0.968,
-            "colour": 0.997,
+            "score": 94,
+            "structure": 0.962,
+            "colour": 0.996,
             "reached": true,
             "size": 0.998,
             "sizes": {
@@ -380,14 +380,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T22:44:47.714Z"
+        "checkedAt": "2026-12-07T23:18:03.427Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/novu/site.json",
-      "checkedAt": "2026-12-07T22:44:47.734Z",
+      "checkedAt": "2026-12-07T23:18:03.457Z",
       "behaviour": {
         "passed": 2,
         "total": 5,

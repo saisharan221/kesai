@@ -31,12 +31,12 @@
     ]
   },
   "visual": {
-    "score": 0.91,
+    "score": 0.9,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.91
+        "score": 0.9
       },
       {
         "state": "default",
@@ -46,7 +46,7 @@
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.91
+        "score": 0.9
       }
     ],
     "size": {
@@ -93,8 +93,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T22:46:32.132Z",
-  "kitHash": "kh1:sha256:762a718c20b164febaf5ee64817c1a5e6ef974f9fc95386aa47a3bc5e4f1fb3a",
+  "checkedAt": "2026-12-07T23:17:45.390Z",
+  "kitHash": "kh1:sha256:dbae5e8e14e853099f279440126da97c9da4bfe4dd71a945dafb52119042db87",
   "renders": [
     {
       "state": "default",
@@ -150,15 +150,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T22:46:35.360Z"
+    "checkedAt": "2026-12-07T23:17:48.681Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4171/demo/?part=novu/subscribers-table",
-      "checkedAt": "2026-12-07T22:46:32.132Z",
-      "kitHash": "kh1:sha256:762a718c20b164febaf5ee64817c1a5e6ef974f9fc95386aa47a3bc5e4f1fb3a",
+      "url": "http://localhost:3421/demo/?part=novu/subscribers-table",
+      "checkedAt": "2026-12-07T23:17:45.390Z",
+      "kitHash": "kh1:sha256:dbae5e8e14e853099f279440126da97c9da4bfe4dd71a945dafb52119042db87",
       "behaviour": {
         "passed": 5,
         "total": 5,
@@ -314,13 +314,13 @@
         ]
       },
       "visual": {
-        "score": 91,
+        "score": 90,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 91,
-            "structure": 0.941,
+            "score": 90,
+            "structure": 0.934,
             "colour": 0.996,
             "reached": true,
             "size": 0.998,
@@ -340,7 +340,7 @@
             "state": "default",
             "variant": "phone",
             "score": 90,
-            "structure": 0.939,
+            "structure": 0.936,
             "colour": 0.996,
             "reached": true,
             "size": 0.998,
@@ -359,8 +359,8 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 91,
-            "structure": 0.941,
+            "score": 90,
+            "structure": 0.935,
             "colour": 0.996,
             "reached": true,
             "size": 0.998,
@@ -397,14 +397,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T22:46:35.342Z"
+        "checkedAt": "2026-12-07T23:17:48.657Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/novu/site.json",
-      "checkedAt": "2026-12-07T22:46:35.360Z",
+      "checkedAt": "2026-12-07T23:17:48.681Z",
       "behaviour": {
         "passed": 1,
         "total": 5,

@@ -36,7 +36,7 @@
       {
         "state": "default",
         "variant": "light",
-        "score": 0.94
+        "score": 0.93
       },
       {
         "state": "hover",
@@ -76,8 +76,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T22:45:22.574Z",
-  "kitHash": "kh1:sha256:bcd0958eeee29afd5cad7e6fe32848f7db2210bd8aeb04fcf4e1fb0539cebaa8",
+  "checkedAt": "2026-12-07T23:16:44.069Z",
+  "kitHash": "kh1:sha256:9ed14b0dc68b8e8d285f3e6f63ce2528b84268ae2f02fc0e8472c8723b213a4a",
   "renders": [
     {
       "state": "default",
@@ -127,15 +127,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T22:45:25.621Z"
+    "checkedAt": "2026-12-07T23:16:47.140Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4171/demo/?part=novu/add-step-menu",
-      "checkedAt": "2026-12-07T22:45:22.574Z",
-      "kitHash": "kh1:sha256:bcd0958eeee29afd5cad7e6fe32848f7db2210bd8aeb04fcf4e1fb0539cebaa8",
+      "url": "http://localhost:3421/demo/?part=novu/add-step-menu",
+      "checkedAt": "2026-12-07T23:16:44.069Z",
+      "kitHash": "kh1:sha256:9ed14b0dc68b8e8d285f3e6f63ce2528b84268ae2f02fc0e8472c8723b213a4a",
       "behaviour": {
         "passed": 5,
         "total": 5,
@@ -197,8 +197,8 @@
           {
             "state": "default",
             "variant": "light",
-            "score": 94,
-            "structure": 0.961,
+            "score": 93,
+            "structure": 0.96,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -218,7 +218,7 @@
             "state": "hover",
             "variant": "light",
             "score": 94,
-            "structure": 0.962,
+            "structure": 0.961,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -255,14 +255,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T22:45:25.594Z"
+        "checkedAt": "2026-12-07T23:16:47.125Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/novu/site.json",
-      "checkedAt": "2026-12-07T22:45:25.621Z",
+      "checkedAt": "2026-12-07T23:16:47.140Z",
       "behaviour": {
         "passed": 2,
         "total": 5,

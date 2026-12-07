@@ -31,7 +31,7 @@
     ]
   },
   "visual": {
-    "score": 0.92,
+    "score": 0.91,
     "perState": [
       {
         "state": "default",
@@ -41,7 +41,7 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.95
+        "score": 0.94
       },
       {
         "state": "selected",
@@ -93,8 +93,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T22:48:22.497Z",
-  "kitHash": "kh1:sha256:8f7a87423f6b146f54d5a7a2e3cac9c2c2952ee33ed3995b5d2016782b0c3779",
+  "checkedAt": "2026-12-07T23:16:26.277Z",
+  "kitHash": "kh1:sha256:35b560f07d48543651a8239e70adb312dedbd1ee785585dfa3601823471ff345",
   "renders": [
     {
       "state": "default",
@@ -149,15 +149,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T22:48:25.752Z"
+    "checkedAt": "2026-12-07T23:16:29.554Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4171/demo/?part=novu/activity-runs",
-      "checkedAt": "2026-12-07T22:48:22.497Z",
-      "kitHash": "kh1:sha256:8f7a87423f6b146f54d5a7a2e3cac9c2c2952ee33ed3995b5d2016782b0c3779",
+      "url": "http://localhost:3421/demo/?part=novu/activity-runs",
+      "checkedAt": "2026-12-07T23:16:26.277Z",
+      "kitHash": "kh1:sha256:35b560f07d48543651a8239e70adb312dedbd1ee785585dfa3601823471ff345",
       "behaviour": {
         "passed": 5,
         "total": 5,
@@ -265,7 +265,7 @@
         ]
       },
       "visual": {
-        "score": 92,
+        "score": 91,
         "perState": [
           {
             "state": "default",
@@ -290,9 +290,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 95,
-            "structure": 0.978,
-            "colour": 0.992,
+            "score": 94,
+            "structure": 0.972,
+            "colour": 0.991,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -312,7 +312,7 @@
             "variant": "light",
             "score": 90,
             "structure": 0.937,
-            "colour": 0.997,
+            "colour": 0.996,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -348,14 +348,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T22:48:25.726Z"
+        "checkedAt": "2026-12-07T23:16:29.534Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/novu/site.json",
-      "checkedAt": "2026-12-07T22:48:25.752Z",
+      "checkedAt": "2026-12-07T23:16:29.554Z",
       "behaviour": {
         "passed": 2,
         "total": 5,
