@@ -31,5 +31,5 @@
     }
   ],
   "wiring": "Works unwired: <EventTypeMenu /> or <EventTypeActions />. Rows dispatch kesai:run and call onSelect; pass items, open/onOpenChange, align and triggerLabel to adjust.",
-  "theme": "Cal.com's light and dark looks as scoped --ketm-* variables; dark follows .dark on <html> or the system. Deviation: a keyboard-focused row adds a 1px inset ring, for 3:1."
+  "theme": "Cal.com's light and dark looks as scoped --ketm-* variables; dark follows .dark on <html> or the system. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus."
 }
