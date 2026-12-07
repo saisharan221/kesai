@@ -159,7 +159,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T03:13:10.996Z",
+  "checkedAt": "2026-12-07T04:27:52.468Z",
   "kitHash": "kh1:sha256:a8fc44b7ffac67803f25346154cdc725bd3a52c95d04feb430624e413b36a55b",
   "renders": [
     {
@@ -242,14 +242,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T03:13:16.667Z"
+    "checkedAt": "2026-12-07T04:27:58.141Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3441/demo/?part=calcom/event-type-menu",
-      "checkedAt": "2026-12-07T03:13:10.996Z",
+      "checkedAt": "2026-12-07T04:27:52.468Z",
       "kitHash": "kh1:sha256:a8fc44b7ffac67803f25346154cdc725bd3a52c95d04feb430624e413b36a55b",
       "behaviour": {
         "passed": 8,
@@ -514,14 +514,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T03:13:16.649Z"
+        "checkedAt": "2026-12-07T04:27:58.126Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T03:13:16.667Z",
+      "checkedAt": "2026-12-07T04:27:58.141Z",
       "behaviour": {
         "passed": 8,
         "total": 8,
@@ -611,7 +611,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T02:44:37.296Z"
+        "checkedAt": "2026-12-07T03:18:52.461Z"
       }
     }
   ]

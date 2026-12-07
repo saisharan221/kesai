@@ -46,7 +46,7 @@
     ]
   },
   "visual": {
-    "score": 0.96,
+    "score": 0.97,
     "perState": [
       {
         "state": "default",
@@ -61,7 +61,7 @@
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.84
+        "score": 0.89
       },
       {
         "state": "hover",
@@ -176,7 +176,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T03:15:45.473Z",
+  "checkedAt": "2026-12-07T04:29:40.421Z",
   "kitHash": "kh1:sha256:37a2c79e8b35e4d366e35d9477f0e23e79f3901bbc54eb7d0e59d5f901a5024c",
   "renders": [
     {
@@ -265,14 +265,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T03:16:04.994Z"
+    "checkedAt": "2026-12-07T04:29:59.978Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3441/demo/?part=calcom/location-select",
-      "checkedAt": "2026-12-07T03:15:45.473Z",
+      "checkedAt": "2026-12-07T04:29:40.421Z",
       "kitHash": "kh1:sha256:37a2c79e8b35e4d366e35d9477f0e23e79f3901bbc54eb7d0e59d5f901a5024c",
       "behaviour": {
         "passed": 8,
@@ -362,7 +362,7 @@
         ]
       },
       "visual": {
-        "score": 96,
+        "score": 97,
         "perState": [
           {
             "state": "default",
@@ -407,9 +407,9 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 84,
-            "structure": 0.908,
-            "colour": 0.987,
+            "score": 89,
+            "structure": 0.94,
+            "colour": 0.989,
             "reached": true,
             "size": 0.964,
             "sizes": {
@@ -529,14 +529,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T03:16:04.976Z"
+        "checkedAt": "2026-12-07T04:29:59.951Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T03:16:04.994Z",
+      "checkedAt": "2026-12-07T04:29:59.978Z",
       "behaviour": {
         "passed": 7,
         "total": 8,

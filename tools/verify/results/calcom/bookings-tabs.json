@@ -217,7 +217,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T03:13:42.893Z",
+  "checkedAt": "2026-12-07T04:28:25.708Z",
   "kitHash": "kh1:sha256:fb4b66f4e799747a9e7206b1e72af9d6b96b0bc3505488c083909895bc6e85ec",
   "renders": [
     {
@@ -312,14 +312,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T03:13:47.506Z"
+    "checkedAt": "2026-12-07T04:28:30.420Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3441/demo/?part=calcom/bookings-tabs",
-      "checkedAt": "2026-12-07T03:13:42.893Z",
+      "checkedAt": "2026-12-07T04:28:25.708Z",
       "kitHash": "kh1:sha256:fb4b66f4e799747a9e7206b1e72af9d6b96b0bc3505488c083909895bc6e85ec",
       "behaviour": {
         "passed": 6,
@@ -537,7 +537,7 @@
             "state": "selected",
             "variant": "light",
             "score": 94,
-            "structure": 0.969,
+            "structure": 0.97,
             "colour": 0.993,
             "reached": true,
             "size": 0.977,
@@ -626,14 +626,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T03:13:47.492Z"
+        "checkedAt": "2026-12-07T04:28:30.400Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T03:13:47.506Z",
+      "checkedAt": "2026-12-07T04:28:30.420Z",
       "behaviour": {
         "passed": 4,
         "total": 6,
