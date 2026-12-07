@@ -166,7 +166,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:30:24.505Z",
+  "checkedAt": "2026-12-07T04:36:51.672Z",
   "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
   "renders": [
     {
@@ -377,14 +377,14 @@
     },
     "against": "original",
     "origin": "live",
-    "checkedAt": "2026-12-07T04:24:47.085Z"
+    "checkedAt": "2026-12-07T04:36:30.910Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3452/demo/?part=umami/metrics-bar",
-      "checkedAt": "2026-12-07T04:30:24.505Z",
+      "checkedAt": "2026-12-07T04:36:51.672Z",
       "kitHash": "kh1:sha256:95f3ffd18a8adef57d894395e16e434afac4f3e1b095fb37cfa376a5af363948",
       "behaviour": {
         "passed": 6,
@@ -622,14 +622,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T04:30:28.438Z"
+        "checkedAt": "2026-12-07T04:36:55.585Z"
       }
     },
     {
       "against": "original",
       "origin": "live",
       "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
-      "checkedAt": "2026-12-07T04:24:47.085Z",
+      "checkedAt": "2026-12-07T04:36:30.910Z",
       "behaviour": {
         "passed": 2,
         "total": 6,
@@ -682,8 +682,8 @@
             "id": "reduced-motion-static",
             "pass": true,
             "observed": {
-              "first": "Visitors\n58\n13%",
-              "later": "Visitors\n58\n13%"
+              "first": "Visitors5813%",
+              "later": "Visitors5813%"
             },
             "kind": "keyboard"
           },
@@ -740,7 +740,7 @@
             "state": "default",
             "variant": "phone",
             "score": 100,
-            "structure": 1,
+            "structure": 0.999,
             "colour": 0.999,
             "reached": true,
             "size": 1,
