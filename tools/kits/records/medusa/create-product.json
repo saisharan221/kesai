@@ -1,0 +1,67 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/create-product.json",
+  "registryPath": "r/medusa/create-product.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/create-product.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-create-product.tsx",
+    "tests/create-product.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape, Cancel or Close, focus returns to the button that opened the modal; the admin opens it as a route and focus falls to the page body."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Open <CreateProductModal> from your Create button and save in onSubmit(formData, intent); pass the Organize and Variants steps as `organize` and `variants`.",
+  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "sourceFiles": [
+    "packages/admin/dashboard/src/routes/products/product-create/product-create.tsx",
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-form/product-create-form.tsx",
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/product-create-details-form.tsx",
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/components/product-create-details-general-section/product-create-general-section.tsx",
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/components/product-create-details-variant-section/product-create-details-variant-section.tsx",
+    "packages/admin/dashboard/src/components/modals/route-focus-modal/route-focus-modal.tsx",
+    "packages/admin/dashboard/src/components/common/form/form.tsx",
+    "packages/admin/dashboard/src/components/common/switch-box/switch-box.tsx",
+    "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+    "packages/admin/dashboard/src/components/inputs/handle-input/handle-input.tsx",
+    "packages/design-system/ui/src/components/focus-modal/focus-modal.tsx",
+    "packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx",
+    "packages/design-system/ui/src/components/input/input.tsx",
+    "packages/design-system/ui/src/components/textarea/textarea.tsx",
+    "packages/design-system/ui/src/components/label/label.tsx",
+    "packages/design-system/ui/src/components/hint/hint.tsx",
+    "packages/design-system/ui/src/components/switch/switch.tsx",
+    "packages/design-system/ui/src/components/tooltip/tooltip.tsx",
+    "packages/design-system/ui/src/components/divider/divider.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "FocusModal, ProgressTabs, Input, Textarea, Label, Hint, Switch, Tooltip, Divider, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:7d3e2a725f72ec9b159ab5e1d5e019b744825523009020afe30d17adf11f6eda"
+}

@@ -73,6 +73,13 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
     focus: [{ focus: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
   },
+  "medusa/create-product": {
+    hover: [{ hover: q('[data-kesai-part="create-product"] button[aria-label="Close"]') }],
+    focus: [{ focus: q('[data-kesai-part="create-product"] button[aria-label="Close"]') }],
+    filled: [
+      { type: q('[data-kesai-part="create-product"] input[name="title"]'), text: "Rowan Napkins" },
+    ],
+  },
   "medusa/filter-menu": {
     hover: [{ hover: withText('[data-kesai-part="filter-menu"] [data-kesai-item]', "Status") }],
   },

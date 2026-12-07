@@ -2,9 +2,13 @@
   "site": "medusa",
   "repo": "https://github.com/medusajs/medusa",
   "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0",
-  "generatedAt": "2026-12-07T03:42:29.237Z",
+  "generatedAt": "2026-12-07T04:03:06.453Z",
   "files": {
     "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/common/form/form.tsx": {
       "licence": "MIT",
       "evidence": "package.json at packages/admin/dashboard"
     },
@@ -12,7 +16,15 @@
       "licence": "MIT",
       "evidence": "package.json at packages/admin/dashboard"
     },
+    "packages/admin/dashboard/src/components/common/switch-box/switch-box.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
     "packages/admin/dashboard/src/components/data-grid/components/data-grid-root.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/inputs/handle-input/handle-input.tsx": {
       "licence": "MIT",
       "evidence": "package.json at packages/admin/dashboard"
     },
@@ -29,6 +41,10 @@
       "evidence": "package.json at packages/admin/dashboard"
     },
     "packages/admin/dashboard/src/components/layout/user-menu/user-menu.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/modals/route-focus-modal/route-focus-modal.tsx": {
       "licence": "MIT",
       "evidence": "package.json at packages/admin/dashboard"
     },
@@ -53,6 +69,26 @@
       "evidence": "package.json at packages/admin/dashboard"
     },
     "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/components/product-create-details-general-section/product-create-general-section.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/components/product-create-details-variant-section/product-create-details-variant-section.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/product-create-details-form.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-form/product-create-form.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/product-create.tsx": {
       "licence": "MIT",
       "evidence": "package.json at packages/admin/dashboard"
     },
@@ -96,7 +132,15 @@
       "licence": "MIT",
       "evidence": "LICENSE at packages/design-system/ui"
     },
+    "packages/design-system/ui/src/components/focus-modal/focus-modal.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
     "packages/design-system/ui/src/components/heading/heading.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/hint/hint.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at packages/design-system/ui"
     },
@@ -124,7 +168,19 @@
       "licence": "MIT",
       "evidence": "LICENSE at packages/design-system/ui"
     },
+    "packages/design-system/ui/src/components/switch/switch.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
     "packages/design-system/ui/src/components/text/text.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/textarea/textarea.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/tooltip/tooltip.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at packages/design-system/ui"
     },
