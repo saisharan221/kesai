@@ -242,7 +242,7 @@
           "pad": 12,
           "box": { "x": 0.8044, "y": 0.177, "w": 0.1694, "h": 0.19 },
           "builtWith": null,
-          "notes": "220px menu, radius 8, 1px border, soft shadow, 4px padding; 32px rows with a 16px icon, 8px gap, 14px label; Delete in red below a 1px rule; opens under the … button, right-aligned.",
+          "notes": "220px menu, radius 14, 1px border, soft shadow, 4px padding; 32px rows with a 16px icon, 8px gap, 14px label; Delete in red below a 1px rule; opens under the … button, right-aligned.",
           "status": "draft",
           "matches": [],
           "source": {
