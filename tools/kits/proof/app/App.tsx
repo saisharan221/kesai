@@ -19,6 +19,7 @@ import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
 import DocmostPageActionsMenuDemo from "./demos/docmost-page-actions-menu";
 import DocmostSearchSpotlightDemo from "./demos/docmost-search-spotlight";
 import DocmostSlashMenuDemo from "./demos/docmost-slash-menu";
+import DocmostSpaceSwitcherDemo from "./demos/docmost-space-switcher";
 import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
@@ -93,6 +94,7 @@ const TITLES: Record<string, string> = {
   "calcom/date-override": "Cal.com date override",
   "calcom/command-menu": "Cal.com command menu",
   "docmost/slash-menu": "Docmost slash menu",
+  "docmost/space-switcher": "Docmost space switcher",
   "docmost/page-actions-menu": "Docmost page actions menu",
   "docmost/search-spotlight": "Docmost search",
   "calcom/event-type-menu": "Cal.com event type menu",
@@ -150,6 +152,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/date-override": CalcomDateOverrideDemo,
   "calcom/command-menu": CalcomCommandMenuDemo,
   "docmost/slash-menu": DocmostSlashMenuDemo,
+  "docmost/space-switcher": DocmostSpaceSwitcherDemo,
   "docmost/page-actions-menu": DocmostPageActionsMenuDemo,
   "docmost/search-spotlight": DocmostSearchSpotlightDemo,
   "calcom/event-type-menu": CalcomEventTypeMenuDemo,

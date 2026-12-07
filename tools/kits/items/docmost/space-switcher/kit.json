@@ -1,0 +1,40 @@
+{
+  "site": "docmost",
+  "screen": "navigation",
+  "part": "space-switcher",
+  "title": "Docmost-style space switcher",
+  "description": "The sidebar's current-space button and its popover: a search field over the other spaces, with initials avatars.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/space-switcher.md",
+    "builderSawSource": false
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "devDependencies": [
+    "@playwright/test",
+    "@axe-core/playwright"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-space-switcher.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-space-switcher.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-space-switcher.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <SpaceSwitcher />. Picking a space dispatches kesai:run and calls onSelect; pass current and spaces.",
+  "theme": "Light and dark looks as scoped --kdsw-* variables; dark follows .dark on <html>."
+}

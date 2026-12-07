@@ -41,7 +41,7 @@
     ]
   },
   "visual": {
-    "score": 0.89,
+    "score": 0.9,
     "perState": [
       {
         "state": "default",
@@ -51,7 +51,7 @@
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.87
+        "score": 0.9
       },
       {
         "state": "default",
@@ -66,7 +66,7 @@
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.87
+        "score": 0.89
       }
     ],
     "size": {
@@ -137,7 +137,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T14:42:21.790Z",
+  "checkedAt": "2026-12-07T14:50:35.385Z",
   "kitHash": "kh1:sha256:0306a35f15972a892051711fcb5821af71b81ad66803223aa539ee9f050a67cb",
   "renders": [
     {
@@ -211,14 +211,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T14:42:24.432Z"
+    "checkedAt": "2026-12-07T14:50:37.980Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4141/?part=docmost/page-actions-menu",
-      "checkedAt": "2026-12-07T14:42:21.790Z",
+      "checkedAt": "2026-12-07T14:50:35.385Z",
       "kitHash": "kh1:sha256:0306a35f15972a892051711fcb5821af71b81ad66803223aa539ee9f050a67cb",
       "behaviour": {
         "passed": 7,
@@ -297,14 +297,14 @@
         ]
       },
       "visual": {
-        "score": 89,
+        "score": 90,
         "perState": [
           {
             "state": "default",
             "variant": "light",
             "score": 96,
-            "structure": 0.974,
-            "colour": 0.997,
+            "structure": 0.977,
+            "colour": 0.998,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -322,9 +322,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 87,
-            "structure": 0.918,
-            "colour": 0.994,
+            "score": 90,
+            "structure": 0.937,
+            "colour": 0.995,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -363,8 +363,8 @@
             "state": "hover",
             "variant": "light",
             "score": 96,
-            "structure": 0.974,
-            "colour": 0.997,
+            "structure": 0.977,
+            "colour": 0.998,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -382,9 +382,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 87,
-            "structure": 0.918,
-            "colour": 0.993,
+            "score": 89,
+            "structure": 0.937,
+            "colour": 0.994,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -414,14 +414,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T14:42:24.178Z"
+        "checkedAt": "2026-12-07T14:50:37.745Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T14:42:24.432Z",
+      "checkedAt": "2026-12-07T14:50:37.980Z",
       "behaviour": {
         "passed": 6,
         "total": 7,
