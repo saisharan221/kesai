@@ -1,0 +1,444 @@
+{
+  "slug": "medusa",
+  "name": "Medusa",
+  "url": "https://medusajs.com",
+  "category": "developer-tools",
+  "summary": "Open-source commerce platform; its admin dashboard lists products and orders in filterable tables and edits them in focus modals.",
+  "ossAlternativeTo": "Shopify",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/medusajs/medusa",
+  "version": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/medusa/seed: a made-up homewares store, Halden & Moss, with 24 invented products (no images), eight customers on example.com with invented names, and ten orders taken through payment, shipment and delivery.",
+    "fictional": true
+  },
+  "position": 130,
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Medusa UI (@medusajs/ui)",
+      "tag": "confirmed",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/package.json",
+      "note": "Medusa's own component library, in the same repo (packages/design-system/ui, MIT)."
+    },
+    {
+      "name": "Radix UI and Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/package.json",
+      "note": "Medusa UI wraps Radix primitives and styles them with Tailwind CSS 4 and the @medusajs/ui-preset tokens."
+    },
+    {
+      "name": "TanStack Table",
+      "tag": "confirmed",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/package.json",
+      "note": "The DataTable block is built on @tanstack/react-table."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "products",
+      "title": "Products",
+      "route": "/products",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Hollin Chopping Board",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1400
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "sidebar",
+          "label": "Sidebar",
+          "summary": "Store switcher, search, grouped navigation with nested items, settings and the user menu.",
+          "type": "sidebar",
+          "selector": "aside:has(nav)",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "220px column on a sunken surface; 32px rows with a 15px icon and 13px label; the current item sits on a raised white pill with a hairline border.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "products-table",
+          "label": "Products table",
+          "summary": "Product list: filter, search and sort above rows with status dots and a row menu.",
+          "type": "data-table",
+          "selector": "[data-kesai-src*=\"product-list-table.tsx\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "Container card with a 64px header, a toolbar row (Add filter, search, sort), 48px rows with a 24px thumbnail, a coloured status dot and a trailing ⋯ menu.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "filter-menu",
+      "title": "Products: add filter",
+      "route": "/products",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Hollin Chopping Board",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button:has-text(\"Add filter\")"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[role=\"menu\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "filter-menu",
+          "label": "Add filter menu",
+          "summary": "The Add filter dropdown: one menu item per filterable field.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 12,
+          "builtWith": null,
+          "notes": "Dropdown under the Add filter button: 8px padding, 32px items in 13px text, a raised shadow and 8px radius.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "product",
+      "title": "Product detail",
+      "route": "/products/prod_01M973CPVYJR0H6S00Z7FN9HZ8",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Variants",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1600
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "variants-table",
+          "label": "Variants table",
+          "summary": "Medusa UI DataTable: filter, sort, search, row checkboxes, row menus, pages of ten.",
+          "type": "data-table",
+          "selector": "[data-kesai-src*=\"product-variant-section.tsx\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "Card section; header holds the title with icon buttons for filter and sort, a search field, a ⋯ menu and Create; 48px rows with a leading checkbox, then pagination with Prev/Next.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "command-bar",
+      "title": "Product detail: variants selected",
+      "route": "/products/prod_01M973CPVYJR0H6S00Z7FN9HZ8",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Variants",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "command-bar",
+          "label": "Bulk action bar",
+          "summary": "Dark floating bar: the selected count and the commands for them, each with its key.",
+          "type": "toolbar",
+          "selector": "[data-kesai-src*=\"command-bar\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "Fixed 16px above the bottom edge, centred; inverted surface with 8px radius; selection count, then commands each followed by its key in a small kbd chip.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "delete-prompt",
+      "title": "Product detail: delete prompt",
+      "route": "/products/prod_01M973CPVYJR0H6S00Z7FN9HZ8",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Variants",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "prompt-dialog",
+          "label": "Delete prompt",
+          "summary": "Medusa UI Prompt: a 400px alert dialog asking to confirm, with Cancel and a red Delete.",
+          "type": "dialog",
+          "selector": "[role=\"alertdialog\"]",
+          "pad": 16,
+          "box": { "x": 0.35, "y": 0.3878, "w": 0.3, "h": 0.2244 },
+          "boxPhone": { "x": 0, "y": 0.3803, "w": 1, "h": 0.2393 },
+          "builtWith": null,
+          "notes": "400px alert dialog, 8px radius, flyout shadow; 24px padding; title in 16px, description in 14px subtle text; Cancel (secondary) and Delete (danger) right-aligned.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+            "line": 39,
+            "component": "Prompt",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/prompt/prompt.tsx#L39"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Header ⋯ → Delete, from the keyboard: focus lands on Cancel"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Cancel"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab once: keyboard focus moves from Cancel to Delete"
+            }
+          ],
+          "a11y": {
+            "role": "alertdialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "tab-reaches-all", "check": "Tab reaches Cancel and Delete", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the ⋯ button that opened the menu", "pass": false, "note": "focus went to the page body: the prompt is rendered into its own root by usePrompt, so nothing hands focus back to the menu's button" },
+              { "id": "focus-visible", "check": "Cancel and Delete show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:01:01.814Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "order",
+      "title": "Order detail",
+      "route": "/orders/order_01M973CQ0Z7KTJRKF7B8Y3S256",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Summary",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1400
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "order-summary",
+          "label": "Order summary",
+          "summary": "Line items with SKU, price, quantity and total, then totals and the paid amount.",
+          "type": "card",
+          "selector": "[data-kesai-src*=\"order-summary-section.tsx\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "Card section; each line item is a 3-column grid (thumbnail and title, price × qty, total) in 13px; totals in label/value rows split by dashed hairlines.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "order-timeline",
+          "label": "Order activity",
+          "summary": "Order events newest first, dot and connector, times, and a fold for the middle.",
+          "type": "timeline",
+          "selector": "[data-kesai-src*=\"order-timeline\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "Vertical list of events; a 12px dot on a 1px connector per event; title in 13px medium, detail in subtle text, relative time right-aligned; the middle events fold under “Show N more activities”.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "search",
+      "title": "Search",
+      "route": "/orders",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Ines Varga",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "press",
+            "key": "Meta+k"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[role=\"dialog\"] input"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "search",
+          "label": "Search command menu",
+          "summary": "⌘K search across the store: a field, results grouped by type, keyboard hints.",
+          "type": "command-menu",
+          "selector": "[role=\"dialog\"]:has(input)",
+          "pad": 16,
+          "builtWith": null,
+          "notes": "Centred 640px dialog; the input row on top, results in groups with a small heading, a highlighted row on a sunken background, and a footer listing the keys.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "create-product",
+      "title": "Create product",
+      "route": "/products/create",
+      "patterns": [],
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=General",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "create-product",
+          "label": "Create product steps",
+          "summary": "FocusModal with ProgressTabs: Details, Organize, Variants as steps across the top.",
+          "type": "stepper",
+          "selector": "[role=\"dialog\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "Near full-screen modal inset 8px; a 52px tab row of steps, each with a status circle (dashed, half, check); the form centred at 720px; a footer with three buttons.",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "media-upload",
+          "label": "Media upload",
+          "summary": "A dashed drop zone for images: icon, Upload images, and a hint.",
+          "type": "file-upload",
+          "selector": "[data-kesai-src*=\"file-upload\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "Full-width dashed 1px border, 8px radius, sunken surface; centred icon and 13px label, subtle hint below.",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "kesai-medusa-local",
   "private": true,
-  "description": "Kesai local Medusa instance (written by selfhost/medusa/up.sh). The server runs the published packages of the pinned tag; the admin dashboard is served from the checkout's own source.",
+  "description": "Kesai local Medusa instance (written by selfhost/medusa/up.sh). The server runs the published packages of the pinned tag; the admin dashboard and Medusa UI are served from the checkout's own source (cva is Medusa UI's one dependency the published packages do not pull in).",
   "scripts": {
     "start": "medusa start",
     "migrate": "medusa db:migrate"
@@ -13,7 +13,8 @@
     "@medusajs/medusa": "2.23.2",
     "@medusajs/dashboard": "2.23.2",
     "@medusajs/admin-vite-plugin": "2.23.2",
-    "@medusajs/ui-preset": "2.23.2"
+    "@medusajs/ui-preset": "2.23.2",
+    "cva": "1.0.0-beta.12"
   },
   "devDependencies": {
     "@swc/core": "^1.16.20",

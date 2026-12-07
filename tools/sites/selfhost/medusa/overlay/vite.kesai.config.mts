@@ -1,12 +1,14 @@
 // Kesai capture overlay, local builds only (copied into the checkout by overlay/apply.sh; never
 // committed to the checkout or pushed). Upstream's own dashboard config (vite.config.mts), plus:
-// - the Kesai source-tag plugin on the dashboard's .tsx (and @medusajs/ui components it uses,
-//   which forward data-* to their root element),
+// - the Kesai source-tag plugin on the dashboard's .tsx and on Medusa UI's own source,
+// - @medusajs/ui resolved to that source in the same checkout (packages/design-system/ui/src,
+//   the same 4.3.2 release the dashboard pins), so its elements carry their file and line too,
 // - the backend reached through this same origin (a proxy), so the session cookie is first party,
 // - no browser auto-open, no vite-plugin-inspect.
+
+import path from "node:path";
 import inject from "@medusajs/admin-vite-plugin";
 import react from "@vitejs/plugin-react";
-import path from "node:path";
 import { defineConfig } from "vite";
 // @ts-expect-error plain .mjs
 import { kesaiSourceTags } from "./kesai/kesai-source-tags.mjs";
@@ -19,12 +21,22 @@ export default defineConfig({
   plugins: [
     kesaiSourceTags({
       repoRoot,
-      include: ["packages/admin/dashboard/src"],
+      include: ["packages/admin/dashboard/src", "packages/design-system/ui/src"],
       forwarding: ["@medusajs/ui"],
     }),
     react(),
     inject({ sources: [] }),
   ],
+  resolve: {
+    alias: [
+      {
+        find: /^@medusajs\/ui$/,
+        replacement: path.join(repoRoot, "packages/design-system/ui/src/index.ts"),
+      },
+      // Medusa UI's own path alias (its tsconfig): the dashboard itself never imports from "@/".
+      { find: /^@\//, replacement: `${path.join(repoRoot, "packages/design-system/ui/src")}/` },
+    ],
+  },
   define: {
     __BASE__: JSON.stringify("/"),
     __BACKEND_URL__: JSON.stringify(`http://localhost:${PORT}`),

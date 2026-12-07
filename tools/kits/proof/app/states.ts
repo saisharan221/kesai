@@ -69,6 +69,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
   },
+  "medusa/prompt-dialog": {
+    hover: [{ hover: withText("[data-kesai-part] button", "Cancel") }],
+    focus: [{ focus: withText("[data-kesai-part] button", "Delete") }],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],

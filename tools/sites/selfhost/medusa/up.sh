@@ -31,7 +31,17 @@ stop_one() {
   fi
   rm -f "$f"
 }
-stop() { stop_one admin; stop_one server; }
+stop() {
+  stop_one admin; stop_one server
+  # npx and Vite fork their own children: anything still serving our two ports is ours.
+  for port in "$PORT" "$SERVER_PORT"; do
+    for pid in $(lsof -ti "tcp:$port" -sTCP:LISTEN 2>/dev/null); do
+      case "$(ps -o command= -p "$pid")" in
+        *medusa*|*vite.kesai*) kill "$pid" 2>/dev/null || true ;;
+      esac
+    done
+  done
+}
 if [ "${1:-}" = "--down" ]; then stop; echo "Medusa stopped"; exit 0; fi
 
 # 1. Source at the pinned commit, verified.
@@ -51,8 +61,11 @@ mkdir -p "$APP/src/scripts"
 cp "$here/seed/seed.ts" "$APP/src/scripts/kesai-seed.ts"
 printf 'DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5439/medusa\nMEDUSA_DISABLE_TELEMETRY=true\nPORT=%s\n' \
   "$SERVER_PORT" > "$APP/.env"
-if [ ! -x "$APP/node_modules/.bin/medusa" ]; then
-  (cd "$APP" && npm install --no-audit --no-fund > install.log 2>&1)
+stamp="$(shasum "$here/app/package.json" | cut -c1-40)"
+if [ ! -x "$APP/node_modules/.bin/medusa" ] || [ "$(cat "$APP/.kesai-installed" 2>/dev/null)" != "$stamp" ]; then
+  # cva (Medusa UI's) asks for TypeScript 6+ as an optional peer; the app keeps 5.9.
+  (cd "$APP" && npm install --no-audit --no-fund --legacy-peer-deps > install.log 2>&1)
+  echo "$stamp" > "$APP/.kesai-installed"
 fi
 
 # 3. Its own database in kesai-pg, migrated.

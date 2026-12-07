@@ -1,0 +1,1063 @@
+{
+  "capturedAt": "2026-12-07T02:01:15.107Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+      "line": 39,
+      "component": "Prompt",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/prompt/prompt.tsx#L39",
+      "text": "const Root = ({"
+    },
+    "tagged": {
+      "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+      "line": 173,
+      "component": "Header",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/prompt/prompt.tsx#L173",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "delete-prompt.prompt-dialog.default.light.webp",
+      "box": {
+        "x": 0.35,
+        "y": 0.3878,
+        "w": 0.3,
+        "h": 0.2244
+      },
+      "rect": {
+        "x": 520,
+        "y": 365,
+        "width": 400,
+        "height": 170
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.91,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "delete-prompt.prompt-dialog.default.dark.webp",
+      "box": {
+        "x": 0.35,
+        "y": 0.3878,
+        "w": 0.3,
+        "h": 0.2244
+      },
+      "rect": {
+        "x": 520,
+        "y": 365,
+        "width": 400,
+        "height": 170
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#212124",
+        "share": 0.906,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "delete-prompt.prompt-dialog.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.3803,
+        "w": 1,
+        "h": 0.2393
+      },
+      "rect": {
+        "x": 0,
+        "y": 337,
+        "width": 390,
+        "height": 170
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.899,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "delete-prompt.prompt-dialog.hover.light.webp",
+      "box": {
+        "x": 0.35,
+        "y": 0.3878,
+        "w": 0.3,
+        "h": 0.2244
+      },
+      "rect": {
+        "x": 520,
+        "y": 365,
+        "width": 400,
+        "height": 170
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fffeff",
+        "share": 0.909,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "delete-prompt.prompt-dialog.hover.dark.webp",
+      "box": {
+        "x": 0.35,
+        "y": 0.3878,
+        "w": 0.3,
+        "h": 0.2244
+      },
+      "rect": {
+        "x": 520,
+        "y": 365,
+        "width": 400,
+        "height": 170
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#212124",
+        "share": 0.885,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "delete-prompt.prompt-dialog.focus.light.webp",
+      "box": {
+        "x": 0.35,
+        "y": 0.3878,
+        "w": 0.3,
+        "h": 0.2244
+      },
+      "rect": {
+        "x": 520,
+        "y": 365,
+        "width": 400,
+        "height": 170
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.91,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "delete-prompt.prompt-dialog.focus.dark.webp",
+      "box": {
+        "x": 0.35,
+        "y": 0.3878,
+        "w": 0.3,
+        "h": 0.2244
+      },
+      "rect": {
+        "x": 520,
+        "y": 365,
+        "width": 400,
+        "height": 170
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#212124",
+        "share": 0.907,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the dialog is the part: default is its open state",
+    "selected": "not applicable: two buttons, nothing to select",
+    "filled": "not applicable: this prompt has no text field (a verification text is optional and unused here)",
+    "loading": "not captured: Delete shows its spinner only while the product is being deleted",
+    "empty": "not applicable",
+    "error": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": true,
+      "observed": {
+        "focused": "button \"Cancel\""
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": true,
+      "observed": {
+        "role": "alertdialog",
+        "name": "Are you sure?"
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog",
+      "pass": true,
+      "observed": {
+        "seen": [
+          "button \"Delete\"",
+          "button \"Cancel\"",
+          "button \"Delete\"",
+          "button \"Cancel\"",
+          "button \"Delete\""
+        ],
+        "out": []
+      }
+    },
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches Cancel and Delete",
+      "pass": true,
+      "observed": {
+        "seen": [
+          "button \"Delete\"",
+          "button \"Cancel\""
+        ],
+        "out": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": true,
+      "observed": {
+        "open": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the ⋯ button that opened the menu",
+      "pass": false,
+      "note": "focus went to the page body: the prompt is rendered into its own root by usePrompt, so nothing hands focus back to the menu's button",
+      "observed": {
+        "focused": "the page body"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Cancel and Delete show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "cancel": true,
+        "del": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 18,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T02:01:01.814Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid #e4e4e7"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 4px 8px 0px, rgba(0, 0, 0, 0.08) 0px 8px 16px 0px"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "170px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "400px"
+      },
+      {
+        "element": "overlay",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "overlay",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "overlay",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "overlay",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "overlay",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "overlay",
+        "property": "width",
+        "value": "1440px"
+      },
+      {
+        "element": "header",
+        "property": "padding",
+        "value": "24px 24px 0px",
+        "source": {
+          "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+          "line": 174
+        }
+      },
+      {
+        "element": "header",
+        "property": "gap",
+        "value": "4px normal",
+        "source": {
+          "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+          "line": 174
+        }
+      },
+      {
+        "element": "header",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "header",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "header",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "header",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "header",
+        "property": "height",
+        "value": "92px"
+      },
+      {
+        "element": "header",
+        "property": "width",
+        "value": "398px"
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "350px"
+      },
+      {
+        "element": "description",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "description",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "description",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "description",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "description",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "description",
+        "property": "width",
+        "value": "350px"
+      },
+      {
+        "element": "footer",
+        "property": "padding",
+        "value": "24px",
+        "source": {
+          "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+          "line": 190
+        }
+      },
+      {
+        "element": "footer",
+        "property": "gap",
+        "value": "normal 8px",
+        "source": {
+          "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+          "line": 190
+        }
+      },
+      {
+        "element": "footer",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "footer",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "footer",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "footer",
+        "property": "height",
+        "value": "76px"
+      },
+      {
+        "element": "footer",
+        "property": "width",
+        "value": "398px"
+      },
+      {
+        "element": "cancel",
+        "property": "padding",
+        "value": "4px 8px"
+      },
+      {
+        "element": "cancel",
+        "property": "gap",
+        "value": "normal 6px"
+      },
+      {
+        "element": "cancel",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "cancel",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "cancel",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "cancel",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "cancel",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "cancel",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "cancel",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 1px 2px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgb(255, 255, 255) 0px 0px 0px 2px, rgba(59, 130, 246, 0.6) 0px 0px 0px 4px"
+      },
+      {
+        "element": "cancel",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "cancel",
+        "property": "width",
+        "value": "59px"
+      },
+      {
+        "element": "confirm",
+        "property": "padding",
+        "value": "4px 8px"
+      },
+      {
+        "element": "confirm",
+        "property": "gap",
+        "value": "normal 6px"
+      },
+      {
+        "element": "confirm",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "confirm",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "confirm",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "confirm",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "confirm",
+        "property": "color",
+        "value": "#ffffff"
+      },
+      {
+        "element": "confirm",
+        "property": "background",
+        "value": "#e11d48"
+      },
+      {
+        "element": "confirm",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.2) 0px 0.75px 0px 0px inset, rgba(190, 18, 60, 0.4) 0px 1px 2px 0px, rgb(190, 18, 60) 0px 0px 0px 1px"
+      },
+      {
+        "element": "confirm",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "confirm",
+        "property": "width",
+        "value": "56.3px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid rgba(255, 255, 255, 0.08)",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.04) 0px -1px 0px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.32) 0px 4px 8px 0px, rgba(0, 0, 0, 0.32) 0px 8px 16px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "overlay",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "overlay",
+        "property": "background",
+        "value": "#18181b",
+        "variant": "dark"
+      },
+      {
+        "element": "header",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "description",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "cancel",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "cancel",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.06) 0px -1px 0px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px, rgb(39, 39, 42) 0px 0px 0px 1px, rgb(24, 24, 27) 0px 0px 0px 2px, rgba(96, 165, 250, 0.8) 0px 0px 0px 4px",
+        "variant": "dark"
+      },
+      {
+        "element": "confirm",
+        "property": "background",
+        "value": "#9f1239",
+        "variant": "dark"
+      },
+      {
+        "element": "confirm",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.16) 0px -1px 0px 0px, rgba(255, 255, 255, 0.12) 0px 0px 0px 1px, rgb(159, 18, 57) 0px 0px 0px 1px, rgba(0, 0, 0, 0.24) 0px 0px 1px 1.5px, rgba(0, 0, 0, 0.24) 0px 2px 2px 0px",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "dialog",
+        "property": "all",
+        "durationMs": 200,
+        "easing": "ease",
+        "trigger": "open"
+      },
+      {
+        "element": "dialog",
+        "property": "animation enter",
+        "durationMs": 200,
+        "easing": "ease",
+        "trigger": "open"
+      },
+      {
+        "element": "overlay",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      },
+      {
+        "element": "cancel",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "cancel",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "cancel",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "cancel",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "cancel",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "confirm",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "confirm",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "confirm",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "confirm",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "confirm",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:01:01.835Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0509,
+          "y": 0.1037,
+          "w": 0.8982,
+          "h": 0.7895
+        },
+        "variant": "light"
+      },
+      {
+        "element": "overlay",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "header",
+        "rect": {
+          "x": 0.0531,
+          "y": 0.1084,
+          "w": 0.8937,
+          "h": 0.4272
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.107,
+          "y": 0.2198,
+          "w": 0.7859,
+          "h": 0.1115
+        },
+        "variant": "light"
+      },
+      {
+        "element": "description",
+        "rect": {
+          "x": 0.107,
+          "y": 0.3498,
+          "w": 0.7859,
+          "h": 0.1858
+        },
+        "variant": "light"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0531,
+          "y": 0.5356,
+          "w": 0.8937,
+          "h": 0.3529
+        },
+        "variant": "light"
+      },
+      {
+        "element": "cancel",
+        "rect": {
+          "x": 0.6161,
+          "y": 0.6471,
+          "w": 0.1324,
+          "h": 0.13
+        },
+        "variant": "light"
+      },
+      {
+        "element": "confirm",
+        "rect": {
+          "x": 0.7665,
+          "y": 0.6471,
+          "w": 0.1264,
+          "h": 0.13
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0509,
+          "y": 0.1037,
+          "w": 0.8982,
+          "h": 0.7895
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "overlay",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "header",
+        "rect": {
+          "x": 0.0531,
+          "y": 0.1084,
+          "w": 0.8937,
+          "h": 0.4272
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.107,
+          "y": 0.2198,
+          "w": 0.7859,
+          "h": 0.1115
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "description",
+        "rect": {
+          "x": 0.107,
+          "y": 0.3498,
+          "w": 0.7859,
+          "h": 0.1858
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0531,
+          "y": 0.5356,
+          "w": 0.8937,
+          "h": 0.3529
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "cancel",
+        "rect": {
+          "x": 0.6161,
+          "y": 0.6471,
+          "w": 0.1324,
+          "h": 0.13
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "confirm",
+        "rect": {
+          "x": 0.7665,
+          "y": 0.6471,
+          "w": 0.1264,
+          "h": 0.13
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/delete-prompt.prompt-dialog.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/delete-prompt.prompt-dialog.open-tab-escape.01.light.webp",
+        "recordings/delete-prompt.prompt-dialog.open-tab-escape.02.light.webp",
+        "recordings/delete-prompt.prompt-dialog.open-tab-escape.03.light.webp",
+        "recordings/delete-prompt.prompt-dialog.open-tab-escape.04.light.webp",
+        "recordings/delete-prompt.prompt-dialog.open-tab-escape.05.light.webp",
+        "recordings/delete-prompt.prompt-dialog.open-tab-escape.06.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open the product's ⋯ menu from the keyboard"
+        },
+        {
+          "key": "End",
+          "note": "Last item, Delete"
+        },
+        {
+          "key": "Enter",
+          "note": "The prompt opens: focus on Cancel"
+        },
+        {
+          "key": "Tab",
+          "note": "To Delete"
+        },
+        {
+          "key": "Tab",
+          "note": "Back to Cancel: focus stays in the prompt"
+        },
+        {
+          "key": "Escape",
+          "note": "Escape: the prompt closes"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 10273
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, not expanded, has popup menu",
+          "menuitem, Edit, position 1, set size 1",
+          "menu, orientated vertically"
+        ]
+      },
+      {
+        "key": "End",
+        "spoken": [
+          "menuitem, Delete, position 1, set size 1"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": [
+          "alertdialog, Are you sure?, You are about to delete the product Ashby Tea Towel. This action cannot be undone.",
+          "button, Cancel",
+          "assertive: Are you sure?",
+          "assertive: Are you sure?",
+          "assertive: Are you sure?"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Delete"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Cancel"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:01:15.107Z"
+  },
+  "refusedHosts": []
+}

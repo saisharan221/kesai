@@ -4,6 +4,9 @@
 // people, no product images (the admin shows its own placeholder).
 //
 // Idempotent: it does nothing when a product with the first handle already exists.
+
+import type { ExecArgs } from "@medusajs/framework/types";
+import { ContainerRegistrationKeys, Modules, ProductStatus } from "@medusajs/framework/utils";
 import {
   createApiKeysWorkflow,
   createCollectionsWorkflow,
@@ -26,40 +29,215 @@ import {
   markPaymentCollectionAsPaid,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows";
-import type { ExecArgs } from "@medusajs/framework/types";
-import { ContainerRegistrationKeys, Modules, ProductStatus } from "@medusajs/framework/utils";
 
 type Status = "published" | "draft" | "proposed";
 
 const COLLECTIONS = ["Stoneware", "Linen", "Lighting", "Woodcraft"] as const;
 const CATEGORIES = ["Kitchen", "Dining", "Bedroom", "Living room"] as const;
+const TOWEL_COLOURS = ["Oat", "Moss", "Rust", "Slate"];
 
 /** [title, handle, collection, category, status, base price in EUR cents → whole euros, sizes] */
-const PRODUCTS: [string, string, (typeof COLLECTIONS)[number], (typeof CATEGORIES)[number], Status, number, string[]][] = [
+const PRODUCTS: [
+  string,
+  string,
+  (typeof COLLECTIONS)[number],
+  (typeof CATEGORIES)[number],
+  Status,
+  number,
+  string[],
+][] = [
   ["Tidewater Mug", "tidewater-mug", "Stoneware", "Kitchen", "published", 18, ["250 ml", "350 ml"]],
-  ["Basalt Dinner Plate", "basalt-dinner-plate", "Stoneware", "Dining", "published", 24, ["24 cm", "28 cm"]],
-  ["Fennel Serving Bowl", "fennel-serving-bowl", "Stoneware", "Dining", "published", 42, ["Medium", "Large"]],
-  ["Oriel Pour-over Set", "oriel-pour-over-set", "Stoneware", "Kitchen", "published", 56, ["Standard"]],
+  [
+    "Basalt Dinner Plate",
+    "basalt-dinner-plate",
+    "Stoneware",
+    "Dining",
+    "published",
+    24,
+    ["24 cm", "28 cm"],
+  ],
+  [
+    "Fennel Serving Bowl",
+    "fennel-serving-bowl",
+    "Stoneware",
+    "Dining",
+    "published",
+    42,
+    ["Medium", "Large"],
+  ],
+  [
+    "Oriel Pour-over Set",
+    "oriel-pour-over-set",
+    "Stoneware",
+    "Kitchen",
+    "published",
+    56,
+    ["Standard"],
+  ],
   ["Quarry Butter Dish", "quarry-butter-dish", "Stoneware", "Kitchen", "draft", 22, ["Standard"]],
-  ["Saltmarsh Pasta Bowl", "saltmarsh-pasta-bowl", "Stoneware", "Dining", "published", 26, ["Single", "Set of 4"]],
-  ["Harrow Linen Duvet Cover", "harrow-linen-duvet-cover", "Linen", "Bedroom", "published", 164, ["Single", "Double", "King"]],
-  ["Wren Pillowcase Pair", "wren-pillowcase-pair", "Linen", "Bedroom", "published", 48, ["Standard", "Oxford"]],
+  [
+    "Saltmarsh Pasta Bowl",
+    "saltmarsh-pasta-bowl",
+    "Stoneware",
+    "Dining",
+    "published",
+    26,
+    ["Single", "Set of 4"],
+  ],
+  [
+    "Harrow Linen Duvet Cover",
+    "harrow-linen-duvet-cover",
+    "Linen",
+    "Bedroom",
+    "published",
+    164,
+    ["Single", "Double", "King"],
+  ],
+  [
+    "Wren Pillowcase Pair",
+    "wren-pillowcase-pair",
+    "Linen",
+    "Bedroom",
+    "published",
+    48,
+    ["Standard", "Oxford"],
+  ],
   ["Moorland Throw", "moorland-throw", "Linen", "Living room", "published", 89, ["130 × 170 cm"]],
-  ["Ashby Tea Towel", "ashby-tea-towel", "Linen", "Kitchen", "published", 14, ["Oat", "Moss", "Rust"]],
-  ["Cobble Table Runner", "cobble-table-runner", "Linen", "Dining", "proposed", 38, ["180 cm", "240 cm"]],
-  ["Pennant Napkin Set", "pennant-napkin-set", "Linen", "Dining", "published", 32, ["Set of 4", "Set of 8"]],
-  ["Lantern Pendant", "lantern-pendant", "Lighting", "Living room", "published", 148, ["Small", "Large"]],
-  ["Ember Table Lamp", "ember-table-lamp", "Lighting", "Living room", "published", 120, ["Chalk", "Charcoal"]],
-  ["Glimmer Wall Sconce", "glimmer-wall-sconce", "Lighting", "Bedroom", "draft", 96, ["Brass", "Black"]],
-  ["Dusk Reading Light", "dusk-reading-light", "Lighting", "Bedroom", "published", 78, ["Standard"]],
-  ["Hollin Chopping Board", "hollin-chopping-board", "Woodcraft", "Kitchen", "published", 45, ["Small", "Large"]],
-  ["Alder Salad Servers", "alder-salad-servers", "Woodcraft", "Dining", "published", 28, ["Standard"]],
-  ["Thistle Spice Rack", "thistle-spice-rack", "Woodcraft", "Kitchen", "proposed", 64, ["Standard"]],
-  ["Larch Bedside Tray", "larch-bedside-tray", "Woodcraft", "Bedroom", "published", 36, ["Oak", "Walnut"]],
-  ["Brindle Coaster Set", "brindle-coaster-set", "Woodcraft", "Living room", "published", 19, ["Set of 4"]],
-  ["Copse Candle Holder", "copse-candle-holder", "Woodcraft", "Living room", "published", 24, ["Single", "Trio"]],
-  ["Marram Storage Basket", "marram-storage-basket", "Linen", "Living room", "draft", 52, ["Medium", "Large"]],
-  ["Shingle Water Carafe", "shingle-water-carafe", "Stoneware", "Dining", "published", 34, ["1 litre"]],
+  [
+    "Ashby Tea Towel",
+    "ashby-tea-towel",
+    "Linen",
+    "Kitchen",
+    "published",
+    14,
+    ["Single", "Pair", "Set of 4"],
+  ],
+  [
+    "Cobble Table Runner",
+    "cobble-table-runner",
+    "Linen",
+    "Dining",
+    "proposed",
+    38,
+    ["180 cm", "240 cm"],
+  ],
+  [
+    "Pennant Napkin Set",
+    "pennant-napkin-set",
+    "Linen",
+    "Dining",
+    "published",
+    32,
+    ["Set of 4", "Set of 8"],
+  ],
+  [
+    "Lantern Pendant",
+    "lantern-pendant",
+    "Lighting",
+    "Living room",
+    "published",
+    148,
+    ["Small", "Large"],
+  ],
+  [
+    "Ember Table Lamp",
+    "ember-table-lamp",
+    "Lighting",
+    "Living room",
+    "published",
+    120,
+    ["Chalk", "Charcoal"],
+  ],
+  [
+    "Glimmer Wall Sconce",
+    "glimmer-wall-sconce",
+    "Lighting",
+    "Bedroom",
+    "draft",
+    96,
+    ["Brass", "Black"],
+  ],
+  [
+    "Dusk Reading Light",
+    "dusk-reading-light",
+    "Lighting",
+    "Bedroom",
+    "published",
+    78,
+    ["Standard"],
+  ],
+  [
+    "Hollin Chopping Board",
+    "hollin-chopping-board",
+    "Woodcraft",
+    "Kitchen",
+    "published",
+    45,
+    ["Small", "Large"],
+  ],
+  [
+    "Alder Salad Servers",
+    "alder-salad-servers",
+    "Woodcraft",
+    "Dining",
+    "published",
+    28,
+    ["Standard"],
+  ],
+  [
+    "Thistle Spice Rack",
+    "thistle-spice-rack",
+    "Woodcraft",
+    "Kitchen",
+    "proposed",
+    64,
+    ["Standard"],
+  ],
+  [
+    "Larch Bedside Tray",
+    "larch-bedside-tray",
+    "Woodcraft",
+    "Bedroom",
+    "published",
+    36,
+    ["Oak", "Walnut"],
+  ],
+  [
+    "Brindle Coaster Set",
+    "brindle-coaster-set",
+    "Woodcraft",
+    "Living room",
+    "published",
+    19,
+    ["Set of 4"],
+  ],
+  [
+    "Copse Candle Holder",
+    "copse-candle-holder",
+    "Woodcraft",
+    "Living room",
+    "published",
+    24,
+    ["Single", "Trio"],
+  ],
+  [
+    "Marram Storage Basket",
+    "marram-storage-basket",
+    "Linen",
+    "Living room",
+    "draft",
+    52,
+    ["Medium", "Large"],
+  ],
+  [
+    "Shingle Water Carafe",
+    "shingle-water-carafe",
+    "Stoneware",
+    "Dining",
+    "published",
+    34,
+    ["1 litre"],
+  ],
 ];
 
 const CUSTOMERS: [string, string, string][] = [
@@ -126,7 +304,12 @@ export default async function seedKesai({ container }: ExecArgs) {
   const { result: regions } = await createRegionsWorkflow(container).run({
     input: {
       regions: [
-        { name: "Europe", currency_code: "eur", countries, payment_providers: ["pp_system_default"] },
+        {
+          name: "Europe",
+          currency_code: "eur",
+          countries,
+          payment_providers: ["pp_system_default"],
+        },
       ],
     },
   });
@@ -161,7 +344,10 @@ export default async function seedKesai({ container }: ExecArgs) {
     name: "Harbury delivery",
     type: "shipping",
     service_zones: [
-      { name: "Europe", geo_zones: countries.map((country_code) => ({ country_code, type: "country" as const })) },
+      {
+        name: "Europe",
+        geo_zones: countries.map((country_code) => ({ country_code, type: "country" as const })),
+      },
     ],
   });
   await link.create({
@@ -230,17 +416,37 @@ export default async function seedKesai({ container }: ExecArgs) {
         category_ids: [categoryId(cat)],
         shipping_profile_id: profile.id,
         weight: 400 + i * 35,
-        options: [{ title: "Size", values: sizes }],
-        variants: sizes.map((size, j) => ({
-          title: size,
-          sku: `HM-${handle.split("-").map((w) => w.slice(0, 3).toUpperCase()).join("")}-${j + 1}`,
-          options: { Size: size },
-          manage_inventory: false,
-          prices: [
-            { amount: price + j * Math.max(4, Math.round(price * 0.25)), currency_code: "eur" },
-            { amount: Math.round((price + j * 4) * 0.86), currency_code: "gbp" },
-          ],
-        })),
+        // The tea towel comes in four colours too: 12 variants, so its variant table pages.
+        options:
+          handle === "ashby-tea-towel"
+            ? [
+                { title: "Colour", values: TOWEL_COLOURS },
+                { title: "Pack", values: sizes },
+              ]
+            : [{ title: "Size", values: sizes }],
+        variants: (handle === "ashby-tea-towel"
+          ? TOWEL_COLOURS.flatMap((colour) => sizes.map((size) => ({ size, colour })))
+          : sizes.map((size) => ({ size, colour: null as string | null }))
+        ).map(({ size, colour }, k) => {
+          const j = sizes.indexOf(size);
+          const code = handle
+            .split("-")
+            .map((w) => w.slice(0, 3).toUpperCase())
+            .join("");
+          return {
+            title: colour ? `${colour} / ${size}` : size,
+            sku: `HM-${code}-${colour ? `${colour.slice(0, 3).toUpperCase()}-` : ""}${j + 1}`,
+            options: colour ? { Colour: colour, Pack: size } : { Size: size },
+            manage_inventory: false,
+            prices: [
+              {
+                amount: price + j * Math.max(4, Math.round(price * 0.25)) + (k % 2),
+                currency_code: "eur",
+              },
+              { amount: Math.round((price + j * 4) * 0.86), currency_code: "gbp" },
+            ],
+          };
+        }),
         sales_channels: [{ id: channel.id }],
       })),
     },
@@ -265,7 +471,10 @@ export default async function seedKesai({ container }: ExecArgs) {
   });
   const published = new Set(products.filter((p) => p.status === "published").map((p) => p.title));
   const sellable = variants.filter((v) => published.has(v.product?.title as string));
-  const plan: { items: number[]; stage: "placed" | "paid" | "fulfilled" | "shipped" | "delivered" }[] = [
+  const plan: {
+    items: number[];
+    stage: "placed" | "paid" | "fulfilled" | "shipped" | "delivered";
+  }[] = [
     { items: [0, 7, 12], stage: "delivered" },
     { items: [3], stage: "shipped" },
     { items: [9, 9, 20], stage: "fulfilled" },
@@ -313,7 +522,9 @@ export default async function seedKesai({ container }: ExecArgs) {
           items: lines,
           shipping_address: address,
           billing_address: address,
-          shipping_methods: [{ name: "Standard delivery", amount: 6, shipping_option_id: shipping.id }],
+          shipping_methods: [
+            { name: "Standard delivery", amount: 6, shipping_option_id: shipping.id },
+          ],
         },
       });
       if (o.stage === "placed") continue;
@@ -329,7 +540,10 @@ export default async function seedKesai({ container }: ExecArgs) {
         input: { order_id: order.id, payment_collection_id: pcs[0].id },
       });
       if (o.stage === "paid") continue;
-      const items = (full[0].items ?? []).map((it) => ({ id: it?.id as string, quantity: Number(it?.quantity) }));
+      const items = (full[0].items ?? []).map((it) => ({
+        id: it?.id as string,
+        quantity: Number(it?.quantity),
+      }));
       const { result: ful } = await createOrderFulfillmentWorkflow(container).run({
         input: { order_id: order.id, items, location_id: location.id },
       });

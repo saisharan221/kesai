@@ -1,0 +1,52 @@
+{
+  "site": "medusa",
+  "repo": "https://github.com/medusajs/medusa",
+  "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0",
+  "generatedAt": "2026-12-07T02:06:37.336Z",
+  "files": {
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui-preset"
+    },
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui-preset"
+    },
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui-preset"
+    },
+    "packages/design-system/ui/src/components/button/button.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/heading/heading.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/input/input.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/label/label.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/prompt/prompt.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/hooks/use-prompt/render-prompt.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/hooks/use-prompt/use-prompt.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/utils/clx.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    }
+  }
+}
