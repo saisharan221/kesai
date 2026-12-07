@@ -840,7 +840,14 @@ export function DocumensoRecipientsEditor({
           >
             Add Myself
           </button>
-          <button type="button" className="kre-btn" data-kesai-add="" onClick={() => add()}>
+          <button
+            type="button"
+            className="kre-btn"
+            data-kesai-add=""
+            data-kesai-target="filled"
+            data-kesai-fill="rui@achterberg.example|Rui Achterberg"
+            onClick={() => add()}
+          >
             <Plus aria-hidden="true" />
             Add Signer
           </button>

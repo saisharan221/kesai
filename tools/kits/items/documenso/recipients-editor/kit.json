@@ -11,18 +11,40 @@
     "item": "card"
   },
   "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "rec-buttons-named",
+      "note": "Every icon button is named: the drag handles (\"Reorder Jonah Bramwell\"), remove (\"Remove Jonah Bramwell\"), the suggest button and the role menus; Documenso leaves 11 of 19 without a name."
+    },
+    {
+      "check": "rec-add-focuses",
+      "note": "Add Signer moves focus to the new row's email field; Documenso leaves focus on the button, so a keyboard user has to Tab back up to the new row."
+    },
+    {
+      "check": "button-name",
+      "note": "Same fix as rec-buttons-named, as axe reports it."
+    },
+    {
+      "check": "aria-command-name",
+      "note": "The drag handles are named buttons; Documenso's are unnamed role=button spans."
+    }
+  ],
   "cleanRoom": {
     "specPath": "tools/kits/specs/documenso/recipients-editor.md",
     "builderSawSource": false
   },
   "dependencies": ["lucide-react"],
-  "devDependencies": [],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {
       "path": "documenso-recipients-editor.tsx",
       "type": "registry:component"
+    },
+    {
+      "path": "recipients-editor.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/recipients-editor.kesai.spec.ts"
     }
   ],
   "wiring": "Works unwired with fictional recipients. Pass recipients + onChange (or defaultRecipients), self for Add Myself, and onSuggest for the sparkle button.",

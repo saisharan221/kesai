@@ -1,0 +1,870 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 9,
+    "checks": [
+      {
+        "id": "rec-fields-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "rec-buttons-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "rec-role-keyboard",
+        "pass": false,
+        "note": "opened true, picked \"Needs to approve\", closed true, focus back false",
+        "kind": "keyboard"
+      },
+      {
+        "id": "rec-add-focuses",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "rec-reorder-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "rec-order-toggle",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "rec-focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-command-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.96,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 0.997,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 832,
+            "h": 654
+          },
+          "original": {
+            "w": 832,
+            "h": 654
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 832,
+            "h": 764
+          },
+          "original": {
+            "w": 832,
+            "h": 753
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 832,
+            "h": 764
+          },
+          "original": {
+            "w": 832,
+            "h": 753
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:24:37.161Z",
+  "kitHash": "kh1:sha256:d90691c40a6ae2772c562a6ba6f9743e26ef432b5cbd8d368df77e54f2240e0a",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-focus-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-open-dark.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/recipients-editor/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 5,
+      "total": 9,
+      "checks": [
+        {
+          "id": "rec-fields-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "rec-buttons-named",
+          "pass": false,
+          "note": "11 of 19 have no name: the drag handles, the remove buttons and the AI recipient button are icons only",
+          "kind": "keyboard"
+        },
+        {
+          "id": "rec-role-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "rec-add-focuses",
+          "pass": false,
+          "note": "recipients 4 → 5; focus stayed on button \"Add Signer\", so a keyboard user has to Tab back up to the new row",
+          "kind": "keyboard"
+        },
+        {
+          "id": "rec-reorder-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "rec-order-toggle",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "rec-focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-command-name",
+          "pass": false,
+          "note": "axe aria-command-name (serious): ARIA commands must have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T04:24:44.364Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3496/demo/?part=documenso/recipients-editor&embed",
+      "checkedAt": "2026-12-07T04:24:37.161Z",
+      "kitHash": "kh1:sha256:d90691c40a6ae2772c562a6ba6f9743e26ef432b5cbd8d368df77e54f2240e0a",
+      "behaviour": {
+        "passed": 8,
+        "total": 9,
+        "checks": [
+          {
+            "id": "rec-fields-named",
+            "pass": true,
+            "observed": {
+              "names": [
+                "Email",
+                "Name",
+                "Email",
+                "Name",
+                "Email",
+                "Name",
+                "Email",
+                "Name"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-buttons-named",
+            "pass": true,
+            "observed": {
+              "names": [
+                "Suggest recipients",
+                "Add Myself",
+                "Add Signer",
+                "Enable signing order",
+                "Allow signers to dictate next signer",
+                "Reorder Group 1",
+                "Reorder Jonah Bramwell",
+                "Role: Needs to sign, Jonah Bramwell",
+                "Remove Jonah Bramwell",
+                "Reorder Group 2",
+                "Reorder Ines Okafor-Lind",
+                "Role: Needs to sign, Ines Okafor-Lind",
+                "Remove Ines Okafor-Lind",
+                "Reorder Group 3",
+                "Reorder Sam Whitlock",
+                "Role: Needs to approve, Sam Whitlock",
+                "Remove Sam Whitlock",
+                "Role: Receives copy, Tess Varga",
+                "Remove Tess Varga"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-role-keyboard",
+            "pass": false,
+            "note": "opened true, picked \"Needs to approve\", closed true, focus back false",
+            "observed": {
+              "opened": true,
+              "picked": "Needs to approve",
+              "closed": true,
+              "back": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-add-focuses",
+            "pass": true,
+            "observed": {
+              "before": 4,
+              "after": 5,
+              "onEmail": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-reorder-keyboard",
+            "pass": true,
+            "observed": {
+              "before": [
+                "jonah@bramwell-events.example",
+                "ines@saltmarsh-hall.example",
+                "sam@harbourline.example",
+                "tess@vargaphoto.example"
+              ],
+              "after": [
+                "ines@saltmarsh-hall.example",
+                "jonah@bramwell-events.example",
+                "sam@harbourline.example",
+                "tess@vargaphoto.example"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-order-toggle",
+            "pass": true,
+            "observed": {
+              "state": "false",
+              "groups": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-focus-visible",
+            "pass": true,
+            "observed": {
+              "stops": 27,
+              "missing": []
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "open.light",
+                "open.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-command-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "open.light",
+                "open.dark",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 96,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.986,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.981,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.961,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.981,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 654
+              },
+              "original": {
+                "w": 832,
+                "h": 654
+              }
+            },
+            "render": "kit-open-dark.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.986,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.986,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 764
+              },
+              "original": {
+                "w": 832,
+                "h": 753
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.955,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.986,
+            "sizes": {
+              "kit": {
+                "w": 832,
+                "h": 764
+              },
+              "original": {
+                "w": 832,
+                "h": 753
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.997
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-role-escape",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Suggest recipients"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Add Myself"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Add Signer"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": [
+              "textbox, Email, placeholder Email",
+              "polite: Added a signer"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Name, placeholder Name"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:24:44.333Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/documenso/site.json",
+      "checkedAt": "2026-12-07T04:24:44.364Z",
+      "behaviour": {
+        "passed": 5,
+        "total": 9,
+        "checks": [
+          {
+            "id": "rec-fields-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-buttons-named",
+            "pass": false,
+            "note": "11 of 19 have no name: the drag handles, the remove buttons and the AI recipient button are icons only",
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-role-keyboard",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-add-focuses",
+            "pass": false,
+            "note": "recipients 4 → 5; focus stayed on button \"Add Signer\", so a keyboard user has to Tab back up to the new row",
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-reorder-keyboard",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-order-toggle",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "rec-focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-command-name",
+            "pass": false,
+            "note": "axe aria-command-name (serious): ARIA commands must have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-role-escape",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Email, jonah@bramwell-events.example, not invalid"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Name, Jonah Bramwell, not invalid"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, SIGNER, has popup listbox, not expanded, no autocomplete"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": [
+              "option, Needs to sign, selected, position 1, set size 5"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Needs to approve, not selected, position 2, set size 5"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "combobox, SIGNER, has popup listbox, not expanded, no autocomplete"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T03:56:26.012Z"
+      }
+    }
+  ]
+}

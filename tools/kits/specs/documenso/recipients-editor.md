@@ -213,3 +213,14 @@ state is driven by pressing Add Signer and typing the new row.
 
 - The group box's border and inner padding are read from the screenshots.
 - The dark options band colour is read from the screenshots.
+
+## 10. Revision 1 (after the first verify run)
+
+The first build matches the captures closely and passes every keyboard check. One behaviour
+differs from the original [R]:
+
+1. **Changing a role keeps the recipient's place.** Switching between Needs to sign, Needs to
+   approve, Needs to view and Can prepare leaves the recipient in the same signing group and
+   position. Only a change to or from "Receives copy" moves them (into the Receives Copy group, or
+   to the end of the numbered groups). The kit currently re-sorts: Jonah Bramwell changed from
+   signer to approver drops below Ines Okafor-Lind and Sam Whitlock.

@@ -230,6 +230,8 @@ export const DOCUMENSO_CHECKS: Record<string, Check> = {
     await dsoArrive(page, a);
     const role = page.locator(dsoIn(a, '[data-kesai-role], button[role="combobox"]')).first();
     await role.focus();
+    // Mark the button itself: picking a role may move its row.
+    await role.evaluate((e) => e.setAttribute("data-dso-role-start", ""));
     await page.keyboard.press("Enter");
     const opened = await page
       .locator('[role="listbox"]')
@@ -252,14 +254,22 @@ export const DOCUMENSO_CHECKS: Record<string, Check> = {
       .first()
       .isVisible()
       .catch(() => false));
-    const back = await role.evaluate((e) => e === document.activeElement).catch(() => false);
+    const back = await page.evaluate(
+      () => document.activeElement?.hasAttribute("data-dso-role-start") ?? false,
+    );
+    const kept = await page.evaluate(
+      ({ part, sel }) =>
+        document.querySelector(part)?.querySelector(sel)?.hasAttribute("data-dso-role-start") ??
+        false,
+      { part: a.part, sel: '[data-kesai-role], button[role="combobox"]' },
+    );
     const pass = opened && closed && back && /approve/i.test(picked);
     return {
       pass,
       note: pass
         ? undefined
         : `opened ${opened}, picked "${picked}", closed ${closed}, focus back ${back}`,
-      observed: { opened, picked, closed, back },
+      observed: { opened, picked, closed, back, keptPlace: kept },
     };
   },
 

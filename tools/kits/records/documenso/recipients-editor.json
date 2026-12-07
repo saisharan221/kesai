@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "card"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/recipients-editor.json",
+  "registryPath": "r/documenso/recipients-editor.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/recipients-editor.json",
+  "files": [
+    "components/documenso-recipients-editor.tsx",
+    "tests/recipients-editor.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired with fictional recipients. Pass recipients + onChange (or defaultRecipients), self for Add Myself, and onSuggest for the sparkle button.",
+  "theme": "Documenso's measured look as scoped --kre-* variables (light, and dark via .dark or the system); below 640px wide the header and rows wrap.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/recipients-editor.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:d90691c40a6ae2772c562a6ba6f9743e26ef432b5cbd8d368df77e54f2240e0a"
+}

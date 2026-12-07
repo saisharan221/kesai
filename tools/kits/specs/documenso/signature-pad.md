@@ -198,3 +198,23 @@ Spring catalogue".
 
 - The exact blur radius of the backdrop is read from the screenshots.
 - The underline colour of the active tab is read from the screenshots.
+
+## 10. Revision 1 (after the first verify run)
+
+The first build passes every keyboard check. The visual comparison found these differences from
+the captures. Each is a measured value or read from the screenshots; apply them and nothing else.
+
+1. **Title tracking**: the title has letter-spacing −0.45px (−0.025em at 18px). The kit has
+   −0.18px, so its title runs about 4% wider. [M]
+2. **Font features**: all text in the dialog uses `font-feature-settings: "calt", "rlig"`. [M]
+3. **Pen stroke**: the captured stroke is about 3.5–4 CSS px thick with rounded ends and joins,
+   and reads as smooth curves (no visible corners at the turns of a zig-zag). The kit's stroke
+   renders about 1.5 CSS px thick at a device pixel ratio of 1.5 with visible corners: check that
+   the canvas backing store is scaled by `devicePixelRatio` and the line width is in CSS px. [S]
+4. **Colour menu trigger**: 68 × 24, padding 2px, radius 6px, 14px weight 400 in the main text
+   colour; the dot is about 12px across. [M][S]
+5. **Clear Signature**: 11px on a 16.5px line. [M]
+
+Known gap, not to be copied: Documenso's ink lands about 11% short of the pointer towards the
+pad's top-left at a device pixel ratio of 1.5 (its stroke is not drawn under the pen). The kit
+draws under the pointer; keep that.
