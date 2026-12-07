@@ -65,7 +65,9 @@ for (const u of css.matchAll(/@utility ([\w-]+) \{([^}]*)\}/g)) {
 
 const rename = (v: string) => v.replace(/var\(--([\w-]+)\)/g, (_, n) => `var(--medusa-${n})`);
 const mentions = (src: string, token: string) =>
-  new RegExp(`(^|[^\\w-])([\\w-]+-)?${token.replace(/[-]/g, "\\-")}(?![\\w-])`).test(src);
+  new RegExp(
+    `(^|[^\\w-])([\\w-]+-)?${token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`,
+  ).test(src);
 
 for (const part of process.argv.slice(2)) {
   const dir = path.join(ITEMS, part);
