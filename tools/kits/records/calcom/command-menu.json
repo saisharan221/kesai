@@ -8,10 +8,7 @@
   "registryUrl": "http://localhost:3421/r/calcom/command-menu.json",
   "registryPath": "r/calcom/command-menu.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/command-menu.json",
-  "files": [
-    "components/calcom-command-menu.tsx",
-    "tests/calcom-command-menu.kesai.spec.ts"
-  ],
+  "files": ["components/calcom-command-menu.tsx", "tests/calcom-command-menu.kesai.spec.ts"],
   "fixes": [
     {
       "check": "dialog-named",
@@ -29,5 +26,5 @@
     "specPath": "tools/kits/specs/calcom/command-menu.md",
     "builderSawSource": false
   },
-  "hash": "kh1:sha256:ac347a79eb19d3a19d0af8eb9f393f1dbabe591f9bb787c061c5ed36a474ad29"
+  "hash": "kh1:sha256:08fe27191c6afdae680eddf95b53d126cb2ee345ed86684d4114d39f0ac3d57f"
 }

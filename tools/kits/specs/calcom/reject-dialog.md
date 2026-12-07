@@ -93,18 +93,18 @@ fixes all three:
 
 ## 6. Measured values
 
-| Token            | Light                 | Dark                  |
-| ---------------- | --------------------- | --------------------- |
-| dialog           | #ffffff, r 16         | #0f0f0f               |
-| overlay          | #262626 at 70%        | #262626 at 80%        |
-| title            | #070a0d               | #fafafa               |
-| subtitle, optional | #6b7280             | #a3a3a3               |
-| label            | #070a0d               | #fafafa               |
-| textarea border  | #9ca3b0               | #737373               |
-| textarea text    | #3c3e44               | #d4d4d4               |
-| footer fill      | #f9fafb               | #171717               |
-| Close            | #fff, 1px #d1d5db, text #3c3e44 | #0f0f0f, 1px #4d4d4d, text #d4d4d4 |
-| Reject           | #292929, text #fff    | #fafafa, text #000    |
+| Token              | Light                           | Dark                               |
+| ------------------ | ------------------------------- | ---------------------------------- |
+| dialog             | #ffffff, r 16                   | #0f0f0f                            |
+| overlay            | #262626 at 70%                  | #262626 at 80%                     |
+| title              | #070a0d                         | #fafafa                            |
+| subtitle, optional | #6b7280                         | #a3a3a3                            |
+| label              | #070a0d                         | #fafafa                            |
+| textarea border    | #9ca3b0                         | #737373                            |
+| textarea text      | #3c3e44                         | #d4d4d4                            |
+| footer fill        | #f9fafb                         | #171717                            |
+| Close              | #fff, 1px #d1d5db, text #3c3e44 | #0f0f0f, 1px #4d4d4d, text #d4d4d4 |
+| Reject             | #292929, text #fff              | #fafafa, text #000                 |
 
 Font: Inter (system sans fallback); title in a display face.
 

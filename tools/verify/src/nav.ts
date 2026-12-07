@@ -16,10 +16,7 @@ const nvPause = (page: Page, ms: number) => page.waitForTimeout(ms);
 
 async function nvReady(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
-  await page
-    .locator(`${a.part} ${a.item}`)
-    .first()
-    .waitFor({ state: "visible", timeout: 30_000 });
+  await page.locator(`${a.part} ${a.item}`).first().waitFor({ state: "visible", timeout: 30_000 });
   await nvPause(page, 300);
 }
 
@@ -166,7 +163,7 @@ export const NAV_CHECKS: Record<string, Check> = {
       };
     });
     const visible = (s: { outline: string; shadow: string } | null) =>
-      !!s && (!!s.outline && !/^0px/.test(s.outline) ? true : /\dpx/.test(s.shadow));
+      !!s && (s.outline && !/^0px/.test(s.outline) ? true : /\dpx/.test(s.shadow));
     const pass =
       !!focused &&
       visible(focused) &&

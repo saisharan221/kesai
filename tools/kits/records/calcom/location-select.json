@@ -8,10 +8,7 @@
   "registryUrl": "http://localhost:3421/r/calcom/location-select.json",
   "registryPath": "r/calcom/location-select.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/location-select.json",
-  "files": [
-    "components/calcom-location-select.tsx",
-    "tests/calcom-location-select.kesai.spec.ts"
-  ],
+  "files": ["components/calcom-location-select.tsx", "tests/calcom-location-select.kesai.spec.ts"],
   "fixes": [
     {
       "check": "highlight-announced",

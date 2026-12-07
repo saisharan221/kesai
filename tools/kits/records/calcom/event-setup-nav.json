@@ -8,10 +8,7 @@
   "registryUrl": "http://localhost:3421/r/calcom/event-setup-nav.json",
   "registryPath": "r/calcom/event-setup-nav.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/event-setup-nav.json",
-  "files": [
-    "components/calcom-event-setup-nav.tsx",
-    "tests/event-setup-nav.kesai.spec.ts"
-  ],
+  "files": ["components/calcom-event-setup-nav.tsx", "tests/event-setup-nav.kesai.spec.ts"],
   "fixes": [
     {
       "check": "nav-named",

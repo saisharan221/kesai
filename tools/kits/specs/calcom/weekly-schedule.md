@@ -87,7 +87,7 @@ button. Apply sets those days to this day's ranges. Escape closes it.
 | hover    | light, dark        | Pointer over Monday's plus button: tinted square behind it          |
 | focus    | light, dark        | Keyboard focus on Monday's switch: a ring around the track          |
 | selected | light, dark, phone | Saturday switched on: its row shows 09:00–17:00 with plus and copy  |
-| open     | light, dark        | Monday's start time list open, 09:00 checked                         |
+| open     | light, dark        | Monday's start time list open, 09:00 checked                        |
 | filled   | light, dark        | Monday's plus pressed: a second range 17:00–18:00 with remove icons |
 
 ## 5. Keyboard and accessibility
@@ -113,26 +113,26 @@ and `label`. The kit fixes these:
 
 ### Light [M]
 
-| Token                   | Value                                   |
-| ----------------------- | --------------------------------------- |
-| card border             | 1px #e5e7eb, radius 8px, no fill        |
-| day name                | #3c3e44, 14px/20px                      |
-| switch on / off track   | #292929 / #e5e7eb; thumb #ffffff        |
-| field border / text     | #d1d5db / #3c3e44 (14px)                |
-| icon buttons            | icon #3c3e44; hover bg #eeeff2, border #e5e7eb |
-| focus (Cal.com)         | a 2px white gap then a ring (switch); browser default elsewhere |
+| Token                 | Value                                                           |
+| --------------------- | --------------------------------------------------------------- |
+| card border           | 1px #e5e7eb, radius 8px, no fill                                |
+| day name              | #3c3e44, 14px/20px                                              |
+| switch on / off track | #292929 / #e5e7eb; thumb #ffffff                                |
+| field border / text   | #d1d5db / #3c3e44 (14px)                                        |
+| icon buttons          | icon #3c3e44; hover bg #eeeff2, border #e5e7eb                  |
+| focus (Cal.com)       | a 2px white gap then a ring (switch); browser default elsewhere |
 
 ### Dark [M]
 
-| Token                   | Value                                   |
-| ----------------------- | --------------------------------------- |
-| card border             | 1px #262626                             |
-| day name                | #d4d4d4                                 |
-| switch on               | track #e1e1e1, thumb #000000            |
-| switch off              | track #404040, thumb #0f0f0f            |
-| field border / text     | #4d4d4d / #ffffff                       |
-| icon buttons            | icon #d4d4d4; hover bg #262626, border #262626 |
-| page behind             | #101010                                 |
+| Token               | Value                                          |
+| ------------------- | ---------------------------------------------- |
+| card border         | 1px #262626                                    |
+| day name            | #d4d4d4                                        |
+| switch on           | track #e1e1e1, thumb #000000                   |
+| switch off          | track #404040, thumb #0f0f0f                   |
+| field border / text | #4d4d4d / #ffffff                              |
+| icon buttons        | icon #d4d4d4; hover bg #262626, border #262626 |
+| page behind         | #101010                                        |
 
 Font: Inter (system sans fallback).
 
@@ -147,14 +147,14 @@ that line too. Off days are a single line. Row groups are 16px apart.
 Inside the card, which carries `data-kesai-part="weekly-schedule"` (no `data-kesai-trigger`: the
 editor is always on the page):
 
-| Hook                          | On                                                  |
-| ----------------------------- | --------------------------------------------------- |
-| `data-kesai-weekday="monday"` | each day's row (lower-case English weekday)          |
-| `role="switch"`               | the day's switch, inside its row                     |
+| Hook                          | On                                                             |
+| ----------------------------- | -------------------------------------------------------------- |
+| `data-kesai-weekday="monday"` | each day's row (lower-case English weekday)                    |
+| `role="switch"`               | the day's switch, inside its row                               |
 | `data-kesai-time`             | each start and end field (its value or text is the time shown) |
-| `data-kesai-add`              | each row's plus                                      |
-| `data-kesai-copy`             | each row's copy button                               |
-| `data-kesai-target`           | state targets for the visual check (below)           |
+| `data-kesai-add`              | each row's plus                                                |
+| `data-kesai-copy`             | each row's copy button                                         |
+| `data-kesai-target`           | state targets for the visual check (below)                     |
 
 State targets (set by the demo, through a prop, so the kit stays clean): Monday's plus gets
 `hover` and `filled`, Monday's switch `focus`, Saturday's switch `selected`, Monday's start field

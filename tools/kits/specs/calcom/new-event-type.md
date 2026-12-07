@@ -84,12 +84,12 @@ is the dialog box, 560x614 at desktop, centred (x 440, y 143 at 1440x900); on ph
 
 ## 4. States (what the captures show)
 
-| State   | Variants           | What                                                         |
-| ------- | ------------------ | ------------------------------------------------------------ |
-| default | light, dark, phone | Just opened: the empty form, 15 minutes prefilled            |
-| focus   | light, dark        | Tab from Title into the URL field: its ring                  |
-| filled  | light, dark, phone | "Portfolio review" typed in Title; the slug follows          |
-| hover   | light, dark        | Pointer over Continue                                        |
+| State   | Variants           | What                                                |
+| ------- | ------------------ | --------------------------------------------------- |
+| default | light, dark, phone | Just opened: the empty form, 15 minutes prefilled   |
+| focus   | light, dark        | Tab from Title into the URL field: its ring         |
+| filled  | light, dark, phone | "Portfolio review" typed in Title; the slug follows |
+| hover   | light, dark        | Pointer over Continue                               |
 
 ## 5. Keyboard and accessibility
 
@@ -111,14 +111,14 @@ page body, and its fields show no visible focus ring to the suite. The kit:
 
 ## 6. Measured values
 
-| Token            | Light                 | Dark                  |
-| ---------------- | --------------------- | --------------------- |
-| dialog           | #ffffff, r 16         | #0f0f0f               |
-| title, label     | #070a0d               | #fafafa               |
-| subtitle, Close  | #6b7280               | #a3a3a3               |
-| input            | #fff, 1px #d1d5db, text #3c3e44 | #0f0f0f, 1px #4d4d4d, text #d4d4d4 |
-| prefix, suffix   | #9ca3b0 (raise for contrast) | #a3a3a3        |
-| Continue         | #292929, text #fff    | #fafafa, text #000    |
+| Token           | Light                           | Dark                               |
+| --------------- | ------------------------------- | ---------------------------------- |
+| dialog          | #ffffff, r 16                   | #0f0f0f                            |
+| title, label    | #070a0d                         | #fafafa                            |
+| subtitle, Close | #6b7280                         | #a3a3a3                            |
+| input           | #fff, 1px #d1d5db, text #3c3e44 | #0f0f0f, 1px #4d4d4d, text #d4d4d4 |
+| prefix, suffix  | #9ca3b0 (raise for contrast)    | #a3a3a3                            |
+| Continue        | #292929, text #fff              | #fafafa, text #000                 |
 
 Font: Inter (system sans fallback); title in a display face.
 

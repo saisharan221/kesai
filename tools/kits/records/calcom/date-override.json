@@ -8,10 +8,7 @@
   "registryUrl": "http://localhost:3421/r/calcom/date-override.json",
   "registryPath": "r/calcom/date-override.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/date-override.json",
-  "files": [
-    "components/calcom-date-override.tsx",
-    "tests/date-override.kesai.spec.ts"
-  ],
+  "files": ["components/calcom-date-override.tsx", "tests/date-override.kesai.spec.ts"],
   "fixes": [
     {
       "check": "dialog-named",

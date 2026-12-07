@@ -8,10 +8,7 @@
   "registryUrl": "http://localhost:3421/r/calcom/embed-dialog.json",
   "registryPath": "r/calcom/embed-dialog.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/embed-dialog.json",
-  "files": [
-    "components/calcom-embed-dialog.tsx",
-    "tests/calcom-embed-dialog.kesai.spec.ts"
-  ],
+  "files": ["components/calcom-embed-dialog.tsx", "tests/calcom-embed-dialog.kesai.spec.ts"],
   "fixes": [
     {
       "check": "menu-enter-opens",

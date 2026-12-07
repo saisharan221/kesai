@@ -60,11 +60,11 @@ page, copy link, "…"). The part is the menu; the trigger group is part of the 
 
 ## 4. States (what the captures show)
 
-| State   | Variants    | What                                                            |
-| ------- | ----------- | --------------------------------------------------------------- |
-| default | light, dark | Just opened by pointer: no row highlighted                      |
-| hover   | light, dark | Pointer over Duplicate: a grey row                              |
-| focus   | light, dark | Opened with the keyboard, Arrow Down twice: Embed highlighted   |
+| State   | Variants    | What                                                          |
+| ------- | ----------- | ------------------------------------------------------------- |
+| default | light, dark | Just opened by pointer: no row highlighted                    |
+| hover   | light, dark | Pointer over Duplicate: a grey row                            |
+| focus   | light, dark | Opened with the keyboard, Arrow Down twice: Embed highlighted |
 
 ## 5. Keyboard and accessibility
 
@@ -90,36 +90,36 @@ match:
 
 ### Light [M]
 
-| Token          | Value                                        |
-| -------------- | -------------------------------------------- |
-| menu           | #ffffff, 1px #e5e7eb, radius 14, padding 4   |
-| row            | 32px, padding 8, 14px/20px #3c3e44, radius 10 |
-| highlight      | #edeff1                                      |
-| rule           | 1px #e5e7eb                                  |
-| delete         | #811d1d                                      |
-| trigger        | 36x36, #fff, 1px #d1d5db, icon #3c3e44       |
+| Token     | Value                                         |
+| --------- | --------------------------------------------- |
+| menu      | #ffffff, 1px #e5e7eb, radius 14, padding 4    |
+| row       | 32px, padding 8, 14px/20px #3c3e44, radius 10 |
+| highlight | #edeff1                                       |
+| rule      | 1px #e5e7eb                                   |
+| delete    | #811d1d                                       |
+| trigger   | 36x36, #fff, 1px #d1d5db, icon #3c3e44        |
 
 ### Dark [M]
 
-| Token          | Value                                        |
-| -------------- | -------------------------------------------- |
-| menu           | #0f0f0f, 1px #262626                         |
-| row            | #d4d4d4                                      |
-| highlight      | #262626                                      |
-| rule           | 1px #404040                                  |
-| delete         | #f9e3e1                                      |
-| trigger        | #0f0f0f, 1px #4d4d4d, icon #d4d4d4           |
+| Token     | Value                              |
+| --------- | ---------------------------------- |
+| menu      | #0f0f0f, 1px #262626               |
+| row       | #d4d4d4                            |
+| highlight | #262626                            |
+| rule      | 1px #404040                        |
+| delete    | #f9e3e1                            |
+| trigger   | #0f0f0f, 1px #4d4d4d, icon #d4d4d4 |
 
 Font: Inter (system sans fallback). Page behind: light #ffffff, dark #101010.
 
 ## 7. Test hooks (required)
 
-| Hook                              | On                                                    |
-| --------------------------------- | ----------------------------------------------------- |
-| `data-kesai-trigger`              | the "…" button                                        |
-| `data-kesai-part="event-type-menu"` | the open menu (role=menu), only rendered while open |
-| `data-kesai-item`                 | each menuitem; the highlighted one has `data-highlighted` (Radix does this) |
-| `data-kesai-target`               | state targets (below)                                 |
+| Hook                                | On                                                                          |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| `data-kesai-trigger`                | the "…" button                                                              |
+| `data-kesai-part="event-type-menu"` | the open menu (role=menu), only rendered while open                         |
+| `data-kesai-item`                   | each menuitem; the highlighted one has `data-highlighted` (Radix does this) |
+| `data-kesai-target`                 | state targets (below)                                                       |
 
 State targets (set by the demo through a prop): Duplicate gets `hover`, Embed gets `focus`.
 

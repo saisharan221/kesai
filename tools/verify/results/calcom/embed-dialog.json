@@ -1,0 +1,604 @@
+{
+  "behaviour": {
+    "passed": 7,
+    "total": 8,
+    "checks": [
+      {
+        "id": "menu-enter-opens",
+        "pass": false,
+        "note": "No automated check exists for \"menu-enter-opens\"",
+        "kind": "keyboard"
+      },
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.96,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.95
+      }
+    ],
+    "size": {
+      "score": 0.999,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1120,
+            "h": 469
+          },
+          "original": {
+            "w": 1120,
+            "h": 469
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1120,
+            "h": 469
+          },
+          "original": {
+            "w": 1120,
+            "h": 469
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1120,
+            "h": 469
+          },
+          "original": {
+            "w": 1120,
+            "h": 469
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1120,
+            "h": 469
+          },
+          "original": {
+            "w": 1120,
+            "h": 469
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 1120,
+            "h": 469
+          },
+          "original": {
+            "w": 1120,
+            "h": 469
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 1120,
+            "h": 469
+          },
+          "original": {
+            "w": 1120,
+            "h": 469
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T03:32:25.688Z",
+  "kitHash": "kh1:sha256:8ce029a3e27b59b193fdbcc64a9da2ff7b18cba8db9e26f223bca58cb2330265",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/embed-dialog/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/embed-dialog/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/embed-dialog/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/embed-dialog/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/embed-dialog/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/embed-dialog/kit-focus-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 8,
+      "checks": [
+        {
+          "id": "menu-enter-opens",
+          "pass": false,
+          "note": "the Embed row takes the highlight, but Enter closes the menu and no dialog opens: only a pointer click reaches it",
+          "kind": "keyboard"
+        },
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": false,
+          "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "focus went to the page body",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "no ring on: Inline embedLoads your event type directly inline with your",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T03:32:29.893Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3441/demo/?part=calcom/embed-dialog",
+      "checkedAt": "2026-12-07T03:32:25.688Z",
+      "kitHash": "kh1:sha256:8ce029a3e27b59b193fdbcc64a9da2ff7b18cba8db9e26f223bca58cb2330265",
+      "behaviour": {
+        "passed": 7,
+        "total": 8,
+        "checks": [
+          {
+            "id": "menu-enter-opens",
+            "pass": false,
+            "note": "No automated check exists for \"menu-enter-opens\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Inline embedLoads your event type directly inline with your ",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "How do you want to add Cal.com to your site?",
+              "labelledby": "_r_0_-title"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Embed",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Floating pop-up buttonPuts a floating button on your site th\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Pop up via element clickOpen your calendar as a dialog when \"",
+                "visible": true
+              },
+              {
+                "name": "button \"Email embedSelect a few available times and embed them in yo\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Inline embedLoads your event type directly inline with your \"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 96,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.989,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1120,
+                "h": 469
+              },
+              "original": {
+                "w": 1120,
+                "h": 469
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.964,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1120,
+                "h": 469
+              },
+              "original": {
+                "w": 1120,
+                "h": 469
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.99,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1120,
+                "h": 469
+              },
+              "original": {
+                "w": 1120,
+                "h": 469
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.966,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1120,
+                "h": 469
+              },
+              "original": {
+                "w": 1120,
+                "h": 469
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1120,
+                "h": 469
+              },
+              "original": {
+                "w": 1120,
+                "h": 469
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 95,
+            "structure": 0.973,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1120,
+                "h": 469
+              },
+              "original": {
+                "w": 1120,
+                "h": 469
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, How do you want to add Cal.com to your site?, Choose one of the following ways to put Cal.com on your site.",
+              "button, Inline embed, Loads your event type directly inline with your other website content."
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Floating pop-up button, Puts a floating button on your site that triggers a modal with your event type."
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Pop up via element click, Open your calendar as a dialog when someone clicks an element."
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Embed, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T03:32:29.864Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/calcom/site.json",
+      "checkedAt": "2026-12-07T03:32:29.893Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 8,
+        "checks": [
+          {
+            "id": "menu-enter-opens",
+            "pass": false,
+            "note": "the Embed row takes the highlight, but Enter closes the menu and no dialog opens: only a pointer click reaches it",
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": false,
+            "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "focus went to the page body",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "no ring on: Inline embedLoads your event type directly inline with your",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "menu, orientated vertically",
+              "menuitem, Embed, position 3, set size 4",
+              "button, Embed",
+              "button, not expanded, has popup menu",
+              "dialog",
+              "button, Inline embed Loads your event type directly inline with your other website content."
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Floating pop-up button Puts a floating button on your site that triggers a modal with your event type."
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Pop up via element click Open your calendar as a dialog when someone clicks an element."
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T02:25:59.183Z"
+      }
+    }
+  ]
+}

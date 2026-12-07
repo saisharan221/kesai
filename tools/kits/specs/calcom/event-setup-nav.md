@@ -71,12 +71,12 @@ on a grey fill with a chevron. The part (what the visual check crops) is the col
 
 ## 4. States (what the captures show)
 
-| State    | Variants    | What                                                    |
-| -------- | ----------- | ------------------------------------------------------- |
-| default  | light, dark | Basics current: grey fill and chevron                   |
-| hover    | light, dark | Pointer over Limits: a lighter grey fill                |
-| focus    | light, dark | Tab from the page start onto Basics                     |
-| selected | light, dark | Availability clicked: the fill and chevron move to it   |
+| State    | Variants    | What                                                  |
+| -------- | ----------- | ----------------------------------------------------- |
+| default  | light, dark | Basics current: grey fill and chevron                 |
+| hover    | light, dark | Pointer over Limits: a lighter grey fill              |
+| focus    | light, dark | Tab from the page start onto Basics                   |
+| selected | light, dark | Availability clicked: the fill and chevron move to it |
 
 ## 5. Keyboard and accessibility
 
@@ -93,23 +93,23 @@ navigates (and the page has a second nav with the same name). The kit:
 
 ## 6. Measured values
 
-| Token            | Light     | Dark      |
-| ---------------- | --------- | --------- |
-| page behind      | #ffffff   | #0f0f0f   |
-| current fill     | #eeeff2   | #262626   |
-| current text     | #070a0d   | #fafafa   |
-| other text       | #3c3e44   | #d4d4d4   |
-| chevron          | #3c3e44   | #d4d4d4   |
+| Token        | Light   | Dark    |
+| ------------ | ------- | ------- |
+| page behind  | #ffffff | #0f0f0f |
+| current fill | #eeeff2 | #262626 |
+| current text | #070a0d | #fafafa |
+| other text   | #3c3e44 | #d4d4d4 |
+| chevron      | #3c3e44 | #d4d4d4 |
 
 Font: Inter (system sans fallback).
 
 ## 7. Test hooks (required)
 
-| Hook                                | On                                      |
-| ----------------------------------- | --------------------------------------- |
+| Hook                                | On                                        |
+| ----------------------------------- | ----------------------------------------- |
 | `data-kesai-part="event-setup-nav"` | the `<nav>` (a standing part, no trigger) |
-| `data-kesai-item`                   | each link                               |
-| `data-kesai-target`                 | state targets (below)                   |
+| `data-kesai-item`                   | each link                                 |
+| `data-kesai-target`                 | state targets (below)                     |
 
 State targets (set by the demo through a prop): Limits gets `hover`; Basics gets `focus`;
 Availability gets `selected` (the demo clicks it).

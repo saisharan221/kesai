@@ -67,11 +67,11 @@ list; the field is its trigger and is part of the kit.
 
 ## 4. States (what the captures show)
 
-| State   | Variants           | What                                                                 |
-| ------- | ------------------ | -------------------------------------------------------------------- |
+| State   | Variants           | What                                                                       |
+| ------- | ------------------ | -------------------------------------------------------------------------- |
 | default | light, dark, phone | Just opened: the current place (In Person (Organizer Address)) highlighted |
-| hover   | light, dark        | Pointer over Link meeting: a grey row                                |
-| focus   | light, dark        | Arrow Down twice from the current place: highlight on Link meeting   |
+| hover   | light, dark        | Pointer over Link meeting: a grey row                                      |
+| focus   | light, dark        | Arrow Down twice from the current place: highlight on Link meeting         |
 
 ## 5. Keyboard and accessibility
 
@@ -95,26 +95,26 @@ the combobox pattern:
 
 ## 6. Measured values
 
-| Token           | Light                  | Dark                   |
-| --------------- | ---------------------- | ---------------------- |
-| list            | #ffffff, 1px #e5e7eb, r 10 | #0f0f0f, 1px #262626 |
-| text / icons    | #3c3e44                | #d4d4d4                |
-| highlight       | #f3f4f6                | #262626                |
-| current place   | #e5e7eb                | #404040                |
-| field border    | #d1d5db (open #292929) | #4d4d4d (open #e5e5e5) |
-| page card behind| #ffffff, 1px #e5e7eb   | #0f0f0f, 1px #262626   |
+| Token            | Light                      | Dark                   |
+| ---------------- | -------------------------- | ---------------------- |
+| list             | #ffffff, 1px #e5e7eb, r 10 | #0f0f0f, 1px #262626   |
+| text / icons     | #3c3e44                    | #d4d4d4                |
+| highlight        | #f3f4f6                    | #262626                |
+| current place    | #e5e7eb                    | #404040                |
+| field border     | #d1d5db (open #292929)     | #4d4d4d (open #e5e5e5) |
+| page card behind | #ffffff, 1px #e5e7eb       | #0f0f0f, 1px #262626   |
 
 Font: Inter (system sans fallback).
 
 ## 7. Test hooks (required)
 
-| Hook                                | On                                            |
-| ----------------------------------- | --------------------------------------------- |
-| `data-kesai-trigger`                | the field (combobox)                          |
-| `data-kesai-input`                  | the same field (focus stays here)             |
-| `data-kesai-part="location-select"` | the open list box (rendered only while open)  |
+| Hook                                | On                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------ |
+| `data-kesai-trigger`                | the field (combobox)                                                                 |
+| `data-kesai-input`                  | the same field (focus stays here)                                                    |
+| `data-kesai-part="location-select"` | the open list box (rendered only while open)                                         |
 | `data-kesai-item`                   | each option; the highlighted one `data-highlighted` and the field's activedescendant |
-| `data-kesai-target`                 | state targets (below)                         |
+| `data-kesai-target`                 | state targets (below)                                                                |
 
 Set `data-kesai-open-key="ArrowDown"` on the trigger so the suite opens it as the original was
 opened. State targets (set by the demo through a prop): Link meeting gets `hover` and `focus`.

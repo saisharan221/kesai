@@ -54,10 +54,10 @@ switch only (not the Filter button beside it, nor the list).
 
 | State    | Variants           | What                                                  |
 | -------- | ------------------ | ----------------------------------------------------- |
-| default  | light, dark, phone | Upcoming picked                                        |
-| hover    | light, dark        | Pointer over Past: its label darkens                   |
-| focus    | light, dark        | Keyboard focus on Upcoming: a ring around the segment  |
-| selected | light, dark, phone | Unconfirmed picked: the raised segment moves to it     |
+| default  | light, dark, phone | Upcoming picked                                       |
+| hover    | light, dark        | Pointer over Past: its label darkens                  |
+| focus    | light, dark        | Keyboard focus on Upcoming: a ring around the segment |
+| selected | light, dark, phone | Unconfirmed picked: the raised segment moves to it    |
 
 ## 5. Keyboard and accessibility
 
@@ -74,14 +74,14 @@ pattern:
 
 ## 6. Measured values
 
-| Token            | Light                    | Dark                     |
-| ---------------- | ------------------------ | ------------------------ |
-| track            | rgba(0,0,0,.04) → #f6f6f6 | rgba(255,255,255,.06) → #1d1d1d |
-| option text      | #3c3e44                  | #d4d4d4                  |
-| picked fill      | #ffffff                  | #0f0f0f                  |
-| picked border    | 1px #e5e7eb              | 1px #262626              |
-| hover text       | #070a0d                  | #fafafa                  |
-| page behind      | #ffffff                  | #0f0f0f                  |
+| Token         | Light                     | Dark                            |
+| ------------- | ------------------------- | ------------------------------- |
+| track         | rgba(0,0,0,.04) → #f6f6f6 | rgba(255,255,255,.06) → #1d1d1d |
+| option text   | #3c3e44                   | #d4d4d4                         |
+| picked fill   | #ffffff                   | #0f0f0f                         |
+| picked border | 1px #e5e7eb               | 1px #262626                     |
+| hover text    | #070a0d                   | #fafafa                         |
+| page behind   | #ffffff                   | #0f0f0f                         |
 
 Font: Inter (system sans fallback).
 
@@ -89,11 +89,11 @@ Font: Inter (system sans fallback).
 
 A standing part (no `data-kesai-trigger`):
 
-| Hook                               | On                                  |
-| ---------------------------------- | ----------------------------------- |
-| `data-kesai-part="bookings-tabs"`  | the radiogroup (the track)          |
-| `data-kesai-item`                  | each option (the picked one `aria-checked="true"`) |
-| `data-kesai-target`                | state targets (below)               |
+| Hook                              | On                                                 |
+| --------------------------------- | -------------------------------------------------- |
+| `data-kesai-part="bookings-tabs"` | the radiogroup (the track)                         |
+| `data-kesai-item`                 | each option (the picked one `aria-checked="true"`) |
+| `data-kesai-target`               | state targets (below)                              |
 
 State targets (set by the demo through a prop): Past gets `hover`, Upcoming gets `focus`,
 Unconfirmed gets `selected`.

@@ -85,12 +85,12 @@ with a copyright line at the bottom. The part (what the visual check crops) is t
 
 ## 4. States (what the captures show)
 
-| State   | Variants    | What                                                         |
-| ------- | ----------- | ------------------------------------------------------------ |
-| default | light, dark | Event types current; Bookings shows 2                        |
-| hover   | light, dark | Pointer over Availability: a grey fill                       |
-| focus   | light, dark | Tab from the page start onto Event types: a ring             |
-| open    | light, dark | Apps clicked: App store and Installed apps unfold under it   |
+| State   | Variants    | What                                                       |
+| ------- | ----------- | ---------------------------------------------------------- |
+| default | light, dark | Event types current; Bookings shows 2                      |
+| hover   | light, dark | Pointer over Availability: a grey fill                     |
+| focus   | light, dark | Tab from the page start onto Event types: a ring           |
+| open    | light, dark | Apps clicked: App store and Installed apps unfold under it |
 
 ## 5. Keyboard and accessibility
 
@@ -116,24 +116,24 @@ And keeps what it gets right:
 
 ## 6. Measured values
 
-| Token           | Light    | Dark     |
-| --------------- | -------- | -------- |
-| column          | #f6f7f9  | #171717  |
-| page beside it  | #ffffff  | #0f0f0f  |
-| current fill    | #e5e7eb  | #404040  |
-| current text    | #070a0d  | #fafafa  |
-| link text/icons | #3c3e44  | #d4d4d4  |
-| user name       | #000000  | #ffffff  |
+| Token           | Light   | Dark    |
+| --------------- | ------- | ------- |
+| column          | #f6f7f9 | #171717 |
+| page beside it  | #ffffff | #0f0f0f |
+| current fill    | #e5e7eb | #404040 |
+| current text    | #070a0d | #fafafa |
+| link text/icons | #3c3e44 | #d4d4d4 |
+| user name       | #000000 | #ffffff |
 
 Font: Inter (system sans fallback).
 
 ## 7. Test hooks (required)
 
-| Hook                              | On                                                   |
-| --------------------------------- | ---------------------------------------------------- |
-| `data-kesai-part="shell-sidebar"` | the column (`<aside>`); a standing part, no trigger  |
-| `data-kesai-item`                 | each top-level link and group toggle in the `<nav>`  |
-| `data-kesai-target`               | state targets (below)                                |
+| Hook                              | On                                                  |
+| --------------------------------- | --------------------------------------------------- |
+| `data-kesai-part="shell-sidebar"` | the column (`<aside>`); a standing part, no trigger |
+| `data-kesai-item`                 | each top-level link and group toggle in the `<nav>` |
+| `data-kesai-target`               | state targets (below)                               |
 
 State targets (set by the demo through a prop): Availability gets `hover`; Event types gets
 `focus`; the Apps toggle gets `open` (the demo clicks it).

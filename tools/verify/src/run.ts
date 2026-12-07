@@ -253,21 +253,37 @@ async function renderPart(
     : padded(bb, st.pad, vp);
   // The same margin build-sites gives the original crop, in CSS px at this density.
   const m = st.margin / dpr;
-  // Edges on whole device pixels, as build-sites crops the original in image px: a fractional
-  // clip (a part on the viewport edge, 238.67 CSS px at 1.5x) comes back a pixel short with a
-  // blank last column, which stretches the render against the original.
-  const snap = (v: number) => Math.round(v * dpr) / dpr;
-  const x = snap(Math.max(0, r.x - m));
-  const y = snap(Math.max(0, r.y - m));
-  const shot = await page.screenshot({
+  // Cut on whole device pixels, as build-sites crops the original in image px. Playwright clips
+  // on whole CSS px, so a fractional edge (a part on the viewport edge: 238.67 CSS px at 1.5x)
+  // came back a pixel short and stretched the render against the original. Shoot the covering
+  // whole-CSS-px area, then cut the exact device pixels from it.
+  const left = Math.round(Math.max(0, r.x - m) * dpr);
+  const top = Math.round(Math.max(0, r.y - m) * dpr);
+  const right = Math.round(Math.min(vp.width, r.x + r.w + m) * dpr);
+  const bottom = Math.round(Math.min(vp.height, r.y + r.h + m) * dpr);
+  const cx = Math.floor(left / dpr);
+  const cy = Math.floor(top / dpr);
+  const area = await page.screenshot({
     animations: "disabled",
     clip: {
-      x,
-      y,
-      width: snap(Math.min(vp.width, r.x + r.w + m)) - x,
-      height: snap(Math.min(vp.height, r.y + r.h + m)) - y,
+      x: cx,
+      y: cy,
+      width: Math.min(vp.width, Math.ceil(right / dpr)) - cx,
+      height: Math.min(vp.height, Math.ceil(bottom / dpr)) - cy,
     },
   });
+  const meta = await sharp(area).metadata();
+  const ox = left - Math.round(cx * dpr);
+  const oy = top - Math.round(cy * dpr);
+  const shot = await sharp(area)
+    .extract({
+      left: ox,
+      top: oy,
+      width: Math.min(right - left, (meta.width ?? 0) - ox),
+      height: Math.min(bottom - top, (meta.height ?? 0) - oy),
+    })
+    .png()
+    .toBuffer();
   return { shot, box };
 }
 

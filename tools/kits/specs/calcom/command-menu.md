@@ -72,12 +72,12 @@ Escape or ⌘K closes. No phone capture: the menu is a desktop feature.
 
 ## 4. States (what the captures show)
 
-| State    | Variants    | What                                                                  |
-| -------- | ----------- | --------------------------------------------------------------------- |
-| default  | light, dark | Just opened: empty field, Upcoming first, first row highlighted       |
-| hover    | light, dark | Pointer over the fourth row: the highlight follows the pointer        |
-| selected | light, dark | Arrow Down three times: the highlight on the fourth row               |
-| filled   | light, dark | Typed "avail": only the availability rows remain, first highlighted    |
+| State    | Variants    | What                                                                |
+| -------- | ----------- | ------------------------------------------------------------------- |
+| default  | light, dark | Just opened: empty field, Upcoming first, first row highlighted     |
+| hover    | light, dark | Pointer over the fourth row: the highlight follows the pointer      |
+| selected | light, dark | Arrow Down three times: the highlight on the fourth row             |
+| filled   | light, dark | Typed "avail": only the availability rows remain, first highlighted |
 
 ## 5. Keyboard and accessibility
 
@@ -106,39 +106,39 @@ those:
 
 ### Light [M]
 
-| Token              | Value                                    |
-| ------------------ | ---------------------------------------- |
-| panel              | #ffffff, radius 6px, large shadow        |
-| rules              | 1px #e5e7eb                              |
-| field text / icon  | #3c3e44, 16px/24px                       |
-| heading            | #070a0d, 12px/16px w700 upper-case       |
-| row                | #3c3e44, 14px/20px; highlight #eeeff2    |
-| key chip           | 26x26, #fff, 1px rgba(0,0,0,.12), r 6, mono 14px #070a0d |
-| footer             | #6b7280 12px/16px                        |
+| Token             | Value                                                    |
+| ----------------- | -------------------------------------------------------- |
+| panel             | #ffffff, radius 6px, large shadow                        |
+| rules             | 1px #e5e7eb                                              |
+| field text / icon | #3c3e44, 16px/24px                                       |
+| heading           | #070a0d, 12px/16px w700 upper-case                       |
+| row               | #3c3e44, 14px/20px; highlight #eeeff2                    |
+| key chip          | 26x26, #fff, 1px rgba(0,0,0,.12), r 6, mono 14px #070a0d |
+| footer            | #6b7280 12px/16px                                        |
 
 ### Dark [M]
 
-| Token              | Value                                    |
-| ------------------ | ---------------------------------------- |
-| panel              | #0f0f0f                                  |
-| rules              | 1px #262626                              |
-| field text / icon  | #d4d4d4                                  |
-| heading            | #fafafa                                  |
-| row                | #d4d4d4; highlight #262626               |
-| key chip           | #0f0f0f, 1px rgba(255,255,255,.12), text #fafafa |
-| footer             | #a3a3a3                                  |
+| Token             | Value                                            |
+| ----------------- | ------------------------------------------------ |
+| panel             | #0f0f0f                                          |
+| rules             | 1px #262626                                      |
+| field text / icon | #d4d4d4                                          |
+| heading           | #fafafa                                          |
+| row               | #d4d4d4; highlight #262626                       |
+| key chip          | #0f0f0f, 1px rgba(255,255,255,.12), text #fafafa |
+| footer            | #a3a3a3                                          |
 
 Font: Inter (system sans fallback); key chips use the system monospace.
 
 ## 7. Test hooks (required)
 
-| Hook                                 | On                                                    |
-| ------------------------------------ | ----------------------------------------------------- |
-| `data-kesai-trigger` + `data-kesai-open-key="ControlOrMeta+k"` | a small "Search ⌘K" button in the demo page (it also opens the menu on click) |
-| `data-kesai-part="command-menu"`     | the panel (role=dialog), only rendered while open     |
-| `data-kesai-input`                   | the search field                                      |
-| `data-kesai-item`                    | every selectable row; the highlighted one `aria-selected="true"` (or `data-highlighted`) |
-| `data-kesai-target`                  | state targets (below)                                 |
+| Hook                                                           | On                                                                                       |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `data-kesai-trigger` + `data-kesai-open-key="ControlOrMeta+k"` | a small "Search ⌘K" button in the demo page (it also opens the menu on click)            |
+| `data-kesai-part="command-menu"`                               | the panel (role=dialog), only rendered while open                                        |
+| `data-kesai-input`                                             | the search field                                                                         |
+| `data-kesai-item`                                              | every selectable row; the highlighted one `aria-selected="true"` (or `data-highlighted`) |
+| `data-kesai-target`                                            | state targets (below)                                                                    |
 
 State targets (set by the demo through a prop): the fourth row gets `hover`, `selected` (the
 demo moves the highlight there), and the field gets `filled` (the demo types "avail").

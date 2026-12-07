@@ -75,11 +75,11 @@ check crops) is the dialog box, 1120x469, at x 160, y 216 at 1440x900.
 
 ## 4. States (what the captures show)
 
-| State   | Variants    | What                                                      |
-| ------- | ----------- | --------------------------------------------------------- |
-| default | light, dark | Just opened: the four cards                                |
-| hover   | light, dark | Pointer over the second card: a darker card               |
-| focus   | light, dark | Tab once from the first card: focus on the second         |
+| State   | Variants    | What                                              |
+| ------- | ----------- | ------------------------------------------------- |
+| default | light, dark | Just opened: the four cards                       |
+| hover   | light, dark | Pointer over the second card: a darker card       |
+| focus   | light, dark | Tab once from the first card: focus on the second |
 
 ## 5. Keyboard and accessibility
 
@@ -101,14 +101,14 @@ visible ring. The kit:
 
 ## 6. Measured values
 
-| Token          | Light                 | Dark                  |
-| -------------- | --------------------- | --------------------- |
-| dialog         | #ffffff, r 10         | #0f0f0f               |
-| title, name    | #070a0d               | #fafafa               |
-| subtitle, text | #6b7280               | #a3a3a3               |
-| card           | #f6f7f9, r 8          | #171717               |
-| card hover     | about #eeeff1         | from `hover.dark`     |
-| art            | #ffffff, 1px 12% ink  | #0f0f0f, 1px 12% ink  |
+| Token          | Light                | Dark                 |
+| -------------- | -------------------- | -------------------- |
+| dialog         | #ffffff, r 10        | #0f0f0f              |
+| title, name    | #070a0d              | #fafafa              |
+| subtitle, text | #6b7280              | #a3a3a3              |
+| card           | #f6f7f9, r 8         | #171717              |
+| card hover     | about #eeeff1        | from `hover.dark`    |
+| art            | #ffffff, 1px 12% ink | #0f0f0f, 1px 12% ink |
 
 Font: Inter (system sans fallback); title in a display face.
 

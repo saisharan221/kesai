@@ -85,12 +85,12 @@ dialog itself, opened from an "Add an override" button on the page.
 
 ## 4. States (what the captures show)
 
-| State    | Variants           | What                                                                    |
-| -------- | ------------------ | ----------------------------------------------------------------------- |
-| default  | light, dark, phone | Just opened: December 2026, today (7th) dotted, right pane empty        |
-| hover    | light, dark        | Pointer over the third open day: a dark border on its tile              |
-| focus    | light, dark        | Keyboard focus on the first open day: a visible ring                    |
-| selected | light, dark, phone | The fourth open day (10th) picked: dark tile, right pane shows hours    |
+| State    | Variants           | What                                                                 |
+| -------- | ------------------ | -------------------------------------------------------------------- |
+| default  | light, dark, phone | Just opened: December 2026, today (7th) dotted, right pane empty     |
+| hover    | light, dark        | Pointer over the third open day: a dark border on its tile           |
+| focus    | light, dark        | Keyboard focus on the first open day: a visible ring                 |
+| selected | light, dark, phone | The fourth open day (10th) picked: dark tile, right pane shows hours |
 
 ## 5. Keyboard and accessibility
 
@@ -117,37 +117,37 @@ with no arrow keys. The kit fixes both:
 
 ### Light [M]
 
-| Token               | Value                                       |
-| ------------------- | ------------------------------------------- |
-| dialog              | #ffffff, radius 16px, big soft shadow       |
-| overlay             | #262626 at 70%                              |
-| pane rule           | 1px #e5e7eb                                 |
-| title               | #070a0d, 20px/28px display face             |
-| month / year        | #3c3e44 16px (month bolder)                 |
-| open day            | fill #e5e7eb, text #070a0d, 14px w500       |
-| picked day          | fill #292929, text #ffffff                  |
-| closed day          | no fill, text #000 w300                     |
-| today dot           | 5px circle #292929                          |
-| switch off / on     | #e5e7eb / #292929                           |
-| Close               | #6b7280 text, transparent                   |
-| Save override       | fill #292929, text #ffffff, radius 10px     |
+| Token           | Value                                   |
+| --------------- | --------------------------------------- |
+| dialog          | #ffffff, radius 16px, big soft shadow   |
+| overlay         | #262626 at 70%                          |
+| pane rule       | 1px #e5e7eb                             |
+| title           | #070a0d, 20px/28px display face         |
+| month / year    | #3c3e44 16px (month bolder)             |
+| open day        | fill #e5e7eb, text #070a0d, 14px w500   |
+| picked day      | fill #292929, text #ffffff              |
+| closed day      | no fill, text #000 w300                 |
+| today dot       | 5px circle #292929                      |
+| switch off / on | #e5e7eb / #292929                       |
+| Close           | #6b7280 text, transparent               |
+| Save override   | fill #292929, text #ffffff, radius 10px |
 
 ### Dark [M]
 
-| Token               | Value                                       |
-| ------------------- | ------------------------------------------- |
-| dialog              | #0f0f0f                                     |
-| overlay             | #262626 at 80%                              |
-| pane rule           | 1px #262626                                 |
-| title               | #fafafa                                     |
-| month / year        | #d4d4d4                                     |
-| open day            | fill #404040, text #fafafa                  |
-| picked day          | fill #fafafa, text #000000                  |
-| closed day          | text #ffffff w300                           |
-| today dot           | #fafafa                                     |
-| switch off          | #404040                                     |
-| Close               | #a3a3a3                                     |
-| Save override       | fill #fafafa, text #000000                  |
+| Token         | Value                      |
+| ------------- | -------------------------- |
+| dialog        | #0f0f0f                    |
+| overlay       | #262626 at 80%             |
+| pane rule     | 1px #262626                |
+| title         | #fafafa                    |
+| month / year  | #d4d4d4                    |
+| open day      | fill #404040, text #fafafa |
+| picked day    | fill #fafafa, text #000000 |
+| closed day    | text #ffffff w300          |
+| today dot     | #fafafa                    |
+| switch off    | #404040                    |
+| Close         | #a3a3a3                    |
+| Save override | fill #fafafa, text #000000 |
 
 Font: Inter (system sans fallback); the title uses a display face (system bold fallback is fine).
 
@@ -160,14 +160,14 @@ header and under the weekday row.
 
 ## 7. Test hooks (required)
 
-| Hook                        | On                                                              |
-| --------------------------- | --------------------------------------------------------------- |
-| `data-kesai-trigger`        | the "Add an override" button in the demo page                   |
-| `data-kesai-part="date-override"` | the dialog element (role=dialog)                          |
-| `data-kesai-day="yyyy-mm-dd"` | every day button of the shown month (closed: `disabled` or `aria-disabled="true"`) |
-| `data-kesai-month`          | the month label                                                 |
-| `data-kesai-next-month`     | the next-month button                                           |
-| `data-kesai-target`         | state targets for the visual check (below)                      |
+| Hook                              | On                                                                                 |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| `data-kesai-trigger`              | the "Add an override" button in the demo page                                      |
+| `data-kesai-part="date-override"` | the dialog element (role=dialog)                                                   |
+| `data-kesai-day="yyyy-mm-dd"`     | every day button of the shown month (closed: `disabled` or `aria-disabled="true"`) |
+| `data-kesai-month`                | the month label                                                                    |
+| `data-kesai-next-month`           | the next-month button                                                              |
+| `data-kesai-target`               | state targets for the visual check (below)                                         |
 
 State targets (set by the demo through a prop): the third open day gets `hover`, the first open
 day `focus`, the fourth open day `selected`.

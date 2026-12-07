@@ -8,10 +8,7 @@
   "registryUrl": "http://localhost:3421/r/calcom/event-type-menu.json",
   "registryPath": "r/calcom/event-type-menu.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/event-type-menu.json",
-  "files": [
-    "components/calcom-event-type-menu.tsx",
-    "tests/event-type-menu.kesai.spec.ts"
-  ],
+  "files": ["components/calcom-event-type-menu.tsx", "tests/event-type-menu.kesai.spec.ts"],
   "fixes": [],
   "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
   "wiring": "Works unwired: <EventTypeMenu /> or <EventTypeActions />. Rows dispatch kesai:run and call onSelect; pass items, open/onOpenChange, align and triggerLabel to adjust.",

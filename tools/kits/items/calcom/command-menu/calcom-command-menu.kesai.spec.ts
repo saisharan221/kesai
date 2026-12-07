@@ -800,41 +800,42 @@ export async function runCheck(
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "open-focuses-input",
-    "check": "⌘K opens the menu and focus lands in the search field"
+    id: "open-focuses-input",
+    check: "⌘K opens the menu and focus lands in the search field",
   },
   {
-    "id": "arrow-down-moves",
-    "check": "Arrow Down moves the highlight to the next row"
+    id: "arrow-down-moves",
+    check: "Arrow Down moves the highlight to the next row",
   },
   {
-    "id": "arrow-up-moves",
-    "check": "Arrow Up moves it back"
+    id: "arrow-up-moves",
+    check: "Arrow Up moves it back",
   },
   {
-    "id": "highlight-announced",
-    "check": "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)"
+    id: "highlight-announced",
+    check:
+      "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)",
   },
   {
-    "id": "enter-runs",
-    "check": "Enter runs the highlighted row"
+    id: "enter-runs",
+    check: "Enter runs the highlighted row",
   },
   {
-    "id": "escape-closes",
-    "check": "Escape closes the menu"
+    id: "escape-closes",
+    check: "Escape closes the menu",
   },
   {
-    "id": "escape-restores-focus",
-    "check": "After Escape, focus returns to where it was before ⌘K"
+    id: "escape-restores-focus",
+    check: "After Escape, focus returns to where it was before ⌘K",
   },
   {
-    "id": "dialog-named",
-    "check": "The menu has an accessible name"
+    id: "dialog-named",
+    check: "The menu has an accessible name",
   },
   {
-    "id": "focus-visible",
-    "check": "The search field shows where focus is"
-  }
+    id: "focus-visible",
+    check: "The search field shows where focus is",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -846,16 +847,21 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "scrollable-region-focusable",
-    "impact": "serious",
-    "nodes": 1,
-    "help": "Scrollable region must have keyboard access"
-  }
+    id: "scrollable-region-focusable",
+    impact: "serious",
+    nodes: 1,
+    help: "Scrollable region must have keyboard access",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Command menu behaviour (kesai calcom/command-menu)", () => {

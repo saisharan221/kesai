@@ -125,12 +125,12 @@ The kit takes plain data; nothing is fetched.
 
 ## 4. States (what the captures show)
 
-| State    | Variants            | What                                                                 |
-| -------- | ------------------- | -------------------------------------------------------------------- |
-| default  | light, dark, phone  | On load: today (Mon 7 Dec 2026) picked, its slots 09:00… listed       |
-| hover    | light, dark         | Pointer over the third open day (Wed 9 Dec): 2px dark border          |
-| focus    | light, dark         | Keyboard focus on the first open day (the picked one): focus ring     |
-| selected | light, dark, phone  | The fourth open day (Thu 10 Dec) clicked: dark tile, header "Thu 10"  |
+| State    | Variants           | What                                                                 |
+| -------- | ------------------ | -------------------------------------------------------------------- |
+| default  | light, dark, phone | On load: today (Mon 7 Dec 2026) picked, its slots 09:00… listed      |
+| hover    | light, dark        | Pointer over the third open day (Wed 9 Dec): 2px dark border         |
+| focus    | light, dark        | Keyboard focus on the first open day (the picked one): focus ring    |
+| selected | light, dark, phone | The fourth open day (Thu 10 Dec) clicked: dark tile, header "Thu 10" |
 
 ## 5. Keyboard model
 
@@ -168,33 +168,33 @@ by their number, and the picked day is shown by colour alone. The kit fixes all 
 
 ### Light [M]
 
-| Token                 | Value                                 |
-| --------------------- | ------------------------------------- |
-| box background        | #ffffff                               |
-| box border            | 1px #e5e7eb, radius 8px               |
-| body text             | #3c3e44                               |
-| strong text           | #070a0d                               |
-| muted text            | #6b7280                               |
-| open day fill / text  | #e5e7eb / #070a0d                     |
-| picked day fill/text  | #292929 / #ffffff                     |
-| hover border          | #292929 (2px)                         |
-| slot border           | #d1d5db; hover border #292929, bg #f6f7f9 |
-| slot dot              | green, about #34c759 / lab(75 -61 19) |
-| toggle track          | rgba(7,10,13,.04); chosen chip #ffffff, 1px #e5e7eb |
+| Token                | Value                                               |
+| -------------------- | --------------------------------------------------- |
+| box background       | #ffffff                                             |
+| box border           | 1px #e5e7eb, radius 8px                             |
+| body text            | #3c3e44                                             |
+| strong text          | #070a0d                                             |
+| muted text           | #6b7280                                             |
+| open day fill / text | #e5e7eb / #070a0d                                   |
+| picked day fill/text | #292929 / #ffffff                                   |
+| hover border         | #292929 (2px)                                       |
+| slot border          | #d1d5db; hover border #292929, bg #f6f7f9           |
+| slot dot             | green, about #34c759 / lab(75 -61 19)               |
+| toggle track         | rgba(7,10,13,.04); chosen chip #ffffff, 1px #e5e7eb |
 
 ### Dark [M]
 
-| Token                 | Value                                 |
-| --------------------- | ------------------------------------- |
-| box background        | #171717                               |
-| box border            | 1px #262626                           |
-| body text             | #d4d4d4                               |
-| strong text           | #fafafa                               |
-| muted text            | #a3a3a3                               |
-| open day fill / text  | #404040 / #fafafa                     |
-| picked day fill/text  | #fafafa / #000000 (today dot black)   |
-| hover border          | #fafafa (2px)                         |
-| slot                  | bg #0f0f0f, border #4d4d4d, text #d4d4d4; hover border #fafafa, bg #171717 |
+| Token                | Value                                                                      |
+| -------------------- | -------------------------------------------------------------------------- |
+| box background       | #171717                                                                    |
+| box border           | 1px #262626                                                                |
+| body text            | #d4d4d4                                                                    |
+| strong text          | #fafafa                                                                    |
+| muted text           | #a3a3a3                                                                    |
+| open day fill / text | #404040 / #fafafa                                                          |
+| picked day fill/text | #fafafa / #000000 (today dot black)                                        |
+| hover border         | #fafafa (2px)                                                              |
+| slot                 | bg #0f0f0f, border #4d4d4d, text #d4d4d4; hover border #fafafa, bg #171717 |
 
 Font: Inter (fall back to system sans). Sizes above. The page behind the box is #f3f4f6-ish in
 light and #101010 in dark; the kit only owns the box.
@@ -213,14 +213,14 @@ The columns stack in one column; the box loses its border and radius and fills t
 
 Inside the root, which carries `data-kesai-part="booker"`:
 
-| Hook                         | On                                                            |
-| ---------------------------- | ------------------------------------------------------------- |
-| `data-kesai-day="2026-12-07"` | every day of the shown month (the focusable element)          |
-| `data-kesai-slot`            | every slot button                                             |
-| `data-kesai-month`           | the element whose text is the month label                     |
-| `data-kesai-next-month`      | the next-month button                                         |
-| `data-kesai-format`          | the 12h/24h group                                             |
-| `data-kesai-target`          | state targets for the visual check, see below                 |
+| Hook                          | On                                                   |
+| ----------------------------- | ---------------------------------------------------- |
+| `data-kesai-day="2026-12-07"` | every day of the shown month (the focusable element) |
+| `data-kesai-slot`             | every slot button                                    |
+| `data-kesai-month`            | the element whose text is the month label            |
+| `data-kesai-next-month`       | the next-month button                                |
+| `data-kesai-format`           | the 12h/24h group                                    |
+| `data-kesai-target`           | state targets for the visual check, see below        |
 
 There is no `data-kesai-trigger`: the booker is always on the page.
 
