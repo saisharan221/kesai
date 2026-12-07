@@ -115,6 +115,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: TARGET("focus") }],
     selected: [{ click: TARGET("selected") }],
   },
+  "calcom/reject-dialog": {
+    focus: [{ focus: TARGET("focus") }],
+    filled: [{ type: TARGET("filled"), text: "That week is booked for the print run." }],
+    hover: [{ hover: TARGET("hover") }],
+  },
 };
 
 let hoverRulesAdded = false;
@@ -149,8 +154,10 @@ function emulateHover() {
   }
 }
 
-const setValue = (el: HTMLInputElement, text: string) => {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+const setValue = (el: HTMLInputElement | HTMLTextAreaElement, text: string) => {
+  const proto =
+    el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
   setter?.call(el, text);
   el.dispatchEvent(new Event("input", { bubbles: true }));
 };
@@ -189,7 +196,7 @@ async function run(step: Step) {
       );
       await wait(30);
     }
-  } else if (el instanceof HTMLInputElement) {
+  } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
     el.focus();
     setValue(el, step.text);
   }
