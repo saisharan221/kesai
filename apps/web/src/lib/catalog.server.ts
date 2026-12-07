@@ -317,6 +317,8 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
   const desktopHeight = p.autoOpen
     ? Math.max(p.heightDesktop ?? MIN_STAGE, 480)
     : (p.heightDesktop ?? MIN_STAGE);
+  // The box of the thumbnail the tile actually shows (open state when it auto-opens).
+  const box = p.autoOpen ? p.frame?.open : p.frame?.closed;
   return {
     id: p.id,
     lib: p.librarySlug,
@@ -330,6 +332,7 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
     licence: lib ? libraryLicence(lib) : (credit?.licence ?? "Licence not stated"),
     adapter: p.adapter,
     adapterLabel: ADAPTER_LABELS[p.adapter] ?? p.adapter,
+    componentType: p.componentType ?? undefined,
     facts: { ...EMPTY_FACTS, ...(p.facts ?? {}) },
     sizeKB: p.sizeIncrementalGzipKb ?? p.sizeTotalGzipKb ?? null,
     install: p.installCmd ?? "",
@@ -342,6 +345,7 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
           openThumbPath(p.thumbLight, p.autoOpen, "light"),
       ),
       phone: previewAsset(p.thumbPhone ?? p.thumbLight),
+      card: previewAsset(openThumbPath(p.cardLight, p.autoOpen, "light", true)) || undefined,
     },
     height: {
       desktop: desktopHeight,
@@ -349,6 +353,7 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
     },
     featured: lib?.featured ?? false,
     autoOpen: p.autoOpen,
+    ...(box ? { content: { top: box.y, height: box.h } } : {}),
     ...(p.tone ? { tone: p.tone } : {}),
     logo: previewAsset(lib?.logoUrl) || null,
   };
@@ -677,7 +682,7 @@ export function getComponentDetail(lib: string, item: string): Promise<Component
       return {
         entry: toEntry(p, row.library),
         description: p.description,
-        componentType: p.componentType,
+        componentType: p.componentType ?? undefined,
         typeLabel: typeLabel(p.componentType),
         library: row.library ? toLibrarySummary(row.library) : null,
         compareCount: set ? set.entryIds.filter((id) => id !== p.id).length : 0,
@@ -1282,14 +1287,44 @@ const HERO_TYPES = [
   "combobox",
   "calendar",
 ];
-/** The landing board: these date pickers render full-size when live; others fill in. */
+/** The landing board's comparison: cards, where each library's idea of one shows at a glance. */
+const STAGE_TYPE = "card";
+// Real cards of similar size, each a different job (ticket, flight status, brief, stats). Extras
+// cover any that drop out of the set, so the board never falls through to a bare default.
 const STAGE_IDS = [
-  "watermelon/date-picker-1",
-  "chakra-ui/date-picker",
-  "beui/date-range-picker",
-  "uiarc/date-picker",
+  "kokonutui/card-flip",
+  "componentry/flight-status-card",
+  "shadcnuikit/card1",
+  "ballmac/card-demo",
+  "siteplane/card-demo",
+  "tailwind-admin/feed-cards",
+  "eldoraui/card-flip-hover-demo",
 ];
-const SWIPE_TYPES = ["calendar", "accordion", "chart", "tabs", "card", "date-picker"];
+/** Libraries tried first for "Drag the line": well-made, familiar, and fair to compare. */
+const SWIPE_LEAD_LIBS = [
+  "coss",
+  "shadcn",
+  "react-aria-components",
+  "intentui",
+  "mantine",
+  "chakra-ui",
+  "watermelon",
+  "uiarc",
+];
+/** Never used for "Drag the line" (demos that read poorly side by side). */
+const SWIPE_SKIP_LIBS = new Set(["astryx", "hextaui"]);
+const SWIPE_TYPES = ["calendar", "accordion", "chart", "tabs", "card"];
+/**
+ * Hand-picked "Drag the line" pairs: the same kind of component (two area charts, two inline
+ * calendars), close in size, so the line compares like with like. Types without one, or whose
+ * pick has dropped out, fall back to the automatic pairing.
+ */
+const SWIPE_PAIRS: Record<string, readonly [string, string]> = {
+  calendar: ["coss/calendar", "shadcn/calendar"],
+  accordion: ["mantine/accordion", "chakra-ui/accordion"],
+  chart: ["ballmac/chart-demo", "shadcn-dashboard/area-chart-01"],
+  tabs: ["kokonutui/smooth-tab", "cult-ui/halo-tabs-demo"],
+};
 const VIEWER_ID = "panelo/balance-chart";
 /** How many of each set's entries are sampled for tiles. */
 const SAMPLE_PER_SET = 16;
@@ -1309,9 +1344,9 @@ export function getLandingData(): Promise<LandingData> {
       ]);
       const setByType = new Map(sets.map((s) => [s.type, s]));
 
-      // The stage: date pickers when published, else the widest comparison.
+      // The stage: the board's comparison when published, else the widest one.
       const stageSet =
-        setByType.get("date-picker") ??
+        setByType.get(STAGE_TYPE) ??
         [...sets].sort((a, b) => b.entryIds.length - a.entryIds.length)[0];
       const stageIds = stageSet
         ? [
@@ -1320,7 +1355,11 @@ export function getLandingData(): Promise<LandingData> {
           ].slice(0, 12)
         : [];
 
-      const sampleIds = [...sets.flatMap((s) => s.entryIds.slice(0, SAMPLE_PER_SET)), VIEWER_ID];
+      const sampleIds = [
+        ...sets.flatMap((s) => s.entryIds.slice(0, SAMPLE_PER_SET)),
+        ...Object.values(SWIPE_PAIRS).flat(),
+        VIEWER_ID,
+      ];
       const [tileRows, stagePool, chartFallback] = await Promise.all([
         tileRowsByIds(db, sampleIds),
         entriesByIds(db, stageIds),
@@ -1415,6 +1454,7 @@ export function getLandingData(): Promise<LandingData> {
           logo: previewAsset(lib?.logoUrl) || null,
           src,
           height: row.heightDesktop ?? MIN_STAGE,
+          thumb: previewAsset(row.thumbLight) || null,
           tone: row.tone?.light ?? "#ffffff",
           href: componentPath(row.lib, row.item),
         };
@@ -1433,9 +1473,31 @@ export function getLandingData(): Promise<LandingData> {
         const pool = set.entryIds.flatMap((id) => {
           const row = tileRows.get(id);
           const h = row?.heightDesktop ?? 0;
-          return row && showable(row) && !row.autoOpen && h >= 220 && h <= 480 ? [row] : [];
+          return row &&
+            showable(row) &&
+            !row.autoOpen &&
+            !SWIPE_SKIP_LIBS.has(row.lib) &&
+            h >= 220 &&
+            h <= 480
+            ? [row]
+            : [];
         });
+        const lead = (lib: string) => {
+          const i = SWIPE_LEAD_LIBS.indexOf(lib);
+          return i === -1 ? SWIPE_LEAD_LIBS.length : i;
+        };
+        // Stable: within the same lead rank the set's own order holds.
+        pool.sort((a, b) => lead(a.lib) - lead(b.lib));
         let pair: SwipePair | null = null;
+        const picked = SWIPE_PAIRS[type];
+        if (picked) {
+          const [a, b] = picked.map((id) =>
+            set.entryIds.includes(id) ? tileRows.get(id) : undefined,
+          );
+          const sa = a && showable(a) ? side(a) : null;
+          const sb = b && showable(b) ? side(b) : null;
+          if (sa && sb) pair = { type, label: set.label || typeLabel(type), left: sa, right: sb };
+        }
         for (let i = 0; i < pool.length && !pair; i++) {
           for (let j = i + 1; j < pool.length && !pair; j++) {
             const a = pool[i];

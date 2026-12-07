@@ -71,6 +71,13 @@
       "when": 1796585474685,
       "tag": "0009_mcp_design_state_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796655604882,
+      "tag": "0010_preview_frame",
+      "breakpoints": true
     }
   ]
 }

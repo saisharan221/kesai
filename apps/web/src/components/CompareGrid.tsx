@@ -1,16 +1,20 @@
 // The compare grid: the same component from many libraries, side by side. Desktop/Phone scaled to
 // fit with a width + zoom badge, Open all / Close all over postMessage, dark mode reloads previews
-// with ?mode=dark, a shared row height from reported heights, and shortlist starring. Tiles start
-// as thumbnails and only a few go live at once (see `live-frames` in @cc/core).
+// with ?mode=dark, and shortlist starring. Every tile shares one standard stage (see `standardStage`
+// in @cc/core): overlays sit at the top with room to open, the rest are centred. Tiles start as
+// thumbnails and go live on hover or focus, a few at a time (see `live-frames` in @cc/core).
 import {
   acquire,
   bundleSource,
   type CompareEntry,
   type CompareView,
+  contentOffset,
   FRAME_HEIGHT,
   factsLine,
+  isOverlayEntry,
   MIN_STAGE,
   releaseSlot,
+  standardStage,
   THUMB_CAPTURE_WIDTH,
   unpinAll,
   VIEW_WIDTH,
@@ -77,6 +81,12 @@ function originOf(url: string): string {
     return "";
   }
 }
+
+/** Tiles shown before "Show more" on a full comparison. */
+const COMPARE_PAGE = 16;
+
+/** How long the pointer rests on a tile before it loads live. */
+const HOVER_INTENT_MS = 140;
 
 const reducedMotion = () =>
   typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -149,9 +159,14 @@ export function CompareGrid({
     for (const e of entries) if (e.adapter in c) c[e.adapter as SourceFilter] += 1;
     return c;
   }, [entries]);
-  const visible = entries.filter(
+  const matching = entries.filter(
     (e) => (filter === "all" || e.adapter === filter) && (!only || pickSet.has(e.id)),
   );
+  // Big fields open with the first rows and grow on request, so the page stays scannable.
+  const pages = useProgressive(`${typeLabel}:${filter}:${only}`, COMPARE_PAGE);
+  const visible = stage ? matching : matching.slice(0, pages.limit);
+  // One stage size for the whole comparison (all entries, so filters and paging don't change it).
+  const stageHeight = useMemo(() => standardStage(entries, view), [entries, view]);
 
   // Heights reported by live previews (cmp:height); thumbnails fall back to the measured height.
   useEffect(() => {
@@ -170,26 +185,31 @@ export function CompareGrid({
     return () => window.removeEventListener("message", onMessage);
   }, [origin, view]);
 
-  // Tiles in the same row share a stage height (so fact rows align). Columns are measured.
-  const [cols, setCols] = useState(1);
+  // A preview frame that takes focus on its own (a demo calling focus() as it boots) would steal
+  // the keyboard from the page, so arrows and space stop scrolling. Focus a frame only gets from
+  // the reader (pointer over its tile, or Tab) stays; anything else is handed back to the page.
   useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const measure = () =>
-      setCols(
-        Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length),
-      );
-    const ro = new ResizeObserver(measure);
-    ro.observe(grid);
-    measure();
-    return () => ro.disconnect();
+    let lastTab = 0;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab") lastTab = performance.now();
+    };
+    const onBlur = () => {
+      setTimeout(() => {
+        const el = document.activeElement;
+        if (!(el instanceof HTMLIFrameElement) || !gridRef.current?.contains(el)) return;
+        const tile = el.closest<HTMLElement>("[data-entry]");
+        if (tile?.matches(":hover") || performance.now() - lastTab < 400) return;
+        holdScroll();
+        el.blur();
+      }, 0);
+    };
+    document.addEventListener("keydown", onKey, true);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      document.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("blur", onBlur);
+    };
   }, []);
-  const ownHeight = (e: CompareEntry) =>
-    Math.min(FRAME_HEIGHT, Math.max(48, heights[`${e.id}:${view}`] ?? e.height[view] ?? MIN_STAGE));
-  const rowHeight = (i: number) => {
-    const start = i - (i % cols);
-    return Math.max(MIN_STAGE, ...visible.slice(start, start + cols).map((x) => ownHeight(x) + 32));
-  };
 
   const post = useCallback(
     (type: FrameMessage) => {
@@ -362,9 +382,11 @@ export function CompareGrid({
       <ul
         ref={gridRef}
         aria-label={`${typeLabel} previews`}
+        // Each tile spans its own header, stage and fact rows on a shared subgrid, so tiles in a
+        // row line up in plain CSS: right from the server render, with no measuring after load.
         className={cn(
           "grid grid-cols-1",
-          stage ? "gap-4" : view === "desktop" ? "gap-x-6 gap-y-14" : "gap-x-5 gap-y-12",
+          stage ? "gap-x-4 gap-y-6" : view === "desktop" ? "gap-x-6 gap-y-14" : "gap-x-5 gap-y-12",
           view === "desktop"
             ? "lg:grid-cols-2"
             : stage
@@ -379,8 +401,8 @@ export function CompareGrid({
             index={i}
             view={view}
             mode={mode}
-            content={rowHeight(i)}
-            own={ownHeight(e)}
+            reported={heights[`${e.id}:${view}`]}
+            stageHeight={stageHeight}
             origin={origin}
             themeParam={e.adapter === "registry" ? themeParam : null}
             themeOn={Boolean(theme)}
@@ -390,6 +412,16 @@ export function CompareGrid({
           />
         ))}
       </ul>
+      {!stage && (
+        <ShowMore
+          shown={visible.length}
+          total={matching.length}
+          page={COMPARE_PAGE}
+          noun="libraries"
+          onMore={pages.more}
+          onAll={pages.all}
+        />
+      )}
       {!visible.length && (
         <div className="flex flex-col items-center gap-4 rounded-card bg-surface py-20 text-center">
           <p className="text-ui text-fg-muted">
@@ -589,11 +621,7 @@ const OPEN_LICENCE = /MIT|Apache|BSD|ISC|MPL/i;
 const factPill =
   "inline-block h-6 max-w-[12rem] truncate rounded-full bg-surface px-2.5 text-2xs leading-6";
 
-/**
- * Status cue on a live-capable stage: "Interact live" before the frame loads (a button, for touch
- * and keyboard), a pulsing "Loading live" while it boots, and "Live" once it answers.
- */
-/** How long a live preview may load before we offer Retry instead of "Loading live…" forever. */
+/** How long a live preview may load before we offer Retry instead of waiting forever. */
 export const STALL_MS = 10_000;
 
 /** True once `waiting` has held for STALL_MS; resets whenever `waiting` or `attempt` changes. */
@@ -608,6 +636,10 @@ export function useStalled(waiting: boolean, attempt: unknown): boolean {
   return stalled;
 }
 
+/**
+ * The only chrome on a live-capable stage: "Try it" for touch and keyboard readers before the frame
+ * loads, and "Didn't load · Retry" when it stalls. Nothing while it loads or once it's live.
+ */
 export function LiveCue({
   live,
   ready,
@@ -660,34 +692,23 @@ export function LiveCue({
       </div>
     );
   }
-  const state = !live ? "idle" : ready ? "ready" : "loading";
+  // No badge on a working preview: it is plainly interactive, and a "live" pill is noise. The one
+  // cue left is for readers who can't hover (touch) or are on the keyboard: a plain "Try it".
+  // One element throughout, so keyboard focus survives the switch to the live frame.
   return (
-    // One element throughout, so keyboard focus survives the idle → loading → ready swap.
     <button
       type="button"
       onClick={live ? undefined : onActivate}
       tabIndex={live ? -1 : 0}
-      data-state={state}
+      aria-label={live ? undefined : "Try this preview live"}
       className={cn(
-        "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center gap-1.5 rounded-full bg-bg/85 px-3 text-2xs font-medium text-fg shadow-tile backdrop-blur-md transition-opacity duration-200",
-        state === "idle" &&
-          "opacity-0 group-hover/tile:opacity-100 group-hover/stage:opacity-100 focus-visible:opacity-100 max-md:opacity-100",
-        state === "loading" && "pointer-events-none text-fg-muted",
-        state === "ready" &&
-          "pointer-events-none opacity-0 group-hover/tile:opacity-100 group-hover/stage:opacity-100",
+        live
+          ? "sr-only"
+          : "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center rounded-full bg-bg/90 px-3 text-2xs font-medium text-fg opacity-0 shadow-tile focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
         className,
       )}
     >
-      {state === "idle" && <Icon name="play" size={11} />}
-      {state === "loading" && (
-        <span className="size-1.5 animate-pulse rounded-full bg-fg-subtle motion-reduce:animate-none" />
-      )}
-      {state === "ready" && <span className="size-1.5 rounded-full bg-accent" />}
-      {state === "idle"
-        ? "Interact live"
-        : state === "loading"
-          ? "Loading live…"
-          : "Live · interact"}
+      {live ? (ready ? "" : "Loading preview") : "Try it"}
     </button>
   );
 }
@@ -697,10 +718,10 @@ interface TileProps {
   index: number;
   view: CompareView;
   mode: PreviewMode;
-  /** Shared row stage height (logical px). */
-  content: number;
-  /** This tile's own content height (logical px), used to centre it inside the row's stage. */
-  own: number;
+  /** Height the live frame last reported (logical px). Used only once the reader interacts. */
+  reported?: number;
+  /** The comparison's standard stage height (logical px); every tile uses it. */
+  stageHeight: number;
   origin: string;
   themeParam: string | null;
   themeOn: boolean;
@@ -714,8 +735,8 @@ function Tile({
   index,
   view,
   mode,
-  content,
-  own,
+  reported,
+  stageHeight,
   origin,
   themeParam,
   themeOn,
@@ -738,6 +759,9 @@ function Tile({
   // Bumped by Retry: remounts the frame so it loads from scratch.
   const [attempt, setAttempt] = useState(0);
   const stalled = useStalled(live && !ready, attempt);
+  // The stage keeps its build-time size until the reader works the preview (clicks into it, tabs
+  // in, or opens it): a frame booting up must never resize tiles and move the page under them.
+  const [touched, setTouched] = useState(false);
 
   const src = previewSrc(e.path, { mode, theme: themeParam });
   const canGoLive = Boolean(src && origin);
@@ -763,26 +787,15 @@ function Tile({
   useEffect(() => () => releaseSlot(e.id), [e.id]);
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
-  // Live after 600ms in view (budget permitting), or right away on hover or focus.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        clearTimeout(timer);
-        if (entry?.isIntersecting && entry.intersectionRatio > 0.5) {
-          timer = setTimeout(() => goLive(), 600);
-        }
-      },
-      { threshold: [0, 0.5, 1] },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      clearTimeout(timer);
-    };
-  }, [goLive]);
+  // Live on hover intent or focus only. Tiles never swap on their own while the page scrolls:
+  // a pointer resting for a beat means interest, one passing over on the way down doesn't.
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  const onPointerEnter = () => {
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => goLive(), HOVER_INTENT_MS);
+  };
+  const onPointerLeave = () => clearTimeout(hoverTimer.current);
 
   // Stage width → scale.
   useEffect(() => {
@@ -805,6 +818,7 @@ function Tile({
     const r = ref.current.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
     if (!goLive(true)) return;
+    setTouched(true);
     if (readyRef.current) {
       frameRef.current?.contentWindow?.postMessage({ type: "cmp:open" }, origin);
       pendingOpen.current = false;
@@ -844,12 +858,32 @@ function Tile({
   const thumb = view === "phone" ? e.thumbs.phone : e.thumbs[mode];
   // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
   const scaled = (px: number) => `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
-  const topCss = `max(0px, calc((${scaled(content)} - ${scaled(own)}) / 2 - ${scaled(16)}))`;
+  const own = Math.min(FRAME_HEIGHT, Math.max(48, e.height[view] ?? MIN_STAGE));
+  // Measured previews put the component itself in the middle of the shared stage, so every
+  // library's component lands in the same place. Computed from the shared stage (not this tile's
+  // grown one), so the component never moves while the reader uses it.
+  const offset = contentOffset(e, view, stageHeight);
+  // Every tile shares the comparison's stage; it only grows past it once the reader opens something
+  // taller (a calendar, a menu) inside this preview.
+  const stageH = Math.min(
+    FRAME_HEIGHT,
+    Math.max(stageHeight, touched && reported ? Math.max(0, offset ?? 0) + reported + 32 : 0),
+  );
+  // Unmeasured: overlays sit at the top with room below to open into; everything else is centred
+  // on its reported height. The subgrid row stretches every stage to the tallest in its row.
+  const topCss =
+    offset !== null
+      ? offset >= 0
+        ? scaled(offset)
+        : `calc(-1 * ${scaled(-offset)})`
+      : isOverlayEntry(e)
+        ? "0px"
+        : `max(0px, calc(50% - ${scaled(own)} / 2 - ${scaled(16)}))`;
   const thumbWidthCss =
     view === "phone"
       ? `min(${logical}px, 100%)`
       : `min(${THUMB_CAPTURE_WIDTH}px, ${((THUMB_CAPTURE_WIDTH / logical) * 100).toFixed(3)}%)`;
-  const base = factsLine(e)[0];
+  const headless = factsLine(e)[0];
   const openLicence = OPEN_LICENCE.test(e.licence);
 
   const copyCode = async () => {
@@ -880,11 +914,17 @@ function Tile({
       ref={ref}
       data-entry={e.id}
       aria-label={`${e.library}: ${e.title}`}
-      onPointerEnter={() => goLive()}
-      onFocus={() => goLive()}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onFocus={(event) => {
+        goLive();
+        // Focus inside the live frame means the reader is working the preview.
+        if (event.target instanceof HTMLIFrameElement) setTouched(true);
+      }}
       className={cn(
-        "group/tile flex min-w-0 flex-col [container-type:inline-size]",
-        compact ? "rounded-tile" : "rounded-card",
+        // No container-type here: its layout containment would switch the subgrid off.
+        "group/tile grid min-w-0 grid-rows-subgrid gap-y-0",
+        compact ? "row-span-2 rounded-tile" : "row-span-3 rounded-card",
       )}
     >
       <header
@@ -918,15 +958,23 @@ function Tile({
       <div
         ref={stageRef}
         className={cn(
-          "relative overflow-hidden bg-stage shadow-tile ring-1 ring-transparent transition-[height,box-shadow] duration-300 ease-out group-hover/tile:shadow-lift group-hover/tile:ring-line-strong group-focus-within/tile:ring-line-strong motion-reduce:transition-none",
+          "relative overflow-hidden bg-stage shadow-tile ring-1 ring-transparent transition-shadow duration-300 [container-type:inline-size] ease-out group-hover/tile:shadow-lift group-hover/tile:ring-line-strong group-focus-within/tile:ring-line-strong motion-reduce:transition-none",
           compact ? "rounded-tile" : "rounded-card",
         )}
         // Painted in the preview's own background so the thumbnail and frame blend into the stage.
         style={{
-          height: scaled(content),
-          backgroundColor: e.tone?.[view === "phone" && !ready ? "light" : mode],
+          // Previews without a measured tone were captured on the theme's plain page colour.
+          backgroundColor:
+            e.tone?.[view === "phone" && !ready ? "light" : mode] ??
+            (mode === "dark" && view !== "phone" ? "#0a0a0a" : "#ffffff"),
         }}
       >
+        {/* Sets the stage height in the stage's width units (one standard height per comparison). */}
+        <div
+          aria-hidden="true"
+          className="transition-[height] duration-300 ease-out motion-reduce:transition-none"
+          style={{ height: scaled(stageH) }}
+        />
         {thumb ? (
           <img
             src={thumb}
@@ -942,7 +990,7 @@ function Tile({
             )}
             style={{
               width: thumbWidthCss,
-              top: e.autoOpen && view === "desktop" ? 0 : topCss,
+              top: topCss,
             }}
           />
         ) : (
@@ -965,11 +1013,11 @@ function Tile({
               ready ? "opacity-100" : "opacity-0",
             )}
             style={{
-              top: e.autoOpen && view === "desktop" ? 0 : topCss,
+              top: topCss,
               width: logical,
               height:
                 e.autoOpen && view === "desktop"
-                  ? Math.min(FRAME_HEIGHT, Math.max(content, 540))
+                  ? Math.min(FRAME_HEIGHT, Math.max(stageH, 540))
                   : FRAME_HEIGHT,
               transform: `scale(${scale})`,
               left: width ? Math.max(0, (width - logical * scale) / 2) : 0,
@@ -985,7 +1033,10 @@ function Tile({
           <LiveCue
             live={live}
             ready={ready}
-            onActivate={() => goLive(true)}
+            onActivate={() => {
+              setTouched(true);
+              goLive(true);
+            }}
             stalled={stalled}
             onRetry={() => {
               setReady(false);
@@ -1002,75 +1053,78 @@ function Tile({
       </div>
 
       {!compact && (
-        <div className="flex items-start gap-3 px-1 pt-4">
-          <details className="group min-w-0 flex-1 text-meta">
-            <summary className="flex min-h-8 min-w-0 cursor-pointer list-none items-center gap-3 text-fg-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
-              <span className="flex min-w-0 flex-wrap items-center gap-1.5">
-                <span className={cn(factPill, "font-medium text-fg")} title="Headless base">
-                  {base}
-                </span>
-                <span
-                  className={cn(factPill, openLicence && "bg-accent-soft text-accent-ink")}
-                  title={`Licence: ${e.licence}`}
-                >
-                  {e.licence}
-                </span>
-                {e.sizeKB ? (
-                  <span className={cn(factPill, "font-mono tabular-nums")} title="Gzipped size">
-                    {e.sizeKB} KB
+        // Facts and install share the last subgrid row, so opening Details only grows this tile.
+        <div className="flex min-w-0 flex-col [container-type:inline-size]">
+          <div className="flex items-start gap-3 px-1 pt-4">
+            <details className="group min-w-0 flex-1 text-meta">
+              <summary className="flex min-h-8 min-w-0 cursor-pointer list-none items-center gap-3 text-fg-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
+                <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+                  <span className={cn(factPill, "font-medium text-fg")} title="Headless base">
+                    {headless}
                   </span>
-                ) : null}
+                  <span
+                    className={cn(factPill, openLicence && "bg-accent-soft text-accent-ink")}
+                    title={`Licence: ${e.licence}`}
+                  >
+                    {e.licence}
+                  </span>
+                  {e.sizeKB ? (
+                    <span className={cn(factPill, "font-mono tabular-nums")} title="Gzipped size">
+                      {e.sizeKB} KB
+                    </span>
+                  ) : null}
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-fg-subtle group-hover:text-fg-muted">
+                  <span className="@max-[18rem]:sr-only">Details</span>
+                  <Icon
+                    name="chevronDown"
+                    size={14}
+                    className="transition-transform duration-200 group-open:rotate-180"
+                  />
+                </span>
+              </summary>
+              <div className="mt-3 rounded-tile bg-surface p-4">
+                <EntryFacts entry={e} />
+                <button
+                  type="button"
+                  className={button("secondary", "sm", "mt-4")}
+                  onClick={copyCode}
+                  disabled={copying || !e.sourceFile}
+                  data-tip="Copies every file, with a credit header"
+                >
+                  <Icon name="code" size={14} />
+                  Copy code
+                </button>
+              </div>
+            </details>
+          </div>
+          {e.install && (
+            <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-2 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
+              <span
+                aria-hidden="true"
+                className="shrink-0 font-mono text-xs text-fg-subtle select-none"
+              >
+                $
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-fg-subtle group-hover:text-fg-muted">
-                <span className="@max-[18rem]:sr-only">Details</span>
-                <Icon
-                  name="chevronDown"
-                  size={14}
-                  className="transition-transform duration-200 group-open:rotate-180"
-                />
-              </span>
-            </summary>
-            <div className="mt-3 rounded-tile bg-surface p-4">
-              <EntryFacts entry={e} />
+              <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={e.install}>
+                {e.install}
+              </code>
               <button
                 type="button"
-                className={button("secondary", "sm", "mt-4")}
-                onClick={copyCode}
-                disabled={copying || !e.sourceFile}
-                data-tip="Copies every file, with a credit header"
+                onClick={copyInstall}
+                aria-label={
+                  copiedInstall ? "Install command copied" : `Copy install command: ${e.install}`
+                }
+                className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
               >
-                <Icon name="code" size={14} />
-                Copy code
+                <Icon
+                  name={copiedInstall ? "check" : "copy"}
+                  size={13}
+                  className={cn(copiedInstall && "text-accent-ink")}
+                />
               </button>
             </div>
-          </details>
-        </div>
-      )}
-      {!compact && e.install && (
-        <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-2 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
-          <span
-            aria-hidden="true"
-            className="shrink-0 font-mono text-xs text-fg-subtle select-none"
-          >
-            $
-          </span>
-          <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={e.install}>
-            {e.install}
-          </code>
-          <button
-            type="button"
-            onClick={copyInstall}
-            aria-label={
-              copiedInstall ? "Install command copied" : `Copy install command: ${e.install}`
-            }
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
-          >
-            <Icon
-              name={copiedInstall ? "check" : "copy"}
-              size={13}
-              className={cn(copiedInstall && "text-accent-ink")}
-            />
-          </button>
+          )}
         </div>
       )}
     </li>
