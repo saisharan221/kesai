@@ -28,6 +28,8 @@ defines the part's component (the part's `source` anchor), and a few excerpts:
 - packages/ui/components/form/toggleGroup/ToggleGroup.tsx (lines 40–80, to learn why the switch's root carries no source tag)
 - packages/features/form/components/LocationSelect.tsx (lines 40–70 and its exports), packages/ui/components/form/select/Select.tsx (a search for `isFocused` / `isSelected`, to tell the highlighted option from the current one)
 - apps/web/components/dialog/RejectionReasonDialog.tsx (component line)
+- packages/ui/components/navigation/tabs/VerticalTabs.tsx (component line)
+- apps/web/modules/shell/navigation/Navigation.tsx (a search for its exports, for the component line)
 
 None of it is quoted in a spec. Measurements in the specs come from the running app (computed
 styles, boxes) and the screenshots.
@@ -42,9 +44,13 @@ styles, boxes) and the screenshots.
 | calcom/command-menu       | `t3/kit-calcom-command-menu`           | its spec; five `event-types.command-menu.*.webp`; `site.json` (its part); the Twenty command-menu kit; the booker and weekly-schedule kits (heads, target lines); proof `App.tsx`, `states.ts`, two demos, `build-proof.sh`, `create-demo.sh`; `tools/kits/src/manifest.ts`, `serve.ts`, `package.json`; `tools/verify/README.md`, `src/generate.ts`, `states.ts`, `suite.ts` |
 | calcom/event-type-menu    | `t3/kit-calcom-event-type-menu`        | its spec; `site.json` (its part); `event-types.event-type-menu.*.webp`; the Twenty command-menu and weekly-schedule kits, the booker kit (a search); `tools/kits/src/manifest.ts`, `serve.ts`, `package.json`; proof `App.tsx`, `states.ts`, two demos, `build-proof.sh`, `create-demo.sh`; `tools/verify/README.md`, `src/generate.ts`, `suite.ts`, `states.ts`, `run.ts`, `cli.ts` |
 | calcom/bookings-tabs      | `t3/kit-calcom-bookings-tabs`          | its spec; four `bookings.bookings-tabs.*.webp`; `site.json` (its part); the Excalidraw toolbar, Twenty command-menu, date-override and weekly-schedule kits; proof `App.tsx`, `states.ts`, `build-proof.sh`, a demo; `tools/kits/package.json`; `tools/verify/README.md`, `src/toolbar.ts`, `states.ts`, `generate.ts`, `cli.ts`, `run.ts`, `suite.ts` |
+| calcom/reject-dialog      | `t3/kit-calcom-reject-dialog`          | its spec; ten `bookings.reject-dialog.*.webp`; `site.json` (its part); the date-override kit (`kit.json`, component, spec head), the bookings-tabs `kit.json`; proof `App.tsx`, `states.ts`, two demos, `build-proof.sh`; `tools/kits/package.json`, parts of `src/serve.ts`, `build.ts`; `tools/verify/README.md`, `src/generate.ts`, `states.ts`, `axe.ts`, parts of `suite.ts`, `cli.ts` |
+| calcom/location-select    | `t3/kit-calcom-location-select`        | its spec; four `event-setup.location-select.*.webp`; `site.json` (its part); the command-menu kit, the event-type-menu `kit.json`, the Twenty command-menu `kit.json` head; proof `App.tsx`, `states.ts`, a demo, `build-proof.sh`; a search of `tools/kits/src/manifest.ts`; `tools/verify/README.md`, `src/suite.ts`, `states.ts`, parts of `generate.ts`, `cli.ts`, `run.ts`, `screenreader.ts` |
+| calcom/event-type-menu (polish) | `t3/kit-calcom-event-type-menu-2` | its spec; six `event-types.event-type-menu.*.webp`; `site.json` (its part); proof `states.ts`, its demo, `build-proof.sh`; `tools/verify/src/suite.ts`, searches of `cli.ts`, `visual.ts`, `kit.ts`, `tools/kits/src/serve.ts` |
 
 ## Edits after the builders
 
 The teardown thread merged each builder branch as is. Merge conflicts in `proof/app/App.tsx` and
 `states.ts` (each builder added its own lines) were resolved by keeping both sides; Biome then
-sorted the imports. No kit file was changed.
+sorted the imports. No kit file was changed. The teardown thread corrected the event-type-menu spec afterwards
+(highlight colour, menu gap and shadow) to the values the polish builder read from the captures.

@@ -71,6 +71,16 @@ export function classifyLicenceFile(text: string): string | null {
       : "FSL-1.1-Apache-2.0";
   }
   if (/Elastic License/i.test(t)) return "Elastic-2.0";
+  // "Portions of this software are licensed as follows": some folders (ee/) under a commercial
+  // licence, which paths already exclude, and everything else under the licence whose text
+  // follows. Classify that text, not the preamble's mention of the commercial one.
+  if (/Portions of this software are licen[cs]ed as follows/i.test(t)) {
+    const body =
+      /GNU (AFFERO |LESSER )?GENERAL PUBLIC LICENSE|Apache License|MIT License|Mozilla Public License/i.exec(
+        text,
+      );
+    if (body) return classifyLicenceFile(text.slice(body.index));
+  }
   if (/Server Side Public License/i.test(t)) return "SSPL-1.0";
   const grants =
     /Permission is hereby granted|Redistribution and use|Licensed under the Apache|GNU (AFFERO |LESSER )?GENERAL PUBLIC|Mozilla Public License|Permission to use, copy/i.test(

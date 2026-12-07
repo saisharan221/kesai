@@ -208,6 +208,20 @@ describe("licence per file", () => {
     expect(classifyLicenceFile("Do what you like.")).toBeNull();
   });
 
+  it("reads a split licence by the text after its preamble", () => {
+    const split = [
+      "Copyright (c) 2020-present Example, Inc.",
+      "Portions of this software are licensed as follows:",
+      '* All content under packages/features/ee (Commercial License) is licensed under "ee/LICENSE".',
+      '* Content outside of the above mentioned directories is available under the "AGPLv3" license as defined below.',
+      AGPL,
+    ].join("\n");
+    expect(classifyLicenceFile(split)).toBe("AGPL-3.0");
+    expect(
+      classifyLicenceFile("Portions of this software are licensed as follows: Commercial License"),
+    ).toBe("LicenseRef-commercial");
+  });
+
   it("takes the nearest evidence: header, @license, LICENSE, package.json", async () => {
     const read = repo({
       LICENSE: AGPL,
