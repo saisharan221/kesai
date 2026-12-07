@@ -138,7 +138,7 @@ function mainCard() {
       <!-- Numbers from the live catalogue (649 libraries, 125,904 components on 2026-12-07),
            rounded down so the card stays true as it grows. -->
       <p class="line" style="font-size:32px; color:#c4c8d2; white-space:nowrap">
-        <b style="color:#f4f5f8; font-weight:650">125,000+</b> open&#8209;source UI components<br />from 600+ libraries.
+        Compare <b style="color:#f4f5f8; font-weight:650">125,000+</b> open&#8209;source UI<br />components from 600+ libraries.
       </p>
     </div>`,
   );
