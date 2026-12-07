@@ -113,6 +113,16 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       { type: recipientInput(3, "Name"), text: "Rui Achterberg" },
     ],
   },
+  "documenso/documents-table": {
+    hover: [{ hover: q('[data-kesai-part="documents-table"] [data-kesai-target~="hover"]') }],
+    focus: [{ focus: q('[data-kesai-part="documents-table"] [data-kesai-target~="focus"]') }],
+    // Only an unticked box: the state may run twice (React StrictMode) and must not untick.
+    selected: [1, 2].map((n) => ({
+      click: q(
+        `[data-kesai-part="documents-table"] tbody tr:nth-child(${n}) [role="checkbox"][aria-checked="false"]`,
+      ),
+    })),
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
