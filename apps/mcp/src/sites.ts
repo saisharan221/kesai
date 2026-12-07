@@ -122,6 +122,26 @@ export function partIsLegacy(p: PartRecord): boolean {
   return p.legacy ?? isLegacyPart(p);
 }
 
+/**
+ * A site as the teardown tools show it: earlier captures (legacy parts) left out, and the screens
+ * only they were on. A site of nothing else is not a teardown: null. The screens still feed
+ * find_references, which reads them separately.
+ */
+export function teardownOf(detail: SiteDetailRecord | null): SiteDetailRecord | null {
+  if (!detail) return null;
+  const parts = detail.parts.filter((p) => !partIsLegacy(p));
+  if (!parts.length) return null;
+  const screens = new Set(parts.map((p) => p.screenSlug));
+  return { ...detail, parts, screens: detail.screens.filter((s) => screens.has(s.slug)) };
+}
+
+/** Sites with at least one teardown part, in listing order. */
+export async function teardownSites(provider: SitesProvider): Promise<SiteRecord[]> {
+  const all = await provider.listSites();
+  const details = await Promise.all(all.map((s) => provider.getSite(s.slug)));
+  return all.filter((_, i) => teardownOf(details[i] ?? null) !== null);
+}
+
 /** A whole screen offered as a design reference: approved, with patterns, notes and specs. */
 export interface ReferenceRecord {
   site: SiteRecord & { position: number };
@@ -665,17 +685,12 @@ export function registerSiteTools(
         "Real product UI broken into parts (Kesai Sites): a product's public screens, each outlined part with its component type, what the product builds it with (Confirmed / Likely / Own design, always with a source) and the closest installable components. Omit `slug` to list every site.",
       inputSchema: {
         slug: siteSlugSchema.optional().describe("Site slug, e.g. `grafana`, `plausible`."),
-        includeLegacy: z
-          .boolean()
-          .default(false)
-          .describe("Also show old public captures without source, states or a11y records."),
       },
       annotations: { title: "Get site teardown", ...READ_ONLY, openWorldHint: false },
     },
     guard(async (args) => {
       if (!args.slug) {
-        const all = await provider.listSites();
-        const list = all.map((s) => ({
+        const list = (await teardownSites(provider)).map((s) => ({
           slug: s.slug,
           name: s.name,
           category: siteCategoryLabel(s.category),
@@ -689,7 +704,7 @@ export function registerSiteTools(
         ].join("\n");
         return ok(md, { sites: list }, provider.configured);
       }
-      const detail = await provider.getSite(args.slug);
+      const detail = teardownOf(await provider.getSite(args.slug));
       if (!detail) {
         if (!provider.configured)
           return ok(`No site \`${args.slug}\`.`, { slug: args.slug }, false);
@@ -697,9 +712,9 @@ export function registerSiteTools(
           `No site \`${args.slug}\` on Kesai. Call get_site without a slug to list sites.`,
         );
       }
-      const shown = detail.parts.filter((p) => args.includeLegacy || !partIsLegacy(p));
-      const hiddenLegacy = detail.parts.length - shown.length;
-      const parts = await Promise.all(shown.map((p) => partView(p, detail.site, catalog, site)));
+      const parts = await Promise.all(
+        detail.parts.map((p) => partView(p, detail.site, catalog, site)),
+      );
       const data = {
         slug: detail.site.slug,
         name: detail.site.name,
@@ -718,7 +733,6 @@ export function registerSiteTools(
           capturedAt: s.capturedAt,
         })),
         parts: parts.map(({ prompt: _prompt, ...p }) => p),
-        hiddenLegacy,
         kesaiUrl: `${site.siteUrl}/sites/${detail.site.slug}`,
         credit: `Screenshots of ${detail.site.name} (${detail.site.url}), cropped and credited. Use them for reference only.`,
       };
@@ -734,9 +748,6 @@ export function registerSiteTools(
           ...sourceLine(p),
           ...p.matches.map(matchLine),
         ]),
-        hiddenLegacy
-          ? `${hiddenLegacy} legacy part${hiddenLegacy === 1 ? "" : "s"} (public capture, no source) hidden; pass includeLegacy: true to see them.`
-          : null,
       ]
         .filter((l) => l !== null)
         .join("\n");
@@ -765,16 +776,12 @@ export function registerSiteTools(
           .optional()
           .describe("Component type slug, e.g. `date-picker`, `data-table`."),
         limit: z.number().int().min(1).max(10).default(5),
-        includeLegacy: z
-          .boolean()
-          .default(false)
-          .describe("Also show old public captures without source, states or a11y records."),
       },
       annotations: { title: "Find components like", ...READ_ONLY, openWorldHint: false },
     },
     guard(async (args) => {
       if (args.site) {
-        const detail = await provider.getSite(args.site);
+        const detail = teardownOf(await provider.getSite(args.site));
         if (!detail) {
           if (!provider.configured)
             return ok(`No site \`${args.site}\`.`, { site: args.site }, false);
@@ -783,13 +790,13 @@ export function registerSiteTools(
           );
         }
         const type = args.type ? typeSlug(args.type) : undefined;
-        const visibleParts = detail.parts.filter((p) => args.includeLegacy || !partIsLegacy(p));
+        const visibleParts = detail.parts;
         let parts = type ? visibleParts.filter((p) => p.componentType === type) : visibleParts;
         if (args.part) {
           const found = findPart(parts, args.part);
           if (!found) {
             return fail(
-              `No part "${args.part}" on ${detail.site.name}${args.includeLegacy ? "" : " (legacy parts hidden; pass includeLegacy: true)"}. Parts: ${visibleParts.map((p) => `${p.screenSlug}/${p.slug} (${p.label})`).join(", ") || "none yet"}.`,
+              `No part "${args.part}" on ${detail.site.name}. Parts: ${visibleParts.map((p) => `${p.screenSlug}/${p.slug} (${p.label})`).join(", ") || "none yet"}.`,
             );
           }
           parts = [found];
@@ -829,8 +836,8 @@ export function registerSiteTools(
       if (!args.type) return fail("Give `site` (optionally with `part`), or a component `type`.");
       const type = typeSlug(args.type);
       if (!type) return fail("type must be a component type slug, e.g. `date-picker`.");
-      const found = (await provider.partsOfType(type, args.includeLegacy ? args.limit : 50))
-        .filter(({ part }) => args.includeLegacy || !partIsLegacy(part))
+      const found = (await provider.partsOfType(type, 50))
+        .filter(({ part }) => !partIsLegacy(part))
         .slice(0, args.limit);
       const views = await Promise.all(
         found.map(({ site: s, part }) => partView(part, s, catalog, site)),

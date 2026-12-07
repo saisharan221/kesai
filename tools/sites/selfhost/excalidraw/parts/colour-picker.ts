@@ -87,7 +87,7 @@ const spec: PartSpec = {
     {
       state: "hover",
       variants: ["light", "dark"],
-      note: "Pointer over the second colour swatch",
+      note: "Pointer over the third colour swatch",
       drive: async (page) => {
         await page.locator(SWATCH).nth(2).hover();
       },

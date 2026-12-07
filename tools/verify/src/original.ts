@@ -69,6 +69,21 @@ export const ORIGINALS: Record<string, Original> = {
       ready: ".App-toolbar",
     },
   },
+  "excalidraw/colour-picker": {
+    url: "http://localhost:3030/",
+    adapter: {
+      ...KIT_ADAPTER,
+      part: ".color-picker-content",
+      trigger: '.color-picker__button.active-color[aria-label="Stroke"]',
+      openKey: "Enter",
+      // The palette's colours, not the shades.
+      item: ".color-picker-content--default:not(.shades) .color-picker__button",
+      highlighted: ".color-picker-content--default:not(.shades) .color-picker__button.active",
+      ready: ".App-toolbar",
+      // The Stroke swatch shows only while shapes are selected: the capture's ⌘A on the canvas.
+      before: { click: { x: 700, y: 450 }, keys: ["ControlOrMeta+a"] },
+    },
+  },
 };
 
 async function main() {

@@ -22,6 +22,7 @@ import {
   type SitesProvider,
   siteSlugSchema,
   sourceView,
+  teardownOf,
 } from "../sites.ts";
 import { deepLines, measuredByElement, screenReaderView } from "./deep.ts";
 import { type Candidate, parseQuery, rank } from "./rank.ts";
@@ -71,7 +72,7 @@ async function locate(
   siteSlug: string,
   query: string,
 ): Promise<Found | string> {
-  const detail = await provider.getSite(siteSlug);
+  const detail = teardownOf(await provider.getSite(siteSlug));
   if (!detail)
     return `No site \`${siteSlug}\` on Kesai. Call find_teardown with what you want to build.`;
   const part = findPart(detail.parts, query);
@@ -237,10 +238,6 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
           .optional()
           .describe("Only parts of this type, e.g. `command-menu`, `dialog`."),
         limit: z.number().int().min(1).max(10).default(5),
-        includeLegacy: z
-          .boolean()
-          .default(false)
-          .describe("Also rank old public captures without source, states or a11y records."),
       },
       annotations: { title: "Find a teardown part", ...READ_ONLY, openWorldHint: false },
     },
@@ -250,9 +247,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
         (d): d is SiteDetailRecord => d !== null,
       );
       const candidates: Candidate[] = details.flatMap((d) =>
-        d.parts
-          .filter((part) => args.includeLegacy || !partIsLegacy(part))
-          .map((part) => ({ site: d.site, part })),
+        d.parts.filter((part) => !partIsLegacy(part)).map((part) => ({ site: d.site, part })),
       );
       const intent = parseQuery(args.query, all);
       const type = args.componentType ? typeSlug(args.componentType) : undefined;
@@ -664,7 +659,7 @@ export function registerTeardownTools(server: McpServer, deps: Deps): void {
       annotations: { title: "Get DESIGN.md", ...READ_ONLY, openWorldHint: false },
     },
     guard(async (args) => {
-      const detail = await provider.getSite(args.site);
+      const detail = teardownOf(await provider.getSite(args.site));
       if (!detail)
         return provider.configured
           ? fail(`No site \`${args.site}\` on Kesai. Call find_teardown to find products.`)

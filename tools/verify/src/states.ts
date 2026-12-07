@@ -25,9 +25,10 @@ import { standing } from "./toolbar.ts";
 export const FREEZE_CSS =
   "*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}";
 
-/** The query the capture typed, from the state's note (`Typed "compan": …`). */
+/** The query the capture typed, from the state's note (`Typed "compan": …`, `"fern" typed`). */
 export function queryOf(note: string | undefined): string {
-  return /typed\s+"([^"]+)"/i.exec(note ?? "")?.[1] ?? "a";
+  const n = note ?? "";
+  return /typed\s+"([^"]+)"/i.exec(n)?.[1] ?? /"([^"]+)"\s+typed/i.exec(n)?.[1] ?? "a";
 }
 
 async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
@@ -44,6 +45,24 @@ async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
     .click();
   await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
   await page.waitForTimeout(500);
+}
+
+/** The arrow a selected state's note presses: `Arrow Right once`, `Arrow Down ×3`. */
+export function arrowOf(note: string | undefined): { key: string; times: number } {
+  const m = /\barrow (right|left|up|down)\b(?:\s*(once|twice|×\s*(\d+)))?/i.exec(note ?? "");
+  if (!m?.[1]) return { key: "ArrowDown", times: 3 };
+  const dir = m[1].toLowerCase();
+  const times = m[2]?.toLowerCase() === "twice" ? 2 : m[3] ? Number(m[3]) : 1;
+  return { key: `Arrow${dir[0]?.toUpperCase()}${dir.slice(1)}`, times };
+}
+
+const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
+
+/** The row a hover note points at, from 0: `Pointer over the third colour swatch` → 2. */
+export function ordinalOf(note: string | undefined): number | null {
+  const m = /\bover the (\w+)\b/i.exec(note ?? "");
+  const i = ORDINALS.indexOf(m?.[1]?.toLowerCase() ?? "");
+  return i < 0 ? null : i;
 }
 
 /** The tool a note names: `Pointer over the Ellipse tool`, `Rectangle made the active tool`. */
@@ -156,13 +175,19 @@ export async function driveState(
   switch (state.state) {
     case "default":
       break;
-    case "selected":
-      for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
+    case "selected": {
+      // The note's arrow ("Arrow Right once", "Arrow Down ×2"), else Arrow Down ×3 (a list).
+      const arrow = arrowOf(state.note);
+      for (let i = 0; i < arrow.times; i++) await page.keyboard.press(arrow.key);
       break;
+    }
     case "hover": {
-      // A list part: the 4th row, as captured. A dialog (no rows): its first link or button.
+      // A list part: the row the note names ("the second colour swatch"), else the 4th row, as
+      // captured. A dialog (no rows): its first link or button.
       const rows = part.locator(a.item);
-      const row = (await rows.count()) ? rows.nth(3) : part.locator("a[href], button").first();
+      const row = (await rows.count())
+        ? rows.nth(ordinalOf(state.note) ?? 3)
+        : part.locator("a[href], button").first();
       if (!(await row.count())) return "the part has nothing to hover";
       await row.hover();
       break;
@@ -192,9 +217,15 @@ export async function driveState(
       await toggle.click();
       break;
     }
-    case "filled":
-      await page.locator(a.input).first().fill(queryOf(state.note));
+    case "filled": {
+      // The search field, else (a picker's hex field) the part's text input.
+      const field = (await page.locator(a.input).count())
+        ? page.locator(a.input).first()
+        : part.locator('input:not([type]), input[type="text"], input[type="search"]').first();
+      if (!(await field.count())) return "the part has no field to type into";
+      await field.fill(queryOf(state.note));
       break;
+    }
     default:
       return `no recipe for the "${state.state}" state`;
   }
