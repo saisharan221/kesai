@@ -25,7 +25,7 @@ import { type BrowserContextOptions, chromium, type Page } from "playwright";
 import { CONTENT_DIR, type PartData, VERIFY_DIR } from "./data.ts";
 import { resultsPath } from "./results.ts";
 import type { Run } from "./run.ts";
-import { type Adapter, ensureClosed } from "./suite.ts";
+import { type Adapter, ensureClosed, runBefore } from "./suite.ts";
 import { standing } from "./toolbar.ts";
 
 const PKG = "@guidepup/virtual-screen-reader";
@@ -169,6 +169,7 @@ export async function transcribe(page: Page, a: Adapter, keys: string[]): Promis
   let openLabel: string | undefined;
   let openKey = "";
   if (!(await standing(page, a))) {
+    await runBefore(page, a);
     const trigger = page.locator(a.trigger).first();
     await trigger.waitFor({ state: "visible", timeout: 30_000 });
     await ensureClosed(page, a);

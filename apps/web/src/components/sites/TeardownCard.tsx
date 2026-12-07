@@ -3,6 +3,7 @@
 import { Link } from "@tanstack/react-router";
 import { createElement } from "react";
 import type { GalleryPart, LogoView } from "../../lib/sites.server.ts";
+import { partSlug } from "../../lib/sites.ts";
 import { CropStage } from "./Crop.tsx";
 import { SiteLogo } from "./SiteLogo.tsx";
 
@@ -14,7 +15,7 @@ const STAGE = "aspect-[16/10] shadow-tile transition-shadow duration-200 group-h
  */
 export function darkPartFor(part: GalleryPart, others: readonly GalleryPart[]): GalleryPart {
   if (part.crop.dark) return part;
-  return others.find((p) => !p.legacy && p.crop.dark) ?? part;
+  return others.find((p) => p.crop.dark) ?? part;
 }
 
 export function TeardownCard({
@@ -28,6 +29,7 @@ export function TeardownCard({
   detail,
   eager = false,
   heading = "span",
+  opens = "product",
 }: {
   slug: string;
   name: string;
@@ -44,6 +46,8 @@ export function TeardownCard({
   eager?: boolean;
   /** The element for the product name: "h2" or "h3" when cards are a page's sections. */
   heading?: "span" | "h2" | "h3";
+  /** Where the card goes: the product's page of components, or this part's own page. */
+  opens?: "product" | "part";
 }) {
   const stage = (p: GalleryPart) => (
     <CropStage
@@ -57,9 +61,8 @@ export function TeardownCard({
   );
   return (
     <Link
-      to="/sites/$slug"
-      params={{ slug }}
-      search={{ part: part.key }}
+      to={opens === "part" ? "/sites/$slug/$part" : "/sites/$slug"}
+      params={opens === "part" ? { slug, part: partSlug(part.key) } : { slug }}
       className="group flex min-w-0 flex-col gap-4 rounded-card outline-offset-4"
     >
       {darkPart === part ? (

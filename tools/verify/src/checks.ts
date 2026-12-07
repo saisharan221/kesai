@@ -8,6 +8,7 @@
  */
 import { CHECKS } from "./suite.ts";
 // Loaded for what it adds to CHECKS: a toolbar's checks.
+import "./colourpicker.ts";
 import "./datepicker.ts";
 import "./toolbar.ts";
 

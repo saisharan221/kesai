@@ -4,6 +4,7 @@
 import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { GalleryPart } from "../../lib/sites.server.ts";
+import { partSlug } from "../../lib/sites.ts";
 import { LibMark } from "../CompareGrid.tsx";
 import { CropStage, MatchThumb } from "./Crop.tsx";
 import { SiteLogo } from "./SiteLogo.tsx";
@@ -24,9 +25,8 @@ export function PairCard({
   const m = part.match;
   return (
     <Link
-      to="/sites/$slug"
-      params={{ slug: part.site }}
-      search={{ part: part.key }}
+      to="/sites/$slug/$part"
+      params={{ slug: part.site, part: partSlug(part.key) }}
       className="group flex min-w-0 flex-col gap-3 rounded-stage outline-none"
     >
       <span className="flex items-baseline justify-between gap-3 px-1">

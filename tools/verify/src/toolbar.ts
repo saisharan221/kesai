@@ -31,6 +31,8 @@ const onScreen = (page: Page, selector: string): Promise<boolean> =>
  */
 export async function standing(page: Page, a: Adapter): Promise<boolean> {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  // Steps that reveal a trigger: there is one, it's just not on the page yet.
+  if (a.before) return false;
   const hasTrigger = async () => !!a.trigger && (await page.locator(a.trigger).count()) > 0;
   const deadline = Date.now() + 30_000;
   while (!(await hasTrigger()) && !(await onScreen(page, a.part))) {

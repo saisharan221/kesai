@@ -4,6 +4,7 @@
 // page's live "See it" frame. The page is marked data-kesai-reproduction: everything on it is the
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
+import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
@@ -13,6 +14,7 @@ import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
   "twenty/command-menu": "Twenty command menu",
+  "excalidraw/colour-picker": "Excalidraw colour picker",
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
@@ -21,6 +23,7 @@ const TITLES: Record<string, string> = {
 
 const DEMOS: Record<string, () => JSX.Element> = {
   "twenty/command-menu": TwentyCommandMenuDemo,
+  "excalidraw/colour-picker": ExcalidrawColourPickerDemo,
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
@@ -55,7 +58,13 @@ export default function App() {
     const root = document.documentElement;
     root.setAttribute("data-kesai-reproduction", part);
     if (params.has("embed")) root.setAttribute("data-kesai-embed", "");
-    void applyState(part, state);
+    void applyState(part, state).finally(() => {
+      // Tell the framing page this part is really here: a stale or wrong demo build never says
+      // so, and the page keeps its screenshot.
+      if (params.has("embed") && window.parent !== window) {
+        window.parent.postMessage({ source: "kesai-kit", part, ready: true }, "*");
+      }
+    });
   }, [known, part, params]);
   if (Demo && known)
     return (

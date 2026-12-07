@@ -332,7 +332,7 @@ describe("find_teardown", () => {
     expect(res.content[0]?.text).toContain("get_part_dossier");
   });
 
-  test("hides legacy parts unless asked, and filters by type", async () => {
+  test("never lists earlier captures, and filters by type", async () => {
     const { call } = setup();
     const dialogs = await call("find_teardown", {
       query: "settings dialog",
@@ -341,8 +341,10 @@ describe("find_teardown", () => {
     expect(dialogs.structuredContent.results.map((r: { site: string }) => r.site)).toEqual([
       "sketchpad",
     ]);
-    const all = await call("find_teardown", { query: "settings dialog", includeLegacy: true });
-    expect(all.structuredContent.results[0].site).toBe("grafana");
+    const all = await call("find_teardown", { query: "settings dialog" });
+    expect(all.structuredContent.results.map((r: { site: string }) => r.site)).not.toContain(
+      "grafana",
+    );
   });
 
   test("says what exists when nothing matches", async () => {
@@ -783,8 +785,9 @@ describe("get_design_md", () => {
     const keyed = await call("get_design_md", { site: "sketchpad" });
     expect(keyed.structuredContent.markdown).toBe("# Sketchpad DESIGN.md");
     expect(fetched).toEqual(["https://previews.test/design/DESIGN.md"]);
+    // A site of earlier captures only is not a teardown.
     const none = await call("get_design_md", { site: "grafana" });
-    expect(none.structuredContent.designMd).toBeNull();
+    expect(none.content[0]?.text).toContain("grafana");
   });
 });
 

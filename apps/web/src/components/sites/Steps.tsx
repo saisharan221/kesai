@@ -1,10 +1,8 @@
-// The part page's last two steps. "Get it": the kit's install command, what it is and what its
-// licence means for your app, what it fixes, and the catalogue component it's built on (the full
-// comparison with that component waits behind a disclosure). "Check it": the original and the
-// kit in the selected state at the same scale, then every check on both, and the command to run
-// the same checks on your own page. Both render only when the part has a kit.
+// The part's Details, kit side. KitRows: the component the kit is built on, its fixes, and what
+// a copyleft original's licence means (the install line and licence are above, on the page).
+// CheckIt: the original and the kit in the selected state at the same scale, then every check on
+// both, and the command to run the same checks on your own page. Both render only with a kit.
 import { humanizeSlug } from "@cc/core";
-import { copyVerdict } from "@cc/core/sites";
 import { cn, Icon, SegmentedControl } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import type { PartView } from "../../lib/sites.server.ts";
@@ -13,7 +11,6 @@ import {
   gradeOf,
   type KitRender,
   licenceShort,
-  type PartKit,
   type PartState,
   stateLabel,
   type TeardownSite,
@@ -21,39 +18,10 @@ import {
 import { CompareSlider } from "./CompareSlider.tsx";
 import { CopyCommand } from "./CopyCommand.tsx";
 import { CAPTURE_SCALE, PHONE_CAPTURE_SCALE } from "./Crop.tsx";
-import { behaviourLine, Diff, DisclosureRow, Row, Rows, SameScale } from "./Inspector.tsx";
+import { Diff, DisclosureRow, Row, Rows, SameScale } from "./Inspector.tsx";
 import { More } from "./More.tsx";
 import { PassMark } from "./Teardown.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
-
-/** An install command that points at a kit server on this machine, not a public registry. */
-const LOCAL_REGISTRY = /\/\/(localhost|127\.0\.0\.1)[:/]/;
-
-/**
- * What the kit is, said so the two kinds can't be confused: the product's own code, or new code
- * written from a spec by someone who never saw it.
- */
-function kindLine(kit: PartKit, siteName: string, site: TeardownSite | null) {
-  if (kit.kind === "extracted") {
-    const v = site?.version.tag ? ` ${site.version.tag}` : "";
-    const n = kit.fixes.length;
-    // With fixes it's no longer exactly the original's code: say so in the same line.
-    const fixed = n ? `, with ${n} ${n === 1 ? "fix" : "fixes"}` : "";
-    return `Extracted: ${siteName}'s own code${v}, made standalone${fixed} (${licenceShort(kit.licence)})`;
-  }
-  return kit.cleanRoom
-    ? `Clean-room rebuild: written from a spec, no ${siteName} code (${licenceShort(kit.licence)})`
-    : `Rebuild (${licenceShort(kit.licence)})`;
-}
-
-/** What the kit's licence means for the reader's own app, in one line. */
-function licenceMeaning(spdx: string): string {
-  const v = copyVerdict(spdx);
-  if (v.canCopyIntoClosedSource)
-    return "Fine in any app, open or closed source; keep its licence notice.";
-  if (v.policy === "unknown") return "No licence stated: don't ship it until there is one.";
-  return `Your app must be released under ${licenceShort(spdx)} too.`;
-}
 
 /** A check id's plain wording, from the part's own a11y record (falls back to the id). */
 function checkLabel(t: NonNullable<PartView["teardown"]>, id: string): string {
@@ -63,7 +31,11 @@ function checkLabel(t: NonNullable<PartView["teardown"]>, id: string): string {
 const inlineLink =
   "text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg";
 
-export function GetIt({
+/**
+ * What the kit adds beyond its install line, as rows for Details: the component it's built on,
+ * its fixes, and (for a copyleft original) what copying the original's code would mean.
+ */
+export function KitRows({
   siteName,
   site,
   part,
@@ -87,19 +59,7 @@ export function GetIt({
   const n = kit.fixes.length;
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <CopyCommand cmd={kit.installCmd} what="Install command" />
-        {LOCAL_REGISTRY.test(kit.installCmd) && (
-          <p className="text-caption text-fg-muted">
-            Local dev registry: works only while Kesai's kit server runs on this machine.
-          </p>
-        )}
-      </div>
       <Rows>
-        <Row label="What it is">
-          {kindLine(kit, siteName, site)}
-          <span className="block text-fg-muted">{licenceMeaning(kit.licence)}</span>
-        </Row>
         {basisName && (
           <Row label="Built on">
             <Link
@@ -111,10 +71,6 @@ export function GetIt({
               {basisName}
             </Link>
           </Row>
-        )}
-        {n === 0 && kit.kind === "extracted" && t.a11y && (
-          // The original's code, so the original's behaviour, gaps included.
-          <Row label="Behaviour">Same as the original: {behaviourLine(t.a11y)}</Row>
         )}
         {n > 0 && (
           <DisclosureRow

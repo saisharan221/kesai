@@ -13,6 +13,16 @@ import { Palette } from "../sites/ScreenNotes.tsx";
 import { RefMark, Shot, specLines } from "./refs.tsx";
 
 function TeardownLink({ r }: { r: DesignReference }) {
+  // Earlier captures feed the references but have no teardown page to open.
+  if (!r.teardown) {
+    return (
+      <span className="inline-flex min-h-10 items-center gap-2 text-base font-medium text-fg">
+        <RefMark site={r.site} />
+        {r.site.name}
+        <span className="font-normal text-fg-muted">{r.title}</span>
+      </span>
+    );
+  }
   return (
     <Link
       to="/sites/$slug"

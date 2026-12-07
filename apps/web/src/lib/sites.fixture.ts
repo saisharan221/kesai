@@ -1,5 +1,5 @@
-// Test-only fixture for the Sites v2 UI: a fictional Twenty teardown and a trimmed copy of the
-// live Grafana v1 record, used by the unit tests (shape, REAL_BRANDS). The dev server no longer
+// Test-only fixture for the Sites v2 UI: a fictional Twenty teardown, used by the unit tests
+// (shape, REAL_BRANDS). The dev server no longer
 // serves it: /sites in dev reads Session A's real bundle (see sites.local.ts). FICTIONAL DATA: the
 // source paths, commit, keyboard and axe results and every state image (drawn as SVG below) are
 // made up; the matched previews are real Kesai entries.
@@ -493,7 +493,6 @@ const PARTS: FixturePart[] = [
       notes:
         "A typed date field that opens a month grid under it. Monday-first weeks, today outlined, the chosen day filled in the accent, and Clear in the footer. 32px field, 4px radius.",
       summary: null,
-      legacy: false,
       matches: [COSS, INTENT, BALLMAC],
       teardown: {
         kit: null,
@@ -633,7 +632,6 @@ const PARTS: FixturePart[] = [
       notes:
         "Picks one company for a record. Search sits in the menu, each result has a colour square, the current one is ticked, and an empty search offers Add new.",
       summary: null,
-      legacy: false,
       matches: [DICE, HEXTA],
       teardown: {
         kit: null,
@@ -737,7 +735,6 @@ const PARTS: FixturePart[] = [
       notes:
         "Opportunities grouped by stage. Each column is a value of the record's Stage field with its own tint and count; cards show the record's key fields and drag between columns.",
       summary: null,
-      legacy: false,
       matches: [],
       teardown: {
         kit: null,
@@ -861,7 +858,6 @@ function galleryPart(p: PartView): GalleryPart {
       graded: p.teardown?.grades.length ?? 0,
       kit: null,
     },
-    legacy: false,
   };
 }
 
@@ -881,80 +877,8 @@ const TWENTY_SUMMARY: SiteSummary = {
   hero: twentyGallery[0] ?? null,
   patterns: ["table"],
   teardown: TWENTY,
-  legacy: false,
   showcase: twentyGallery,
   stateCount: twentyParts.reduce((n, p) => n + (p.teardown?.states.length ?? 0), 0),
-};
-
-// A trimmed copy of the live Grafana record (v1: no teardown), to check the fallback.
-const G = `${P}/sites/grafana`;
-const BALLMAC_REAL = {
-  ...BALLMAC,
-  card: {
-    light: `${P}/ballmac/thumbs/date-picker-demo-open-card-light.webp`,
-    dark: `${P}/ballmac/thumbs/date-picker-demo-open-card-dark.webp`,
-  },
-};
-const GRAFANA_PART: PartView = {
-  key: "dashboard/time-range-picker",
-  screen: "dashboard",
-  slug: "time-range-picker",
-  label: "Time range picker",
-  type: "date-picker",
-  typeLabel: "Date picker",
-  box: { h: 0.4889, w: 0.3847, x: 0.412, y: 0.1037 },
-  boxPhone: null,
-  crop: {
-    light: `${G}/dashboard-time-range-picker-crop-light-1f51c24ca6.webp`,
-    dark: `${G}/dashboard-time-range-picker-crop-dark-35c3dc4950.webp`,
-    width: 851,
-    height: 680,
-    tone: { dark: "#14171d", light: "#f9f9f9" },
-  },
-  builtWith: {
-    name: "@grafana/ui TimeRangePicker",
-    tag: "confirmed",
-    url: "https://github.com/grafana/grafana/blob/main/packages/grafana-ui/src/components/DateTimePickers/TimeRangePicker.tsx",
-    note: "The picker opened from the dashboard toolbar.",
-  },
-  notes:
-    "Two-column popover: absolute From and To fields with calendar buttons on the left, a searchable list of relative ranges on the right, time zone row in the footer. Compact 32px controls, 2px radius, orange accent on the selected range.",
-  summary: null,
-  legacy: true,
-  matches: [BALLMAC_REAL],
-  teardown: null,
-};
-const GRAFANA_LOGO = { url: `${G}/logo-c47d375953.png`, tone: null };
-const GRAFANA_GALLERY: GalleryPart = {
-  site: "grafana",
-  siteName: "Grafana",
-  siteLogo: GRAFANA_LOGO,
-  key: GRAFANA_PART.key,
-  label: GRAFANA_PART.label,
-  type: GRAFANA_PART.type,
-  typeLabel: GRAFANA_PART.typeLabel,
-  crop: GRAFANA_PART.crop as NonNullable<PartView["crop"]>,
-  match: BALLMAC_REAL,
-  builtWith: GRAFANA_PART.builtWith,
-  teardown: null,
-  legacy: true,
-};
-const GRAFANA_SUMMARY: SiteSummary = {
-  slug: "grafana",
-  name: "Grafana",
-  url: "https://play.grafana.org",
-  category: "observability",
-  categoryLabel: "Observability",
-  summary: "Open-source dashboards for metrics, logs and traces.",
-  ossAlternativeTo: "Datadog",
-  partCount: 1,
-  logo: GRAFANA_LOGO,
-  hero: GRAFANA_GALLERY,
-  patterns: ["dashboard"],
-  teardown: null,
-  legacy: true,
-  showcase: [GRAFANA_GALLERY],
-  stateCount: 0,
 };
 
 function twentyPage(more: SiteSummary[]): SitePage {
@@ -1014,91 +938,28 @@ function twentyPage(more: SiteSummary[]): SitePage {
   };
 }
 
-function grafanaPage(more: SiteSummary[]): SitePage {
-  return {
-    site: {
-      slug: "grafana",
-      name: "Grafana",
-      url: "https://play.grafana.org",
-      category: "observability",
-      categoryLabel: "Observability",
-      summary:
-        "Open-source dashboards for metrics, logs and traces. Dense, keyboard-friendly UI built on its own open-source component library.",
-      ossAlternativeTo: "Datadog",
-      builtWith: [
-        {
-          tag: "confirmed",
-          url: "https://github.com/grafana/grafana/blob/main/packages/grafana-ui/package.json",
-          name: "@grafana/ui",
-          note: null,
-        },
-        {
-          tag: "confirmed",
-          url: "https://github.com/grafana/grafana/blob/main/packages/grafana-ui/package.json",
-          name: "React and Emotion",
-          note: null,
-        },
-      ],
-      captureMethod: "public",
-      hero: "grafana/dashboard/time-range-picker",
-      designMd: false,
-      logo: GRAFANA_LOGO,
-      teardown: null,
-    },
-    screens: [
-      {
-        slug: "dashboard",
-        title: "Dashboard",
-        imageLight: `${G}/dashboard-light-7f3f2e35bd.webp`,
-        imageDark: `${G}/dashboard-dark-6fb08d129b.webp`,
-        imagePhone: null,
-        thumb: `${G}/dashboard-thumb-05477039d1.webp`,
-        width: 1440,
-        height: 900,
-        phoneWidth: null,
-        phoneHeight: null,
-        capturedAt: "2026-12-03T13:04:13.978Z",
-        sourceUrl: "https://play.grafana.org/d/000000110/business-metrics?orgId=1&theme=light",
-        route: null,
-        patterns: ["dashboard"],
-        mode: "platform",
-        density: "dense",
-        why: [],
-        specs: null,
-      },
-    ],
-    parts: [GRAFANA_PART],
-    more,
-  };
-}
-
 // ---------------------------------------------------------------------------------------------
 // Merges: live data wins; the fixture only fills what the database doesn't have.
 
-const FIXTURE_SITES = [TWENTY_SUMMARY, GRAFANA_SUMMARY];
+const FIXTURE_SITES = [TWENTY_SUMMARY];
 
 export function fixtureGallery(live: SitesGallery): SitesGallery {
   const have = new Set(live.sites.map((s) => s.slug));
   const add = FIXTURE_SITES.filter((s) => !have.has(s.slug));
   return {
     sites: [...add, ...live.sites],
-    parts: [
-      ...add.flatMap((s) => (s.slug === "twenty" ? twentyGallery : [GRAFANA_GALLERY])),
-      ...live.parts,
-    ],
+    parts: [...(add.length ? twentyGallery : []), ...live.parts],
   };
 }
 
 export function fixtureSitePage(slug: string, all: readonly SiteSummary[]): SitePage | null {
   const more = all.filter((s) => s.slug !== slug);
-  if (slug === "twenty") return twentyPage(more);
-  if (slug === "grafana") return grafanaPage(more);
-  return null;
+  return slug === "twenty" ? twentyPage(more) : null;
 }
 
 export function fixtureSeenIn(type: string, live: SeenInPart[]): SeenInPart[] {
   const have = new Set(live.map((p) => `${p.site}/${p.key}`));
-  const add = [...twentyGallery, GRAFANA_GALLERY]
+  const add = twentyGallery
     .filter((p) => p.type === type && !have.has(`${p.site}/${p.key}`))
     .map((p) => ({ ...p, url: `/sites/${p.site}?part=${encodeURIComponent(p.key)}` }));
   return [...add, ...live];
