@@ -1,0 +1,35 @@
+{
+  "site": "formbricks",
+  "screen": "responses",
+  "part": "response-filter",
+  "title": "Formbricks-style response filter menu",
+  "description": "A funnel button and the filter menu under it: Status, Date and Tags submenus of checkbox items and an Advanced filter row. Arrow keys move, Arrow Right and Left enter and leave a submenu, Escape returns focus to the button.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/response-filter.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "formbricks-response-filter.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "response-filter.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/response-filter.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <ResponseFilter />. Leaves dispatch kesai:run and call onSelect(value); onChange gets the ticked set; pass filters to change the submenus.",
+  "theme": "Light only, like the product. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus."
+}

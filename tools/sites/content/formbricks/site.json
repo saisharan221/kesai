@@ -894,7 +894,7 @@
               "variants": [
                 "light"
               ],
-              "note": "Opened by pointer"
+              "note": "Opened with Enter: the first row highlighted"
             },
             {
               "state": "hover",
@@ -924,7 +924,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T09:37:14.449Z"
+              "checkedAt": "2026-12-07T10:23:37.568Z"
             }
           }
         }

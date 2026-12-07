@@ -26,6 +26,8 @@ interface Def {
   keyboard: (ready: (p: Page) => Promise<void>) => K[];
   source: [path: string, component: string];
   pad?: number;
+  /** Shoot the default state opened with Enter, as the verifier opens a menu. */
+  keyOpen?: boolean;
 }
 
 const goReady = (d: Pick<Def, "ready">) => async (page: Page) => {
@@ -332,6 +334,7 @@ const DEFS: Def[] = [
   },
   {
     part: "response-filter",
+    keyOpen: true,
     screen: "responses",
     route: `${NPS}/responses`,
     ready: FILTER,
@@ -383,7 +386,10 @@ const spec = (d: Def): PartSpec => {
   const open = async (page: Page) => {
     await ready(page);
     if (d.trigger) {
-      await page.locator(d.trigger).first().click();
+      if (d.keyOpen) {
+        await page.locator(d.trigger).first().focus();
+        await page.keyboard.press("Enter");
+      } else await page.locator(d.trigger).first().click();
       await page.locator(d.root).first().waitFor({ state: "visible" });
       await pause(page, 700);
     }
@@ -407,7 +413,11 @@ const spec = (d: Def): PartSpec => {
       {
         state: "default",
         variants: ["light"],
-        note: d.trigger ? "Opened by pointer" : "As the page loads",
+        note: d.keyOpen
+          ? "Opened with Enter: the first row highlighted"
+          : d.trigger
+            ? "Opened by pointer"
+            : "As the page loads",
       },
       {
         state: "hover",
