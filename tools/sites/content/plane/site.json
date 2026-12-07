@@ -784,7 +784,6 @@
           "Inter Variable"
         ],
         "spacing": [4, 6, 8, 12],
-        "grid": 4,
         "radius": [6, 8],
         "accentCount": 5,
         "accents": [
@@ -875,6 +874,9 @@
               ],
               "checkedAt": "2026-12-07T05:10:13.269Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no kanban or board previews: nothing lays out issues as cards in per-state columns with counts, drag between columns and per-column add."
           }
         }
       ]
