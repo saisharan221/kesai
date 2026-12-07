@@ -15,10 +15,10 @@
   "fixes": [],
   "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
   "wiring": "Works unwired: <EventTypeMenu /> or <EventTypeActions />. Rows dispatch kesai:run and call onSelect; pass items, open/onOpenChange, align and triggerLabel to adjust.",
-  "theme": "Cal.com's light and dark looks as scoped --ketm-* variables; dark follows .dark on <html> or the system. Deviation: a keyboard-focused row adds a 1px inset ring, for 3:1.",
+  "theme": "Cal.com's light and dark looks as scoped --ketm-* variables; dark follows .dark on <html> or the system. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus.",
   "cleanRoom": {
     "specPath": "tools/kits/specs/calcom/event-type-menu.md",
     "builderSawSource": false
   },
-  "hash": "kh1:sha256:618dc364474345e5f713a2b65d930b1309696552c81ddc1927778bb13ff18866"
+  "hash": "kh1:sha256:a8fc44b7ffac67803f25346154cdc725bd3a52c95d04feb430624e413b36a55b"
 }

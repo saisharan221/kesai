@@ -39,13 +39,13 @@ page, copy link, "…"). The part is the menu; the trigger group is part of the 
   corners), white fill (dark #0f0f0f), 16px line icons #3c3e44 (dark #d4d4d4): an "open in new
   tab" arrow, a link, and a horizontal ellipsis. [M]
 - **Menu**: 220px wide, opens below the "…" button, its right edge aligned with the trigger's
-  right edge, 4px below it. Background #ffffff (dark #0f0f0f), 1px border #e5e7eb (dark #262626),
-  radius 14px, padding 4px, a soft drop shadow (about 0 4px 12px rgba(0,0,0,.08)). [M][S]
+  right edge, 1px below it. Background #ffffff (dark #0f0f0f), 1px border #e5e7eb (dark #262626),
+  radius 14px, padding 4px, a soft drop shadow (about 0 6px 24px rgba(0,0,0,.1)). [M][S]
 - **Rows**: 210x32 (full width inside the padding), padding 8px, a 16px line icon then 8px gap and
   the 14px/20px weight 400 label, colour #3c3e44 (dark #d4d4d4). Row radius 10px. Icons: pencil
   (Edit), two overlapping squares (Duplicate), angle brackets "<>" (Embed), trash can (Delete).
   [M]
-- **Highlighted row** (pointer or keyboard): background #f3f4f6 (dark #262626), same text. [S]
+- **Highlighted row** (pointer or keyboard): background #edeff1 (dark #262626), same text. [S]
 - **Rule**: 1px #e5e7eb (dark #404040), full width of the menu (218px), 4px above and below. [M]
 - **Delete**: text and icon #811d1d (dark #f9e3e1); highlight a pale red (#fef2f2-ish; dark a dark
   red tint). [M][S]
@@ -94,7 +94,7 @@ match:
 | -------------- | -------------------------------------------- |
 | menu           | #ffffff, 1px #e5e7eb, radius 14, padding 4   |
 | row            | 32px, padding 8, 14px/20px #3c3e44, radius 10 |
-| highlight      | #f3f4f6                                      |
+| highlight      | #edeff1                                      |
 | rule           | 1px #e5e7eb                                  |
 | delete         | #811d1d                                      |
 | trigger        | 36x36, #fff, 1px #d1d5db, icon #3c3e44       |
