@@ -5,7 +5,7 @@
   "registryPath": "r/medusa/prompt-dialog.json",
   "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/prompt-dialog.json",
   "files": [
-    "components/medusa-button.tsx",
+    "components/medusa-ui.tsx",
     "components/medusa-prompt.tsx",
     "tests/prompt-dialog.kesai.spec.ts"
   ],
@@ -24,6 +24,10 @@
     "packages/design-system/ui/src/hooks/use-prompt/render-prompt.tsx",
     "packages/design-system/ui/src/components/button/button.tsx",
     "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
     "packages/design-system/ui/src/components/input/input.tsx",
     "packages/design-system/ui/src/components/label/label.tsx",
     "packages/design-system/ui/src/utils/clx.ts",
@@ -36,7 +40,7 @@
       "package": "@medusajs/ui",
       "version": "4.3.2",
       "licence": "MIT",
-      "note": "Prompt, usePrompt, Button, Heading, Input and Label (the same files as sourceFiles, from Medusa's repo)"
+      "note": "Prompt, usePrompt, Button, IconButton, Heading, Text, Kbd, Badge, Input and Label (the same files as sourceFiles, from Medusa's repo)"
     },
     {
       "package": "@medusajs/ui-preset",
@@ -45,5 +49,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:01d5ff1a4e564b14e94875f90ce2862f4b228206bbd7d299e81904c52ff75718"
+  "hash": "kh1:sha256:91e082ecd7c8108f66377a990146704c937437eec4dbea271d0fc3126698e0e2"
 }

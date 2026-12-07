@@ -44,7 +44,7 @@
 import { AlertDialog as RadixAlertDialog, Label as RadixLabel } from "radix-ui";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
-import { Button, clx, Heading } from "@/components/medusa-button";
+import { Button, clx, Heading } from "@/components/medusa-ui";
 
 type PromptVariant = "danger" | "confirmation";
 
