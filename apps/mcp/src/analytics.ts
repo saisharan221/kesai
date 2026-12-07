@@ -40,7 +40,7 @@ export interface InstrumentMcpOptions {
   serverBuild?: string;
 }
 
-const UPLOAD_TOKEN_GLOBAL_RE = /\bkdu_[0-9a-f]{32}\b/g;
+const UPLOAD_TOKEN_GLOBAL_RE = /kdu_[0-9a-f]{32}/g;
 
 function redactUploadTokens(value: unknown): unknown {
   if (typeof value === "string") {
