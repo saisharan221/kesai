@@ -1,5 +1,1237 @@
 {
+  "behaviour": {
+    "passed": 12,
+    "total": 12,
+    "checks": [
+      {
+        "id": "columns-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "cards-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "card-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "card-checkbox-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "card-moves-by-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "move-announced-by-name",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "column-menu-opens",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "card-title-opens",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-toggle-field-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "nested-interactive",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.99,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.99
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 381,
+            "h": 741
+          },
+          "original": {
+            "w": 381,
+            "h": 741
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 1211,
+            "h": 804
+          },
+          "original": {
+            "w": 1211,
+            "h": 804
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:49:24.024Z",
+  "kitHash": "kh1:sha256:4260233a722c0c9b347b293a0e3085f1c4e837c6a01bc5b9e458a81f578f42cf",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/kanban-board/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/kanban-board/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/twenty/kanban-board/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/kanban-board/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/kanban-board/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/kanban-board/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/kanban-board/kit-focus-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/kanban-board/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/kanban-board/kit-selected-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/twenty/kanban-board/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/twenty/kanban-board/kit-open-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 5,
+      "total": 13,
+      "checks": [
+        {
+          "id": "columns-named",
+          "pass": false,
+          "note": "5 of 5 columns are unnamed divs: a screen reader can't tell which stage a card is in",
+          "kind": "keyboard"
+        },
+        {
+          "id": "cards-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "card-named",
+          "pass": false,
+          "note": "a card reads as \"LLumen Harbor partner portal€145kKesai seedMar 17, 2027 1:00…\" (98 characters): every field run together, not the record's name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "card-checkbox-named",
+          "pass": false,
+          "note": "the checkbox on \"LLumen Harbor partner portal\" has no accessible name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "card-moves-by-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "move-announced-by-name",
+          "pass": false,
+          "note": "the move is announced with internal ids (\"Draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2 was moved over droppable target fe9e14\"), not the card and column names",
+          "kind": "keyboard"
+        },
+        {
+          "id": "column-menu-opens",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "card-title-opens",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-toggle-field-name",
+          "pass": false,
+          "note": "Still violated, as on the original. axe aria-toggle-field-name (serious, 14 nodes): ARIA toggle fields must have an accessible name; in default.light, default.dark, hover.light, hover.dark, …",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "Still violated, as on the original. axe color-contrast (serious, 7 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.phone, hover.light, focus.light, …",
+          "kind": "axe"
+        },
+        {
+          "id": "nested-interactive",
+          "pass": false,
+          "note": "Still violated, as on the original. axe nested-interactive (serious, 19 nodes): Interactive controls must not be nested; in default.light, default.dark, default.phone, hover.light, …",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-hidden-focus",
+          "pass": false,
+          "note": "New: the original did not violate this. axe aria-hidden-focus (serious, 4 nodes): ARIA hidden element must not be focusable or contain focusable elements; in open.light, open.dark",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.98,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 0.98
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 0.96
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.98
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 0.98
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "score": 0.98
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "score": 0.98
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "score": 0.98
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 381,
+              "h": 741
+            },
+            "original": {
+              "w": 381,
+              "h": 741
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "kit": {
+              "w": 1211,
+              "h": 804
+            },
+            "original": {
+              "w": 1211,
+              "h": 804
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T08:14:19.444Z"
+  },
   "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3454/demo/?part=twenty/kanban-board",
+      "checkedAt": "2026-12-07T08:49:24.024Z",
+      "kitHash": "kh1:sha256:4260233a722c0c9b347b293a0e3085f1c4e837c6a01bc5b9e458a81f578f42cf",
+      "behaviour": {
+        "passed": 12,
+        "total": 12,
+        "checks": [
+          {
+            "id": "columns-named",
+            "pass": true,
+            "observed": [
+              {
+                "role": "group",
+                "name": "New"
+              },
+              {
+                "role": "group",
+                "name": "Screening"
+              },
+              {
+                "role": "group",
+                "name": "Meeting"
+              },
+              {
+                "role": "group",
+                "name": "Proposal"
+              },
+              {
+                "role": "group",
+                "name": "Customer"
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "cards-reachable",
+            "pass": true,
+            "observed": {
+              "total": 14
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "card-named",
+            "pass": true,
+            "observed": [
+              {
+                "name": "Lumen Harbor partner portal",
+                "length": 27,
+                "title": "Lumen Harbor partner portal"
+              },
+              {
+                "name": "Saffron Lane loyalty integration",
+                "length": 32,
+                "title": "Saffron Lane loyalty integration"
+              },
+              {
+                "name": "Halcyon Bremen depot expansion",
+                "length": 30,
+                "title": "Halcyon Bremen depot expansion"
+              },
+              {
+                "name": "Lumen Harbor client onboarding",
+                "length": 30,
+                "title": "Lumen Harbor client onboarding"
+              },
+              {
+                "name": "Quartzline forecasting module",
+                "length": 29,
+                "title": "Quartzline forecasting module"
+              },
+              {
+                "name": "Copperleaf cold-chain tracking",
+                "length": 30,
+                "title": "Copperleaf cold-chain tracking"
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "card-checkbox-named",
+            "pass": true,
+            "observed": {
+              "name": "Select Lumen Harbor partner portal",
+              "title": "Lumen Harbor partner portal"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "card-moves-by-keyboard",
+            "pass": true,
+            "observed": {
+              "before": {
+                "column": 0,
+                "grabbed": false,
+                "title": "Lumen Harbor partner portal"
+              },
+              "lifted": {
+                "column": 0,
+                "grabbed": true,
+                "title": "Lumen Harbor partner portal"
+              },
+              "liftSaid": "Picked up Lumen Harbor partner portal. Use the arrow keys to move it, Space to drop, Escape to cancel.",
+              "moveSaid": "Lumen Harbor partner portal moved to Screening.",
+              "after": {
+                "column": 0,
+                "grabbed": false,
+                "title": "Lumen Harbor partner portal"
+              }
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "move-announced-by-name",
+            "pass": true,
+            "observed": {
+              "title": "Lumen Harbor partner portal",
+              "lift": "Picked up Lumen Harbor partner portal. Use the arrow keys to move it, Space to drop, Escape to cancel.",
+              "move": "Lumen Harbor partner portal moved to Screening."
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "column-menu-opens",
+            "pass": true,
+            "observed": {
+              "opened": "true",
+              "inMenu": true,
+              "closed": "false",
+              "back": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "card-title-opens",
+            "pass": true,
+            "observed": {
+              "name": "Lumen Harbor partner portal",
+              "moved": false,
+              "runs": 1,
+              "url": "http://localhost:3454/demo/?part=twenty/kanban-board"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"New\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New total 550k\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More options for New\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add new to New\"",
+                "visible": true
+              },
+              {
+                "name": "div \"LLumen Harbor partner portalAmount €145kCreated by Kesai see\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Lumen Harbor partner portal\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Lumen Harbor partner portal\"",
+                "visible": true
+              },
+              {
+                "name": "div \"SSaffron Lane loyalty integrationAmount €330kCreated by Kesa\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Saffron Lane loyalty integration\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Saffron Lane loyalty integration\"",
+                "visible": true
+              },
+              {
+                "name": "div \"HHalcyon Bremen depot expansionAmount €75kCreated by Kesai s\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Halcyon Bremen depot expansion\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Halcyon Bremen depot expansion\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New New record\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Screening\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Screening total 764k\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More options for Screening\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add new to Screening\"",
+                "visible": true
+              },
+              {
+                "name": "div \"LLumen Harbor client onboardingAmount €520kCreated by Kesai \"",
+                "visible": true
+              },
+              {
+                "name": "a \"Lumen Harbor client onboarding\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Lumen Harbor client onboarding\"",
+                "visible": true
+              },
+              {
+                "name": "div \"QQuartzline forecasting moduleAmount €64kCreated by Kesai se\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Quartzline forecasting module\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Quartzline forecasting module\"",
+                "visible": true
+              },
+              {
+                "name": "div \"CCopperleaf cold-chain trackingAmount €180kCreated by Kesai \"",
+                "visible": true
+              },
+              {
+                "name": "a \"Copperleaf cold-chain tracking\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Copperleaf cold-chain tracking\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New Screening record\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Meeting\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Meeting total 234.5k\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More options for Meeting\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add new to Meeting\"",
+                "visible": true
+              },
+              {
+                "name": "div \"PPinecrest campus licencesAmount €18.5kCreated by Kesai seed\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Pinecrest campus licences\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Pinecrest campus licences\"",
+                "visible": true
+              },
+              {
+                "name": "div \"MMarigold records migrationAmount €120kCreated by Kesai seed\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Marigold records migration\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Select Marigold records migration\"",
+                "visible": true
+              },
+              {
+                "name": "div \"BBluefjord platform licenceAmount €96kCreated by Kesai seedC\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Bluefjord platform licence\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-toggle-field-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "selected.light",
+                "selected.dark",
+                "open.light",
+                "open.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "selected.light",
+                "selected.dark",
+                "open.light",
+                "open.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "nested-interactive",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "selected.light",
+                "selected.dark",
+                "open.light",
+                "open.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 381,
+                "h": 741
+              },
+              "original": {
+                "w": 381,
+                "h": 741
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.992,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1211,
+                "h": 804
+              },
+              "original": {
+                "w": 1211,
+                "h": 804
+              }
+            },
+            "render": "kit-open-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "move-card-by-keyboard",
+        "steps": [
+          {
+            "key": "Space",
+            "spoken": []
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T08:49:28.862Z"
+      }
+    },
     {
       "against": "original",
       "origin": "live",

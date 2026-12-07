@@ -51,12 +51,12 @@ Inside, left to right, vertically centred in a 24px row at y 96:
 
 ### 4.1 Card
 
-| Part      | Values                                                                                                                                                                                                                                                                                       |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Box       | 184×170, 1px border `#ebebeb` light / `#222222` dark, radius 8px, background `#fcfcfc` light / `#1b1b1b` dark, no shadow                                                                                                                                                                      |
+| Part      | Values                                                                                                                                                                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Box       | 184×170, 1px border `#ebebeb` light / `#222222` dark, radius 8px, background `#fcfcfc` light / `#1b1b1b` dark, no shadow                                                                                                                                                              |
 | Title row | 32px, padding 8px 8px 4px, weight 500. A record chip: a 14px **round** avatar with the record's first letter (10px, weight 500, pastel colours as in the record-table spec), 4px gap, the title at 13px weight 500, one line, ellipsis ("Lumen Harbor partne…"). A link to the record |
-| Checkbox  | 24×24 hit box at the title row's right (x +175 from the card's left, y +7), a 14px square inside. Hidden at rest; shown on card hover and when checked                                                                                                                                        |
-| Fields    | Five rows from y +33, each 24px tall at 26px steps, x +11. A 16px icon in `#999999` light / `#818181` dark, a 4px gap, then the value (13px, primary text) in a 144px column                                                                                                                  |
+| Checkbox  | 24×24 hit box at the title row's right (x +175 from the card's left, y +7), a 14px square inside. Hidden at rest; shown on card hover and when checked                                                                                                                                |
+| Fields    | Five rows from y +33, each 24px tall at 26px steps, x +11. A 16px icon in `#999999` light / `#818181` dark, a 4px gap, then the value (13px, primary text) in a 144px column                                                                                                          |
 
 Field rows, top to bottom (Tabler icons, MIT):
 
@@ -70,22 +70,22 @@ Field rows, top to bottom (Tabler icons, MIT):
 
 Five stages; each card is title, amount, close date, company, contact. Created by is "Kesai seed" on every card; every time is 00:00.
 
-| Stage     | Title                              | Amount | Close date  | Company             | Contact            |
-| --------- | ---------------------------------- | ------ | ----------- | ------------------- | ------------------ |
-| New       | Lumen Harbor partner portal        | €145k  | 17 Mar 2027 | Lumen Harbor Bank   | Nadia Brannstrom   |
-| New       | Saffron Lane loyalty integration   | €330k  | 6 Apr 2027  | Saffron Lane Retail | Giulia Ferraresi   |
-| New       | Halcyon Bremen depot expansion     | €75k   | 7 Mar 2027  | Halcyon Freight     | Mara Okonkwo       |
-| Screening | Lumen Harbor client onboarding     | €520k  | 20 Feb 2027 | Lumen Harbor Bank   | Hugo Weyland-Diaz  |
-| Screening | Quartzline forecasting module      | €64k   | 26 Jan 2027 | Quartzline Energy   | Duarte Pinheiro    |
-| Screening | Copperleaf cold-chain tracking     | €180k  | 5 Feb 2027  | Copperleaf Foods    | Céline Marchetti   |
-| Meeting   | Pinecrest campus licences          | €18.5k | 16 Jan 2027 | Pinecrest Learning  | Pieter Claeysen    |
-| Meeting   | Marigold records migration         | €120k  | 11 Jan 2027 | Marigold Health     | Priya Ramaswamy    |
-| Meeting   | Bluefjord platform licence         | €96k   | 21 Jan 2027 | Bluefjord Analytics | Sigrid Aaland      |
-| Proposal  | Ironbark audit workspace           | €52k   | 4 Jan 2027  | Ironbark Security   | Kaspar Tamm        |
-| Proposal  | Halcyon annual renewal             | €410k  | 21 Dec 2026 | Halcyon Freight     | Jonas Ebner        |
-| Proposal  | Northwind warehouse fleet rollout  | €240k  | 28 Dec 2026 | Northwind Robotics  | Ines Vandermolen   |
-| Customer  | Tidewater starter plan             | €6k    | 25 Nov 2026 | Tidewater Studio    | Aoife Brennagh     |
-| Customer  | Northwind picking pilot            | €38k   | 7 Nov 2026  | Northwind Robotics  | Tobias Krell       |
+| Stage     | Title                             | Amount | Close date  | Company             | Contact           |
+| --------- | --------------------------------- | ------ | ----------- | ------------------- | ----------------- |
+| New       | Lumen Harbor partner portal       | €145k  | 17 Mar 2027 | Lumen Harbor Bank   | Nadia Brannstrom  |
+| New       | Saffron Lane loyalty integration  | €330k  | 6 Apr 2027  | Saffron Lane Retail | Giulia Ferraresi  |
+| New       | Halcyon Bremen depot expansion    | €75k   | 7 Mar 2027  | Halcyon Freight     | Mara Okonkwo      |
+| Screening | Lumen Harbor client onboarding    | €520k  | 20 Feb 2027 | Lumen Harbor Bank   | Hugo Weyland-Diaz |
+| Screening | Quartzline forecasting module     | €64k   | 26 Jan 2027 | Quartzline Energy   | Duarte Pinheiro   |
+| Screening | Copperleaf cold-chain tracking    | €180k  | 5 Feb 2027  | Copperleaf Foods    | Céline Marchetti  |
+| Meeting   | Pinecrest campus licences         | €18.5k | 16 Jan 2027 | Pinecrest Learning  | Pieter Claeysen   |
+| Meeting   | Marigold records migration        | €120k  | 11 Jan 2027 | Marigold Health     | Priya Ramaswamy   |
+| Meeting   | Bluefjord platform licence        | €96k   | 21 Jan 2027 | Bluefjord Analytics | Sigrid Aaland     |
+| Proposal  | Ironbark audit workspace          | €52k   | 4 Jan 2027  | Ironbark Security   | Kaspar Tamm       |
+| Proposal  | Halcyon annual renewal            | €410k  | 21 Dec 2026 | Halcyon Freight     | Jonas Ebner       |
+| Proposal  | Northwind warehouse fleet rollout | €240k  | 28 Dec 2026 | Northwind Robotics  | Ines Vandermolen  |
+| Customer  | Tidewater starter plan            | €6k    | 25 Nov 2026 | Tidewater Studio    | Aoife Brennagh    |
+| Customer  | Northwind picking pilot           | €38k   | 7 Nov 2026  | Northwind Robotics  | Tobias Krell      |
 
 Dates display as "17 Mar, 2027 00:00". These are fictional seed records.
 
@@ -93,13 +93,13 @@ Dates display as "17 Mar, 2027 00:00". These are fictional seed records.
 
 Screenshots: `tools/sites/content/twenty/opportunities.kanban-board.<state>.<light|dark|phone>.webp`.
 
-| State                        | How                                                   | What changes                                                                                                                                                                                                                         |
-| ---------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| default (light, dark, phone) | Loaded                                                | As above                                                                                                                                                                                                                             |
-| hover (light, dark)          | Pointer over the **Quartzline** card (Screening, 2nd) | Its border darkens to `#d6d6d6` light / `#484848` dark, and its empty checkbox appears at the title row's right; the title truncates earlier ("Quartzline foreca…").                                                                  |
-| focus (light, dark)          | Keyboard focus on the first card                      | The product shows **no** visible change (see §8). The kit must show a ring; keep it subtle (a 1px `#3e63dd` outline at the card's edge, radius 8px) so the rest still matches.                                                      |
-| selected (light, dark)       | The first card's checkbox clicked                     | The card's background becomes `#f7f9ff` light / `#141726` dark; the checkbox shows checked (accent `#3e63dd` fill, white check, radius 4px) and stays visible. The title truncates earlier ("Lumen Harbor pa…").                       |
-| open (light, dark)           | Click the **New** stage tag                           | The column menu opens over the first card (below). The New header shows its ⋮ and + buttons.                                                                                                                                         |
+| State                        | How                                                   | What changes                                                                                                                                                                                                     |
+| ---------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| default (light, dark, phone) | Loaded                                                | As above                                                                                                                                                                                                         |
+| hover (light, dark)          | Pointer over the **Quartzline** card (Screening, 2nd) | Its border darkens to `#d6d6d6` light / `#484848` dark, and its empty checkbox appears at the title row's right; the title truncates earlier ("Quartzline foreca…").                                             |
+| focus (light, dark)          | Keyboard focus on the first card                      | The product shows **no** visible change (see §8). The kit must show a ring; keep it subtle (a 1px `#3e63dd` outline at the card's edge, radius 8px) so the rest still matches.                                   |
+| selected (light, dark)       | The first card's checkbox clicked                     | The card's background becomes `#f7f9ff` light / `#141726` dark; the checkbox shows checked (accent `#3e63dd` fill, white check, radius 4px) and stays visible. The title truncates earlier ("Lumen Harbor pa…"). |
+| open (light, dark)           | Click the **New** stage tag                           | The column menu opens over the first card (below). The New header shows its ⋮ and + buttons.                                                                                                                     |
 
 **Column menu** (open state): a `role="menu"` 200×110 with its top-left at the tag (x 237, y 128). Background `color(display-p3 1 1 1 / 0.5)` light / `color(display-p3 0 0 0 / 0.5)` dark with a backdrop blur (the card shows through, blurred), radius 16px, shadow `2px 4px 16px rgba(0,0,0,0.16), 0 2px 4px rgba(0,0,0,0.08)`. Three 32px items with 16px icons: **Edit** (gear), **Move right** (arrow-right), **Hide** (eye-off). The first item is highlighted when the menu opens from the keyboard.
 
@@ -117,17 +117,17 @@ Screenshots: `tools/sites/content/twenty/opportunities.kanban-board.<state>.<lig
 
 The verifier runs these on the rebuild and on the product. The product fails four (✗); the rebuild must pass all.
 
-| Check                  | Product                                                       | Rebuild must                                                                                                                                                                                       |
-| ---------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| columns-named          | ✗ unnamed divs                                                | Each column's card stack is a `role="group"` (or a list) named after its stage: `aria-label="New"` or `aria-labelledby` the tag.                                                                   |
-| cards-reachable        | ✓                                                             | Every card takes focus (tabindex 0).                                                                                                                                                               |
-| card-named             | ✗ every field run together (96 characters)                   | Give each card `aria-labelledby` its title (or `aria-label` = the title), so it reads as the record; the fields can be its description (`aria-describedby`).                                        |
-| card-checkbox-named    | ✗ unnamed                                                     | `aria-label="Select <title>"`.                                                                                                                                                                     |
-| card-moves-by-keyboard | ✓                                                             | As §7: Space picks up (`aria-pressed="true"` or `aria-grabbed="true"` on the card), Arrow Right moves (announced), Escape puts it back in its column.                                              |
+| Check                  | Product                                                         | Rebuild must                                                                                                                                                                                    |
+| ---------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| columns-named          | ✗ unnamed divs                                                  | Each column's card stack is a `role="group"` (or a list) named after its stage: `aria-label="New"` or `aria-labelledby` the tag.                                                                |
+| cards-reachable        | ✓                                                               | Every card takes focus (tabindex 0).                                                                                                                                                            |
+| card-named             | ✗ every field run together (96 characters)                      | Give each card `aria-labelledby` its title (or `aria-label` = the title), so it reads as the record; the fields can be its description (`aria-describedby`).                                    |
+| card-checkbox-named    | ✗ unnamed                                                       | `aria-label="Select <title>"`.                                                                                                                                                                  |
+| card-moves-by-keyboard | ✓                                                               | As §7: Space picks up (`aria-pressed="true"` or `aria-grabbed="true"` on the card), Arrow Right moves (announced), Escape puts it back in its column.                                           |
 | move-announced-by-name | ✗ "Draggable item 8ab606d8-… was moved over droppable target …" | Announce with names: "Picked up Lumen Harbor partner portal.", "Lumen Harbor partner portal moved to Screening.", "Cancelled. Lumen Harbor partner portal returned to New." Never internal ids. |
-| column-menu-opens      | ✓                                                             | As §7.                                                                                                                                                                                             |
-| card-title-opens       | ✓                                                             | As §7.                                                                                                                                                                                             |
-| focus-visible          | ✓                                                             | Every Tab stop shows a ring (cards included, §6).                                                                                                                                                 |
+| column-menu-opens      | ✓                                                               | As §7.                                                                                                                                                                                          |
+| card-title-opens       | ✓                                                               | As §7.                                                                                                                                                                                          |
+| focus-visible          | ✓                                                               | Every Tab stop shows a ring (cards included, §6).                                                                                                                                               |
 
 **axe**, scoped to the board: the product has four violations. The rebuild must have **zero**:
 

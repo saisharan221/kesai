@@ -24,19 +24,19 @@ The left panel of a record page: the record's fields in collapsible groups (**Ge
 
 ## 3. Vertical rhythm [R]
 
-| Element                | y (desktop) | Notes                                            |
-| ---------------------- | ----------- | ------------------------------------------------ |
-| General header         | 100         | 12px below the list's top                        |
-| Domain Name            | 132         | 8px below its header; rows are 24 tall, 8px apart |
-| Account Owner          | 164         |                                                  |
-| Business header        | 208         | 20px after the last row of the group above       |
-| Annual Revenue         | 240         |                                                  |
-| Contact header         | 284         |                                                  |
-| Address                | 316         |                                                  |
-| Linkedin               | 348         |                                                  |
-| System header          | 392         |                                                  |
-| Creation date          | 424         |                                                  |
-| Created by             | 456         | ends at 480; 16px to the list's bottom (496)     |
+| Element         | y (desktop) | Notes                                             |
+| --------------- | ----------- | ------------------------------------------------- |
+| General header  | 100         | 12px below the list's top                         |
+| Domain Name     | 132         | 8px below its header; rows are 24 tall, 8px apart |
+| Account Owner   | 164         |                                                   |
+| Business header | 208         | 20px after the last row of the group above        |
+| Annual Revenue  | 240         |                                                   |
+| Contact header  | 284         |                                                   |
+| Address         | 316         |                                                   |
+| Linkedin        | 348         |                                                   |
+| System header   | 392         |                                                   |
+| Creation date   | 424         |                                                   |
+| Created by      | 456         | ends at 480; 16px to the list's bottom (496)      |
 
 ## 4. Group header [R]
 
@@ -62,15 +62,15 @@ A row 315×24 with two columns and a 4px gap:
 
 ## 6. Demo data (from the capture)
 
-| Group    | Field          | Value                                          |
-| -------- | -------------- | ---------------------------------------------- |
-| General  | Domain Name    | lumen-harbor.example (link chip)               |
-| General  | Account Owner  | empty                                          |
-| Business | Annual Revenue | €4.3m                                          |
-| Contact  | Address        | Luxembourg (city only; the other parts empty)  |
-| Contact  | Linkedin       | empty                                          |
-| System   | Creation date  | about 12 hours ago                             |
-| System   | Created by     | Kesai seed (with the API glyph)                |
+| Group    | Field          | Value                                         |
+| -------- | -------------- | --------------------------------------------- |
+| General  | Domain Name    | lumen-harbor.example (link chip)              |
+| General  | Account Owner  | empty                                         |
+| Business | Annual Revenue | €4.3m                                         |
+| Contact  | Address        | Luxembourg (city only; the other parts empty) |
+| Contact  | Linkedin       | empty                                         |
+| System   | Creation date  | about 12 hours ago                            |
+| System   | Created by     | Kesai seed (with the API glyph)               |
 
 The product shows Creation date as a relative time that drifts. The demo must show the fixed text **"about 12 hours ago"** to match the captures.
 
@@ -78,13 +78,13 @@ The product shows Creation date as a relative time that drifts. The demo must sh
 
 Screenshots: `tools/sites/content/twenty/company.record-fields.<state>.<light|dark|phone>.webp`.
 
-| State                        | How                                                                       | What changes                                                                                                                                                                                                                                     |
-| ---------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| default (light, dark, phone) | Loaded                                                                    | As above                                                                                                                                                                                                                                         |
-| hover (light, dark)          | Pointer over the Address value                                            | Its pill (85×24) gets a background, `color(display-p3 0 0 0 / 0.039)` light / `color(display-p3 1 1 1 / 0.059)` dark. Nothing else changes.                                                                                                       |
-| focus (light, dark)          | Keyboard focus on the **Contact** group header                            | A 2px solid ring, offset 2px, following the header's 8px radius: `#abbdf9` light (p3 0.685 0.74 0.957) / `#3a4f97` dark (p3 0.245 0.309 0.575).                                                                                                    |
-| open (light, dark)           | Press the Address value                                                   | The address editor opens over the row (below). The Address value is hidden behind it.                                                                                                                                                            |
-| filled (light, dark)         | Press the Linkedin value, then type `linkedin.com/company/lumen-harbor`   | The one-line editor (below) shows the typed text scrolled to its end ("…in.com/company/lumen-harbor"), with the caret at the end.                                                                                                                  |
+| State                        | How                                                                     | What changes                                                                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| default (light, dark, phone) | Loaded                                                                  | As above                                                                                                                                        |
+| hover (light, dark)          | Pointer over the Address value                                          | Its pill (85×24) gets a background, `color(display-p3 0 0 0 / 0.039)` light / `color(display-p3 1 1 1 / 0.059)` dark. Nothing else changes.     |
+| focus (light, dark)          | Keyboard focus on the **Contact** group header                          | A 2px solid ring, offset 2px, following the header's 8px radius: `#abbdf9` light (p3 0.685 0.74 0.957) / `#3a4f97` dark (p3 0.245 0.309 0.575). |
+| open (light, dark)           | Press the Address value                                                 | The address editor opens over the row (below). The Address value is hidden behind it.                                                           |
+| filled (light, dark)         | Press the Linkedin value, then type `linkedin.com/company/lumen-harbor` | The one-line editor (below) shows the typed text scrolled to its end ("…in.com/company/lumen-harbor"), with the caret at the end.               |
 
 ### 7.1 Floating editor (shared look) [R]
 
@@ -123,16 +123,16 @@ Screenshots: `tools/sites/content/twenty/company.record-fields.<state>.<light|da
 
 The verifier runs these checks on the rebuild and on the product. The product fails five (✗). The rebuild must pass all of them.
 
-| Check                     | Product                                              | Rebuild must                                                                                                                                                                       |
-| ------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| fields-labelled           | ✗ 7 of 7 values aren't tied to their label           | Mark the list up as a description list: `<dl>`, with `<dt>` for each label and `<dd>` for each value. Or give each value `aria-labelledby` pointing at its label.                     |
-| fields-reachable          | ✗ Tab reaches 1 of 7 values (only the link)          | Each value is focusable (`tabindex="0"` on the pill, or a `<button>` inside the `<dd>`).                                                                                               |
-| enter-edits               | ✗ values can't take focus                            | As §8.                                                                                                                                                                             |
-| escape-cancels-edit       | ✓                                                    | As §8.                                                                                                                                                                             |
-| edit-escape-returns-focus | ✗ focus falls to the page body                       | Return focus to the value that was edited.                                                                                                                                         |
-| editor-labelled           | ✗ the Linkedin editor is named "URL"                 | Name each editor's input after its field (`aria-label="Linkedin"`). In the address editor, name the first input "Address 1"; it already is.                                          |
-| group-collapses           | ✓                                                    | As §8.                                                                                                                                                                             |
-| focus-visible             | ✓                                                    | Every Tab stop shows a ring (values included): use the §7 ring.                                                                                                                       |
+| Check                     | Product                                     | Rebuild must                                                                                                                                                      |
+| ------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| fields-labelled           | ✗ 7 of 7 values aren't tied to their label  | Mark the list up as a description list: `<dl>`, with `<dt>` for each label and `<dd>` for each value. Or give each value `aria-labelledby` pointing at its label. |
+| fields-reachable          | ✗ Tab reaches 1 of 7 values (only the link) | Each value is focusable (`tabindex="0"` on the pill, or a `<button>` inside the `<dd>`).                                                                          |
+| enter-edits               | ✗ values can't take focus                   | As §8.                                                                                                                                                            |
+| escape-cancels-edit       | ✓                                           | As §8.                                                                                                                                                            |
+| edit-escape-returns-focus | ✗ focus falls to the page body              | Return focus to the value that was edited.                                                                                                                        |
+| editor-labelled           | ✗ the Linkedin editor is named "URL"        | Name each editor's input after its field (`aria-label="Linkedin"`). In the address editor, name the first input "Address 1"; it already is.                       |
+| group-collapses           | ✓                                           | As §8.                                                                                                                                                            |
+| focus-visible             | ✓                                           | Every Tab stop shows a ring (values included): use the §7 ring.                                                                                                   |
 
 **axe**, scoped to the list: the product has one violation, `color-contrast` (9 nodes). The cause is the grey labels (`#999999` at 12px) and the empty-value placeholders (`#b3b3b3`) on `#fcfcfc`. The rebuild must have **zero**:
 

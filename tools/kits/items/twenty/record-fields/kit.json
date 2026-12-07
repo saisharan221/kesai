@@ -1,0 +1,60 @@
+{
+  "site": "twenty",
+  "screen": "company",
+  "part": "record-fields",
+  "title": "Twenty-style record fields",
+  "description": "A record page's field list: collapsible groups of label/value rows as description lists, every value a Tab stop edited in place in a floating editor (a multi-part one for addresses). Enter commits, Escape discards and refocuses the value.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "input"
+  },
+  "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "fixes": [
+    {
+      "check": "fields-labelled",
+      "note": "Each group's rows are a <dl>: the label is a <dt>, the value a <dd>. The original's values aren't tied to their labels."
+    },
+    {
+      "check": "fields-reachable",
+      "note": "Every value is a Tab stop; the original's Tab reaches only the link."
+    },
+    {
+      "check": "enter-edits",
+      "note": "Enter on a focused value opens its editor with focus in the first input."
+    },
+    {
+      "check": "edit-escape-returns-focus",
+      "note": "Escape discards the edit and puts focus back on the value; the original drops it to the page body."
+    },
+    {
+      "check": "editor-labelled",
+      "note": "Each editor's input is named after its field (\"Linkedin\"); the original names it \"URL\"."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Labels are #6e6e6e (dark #8f8f8f) and empty values #737373 (dark #8a8a8a), not #999999 and #b3b3b3, for 4.5:1."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/twenty/record-fields.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@tabler/icons-react@^3.31.0", "@fontsource-variable/inter@^5.2.5"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "twenty-record-fields.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "record-fields.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/record-fields.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <RecordFields />. Pass groups (fields with type text, link, address, actor or readonly), values and onChange(field, value); every commit also fires kesai:run \"<label>: <text>\".",
+  "theme": "Twenty's look as scoped --trf-* variables (light, dark); theme=\"host\" uses shadcn tokens. For 4.5:1: labels are #6e6e6e (dark #8f8f8f), empty values #737373 (dark #8a8a8a)."
+}

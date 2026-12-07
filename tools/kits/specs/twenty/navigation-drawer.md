@@ -36,14 +36,14 @@ Phone: the product doesn't show this drawer at 390px wide (a bottom tab bar repl
 
 The header is 220×48 with 8px left and right padding and a 1px bottom border, `#ebebeb` light / `#222222` dark.
 
-| Element            | Box (x, y, w×h)  | Look                                                                                                                                                                                                                       |
-| ------------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workspace switcher | 8, 10, 154×28    | A button: 3px padding, 1px transparent border, 8px gap, rounded (16px squircle, see §6.4). Contents below.                                                                                                                 |
-| Avatar             | 12, 16, 16×16    | Square, radius 4px, background `#ffdcd3` (p3 0.996 0.868 0.835) with the letter **N** at 12px weight 500 in `#5c271f`. Dark: background `#4e1511`, letter `#fbd3cb`.                                                      |
-| Workspace name     | 36, 16, 98×16    | "Northstar Demo", 13px weight 500, primary text. It truncates with an ellipsis to the space left: the screenshots show "Northstar De…".                                                                                  |
-| Chevron            | 142, 16, 16×16   | Chevron-down icon, `#999999` light / `#818181` dark.                                                                                                                                                                       |
-| Search             | 162, 12, 24×24   | Icon button: transparent, 1px transparent border, 16px squircle radius; a 14×14 magnifier icon in `#666666` light / `#b3b3b3` dark. Hover: a light grey background (100ms ease).                                          |
-| Collapse sidebar   | 188, 12, 24×24   | The same, with a "sidebar collapse" icon (a rectangle with a left panel).                                                                                                                                                  |
+| Element            | Box (x, y, w×h) | Look                                                                                                                                                                             |
+| ------------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace switcher | 8, 10, 154×28   | A button: 3px padding, 1px transparent border, 8px gap, rounded (16px squircle, see §6.4). Contents below.                                                                       |
+| Avatar             | 12, 16, 16×16   | Square, radius 4px, background `#ffdcd3` (p3 0.996 0.868 0.835) with the letter **N** at 12px weight 500 in `#5c271f`. Dark: background `#4e1511`, letter `#fbd3cb`.             |
+| Workspace name     | 36, 16, 98×16   | "Northstar Demo", 13px weight 500, primary text. It truncates with an ellipsis to the space left: the screenshots show "Northstar De…".                                          |
+| Chevron            | 142, 16, 16×16  | Chevron-down icon, `#999999` light / `#818181` dark.                                                                                                                             |
+| Search             | 162, 12, 24×24  | Icon button: transparent, 1px transparent border, 16px squircle radius; a 14×14 magnifier icon in `#666666` light / `#b3b3b3` dark. Hover: a light grey background (100ms ease). |
+| Collapse sidebar   | 188, 12, 24×24  | The same, with a "sidebar collapse" icon (a rectangle with a left panel).                                                                                                        |
 
 The switcher opens a small menu (a `role="menu"`, 200×143, top-left at x 13, y 7, over the header) listing the workspace (avatar + "Northstar Demo"), "Theme: System", "Open in: Side panel" and "Invite user". The kit needs only a menu that opens and closes (§7); its rows can be static.
 
@@ -66,14 +66,14 @@ The switcher opens a small menu (a `role="menu"`, 200×143, top-left at x 13, y 
 
 Eight rows, each 208×28, at x 6, starting at y 126 and every 30px (28 plus a 2px gap):
 
-| y   | Label         | Icon (Tabler set, MIT, 16px, stroke 2) | Icon colour light / dark | Kind                     |
-| --- | ------------- | -------------------------------------- | ------------------------ | ------------------------ |
-| 126 | Companies     | building-skyscraper                    | `#3358d4` / `#5472e4`    | link, the current page   |
-| 156 | People        | user                                   | `#3358d4` / `#5472e4`    | link                     |
-| 186 | Opportunities | target-arrow                           | `#dd3e42` / `#ec5e5e`    | link                     |
-| 216 | Tasks         | checkbox                               | `#0d9b8a` / `#0db39e`    | link                     |
-| 246 | Notes         | notes                                  | `#0d9b8a` / `#0db39e`    | link                     |
-| 276 | Dashboards    | layout-dashboard                       | `#838383` / `#7b7b7b`    | link                     |
+| y   | Label         | Icon (Tabler set, MIT, 16px, stroke 2) | Icon colour light / dark | Kind                             |
+| --- | ------------- | -------------------------------------- | ------------------------ | -------------------------------- |
+| 126 | Companies     | building-skyscraper                    | `#3358d4` / `#5472e4`    | link, the current page           |
+| 156 | People        | user                                   | `#3358d4` / `#5472e4`    | link                             |
+| 186 | Opportunities | target-arrow                           | `#dd3e42` / `#ec5e5e`    | link                             |
+| 216 | Tasks         | checkbox                               | `#0d9b8a` / `#0db39e`    | link                             |
+| 246 | Notes         | notes                                  | `#0d9b8a` / `#0db39e`    | link                             |
+| 276 | Dashboards    | layout-dashboard                       | `#838383` / `#7b7b7b`    | link                             |
 | 306 | Automations   | settings-automation                    | `#ef5f00` / `#ff791b`    | group (collapsed), chevron-right |
 | 336 | Campaigns     | send                                   | `#8347b9` / `#9a5cd0`    | group (collapsed), chevron-right |
 
@@ -103,12 +103,12 @@ Pressing **Enter** on a focused group only toggles it (no navigation).
 
 Screenshots: `tools/sites/content/twenty/companies.navigation-drawer.<state>.<light|dark>.webp` (whole page at 1.5×; the drawer is the left 220px).
 
-| State                 | How                                                          | What changes                                                                                                                        |
-| --------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| default (light, dark) | Loaded on Companies                                          | As above                                                                                                                            |
-| hover (light, dark)   | Pointer over the **People** link                             | People gets the current-page background and primary text; Companies keeps its own.                                                  |
-| focus (light, dark)   | Tab from the page start until focus reaches the first link   | Companies shows a focus ring (§6.3). The tab stops before it are listed in §7.                                                      |
-| open (light, dark)    | Click Automations                                            | §5.3                                                                                                                                |
+| State                 | How                                                        | What changes                                                                       |
+| --------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| default (light, dark) | Loaded on Companies                                        | As above                                                                           |
+| hover (light, dark)   | Pointer over the **People** link                           | People gets the current-page background and primary text; Companies keeps its own. |
+| focus (light, dark)   | Tab from the page start until focus reaches the first link | Companies shows a focus ring (§6.3). The tab stops before it are listed in §7.     |
+| open (light, dark)    | Click Automations                                          | §5.3                                                                               |
 
 ### 6.1 Motion [R]
 
@@ -140,16 +140,16 @@ Tab from the page start visits, in order: the switcher, Search, Collapse sidebar
 
 The verifier runs these on the rebuild and on the product. The product fails four (✗); the rebuild must pass all.
 
-| Check               | Product                                              | Rebuild must                                                                                                                                                        |
-| ------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nav-landmark        | ✗ plain divs                                          | Make the drawer (or the element around the links) a `<nav aria-label="Main">` landmark.                                                                             |
-| current-page-marked | ✓                                                    | Exactly one row, the current page, has `aria-current="page"`.                                                                                                       |
-| nav-links-reachable | ✓                                                    | Every row (links and group toggles) is in the Tab order.                                                                                                            |
-| enter-follows-link  | ✗ Enter on a focused link does nothing               | Rows are real `<a href>` links; Enter follows them. In the demo, prevent the navigation and fire `kesai:run` with `{ value: "<label>" }` instead, and move `aria-current` to it. |
-| group-expands       | ✓                                                    | Group rows are `<button aria-expanded>`; Enter toggles them and shows / hides their children.                                                                       |
-| switcher-opens      | ✓                                                    | As §7.                                                                                                                                                              |
-| controls-named      | ✓                                                    | Icon-only buttons and tabs have `aria-label`s ("Search", "Collapse sidebar", "AI", "Settings", "Edit navigation"); the separator has one too.                       |
-| focus-visible       | ✗ Edit navigation stays invisible when focused        | Every Tab stop shows a ring. Make the Edit navigation button visible (opacity 1) while it or its title row has focus.                                               |
+| Check               | Product                                        | Rebuild must                                                                                                                                                                     |
+| ------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nav-landmark        | ✗ plain divs                                   | Make the drawer (or the element around the links) a `<nav aria-label="Main">` landmark.                                                                                          |
+| current-page-marked | ✓                                              | Exactly one row, the current page, has `aria-current="page"`.                                                                                                                    |
+| nav-links-reachable | ✓                                              | Every row (links and group toggles) is in the Tab order.                                                                                                                         |
+| enter-follows-link  | ✗ Enter on a focused link does nothing         | Rows are real `<a href>` links; Enter follows them. In the demo, prevent the navigation and fire `kesai:run` with `{ value: "<label>" }` instead, and move `aria-current` to it. |
+| group-expands       | ✓                                              | Group rows are `<button aria-expanded>`; Enter toggles them and shows / hides their children.                                                                                    |
+| switcher-opens      | ✓                                              | As §7.                                                                                                                                                                           |
+| controls-named      | ✓                                              | Icon-only buttons and tabs have `aria-label`s ("Search", "Collapse sidebar", "AI", "Settings", "Edit navigation"); the separator has one too.                                    |
+| focus-visible       | ✗ Edit navigation stays invisible when focused | Every Tab stop shows a ring. Make the Edit navigation button visible (opacity 1) while it or its title row has focus.                                                            |
 
 **axe**, scoped to the drawer: the product has one violation, `color-contrast` (the "Workspace" title, `#999999` on `#f9f9f9` is 2.7:1). The rebuild must have **zero**: draw small grey text (the section title) at `#6e6e6e` light / `#8f8f8f` dark and record it in the kit's theme note. Icons are exempt.
 
