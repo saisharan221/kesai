@@ -130,6 +130,57 @@ export const ORIGINALS: Record<string, Original> = {
       ready: '[data-kesai-src$="RecordInlineCellContainer.tsx:128"]',
     },
   },
+  "twenty/view-picker": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      part: 'div[id^="view-picker-"]:not([id$="-options"])',
+      trigger: '[aria-controls^="view-picker-"][aria-controls$="-options"]',
+      openKey: "Enter",
+      // The button takes no keyboard focus: the original opens only by pointer.
+      clickOpen: true,
+      input: "[data-kesai-none]",
+      item: 'div[id^="view-picker-"] button:not([aria-label="More options"])',
+      highlighted: 'div[id^="view-picker-"] button[data-highlighted]',
+      expand: "[data-kesai-none]",
+      ready: "text=Lumen Harbor Bank",
+    },
+  },
+  "twenty/sort-menu": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      part: '[role="dialog"][data-dropdown-content]:has(input[aria-label="Search fields"])',
+      trigger: '[data-kesai-el="StyledRightSection"] > button[aria-haspopup="dialog"]',
+      openKey: "Enter",
+      input: 'input[aria-label="Search fields"]',
+      item: "[data-dropdown-option-item]",
+      // The highlight is real focus on the row (roving focus), not an attribute.
+      highlighted: "[data-dropdown-option-item]:focus",
+      // The Ascending / Descending select at the top of the menu.
+      expand: '[role="button"][aria-haspopup="dialog"][aria-expanded="false"]',
+      ready: "text=Lumen Harbor Bank",
+    },
+  },
+  "twenty/relation-picker": {
+    url: "http://localhost:3020/objects/people",
+    adapter: {
+      part: '[data-kesai-component="RecordTableCellEditMode"][data-kesai-el="StyledOverlayPortalLayer"] [data-kesai-component="LegacyDropdownContent"]',
+      // The soft-focus frame on the first row's Company cell; Enter opens the picker from it.
+      trigger: '[data-kesai-src*="RecordTableCellFocusedPortalContent"]',
+      openKey: "Enter",
+      input: '[data-kesai-component="LegacyDropdownContent"] input[placeholder="Search"]',
+      // The label, not the whole row: a row's first text line is the avatar's letter.
+      item: '[data-kesai-component="LegacyDropdownContent"] button[role="option"] > span:nth-child(2)',
+      highlighted:
+        '[data-kesai-component="LegacyDropdownContent"] button[role="option"][data-highlighted] > span:nth-child(2)',
+      expand: "[data-kesai-none]",
+      ready: "text=Nadia Brannstrom",
+      // A click on the Company chip opens the company; click the empty Phones cell beside it,
+      // leave its editor, and step left onto Company.
+      before: { click: { x: 995, y: 137 }, keys: ["Escape", "ArrowLeft"] },
+      // Choosing a company saves it: abort GraphQL mutations so the instance never changes.
+      blockWrites: true,
+    },
+  },
   "umami/website-switcher": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {

@@ -1,0 +1,1024 @@
+{
+  "capturedAt": "2026-12-07T08:18:39.366Z",
+  "instance": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx",
+      "line": 30,
+      "component": "ObjectSortDropdownButton",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx#L30",
+      "text": "export const ObjectSortDropdownButton = () => {"
+    },
+    "tagged": {
+      "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx",
+      "line": 69,
+      "component": "DropdownMenuInnerSelect",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx#L69",
+      "element": "StyledDropdownMenuInnerSelectDropdownButton",
+      "text": "render={<StyledDropdownMenuInnerSelectDropdownButton />}",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "companies.sort-menu.default.light.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#fafbfb",
+        "share": 0.963,
+        "distance": 5
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "companies.sort-menu.default.dark.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.653,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "companies.sort-menu.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0918,
+        "w": 0.9375,
+        "h": 0.7165
+      },
+      "rect": {
+        "x": 5,
+        "y": 93.5,
+        "width": 344.609375,
+        "height": 572.71875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f8f9f9",
+        "share": 0.962,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "companies.sort-menu.hover.light.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#fafbfb",
+        "share": 0.952,
+        "distance": 5
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "companies.sort-menu.hover.dark.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.613,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "companies.sort-menu.focus.light.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#fafbfb",
+        "share": 0.952,
+        "distance": 5
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "companies.sort-menu.focus.dark.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.608,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "companies.sort-menu.open.light.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#fafbfb",
+        "share": 0.913,
+        "distance": 5
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "companies.sort-menu.open.dark.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.627
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 532.2812271118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0e0e0e",
+        "share": 0.644,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "companies.sort-menu.filled.light.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.2168
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 163.14063262939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f8f9f9",
+        "share": 0.931,
+        "distance": 1
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "companies.sort-menu.filled.dark.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.2168
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 163.14063262939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#181818",
+        "share": 0.475,
+        "distance": 16
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "file": "companies.sort-menu.empty.light.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.1467
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 100.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8f8f8",
+        "observed": "#f9fafa",
+        "share": 0.977,
+        "distance": 3
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "dark",
+      "file": "companies.sort-menu.empty.dark.webp",
+      "box": {
+        "x": 0.7144,
+        "y": 0.0793,
+        "w": 0.2444,
+        "h": 0.1467
+      },
+      "rect": {
+        "x": 1044.6666259765625,
+        "y": 87.33333587646484,
+        "width": 320,
+        "height": 100.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.547,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "selected": "not applicable: choosing a field closes the menu and adds a sort chip to the view bar, outside the part",
+    "loading": "not captured: the fields are in memory before the menu opens",
+    "error": "not applicable: filtering happens in the browser",
+    "disabled": "not applicable: the Sort button is never disabled"
+  },
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "Enter on the focused Sort button opens the menu with focus in the search field",
+      "pass": true,
+      "observed": {
+        "opened": true,
+        "focused": {
+          "tag": "input",
+          "name": "Search fields",
+          "src": null
+        }
+      }
+    },
+    {
+      "id": "search-labelled",
+      "check": "The search field has an accessible name of its own (not only a placeholder)",
+      "pass": true,
+      "observed": {
+        "ariaLabel": "Search fields",
+        "placeholder": "Search fields"
+      }
+    },
+    {
+      "id": "type-filters",
+      "check": "Typing in the search narrows the list",
+      "pass": true,
+      "observed": {
+        "shown": [
+          "Domain Name"
+        ]
+      }
+    },
+    {
+      "id": "arrows-browse",
+      "check": "Arrow Down from the search reaches the first field, Down again the next, and Up comes back",
+      "pass": true,
+      "observed": {
+        "seen": [
+          "",
+          "Name",
+          "Domain Name",
+          "Name"
+        ]
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted field is exposed to assistive tech (it has focus)",
+      "pass": true,
+      "observed": {
+        "focused": {
+          "tag": "button",
+          "name": "Name",
+          "src": null
+        }
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter on a focused field adds the sort (a chip appears in the view bar)",
+      "pass": true,
+      "observed": {
+        "target": "Name",
+        "closed": true,
+        "chip": true
+      }
+    },
+    {
+      "id": "empty-announced",
+      "check": "When nothing matches, a live region says so",
+      "pass": false,
+      "note": "the list just empties: no message, and nothing announced",
+      "observed": {
+        "text": "SortAscending",
+        "live": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "stillOpen": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "Escape returns focus to the Sort button",
+      "pass": true,
+      "observed": {
+        "after": {
+          "tag": "button",
+          "name": "Sort",
+          "src": null
+        }
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          "#base-ui-_r_g1_",
+          "#base-ui-_r_gn_"
+        ]
+      }
+    ],
+    "passes": 22,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T08:16:58.997Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "radius",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #ebebeb"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "color(display-p3 0 0 0 / 0.161) 2px 4px 16px 0px, color(display-p3 0 0 0 / 0.078) 0px 2px 4px 0px"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "532.3px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "320px"
+      },
+      {
+        "element": "trigger",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "trigger",
+        "property": "radius",
+        "value": "16px"
+      },
+      {
+        "element": "trigger",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "trigger",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "trigger",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "trigger",
+        "property": "background",
+        "value": "color(display-p3 0 0 0 / 0.078)"
+      },
+      {
+        "element": "trigger",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "trigger",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "trigger",
+        "property": "width",
+        "value": "43.5px"
+      },
+      {
+        "element": "direction",
+        "property": "padding",
+        "value": "0px 8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx",
+          "line": 24
+        }
+      },
+      {
+        "element": "direction",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "direction",
+        "property": "fontSize",
+        "value": "11.96px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx",
+          "line": 18
+        }
+      },
+      {
+        "element": "direction",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx",
+          "line": 20
+        }
+      },
+      {
+        "element": "direction",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "direction",
+        "property": "color",
+        "value": "#666666",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx",
+          "line": 14
+        }
+      },
+      {
+        "element": "direction",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "direction",
+        "property": "width",
+        "value": "318px"
+      },
+      {
+        "element": "search-input",
+        "property": "fontSize",
+        "value": "11.96px"
+      },
+      {
+        "element": "search-input",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "search-input",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "search-input",
+        "property": "height",
+        "value": "15px"
+      },
+      {
+        "element": "search-input",
+        "property": "width",
+        "value": "302px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "0px 4px"
+      },
+      {
+        "element": "item",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "12px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "310px"
+      },
+      {
+        "element": "item-icon",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item-icon",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item-icon",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "item-icon",
+        "property": "color",
+        "value": "#666666"
+      },
+      {
+        "element": "item-icon",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "item-icon",
+        "property": "width",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#000000",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #222222",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.16) 2px 4px 16px 0px, rgba(0, 0, 0, 0.08) 0px 2px 4px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "trigger",
+        "property": "background",
+        "value": "color(display-p3 1 1 1 / 0.102)",
+        "variant": "dark"
+      },
+      {
+        "element": "direction",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/layout/dropdown/components/DropdownMenuInnerSelect.tsx",
+          "line": 14
+        }
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "item-icon",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "menu",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "ease-out",
+        "trigger": "open"
+      },
+      {
+        "element": "trigger",
+        "property": "background",
+        "durationMs": 100,
+        "easing": "ease",
+        "trigger": "hover"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "durationMs": 75,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T08:17:29.082Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.062,
+          "y": 0.0393,
+          "w": 0.8759,
+          "h": 0.922
+        },
+        "variant": "light"
+      },
+      {
+        "element": "trigger",
+        "rect": {
+          "x": 0.818,
+          "y": 0,
+          "w": 0.1191,
+          "h": 0.0257
+        },
+        "variant": "light"
+      },
+      {
+        "element": "direction",
+        "rect": {
+          "x": 0.0648,
+          "y": 0.0982,
+          "w": 0.8704,
+          "h": 0.0485
+        },
+        "variant": "light"
+      },
+      {
+        "element": "search-input",
+        "rect": {
+          "x": 0.0867,
+          "y": 0.1666,
+          "w": 0.8266,
+          "h": 0.026
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0757,
+          "y": 0.2577,
+          "w": 0.8485,
+          "h": 0.0554
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-icon",
+        "rect": {
+          "x": 0.0867,
+          "y": 0.2716,
+          "w": 0.0438,
+          "h": 0.0277
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.062,
+          "y": 0.0393,
+          "w": 0.8759,
+          "h": 0.922
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "trigger",
+        "rect": {
+          "x": 0.818,
+          "y": 0,
+          "w": 0.1191,
+          "h": 0.0257
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "direction",
+        "rect": {
+          "x": 0.0648,
+          "y": 0.0982,
+          "w": 0.8704,
+          "h": 0.0485
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "search-input",
+        "rect": {
+          "x": 0.0867,
+          "y": 0.1666,
+          "w": 0.8266,
+          "h": 0.026
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0757,
+          "y": 0.2577,
+          "w": 0.8485,
+          "h": 0.0554
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-icon",
+        "rect": {
+          "x": 0.0867,
+          "y": 0.2716,
+          "w": 0.0438,
+          "h": 0.0277
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-enter-escape",
+      "file": "recordings/companies.sort-menu.open-arrow-enter-escape.light.webm",
+      "frames": [
+        "recordings/companies.sort-menu.open-arrow-enter-escape.01.light.webp",
+        "recordings/companies.sort-menu.open-arrow-enter-escape.02.light.webp",
+        "recordings/companies.sort-menu.open-arrow-enter-escape.03.light.webp",
+        "recordings/companies.sort-menu.open-arrow-enter-escape.04.light.webp",
+        "recordings/companies.sort-menu.open-arrow-enter-escape.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the focused Sort button: focus in the search"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Focus moves onto the first field (Name)"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "And the next (Domain Name)"
+        },
+        {
+          "key": "ArrowUp",
+          "note": "Back one"
+        },
+        {
+          "key": "Escape",
+          "note": "Close; focus back on Sort"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 22660
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-enter-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Sort, not expanded, has popup dialog",
+          "polite: ",
+          "polite: ",
+          "dialog, Sort",
+          "searchbox, Search fields, placeholder Search fields"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "button, Name, not pressed"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "button, Domain Name, not pressed"
+        ]
+      },
+      {
+        "key": "ArrowUp",
+        "spoken": [
+          "button, Name, not pressed"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "polite: ",
+          "polite: ",
+          "button, Sort, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T08:18:39.366Z"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
+}

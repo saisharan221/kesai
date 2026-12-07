@@ -191,12 +191,14 @@ phone 96 (was 86).
 One builder agent, in its own worktree, built all three kits from the specs above. The orchestrator checked the three specs for Twenty identifiers before handing them over; the only file paths in them are Kesai's demo pages.
 
 **What it was allowed to open:**
+
 - the specs;
 - the three parts' state screenshots;
 - the three parts' `box`, `boxPhone` and `states` in `site.json`;
 - Kesai's own MIT code: the other clean-room kits, the proof app, and the verify suite except `original.ts`.
 
 **What it was barred from:**
+
 - Twenty's source in any form;
 - `tools/sites/selfhost/`;
 - the capture evidence and recordings;
@@ -205,6 +207,7 @@ One builder agent, in its own worktree, built all three kits from the specs abov
 - this log.
 
 **What it reported opening:**
+
 - **Specs:** `navigation-drawer.md`, `kanban-board.md` and `record-fields.md`, plus `record-table.md` for its avatar colours.
 - **Captures:** the three parts' webp files in `content/twenty/`, and those parts' boxes and states in `site.json`.
 - **Kesai kits:** `items/twenty/record-table/` and the kit.json of `command-menu`, `filter-menu` and `umami/world-map`.
@@ -214,21 +217,63 @@ One builder agent, in its own worktree, built all three kits from the specs abov
 - **Other:** `node_modules`. It did no web searches.
 
 **Three slips, none of them source:**
+
 - **Navigation drawer:** its first CLI run printed five lines of the original's screen-reader transcript (Tab-stop names). That showed the workspace switcher is named "Northstar Demo", and the builder dropped an extra aria-label it had added. After that it filtered the CLI output.
 - **Kanban board:** a `jq` query on its own scratch result printed the original's colour-contrast note (a node count and state names).
 - **All three:** the CLI's summary line shows the original's pass count.
 
 **Departures from the specs:**
+
 - **Kanban stage tags:** axe failed the Proposal and Customer tags in light mode (about 4.3:1 and 4.15:1), though the spec says tags pass. The builder darkened their text to `#007560` and `#8f6200`.
 - **Navigation drawer focus ring:** it is 1.34px at a −0.67px offset, not the spec's 2px outside. That matches the captured pixels; the spec's ring scored 83 on the focus state.
 - **Spec files:** biome reformatted the three spec files (whitespace only), so that lint passes.
 
 ### Result
 
-| Kit | Checks (kit / original) | Look | Size |
-|---|---|---|---|
-| twenty/navigation-drawer | 9/9 / 5/9 | 92–99 | 1.00 |
-| twenty/kanban-board | 12/12 / 5/13 | 97–99 | ≥0.999 |
-| twenty/record-fields | 9/9 / 3/9 | 91–97 | 1.00 |
+| Kit                      | Checks (kit / original) | Look  | Size   |
+| ------------------------ | ----------------------- | ----- | ------ |
+| twenty/navigation-drawer | 9/9 / 5/9               | 92–99 | 1.00   |
+| twenty/kanban-board      | 12/12 / 5/13            | 97–99 | ≥0.999 |
+| twenty/record-fields     | 9/9 / 3/9               | 91–97 | 1.00   |
 
 All three have axe 0, and the gate fails only on review and kit-host.
+
+# Clean-room log: Twenty view picker, sort menu and relation picker
+
+Same rules. Thread "Twenty captures" captured the three parts and wrote one spec each; builders
+come later, each from the spec and the screenshots only.
+
+## View picker: files the spec writer opened in Twenty's source
+
+All paths relative to the Twenty repo at `39f1800726f42361ac719098c9e96965cf490047`.
+
+- A directory listing of `packages/twenty-front/src/modules/views/view-picker/components/`, to find
+  the capture's source link.
+- `packages/twenty-front/src/modules/views/view-picker/components/ViewPickerDropdown.tsx` and
+  `ViewPickerListContent.tsx`: only the lines that declare the exported component, and (for the
+  list) the lines that render elements, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/view-picker.md` comes from the running app ([R]) or the screenshots
+([S]); none was read from source.
+
+## Sort menu: files the spec writer opened in Twenty's source
+
+- A text search of `packages/twenty-front/src` for the rows' test id, which named
+  `packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx`
+  (and its stories file, not opened).
+- `ObjectSortDropdownButton.tsx`: only the line declaring the exported component and the lines
+  that open elements, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/sort-menu.md` comes from the running app ([R]) or the screenshots
+([S]).
+
+## Relation picker: files the spec writer opened in Twenty's source
+
+- A text search of `packages/twenty-front/src/modules/object-record/record-picker` for the names
+  of the search field and skeleton row elements seen in the running app's DOM tags, which named
+  `packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx`.
+- That file: only the line declaring the exported component and the line that opens the search
+  field element, to tie the source link to a DOM element.
+
+Every value in `specs/twenty/relation-picker.md` comes from the running app ([R]) or the
+screenshots ([S]); none was read from source.

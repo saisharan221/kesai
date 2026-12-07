@@ -55,6 +55,16 @@ export interface Adapter {
   switcher?: string;
   /** A board's columns (each holds its cards). Default: `[data-kesai-column]`. */
   column?: string;
+  /**
+   * The original opens only by pointer (its trigger takes no keyboard focus): states and checks
+   * open it with a click. Never set for a kit, which must open from the keyboard.
+   */
+  clickOpen?: boolean;
+  /**
+   * The original saves what is chosen (a record's relation): abort its writes (GraphQL
+   * mutations) so the checks change nothing on the instance. Never set for a kit.
+   */
+  blockWrites?: boolean;
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -140,8 +150,22 @@ async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
   return { key, hasInput };
 }
 
+/** Writes aborted per page under `blockWrites`: a save the original sent counts as a choice. */
+const blockedWrites = new WeakMap<Page, { count: number }>();
+const isWrite = (body: string) =>
+  /^\s*mutation\b/m.test(body) || /"query"\s*:\s*"\s*mutation\b/.test(body);
+
 /** The adapter's `before` steps, which make the trigger appear. */
 export async function runBefore(page: Page, a: Adapter): Promise<void> {
+  if (a.blockWrites && !blockedWrites.has(page)) {
+    const blocked = { count: 0 };
+    blockedWrites.set(page, blocked);
+    await page.route("**/graphql", (route) => {
+      if (!isWrite(route.request().postData() ?? "")) return route.continue();
+      blocked.count++;
+      return route.abort("blockedbyclient");
+    });
+  }
   if (a.before?.click) await page.mouse.click(a.before.click.x, a.before.click.y);
   for (const key of a.before?.keys ?? []) await page.keyboard.press(key);
 }
@@ -159,6 +183,10 @@ async function prepare(page: Page, a: Adapter) {
 /** Focus the trigger and open the part with the keyboard. */
 export async function openPart(page: Page, a: Adapter): Promise<Opened> {
   const trigger = await prepare(page, a);
+  if (a.clickOpen) {
+    await trigger.click();
+    return afterOpen(page, a, "a click");
+  }
   await trigger.focus();
   const key = await openKeyOf(page, a);
   await page.keyboard.press(key);
@@ -378,16 +406,21 @@ export const CHECKS: Record<string, Check> = {
     const first = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowDown");
     await wait(page, 200);
+    const down = await highlightedLabel(page, a);
     await page.keyboard.press("ArrowUp");
     await wait(page, 200);
     const back = await highlightedLabel(page, a);
-    const pass = !!first && back === first;
+    // Up only counts once Down has moved: a highlight that never moves is not "moved back".
+    const pass = !!first && down !== first && back === first;
     return pass
       ? { pass, observed: { now: back } }
       : {
           pass,
-          note: `After Down then Up the highlight is on "${back}", not "${first}"`,
-          observed: { first, back },
+          note:
+            down === first
+              ? `The highlight never left "${first}", so Up had nothing to move back from`
+              : `After Down then Up the highlight is on "${back}", not "${first}"`,
+          observed: { first, down, back },
         };
   },
 
@@ -438,6 +471,7 @@ export const CHECKS: Record<string, Check> = {
     await tagPart(page, a);
     const textBefore = await outsideText(page);
     const listShown = () => visible(page, `${a.part} :is(${a.item})`);
+    const writesBefore = blockedWrites.get(page)?.count ?? 0;
     await page.keyboard.press("Enter");
     await wait(page, 1500);
     // A menu whose item opens a next step in place (a field's value input) stays open with the
@@ -453,8 +487,19 @@ export const CHECKS: Record<string, Check> = {
     );
     const urlAfter = page.url();
     const pageChanged = (await outsideText(page)) !== textBefore;
-    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep);
-    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged, nextStep };
+    // An original whose writes are blocked: the save it sent (and the page may then roll back).
+    const saved = (blockedWrites.get(page)?.count ?? 0) > writesBefore;
+    const pass =
+      !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep || saved);
+    const observed = {
+      highlighted: target,
+      runs,
+      urlBefore,
+      urlAfter,
+      pageChanged,
+      nextStep,
+      saved,
+    };
     return pass
       ? { pass, observed }
       : {

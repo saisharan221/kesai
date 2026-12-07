@@ -184,7 +184,9 @@ export async function transcribe(page: Page, a: Adapter, keys: string[]): Promis
   for (const key of keys) {
     const opens = key === openLabel;
     await markFocus(page);
-    await page.keyboard.press(opens ? openKey : key);
+    // An original that opens only by pointer (clickOpen) is opened with a click, as its capture did.
+    if (opens && a.clickOpen) await page.locator(a.trigger).first().click();
+    else await page.keyboard.press(opens ? openKey : key);
     if (opens) {
       await page
         .locator(a.part)

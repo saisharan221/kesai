@@ -678,6 +678,162 @@
               "checkedAt": "2026-12-07T04:42:32.754Z"
             }
           }
+        },
+        {
+          "slug": "view-picker",
+          "label": "View picker",
+          "summary": "The current view's name and count; opens a menu of the object's saved views.",
+          "type": "select",
+          "selector": "div[id^=\"view-picker-\"]:not([id$=\"-options\"])",
+          "pad": 16,
+          "box": { "x": 0.1516, "y": 0.0804, "w": 0.1611, "h": 0.1611 },
+          "boxPhone": { "x": 0, "y": 0.093, "w": 0.6292, "h": 0.182 },
+          "builtWith": null,
+          "notes": "Opens only by pointer from the view name at the top left of the view bar: the button is a div with role=button and no tabindex, so Tab skips it. The current view's row is tinted (data-highlighted) but not exposed as selected; arrow keys do nothing and Escape drops focus to the page. Hovering a row shows its More options button; rows can be dragged to reorder.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx",
+            "line": 28,
+            "component": "ViewPickerListContent",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx#L28"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: the current view, All Companies, tinted as highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row (Key accounts): its tint and its More options button"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "trigger-tabbable", "check": "Tab from the page start reaches the view picker button", "pass": false, "note": "Tab skips the button (it is a div with role=button and no tabindex): the menu opens only by pointer" },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": false, "note": "focus stayed on the document body" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next view", "pass": false, "note": "the highlight stayed on \"All Companies\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": false, "note": "the highlight never left \"All Companies\"" },
+              { "id": "current-marked", "check": "The current view's row is exposed as selected (aria-selected, aria-checked or aria-current)", "pass": false, "note": "\"All Companies\" is a plain button inside a draggable role=button wrapper; only its tint says it is current" },
+              { "id": "highlight-announced", "check": "The highlighted view is exposed to assistive tech (focus or a selected option)", "pass": false, "note": "focus stays on the page body and the highlight is only data-highlighted" },
+              { "id": "enter-runs", "check": "Enter on a highlighted view switches to it", "pass": false, "note": "Enter did nothing: the highlight was on \"All Companies\" and the view is still \"All Companies\"" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the view picker button", "pass": false, "note": "focus went to the document body" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 2, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 2, "help": "ARIA input fields must have an accessible name" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 2, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T04:47:45.867Z"
+            }
+          }
+        },
+        {
+          "slug": "sort-menu",
+          "label": "Sort menu",
+          "summary": "A direction select and a searchable list of fields to sort a view by.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"][data-dropdown-content]:has(input[aria-label=\"Search fields\"])",
+          "pad": 16,
+          "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.627 },
+          "boxPhone": { "x": 0, "y": 0.0918, "w": 0.9375, "h": 0.7165 },
+          "builtWith": null,
+          "notes": "Opens from Sort in the view bar. Focus goes to the labelled search; Arrow Down moves real focus onto the field rows (wrapping back to the search). Ascending/Descending is a nested select at the top. Enter adds an unsaved sort chip and closes; Escape closes and returns focus to Sort. A search with no match shows and announces nothing.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx",
+            "line": 30,
+            "component": "ObjectSortDropdownButton",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx#L30"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: focus in the search field, no row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third field (Created by)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: focus on the second field (Domain Name)"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The direction select (Ascending) opened: Ascending and Descending listed over the menu"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"dom\" typed in the search: the list narrows to Domain Name",
+              "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.2168 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"zzz\" typed: no field matches; only the header and the direction select remain",
+              "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.1467 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the focused Sort button opens the menu with focus in the search field", "pass": true },
+              { "id": "search-labelled", "check": "The search field has an accessible name of its own (not only a placeholder)", "pass": true },
+              { "id": "type-filters", "check": "Typing in the search narrows the list", "pass": true },
+              { "id": "arrows-browse", "check": "Arrow Down from the search reaches the first field, Down again the next, and Up comes back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted field is exposed to assistive tech (it has focus)", "pass": true },
+              { "id": "enter-runs", "check": "Enter on a focused field adds the sort (a chip appears in the view bar)", "pass": true },
+              { "id": "empty-announced", "check": "When nothing matches, a live region says so", "pass": false, "note": "the list just empties: no message, and nothing announced" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Sort button", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T08:16:58.997Z"
+            }
+          }
         }
       ]
     },
@@ -1043,6 +1199,162 @@
                 { "id": "nested-interactive", "impact": "serious", "nodes": 19, "help": "Interactive controls must not be nested" }
               ],
               "checkedAt": "2026-12-07T04:51:49.265Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "people",
+      "title": "People table",
+      "route": "/objects/people",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Nadia Brannstrom",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:26:12.284Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 5, 8],
+        "grid": 4,
+        "radius": [4, 8],
+        "accentCount": 6,
+        "accents": [
+          "#3e63dd",
+          "#651249",
+          "#0d3c48",
+          "#402060"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#f9f9f9",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#d6d6d6",
+          "accent": "#3e63dd"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "relation-picker",
+          "label": "Relation picker",
+          "summary": "A searchable list of records to link from a table cell, the current one checked.",
+          "type": "combobox",
+          "selector": "[data-kesai-component=\"RecordTableCellEditMode\"][data-kesai-el=\"StyledOverlayPortalLayer\"] [data-kesai-component=\"LegacyDropdownContent\"]",
+          "pad": 16,
+          "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.3178 },
+          "builtWith": null,
+          "notes": "Opens with Enter on a soft-focused Company cell. Focus goes to a search with only a placeholder; No Company comes first, then the companies (fetched on open), the current one checked, and Add New at the foot. Arrow keys move a highlight while focus stays in the search, with nothing announced. Enter chooses and saves; Escape closes and focus drops to the page.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx",
+            "line": 24,
+            "component": "SingleRecordPickerMenuItemsWithSearch",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx#L24"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Opened with Enter on Nadia Brannstrom's Company cell: search focused, Lumen Harbor Bank checked, no row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row (Halcyon Freight)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: the highlight on the second row (Lumen Harbor Bank, the checked one)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"cop\" typed in the search: No Company and Copperleaf Foods remain",
+              "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.2044 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"zzz\" typed: No Company, then a grey \"No records found\" line, then Add New",
+              "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.2044 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the soft-focused Company cell opens the picker with focus in the search", "pass": true },
+              { "id": "search-labelled", "check": "The search field has an accessible name of its own (not only a placeholder)", "pass": false, "note": "only a placeholder (\"Search\"), which goes as soon as you type" },
+              { "id": "type-filters", "check": "Typing in the search narrows the companies", "pass": true },
+              { "id": "arrows-browse", "check": "Arrow Down highlights a row, Down again the next, and Up comes back", "pass": true },
+              { "id": "current-marked", "check": "The current company's row is exposed as selected", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive tech (focus, aria-activedescendant or a selected option)", "pass": false, "note": "focus stays in the search and the highlight is only data-highlighted; aria-selected marks the saved company, not the highlight" },
+              { "id": "enter-runs", "check": "Enter on a highlighted company chooses it (the picker closes and the record is saved)", "pass": true },
+              { "id": "empty-announced", "check": "When nothing matches, a live region says so", "pass": false, "note": "\"No records found\" appears in the list, but not in a live region, so nothing is announced" },
+              { "id": "escape-closes", "check": "Escape closes the picker", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns keyboard focus to the cell it opened from", "pass": false, "note": "the cell keeps its soft-focus frame, but DOM focus went to the document body" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 2, "help": "ARIA input fields must have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T09:04:42.478Z"
             }
           }
         }
