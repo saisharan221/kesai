@@ -1,9 +1,10 @@
 /**
- * Docmost's part checks (page tree, formatting toolbar, members table, comment thread, breadcrumbs),
+ * Docmost's part checks (page tree, formatting toolbar, members table, comment thread),
  * in their own file beside the suite. Loading it adds them to the suite's `CHECKS`. `generate.ts`
  * inlines it after `suite.ts` in the portable spec of a part that has one of them, so it imports
  * only from the suite and Playwright's `Page` type, and its top-level names differ from the suite's.
  *
+ * `buttons-named` (schedule.ts) and `current-page-exposed` (nav.ts) are the shared checks.
  * All of these parts stand on the page. Hooks: `data-kesai-item` on rows or tools; a comment
  * thread's reply field is `data-kesai-input`.
  */
@@ -89,23 +90,6 @@ export const DOCMOST_CHECKS: Record<string, Check> = {
       : { pass, note: "Format buttons expose no pressed state", observed: { states } };
   },
 
-  async "buttons-named"(page, a) {
-    await dmStart(page, a);
-    const unnamed = await page
-      .locator(a.part)
-      .first()
-      .evaluate(
-        (el) =>
-          [...el.querySelectorAll("button")].filter(
-            (b) =>
-              !(b.getAttribute("aria-label") || b.getAttribute("title") || b.textContent?.trim()),
-          ).length,
-      );
-    return unnamed === 0
-      ? { pass: true, observed: { unnamed } }
-      : { pass: false, note: `${unnamed} icon buttons have no name`, observed: { unnamed } };
-  },
-
   async "reply-posts"(page, a) {
     await dmStart(page, a);
     await page.locator(a.input).first().click();
@@ -124,17 +108,6 @@ export const DOCMOST_CHECKS: Record<string, Check> = {
     return pass
       ? { pass, observed: {} }
       : { pass, note: "Ctrl/⌘+Enter did not add the reply to the thread", observed: {} };
-  },
-
-  async "current-page-exposed"(page, a) {
-    await dmStart(page, a);
-    const current = await page
-      .locator(a.part)
-      .first()
-      .evaluate((el) => el.querySelector('[aria-current="page"]')?.textContent?.trim() ?? null);
-    return current
-      ? { pass: true, observed: { current } }
-      : { pass: false, note: "No crumb is marked aria-current", observed: { current } };
   },
 };
 

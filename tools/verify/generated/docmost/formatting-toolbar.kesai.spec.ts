@@ -987,23 +987,6 @@ export const DOCMOST_CHECKS: Record<string, Check> = {
       : { pass, note: "Format buttons expose no pressed state", observed: { states } };
   },
 
-  async "buttons-named"(page, a) {
-    await dmStart(page, a);
-    const unnamed = await page
-      .locator(a.part)
-      .first()
-      .evaluate(
-        (el) =>
-          [...el.querySelectorAll("button")].filter(
-            (b) =>
-              !(b.getAttribute("aria-label") || b.getAttribute("title") || b.textContent?.trim()),
-          ).length,
-      );
-    return unnamed === 0
-      ? { pass: true, observed: { unnamed } }
-      : { pass: false, note: `${unnamed} icon buttons have no name`, observed: { unnamed } };
-  },
-
   async "reply-posts"(page, a) {
     await dmStart(page, a);
     await page.locator(a.input).first().click();
@@ -1022,17 +1005,6 @@ export const DOCMOST_CHECKS: Record<string, Check> = {
     return pass
       ? { pass, observed: {} }
       : { pass, note: "Ctrl/⌘+Enter did not add the reply to the thread", observed: {} };
-  },
-
-  async "current-page-exposed"(page, a) {
-    await dmStart(page, a);
-    const current = await page
-      .locator(a.part)
-      .first()
-      .evaluate((el) => el.querySelector('[aria-current="page"]')?.textContent?.trim() ?? null);
-    return current
-      ? { pass: true, observed: { current } }
-      : { pass: false, note: "No crumb is marked aria-current", observed: { current } };
   },
 };
 
