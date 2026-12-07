@@ -7,6 +7,7 @@ import { type JSX, useEffect, useState } from "react";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
+import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
 import PlaneLabelSelectDemo from "./demos/plane-label-select";
 import PlaneMemberSelectDemo from "./demos/plane-member-select";
 import PlanePrioritySelectDemo from "./demos/plane-priority-select";
@@ -26,6 +27,7 @@ const TITLES: Record<string, string> = {
   "plane/priority-select": "Plane priority select",
   "plane/member-select": "Plane member select",
   "plane/label-select": "Plane label select",
+  "plane/kanban-board": "Plane kanban board",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -39,6 +41,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "plane/priority-select": PlanePrioritySelectDemo,
   "plane/member-select": PlaneMemberSelectDemo,
   "plane/label-select": PlaneLabelSelectDemo,
+  "plane/kanban-board": PlaneKanbanBoardDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

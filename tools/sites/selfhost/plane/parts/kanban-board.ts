@@ -41,7 +41,7 @@ const spec: PartSpec = {
     {
       state: "hover",
       variants: ["light"],
-      note: "Pointer on the ORB-17 card: the card's border darkens and its actions show",
+      note: "Pointer over the ORB-17 card: the card's border darkens and its actions show",
       drive: async (page) => {
         await page.locator(CARD).first().hover();
         await pause(page, 400);

@@ -51,7 +51,11 @@
       "mode": "platform",
       "density": "dense",
       "reference": "approved",
-      "why": [],
+      "why": [
+        "Each row ends in a strip of property pills (state, priority, assignees, labels, dates); each opens its own picker in place, so editing never leaves the list.",
+        "Group headers carry the state icon, name, count and an add button, so a long list reads as sections without card chrome.",
+        "Rows sit about 50px apart on 1px separators with no striping; the work-item ID stays muted before the title."
+      ],
       "capture": {
         "waitFor": "text=ORB-17",
         "settleMs": 1500,
@@ -380,23 +384,6 @@
           }
         },
         {
-          "slug": "date-range",
-          "label": "Date range picker",
-          "summary": "Dates pill: one calendar that sets a work item's start and due dates.",
-          "type": "date-range-picker",
-          "selector": "[role=\"dialog\"]:has(table[role=\"grid\"])",
-          "pad": 12,
-          "builtWith": {
-            "name": "react-day-picker in a Plane popover",
-            "tag": "confirmed",
-            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/dropdowns/merged-date.tsx",
-            "note": "The merged start/due dropdown renders react-day-picker in range mode inside a popover."
-          },
-          "notes": "320px popover: month and year selects, previous/next arrows, a 7-column grid of 40px days; the range is a pale band between two filled circles; Clear at the foot.",
-          "status": "draft",
-          "matches": []
-        },
-        {
           "slug": "display-menu",
           "label": "Display menu",
           "summary": "Display menu: property chips to show or hide, then group, order and two switches.",
@@ -578,40 +565,6 @@
               "checkedAt": "2026-12-07T08:10:28.462Z"
             }
           }
-        },
-        {
-          "slug": "command-palette",
-          "label": "Command palette",
-          "summary": "⌘K palette: grouped actions with key-sequence hints and search.",
-          "type": "command-menu",
-          "selector": "[role=\"dialog\"]:has([data-kesai-src*=\"power-k\"])",
-          "pad": 12,
-          "builtWith": {
-            "name": "cmdk inside a Headless dialog",
-            "tag": "confirmed",
-            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/power-k/ui/modal/command-item.tsx",
-            "note": "Power K renders cmdk's Command list; each row shows its key sequence as kbd badges joined by \"then\"."
-          },
-          "notes": "672px dialog at the top third: a 44px search row, groups with 12px headings, 36px rows with an icon, label and key-sequence badges (N then I).",
-          "status": "draft",
-          "matches": []
-        },
-        {
-          "slug": "create-modal",
-          "label": "Create work item dialog",
-          "summary": "New work item dialog: project, title, description and property pills.",
-          "type": "dialog",
-          "selector": "[role=\"dialog\"]:has(form [data-kesai-component=\"IssueFormRoot\"])",
-          "pad": 12,
-          "builtWith": {
-            "name": "@makeplane/propel Dialog",
-            "tag": "confirmed",
-            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-modal/form.tsx",
-            "note": "IssueFormRoot inside a propel Dialog; the property pills are the same @plane/blocks selects as the list."
-          },
-          "notes": "800px dialog: 20px heading, a project pill, a 40px bordered title field, a 150px description area, a wrap of 24px property pills, then Create more, Discard and Save.",
-          "status": "draft",
-          "matches": []
         },
         {
           "slug": "project-sidebar",
@@ -896,7 +849,7 @@
               "variants": [
                 "light"
               ],
-              "note": "Pointer on the ORB-17 card: the card's border darkens and its actions show"
+              "note": "Pointer over the ORB-17 card: the card's border darkens and its actions show"
             },
             {
               "state": "focus",

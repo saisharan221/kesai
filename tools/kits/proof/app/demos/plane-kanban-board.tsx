@@ -24,7 +24,7 @@ function useHtmlTheme(): "light" | "dark" {
 export default function PlaneKanbanBoardDemo() {
   const theme = useHtmlTheme();
   return (
-    <div className="h-dvh w-full overflow-hidden">
+    <div className="h-dvh w-full overflow-hidden md:h-[802px] md:w-[1172px]">
       <KanbanBoard
         theme={theme}
         today="2026-12-07"

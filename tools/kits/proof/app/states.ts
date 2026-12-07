@@ -84,6 +84,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: withText("[data-kesai-item]", "Feature") }],
     filled: [{ type: INPUT, text: "f" }],
   },
+  "plane/kanban-board": {
+    hover: [{ hover: withText("[data-kesai-item]", "ORB-17") }],
+    focus: [{ focus: q('[data-kesai-item][data-value="ORB-17"] .kkb-card-link') }],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],

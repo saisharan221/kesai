@@ -485,8 +485,7 @@ export function MemberSelect({
       <style href="kesai-plane-member-select" precedence="medium">
         {KIT_CSS}
       </style>
-      <Popover.Trigger asChild>
-        <button
+        <Popover.Trigger
           ref={triggerRef}
           type="button"
           disabled={disabled}
@@ -516,8 +515,7 @@ export function MemberSelect({
           ) : (
             <PersonIcon />
           )}
-        </button>
-      </Popover.Trigger>
+        </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
           ref={contentRef}

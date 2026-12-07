@@ -1,0 +1,547 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 8,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.7,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.71
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.64
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.79
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.72
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.66
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 204,
+            "h": 170
+          },
+          "original": {
+            "w": 204,
+            "h": 170
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 204,
+            "h": 170
+          },
+          "original": {
+            "w": 204,
+            "h": 170
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 204,
+            "h": 170
+          },
+          "original": {
+            "w": 204,
+            "h": 170
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 204,
+            "h": 170
+          },
+          "original": {
+            "w": 204,
+            "h": 170
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 204,
+            "h": 170
+          },
+          "original": {
+            "w": 204,
+            "h": 170
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T08:56:20.442Z",
+  "kitHash": "kh1:sha256:23f0be66ae035aa144a27905613298fbb7f8d9d352e2ed35c992e8785102646c",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/plane/priority-select/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/plane/priority-select/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/plane/priority-select/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/plane/priority-select/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/plane/priority-select/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 4,
+      "total": 8,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": false,
+          "note": "no row was highlighted, then \"\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": false,
+          "note": "after Down, Down, Up the highlight is on \"\", not \"\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": false,
+          "note": "the highlight is visual only: no focus, aria-activedescendant or aria-selected on it",
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-runs",
+          "pass": false,
+          "note": "Enter on \"\": the pill reads \"Priority, Medium Medium\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T08:56:25.117Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4421/demo/?part=plane/priority-select",
+      "checkedAt": "2026-12-07T08:56:20.442Z",
+      "kitHash": "kh1:sha256:23f0be66ae035aa144a27905613298fbb7f8d9d352e2ed35c992e8785102646c",
+      "behaviour": {
+        "passed": 8,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Priority",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Medium",
+              "to": "Low"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Medium"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": null,
+              "highlightedId": "_r_0_-option-3",
+              "highlightedRole": "option",
+              "highlightedAriaSelected": "true",
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "Low",
+              "runs": [
+                "low"
+              ],
+              "urlBefore": "http://localhost:4421/demo/?part=plane/priority-select",
+              "urlAfter": "http://localhost:4421/demo/?part=plane/priority-select",
+              "pageChanged": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Priority, Medium",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "div \"Priority\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 70,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 71,
+            "structure": 0.806,
+            "colour": 0.988,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 170
+              },
+              "original": {
+                "w": 204,
+                "h": 170
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 64,
+            "structure": 0.755,
+            "colour": 0.984,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 170
+              },
+              "original": {
+                "w": 204,
+                "h": 170
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 79,
+            "structure": 0.863,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 170
+              },
+              "original": {
+                "w": 204,
+                "h": 170
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 72,
+            "structure": 0.816,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 170
+              },
+              "original": {
+                "w": 204,
+                "h": 170
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 66,
+            "structure": 0.771,
+            "colour": 0.988,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 204,
+                "h": 170
+              },
+              "original": {
+                "w": 204,
+                "h": 170
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Priority"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "listbox, Priority, orientated vertically, active descendant Low"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, None, selected, not checked"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Priority, Medium, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:56:25.100Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/plane/site.json",
+      "checkedAt": "2026-12-07T08:56:25.117Z",
+      "behaviour": {
+        "passed": 4,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": false,
+            "note": "no row was highlighted, then \"\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": false,
+            "note": "after Down, Down, Up the highlight is on \"\", not \"\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "the highlight is visual only: no focus, aria-activedescendant or aria-selected on it",
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": false,
+            "note": "Enter on \"\": the pill reads \"Priority, Medium Medium\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "button, Priority, Medium, not expanded, has popup listbox"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "combobox, Priority, Medium, has popup dialog, not expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T08:21:51.880Z"
+      }
+    }
+  ]
+}

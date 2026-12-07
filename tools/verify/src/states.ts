@@ -14,7 +14,7 @@
  *
  *   default   as loaded
  *   selected  the key in the note pressed on the page ("2"), or on a phone the named tool tapped
- *   hover     pointer over the tool the note names ("Pointer over the Ellipse tool")
+ *   hover     pointer over the tool or card the note names ("Pointer over the Ellipse tool")
  *   focus     Tab from the page start until a tool has keyboard focus
  */
 import type { Page } from "playwright";
@@ -69,7 +69,7 @@ export function ordinalOf(note: string | undefined): number | null {
 export function toolOf(note: string | undefined): string | null {
   const n = note ?? "";
   return (
-    /over the ([\w-]+(?: [\w-]+)?) tool/i.exec(n)?.[1] ??
+    /over the ([\w-]+(?: [\w-]+)?) (?:tool|card)/i.exec(n)?.[1] ??
     /^([\w-]+(?: [\w-]+)?) made the active tool/i.exec(n)?.[1] ??
     null
   );

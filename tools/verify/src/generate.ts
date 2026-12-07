@@ -36,7 +36,12 @@ export const generatedPath = (site: string, part: string) =>
  * its imports, so it follows the suite in the same module. Other parts' specs don't carry them.
  */
 function extraSource(part: PartData): string {
-  return EXTRA_CHECKS.filter(({ checks }) => part.checks.some((c) => c.id in checks))
+  return EXTRA_CHECKS.filter(
+    ({ checks }) =>
+      part.checks.some((c) => c.id in checks) ||
+      // A standing part (a board): the toolbar module walks it from the page start.
+      (checks === TOOLBAR_CHECKS && standingPart(part)),
+  )
     .map(({ file }) =>
       fs
         .readFileSync(file, "utf8")
@@ -45,6 +50,13 @@ function extraSource(part: PartData): string {
     )
     .join("");
 }
+
+/** Checks that make sense on a part nothing opens. */
+const STANDING_CHECKS = new Set(["tab-reaches-all", "focus-visible"]);
+
+/** A part whose checks never open it: it stands on the page (a board, a sidebar). */
+export const standingPart = (part: PartData) =>
+  part.checks.length > 0 && part.checks.every((c) => STANDING_CHECKS.has(c.id));
 
 export function generateSpec(part: PartData): string {
   const suite = fs.readFileSync(SUITE, "utf8") + extraSource(part);
