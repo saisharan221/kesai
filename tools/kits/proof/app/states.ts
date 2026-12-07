@@ -356,6 +356,20 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
     selected: [{ click: dayIn(0, /\b10th\b/) }, { click: dayIn(0, /\b20th\b/) }],
   },
+  "docmost/page-tree": {
+    hover: [
+      { hover: withText('[data-kesai-part="page-tree"] [data-kesai-item]', "Radio procedure") },
+    ],
+  },
+  "docmost/formatting-toolbar": {
+    hover: [{ hover: TARGET("hover") }],
+  },
+  "docmost/members-table": {
+    hover: [{ hover: withText('[data-kesai-part="members-table"] [data-kesai-item]', "Rafe") }],
+  },
+  "docmost/comment-thread": {
+    focus: [{ focus: TARGET("focus") }],
+  },
   "calcom/booker": {
     hover: [{ hover: q('[data-kesai-part="booker"] [data-kesai-day="2026-12-09"]') }],
     focus: [{ focus: q('[data-kesai-part="booker"] [data-kesai-day][tabindex="0"]') }],
@@ -385,6 +399,33 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       },
     ],
     filled: [{ type: INPUT, text: "avail" }],
+  },
+  "docmost/slash-menu": {
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][aria-selected="true"]', "Heading 2"),
+      },
+    ],
+    hover: [{ point: withText("[data-kesai-item]", "Heading 2") }],
+    filled: [{ type: INPUT, text: "head" }],
+  },
+  "docmost/search-spotlight": {
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][aria-selected="true"]', "Distress calls"),
+      },
+    ],
+    empty: [{ type: INPUT, text: "checkzzz" }],
+  },
+  "docmost/page-actions-menu": {
+    hover: [{ point: withText("[data-kesai-item]", "Stop watching") }],
+  },
+  "docmost/space-switcher": {
+    hover: [{ point: withText("[data-kesai-item]", "General") }],
   },
   "calcom/event-type-menu": {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],

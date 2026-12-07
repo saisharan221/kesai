@@ -1,0 +1,318 @@
+{
+  "capturedAt": "2026-12-07T14:11:31.265Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/editor/components/bubble-menu/bubble-menu.tsx",
+      "line": 55,
+      "component": "EditorBubbleMenu",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/editor/components/bubble-menu/bubble-menu.tsx#L55",
+      "text": "export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {"
+    },
+    "tagged": {
+      "path": "apps/client/src/features/editor/components/bubble-menu/bubble-menu.tsx",
+      "line": 193,
+      "component": "EditorBubbleMenu",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/editor/components/bubble-menu/bubble-menu.tsx#L193",
+      "element": "div",
+      "text": "<div className={classes.bubbleMenu}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "editor.formatting-toolbar.default.light.webp",
+      "box": {
+        "x": 0.2511,
+        "y": 0.4322,
+        "w": 0.3161,
+        "h": 0.0667
+      },
+      "rect": {
+        "x": 373.640625,
+        "y": 400.96875,
+        "width": 431.125,
+        "height": 36
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.928,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "editor.formatting-toolbar.default.dark.webp",
+      "box": {
+        "x": 0.2511,
+        "y": 0.4322,
+        "w": 0.3161,
+        "h": 0.0667
+      },
+      "rect": {
+        "x": 373.640625,
+        "y": 400.96875,
+        "width": 431.125,
+        "height": 36
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2e2e2e",
+        "observed": "#2e2e2e",
+        "share": 0.919,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "editor.formatting-toolbar.hover.light.webp",
+      "box": {
+        "x": 0.2511,
+        "y": 0.4322,
+        "w": 0.3161,
+        "h": 0.0667
+      },
+      "rect": {
+        "x": 373.640625,
+        "y": 400.96875,
+        "width": 431.125,
+        "height": 36
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.928,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "editor.formatting-toolbar.hover.dark.webp",
+      "box": {
+        "x": 0.2511,
+        "y": 0.4322,
+        "w": 0.3161,
+        "h": 0.0667
+      },
+      "rect": {
+        "x": 373.640625,
+        "y": 400.96875,
+        "width": 431.125,
+        "height": 36
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2e2e2e",
+        "observed": "#2e2e2e",
+        "share": 0.867,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "toolbar-role",
+      "check": "The buttons sit in a named toolbar",
+      "pass": false,
+      "note": "No named toolbar role around the buttons",
+      "observed": {
+        "role": false,
+        "name": null
+      }
+    },
+    {
+      "id": "toggle-state",
+      "check": "Format buttons expose whether they are on",
+      "pass": false,
+      "note": "Format buttons expose no pressed state",
+      "observed": {
+        "states": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "buttons-named",
+      "check": "Every icon button has an accessible name",
+      "pass": false,
+      "note": "1 icon buttons have no name",
+      "observed": {
+        "unnamed": 1
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          "button[data-kesai-component=\"LinkSelector\"]"
+        ]
+      }
+    ],
+    "passes": 9,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T14:11:22.591Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "3px"
+      },
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "2px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24.8px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e9ecef"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(15, 23, 42, 0.08) 0px 4px 16px 0px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "431.1px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#2e2e2e",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #424242",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.5) 0px 4px 16px 0px",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T14:11:22.655Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0405,
+          "y": 0.2587,
+          "w": 0.9199,
+          "h": 0.4909
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0405,
+          "y": 0.2587,
+          "w": 0.9199,
+          "h": 0.4909
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/editor.formatting-toolbar.keys.light.webm",
+      "frames": [
+        "recordings/editor.formatting-toolbar.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5435
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, Page content, not read only"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T14:11:31.265Z"
+  },
+  "refusedHosts": []
+}

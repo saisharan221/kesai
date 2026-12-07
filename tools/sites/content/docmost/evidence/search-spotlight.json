@@ -1,0 +1,409 @@
+{
+  "capturedAt": "2026-12-07T14:22:13.423Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/search/components/search-spotlight.tsx",
+      "line": 24,
+      "component": "SearchSpotlight",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/search/components/search-spotlight.tsx#L24",
+      "text": "export function SearchSpotlight({ spaceId }: SearchSpotlightProps) {"
+    },
+    "tagged": {
+      "path": "apps/client/src/features/search/components/search-spotlight.tsx",
+      "line": 179,
+      "component": "SearchSpotlight",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/search/components/search-spotlight.tsx#L179",
+      "element": "Group",
+      "text": "<Group gap=\"xs\" px=\"sm\" pt=\"sm\" pb=\"xs\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "search.search-spotlight.default.light.webp",
+      "box": {
+        "x": 0.2292,
+        "y": 0.0889,
+        "w": 0.5417,
+        "h": 0.8222
+      },
+      "rect": {
+        "x": 330,
+        "y": 80,
+        "width": 780,
+        "height": 740
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.917,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "search.search-spotlight.default.dark.webp",
+      "box": {
+        "x": 0.2292,
+        "y": 0.0889,
+        "w": 0.5417,
+        "h": 0.8222
+      },
+      "rect": {
+        "x": 330,
+        "y": 80,
+        "width": 780,
+        "height": 740
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.918,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "search.search-spotlight.default.phone.webp",
+      "box": {
+        "x": 0.05,
+        "y": 0.0948,
+        "w": 0.9,
+        "h": 0.8104
+      },
+      "rect": {
+        "x": 19.5,
+        "y": 80,
+        "width": 351,
+        "height": 684
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.898,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "search.search-spotlight.selected.light.webp",
+      "box": {
+        "x": 0.2292,
+        "y": 0.0889,
+        "w": 0.5417,
+        "h": 0.8222
+      },
+      "rect": {
+        "x": 330,
+        "y": 80,
+        "width": 780,
+        "height": 740
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.916,
+        "distance": 2
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "search.search-spotlight.selected.dark.webp",
+      "box": {
+        "x": 0.2292,
+        "y": 0.0889,
+        "w": 0.5417,
+        "h": 0.8222
+      },
+      "rect": {
+        "x": 330,
+        "y": 80,
+        "width": 780,
+        "height": 740
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.837,
+        "distance": 0
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "file": "search.search-spotlight.empty.light.webp",
+      "box": {
+        "x": 0.2292,
+        "y": 0.0889,
+        "w": 0.5417,
+        "h": 0.2153
+      },
+      "rect": {
+        "x": 330,
+        "y": 80,
+        "width": 780,
+        "height": 193.796875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.957,
+        "distance": 0
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "dark",
+      "file": "search.search-spotlight.empty.dark.webp",
+      "box": {
+        "x": 0.2292,
+        "y": 0.0889,
+        "w": 0.5417,
+        "h": 0.2153
+      },
+      "rect": {
+        "x": 330,
+        "y": 80,
+        "width": 780,
+        "height": 193.796875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.957,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "Opening puts focus in the search field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "name": "Search",
+        "inPart": true,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves the highlight back",
+      "pass": true
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed to assistive tech",
+      "pass": false,
+      "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+      "observed": {
+        "activeDescendant": null,
+        "highlightedId": null,
+        "highlightedRole": null,
+        "highlightedAriaSelected": null,
+        "focusOnHighlighted": false
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter runs the highlighted row",
+      "pass": false,
+      "note": "Enter opened nothing"
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back where it was",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Search⌘ + K",
+        "inPart": false,
+        "isTrigger": true
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": false,
+      "note": "The dialog has no aria-labelledby, aria-label or title, so it has no name",
+      "observed": {
+        "role": "dialog",
+        "name": "",
+        "labelledby": null
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          ".mantine-Spotlight-content"
+        ]
+      }
+    ],
+    "passes": 20,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T14:22:02.795Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24.8px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.05) 0px 1px 3px 0px, rgba(0, 0, 0, 0.05) 0px 36px 28px -7px, rgba(0, 0, 0, 0.04) 0px 17px 17px -7px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "740px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "780px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#242424",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "transform, opacity",
+        "durationMs": 200,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T14:22:02.841Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/search.search-spotlight.keys.light.webm",
+      "frames": [
+        "recordings/search.search-spotlight.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6454
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "dialog, Space: Unknown Type: Pages Title only Filter Start typing to search..., modal",
+          "textbox, Search, placeholder Search...",
+          "polite: No results found",
+          "polite: 9 results found"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T14:22:13.423Z"
+  },
+  "refusedHosts": []
+}
