@@ -32,6 +32,8 @@ const dayIn = (month: number, day: RegExp) => () =>
   ].find((b) => day.test(b.getAttribute("aria-label") ?? ""));
 
 const INPUT = q("[data-kesai-input]");
+/** The control a kit marks for a state with data-kesai-target. */
+const TARGET = (state: string) => q(`[data-kesai-part] [data-kesai-target~="${state}"]`);
 
 export const STATES: Record<string, Record<string, Step[]>> = {
   "twenty/command-menu": {
@@ -73,6 +75,13 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
     selected: [{ click: dayIn(0, /\b10th\b/) }, { click: dayIn(0, /\b20th\b/) }],
+  },
+  "calcom/weekly-schedule": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+    selected: [{ click: TARGET("selected") }],
+    open: [{ click: TARGET("open") }],
+    filled: [{ click: TARGET("filled") }],
   },
 };
 

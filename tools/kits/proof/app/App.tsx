@@ -4,6 +4,7 @@
 // page's live "See it" frame. The page is marked data-kesai-reproduction: everything on it is the
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
+import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
@@ -18,6 +19,7 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
+  "calcom/weekly-schedule": "Cal.com weekly hours",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -27,6 +29,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
+  "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
