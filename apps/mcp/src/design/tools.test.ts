@@ -716,6 +716,59 @@ describe("design tools on MCP", () => {
     const { auditIds } = (await uploadRes.json()) as { auditIds: string[] };
     expect(auditIds).toHaveLength(1);
 
+    // 3b. Cross-origin browser preflight + in-page fetch with scoped kdu_ upload token succeeds,
+    // while cross-origin POST with non-kdu_ bearer or no bearer stays 403.
+    const auditedOrigin = "https://swedish-landing.example";
+    const preflightRes = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "OPTIONS",
+        headers: {
+          origin: auditedOrigin,
+          "access-control-request-method": "POST",
+          "access-control-request-headers": "authorization, content-type",
+        },
+      },
+      authEnv,
+    );
+    expect(preflightRes.status).toBe(204);
+    expect(preflightRes.headers.get("access-control-allow-origin")).toBe(auditedOrigin);
+    expect(preflightRes.headers.get("access-control-allow-headers")?.toLowerCase()).toContain(
+      "authorization",
+    );
+
+    const corsUploadRes = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: {
+          origin: auditedOrigin,
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ audits: [fixture("strong-landing.desktop")] }),
+      },
+      authEnv,
+    );
+    expect(corsUploadRes.status).toBe(201);
+    expect(corsUploadRes.headers.get("access-control-allow-origin")).toBe(auditedOrigin);
+    expect(corsUploadRes.headers.get("vary")).toContain("Origin");
+
+    const blockedKsmCors = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: {
+          origin: auditedOrigin,
+          "content-type": "application/json",
+          authorization: "Bearer ksm_not_allowed_cross_origin_0000",
+        },
+        body: JSON.stringify({ audits: [fixture("strong-landing.desktop")] }),
+      },
+      authEnv,
+    );
+    expect(blockedKsmCors.status).toBe(403);
+
     const checked = await call(
       "check_design",
       { auditIds, mode: "website", pattern: "landing" },

@@ -1316,3 +1316,91 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(mot?.measured).not.toContain("reduced-motion safe");
   });
 });
+
+describe("Wave A.1: truthful selfReport, bounded shares, and check IDs", () => {
+  test("selfReport never fabricates size ladders, honors primaryActionVisible, and labels findings reported", () => {
+    const r = checkDesign({
+      selfReport: {
+        distinctFontSizes: 16,
+        smallestTextPx: 11.5,
+        primaryActionVisible: true,
+        accentColors: 2,
+      },
+      primaryAction: "Kolla mitt företag",
+      mode: "website",
+      specs: { typeSizes: [16, 20, 48] },
+      verbose: true,
+    });
+    expect(r.confidence).toBe("self-reported");
+    const by = Object.fromEntries(r.findings.map((f) => [f.id, f]));
+
+    // 1. type-scale scores reported count without inventing a 11.5/13.5/15.5... ladder
+    expect(by["type-scale"]?.status).toBe("fail");
+    expect(by["type-scale"]?.measured).toContain("16 distinct font sizes");
+    expect(by["type-scale"]?.measured).not.toContain("13.5");
+    expect(by["type-scale"]?.measured).not.toContain("0 weights");
+
+    // 2. primary-action honors primaryActionVisible: true instead of failing against buttons: []
+    expect(by["primary-action"]?.status).toBe("pass");
+    expect(by["primary-action"]?.measured).toContain("Kolla mitt företag");
+
+    // 3. spec-type does NOT synthesize off-spec sizes or >100% shares in selfReport mode
+    expect(by["spec-type"]).toBeUndefined();
+
+    // 4. accent-count does not invent fake "accent-1" family names
+    expect(by["accent-count"]?.measured).not.toContain("accent-1");
+
+    // 5. Every self-reported finding is explicitly labeled reported, not measured
+    for (const f of r.findings) {
+      expect(f.measured).toContain("reported");
+    }
+
+    // 6. primaryActionVisible: false still fails
+    const hidden = checkDesign({
+      selfReport: { primaryActionVisible: false },
+      primaryAction: "Kolla mitt företag",
+    });
+    expect(hidden.findings.find((f) => f.id === "primary-action")?.status).toBe("fail");
+  });
+
+  test("spec-type caps off-spec share at 100% and audit.ts clamps permille shares with shareUnit", () => {
+    const oversized = JSON.stringify({
+      ...JSON.parse(audit("strong-landing", "desktop")),
+      textChars: 100,
+      type: {
+        ...JSON.parse(audit("strong-landing", "desktop")).type,
+        sizes: [
+          [13, 80],
+          [22, 90],
+        ],
+      },
+    });
+    const r = checkDesign({
+      audits: [oversized],
+      specs: { typeSizes: [16, 48] },
+      verbose: true,
+    });
+    const st = r.findings.find((f) => f.id === "spec-type");
+    expect(st?.status).toBe("fail");
+    expect(st?.measured).toContain("100% of text");
+    expect(st?.measured).not.toMatch(/1[1-9]\d%|170%/);
+
+    expect(AUDIT_SCRIPT).toContain("Math.min(1000");
+    expect(AUDIT_SCRIPT).toContain('shareUnit:"permille"');
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+  });
+
+  test("renderCheckResult prints finding titles beside check IDs and default playbook surfaces tell check IDs", () => {
+    const r = checkDesign({
+      selfReport: { nestedFrames: 2 },
+    });
+    const md = renderCheckResult(r);
+    expect(md).toContain("(`nested-frames`)");
+
+    const pb = renderPlaybook({
+      pattern: "landing",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    expect(pb).toContain("`glow` (purple-gradient");
+  });
+});
