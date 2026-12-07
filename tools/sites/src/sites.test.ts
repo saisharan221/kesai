@@ -211,15 +211,30 @@ describe("committed content", () => {
     });
   }
 
-  it("keeps screenshots small", () => {
-    let bytes = 0;
-    for (const slug of slugs) {
-      for (const f of fs.readdirSync(path.join(CONTENT_DIR, slug))) {
-        if (f.endsWith(".webp")) bytes += fs.statSync(path.join(CONTENT_DIR, slug, f)).size;
-      }
-    }
-    expect(bytes).toBeLessThan(8 * 1024 * 1024);
-  });
+  // Screenshots stay small per site, not across the repo, so each new product brings its own
+  // budget. Every site's committed webp (evidence frames included) stays under 3 MB, and no
+  // single file passes 300 KB, so one bloated capture still fails. Earlier captures (legacy
+  // sites) sit well under both today (largest 1.2 MB and 212 KB), so they need no exception.
+  // Captures encode at WEBP quality 70 (src/capture.ts); re-encode there rather than raise these.
+  const SITE_WEBP_BUDGET = 3 * 1024 * 1024;
+  const FILE_WEBP_BUDGET = 300 * 1024;
+  const webpFiles = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) return webpFiles(p);
+      return e.name.endsWith(".webp") ? [p] : [];
+    });
+
+  for (const slug of slugs) {
+    it(`${slug} keeps screenshots small`, () => {
+      const files = webpFiles(path.join(CONTENT_DIR, slug)).map((f) => ({
+        file: path.relative(CONTENT_DIR, f),
+        bytes: fs.statSync(f).size,
+      }));
+      expect(files.filter((f) => f.bytes >= FILE_WEBP_BUDGET)).toEqual([]);
+      expect(files.reduce((sum, f) => sum + f.bytes, 0)).toBeLessThan(SITE_WEBP_BUDGET);
+    });
+  }
 });
 
 describe("image similarity", () => {
