@@ -93,6 +93,19 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: TARGET("focus") }],
     selected: [{ click: TARGET("selected") }],
   },
+  "calcom/command-menu": {
+    // The kit highlights a pointed-at row from pointer events, which a script can't fake:
+    // clicking the target row (marked for "selected") only highlights it.
+    hover: [{ click: TARGET("selected") }],
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][aria-selected="true"]', "Ines Calloway"),
+      },
+    ],
+    filled: [{ type: INPUT, text: "avail" }],
+  },
 };
 
 let hoverRulesAdded = false;
