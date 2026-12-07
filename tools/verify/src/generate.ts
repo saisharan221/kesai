@@ -24,6 +24,7 @@ import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEFILTER_CHECKS } from "./datefilter.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
 import { DISCLOSURE_CHECKS } from "./disclosure.ts";
+import { DOCMOST_CHECKS } from "./docmost.ts";
 import { DOCUMENSO_CHECKS } from "./documenso.ts";
 import { DRAWER_CHECKS } from "./drawer.ts";
 import { FIELDS_CHECKS } from "./fields.ts";
@@ -50,6 +51,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "disclosure.ts"), checks: DISCLOSURE_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "presets.ts"), checks: PRESETS_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "documenso.ts"), checks: DOCUMENSO_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "docmost.ts"), checks: DOCMOST_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "booker.ts"), checks: BOOKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "schedule.ts"), checks: SCHEDULE_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "combobox.ts"), checks: COMBOBOX_CHECKS },
@@ -80,7 +82,11 @@ function extraSource(part: PartData): string {
   // A standing panel (tabs, a drawer, a board, a field list) checks focus-visible from the page start: toolbar.ts
   // carries that.
   const standingFocus =
-    (has(TABS_CHECKS) || has(DRAWER_CHECKS) || has(BOARD_CHECKS) || has(FIELDS_CHECKS)) &&
+    (has(TABS_CHECKS) ||
+      has(DRAWER_CHECKS) ||
+      has(BOARD_CHECKS) ||
+      has(FIELDS_CHECKS) ||
+      has(DOCMOST_CHECKS)) &&
     part.checks.some((c) => c.id === "focus-visible");
   return EXTRA_CHECKS.filter(
     ({ checks }) =>

@@ -1,0 +1,634 @@
+{
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "open-focuses-input",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.84
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.87
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.72
+      },
+      {
+        "state": "empty",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "empty",
+        "variant": "dark",
+        "score": 0.98
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 780,
+            "h": 740
+          },
+          "original": {
+            "w": 780,
+            "h": 740
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 780,
+            "h": 740
+          },
+          "original": {
+            "w": 780,
+            "h": 740
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 351,
+            "h": 684
+          },
+          "original": {
+            "w": 351,
+            "h": 684
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 780,
+            "h": 740
+          },
+          "original": {
+            "w": 780,
+            "h": 740
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 780,
+            "h": 740
+          },
+          "original": {
+            "w": 780,
+            "h": 740
+          }
+        },
+        {
+          "state": "empty",
+          "variant": "light",
+          "kit": {
+            "w": 780,
+            "h": 194
+          },
+          "original": {
+            "w": 780,
+            "h": 194
+          }
+        },
+        {
+          "state": "empty",
+          "variant": "dark",
+          "kit": {
+            "w": 780,
+            "h": 194
+          },
+          "original": {
+            "w": 780,
+            "h": 194
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T16:44:14.810Z",
+  "kitHash": "kh1:sha256:f72f4631f8847930efa03e240441b7350f101376d112055fea66741d0fea8494",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/search-spotlight/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/search-spotlight/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/docmost/search-spotlight/kit-default-phone.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/search-spotlight/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/search-spotlight/kit-selected-dark.webp"
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/search-spotlight/kit-empty-light.webp"
+    },
+    {
+      "state": "empty",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/search-spotlight/kit-empty-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 5,
+      "total": 9,
+      "checks": [
+        {
+          "id": "open-focuses-input",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": false,
+          "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-runs",
+          "pass": false,
+          "note": "Enter opened nothing",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": false,
+          "note": "The dialog has no aria-labelledby, aria-label or title, so it has no name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T16:44:19.237Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4141/demo/?part=docmost/search-spotlight",
+      "checkedAt": "2026-12-07T16:44:14.810Z",
+      "kitHash": "kh1:sha256:f72f4631f8847930efa03e240441b7350f101376d112055fea66741d0fea8494",
+      "behaviour": {
+        "passed": 9,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search pages",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "🌅",
+              "to": "🌙"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "🌅"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": "_r_0_-closing",
+              "highlightedId": "_r_0_-closing",
+              "highlightedRole": "option",
+              "highlightedAriaSelected": "true",
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "🌙",
+              "runs": [
+                "closing"
+              ],
+              "urlBefore": "http://localhost:4141/demo/?part=docmost/search-spotlight",
+              "urlAfter": "http://localhost:4141/demo/?part=docmost/search-spotlight",
+              "pageChanged": false,
+              "nextStep": false,
+              "saved": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Search ⌘K",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Search",
+              "labelledby": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "selected.light",
+                "selected.dark",
+                "empty.light",
+                "empty.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.984,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 780,
+                "h": 740
+              },
+              "original": {
+                "w": 780,
+                "h": 740
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 84,
+            "structure": 0.903,
+            "colour": 0.987,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 780,
+                "h": 740
+              },
+              "original": {
+                "w": 780,
+                "h": 740
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 87,
+            "structure": 0.931,
+            "colour": 0.987,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 351,
+                "h": 684
+              },
+              "original": {
+                "w": 351,
+                "h": 684
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.97,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 780,
+                "h": 740
+              },
+              "original": {
+                "w": 780,
+                "h": 740
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 72,
+            "structure": 0.823,
+            "colour": 0.982,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 780,
+                "h": 740
+              },
+              "original": {
+                "w": 780,
+                "h": 740
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.987,
+            "colour": 0.999,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 780,
+                "h": 194
+              },
+              "original": {
+                "w": 780,
+                "h": 194
+              }
+            },
+            "render": "kit-empty-light.webp"
+          },
+          {
+            "state": "empty",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.999,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 780,
+                "h": 194
+              },
+              "original": {
+                "w": 780,
+                "h": 194
+              }
+            },
+            "render": "kit-empty-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "dialog, Search, modal",
+              "combobox, Search pages, check, has popup listbox, expanded, active descendant Opening checklist 24 minutes ago Opening checklist for the Harbourline crew. Update this page when ... changes. Tide tables are checked every Monday before the rota ... Walk the pontoon and check the cleats Charge both handheld, autocomplete in list, 1 control"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T16:44:17.978Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/docmost/site.json",
+      "checkedAt": "2026-12-07T16:44:19.237Z",
+      "behaviour": {
+        "passed": 5,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-focuses-input",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": false,
+            "note": "Enter opened nothing",
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": false,
+            "note": "The dialog has no aria-labelledby, aria-label or title, so it has no name",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "dialog, Space: Unknown Type: Pages Title only Filter Start typing to search..., modal",
+              "textbox, Search, placeholder Search...",
+              "polite: No results found",
+              "polite: 9 results found"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T14:22:13.423Z"
+      }
+    }
+  ]
+}

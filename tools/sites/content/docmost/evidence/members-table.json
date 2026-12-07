@@ -1,0 +1,333 @@
+{
+  "capturedAt": "2026-12-07T14:12:17.680Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/workspace/components/members/components/workspace-members-table.tsx",
+      "line": 28,
+      "component": "WorkspaceMembersTable",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/workspace/components/members/components/workspace-members-table.tsx#L28",
+      "text": "export default function WorkspaceMembersTable() {"
+    },
+    "tagged": {
+      "path": "apps/client/src/features/workspace/components/members/components/workspace-members-table.tsx",
+      "line": 71,
+      "component": "WorkspaceMembersTable",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/workspace/components/members/components/workspace-members-table.tsx#L71",
+      "element": "Group",
+      "text": "<Group gap=\"sm\" align=\"flex-start\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "members.members-table.default.light.webp",
+      "box": {
+        "x": 0.2972,
+        "y": 0.2453,
+        "w": 0.6139,
+        "h": 0.4235
+      },
+      "rect": {
+        "x": 436,
+        "y": 228.796875,
+        "width": 868,
+        "height": 365.140625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.911,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "members.members-table.default.dark.webp",
+      "box": {
+        "x": 0.2972,
+        "y": 0.2453,
+        "w": 0.6139,
+        "h": 0.4235
+      },
+      "rect": {
+        "x": 436,
+        "y": 228.796875,
+        "width": 868,
+        "height": 365.140625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#252525",
+        "share": 0.911,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "members.members-table.default.phone.webp",
+      "box": {
+        "x": 0.0615,
+        "y": 0.3797,
+        "w": 0.9385,
+        "h": 0.4516
+      },
+      "rect": {
+        "x": 32,
+        "y": 328.484375,
+        "width": 600,
+        "height": 365.140625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.868,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "members.members-table.hover.light.webp",
+      "box": {
+        "x": 0.2972,
+        "y": 0.2453,
+        "w": 0.6139,
+        "h": 0.4235
+      },
+      "rect": {
+        "x": 436,
+        "y": 228.796875,
+        "width": 868,
+        "height": 365.140625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.911,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "members.members-table.hover.dark.webp",
+      "box": {
+        "x": 0.2972,
+        "y": 0.2453,
+        "w": 0.6139,
+        "h": 0.4235
+      },
+      "rect": {
+        "x": 436,
+        "y": 228.796875,
+        "width": 868,
+        "height": 365.140625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#252525",
+        "share": 0.753,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "rows-are-a-table",
+      "check": "Rows and columns are exposed as a table",
+      "pass": true,
+      "observed": {
+        "roles": [
+          "table",
+          "tr",
+          "th",
+          "td"
+        ],
+        "headers": 4
+      }
+    },
+    {
+      "id": "buttons-named",
+      "check": "Every icon button has an accessible name",
+      "pass": true,
+      "observed": {
+        "unnamed": 0
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus mark",
+      "pass": true,
+      "observed": [
+        {
+          "name": "a \"Ines Calloway\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Member\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Member actions for Ines Calloway\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Mara Quillon\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Owner\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Member actions for Mara Quillon\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Rafe Ondrich\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Member\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Member actions for Rafe Ondrich\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Teodor Vask\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Admin\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "help": "Table header text should not be empty",
+        "nodes": 1,
+        "targets": [
+          "th[aria-label=\"Action\"]"
+        ]
+      }
+    ],
+    "passes": 15,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T14:12:11.730Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21.7px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "365.1px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "868px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T14:12:11.751Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0163,
+          "y": 0.0375,
+          "w": 0.9673,
+          "h": 0.9252
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0163,
+          "y": 0.0375,
+          "w": 0.9673,
+          "h": 0.9252
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/members.members-table.keys.light.webm",
+      "frames": [
+        "recordings/members.members-table.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 3785
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T14:12:17.680Z"
+  },
+  "refusedHosts": []
+}

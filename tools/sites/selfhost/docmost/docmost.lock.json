@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/docmost/docmost",
+  "tag": "v0.98.1",
+  "commit": "b1008701d2902a4189f411e274a337f600aee8fe",
+  "licence": "AGPL-3.0",
+  "licenceNotes": "Root LICENSE is AGPL-3.0. apps/client/src/ee, apps/server/src/ee and packages/ee are under the Docmost Enterprise licence and are not captured or used."
+}

@@ -16,6 +16,14 @@ import CalcomNewEventTypeDemo from "./demos/calcom-new-event-type";
 import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
 import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
+import DocmostCommentThreadDemo from "./demos/docmost-comment-thread";
+import DocmostFormattingToolbarDemo from "./demos/docmost-formatting-toolbar";
+import DocmostMembersTableDemo from "./demos/docmost-members-table";
+import DocmostPageActionsMenuDemo from "./demos/docmost-page-actions-menu";
+import DocmostPageTreeDemo from "./demos/docmost-page-tree";
+import DocmostSearchSpotlightDemo from "./demos/docmost-search-spotlight";
+import DocmostSlashMenuDemo from "./demos/docmost-slash-menu";
+import DocmostSpaceSwitcherDemo from "./demos/docmost-space-switcher";
 import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
@@ -97,10 +105,18 @@ const TITLES: Record<string, string> = {
   "documenso/documents-table": "Documenso documents table",
   "documenso/send-dialog": "Documenso send dialog",
   "documenso/command-menu": "Documenso command menu",
+  "docmost/page-tree": "Docmost page tree",
+  "docmost/formatting-toolbar": "Docmost formatting toolbar",
+  "docmost/members-table": "Docmost members table",
+  "docmost/comment-thread": "Docmost comment thread",
   "calcom/booker": "Cal.com booker",
   "calcom/weekly-schedule": "Cal.com weekly hours",
   "calcom/date-override": "Cal.com date override",
   "calcom/command-menu": "Cal.com command menu",
+  "docmost/slash-menu": "Docmost slash menu",
+  "docmost/space-switcher": "Docmost space switcher",
+  "docmost/page-actions-menu": "Docmost page actions menu",
+  "docmost/search-spotlight": "Docmost search",
   "calcom/event-type-menu": "Cal.com event type menu",
   "calcom/bookings-tabs": "Cal.com bookings tabs",
   "calcom/reject-dialog": "Cal.com reject dialog",
@@ -157,10 +173,18 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "documenso/documents-table": DocumensoDocumentsTableDemo,
   "documenso/send-dialog": DocumensoSendDialogDemo,
   "documenso/command-menu": DocumensoCommandMenuDemo,
+  "docmost/page-tree": DocmostPageTreeDemo,
+  "docmost/formatting-toolbar": DocmostFormattingToolbarDemo,
+  "docmost/members-table": DocmostMembersTableDemo,
+  "docmost/comment-thread": DocmostCommentThreadDemo,
   "calcom/booker": CalcomBookerDemo,
   "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
   "calcom/date-override": CalcomDateOverrideDemo,
   "calcom/command-menu": CalcomCommandMenuDemo,
+  "docmost/slash-menu": DocmostSlashMenuDemo,
+  "docmost/space-switcher": DocmostSpaceSwitcherDemo,
+  "docmost/page-actions-menu": DocmostPageActionsMenuDemo,
+  "docmost/search-spotlight": DocmostSearchSpotlightDemo,
   "calcom/event-type-menu": CalcomEventTypeMenuDemo,
   "calcom/bookings-tabs": CalcomBookingsTabsDemo,
   "calcom/reject-dialog": CalcomRejectDialogDemo,

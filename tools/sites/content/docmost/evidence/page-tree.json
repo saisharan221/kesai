@@ -1,0 +1,289 @@
+{
+  "capturedAt": "2026-12-07T14:04:57.339Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/page/tree/components/doc-tree.tsx",
+      "line": 130,
+      "component": "DocTree",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/tree/components/doc-tree.tsx#L130",
+      "text": "function DocTreeInner<T extends object>("
+    },
+    "tagged": {
+      "path": "apps/client/src/features/page/tree/components/doc-tree.tsx",
+      "line": 516,
+      "component": "DocTreeInner",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/tree/components/doc-tree.tsx#L516",
+      "element": "div",
+      "text": "<div ref={scrollRef} className={styles.treeContainer}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "navigation.page-tree.default.light.webp",
+      "box": {
+        "x": 0.0014,
+        "y": 0.2808,
+        "w": 0.2056,
+        "h": 0.3378
+      },
+      "rect": {
+        "x": 10,
+        "y": 260.75,
+        "width": 280,
+        "height": 288
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f7f9",
+        "observed": "#f6f7f9",
+        "share": 0.832,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "navigation.page-tree.default.dark.webp",
+      "box": {
+        "x": 0.0014,
+        "y": 0.2808,
+        "w": 0.2056,
+        "h": 0.3378
+      },
+      "rect": {
+        "x": 10,
+        "y": 260.75,
+        "width": 280,
+        "height": 288
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f1f1f",
+        "observed": "#1f1f1f",
+        "share": 0.827,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "navigation.page-tree.default.phone.webp",
+      "box": {
+        "x": 0.0051,
+        "y": 0.2995,
+        "w": 0.8872,
+        "h": 0.3602
+      },
+      "rect": {
+        "x": 10,
+        "y": 260.75,
+        "width": 330,
+        "height": 288
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f7f9",
+        "observed": "#f6f7f9",
+        "share": 0.857,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "navigation.page-tree.hover.light.webp",
+      "box": {
+        "x": 0.0014,
+        "y": 0.2808,
+        "w": 0.2056,
+        "h": 0.3378
+      },
+      "rect": {
+        "x": 10,
+        "y": 260.75,
+        "width": 280,
+        "height": 288
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f7f9",
+        "observed": "#f5f7f9",
+        "share": 0.831,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "navigation.page-tree.hover.dark.webp",
+      "box": {
+        "x": 0.0014,
+        "y": 0.2808,
+        "w": 0.2056,
+        "h": 0.3378
+      },
+      "rect": {
+        "x": 10,
+        "y": 260.75,
+        "width": 280,
+        "height": 288
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f1f1f",
+        "observed": "#1f1f1f",
+        "share": 0.738,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tree-arrows",
+      "check": "Arrow Down moves focus to the next page in the tree",
+      "pass": true,
+      "observed": {
+        "from": "Harbour handbook",
+        "to": "Opening checklist"
+      }
+    },
+    {
+      "id": "tree-expands",
+      "check": "Arrow Right expands a collapsed page",
+      "pass": true,
+      "observed": {
+        "before": {
+          "name": "Radio procedure",
+          "expanded": "false",
+          "pressed": null
+        },
+        "after": {
+          "name": "Radio procedure",
+          "expanded": "true",
+          "pressed": null
+        }
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus mark",
+      "pass": true,
+      "observed": [
+        {
+          "name": "a \"Opening checklist\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 19,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T14:04:47.462Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24.8px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "288px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "280px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T14:04:47.503Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0328,
+          "y": 0.0465,
+          "w": 0.919,
+          "h": 0.9076
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0328,
+          "y": 0.0465,
+          "w": 0.919,
+          "h": 0.9076
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/navigation.page-tree.keys.light.webm",
+      "frames": [
+        "recordings/navigation.page-tree.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6365
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Expand, not expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T14:04:57.339Z"
+  },
+  "refusedHosts": []
+}

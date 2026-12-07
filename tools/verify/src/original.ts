@@ -367,10 +367,12 @@ async function main() {
   const { site, part: slug } = parseTarget(target);
   const part = loadPart(site, slug);
   const original = ORIGINALS[target];
-  if (!original) throw new Error(`No original adapter for ${target}`);
+  const recorded = process.argv.includes("--recorded");
+  // Only a live run needs an adapter: --recorded reads the checks from site.json.
+  if (!original && !recorded) throw new Error(`No original adapter for ${target}`);
 
   let r: Awaited<ReturnType<typeof run>>;
-  if (process.argv.includes("--recorded")) {
+  if (recorded || !original) {
     r = withRecordedTranscript(part, recordedOriginal(part));
   } else {
     const up = await fetch(new URL(original.url).origin)

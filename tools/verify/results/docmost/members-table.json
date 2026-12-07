@@ -1,0 +1,448 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "rows-are-a-table",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "buttons-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "empty-table-header",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.93,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.79
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.94
+      }
+    ],
+    "size": {
+      "score": 0.996,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 868,
+            "h": 367
+          },
+          "original": {
+            "w": 868,
+            "h": 365
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 868,
+            "h": 367
+          },
+          "original": {
+            "w": 868,
+            "h": 365
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 358,
+            "h": 367
+          },
+          "original": {
+            "w": 358,
+            "h": 365
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 868,
+            "h": 367
+          },
+          "original": {
+            "w": 868,
+            "h": 365
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 868,
+            "h": 367
+          },
+          "original": {
+            "w": 868,
+            "h": 365
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T16:46:16.660Z",
+  "kitHash": "kh1:sha256:9e485e8b508e9d008910da02f4f34184538acba52fd63c37c3551b963644cd02",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/members-table/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/members-table/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/docmost/members-table/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/members-table/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/members-table/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 4,
+      "checks": [
+        {
+          "id": "rows-are-a-table",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "buttons-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "empty-table-header",
+          "pass": false,
+          "note": "axe empty-table-header (minor): Table header text should not be empty",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T16:46:21.350Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4141/demo/?part=docmost/members-table",
+      "checkedAt": "2026-12-07T16:46:16.660Z",
+      "kitHash": "kh1:sha256:9e485e8b508e9d008910da02f4f34184538acba52fd63c37c3551b963644cd02",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "rows-are-a-table",
+            "pass": true,
+            "observed": {
+              "roles": [
+                "table",
+                "tr",
+                "th",
+                "td"
+              ],
+              "headers": 4
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": true,
+            "observed": {
+              "controls": 10
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Member, role of Ines Calloway\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Ines Calloway\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Owner, role of Mara Quillon\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Mara Quillon\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Member, role of Rafe Ondrich\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Rafe Ondrich\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Admin, role of Teodor Vask\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Teodor Vask\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Member, role of Wren Hallowell\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Wren Hallowell\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 93,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 868,
+                "h": 367
+              },
+              "original": {
+                "w": 868,
+                "h": 365
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.961,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 868,
+                "h": 367
+              },
+              "original": {
+                "w": 868,
+                "h": 365
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 79,
+            "structure": 0.865,
+            "colour": 0.993,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 358,
+                "h": 367
+              },
+              "original": {
+                "w": 358,
+                "h": 365
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 868,
+                "h": 367
+              },
+              "original": {
+                "w": 868,
+                "h": 365
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.967,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 868,
+                "h": 367
+              },
+              "original": {
+                "w": 868,
+                "h": 365
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.996
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Member, role of Ines Calloway, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T16:46:20.052Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/docmost/site.json",
+      "checkedAt": "2026-12-07T16:46:21.350Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 4,
+        "checks": [
+          {
+            "id": "rows-are-a-table",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": false,
+            "note": "axe empty-table-header (minor): Table header text should not be empty",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T14:12:17.680Z"
+      }
+    }
+  ]
+}

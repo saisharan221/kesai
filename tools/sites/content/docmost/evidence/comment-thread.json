@@ -1,0 +1,319 @@
+{
+  "capturedAt": "2026-12-07T14:13:00.534Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/comment/components/comment-list-with-tabs.tsx",
+      "line": 35,
+      "component": "CommentListWithTabs",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/comment/components/comment-list-with-tabs.tsx#L35",
+      "text": "function CommentListWithTabs() {"
+    },
+    "tagged": {
+      "path": "apps/client/src/features/comment/components/comment-list-with-tabs.tsx",
+      "line": 181,
+      "component": "CommentListWithTabs",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/comment/components/comment-list-with-tabs.tsx#L181",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "editor.comment-thread.default.light.webp",
+      "box": {
+        "x": 0.7736,
+        "y": 0.1811,
+        "w": 0.2097,
+        "h": 0.4735
+      },
+      "rect": {
+        "x": 1122,
+        "y": 171,
+        "width": 286,
+        "height": 410.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.901,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "editor.comment-thread.default.dark.webp",
+      "box": {
+        "x": 0.7736,
+        "y": 0.1811,
+        "w": 0.2097,
+        "h": 0.4735
+      },
+      "rect": {
+        "x": 1122,
+        "y": 171,
+        "width": 286,
+        "height": 410.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.899,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "editor.comment-thread.default.phone.webp",
+      "box": {
+        "x": 0.1641,
+        "y": 0.2464,
+        "w": 0.7744,
+        "h": 0.5049
+      },
+      "rect": {
+        "x": 72,
+        "y": 216,
+        "width": 286,
+        "height": 410.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.914,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "editor.comment-thread.focus.light.webp",
+      "box": {
+        "x": 0.7736,
+        "y": 0.1811,
+        "w": 0.2097,
+        "h": 0.5157
+      },
+      "rect": {
+        "x": 1122,
+        "y": 171,
+        "width": 286,
+        "height": 448.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.9,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "editor.comment-thread.focus.dark.webp",
+      "box": {
+        "x": 0.7736,
+        "y": 0.1811,
+        "w": 0.2097,
+        "h": 0.5157
+      },
+      "rect": {
+        "x": 1122,
+        "y": 171,
+        "width": 286,
+        "height": 448.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.898,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "buttons-named",
+      "check": "Every icon button has an accessible name",
+      "pass": false,
+      "note": "1 icon buttons have no name",
+      "observed": {
+        "unnamed": 1
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus mark",
+      "pass": false,
+      "note": "1 of 2 Tab stops show neither an outline nor a box-shadow (div \"Comment\")",
+      "observed": [
+        {
+          "name": "div \"Comment\"",
+          "visible": false
+        },
+        {
+          "name": "button \"Save\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 14,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T14:12:50.511Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "12px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24.8px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #dee2e6"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.05) 0px 1px 3px 0px, rgba(0, 0, 0, 0.05) 0px 10px 15px -5px, rgba(0, 0, 0, 0.04) 0px 7px 7px -5px",
+        "source": {
+          "path": "apps/client/src/features/comment/components/comment-list-with-tabs.tsx",
+          "line": 124
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "410.1px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "286px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#242424",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #424242",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T14:12:50.541Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0465,
+          "y": 0.0341,
+          "w": 0.907,
+          "h": 0.9335
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0465,
+          "y": 0.0341,
+          "w": 0.907,
+          "h": 0.9335
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/editor.comment-thread.keys.light.webm",
+      "frames": [
+        "recordings/editor.comment-thread.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6257
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Comments, 1 control, not expanded",
+          "complementary, Comments"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T14:13:00.534Z"
+  },
+  "refusedHosts": []
+}

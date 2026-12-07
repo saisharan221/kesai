@@ -84,7 +84,8 @@ export function stampSourceTags(code, file, { repoRoot, roots, ts, forwarding = 
         let text = ` data-kesai-src="${rel}:${line + 1}"`;
         if (component) text += ` data-kesai-component="${component}"`;
         if (styled || motion || forwards) text += ` data-kesai-el="${tag}"`;
-        inserts.push({ at: node.tagName.end, text });
+        // After any type arguments (`<Box<"button">`): where the attributes begin.
+        inserts.push({ at: node.attributes.pos, text });
       }
     }
     ts.forEachChild(node, visit);

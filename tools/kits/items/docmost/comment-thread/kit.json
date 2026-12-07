@@ -1,0 +1,44 @@
+{
+  "site": "docmost",
+  "screen": "editor",
+  "part": "comment-thread",
+  "title": "Docmost-style comment thread",
+  "description": "A page comment card with initials avatars, names, times and a reply field. Ctrl/Cmd+Enter or Save adds the reply.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "card"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [
+    {
+      "check": "buttons-named",
+      "note": "Every button has a name; one icon button in the original had none."
+    },
+    {
+      "check": "focus-visible",
+      "note": "The reply field shows a focus ring; one of the original's Tab stops showed no focus mark."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/comment-thread.md",
+    "builderSawSource": false
+  },
+  "dependencies": [],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-comment-thread.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-comment-thread.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-comment-thread.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <CommentThread /> keeps replies itself. Pass comments, author and onReply to wire it to your data.",
+  "theme": "Docmost's measured light and dark looks as scoped --kdc-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px."
+}

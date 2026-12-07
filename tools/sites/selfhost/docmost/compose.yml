@@ -1,0 +1,9 @@
+# Redis for the local Docmost only (compose project kesai-docmost).
+services:
+  redis:
+    image: redis:7-alpine
+    command:
+      ["redis-server", "--maxmemory", "96mb", "--maxmemory-policy", "noeviction", "--save", ""]
+    mem_limit: 160m
+    ports:
+      - "127.0.0.1:6390:6379"
