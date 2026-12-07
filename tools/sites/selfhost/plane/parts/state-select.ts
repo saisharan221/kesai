@@ -48,7 +48,10 @@ const spec: PartSpec = {
       variants: ["light", "dark"],
       note: "Pointer over the fourth row (In Review): it takes the highlight tint",
       drive: async (page) => {
-        await page.locator('[role="dialog"][aria-label="Search states..."] [role="option"]').nth(3).hover();
+        await page
+          .locator('[role="dialog"][aria-label="Search states..."] [role="option"]')
+          .nth(3)
+          .hover();
         await pause(page, 300);
       },
     },
@@ -64,7 +67,8 @@ const spec: PartSpec = {
   ],
   notApplicable: {
     open: "the list is the part: default is its open state",
-    focus: "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
+    focus:
+      "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
     loading: "not applicable: the project's states are already in the store",
     empty: 'not captured: typing a name that matches nothing shows "No results found"',
     error: "not applicable",
@@ -95,7 +99,11 @@ const spec: PartSpec = {
     { element: "list", selector: `${POPUP} [role="listbox"]` },
     { element: "option", selector: OPTION, trigger: "hover" },
     { element: "option-icon", selector: `${OPTION} svg >> nth=0` },
-    { element: "option-selected", selector: `${POPUP} [role="option"][aria-selected="true"]`, trigger: "select" },
+    {
+      element: "option-selected",
+      selector: `${POPUP} [role="option"][aria-selected="true"]`,
+      trigger: "select",
+    },
   ],
   flow: {
     name: "open-arrow-escape",

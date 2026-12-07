@@ -8,7 +8,8 @@ import { runPart } from "../../../src/partrun.ts";
 import { pause } from "./common.ts";
 import { popupPart } from "./popup-part.ts";
 
-const TRIGGER = '[data-kesai-src="apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx:121"]';
+const TRIGGER =
+  '[data-kesai-src="apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx:121"]';
 const MENU = '[role="menu"]:has([role="menuitemcheckbox"])';
 
 const spec = popupPart({
@@ -17,7 +18,11 @@ const spec = popupPart({
   popup: MENU,
   item: `${MENU} [role="menuitemcheckbox"], ${MENU} [role="menuitem"]`,
   states: [
-    { state: "default", variants: ["light", "dark"], note: "Display opened (the button is hidden at phone width): the property chips, then grouping and ordering" },
+    {
+      state: "default",
+      variants: ["light", "dark"],
+      note: "Display opened (the button is hidden at phone width): the property chips, then grouping and ordering",
+    },
     {
       state: "focus",
       variants: ["light"],
@@ -48,7 +53,10 @@ const spec = popupPart({
   anatomy: [
     { element: "menu", selector: MENU, trigger: "open" },
     { element: "chip", selector: `${MENU} [role="menuitemcheckbox"] >> nth=0`, trigger: "focus" },
-    { element: "chip-off", selector: `${MENU} [role="menuitemcheckbox"][aria-checked="false"] >> nth=0` },
+    {
+      element: "chip-off",
+      selector: `${MENU} [role="menuitemcheckbox"][aria-checked="false"] >> nth=0`,
+    },
   ],
   flowNote: "Enter on Display opens the menu, focus on the first chip",
 });

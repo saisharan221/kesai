@@ -21,7 +21,11 @@ const spec = popupPart({
   // Enter on a property opens its value list (a second step), so nothing is applied yet.
   skip: ["enter-runs"],
   states: [
-    { state: "default", variants: ["light", "dark"], note: "The filter button clicked (hidden at phone width): the filterable properties" },
+    {
+      state: "default",
+      variants: ["light", "dark"],
+      note: "The filter button clicked (hidden at phone width): the filterable properties",
+    },
     {
       state: "focus",
       variants: ["light"],

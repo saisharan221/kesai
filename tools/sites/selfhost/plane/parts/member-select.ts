@@ -15,13 +15,20 @@ const spec = selectPart({
   popupLabel: "Search members...",
   search: true,
   states: [
-    { state: "default", variants: ["light", "dark", "phone"], note: "The assignee pill on ORB-17 clicked: six members, priya checked" },
+    {
+      state: "default",
+      variants: ["light", "dark", "phone"],
+      note: "The assignee pill on ORB-17 clicked: six members, priya checked",
+    },
     {
       state: "hover",
       variants: ["light", "dark"],
       note: "Pointer over the fourth row (jun): it takes the highlight tint",
       drive: async (page) => {
-        await page.locator('[role="dialog"][aria-label="Search members..."] [role="option"]').nth(3).hover();
+        await page
+          .locator('[role="dialog"][aria-label="Search members..."] [role="option"]')
+          .nth(3)
+          .hover();
         await pause(page, 300);
       },
     },
@@ -34,11 +41,13 @@ const spec = selectPart({
         await pause(page, 600);
       },
     },
-      ],
+  ],
   notApplicable: {
     open: "the list is the part: default is its open state",
-    focus: "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
-    selected: "not captured: picking toggles the checkbox and the list stays open (see the label select)",
+    focus:
+      "not captured: the arrow keys move a highlight with focus left in the search field (the same tint as hover)",
+    selected:
+      "not captured: picking toggles the checkbox and the list stays open (see the label select)",
     loading: "not applicable: the members are already in the store",
     empty: 'not captured: a name that matches nothing shows "No results found"',
     error: "not applicable",

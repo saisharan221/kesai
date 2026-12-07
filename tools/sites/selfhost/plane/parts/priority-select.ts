@@ -14,7 +14,11 @@ const spec = selectPart({
   popupLabel: "Priority",
   search: false,
   states: [
-    { state: "default", variants: ["light", "dark", "phone"], note: "The Priority pill on ORB-17 clicked: Urgent to None, Medium checked" },
+    {
+      state: "default",
+      variants: ["light", "dark", "phone"],
+      note: "The Priority pill on ORB-17 clicked: Urgent to None, Medium checked",
+    },
     {
       state: "hover",
       variants: ["light", "dark"],
@@ -27,7 +31,8 @@ const spec = selectPart({
   ],
   notApplicable: {
     open: "the list is the part: default is its open state",
-    focus: "not captured: the arrow keys do not move a highlight in this list (focus stays on the popup)",
+    focus:
+      "not captured: the arrow keys do not move a highlight in this list (focus stays on the popup)",
     filled: "not applicable: the list has no search field",
     loading: "not applicable: the priorities are fixed",
     empty: "not applicable: the priorities are fixed",
@@ -45,8 +50,9 @@ const spec = selectPart({
 });
 
 // The list ignores the arrow keys: say so in the recording rather than claim a highlight.
-spec.flow!.steps[1]!.note = "Arrow Down: no row is highlighted, focus stays on the popup";
-spec.flow!.steps[2]!.note = "Arrow Down again: still nothing";
+const steps = spec.flow?.steps ?? [];
+if (steps[1]) steps[1].note = "Arrow Down: no row is highlighted, focus stays on the popup";
+if (steps[2]) steps[2].note = "Arrow Down again: still nothing";
 
 if (import.meta.main) {
   await runPart(spec);

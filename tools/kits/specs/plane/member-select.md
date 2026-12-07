@@ -65,13 +65,13 @@ is fixed while the list stays open (toggling does not move rows).
 
 ## 3. States
 
-| State | Look |
-| --- | --- |
-| open (default) | focus in the search field, nothing highlighted |
-| focus | ArrowDown ×2: second row highlighted (fill from state-select 2.4) |
-| filled | typed text filters by name, case-insensitive substring ("ma" → mara (You); matching on other fields like email is fine) |
-| selected | a second row toggled on: two checked boxes, list still open, pill shows two avatars |
-| empty | no match: "No results found" |
+| State          | Look                                                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| open (default) | focus in the search field, nothing highlighted                                                                          |
+| focus          | ArrowDown ×2: second row highlighted (fill from state-select 2.4)                                                       |
+| filled         | typed text filters by name, case-insensitive substring ("ma" → mara (You); matching on other fields like email is fine) |
+| selected       | a second row toggled on: two checked boxes, list still open, pill shows two avatars                                     |
+| empty          | no match: "No results found"                                                                                            |
 
 ## 4. Keyboard [O]
 

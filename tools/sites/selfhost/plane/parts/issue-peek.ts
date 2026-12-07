@@ -77,8 +77,15 @@ const spec: PartSpec = {
     { element: "panel", selector: PEEK, trigger: "open" },
     { element: "header", selector: `${PEEK} ${CLOSE} >> xpath=..`, trigger: "open" },
     { element: "close", selector: `${PEEK} ${CLOSE}`, trigger: "hover" },
-    { element: "title", selector: `${PEEK} [id="issue-title-input"], ${PEEK} textarea, ${PEEK} h1 >> nth=0` },
-    { element: "property-row", selector: `${PEEK} button[aria-label^="State"] >> nth=0`, trigger: "hover" },
+    {
+      element: "title",
+      selector: `${PEEK} [id="issue-title-input"], ${PEEK} textarea, ${PEEK} h1 >> nth=0`,
+    },
+    {
+      element: "property-row",
+      selector: `${PEEK} button[aria-label^="State"] >> nth=0`,
+      trigger: "hover",
+    },
   ],
   flow: {
     name: "open-tab-escape",

@@ -10,7 +10,8 @@ import { type PartSpec, runPart } from "../../../src/partrun.ts";
 import { CHECKOUT, LOCK } from "../lock.ts";
 import { layout, pause, prepare, READY, ROUTE, restoreRow, standingChecks } from "./common.ts";
 
-const BOARD = '[data-kesai-src="apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx:225"]';
+const BOARD =
+  '[data-kesai-src="apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx:225"]';
 const CARD = `${BOARD} a[href="/fernhill/browse/ORB-17/"]`;
 
 const open = async (page: Page, variant?: Parameters<typeof prepare>[1]) => {
@@ -83,7 +84,10 @@ const spec: PartSpec = {
   },
   anatomy: [
     { element: "board", selector: BOARD, trigger: "open" },
-    { element: "column-header", selector: `${BOARD} button[aria-label="Collapse group"] >> xpath=../..` },
+    {
+      element: "column-header",
+      selector: `${BOARD} button[aria-label="Collapse group"] >> xpath=../..`,
+    },
     { element: "card", selector: CARD, trigger: "hover" },
     { element: "card-id", selector: `${CARD} >> text=ORB-17` },
     { element: "pill", selector: `${CARD} button[aria-label^="State"]`, trigger: "hover" },

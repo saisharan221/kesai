@@ -40,23 +40,23 @@ rounded ends, about 2.5px wide, heights roughly 1/3, 2/3 and full of the icon bo
 bars take the priority colour and the unlit bars a neutral grey. Urgent is a filled rounded square
 with a white "!" in the urgent colour. None is a short horizontal dash in grey.
 
-| Priority | Lit bars | Colour light | Colour dark |
-| --- | --- | --- | --- |
-| Urgent | rounded square with "!" | #c0221f | #e7413c |
-| High | 3 of 3 | #c2410c | #f97d2e |
-| Medium | 2 of 3 | #c2760c | #c99b45 |
-| Low | 1 of 3 | #2563eb | #7cb0ff |
-| None | dash | #7e858e | #858c95 |
+| Priority | Lit bars                | Colour light | Colour dark |
+| -------- | ----------------------- | ------------ | ----------- |
+| Urgent   | rounded square with "!" | #c0221f      | #e7413c     |
+| High     | 3 of 3                  | #c2410c      | #f97d2e     |
+| Medium   | 2 of 3                  | #c2760c      | #c99b45     |
+| Low      | 1 of 3                  | #2563eb      | #7cb0ff     |
+| None     | dash                    | #7e858e      | #858c95     |
 
 Unlit bar colour: light #aeb4bd, dark #525961. The pill's icon uses the same colours.
 
 ## 4. States
 
-| State | Look |
-| --- | --- |
+| State          | Look                                                          |
+| -------------- | ------------------------------------------------------------- |
 | open (default) | list open, nothing highlighted, check on the current priority |
-| hover | pointer over a row: highlight fill (same as state-select 2.4) |
-| selected | picking closes the list; the pill shows the new priority |
+| hover          | pointer over a row: highlight fill (same as state-select 2.4) |
+| selected       | picking closes the list; the pill shows the new priority      |
 
 ## 5. Keyboard [O]
 

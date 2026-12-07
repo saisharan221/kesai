@@ -83,14 +83,14 @@ move the page and does not dim anything. Same size on a phone (390px wide viewpo
 
 A state has: id, name, colour, group. Groups and their icons [S][O]:
 
-| Group | Icon (16px, drawn in the state colour) | Seed example | Colour |
-| --- | --- | --- | --- |
-| backlog | dashed circle outline | Backlog | #60646C |
-| unstarted | plain circle outline | Todo | #60646C |
-| started | circle outline with a smaller filled-ish inner ring, rays/dashes around (progress look) | In Progress | #F59E0B |
-| started | double ring (outer ring + inner ring) | In Review | #6E56CF |
-| completed | filled circle with a white check | Done | #46A758 |
-| cancelled | filled circle with a white × | Cancelled | #9AA4BC |
+| Group     | Icon (16px, drawn in the state colour)                                                  | Seed example | Colour  |
+| --------- | --------------------------------------------------------------------------------------- | ------------ | ------- |
+| backlog   | dashed circle outline                                                                   | Backlog      | #60646C |
+| unstarted | plain circle outline                                                                    | Todo         | #60646C |
+| started   | circle outline with a smaller filled-ish inner ring, rays/dashes around (progress look) | In Progress  | #F59E0B |
+| started   | double ring (outer ring + inner ring)                                                   | In Review    | #6E56CF |
+| completed | filled circle with a white check                                                        | Done         | #46A758 |
+| cancelled | filled circle with a white ×                                                            | Cancelled    | #9AA4BC |
 
 Draw these icons yourself (or use lucide equivalents tinted with the state colour): they only need
 to read as the same family at 14–16px. Order in the list [O]: by group (backlog, unstarted,
@@ -99,14 +99,14 @@ rows above, current value "Backlog".
 
 ## 4. States
 
-| State | What it looks like |
-| --- | --- |
-| closed | only the pill |
-| open (default) | popover open, focus in the search field, **nothing highlighted**, check on current |
-| focus / highlighted | after ArrowDown ×2: second option ("Todo") has the highlight fill |
-| filled | after typing "in": only "In Progress" and "In Review" remain (case-insensitive substring match on the name) |
-| empty | typing text that matches nothing shows "No results found" |
-| hover (pill) | pill hover colours from 2.1 |
+| State               | What it looks like                                                                                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| closed              | only the pill                                                                                               |
+| open (default)      | popover open, focus in the search field, **nothing highlighted**, check on current                          |
+| focus / highlighted | after ArrowDown ×2: second option ("Todo") has the highlight fill                                           |
+| filled              | after typing "in": only "In Progress" and "In Review" remain (case-insensitive substring match on the name) |
+| empty               | typing text that matches nothing shows "No results found"                                                   |
+| hover (pill)        | pill hover colours from 2.1                                                                                 |
 
 ## 5. Keyboard model [O]
 

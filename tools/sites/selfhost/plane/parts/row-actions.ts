@@ -24,7 +24,11 @@ const spec = popupPart({
   // Enter on "Make a copy" would open the create form with a copy; checked on Escape instead.
   skip: ["enter-runs"],
   states: [
-    { state: "default", variants: ["light", "dark"], note: "More actions on ORB-17 (hidden at phone width): edit, copy, open, link, archive, delete" },
+    {
+      state: "default",
+      variants: ["light", "dark"],
+      note: "More actions on ORB-17 (hidden at phone width): edit, copy, open, link, archive, delete",
+    },
     {
       state: "focus",
       variants: ["light"],

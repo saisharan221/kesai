@@ -54,12 +54,12 @@ query, and calls an optional `onCreate(name)`.
 
 ## 4. States
 
-| State | Look |
-| --- | --- |
-| open (default) | focus in search, nothing highlighted, two checked |
-| focus | ArrowDown ×2: second row highlighted |
-| filled | typed "f": Performance, Offline and Feature remain (case-insensitive substring on the name), checked ones still first |
-| empty | "Tablet": only the create row |
+| State          | Look                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| open (default) | focus in search, nothing highlighted, two checked                                                                     |
+| focus          | ArrowDown ×2: second row highlighted                                                                                  |
+| filled         | typed "f": Performance, Offline and Feature remain (case-insensitive substring on the name), checked ones still first |
+| empty          | "Tablet": only the create row                                                                                         |
 
 ## 5. Keyboard and accessibility
 

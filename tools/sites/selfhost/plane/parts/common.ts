@@ -127,7 +127,11 @@ export function popupChecks(o: {
             await open(page);
             const inside = await focusIn(page, o.popup);
             const now = await activeInfo(page);
-            return { pass: inside, note: `focus stayed on ${now.tag} "${now.name}"`, observed: now };
+            return {
+              pass: inside,
+              note: `focus stayed on ${now.tag} "${now.name}"`,
+              observed: now,
+            };
           },
         },
     {
@@ -209,9 +213,11 @@ export function popupChecks(o: {
         const target = await current(page);
         const checkedBefore = await page.evaluate(
           (popup) =>
-            [...(document.querySelector(popup)?.querySelectorAll('[aria-selected="true"], [aria-checked="true"]') ?? [])].map(
-              (e) => (e.textContent ?? "").trim(),
-            ),
+            [
+              ...(document
+                .querySelector(popup)
+                ?.querySelectorAll('[aria-selected="true"], [aria-checked="true"]') ?? []),
+            ].map((e) => (e.textContent ?? "").trim()),
           o.popup,
         );
         await page.keyboard.press("Enter");
@@ -227,9 +233,9 @@ export function popupChecks(o: {
             return {
               open: !!p && (p as HTMLElement).offsetParent !== null,
               trigger: label,
-              checked: [...(p?.querySelectorAll('[aria-selected="true"], [aria-checked="true"]') ?? [])].map(
-                (e) => (e.textContent ?? "").trim(),
-              ),
+              checked: [
+                ...(p?.querySelectorAll('[aria-selected="true"], [aria-checked="true"]') ?? []),
+              ].map((e) => (e.textContent ?? "").trim()),
             };
           },
           { popup: o.popup, label },
@@ -237,8 +243,7 @@ export function popupChecks(o: {
         await o.afterEnter?.();
         // Applied: the pill now names it, or (a multi-pick list that stays open) its check flipped.
         const toggled = checkedBefore.includes(target) !== shown.checked.includes(target);
-        const pass =
-          !!target && (shown.trigger.includes(target) || (shown.open && toggled));
+        const pass = !!target && (shown.trigger.includes(target) || (shown.open && toggled));
         return {
           pass,
           note: `Enter on "${target}": the pill reads "${shown.trigger}"`,
@@ -343,7 +348,11 @@ export function dialogChecks(o: {
             await open(page);
             const inside = await focusIn(page, o.dialog);
             const now = await activeInfo(page);
-            return { pass: inside, note: `focus stayed on ${now.tag} "${now.name}"`, observed: now };
+            return {
+              pass: inside,
+              note: `focus stayed on ${now.tag} "${now.name}"`,
+              observed: now,
+            };
           },
         };
   return [
@@ -385,7 +394,23 @@ export function dialogChecks(o: {
       run: async (page) => {
         await open(page);
         const out: string[] = [];
-        for (const k of ["Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab"]) {
+        for (const k of [
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Shift+Tab",
+          "Shift+Tab",
+          "Shift+Tab",
+        ]) {
           await page.keyboard.press(k);
           await pause(page, 80);
           if (!(await focusIn(page, o.dialog))) out.push(`${k} → ${(await activeInfo(page)).name}`);
@@ -393,7 +418,10 @@ export function dialogChecks(o: {
         const names = [...new Set(out.map((o) => o.split(" → ")[1]?.split("\n")[0]?.slice(0, 24)))];
         return {
           pass: out.length === 0,
-          note: `focus left it on ${out.length} of 15 presses, to ${names.slice(0, 3).join(", ")}`.slice(0, 200),
+          note: `focus left it on ${out.length} of 15 presses, to ${names.slice(0, 3).join(", ")}`.slice(
+            0,
+            200,
+          ),
           observed: { out },
         };
       },
@@ -474,9 +502,12 @@ export async function restoreRow(): Promise<void> {
       and not exists (select 1 from issue_labels x where x.issue_id = i.id and x.label_id = l.id);
     update project_user_properties set display_filters = display_filters || '{"group_by":"state","layout":"list"}'::jsonb,
       display_properties = (select jsonb_object_agg(k, true) from jsonb_object_keys(display_properties) k);`;
-  const p = Bun.spawnSync(["docker", "exec", "-i", "kesai-pg", "psql", "-U", "postgres", "-d", "plane", "-q"], {
-    stdin: new TextEncoder().encode(sql),
-  });
+  const p = Bun.spawnSync(
+    ["docker", "exec", "-i", "kesai-pg", "psql", "-U", "postgres", "-d", "plane", "-q"],
+    {
+      stdin: new TextEncoder().encode(sql),
+    },
+  );
   if (p.exitCode !== 0) throw new Error(`restoreRow: ${p.stderr.toString()}`);
 }
 
@@ -486,7 +517,10 @@ const ringOf = (page: Page, id: string) =>
     const el = document.querySelector(`[data-kesai-stop="${id}"]`);
     if (!el) return "";
     const cs = getComputedStyle(el);
-    const ol = cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0 ? `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}` : "";
+    const ol =
+      cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0
+        ? `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`
+        : "";
     return `${ol}|${cs.boxShadow}|${cs.borderColor}`;
   }, id);
 
@@ -505,10 +539,15 @@ export function standingChecks(o: {
   const mark = (page: Page) =>
     page.evaluate((root) => {
       const r = document.querySelector(root);
-      const all = [...(r?.querySelectorAll("a[href],button,input,select,textarea,[tabindex]") ?? [])].filter(
-        (e) => (e as HTMLElement).tabIndex >= 0 && !(e as HTMLButtonElement).disabled && e.getBoundingClientRect().width > 0,
+      const all = [
+        ...(r?.querySelectorAll("a[href],button,input,select,textarea,[tabindex]") ?? []),
+      ].filter(
+        (e) =>
+          (e as HTMLElement).tabIndex >= 0 &&
+          !(e as HTMLButtonElement).disabled &&
+          e.getBoundingClientRect().width > 0,
       );
-      all.forEach((e, i) => e.setAttribute("data-kesai-stop", String(i)));
+      for (const [i, e] of all.entries()) e.setAttribute("data-kesai-stop", String(i));
       return all.length;
     }, o.root);
   const here = (page: Page) =>
@@ -531,11 +570,13 @@ export function standingChecks(o: {
           seen.push(Number(id));
         }
         first = null;
-        const skips = seen.slice(1).filter((n, i) => n !== seen[i]! + 1).length;
+        const skips = seen.slice(1).filter((n, i) => n !== (seen[i] ?? -2) + 1).length;
         const left = seen.length < Math.min(total, limit + 1);
         return {
           pass: skips === 0 && !left,
-          note: left ? `Tab left the part after ${seen.length} of ${total} controls` : `${skips} skips or jumps in ${seen.length} stops`,
+          note: left
+            ? `Tab left the part after ${seen.length} of ${total} controls`
+            : `${skips} skips or jumps in ${seen.length} stops`,
           observed: { total, walked: seen.length, skips },
         };
       },
@@ -558,11 +599,15 @@ export function standingChecks(o: {
           const id = await here(page);
           if (id === null || Number(id) >= n) continue;
           const now = await ringOf(page, id);
-          if (now === rest[Number(id)]) missing.push((await activeInfo(page)).name.split("\n")[0]!.slice(0, 24));
+          if (now === rest[Number(id)])
+            missing.push((await activeInfo(page)).name.split("\n")[0]?.slice(0, 24) ?? "");
         }
         return {
           pass: missing.length === 0,
-          note: `no ring on ${missing.length} of ${n}: ${[...new Set(missing)].slice(0, 3).join(", ")}`.slice(0, 200),
+          note: `no ring on ${missing.length} of ${n}: ${[...new Set(missing)].slice(0, 3).join(", ")}`.slice(
+            0,
+            200,
+          ),
           observed: { checked: n, missing },
         };
       },

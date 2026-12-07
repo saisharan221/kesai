@@ -20,7 +20,9 @@ type Opts = {
   flowNote: string;
 };
 
-export function selectPart(o: Opts): PartSpec & { sel: { trigger: string; popup: string; input: string; option: string } } {
+export function selectPart(
+  o: Opts,
+): PartSpec & { sel: { trigger: string; popup: string; input: string; option: string } } {
   const TRIGGER = pill(o.name);
   const POPUP = `[role="dialog"][aria-label="${o.popupLabel}"]`;
   const INPUT = `${POPUP} input[role="combobox"]`;
@@ -75,7 +77,11 @@ export function selectPart(o: Opts): PartSpec & { sel: { trigger: string; popup:
       { element: "list", selector: `${POPUP} [role="listbox"]` },
       { element: "option", selector: OPTION, trigger: "hover" },
       { element: "option-icon", selector: `${OPTION} svg >> nth=0` },
-      { element: "option-selected", selector: `${POPUP} [role="option"][aria-selected="true"]`, trigger: "select" },
+      {
+        element: "option-selected",
+        selector: `${POPUP} [role="option"][aria-selected="true"]`,
+        trigger: "select",
+      },
     ],
     flow: {
       name: "open-arrow-escape",
