@@ -178,6 +178,22 @@ export const SCHEDULE_CHECKS: Record<string, Check> = {
   },
 
   async "buttons-named"(page, a) {
+    await page.locator(a.part).first().waitFor({ state: "visible", timeout: 30_000 });
+    // A part without a week's rows (a table): every control in it needs a name.
+    if (!(await page.locator(`${a.part} [data-kesai-add]`).count())) {
+      const names = await page
+        .locator(`${a.part} :is(a[href], button, input, select, [role="button"])`)
+        .evaluateAll((els) =>
+          els.map((e) =>
+            (e.getAttribute("aria-label") || e.textContent || e.getAttribute("title") || "").trim(),
+          ),
+        );
+      const unnamed = names.filter((n) => !n).length;
+      const pass = names.length > 0 && unnamed === 0;
+      return pass
+        ? { pass, observed: { controls: names.length } }
+        : { pass, note: `${unnamed} of ${names.length} controls have no name`, observed: names };
+    }
     await wsReady(page, a);
     const add = await wsName(page, `${wsRow(a, "monday")} [data-kesai-add]`);
     const copy = await wsName(page, `${wsRow(a, "monday")} [data-kesai-copy]`);

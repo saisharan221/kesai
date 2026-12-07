@@ -1,0 +1,392 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "rows-are-a-table",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "row-links-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "buttons-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.99,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.99
+      }
+    ],
+    "size": {
+      "score": 0.999,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1168,
+            "h": 372
+          },
+          "original": {
+            "w": 1168,
+            "h": 372
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1168,
+            "h": 372
+          },
+          "original": {
+            "w": 1168,
+            "h": 372
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 1168,
+            "h": 372
+          },
+          "original": {
+            "w": 1168,
+            "h": 372
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T10:33:42.798Z",
+  "kitHash": "kh1:sha256:30d20484b3a6b5dae067eb5f065434ab5862bcc96ded3d7cfded398af5b24ade",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/survey-list/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/survey-list/kit-hover-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/survey-list/kit-focus-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 4,
+      "checks": [
+        {
+          "id": "rows-are-a-table",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "row-links-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "buttons-named",
+          "pass": false,
+          "note": "7 controls without a name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T10:33:46.925Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4091/demo/survey-list.html",
+      "checkedAt": "2026-12-07T10:33:42.798Z",
+      "kitHash": "kh1:sha256:30d20484b3a6b5dae067eb5f065434ab5862bcc96ded3d7cfded398af5b24ade",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "rows-are-a-table",
+            "pass": true,
+            "observed": {
+              "roles": [
+                "table",
+                "tr",
+                "th",
+                "td"
+              ],
+              "headers": 8
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-links-reachable",
+            "pass": true,
+            "observed": {
+              "links": 6
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": true,
+            "observed": {
+              "controls": 12
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "a \"Onboarding check-in\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Open options for Onboarding check-in\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Quarterly NPS\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Open options for Quarterly NPS\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Shared Boards feedback\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Open options for Shared Boards feedback\"",
+                "visible": true
+              },
+              {
+                "name": "a \"API beta waitlist\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Open options for API beta waitlist\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Plus plan pricing poll\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Open options for Plus plan pricing poll\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Cancellation exit survey\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Open options for Cancellation exit survey\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.994,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1168,
+                "h": 372
+              },
+              "original": {
+                "w": 1168,
+                "h": 372
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.994,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1168,
+                "h": 372
+              },
+              "original": {
+                "w": 1168,
+                "h": 372
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.994,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 1168,
+                "h": 372
+              },
+              "original": {
+                "w": 1168,
+                "h": 372
+              }
+            },
+            "render": "kit-focus-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Onboarding check-in"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Open options for Onboarding check-in"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "link, Onboarding check-in"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T10:33:46.897Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/formbricks/site.json",
+      "checkedAt": "2026-12-07T10:33:46.925Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 4,
+        "checks": [
+          {
+            "id": "rows-are-a-table",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-links-reachable",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": false,
+            "note": "7 controls without a name",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Open options, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "row, Shared Boards feedback , Visible to Quillfern App Active 42 Link Oct 28, 2026 11 days ago Ines Varga-Holm Open options"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "button, Open options, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T09:32:37.834Z"
+      }
+    }
+  ]
+}

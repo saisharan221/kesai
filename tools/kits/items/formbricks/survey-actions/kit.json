@@ -1,0 +1,35 @@
+{
+  "site": "formbricks",
+  "screen": "surveys",
+  "part": "survey-actions",
+  "title": "Formbricks-style survey options menu",
+  "description": "The kebab button on a survey row and its menu: edit, rename, preview, duplicate, status and export submenus, copy, delete and archive.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/survey-actions.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react", "@radix-ui/react-dropdown-menu"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "formbricks-survey-actions.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "survey-actions.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/survey-actions.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <SurveyActions />. Commands dispatch kesai:run and call onSelect(id); pass actions to change them.",
+  "theme": "Light only, like the product. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus."
+}

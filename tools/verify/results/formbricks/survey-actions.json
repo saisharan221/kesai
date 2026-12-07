@@ -1,0 +1,496 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 8,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.91,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.9
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.91
+      }
+    ],
+    "size": {
+      "score": 0.999,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 146,
+            "h": 330
+          },
+          "original": {
+            "w": 145,
+            "h": 330
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 146,
+            "h": 330
+          },
+          "original": {
+            "w": 145,
+            "h": 330
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 146,
+            "h": 330
+          },
+          "original": {
+            "w": 145,
+            "h": 330
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T10:33:26.249Z",
+  "kitHash": "kh1:sha256:cc439e31e85ec1dac38cbb1d9b36d72f00413f1f591512b942b935a01d269ef8",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/survey-actions/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/survey-actions/kit-hover-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/survey-actions/kit-focus-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-runs",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "the highlighted row changes background only: no outline or ring",
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T10:33:30.812Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4091/demo/survey-actions.html",
+      "checkedAt": "2026-12-07T10:33:26.249Z",
+      "kitHash": "kh1:sha256:cc439e31e85ec1dac38cbb1d9b36d72f00413f1f591512b942b935a01d269ef8",
+      "behaviour": {
+        "passed": 8,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Edit",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Edit",
+              "to": "Rename"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Edit"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": null,
+              "highlightedId": null,
+              "highlightedRole": "menuitem",
+              "highlightedAriaSelected": null,
+              "focusOnHighlighted": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "Rename",
+              "runs": [
+                "rename"
+              ],
+              "urlBefore": "http://localhost:4091/demo/survey-actions.html",
+              "urlAfter": "http://localhost:4091/demo/survey-actions.html",
+              "pageChanged": false,
+              "nextStep": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Open options",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "div \"Rename\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Preview\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Duplicate\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Change status\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Copy to...\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Copy Link\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Export\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Delete\"",
+                "visible": true
+              },
+              {
+                "name": "div \"Archive\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 91,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.94,
+            "colour": 0.992,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 146,
+                "h": 330
+              },
+              "original": {
+                "w": 145,
+                "h": 330
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.959,
+            "colour": 0.995,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 146,
+                "h": 330
+              },
+              "original": {
+                "w": 145,
+                "h": 330
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.944,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 146,
+                "h": 330
+              },
+              "original": {
+                "w": 145,
+                "h": 330
+              }
+            },
+            "render": "kit-focus-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.999
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrows-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "menu, Open options, orientated vertically",
+              "menuitem, Edit, position 1, set size 10"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "menuitem, Rename, position 2, set size 10"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "menuitem, Preview, position 3, set size 10"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Open options, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T10:33:30.779Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/formbricks/site.json",
+      "checkedAt": "2026-12-07T10:33:30.812Z",
+      "behaviour": {
+        "passed": 7,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "the highlighted row changes background only: no outline or ring",
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrows-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "button, Open options, not expanded, has popup menu",
+              "menu, Open options, orientated vertically",
+              "menuitem, Edit, position 1, set size 10"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "menuitem, Rename, position 2, set size 10"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "menuitem, Preview, position 3, set size 10"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Open options, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T09:29:14.497Z"
+      }
+    }
+  ]
+}
