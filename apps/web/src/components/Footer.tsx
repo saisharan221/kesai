@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { ChromeData } from "../lib/catalog.functions.ts";
 import { openConsentManager } from "../lib/consent.ts";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { openCommandMenu } from "./CommandMenu.tsx";
 import { Logo } from "./Logo.tsx";
@@ -258,7 +259,7 @@ export function Footer({ data = EMPTY, className }: { data?: ChromeData; classNa
                 Opt out or correct
               </Link>
             </li>
-            {site.GTM_ID && (
+            {(site.GTM_ID || POSTHOG_ENABLED) && (
               <li>
                 <button type="button" onClick={openConsentManager} className={linkClass}>
                   Cookie settings

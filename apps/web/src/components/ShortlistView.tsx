@@ -5,10 +5,12 @@
 import type { CompareEntry } from "@cc/core";
 import { button, buttonRow, cn, Icon, input } from "@cc/ui";
 import { Show, SignInButton } from "@clerk/tanstack-react-start";
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchPreviewsByIds } from "../lib/catalog.functions.ts";
 import { MAX_SHORTLIST } from "../lib/limits.ts";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import {
   deleteShortlist,
   getPublicShortlist,
@@ -81,6 +83,7 @@ export interface ShortlistViewProps {
 }
 
 export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistViewProps) {
+  const posthog = usePostHog();
   const saved = shortlist.use();
   const [fromUrl, setFromUrl] = useState<string[] | null>(null);
   const [ready, setReady] = useState(false);
@@ -142,7 +145,12 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
             <button
               type="button"
               className={button("primary", "md")}
-              onClick={() => copyText(absoluteUrl(itemsHref(ids)), "Shortlist link copied")}
+              onClick={() => {
+                copyText(absoluteUrl(itemsHref(ids)), "Shortlist link copied");
+                if (POSTHOG_ENABLED) {
+                  posthog?.capture("shortlist_link_copied", { component_count: ids.length });
+                }
+              }}
               data-tip="Share these picks"
             >
               <Icon name="link" size={15} />
@@ -151,7 +159,14 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
             <button
               type="button"
               className={button("secondary", "md")}
-              onClick={() => copyText(installs, `${entries.length} install commands copied`)}
+              onClick={() => {
+                copyText(installs, `${entries.length} install commands copied`);
+                if (POSTHOG_ENABLED) {
+                  posthog?.capture("shortlist_install_commands_copied", {
+                    component_count: entries.length,
+                  });
+                }
+              }}
               disabled={!installs}
               data-tip="Every install command, with credit"
             >
@@ -201,6 +216,7 @@ function AccountShortlists({ ids }: { ids: string[] }) {
 }
 
 function SavedShortlists({ ids }: { ids: string[] }) {
+  const posthog = usePostHog();
   const [lists, setLists] = useState<SavedShortlist[] | null>(null);
   const [title, setTitle] = useState("");
   const [isPublic, setIsPublic] = useState(false);
@@ -225,6 +241,14 @@ function SavedShortlists({ ids }: { ids: string[] }) {
         data: { title: title.trim(), previewIds: ids, isPublic },
       });
       if (result.ok) {
+        if (POSTHOG_ENABLED) {
+          const attributes = {
+            component_count: ids.length,
+            visibility: isPublic ? "public" : "private",
+          };
+          posthog?.capture("shortlist_saved", attributes);
+          posthog?.logger?.info("shortlist saved", attributes);
+        }
         toast("Shortlist saved", "ok");
         setTitle("");
         await reload();
@@ -240,6 +264,7 @@ function SavedShortlists({ ids }: { ids: string[] }) {
     try {
       const result = await deleteShortlist({ data: { id: list.id } });
       if (result.ok) {
+        if (POSTHOG_ENABLED) posthog?.capture("shortlist_deleted");
         toast(`Deleted “${list.title}”`, "ok");
         setLists((current) => current?.filter((l) => l.id !== list.id) ?? null);
       } else toast(result.error);

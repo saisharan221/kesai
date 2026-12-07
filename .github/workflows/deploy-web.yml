@@ -54,6 +54,8 @@ jobs:
           PREVIEW_ORIGIN: ${{ vars.PREVIEW_ORIGIN || 'https://previews.kesai.dev' }}
           VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
           VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
+          VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN }}
+          VITE_PUBLIC_POSTHOG_HOST: ${{ vars.VITE_PUBLIC_POSTHOG_HOST }}
           # Optional headless CMS (Webflow CMS Data API v2 or WordPress.com CMS_ORIGIN).
           CMS_ORIGIN: ${{ vars.CMS_ORIGIN }}
           WEBFLOW_COLLECTION_ID: ${{ vars.WEBFLOW_COLLECTION_ID }}
@@ -73,6 +75,9 @@ jobs:
           fi
           if [ -n "$VITE_GTM_ID" ]; then
             VAR_ARGS+=(--var "VITE_GTM_ID:$VITE_GTM_ID")
+          fi
+          if [ -n "$VITE_PUBLIC_POSTHOG_HOST" ]; then
+            VAR_ARGS+=(--var "VITE_PUBLIC_POSTHOG_HOST:$VITE_PUBLIC_POSTHOG_HOST")
           fi
           if [ ${#VAR_ARGS[@]} -gt 0 ]; then
             bun run deploy -- "${VAR_ARGS[@]}"
