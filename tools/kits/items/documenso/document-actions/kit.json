@@ -17,12 +17,17 @@
     "builderSawSource": false
   },
   "dependencies": ["@radix-ui/react-dropdown-menu@^2.1.6", "lucide-react"],
-  "devDependencies": [],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {
       "path": "documenso-document-actions.tsx",
       "type": "registry:component"
+    },
+    {
+      "path": "document-actions.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/document-actions.kesai.spec.ts"
     }
   ],
   "wiring": "Works unwired: <DocumentActionsMenu /> shows a draft's menu. Pass document {id, title, status} and onAction(id, document); every choice also dispatches kesai:run.",

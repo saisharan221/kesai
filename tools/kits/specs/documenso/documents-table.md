@@ -189,7 +189,7 @@ Font: Inter (system sans fallback). Icons: 16px line icons (Lucide has all of th
 | ----------------------------------- | ----------------------------------------------------------------------------- |
 | `data-kesai-part="documents-table"` | the wrapper around the frame and the pager                                    |
 | `data-kesai-item`                   | each body row                                                                 |
-| `data-kesai-target`                 | state targets: the second row gets `hover`, the first title link gets `focus` |
+| `data-kesai-target`                 | state targets: the second row gets `hover`, the first title link gets `focus`, the first two row checkboxes get `selected` |
 
 Fire `kesai:run` (a bubbling CustomEvent on `document`, `detail: { value }`) when a row action or
 bulk action is chosen, with the action name as `value`.

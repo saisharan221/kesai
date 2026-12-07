@@ -183,6 +183,7 @@ const CSS = `
   background: var(--kda-hl-bg); color: var(--kda-hl-text);
 }
 .kda-item[data-disabled] { opacity: 0.5; pointer-events: none; }
+.kda-item:focus-visible { box-shadow: inset 0 0 0 1px var(--kda-ring); }
 `;
 
 const FONTS_HREF = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap";

@@ -217,7 +217,13 @@ async function targetState(page: Page, a: Adapter, state: string): Promise<boole
       await page.mouse.move(2, 2);
       return true;
     }
-    case "selected":
+    case "selected": {
+      // Every marked element, in order: a capture may select more than one (two table rows).
+      const all = page.locator(`${a.part} [data-kesai-target~="selected"]`);
+      for (let i = 0; i < (await all.count()); i++) await all.nth(i).click();
+      await page.mouse.move(2, 2);
+      return true;
+    }
     case "open":
       await target.click();
       await page.mouse.move(2, 2);

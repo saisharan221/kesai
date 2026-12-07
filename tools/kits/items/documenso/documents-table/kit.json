@@ -21,12 +21,17 @@
     "@radix-ui/react-popover@^1.1.6",
     "lucide-react"
   ],
-  "devDependencies": [],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {
       "path": "documenso-documents-table.tsx",
       "type": "registry:component"
+    },
+    {
+      "path": "documents-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/documents-table.kesai.spec.ts"
     }
   ],
   "wiring": "Works unwired with eight fictional rows. Pass documents, onAction(id, action) and onBulk(action, ids); titles link to each row's href.",

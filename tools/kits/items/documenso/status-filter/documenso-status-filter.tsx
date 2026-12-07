@@ -293,7 +293,8 @@ export function DocumensoStatusFilter({
         className={`ksf ksf-trigger${className ? ` ${className}` : ""}`}
         data-kesai-trigger=""
         onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") setKbd(true);
+          // Opening from the keyboard shows no ring yet: the highlighted row marks the spot, and
+          // the ring follows the first key pressed in the list.
           if (e.key === "ArrowDown" && !open) {
             e.preventDefault();
             onOpen(true);
@@ -322,6 +323,7 @@ export function DocumensoStatusFilter({
             ref={listRef}
             className="ksf-list"
             role="listbox"
+            data-kesai-input=""
             aria-label={label}
             aria-multiselectable="true"
             aria-activedescendant={rowId(highlight)}

@@ -22,8 +22,14 @@
     {
       "path": "documenso-status-filter.tsx",
       "type": "registry:component"
+    },
+    {
+      "path": "status-filter.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/status-filter.kesai.spec.ts"
     }
   ],
   "wiring": "Works unwired: <DocumensoStatusFilter /> renders the button and its list with seven example statuses. Pass options, value and onChange to filter your own table.",
-  "theme": "Documenso's measured look as scoped --ksf-* variables (light, and dark via .dark or the system), so the host's shadcn tokens don't restyle it."
+  "theme": "Documenso's measured look as scoped --ksf-* variables (light, and dark via .dark or the system), so the host's shadcn tokens don't restyle it.",
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"]
 }

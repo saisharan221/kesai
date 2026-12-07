@@ -436,10 +436,13 @@ function Checkbox({
   checked,
   onChange,
   label,
+  target,
 }: {
   checked: boolean | "mixed";
   onChange: (next: boolean) => void;
   label: string;
+  /** Test hook: the state this box puts the part in when clicked. */
+  target?: string;
 }) {
   return (
     // biome-ignore lint/a11y/useSemanticElements: a button with role=checkbox (as shadcn's checkbox) so it can show "mixed" and style its tick
@@ -448,6 +451,7 @@ function Checkbox({
       role="checkbox"
       aria-checked={checked}
       aria-label={label}
+      data-kesai-target={target}
       className="kdt-check"
       onClick={() => onChange(checked !== true)}
     >
@@ -684,6 +688,7 @@ export function DocumensoDocumentsTable({
                       checked={isSelected}
                       onChange={(on) => toggle(doc.id, on)}
                       label="Select row"
+                      target={i < 2 ? "selected" : undefined}
                     />
                   </td>
                   <td className="kdt-col-created">{format.format(new Date(doc.createdAt))}</td>
