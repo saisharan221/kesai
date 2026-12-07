@@ -22,7 +22,8 @@ export interface CompareEntry {
   install: string;
   path: string;
   sourceFile: string;
-  thumbs: { light: string; dark: string; phone: string };
+  /** `card` is the 16:10 grid image: the component centred on its stage, not a cropped strip. */
+  thumbs: { light: string; dark: string; phone: string; card?: string };
   height: { desktop: number; phone: number };
   featured: boolean;
   /** Thumbnail shows the open state; the live preview opens itself to match (desktop view). */

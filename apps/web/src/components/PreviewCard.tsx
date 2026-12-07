@@ -15,6 +15,9 @@ export function PreviewCard({
   const toneStyle = e.tone
     ? ({ "--tone-dark": e.tone.dark, "--tone-light": e.tone.light } as Record<string, string>)
     : undefined;
+  // The card image is already 16:10 with the component centred; the plain thumbnail is cropped
+  // to the component, so a short one (a marquee, a ticker) would be blown up to fill the tile.
+  const image = e.thumbs.card || e.thumbs.light;
   return (
     <Link
       to="/c/$lib/$"
@@ -25,16 +28,16 @@ export function PreviewCard({
         className="tone-stage relative aspect-[16/10] overflow-hidden rounded-card bg-stage shadow-tile ring-1 ring-transparent transition-[box-shadow,transform] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-lift group-hover:ring-line-strong group-focus-visible:ring-2 group-focus-visible:ring-accent group-active:translate-y-0 group-active:shadow-tile motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
         style={toneStyle}
       >
-        {e.thumbs.light ? (
+        {image ? (
           <img
-            src={e.thumbs.light}
+            src={image}
             alt={`${e.library} ${e.title}`}
             loading={eager ? "eager" : "lazy"}
             fetchPriority={eager ? "high" : "auto"}
             decoding="async"
             width={1280}
             height={800}
-            className="size-full object-cover object-top text-transparent"
+            className={`size-full object-cover text-transparent ${e.thumbs.card ? "" : "object-top"}`}
           />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-meta text-fg-subtle">

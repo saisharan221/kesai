@@ -345,6 +345,7 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
           openThumbPath(p.thumbLight, p.autoOpen, "light"),
       ),
       phone: previewAsset(p.thumbPhone ?? p.thumbLight),
+      card: previewAsset(openThumbPath(p.cardLight, p.autoOpen, "light", true)) || undefined,
     },
     height: {
       desktop: desktopHeight,
