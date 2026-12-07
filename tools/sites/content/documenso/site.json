@@ -334,11 +334,87 @@
           "summary": "A dialog with Draw, Type and Upload tabs, a colour menu, Clear, Cancel and Next.",
           "type": "dialog",
           "selector": "[role=\"dialog\"]",
-          "pad": 4,
+          "pad": 16,
+          "box": { "x": 0.3111, "y": 0.2038, "w": 0.3778, "h": 0.5924 },
+          "boxPhone": { "x": 0, "y": 0.1684, "w": 1, "h": 0.6632 },
           "builtWith": null,
           "notes": "512px dialog, underline tabs with icons, a 200px pale drawing area with colour menu and Clear, Cancel and green Next",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx",
+            "line": 18,
+            "component": "SignFieldSignatureDialog",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx#L18"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened by pressing the Signature field on the page: Draw tab, an empty drawing area, Sign disabled"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Type tab"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the Type tab (Tab from the dialog)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "A stroke drawn across the area with the pointer: Sign turns on"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Type tab chosen: the signer's name typed in a script face"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "field-keyboard-reachable", "check": "Tab reaches the Signature field on the page, and Enter opens the pad", "pass": false, "note": "the fields are drawn on a canvas with no focusable element: Tab passes the sidebar and toolbar, never the field" },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to the page body" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true },
+              { "id": "sig-tabs-exposed", "check": "Draw, Type and Upload are a tablist with the current tab selected", "pass": true },
+              { "id": "sig-tab-arrows", "check": "Arrow Right on the focused Draw tab moves to Type", "pass": false, "note": "focus went to \"Draw\": the tabs only answer Tab and Enter" },
+              { "id": "sig-type-with-keyboard", "check": "Enter on the Type tab shows a field holding the signer's name", "pass": true },
+              { "id": "sig-sign-needs-signature", "check": "Sign stays disabled until something is drawn or typed", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T03:32:05.522Z"
+            }
+          }
         }
       ]
     },

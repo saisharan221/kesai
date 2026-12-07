@@ -58,8 +58,10 @@ if [ "${1:-}" = "--seed" ]; then seed; exit 0; fi
 # 4. Upstream's build steps (apps/remix/.bin/build.sh) minus its typecheck, which does not cover
 #    the overlay's plain-JS plugin. The server binds loopback only.
 build="$SRC/apps/remix/build"
+# The build is reused while the commit and the overlay are unchanged.
+stamp="$COMMIT $(cat "$here"/overlay/* | shasum | cut -c1-12)"
 if [ "${1:-}" = "--rebuild" ] || [ ! -f "$build/server/main.js" ] \
-  || [ "$(cat "$build/.kesai-commit" 2>/dev/null)" != "$COMMIT" ]; then
+  || [ "$(cat "$build/.kesai-commit" 2>/dev/null)" != "$stamp" ]; then
   [ -d "$SRC/node_modules" ] || (cd "$SRC" && npm ci --no-audit --no-fund)
   (cd "$SRC" && npm run prisma:generate && npm run translate)
   (cd "$SRC/apps/remix" \
@@ -72,7 +74,7 @@ if [ "${1:-}" = "--rebuild" ] || [ ! -f "$build/server/main.js" ] \
   rm -f "$build/server/main.js.bak"
   grep -q "hostname: '127.0.0.1'" "$build/server/main.js" \
     || { echo "up.sh: could not bind the server to loopback" >&2; exit 1; }
-  echo "$COMMIT" > "$build/.kesai-commit"
+  echo "$stamp" > "$build/.kesai-commit"
 fi
 
 # 5. Migrations, then the fictional seed (replaces its own documents on every run).

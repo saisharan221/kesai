@@ -6,6 +6,9 @@
 #     the message is built and dropped, nothing is sent)
 #   - .env: the local database, port 3070, every hosted service off
 #   - packages/prisma/kesai-seed.ts: the fictional seed (run by up.sh)
+#   - apps/remix/server/security-headers.ts: no Content-Security-Policy header when
+#     KESAI_CAPTURE_NO_CSP=true (.env), so the capture's freeze stylesheet and the virtual screen
+#     reader can be injected; every other header and the nonce stay as upstream has them
 set -euo pipefail
 src="${1:?usage: apply.sh <documenso checkout>}"
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -26,6 +29,18 @@ s = open(p).read()
 anchor = "  if (transport === 'mailchannels') {"
 assert anchor in s, "mailer.ts: anchor not found"
 s = s.replace(anchor, "  // Kesai overlay: build the message, send nothing.\n  if ((transport as string) === 'kesai-console') {\n    return createTransport({ jsonTransport: true });\n  }\n\n" + anchor, 1)
+open(p, "w").write(s)
+PY
+fi
+headers="$src/apps/remix/server/security-headers.ts"
+if ! grep -q "KESAI_CAPTURE_NO_CSP" "$headers"; then
+  python3 - "$headers" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+anchor = "  c.res.headers.set('Content-Security-Policy', buildCspHeader({ nonce, kind }));"
+assert anchor in s, "security-headers.ts: anchor not found"
+s = s.replace(anchor, "  // Kesai overlay: captures inject a stylesheet and a screen reader script.\n  if (process.env.KESAI_CAPTURE_NO_CSP !== 'true') {\n  " + anchor.strip() + "\n  }", 1)
 open(p, "w").write(s)
 PY
 fi
