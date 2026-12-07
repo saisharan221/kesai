@@ -1628,4 +1628,22 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
     expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
     expect(r.notes?.join("\n")).toContain("Skipped reference spec-drift");
   });
+
+  test("audit.js prioritizes non-chrome fold buttons (up to 24), ignores masked bullet runs in sepDots, and checks.ts honors session auditedScreens", () => {
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
+    expect(AUDIT_SCRIPT).toContain("foldBtnLabels");
+    expect(AUDIT_SCRIPT).toContain("slice(0,24)");
+    expect(AUDIT_SCRIPT).toContain("{2,}");
+
+    const a = JSON.parse(audit("strong-table", "desktop"));
+    a.url = "https://app.test/billing/usage";
+    a.title = "Billing Usage";
+    const r = checkDesign({
+      audits: [JSON.stringify(a)],
+      screens: ["/billing/cards", "/billing/usage"],
+      auditedScreens: ["https://app.test/billing/cards Billing Cards"],
+    });
+    expect(r.missing.join(" ")).not.toContain("Changed screens without an audit");
+  });
 });
