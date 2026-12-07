@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T04:56:30.036Z",
+  "capturedAt": "2026-12-07T05:01:41.931Z",
   "instance": {
     "tag": "v1.5.1",
     "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
@@ -127,19 +127,19 @@
         "x": 0.8176,
         "y": 0.1844,
         "w": 0.1583,
-        "h": 0.1145
+        "h": 0.1856
       },
       "rect": {
         "x": 1189.3333740234375,
         "y": 178,
         "width": 204,
-        "height": 79.03125
+        "height": 143.015625
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
         "observed": "#ffffff",
-        "share": 0.918,
+        "share": 0.92,
         "distance": 0
       }
     },
@@ -151,19 +151,19 @@
         "x": 0.8176,
         "y": 0.1844,
         "w": 0.1583,
-        "h": 0.1145
+        "h": 0.1856
       },
       "rect": {
         "x": 1189.3333740234375,
         "y": 178,
         "width": 204,
-        "height": 79.03125
+        "height": 143.015625
       },
       "background": {
         "pass": true,
         "measured": "#1d1f20",
         "observed": "#1d1f20",
-        "share": 0.897,
+        "share": 0.908,
         "distance": 0
       }
     },
@@ -236,8 +236,8 @@
       "pass": true,
       "observed": {
         "focusOnHighlighted": false,
-        "activeDescendant": "base-ui-_r_1cc_-0",
-        "highlightedId": "base-ui-_r_1cc_-0",
+        "activeDescendant": "base-ui-_r_1ca_-0",
+        "highlightedId": "base-ui-_r_1ca_-0",
         "role": "option",
         "ariaSelected": "true"
       }
@@ -297,7 +297,7 @@
     "violations": [],
     "passes": 23,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T04:56:17.037Z"
+    "checkedAt": "2026-12-07T05:01:29.872Z"
   },
   "measured": {
     "values": [
@@ -596,7 +596,7 @@
         "trigger": "open"
       }
     ],
-    "checkedAt": "2026-12-07T04:56:17.107Z",
+    "checkedAt": "2026-12-07T05:01:29.934Z",
     "elements": [
       {
         "element": "popover",
@@ -749,7 +749,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8165
+      "durationMs": 8159
     }
   ],
   "screenReader": {
@@ -780,7 +780,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T04:56:30.036Z"
+    "checkedAt": "2026-12-07T05:01:41.931Z"
   },
   "refusedHosts": []
 }

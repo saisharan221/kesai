@@ -29,9 +29,9 @@ const spec = selectPart({
     {
       state: "filled",
       variants: ["light", "dark"],
-      note: 'Typed "on": the labels containing it are left',
+      note: 'Typed "f": Performance, Offline and Feature are left',
       drive: async (page) => {
-        await page.keyboard.type("on");
+        await page.keyboard.type("f");
         await pause(page, 600);
       },
     },

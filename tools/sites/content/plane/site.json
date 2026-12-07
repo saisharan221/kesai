@@ -363,8 +363,8 @@
                 "light",
                 "dark"
               ],
-              "note": "Typed \"on\": the labels containing it are left",
-              "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.1145 }
+              "note": "Typed \"f\": Performance, Offline and Feature are left",
+              "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.1856 }
             },
             {
               "state": "empty",
@@ -389,7 +389,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T04:56:17.037Z"
+              "checkedAt": "2026-12-07T05:01:29.872Z"
             }
           }
         },
