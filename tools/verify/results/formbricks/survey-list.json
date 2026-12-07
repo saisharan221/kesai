@@ -88,7 +88,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:33:42.798Z",
+  "checkedAt": "2026-12-07T10:47:48.741Z",
   "kitHash": "kh1:sha256:30d20484b3a6b5dae067eb5f065434ab5862bcc96ded3d7cfded398af5b24ade",
   "renders": [
     {
@@ -137,14 +137,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T10:33:46.925Z"
+    "checkedAt": "2026-12-07T10:47:52.802Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4091/demo/survey-list.html",
-      "checkedAt": "2026-12-07T10:33:42.798Z",
+      "url": "http://localhost:4090/demo/?part=formbricks/survey-list",
+      "checkedAt": "2026-12-07T10:47:48.741Z",
       "kitHash": "kh1:sha256:30d20484b3a6b5dae067eb5f065434ab5862bcc96ded3d7cfded398af5b24ade",
       "behaviour": {
         "passed": 4,
@@ -327,14 +327,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T10:33:46.897Z"
+        "checkedAt": "2026-12-07T10:47:52.773Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/formbricks/site.json",
-      "checkedAt": "2026-12-07T10:33:46.925Z",
+      "checkedAt": "2026-12-07T10:47:52.802Z",
       "behaviour": {
         "passed": 3,
         "total": 4,

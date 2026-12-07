@@ -120,8 +120,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T10:16:45.668Z",
-  "kitHash": "kh1:sha256:a941a2a9456d22ce01d4b58e7173003a3f999fa7c31e09fbec37c517ae1dee08",
+  "checkedAt": "2026-12-07T10:45:10.895Z",
+  "kitHash": "kh1:sha256:b4827c756e67ddbdcdaabd41a9c430e5d31d3cb7f38d7a936c54c23abd07c1b0",
   "renders": [
     {
       "state": "default",
@@ -191,15 +191,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T10:16:50.948Z"
+    "checkedAt": "2026-12-07T10:45:15.763Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4090/demo/?part=formbricks/question-card",
-      "checkedAt": "2026-12-07T10:16:45.668Z",
-      "kitHash": "kh1:sha256:a941a2a9456d22ce01d4b58e7173003a3f999fa7c31e09fbec37c517ae1dee08",
+      "checkedAt": "2026-12-07T10:45:10.895Z",
+      "kitHash": "kh1:sha256:b4827c756e67ddbdcdaabd41a9c430e5d31d3cb7f38d7a936c54c23abd07c1b0",
       "behaviour": {
         "passed": 7,
         "total": 7,
@@ -471,14 +471,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T10:16:50.916Z"
+        "checkedAt": "2026-12-07T10:45:15.748Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/formbricks/site.json",
-      "checkedAt": "2026-12-07T10:16:50.948Z",
+      "checkedAt": "2026-12-07T10:45:15.763Z",
       "behaviour": {
         "passed": 4,
         "total": 7,

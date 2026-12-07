@@ -1,0 +1,529 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 8,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "heading-order",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.94,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.96
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 960,
+            "h": 700
+          },
+          "original": {
+            "w": 960,
+            "h": 700
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 960,
+            "h": 700
+          },
+          "original": {
+            "w": 960,
+            "h": 700
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 960,
+            "h": 700
+          },
+          "original": {
+            "w": 960,
+            "h": 700
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T10:46:24.513Z",
+  "kitHash": "kh1:sha256:4f3eaa734243ecfa47d001280fbdf4da947aafa8a5631880f97748261522eaab",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/share-modal/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/share-modal/kit-hover-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/formbricks/share-modal/kit-focus-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 8,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": false,
+          "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": false,
+          "note": "Escape left the dialog open",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "focus went to button \"Anonymous links\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        },
+        {
+          "id": "heading-order",
+          "pass": false,
+          "note": "axe heading-order (moderate): Heading levels should only increase by one",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T10:46:27.880Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4090/demo/?part=formbricks/share-modal",
+      "checkedAt": "2026-12-07T10:46:24.513Z",
+      "kitHash": "kh1:sha256:4f3eaa734243ecfa47d001280fbdf4da947aafa8a5631880f97748261522eaab",
+      "behaviour": {
+        "passed": 8,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Anonymous links",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Distribute survey",
+              "labelledby": "radix-_r_0_"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Distribute",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Personal links\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Website embed\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Email embed\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Social media\"",
+                "visible": true
+              },
+              {
+                "name": "button \"QR code\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Dynamic (Pop-up)\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Link settings\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Pretty URL\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Custom HTML\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Survey link\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Preview\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Learn more about Single-use links\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Learn more about Data prefilling\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Learn more about Source tracking\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Learn more about Custom start point\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Close\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Anonymous links\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light",
+                "focus.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "heading-order",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light",
+                "focus.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 94,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.968,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 700
+              },
+              "original": {
+                "w": 960,
+                "h": 700
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.963,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 700
+              },
+              "original": {
+                "w": 960,
+                "h": 700
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.98,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 960,
+                "h": 700
+              },
+              "original": {
+                "w": 960,
+                "h": 700
+              }
+            },
+            "render": "kit-focus-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Distribute survey",
+              "button, Anonymous links, current page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Personal links"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Distribute, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T10:46:27.853Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/formbricks/site.json",
+      "checkedAt": "2026-12-07T10:46:27.880Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 8,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": false,
+            "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": false,
+            "note": "Escape left the dialog open",
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "focus went to button \"Anonymous links\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          },
+          {
+            "id": "heading-order",
+            "pass": false,
+            "note": "axe heading-order (moderate): Heading levels should only increase by one",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "button, Distribute",
+              "dialog",
+              "button, Anonymous links"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Personal links"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T09:35:55.817Z"
+      }
+    }
+  ]
+}
