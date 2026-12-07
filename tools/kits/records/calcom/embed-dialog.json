@@ -1,0 +1,45 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/embed-dialog.json",
+  "registryPath": "r/calcom/embed-dialog.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/embed-dialog.json",
+  "files": [
+    "components/calcom-embed-dialog.tsx",
+    "tests/calcom-embed-dialog.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "menu-enter-opens",
+      "note": "The kit's trigger is a real button: Enter or Space opens the dialog. The original was reachable only by a pointer, because its menu's Embed row ignored Enter."
+    },
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its title and aria-describedby at the line under it, so it is announced as \"How do you want to add Cal.com to your site?\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape focus returns to the Embed button that opened the dialog; the original dropped it on the page body."
+    },
+    {
+      "check": "focus-visible",
+      "note": "The focused card shows a 2px ring at 3:1 against the card and the dialog; the original showed none. Each card is named by its title, with the sentence as its description."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <EmbedDialog /> renders an \"Embed\" button and its dialog. onSelect(value) gets the choice; open/onOpenChange and trigger={null} open it from your own UI.",
+  "theme": "Cal.com's measured look as scoped --ked-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are 2px.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/embed-dialog.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:8ce029a3e27b59b193fdbcc64a9da2ff7b18cba8db9e26f223bca58cb2330265"
+}
