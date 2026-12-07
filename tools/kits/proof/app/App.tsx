@@ -9,11 +9,13 @@ import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
+import TwentyRecordTableDemo from "./demos/twenty-record-table";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
   "twenty/command-menu": "Twenty command menu",
+  "twenty/record-table": "Twenty record table",
   "excalidraw/colour-picker": "Excalidraw colour picker",
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
@@ -23,6 +25,7 @@ const TITLES: Record<string, string> = {
 
 const DEMOS: Record<string, () => JSX.Element> = {
   "twenty/command-menu": TwentyCommandMenuDemo,
+  "twenty/record-table": TwentyRecordTableDemo,
   "excalidraw/colour-picker": ExcalidrawColourPickerDemo,
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
