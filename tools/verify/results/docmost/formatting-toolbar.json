@@ -31,7 +31,7 @@
       {
         "state": "default",
         "variant": "light",
-        "score": 0.91
+        "score": 0.9
       },
       {
         "state": "default",
@@ -105,7 +105,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T15:27:12.076Z",
+  "checkedAt": "2026-12-07T16:11:09.364Z",
   "kitHash": "kh1:sha256:0b7d84a62b9442384b0c0c26676d6b31cf67d9283269f641966d4b680760a449",
   "renders": [
     {
@@ -162,14 +162,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T15:27:15.167Z"
+    "checkedAt": "2026-12-07T16:11:13.184Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4141/demo/?part=docmost/formatting-toolbar",
-      "checkedAt": "2026-12-07T15:27:12.076Z",
+      "checkedAt": "2026-12-07T16:11:09.364Z",
       "kitHash": "kh1:sha256:0b7d84a62b9442384b0c0c26676d6b31cf67d9283269f641966d4b680760a449",
       "behaviour": {
         "passed": 4,
@@ -225,9 +225,9 @@
           {
             "state": "default",
             "variant": "light",
-            "score": 91,
+            "score": 90,
             "structure": 0.945,
-            "colour": 0.993,
+            "colour": 0.992,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -266,7 +266,7 @@
             "state": "hover",
             "variant": "light",
             "score": 91,
-            "structure": 0.949,
+            "structure": 0.95,
             "colour": 0.99,
             "reached": true,
             "size": 0.999,
@@ -286,7 +286,7 @@
             "state": "hover",
             "variant": "dark",
             "score": 89,
-            "structure": 0.938,
+            "structure": 0.939,
             "colour": 0.99,
             "reached": true,
             "size": 0.999,
@@ -317,14 +317,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T15:27:14.741Z"
+        "checkedAt": "2026-12-07T16:11:12.143Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T15:27:15.167Z",
+      "checkedAt": "2026-12-07T16:11:13.184Z",
       "behaviour": {
         "passed": 0,
         "total": 4,

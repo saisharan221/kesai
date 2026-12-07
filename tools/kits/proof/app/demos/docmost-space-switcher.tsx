@@ -9,7 +9,7 @@ const PAGES = [
   { emoji: "🛠️", title: "Maintenance log" },
 ];
 
-export default function DocmostSpaceSwitcherDemo() {
+function DocmostSpaceSwitcherDemoPage() {
   return (
     <div className="fixed inset-0 overflow-auto bg-white font-[-apple-system,BlinkMacSystemFont,sans-serif] antialiased dark:bg-[#242424] dark:text-[#c9c9c9]">
       <main className="relative min-h-full w-[300px] max-w-full bg-[#f8f9fa] dark:bg-[#1f1f1f]">
@@ -48,6 +48,16 @@ export default function DocmostSpaceSwitcherDemo() {
           ))}
         </ul>
       </main>
+    </div>
+  );
+}
+
+// The Component tab frames this 1440x900 page at the part's place in the captured screen, so on
+// desktop the content is moved there.
+export default function DocmostSpaceSwitcherDemo() {
+  return (
+    <div className="contents md:[&>*]:top-[-2px]">
+      <DocmostSpaceSwitcherDemoPage />
     </div>
   );
 }

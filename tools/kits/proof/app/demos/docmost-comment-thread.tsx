@@ -1,7 +1,7 @@
 // Demo for the Docmost comment thread kit: the card alone on the side panel's background.
 import { CommentThread } from "@/components/docmost-comment-thread";
 
-export default function DocmostCommentThreadDemo() {
+function DocmostCommentThreadDemoPage() {
   return (
     <div
       className="fixed inset-0 overflow-auto bg-[#f8f9fa] dark:bg-[#1f1f1f]"
@@ -17,6 +17,16 @@ export default function DocmostCommentThreadDemo() {
         </div>
         <CommentThread />
       </div>
+    </div>
+  );
+}
+
+// The Component tab frames this 1440x900 page at the part's place in the captured screen, so on
+// desktop the content is moved there.
+export default function DocmostCommentThreadDemo() {
+  return (
+    <div className="contents md:[&>*]:left-[1106px] md:[&>*]:top-[155px]">
+      <DocmostCommentThreadDemoPage />
     </div>
   );
 }

@@ -137,7 +137,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T15:26:25.387Z",
+  "checkedAt": "2026-12-07T16:10:55.640Z",
   "kitHash": "kh1:sha256:2734bc0c69d172ec031fa16f6c5c666bf241f2fb105be7e41e73cdbd797c96cc",
   "renders": [
     {
@@ -211,14 +211,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T15:26:28.203Z"
+    "checkedAt": "2026-12-07T16:10:59.488Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4141/demo/?part=docmost/page-actions-menu",
-      "checkedAt": "2026-12-07T15:26:25.387Z",
+      "checkedAt": "2026-12-07T16:10:55.640Z",
       "kitHash": "kh1:sha256:2734bc0c69d172ec031fa16f6c5c666bf241f2fb105be7e41e73cdbd797c96cc",
       "behaviour": {
         "passed": 7,
@@ -303,8 +303,8 @@
             "state": "default",
             "variant": "light",
             "score": 96,
-            "structure": 0.976,
-            "colour": 0.998,
+            "structure": 0.974,
+            "colour": 0.997,
             "reached": true,
             "size": 0.999,
             "sizes": {
@@ -363,7 +363,7 @@
             "state": "hover",
             "variant": "light",
             "score": 96,
-            "structure": 0.976,
+            "structure": 0.974,
             "colour": 0.997,
             "reached": true,
             "size": 0.999,
@@ -414,14 +414,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T15:26:27.806Z"
+        "checkedAt": "2026-12-07T16:10:58.812Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T15:26:28.203Z",
+      "checkedAt": "2026-12-07T16:10:59.488Z",
       "behaviour": {
         "passed": 6,
         "total": 7,

@@ -112,7 +112,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T15:27:43.854Z",
+  "checkedAt": "2026-12-07T15:56:33.765Z",
   "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
   "renders": [
     {
@@ -162,14 +162,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T15:27:46.813Z"
+    "checkedAt": "2026-12-07T15:56:36.555Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4141/demo/?part=docmost/comment-thread",
-      "checkedAt": "2026-12-07T15:27:43.854Z",
+      "checkedAt": "2026-12-07T15:56:33.765Z",
       "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
       "behaviour": {
         "passed": 2,
@@ -207,7 +207,7 @@
             "state": "default",
             "variant": "light",
             "score": 95,
-            "structure": 0.974,
+            "structure": 0.973,
             "colour": 0.995,
             "reached": true,
             "size": 1,
@@ -227,7 +227,7 @@
             "state": "default",
             "variant": "dark",
             "score": 90,
-            "structure": 0.941,
+            "structure": 0.942,
             "colour": 0.993,
             "reached": true,
             "size": 1,
@@ -267,7 +267,7 @@
             "state": "focus",
             "variant": "light",
             "score": 92,
-            "structure": 0.956,
+            "structure": 0.954,
             "colour": 0.993,
             "reached": true,
             "size": 1,
@@ -287,8 +287,8 @@
             "state": "focus",
             "variant": "dark",
             "score": 89,
-            "structure": 0.935,
-            "colour": 0.993,
+            "structure": 0.938,
+            "colour": 0.992,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -318,14 +318,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T15:27:46.507Z"
+        "checkedAt": "2026-12-07T15:56:36.330Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T15:27:46.813Z",
+      "checkedAt": "2026-12-07T15:56:36.555Z",
       "behaviour": {
         "passed": 0,
         "total": 2,

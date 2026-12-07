@@ -1,7 +1,7 @@
 // Demo for the Docmost formatting toolbar kit: the bar over a line of selected text.
 import { FormattingToolbar } from "@/components/docmost-formatting-toolbar";
 
-export default function DocmostFormattingToolbarDemo() {
+function DocmostFormattingToolbarDemoPage() {
   return (
     <div
       className="fixed inset-0 overflow-auto bg-white text-[#212529] dark:bg-[#242424] dark:text-[#c9c9c9]"
@@ -28,6 +28,16 @@ export default function DocmostFormattingToolbarDemo() {
           <span className="bg-[#b4d5fe] dark:bg-[#3a4550]">Charge both handheld radios</span>
         </p>
       </div>
+    </div>
+  );
+}
+
+// The Component tab frames this 1440x900 page at the part's place in the captured screen, so on
+// desktop the content is moved there.
+export default function DocmostFormattingToolbarDemo() {
+  return (
+    <div className="contents md:[&>*]:left-[350px] md:[&>*]:top-[360.6px]">
+      <DocmostFormattingToolbarDemoPage />
     </div>
   );
 }

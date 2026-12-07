@@ -1,7 +1,7 @@
 // Demo for the Docmost page tree kit: the tree alone on the sidebar's background.
 import { PageTree } from "@/components/docmost-page-tree";
 
-export default function DocmostPageTreeDemo() {
+function DocmostPageTreeDemoPage() {
   return (
     <div
       className="fixed inset-0 overflow-auto bg-[#f8f9fa] dark:bg-[#1f1f1f]"
@@ -14,6 +14,16 @@ export default function DocmostPageTreeDemo() {
         </p>
         <PageTree />
       </div>
+    </div>
+  );
+}
+
+// The Component tab frames this 1440x900 page at the part's place in the captured screen, so on
+// desktop the content is moved there.
+export default function DocmostPageTreeDemo() {
+  return (
+    <div className="contents md:[&>*]:top-[245px]">
+      <DocmostPageTreeDemoPage />
     </div>
   );
 }

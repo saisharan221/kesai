@@ -3,7 +3,7 @@
 // callout and table sit where the capture has them.
 import { PageActionsMenu } from "@/components/docmost-page-actions-menu";
 
-export default function DocmostPageActionsMenuDemo() {
+function DocmostPageActionsMenuDemoPage() {
   return (
     <div className="fixed inset-0 overflow-auto bg-white antialiased dark:bg-[#242424] dark:text-[#c9c9c9]">
       <main className="relative flex min-h-[660px] items-start justify-end px-6 pt-[54px]">
@@ -19,6 +19,16 @@ export default function DocmostPageActionsMenuDemo() {
           <PageActionsMenu defaultOpen />
         </div>
       </main>
+    </div>
+  );
+}
+
+// The Component tab frames this 1440x900 page at the part's place in the captured screen, so on
+// desktop the content is moved there.
+export default function DocmostPageActionsMenuDemo() {
+  return (
+    <div className="contents md:[&>*]:left-[-24px] md:[&>*]:right-[24px] md:[&>*]:top-[13.5px]">
+      <DocmostPageActionsMenuDemoPage />
     </div>
   );
 }
