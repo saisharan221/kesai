@@ -47,6 +47,18 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     open: [{ click: q("[data-kesai-expand]") }],
     filled: [{ type: INPUT, text: "compan" }],
   },
+  "twenty/filter-menu": {
+    hover: [{ hover: q('[data-kesai-part="filter-menu"] [data-kesai-item]:nth-child(3)') }],
+    focus: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][data-highlighted="true"]', "Created by"),
+      },
+    ],
+    filled: [{ type: INPUT, text: "dom" }],
+    empty: [{ type: INPUT, text: "zzz" }],
+  },
   "excalidraw/help-dialog": {
     focus: [{ focus: withText("[data-kesai-part] a", "Found an issue") }],
     hover: [{ hover: withText("[data-kesai-part] a", "Documentation") }],
