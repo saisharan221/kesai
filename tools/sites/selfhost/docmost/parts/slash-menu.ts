@@ -5,9 +5,10 @@ import { pagePath, part, pause } from "./common.ts";
 
 const MENU = "#slash-command";
 const line = async (page: Page) => {
+  // Start from one empty line every time, so the menu opens at the same place in every shot.
   await page.locator(".ProseMirror p").last().click();
-  await page.keyboard.press("End");
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.press("Backspace");
 };
 const open = async (page: Page) => {
   await line(page);
@@ -28,13 +29,13 @@ const spec = part({
     openKey: "/",
     item: `${MENU} [role=option]`,
     highlighted: `${MENU} [role=option][aria-selected="true"]`,
-    before: { keys: ["ControlOrMeta+ArrowDown", "End", "Enter"] },
+    before: { keys: ["ControlOrMeta+a", "Backspace"] },
   },
   states: [
     { state: "default", variants: ["light", "dark", "phone"], note: '"/" pressed on an empty line: first command highlighted' },
     { state: "selected", variants: ["light", "dark"], note: "Arrow Down three times", drive: async (p) => { for (let i = 0; i < 3; i++) await p.keyboard.press("ArrowDown"); } },
     { state: "hover", variants: ["light", "dark"], note: "Pointer over the fourth command", drive: async (p) => { await p.locator(`${MENU} [role=option]`).nth(3).hover(); } },
-    { state: "filled", variants: ["light", "dark"], note: 'Typed "head": only the heading commands remain', drive: async (p) => { await p.keyboard.type("head"); } },
+    { state: "filled", variants: ["light", "dark"], note: 'Typed "heading": only the heading commands remain', drive: async (p) => { await p.keyboard.type("heading"); } },
   ],
   checks: ["arrow-down-moves", "arrow-up-moves", "highlight-announced", "enter-runs", "escape-closes"],
   file: "features/editor/components/slash-menu/command-list.tsx",

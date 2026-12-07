@@ -1,0 +1,41 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "registryUrl": "http://localhost:3421/r/docmost/search-spotlight.json",
+  "registryPath": "r/docmost/search-spotlight.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/search-spotlight.json",
+  "files": [
+    "components/docmost-search-spotlight.tsx",
+    "tests/docmost-search-spotlight.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "highlight-announced",
+      "note": "The first result is highlighted at once and named by aria-activedescendant. In Docmost the highlight is visual only."
+    },
+    {
+      "check": "enter-runs",
+      "note": "Enter opens the highlighted result. In Docmost nothing is highlighted until an arrow is pressed, and Enter opened nothing."
+    },
+    {
+      "check": "dialog-named",
+      "note": "The dialog is named Search. Docmost's dialog has no name."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "The dialog has an accessible name."
+    }
+  ],
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "wiring": "Works unwired: <SearchSpotlight />. Opening a result dispatches kesai:run and calls onOpenPage; pass pages, open/onOpenChange, space.",
+  "theme": "Light and dark looks as scoped --kdss-* variables; dark follows .dark on <html>.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/search-spotlight.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:4a1c4075e7dd26730e5d1ebe3ceaa4204910e02387ed772a226cd73a51d7098a"
+}

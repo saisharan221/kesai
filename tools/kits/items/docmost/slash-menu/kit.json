@@ -1,0 +1,45 @@
+{
+  "site": "docmost",
+  "screen": "editor",
+  "part": "slash-menu",
+  "title": "Docmost-style slash command menu",
+  "description": "An editor line and the block menu that opens when / is typed on it: grouped commands with icon tiles, filtering by name, a wrapping highlight.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "The listbox holds only groups and options. Docmost's menu also holds status nodes."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/slash-menu.md",
+    "builderSawSource": false
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "devDependencies": [
+    "@playwright/test",
+    "@axe-core/playwright"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-slash-menu.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-slash-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-slash-menu.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <SlashMenu />. Running a row dispatches kesai:run and calls onRun; pass commands and defaultValue.",
+  "theme": "Light and dark looks as scoped --kdsm-* variables; dark follows .dark on <html>."
+}

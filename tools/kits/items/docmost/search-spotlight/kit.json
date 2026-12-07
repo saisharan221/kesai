@@ -1,0 +1,57 @@
+{
+  "site": "docmost",
+  "screen": "search",
+  "part": "search-spotlight",
+  "title": "Docmost-style search dialog",
+  "description": "A Search \u2318K button and its dialog: search field, filter row and pages with the matched words in bold, the first result highlighted at once.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [
+    {
+      "check": "highlight-announced",
+      "note": "The first result is highlighted at once and named by aria-activedescendant. In Docmost the highlight is visual only."
+    },
+    {
+      "check": "enter-runs",
+      "note": "Enter opens the highlighted result. In Docmost nothing is highlighted until an arrow is pressed, and Enter opened nothing."
+    },
+    {
+      "check": "dialog-named",
+      "note": "The dialog is named Search. Docmost's dialog has no name."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "The dialog has an accessible name."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/search-spotlight.md",
+    "builderSawSource": false
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "devDependencies": [
+    "@playwright/test",
+    "@axe-core/playwright"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-search-spotlight.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-search-spotlight.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-search-spotlight.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <SearchSpotlight />. Opening a result dispatches kesai:run and calls onOpenPage; pass pages, open/onOpenChange, space.",
+  "theme": "Light and dark looks as scoped --kdss-* variables; dark follows .dark on <html>."
+}

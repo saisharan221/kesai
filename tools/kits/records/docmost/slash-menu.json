@@ -1,0 +1,29 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "registryUrl": "http://localhost:3421/r/docmost/slash-menu.json",
+  "registryPath": "r/docmost/slash-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/slash-menu.json",
+  "files": [
+    "components/docmost-slash-menu.tsx",
+    "tests/docmost-slash-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "The listbox holds only groups and options. Docmost's menu also holds status nodes."
+    }
+  ],
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "wiring": "Works unwired: <SlashMenu />. Running a row dispatches kesai:run and calls onRun; pass commands and defaultValue.",
+  "theme": "Light and dark looks as scoped --kdsm-* variables; dark follows .dark on <html>.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/slash-menu.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:fdf1e9df8f7f7df4abb04f754a52762cbe417b7d989197728b6bba1643dd37b9"
+}
