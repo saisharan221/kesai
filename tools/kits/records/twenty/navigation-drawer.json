@@ -1,0 +1,41 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "sidebar"
+  },
+  "registryUrl": "http://localhost:3421/r/twenty/navigation-drawer.json",
+  "registryPath": "r/twenty/navigation-drawer.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/navigation-drawer.json",
+  "files": [
+    "components/twenty-navigation-drawer.tsx",
+    "tests/navigation-drawer.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "nav-landmark",
+      "note": "The drawer is a <nav aria-label=\"Main\"> landmark; the original is plain divs, so a screen reader can't jump to it."
+    },
+    {
+      "check": "enter-follows-link",
+      "note": "Rows are real <a href> links: Enter follows them (or calls onNavigate) and fires kesai:run. In the original Enter on a focused link does nothing."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Every Tab stop shows a ring; Edit navigation turns visible while it or its title row has focus. The original's stays invisible when focused."
+    },
+    {
+      "check": "color-contrast",
+      "note": "The section title is #6e6e6e (dark #8f8f8f), not #999999, so it reaches 4.5:1 (was 2.7:1)."
+    }
+  ],
+  "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "wiring": "Works unwired: <NavigationDrawer /> in a full-height box. Pass items, current/onCurrentChange, onNavigate(item) for client routing, onRun(value) for the buttons; every action also fires kesai:run.",
+  "theme": "Twenty's look as scoped --tnd-* variables (light, dark); theme=\"host\" uses shadcn sidebar tokens. Deviation: the section title is #6e6e6e (dark #8f8f8f), not #999999/#818181, for 4.5:1.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/twenty/navigation-drawer.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:fc316e5ab60fcdb0fe30175d93c585b45854c07d99843873ef41bfa301f53755"
+}

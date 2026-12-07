@@ -37,6 +37,7 @@ const dayIn = (month: number, day: RegExp) => () =>
 
 const INPUT = q("[data-kesai-input]");
 const TABLE = '[data-kesai-part="record-table"]';
+const DRAWER = '[data-kesai-part="navigation-drawer"]';
 
 export const STATES: Record<string, Record<string, Step[]>> = {
   "twenty/command-menu": {
@@ -77,6 +78,19 @@ export const STATES: Record<string, Record<string, Step[]>> = {
         key: withText(`${TABLE} [data-kesai-item]`, "Aarhus"),
         code: "ArrowLeft",
         until: q('[data-kesai-item][data-highlighted][data-col="linkedin"]'),
+      },
+    ],
+  },
+  "twenty/navigation-drawer": {
+    hover: [{ hover: withText(`${DRAWER} [data-kesai-item]`, "People") }],
+    focus: [{ focus: withText(`${DRAWER} [data-kesai-item]`, "Companies") }],
+    // A click (not Enter): opening Automations also makes Workflows current. Run again, the
+    // step clicks Workflows itself, so it never closes the group.
+    open: [
+      {
+        click: () =>
+          document.querySelector(`${DRAWER} a[href="#workflows"]`) ??
+          withText(`${DRAWER} [data-kesai-expand]`, "Automations")(),
       },
     ],
   },
