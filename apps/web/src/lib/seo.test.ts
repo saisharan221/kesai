@@ -95,8 +95,7 @@ describe("blogPostingJsonLd", () => {
       article: { author: byline },
     });
     expect(meta.filter((m) => m.property === "article:author").map((m) => m.content)).toEqual([
-      "Keenan Arsianto",
-      "Saisharan Raja",
+      "Keenan Arsianto and Saisharan Raja",
     ]);
 
     const ld = blogPostingJsonLd("https://kesai.dev", {

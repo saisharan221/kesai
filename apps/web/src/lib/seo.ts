@@ -98,8 +98,13 @@ export function seo({
     if (article.modifiedTime) {
       meta.push({ property: "article:modified_time", content: article.modifiedTime });
     }
-    for (const author of splitAuthorNames(article.author)) {
-      meta.push({ property: "article:author", content: author });
+    const authors = splitAuthorNames(article.author);
+    if (authors.length > 0) {
+      // TanStack Router deduplicates <meta> tags by `property`, so join co-authors into one tag.
+      meta.push({
+        property: "article:author",
+        content: typeof article.author === "string" ? article.author.trim() : authors.join(", "),
+      });
     }
     if (article.section) meta.push({ property: "article:section", content: article.section });
     for (const tag of article.tags ?? []) meta.push({ property: "article:tag", content: tag });
