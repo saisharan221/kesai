@@ -128,6 +128,11 @@ export function readStoredConsent(): ConsentRecord | null {
   }
 }
 
+/** True only when the visitor has explicitly accepted analytics in stored consent. */
+export function hasAnalyticsConsent(): boolean {
+  return readStoredConsent()?.analytics === true;
+}
+
 /** True when the browser sends the Global Privacy Control (GPC) opt-out signal. */
 export function hasGlobalPrivacyControl(): boolean {
   if (typeof navigator === "undefined") return false;
@@ -136,7 +141,10 @@ export function hasGlobalPrivacyControl(): boolean {
   );
 }
 
-/** Best-effort removal of first-party Google Analytics cookies when consent is declined/revoked. */
+/** Analytics cookie prefixes cleared when consent is declined or revoked. */
+export const ANALYTICS_COOKIE_RE = /^(_ga(_.*)?|_gid|_gat.*|ph_.*|__ph_opt_in_out_.*)$/;
+
+/** Best-effort removal of first-party analytics cookies when consent is declined/revoked. */
 export function clearAnalyticsCookies(): void {
   if (typeof document === "undefined") return;
   const host = typeof location !== "undefined" ? location.hostname : "";
@@ -151,9 +159,7 @@ export function clearAnalyticsCookies(): void {
   const names = document.cookie
     .split(";")
     .map((part) => part.trim().split("=")[0])
-    .filter(
-      (name): name is string => typeof name === "string" && /^(_ga(_.*)?|_gid|_gat.*)$/.test(name),
-    );
+    .filter((name): name is string => typeof name === "string" && ANALYTICS_COOKIE_RE.test(name));
 
   for (const name of names) {
     for (const domain of domains) {

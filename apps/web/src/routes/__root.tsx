@@ -1,7 +1,8 @@
 import { THEME_COLOR } from "@cc/ui";
-import { ClerkProvider } from "@clerk/tanstack-react-start";
+import { ClerkProvider, useUser } from "@clerk/tanstack-react-start";
+import { PostHogProvider, usePostHog } from "@posthog/react";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AppSidebar } from "../components/AppSidebar.tsx";
 import { CommandMenu } from "../components/CommandMenu.tsx";
 import { ConsentBanner } from "../components/ConsentBanner.tsx";
@@ -12,7 +13,18 @@ import { ShortlistTray } from "../components/ShortlistTray.tsx";
 import { THEME_BOOT_SCRIPT } from "../components/ThemeToggle.tsx";
 import { Toaster } from "../components/Toaster.tsx";
 import { fetchRootShell } from "../lib/catalog.functions.ts";
-import { buildGtmConsentBootScript } from "../lib/consent.ts";
+import {
+  buildGtmConsentBootScript,
+  CONSENT_CHANGE_EVENT,
+  type ConsentRecord,
+  hasAnalyticsConsent,
+} from "../lib/consent.ts";
+import {
+  onPostHogReady,
+  POSTHOG_OPTIONS,
+  POSTHOG_TOKEN,
+  syncPostHogConsent,
+} from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { registerWebMcpTools } from "../lib/webmcp.ts";
 import appCss from "../styles/app.css?url";
@@ -101,13 +113,90 @@ function RootComponent() {
       <Outlet />
     </RootDocument>
   );
-  return clerkPublishableKey ? (
-    <ClerkProvider publishableKey={clerkPublishableKey} localization={CLERK_COPY}>
+  const appWithPostHog = POSTHOG_TOKEN ? (
+    <PostHogProvider apiKey={POSTHOG_TOKEN} options={POSTHOG_OPTIONS}>
+      <PostHogBridge clerkEnabled={Boolean(clerkPublishableKey)} />
       {app}
-    </ClerkProvider>
+    </PostHogProvider>
   ) : (
     app
   );
+
+  return clerkPublishableKey ? (
+    <ClerkProvider publishableKey={clerkPublishableKey} localization={CLERK_COPY}>
+      {appWithPostHog}
+    </ClerkProvider>
+  ) : (
+    appWithPostHog
+  );
+}
+
+function PostHogBridge({ clerkEnabled }: { clerkEnabled: boolean }) {
+  const posthog = usePostHog();
+  const [ready, setReady] = useState(false);
+  const [analyticsConsent, setAnalyticsConsent] = useState(false);
+
+  useEffect(() => {
+    setAnalyticsConsent(hasAnalyticsConsent());
+    const unsubscribeReady = onPostHogReady(() => {
+      setReady(true);
+    });
+    const onConsentChange = (event: Event) => {
+      const detail = (event as CustomEvent<ConsentRecord | undefined>).detail;
+      const allowed =
+        typeof detail?.analytics === "boolean" ? detail.analytics : hasAnalyticsConsent();
+      setAnalyticsConsent(allowed);
+      if (posthog) syncPostHogConsent(posthog, allowed);
+    };
+    window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+    return () => {
+      unsubscribeReady();
+      window.removeEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+    };
+  }, [posthog]);
+
+  if (!ready || !clerkEnabled || !analyticsConsent) return null;
+  return <PostHogIdentity />;
+}
+
+function PostHogIdentity() {
+  const { isLoaded, user } = useUser();
+  const posthog = usePostHog();
+  const identifiedUserId = useRef<string | null>(null);
+  const userId = user?.id;
+  const email = user?.primaryEmailAddress?.emailAddress;
+  const name = user?.fullName;
+  const username = user?.username;
+
+  useEffect(() => {
+    if (!isLoaded || !posthog || !hasAnalyticsConsent()) return;
+
+    const resetPreservingConsent = () => {
+      posthog.reset();
+      if (hasAnalyticsConsent()) {
+        // `reset()` restores the default opted-out state under `opt_out_capturing_by_default`.
+        posthog.opt_in_capturing({ captureEventName: false });
+      }
+    };
+
+    if (!userId) {
+      if (identifiedUserId.current) resetPreservingConsent();
+      identifiedUserId.current = null;
+      return;
+    }
+
+    if (identifiedUserId.current === userId) return;
+    if (identifiedUserId.current) resetPreservingConsent();
+
+    posthog.identify(userId, {
+      ...(email ? { email } : {}),
+      ...(name ? { name } : {}),
+      ...(username ? { username } : {}),
+    });
+    identifiedUserId.current = userId;
+  }, [email, isLoaded, name, posthog, userId, username]);
+
+  return null;
 }
 
 function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEnabled: boolean }) {

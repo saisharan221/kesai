@@ -2,7 +2,14 @@
 // header when a post has no image), category pills and the author · date · reading-time line.
 import { button, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { blogImageSrcSet, blogImageUrl, formatBlogDate } from "../lib/blog.ts";
+import {
+  blogImageSrcSet,
+  blogImageUrl,
+  formatAuthorByline,
+  formatBlogDate,
+  resolveBlogAuthors,
+  splitAuthorNames,
+} from "../lib/blog.ts";
 import type { BlogAuthor, BlogPostSummary, BlogTerm } from "../lib/wordpress.server.ts";
 
 export function RssIcon({ size = 14, className }: { size?: number; className?: string }) {
@@ -65,6 +72,22 @@ function AuthorAvatar({ author, size }: { author: BlogAuthor; size: number }) {
       />
     );
   }
+  const names = splitAuthorNames(author.name);
+  if (names.length > 1) {
+    return (
+      <span aria-hidden="true" className="flex shrink-0 items-center -space-x-1.5">
+        {names.slice(0, 3).map((name) => (
+          <span
+            key={name}
+            className="flex shrink-0 items-center justify-center rounded-full bg-surface-3 text-2xs font-semibold text-fg-muted ring-2 ring-canvas"
+            style={{ width: size, height: size }}
+          >
+            {name.charAt(0).toUpperCase()}
+          </span>
+        ))}
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden="true"
@@ -76,17 +99,29 @@ function AuthorAvatar({ author, size }: { author: BlogAuthor; size: number }) {
   );
 }
 
+export function resolvePostAuthors(
+  post: Pick<BlogPostSummary, "author" | "authors">,
+): BlogAuthor[] {
+  if (post.authors && post.authors.length > 0) return post.authors;
+  if (post.author) return resolveBlogAuthors(post.author.name);
+  return [];
+}
+
 /** `Author · 3 Dec 2026 · 5 min read`. */
 export function PostMeta({
   post,
   avatar = 22,
   className,
 }: {
-  post: Pick<BlogPostSummary, "author" | "publishedAt" | "readingMinutes">;
+  post: Pick<BlogPostSummary, "author" | "authors" | "publishedAt" | "readingMinutes">;
   avatar?: number;
   className?: string;
 }) {
   const date = formatBlogDate(post.publishedAt);
+  const authors = resolvePostAuthors(post);
+  const byline = authors.length > 0 ? formatAuthorByline(authors) : (post.author?.name ?? "");
+  const avatarAuthor: BlogAuthor | null =
+    authors.length === 1 ? (authors[0] ?? null) : byline ? { name: byline, avatarUrl: null } : null;
   return (
     <div
       className={cn(
@@ -94,11 +129,11 @@ export function PostMeta({
         className,
       )}
     >
-      {post.author && (
+      {avatarAuthor && byline && (
         <>
           <span className="flex min-w-0 items-center gap-2">
-            <AuthorAvatar author={post.author} size={avatar} />
-            <span className="truncate font-medium text-fg-muted">{post.author.name}</span>
+            <AuthorAvatar author={avatarAuthor} size={avatar} />
+            <span className="truncate font-medium text-fg-muted">{byline}</span>
           </span>
           <span aria-hidden="true">·</span>
         </>
@@ -235,6 +270,46 @@ export function FeaturedPost({ post }: { post: BlogPostSummary }) {
 }
 
 export const VIDENTIC_CTA_URL = "https://videntic.com";
+
+/**
+ * Compact author byline card(s) shown at the bottom of a blog post. Renders one card for a solo
+ * post (Keenan Arsianto or Saisharan Raja) or side-by-side cards for co-authored posts.
+ */
+export function AuthorBylineCard({
+  authors,
+  className,
+}: {
+  authors: readonly BlogAuthor[];
+  className?: string;
+}) {
+  const profiles = authors.filter((a) => Boolean(a.bio || a.role));
+  if (profiles.length === 0) return null;
+  const label = profiles.length === 1 ? "Written by" : "Written by";
+  return (
+    <section aria-label={label} className={className}>
+      <p className="meta-label">{label}</p>
+      <div
+        className={cn("mt-3 grid gap-3", profiles.length > 1 ? "sm:grid-cols-2" : "grid-cols-1")}
+      >
+        {profiles.map((author) => (
+          <div
+            key={author.id ?? author.name}
+            className="flex items-start gap-3.5 rounded-card bg-surface p-4.5 shadow-tile"
+          >
+            <AuthorAvatar author={author} size={36} />
+            <div className="min-w-0">
+              <p className="text-sm font-semibold tracking-[-0.015em] text-fg">{author.name}</p>
+              {author.role && <p className="mt-0.5 text-meta text-fg-subtle">{author.role}</p>}
+              {author.bio && (
+                <p className="mt-2 text-meta leading-relaxed text-fg-muted">{author.bio}</p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 /**
  * Editorial "Powered by Videntic" CTA shown on every blog page with a clean dofollow link
