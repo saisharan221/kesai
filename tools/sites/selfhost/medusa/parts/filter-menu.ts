@@ -39,7 +39,7 @@ async function open(page: Page) {
 
 const spec: PartSpec = {
   site: "medusa",
-  screen: "filter-menu",
+  screen: "products",
   part: "filter-menu",
   lock: LOCK,
   checkout: CHECKOUT,
