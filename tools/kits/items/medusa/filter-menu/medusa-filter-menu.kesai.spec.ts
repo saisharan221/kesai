@@ -13,7 +13,7 @@
  * axe runs on the open part through @axe-core/playwright (a devDependency of the kit). Every rule
  * the original violated must pass, and the kit must add no violation the original didn't have.
  *
- *   KESAI_URL=http://localhost:5173/command-menu npx playwright test filter-menu.kesai.spec.ts
+ *   KESAI_URL=http://localhost:5173/command-menu npx playwright test medusa-filter-menu.kesai.spec.ts
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";

@@ -19,10 +19,6 @@
     {
       "check": "full-time-reachable",
       "note": "Each time is a <time datetime> with the full date as hidden text, so it isn't only in a pointer-hover tooltip."
-    },
-    {
-      "check": "focus-visible",
-      "note": "Show more shows Medusa's focus ring when it has keyboard focus."
     }
   ],
   "sourceFiles": [

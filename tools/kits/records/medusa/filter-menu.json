@@ -7,7 +7,7 @@
   "files": [
     "components/medusa-ui.tsx",
     "components/medusa-filter-menu.tsx",
-    "tests/filter-menu.kesai.spec.ts"
+    "tests/medusa-filter-menu.kesai.spec.ts"
   ],
   "fixes": [
     {
@@ -57,5 +57,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:1ca8786e694781fcb158893522a7aafdbcd3b3290b087b44c0dd976f74e76cac"
+  "hash": "kh1:sha256:502c99ae438b6a8999f0c593f95e2022cc4bcf91ac33d3db9ecaff444272a167"
 }

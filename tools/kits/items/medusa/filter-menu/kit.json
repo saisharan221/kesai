@@ -72,9 +72,9 @@
       "type": "registry:component"
     },
     {
-      "path": "filter-menu.kesai.spec.ts",
+      "path": "medusa-filter-menu.kesai.spec.ts",
       "type": "registry:file",
-      "target": "~/tests/filter-menu.kesai.spec.ts"
+      "target": "~/tests/medusa-filter-menu.kesai.spec.ts"
     }
   ],
   "wiring": "Render <FilterMenu> in your table's toolbar with the fields not yet filtered on; add the chosen one in onSelect.",

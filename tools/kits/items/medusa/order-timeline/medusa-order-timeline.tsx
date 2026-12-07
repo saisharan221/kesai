@@ -36,7 +36,6 @@
 //   events-are-a-list: the events are an ordered list (<ol>), each event one <li>.
 //   full-time-reachable: each time is a <time datetime> carrying the full date for a screen
 //     reader, not only in a pointer-hover tooltip.
-//   focus-visible: Show more shows a focus ring.
 // The list carries `medusa-ui` (Medusa's hairline colour) and the kit's hooks:
 // data-kesai-part="order-timeline", data-kesai-item on each event's time, data-kesai-expand on
 // Show more.

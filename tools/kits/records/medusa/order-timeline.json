@@ -21,10 +21,6 @@
     {
       "check": "full-time-reachable",
       "note": "Each time is a <time datetime> with the full date as hidden text, so it isn't only in a pointer-hover tooltip."
-    },
-    {
-      "check": "focus-visible",
-      "note": "Show more shows Medusa's focus ring when it has keyboard focus."
     }
   ],
   "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
@@ -59,5 +55,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:b0bba284ff351b2a24f13846d7933e83b000a0fb0f9031015f916e964619f3ba"
+  "hash": "kh1:sha256:53da6d79e9696fe9664234b20e012be7090cb53f42050893ac3e287d88144335"
 }
