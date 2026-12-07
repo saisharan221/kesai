@@ -88,6 +88,9 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "spacing": "59px is not a spacing step: the date picker's day cells keep square with a top padding equal to their 59px width."
         }
       },
       "parts": [
@@ -103,7 +106,29 @@
           "builtWith": null,
           "notes": "Three columns in a 1040px bordered box: 280px event details, a 7-column month grid of 59px rounded day tiles (open days filled grey, closed days plain text, today marked with a dot), and a 240px column of full-width slot buttons under the day's name and a 12h/24h toggle.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "knowns-ui/calendar",
+              "score": 0.657,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Month grid with weekday headings and previous/next month arrows",
+                  "One selected day highlighted on a dark fill"
+                ],
+                "missing": [
+                  "Event details column (host, title, duration, location, timezone) beside the grid",
+                  "Days with no free slots dimmed and not selectable",
+                  "A column of time slots for the picked day, with 12h/24h switch",
+                  "Arrow-key movement across days and weeks (the original's grid takes it)"
+                ],
+                "differs": [
+                  "Cal.com's grid is part of a three-column booking flow, not a standalone date field",
+                  "Day cells are 59px squares with a dot under today; the match's cells are about 28px"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/modules/bookings/components/Booker.tsx",
             "line": 58,
@@ -233,6 +258,9 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px."
         }
       },
       "parts": [
@@ -247,7 +275,27 @@
           "builtWith": null,
           "notes": "220px menu, radius 14, 1px border, soft shadow, 4px padding; 32px rows with a 16px icon, 8px gap, 14px label; Delete in red below a 1px rule; opens under the … button, right-aligned.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "hextaui/dropdown-menu-demo",
+              "score": 0.56,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Menu opened from a trigger button, positioned under it and aligned to its right edge",
+                  "Arrow keys move a highlight through the rows; Enter runs one; Escape closes and returns focus"
+                ],
+                "missing": [
+                  "An icon before each label (pencil, copy, code, trash)",
+                  "A rule before the destructive Delete row, which is red"
+                ],
+                "differs": [
+                  "Rows are 32px with a 10px radius; the match's rows are tighter",
+                  "Cal.com's trigger is the third button of a three-button group"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
             "line": 284,
@@ -309,7 +357,27 @@
           "builtWith": null,
           "notes": "640px panel near the top of a dimmed page, radius 6, large shadow: a search row with a 16px icon and a 1px rule under it, bold upper-case 12px group headings, 40px rows (14px text, highlighted row grey with a left bar), a footer of key hints.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "blocks-so/command-menu-02",
+              "score": 0.669,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Search field above grouped results with group headings",
+                  "Arrow keys move one highlighted row while focus stays in the field; Enter runs it",
+                  "Right-aligned shortcut hints on rows"
+                ],
+                "missing": [
+                  "Results that come from the account (event types, bookings by name) as well as fixed pages",
+                  "Opening with ⌘K from anywhere in the app"
+                ],
+                "differs": [
+                  "Cal.com's group headings are role=option, so they take part in arrow movement; cmdk skips them"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/modules/shell/Kbar.tsx",
             "line": 332,
@@ -385,7 +453,28 @@
           "builtWith": null,
           "notes": "560px dialog, radius 12, 32px padding: a 20px title and muted subtitle, 14px labels over 32px inputs (the URL field carries a /mara/ prefix, duration a minutes suffix), a small rich-text box, and a footer under a rule with Close and a dark Continue.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "blocks-so/dialog-10",
+              "score": 0.682,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Modal form with a title, subtitle, labelled fields and a footer with Cancel and a dark primary button",
+                  "Title, description and location-style fields stacked full width"
+                ],
+                "missing": [
+                  "URL field with a fixed /owner/ prefix whose slug follows the title as you type",
+                  "Duration field with a minutes suffix",
+                  "Bold and Italic toolbar above the description"
+                ],
+                "differs": [
+                  "Cal.com's footer sits on a grey band under a rule; the match's buttons sit on the dialog fill",
+                  "The match has date and time pickers this dialog does not"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/features/eventtypes/components/CreateEventTypeForm.tsx",
             "line": 21,
@@ -460,7 +549,26 @@
           "builtWith": null,
           "notes": "1120px dialog, 40px padding: a 24px heading and muted line, then four 248px cards (radius 8, muted fill, 24px padding), each a 198x171 line diagram over a 16px bold name and a 14px muted sentence.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "chakra-ui/dialog",
+              "score": 0.638,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal dialog with a title and supporting line, Escape to close and a focus trap"
+                ],
+                "missing": [
+                  "Four option cards in a row, each a line illustration over a name and one sentence",
+                  "Cards that act as buttons and move on to the chosen embed's code",
+                  "A 1120px wide layout"
+                ],
+                "differs": [
+                  "The match is a narrow text dialog with footer buttons; Cal.com's has no footer"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/modules/embed/components/Embed.tsx",
             "line": 199,
@@ -524,7 +632,27 @@
           "builtWith": null,
           "notes": "A grey column: the user menu and search on top, then 40px links (16px icon, 14px label), the current one on a darker grey fill (radius 6); Bookings carries an amber count badge; Apps and Insights unfold their sub-links.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "siteplane/sidebar-demo",
+              "score": 0.566,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Fixed left column with a workspace/user switcher on top, a search entry, then icon + label links",
+                  "Current link on a grey fill; collapsible groups"
+                ],
+                "missing": [
+                  "A count badge on a link (Bookings shows unconfirmed bookings)",
+                  "Utility links and a copyright line pinned to the bottom"
+                ],
+                "differs": [
+                  "Cal.com's column is 224px on #f6f7f9 with 32px links; the match is wider with section headings",
+                  "Cal.com's user menu shows an avatar with a presence dot"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/modules/shell/navigation/Navigation.tsx",
             "line": 230,
@@ -652,6 +780,9 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px."
         }
       },
       "parts": [
@@ -667,7 +798,28 @@
           "builtWith": null,
           "notes": "Opens under an 800px field: radius 8, 1px border, soft shadow; grey upper-case group labels, 36px rows with a 14px icon and 14px label; the current place in a darker row with a check.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "chakra-ui/select",
+              "score": 0.773,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Read-only select that opens a list under a full-width field",
+                  "Options grouped under headings; current option marked",
+                  "Arrow keys move, Enter picks, Escape closes with focus kept on the field"
+                ],
+                "missing": [
+                  "An icon before every option and in the field for the picked one",
+                  "A remove (×) button beside the field"
+                ],
+                "differs": [
+                  "Chakra's highlight is exposed through aria-activedescendant; Cal.com's is visual only",
+                  "Cal.com's list is 248px tall and scrolls; option rows 36px"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/features/form/components/LocationSelect.tsx",
             "line": 83,
@@ -730,7 +882,26 @@
           "builtWith": null,
           "notes": "256px column of 50px links, 4px apart: a 16px icon, a 14px title with a 12px grey summary under it; the current one on a grey fill (radius 8) with a chevron at the right.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "hextaui/tabs-demo",
+              "score": 0.611,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A set of section switches with one current item on a filled background"
+                ],
+                "missing": [
+                  "Vertical layout with a one-line summary under each title",
+                  "Each item a real link (?tabName=…) carrying aria-current, not a tab",
+                  "A chevron on the current item and a 16px icon on each"
+                ],
+                "differs": [
+                  "The match is a horizontal tab list with arrow-key roving focus; Cal.com's links are each in the Tab order"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/modules/event-types/components/EventTypeLayout.tsx",
             "line": 57,
@@ -856,6 +1027,10 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px.",
+          "spacing": "6px is real: the sidebar links and menu rows use 6px vertical padding (6px 8px), a half step on the 4px grid."
         }
       },
       "parts": [
@@ -952,6 +1127,9 @@
               ],
               "checkedAt": "2026-12-07T01:54:53.460Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no form previews; nothing pairs a day-by-day on/off switch with editable time ranges per day, copy-to-days and a timezone."
           }
         },
         {
@@ -966,7 +1144,26 @@
           "builtWith": null,
           "notes": "768px two-pane dialog, radius 12: a month calendar (42px day tiles, open days filled grey) under the title on the left; a 1px rule; on the right, once days are picked, a 09:00–17:00 range, a Mark unavailable switch and Close / Add Override.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.629,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Modal dialog with a title, form content and a footer with Cancel and a primary button"
+                ],
+                "missing": [
+                  "A month calendar for picking one or more dates",
+                  "Time range rows with add and remove buttons, and a 'Mark unavailable (All day)' switch",
+                  "Two-column layout: calendar left, time ranges right"
+                ],
+                "differs": [
+                  "The match is a narrow text form; Cal.com's dialog is wide enough for a calendar beside the ranges"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/features/schedules/components/DateOverrideInputDialog.tsx",
             "line": 22,
@@ -1097,6 +1294,9 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "typeSizes": "8px is real: the sidebar's copyright line (© 2026 Cal.com, Inc. v.6.2.0-sh) is set at 8px."
         }
       },
       "parts": [
@@ -1112,7 +1312,26 @@
           "builtWith": null,
           "notes": "Five options in a grey track (radius 10, 2px padding); the picked one is a white raised segment with a 1px border; 14px labels, 28px tall.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "react-aria-components/tabs",
+              "score": 0.506,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A row of options on a shared track with the current one raised on a white pill",
+                  "Arrow keys move between options and one is current at a time"
+                ],
+                "missing": [
+                  "Nothing below it: Cal.com's options filter one list, there are no tab panels"
+                ],
+                "differs": [
+                  "Cal.com's switch is a radio group where arrows move focus without picking; React Aria's tabs select on arrow",
+                  "Cal.com's track is #f3f4f6 with 32px height and 8px radius"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/modules/bookings/components/BookingListContainer.tsx",
             "line": 167,
@@ -1183,7 +1402,26 @@
           "builtWith": null,
           "notes": "560px dialog, radius 16: a 20px display title, a grey warning line, a labelled 80px reason box, then Close and a dark Reject the booking button in a footer.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "blocks-so/dialog-04",
+              "score": 0.765,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Small modal with a title, a supporting line, one labelled field and a confirming button",
+                  "Escape closes and a close (×) button sits top right"
+                ],
+                "missing": [
+                  "The field is an optional multi-line textarea with '(Optional)' after the label",
+                  "A footer band with Close and a dark Reject the booking button"
+                ],
+                "differs": [
+                  "The match's single button spans the width; Cal.com's two buttons sit at the right of a grey footer"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/components/dialog/RejectionReasonDialog.tsx",
             "line": 17,
