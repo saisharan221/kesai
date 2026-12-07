@@ -2,7 +2,7 @@
  * Drives a render of the part into each captured state, using only the adapter. These are the
  * same recipes the capture used on the original (see each state's note in site.json):
  *
- *   default   opened from the trigger
+ *   default   opened from the trigger (clicked when the note says it was "pressed")
  *   selected  Arrow Down ×3
  *   hover     pointer over the 4th row (a dialog: its first link or button)
  *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
@@ -40,16 +40,17 @@ export function queryOf(note: string | undefined): string {
   return /typed\s+"([^"]+)"/i.exec(n)?.[1] ?? /"([^"]+)"\s+typed/i.exec(n)?.[1] ?? "a";
 }
 
-async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
-  if (!phone) {
+async function open(page: Page, a: Adapter, phone: boolean, click = false): Promise<void> {
+  if (!phone && !click) {
     await openPart(page, a);
     return;
   }
-  // No keyboard shortcut on a phone: tap the trigger.
+  // No keyboard shortcut on a phone: tap the trigger. Also used when the capture clicked it
+  // ("Status pressed: …"), since a keyboard open highlights the first row and a click doesn't.
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   await ensureClosed(page, a);
   await page
-    .locator(a.phoneTrigger ?? a.trigger)
+    .locator((phone && a.phoneTrigger) || a.trigger)
     .first()
     .click();
   await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
@@ -250,7 +251,8 @@ export async function driveState(
     await page.waitForTimeout(600);
     return null;
   }
-  await open(page, a, phone);
+  const clicked = state.state === "default" && /\bpressed\b/i.test(state.note ?? "");
+  await open(page, a, phone, clicked);
   const part = page.locator(a.part).first();
   if (state.state !== "default" && (await targetState(page, a, state.state))) {
     await page.addStyleTag({ content: FREEZE_CSS });

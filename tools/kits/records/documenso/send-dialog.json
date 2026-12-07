@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/send-dialog.json",
+  "registryPath": "r/documenso/send-dialog.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/send-dialog.json",
+  "files": [
+    "components/documenso-send-dialog.tsx",
+    "tests/send-dialog.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired: <DocumensoSendDialog onSend /> is the Send Document button and its dialog. Or open <SendDialog open onOpenChange onSend /> from your own button.",
+  "theme": "Scoped --ksd-* variables, light and dark (.dark or the system). For 4.5:1 in light the unchosen tab text is #556170, not #64748b.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/send-dialog.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:dcedec450c8d36996a379559c173af351a32878fe6dcf9e1e7b342db289c8a22"
+}

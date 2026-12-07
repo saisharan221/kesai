@@ -17,12 +17,17 @@
     "builderSawSource": false
   },
   "dependencies": ["@radix-ui/react-dialog@^1.1.6", "lucide-react"],
-  "devDependencies": [],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {
       "path": "documenso-send-dialog.tsx",
       "type": "registry:component"
+    },
+    {
+      "path": "send-dialog.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/send-dialog.kesai.spec.ts"
     }
   ],
   "wiring": "Works unwired: <DocumensoSendDialog onSend /> is the Send Document button and its dialog. Or open <SendDialog open onOpenChange onSend /> from your own button.",

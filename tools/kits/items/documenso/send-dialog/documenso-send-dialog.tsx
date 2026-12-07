@@ -163,6 +163,9 @@ const CSS = `
   --ksd-quiet-shadow: var(--ksd-tab-shadow);
   background: var(--ksd-bg); color: var(--ksd-text); box-shadow: var(--ksd-tab-shadow);
 }
+.ksd-tab:focus-visible:not([data-quiet]) {
+  box-shadow: 0 0 0 2px var(--ksd-bg), 0 0 0 4px var(--ksd-ring);
+}
 .ksd-tab:hover { color: var(--ksd-text); }
 .ksd-panel { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; border-radius: 4px; }
 .ksd-field { display: flex; flex-direction: column; }

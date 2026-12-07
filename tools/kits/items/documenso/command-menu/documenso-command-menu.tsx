@@ -54,7 +54,7 @@ const VARS_LIGHT = `
   --kdk-footer: #f8fafc;
   --kdk-mark: rgba(162, 231, 113, 0.4);
   --kdk-ring: #64748b;
-  --kdk-backdrop: rgba(255, 255, 255, 0.8);
+  --kdk-backdrop: rgba(15, 23, 42, 0.4);
   --kdk-shadow: 0 10px 38px -10px rgba(15, 23, 42, 0.25), 0 10px 20px -15px rgba(15, 23, 42, 0.2);`;
 
 const VARS_DARK = `
@@ -69,7 +69,7 @@ const VARS_DARK = `
   --kdk-footer: #2b2b2b;
   --kdk-mark: rgba(162, 231, 113, 0.25);
   --kdk-ring: #a2e771;
-  --kdk-backdrop: rgba(38, 38, 38, 0.8);
+  --kdk-backdrop: rgba(247, 247, 247, 0.4);
   --kdk-shadow: 0 10px 38px -10px rgba(0, 0, 0, 0.6), 0 10px 20px -15px rgba(0, 0, 0, 0.5);`;
 
 const CSS = `
@@ -86,7 +86,7 @@ const CSS = `
 .kdk-overlay {
   position: fixed; inset: 0; z-index: 50;
   background: var(--kdk-backdrop);
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
   animation: kdk-fade 150ms ease-out;
 }
 .kdk-dialog {

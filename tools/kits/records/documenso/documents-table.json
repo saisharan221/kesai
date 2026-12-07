@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "table"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/documents-table.json",
+  "registryPath": "r/documenso/documents-table.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/documents-table.json",
+  "files": [
+    "components/documenso-documents-table.tsx",
+    "tests/documents-table.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired with eight fictional rows. Pass documents, onAction(id, action) and onBulk(action, ids); titles link to each row's href.",
+  "theme": "Documenso's measured look as scoped --kdt-* variables (light, and dark via .dark or the system). Initials darkened for 4.5:1: waiting #985d06, opened #4461a8, done #3f7c14.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/documents-table.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:1a8a78cce70579ded2bf16f4811ceb934598c014b472d7e6106dbdba367aa842"
+}

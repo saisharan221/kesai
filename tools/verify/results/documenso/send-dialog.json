@@ -1,0 +1,510 @@
+{
+  "behaviour": {
+    "passed": 7,
+    "total": 9,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": false,
+        "note": "1 of 7 Tab stops gain no outline or box-shadow when focused (button \"Email\")",
+        "kind": "keyboard"
+      },
+      {
+        "id": "send-tabs-arrows",
+        "pass": false,
+        "note": "No automated check exists for \"send-tabs-arrows\"",
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-valid-attr-value",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.93,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.95
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.9
+      }
+    ],
+    "size": {
+      "score": 0.998,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 512,
+            "h": 497
+          },
+          "original": {
+            "w": 512,
+            "h": 496
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 512,
+            "h": 497
+          },
+          "original": {
+            "w": 512,
+            "h": 496
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 512,
+            "h": 497
+          },
+          "original": {
+            "w": 512,
+            "h": 496
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T05:01:19.948Z",
+  "kitHash": "kh1:sha256:dcedec450c8d36996a379559c173af351a32878fe6dcf9e1e7b342db289c8a22",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/send-dialog/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/send-dialog/kit-default-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/send-dialog/kit-focus-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 7,
+      "total": 9,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "dialog-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "send-tabs-arrows",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-valid-attr-value",
+          "pass": false,
+          "note": "axe aria-valid-attr-value (critical): ARIA attributes must conform to valid values",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T05:01:24.611Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3496/demo/?part=documenso/send-dialog&embed",
+      "checkedAt": "2026-12-07T05:01:19.948Z",
+      "kitHash": "kh1:sha256:dcedec450c8d36996a379559c173af351a32878fe6dcf9e1e7b342db289c8a22",
+      "behaviour": {
+        "passed": 7,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Email",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Send Document",
+              "labelledby": "radix-_r_1_"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Send Document",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "1 of 7 Tab stops gain no outline or box-shadow when focused (button \"Email\")",
+            "observed": [
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Message placeholders\"",
+                "visible": true
+              },
+              {
+                "name": "textarea \"Hi, the agreement is attached for signature. Thanks, Mara\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cancel\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Send\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Email\"",
+                "visible": false
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "send-tabs-arrows",
+            "pass": false,
+            "note": "No automated check exists for \"send-tabs-arrows\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "focus.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "focus.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 93,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.975,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 497
+              },
+              "original": {
+                "w": 512,
+                "h": 496
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 497
+              },
+              "original": {
+                "w": 512,
+                "h": 496
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 90,
+            "structure": 0.943,
+            "colour": 0.993,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 512,
+                "h": 497
+              },
+              "original": {
+                "w": 512,
+                "h": 496
+              }
+            },
+            "render": "kit-focus-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.998
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Send Document, Recipients will be able to sign the document once sent",
+              "tab, Email, selected, 1 control, position 1, set size 2"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Reply To Email (Optional)"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Subject (Optional), Please sign: Venue hire agreement – Saltmarsh Hall"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Send Document, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T05:01:24.591Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/documenso/site.json",
+      "checkedAt": "2026-12-07T05:01:24.611Z",
+      "behaviour": {
+        "passed": 7,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "send-tabs-arrows",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "pass": false,
+            "note": "axe aria-valid-attr-value (critical): ARIA attributes must conform to valid values",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "button, Send Document, not expanded, has popup dialog",
+              "dialog, Send Document, Recipients will be able to sign the document once sent",
+              "tab, Email, selected, position 1, set size 2",
+              "tablist, orientated horizontally"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Reply To Email (Optional), not invalid"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Subject (Optional), Please sign: Venue hire agreement – Saltmarsh Hall, not invalid"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Send Document, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:41:38.285Z"
+      }
+    }
+  ]
+}

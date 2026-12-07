@@ -286,7 +286,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:53:29.132Z",
+  "checkedAt": "2026-12-07T05:03:20.107Z",
   "kitHash": "kh1:sha256:2d07689a62e24c7ebc077d7db3658ab0ce10daf840bd55a62c721cecf172cd44",
   "renders": [
     {
@@ -429,14 +429,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:53:35.420Z"
+    "checkedAt": "2026-12-07T05:03:26.409Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/signature-pad&embed",
-      "checkedAt": "2026-12-07T04:53:29.132Z",
+      "checkedAt": "2026-12-07T05:03:20.107Z",
       "kitHash": "kh1:sha256:2d07689a62e24c7ebc077d7db3658ab0ce10daf840bd55a62c721cecf172cd44",
       "behaviour": {
         "passed": 13,
@@ -907,14 +907,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:53:35.402Z"
+        "checkedAt": "2026-12-07T05:03:26.384Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T04:53:35.420Z",
+      "checkedAt": "2026-12-07T05:03:26.409Z",
       "behaviour": {
         "passed": 8,
         "total": 13,

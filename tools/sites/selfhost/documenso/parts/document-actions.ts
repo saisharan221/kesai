@@ -46,7 +46,7 @@ const spec: PartSpec = {
     {
       state: "default",
       variants: ["light", "dark", "phone"],
-      note: "The first row's ⋯ (Venue hire agreement, a draft): eleven actions in two groups",
+      note: "The first row's ⋯ pressed (Venue hire agreement, a draft): nine actions in two groups",
     },
     {
       state: "hover",

@@ -57,7 +57,7 @@ const spec: PartSpec = {
     {
       state: "default",
       variants: ["light", "dark"],
-      note: "Send Document on the venue hire draft: Email chosen, the subject and message filled from the document",
+      note: "Send Document pressed on the venue hire draft: Email chosen, the subject and message filled from the document",
     },
     {
       state: "focus",

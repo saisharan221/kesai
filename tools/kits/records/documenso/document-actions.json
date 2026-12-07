@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/document-actions.json",
+  "registryPath": "r/documenso/document-actions.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/document-actions.json",
+  "files": [
+    "components/documenso-document-actions.tsx",
+    "tests/document-actions.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired: <DocumentActionsMenu /> shows a draft's menu. Pass document {id, title, status} and onAction(id, document); every choice also dispatches kesai:run.",
+  "theme": "Documenso's measured look as scoped --kda-* variables (light, and dark via .dark or the system), so host shadcn tokens don't restyle it.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/document-actions.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:34cab0a56a639619f143ca19f3baaf8d7ddb85fd783ce6abe05ad07bfd1f688b"
+}

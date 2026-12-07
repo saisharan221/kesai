@@ -232,7 +232,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:52:02.374Z",
+  "checkedAt": "2026-12-07T05:01:53.895Z",
   "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
   "renders": [
     {
@@ -344,14 +344,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:52:09.634Z"
+    "checkedAt": "2026-12-07T05:02:01.058Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/recipients-editor&embed",
-      "checkedAt": "2026-12-07T04:52:02.374Z",
+      "checkedAt": "2026-12-07T05:01:53.895Z",
       "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
       "behaviour": {
         "passed": 9,
@@ -548,7 +548,7 @@
             "state": "hover",
             "variant": "light",
             "score": 97,
-            "structure": 0.986,
+            "structure": 0.985,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -589,7 +589,7 @@
             "variant": "light",
             "score": 97,
             "structure": 0.984,
-            "colour": 0.997,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -628,7 +628,7 @@
             "state": "open",
             "variant": "light",
             "score": 97,
-            "structure": 0.985,
+            "structure": 0.984,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -752,14 +752,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:52:09.580Z"
+        "checkedAt": "2026-12-07T05:02:01.042Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T04:52:09.634Z",
+      "checkedAt": "2026-12-07T05:02:01.058Z",
       "behaviour": {
         "passed": 5,
         "total": 9,

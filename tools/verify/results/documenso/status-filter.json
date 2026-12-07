@@ -1,0 +1,579 @@
+{
+  "behaviour": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-down-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-up-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "highlight-announced",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "enter-runs",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.82,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.83
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.81
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.82
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.83
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.81
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 208,
+            "h": 234
+          },
+          "original": {
+            "w": 208,
+            "h": 234
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 208,
+            "h": 234
+          },
+          "original": {
+            "w": 208,
+            "h": 234
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 208,
+            "h": 234
+          },
+          "original": {
+            "w": 208,
+            "h": 234
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 208,
+            "h": 234
+          },
+          "original": {
+            "w": 208,
+            "h": 234
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 208,
+            "h": 234
+          },
+          "original": {
+            "w": 208,
+            "h": 234
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:59:23.019Z",
+  "kitHash": "kh1:sha256:37f9d36f9598b8bf6b1e143ff1c0ff83726ec29e76ad693ffe915860ad2f74da",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/status-filter/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/status-filter/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/documenso/status-filter/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/status-filter/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/status-filter/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 5,
+      "total": 9,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-down-moves",
+          "pass": false,
+          "note": "highlight \"1. Inbox0\" → \"1. Inbox0\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-up-moves",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "highlight-announced",
+          "pass": false,
+          "note": "focus is not on the highlighted row",
+          "kind": "keyboard"
+        },
+        {
+          "id": "enter-runs",
+          "pass": false,
+          "note": "Enter on the first row did nothing visible",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T04:59:27.700Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3496/demo/?part=documenso/status-filter&embed",
+      "checkedAt": "2026-12-07T04:59:23.019Z",
+      "kitHash": "kh1:sha256:37f9d36f9598b8bf6b1e143ff1c0ff83726ec29e76ad693ffe915860ad2f74da",
+      "behaviour": {
+        "passed": 9,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Status",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Inbox",
+              "to": "Pending"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Inbox"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": true,
+            "observed": {
+              "activeDescendant": "_r_0_-row-1",
+              "highlightedId": "_r_0_-row-1",
+              "highlightedRole": "option",
+              "highlightedAriaSelected": "false",
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "Pending",
+              "runs": [
+                "pending"
+              ],
+              "urlBefore": "http://localhost:3496/demo/?part=documenso/status-filter&embed",
+              "urlAfter": "http://localhost:3496/demo/?part=documenso/status-filter&embed",
+              "pageChanged": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Status",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "div \"Status\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 82,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 83,
+            "structure": 0.897,
+            "colour": 0.99,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 208,
+                "h": 234
+              },
+              "original": {
+                "w": 208,
+                "h": 234
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 81,
+            "structure": 0.881,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 208,
+                "h": 234
+              },
+              "original": {
+                "w": 208,
+                "h": 234
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 82,
+            "structure": 0.882,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 208,
+                "h": 234
+              },
+              "original": {
+                "w": 208,
+                "h": 234
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 83,
+            "structure": 0.897,
+            "colour": 0.99,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 208,
+                "h": 234
+              },
+              "original": {
+                "w": 208,
+                "h": 234
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 81,
+            "structure": 0.88,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 208,
+                "h": 234
+              },
+              "original": {
+                "w": 208,
+                "h": 234
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-enter",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "dialog, Status",
+              "listbox, Status, orientated vertically, active descendant Inbox, 0, multi-selectable"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Pending, 3, not selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "option, Completed, 2, not selected"
+            ],
+            "via": "aria-activedescendant"
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Status, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:59:27.683Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/documenso/site.json",
+      "checkedAt": "2026-12-07T04:59:27.700Z",
+      "behaviour": {
+        "passed": 5,
+        "total": 9,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": false,
+            "note": "highlight \"1. Inbox0\" → \"1. Inbox0\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "focus is not on the highlighted row",
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": false,
+            "note": "Enter on the first row did nothing visible",
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-enter",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "button, Status, not expanded, has popup dialog",
+              "dialog"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Status, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:39:12.041Z"
+      }
+    }
+  ]
+}

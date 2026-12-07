@@ -1,0 +1,25 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/command-menu.json",
+  "registryPath": "r/documenso/command-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/command-menu.json",
+  "files": [
+    "components/documenso-command-menu.tsx",
+    "components/documenso-command-menu-data.ts",
+    "tests/documenso-command-menu.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired: <DocumensoCommandMenu onRun /> renders the Search button and dialog (⌘K opens it), or render <CommandMenu open onOpenChange groups onRun /> yourself.",
+  "theme": "Documenso's look as scoped --kdk-* variables (light; dark via .dark or the system). Deviation for 4.5:1: light muted text is #5e6c80, not #64748b.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/command-menu.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:9f29b40e9c39df8e1b47d8c1cf473a35bddacfd29dff46bf7424ce1ce41ab9ad"
+}

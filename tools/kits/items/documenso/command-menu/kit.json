@@ -26,8 +26,14 @@
     {
       "path": "documenso-command-menu-data.ts",
       "type": "registry:component"
+    },
+    {
+      "path": "documenso-command-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/documenso-command-menu.kesai.spec.ts"
     }
   ],
   "wiring": "Works unwired: <DocumensoCommandMenu onRun /> renders the Search button and dialog (⌘K opens it), or render <CommandMenu open onOpenChange groups onRun /> yourself.",
-  "theme": "Documenso's look as scoped --kdk-* variables (light; dark via .dark or the system). Deviation for 4.5:1: light muted text is #5e6c80, not #64748b."
+  "theme": "Documenso's look as scoped --kdk-* variables (light; dark via .dark or the system). Deviation for 4.5:1: light muted text is #5e6c80, not #64748b.",
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"]
 }

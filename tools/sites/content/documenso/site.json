@@ -333,7 +333,7 @@
                 "dark",
                 "phone"
               ],
-              "note": "The first row's ⋯ (Venue hire agreement, a draft): eleven actions in two groups"
+              "note": "The first row's ⋯ pressed (Venue hire agreement, a draft): nine actions in two groups"
             },
             {
               "state": "hover",
@@ -959,7 +959,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Send Document on the venue hire draft: Email chosen, the subject and message filled from the document"
+              "note": "Send Document pressed on the venue hire draft: Email chosen, the subject and message filled from the document"
             },
             {
               "state": "focus",

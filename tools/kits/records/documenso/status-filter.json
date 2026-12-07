@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/status-filter.json",
+  "registryPath": "r/documenso/status-filter.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/status-filter.json",
+  "files": [
+    "components/documenso-status-filter.tsx",
+    "tests/status-filter.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired: <DocumensoStatusFilter /> renders the button and its list with seven example statuses. Pass options, value and onChange to filter your own table.",
+  "theme": "Documenso's measured look as scoped --ksf-* variables (light, and dark via .dark or the system), so the host's shadcn tokens don't restyle it.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/status-filter.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:37f9d36f9598b8bf6b1e143ff1c0ff83726ec29e76ad693ffe915860ad2f74da"
+}

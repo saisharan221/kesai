@@ -170,6 +170,20 @@ export const DOCUMENSO_CHECKS: Record<string, Check> = {
     };
   },
 
+  // The send dialog's Email / None choice: Arrow Right from Email moves focus to None.
+  "send-tabs-arrows": async (page, a) => {
+    await openPart(page, a);
+    await page.locator(DSO_TAB(a, "Email")).first().focus();
+    await page.keyboard.press("ArrowRight");
+    await dsoPause(page, 300);
+    const now = await dsoName(page);
+    return {
+      pass: now === "None",
+      note: now === "None" ? undefined : `focus on "${now}"`,
+      observed: { now },
+    };
+  },
+
   "sig-type-with-keyboard": async (page, a) => {
     await openPart(page, a);
     await page.locator(DSO_TAB(a, "Type")).first().focus();

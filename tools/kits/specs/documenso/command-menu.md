@@ -46,8 +46,9 @@ The part is the dialog.
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Backdrop**: the page behind is dimmed and blurred (light rgba(255,255,255,0.8) with a 4px
-  blur, as the app's dialogs; dark the same idea with the dark page colour). [M][S]
+- **Backdrop**: the page behind is dimmed and blurred with a 3px blur: light rgba(15,23,42,0.4)
+  (a grey veil), dark rgba(247,247,247,0.4) (a light veil). Unlike the app's other dialogs. [M]
+  (Corrected after the first build: the spec first said white at 0.8.)
 - **Dialog**: 620 × 560, radius 8, 1px border, a soft shadow, no padding (sections pad
   themselves). [M]
 - **Search row**: 57 tall (56 + 1px bottom rule), padding 0 12px. A 16px search icon, then the
