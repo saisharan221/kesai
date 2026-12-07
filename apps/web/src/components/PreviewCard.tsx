@@ -1,5 +1,4 @@
 import type { CompareEntry } from "@cc/core";
-import { Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { LibMark } from "./CompareGrid.tsx";
 
@@ -40,12 +39,6 @@ export function PreviewCard({
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-meta text-fg-subtle">
             {e.title}
-          </span>
-        )}
-        {e.path && (
-          <span className="pointer-events-none absolute right-3 bottom-3 inline-flex h-7 items-center gap-1.5 rounded-full bg-bg/85 px-3 text-2xs font-medium text-fg opacity-0 shadow-tile backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-            <Icon name="play" size={11} />
-            Interact live
           </span>
         )}
       </div>

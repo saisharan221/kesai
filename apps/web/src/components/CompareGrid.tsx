@@ -614,11 +614,7 @@ const OPEN_LICENCE = /MIT|Apache|BSD|ISC|MPL/i;
 const factPill =
   "inline-block h-6 max-w-[12rem] truncate rounded-full bg-surface px-2.5 text-2xs leading-6";
 
-/**
- * Status cue on a live-capable stage: "Interact live" before the frame loads (a button, for touch
- * and keyboard), a pulsing "Loading live" while it boots, and "Live" once it answers.
- */
-/** How long a live preview may load before we offer Retry instead of "Loading live…" forever. */
+/** How long a live preview may load before we offer Retry instead of waiting forever. */
 export const STALL_MS = 10_000;
 
 /** True once `waiting` has held for STALL_MS; resets whenever `waiting` or `attempt` changes. */
@@ -633,6 +629,10 @@ export function useStalled(waiting: boolean, attempt: unknown): boolean {
   return stalled;
 }
 
+/**
+ * The only chrome on a live-capable stage: "Try it" for touch and keyboard readers before the frame
+ * loads, and "Didn't load · Retry" when it stalls. Nothing while it loads or once it's live.
+ */
 export function LiveCue({
   live,
   ready,
@@ -685,34 +685,23 @@ export function LiveCue({
       </div>
     );
   }
-  const state = !live ? "idle" : ready ? "ready" : "loading";
+  // No badge on a working preview: it is plainly interactive, and a "live" pill is noise. The one
+  // cue left is for readers who can't hover (touch) or are on the keyboard: a plain "Try it".
+  // One element throughout, so keyboard focus survives the switch to the live frame.
   return (
-    // One element throughout, so keyboard focus survives the idle → loading → ready swap.
     <button
       type="button"
       onClick={live ? undefined : onActivate}
       tabIndex={live ? -1 : 0}
-      data-state={state}
+      aria-label={live ? undefined : "Try this preview live"}
       className={cn(
-        "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center gap-1.5 rounded-full bg-bg/85 px-3 text-2xs font-medium text-fg shadow-tile backdrop-blur-md transition-opacity duration-200",
-        state === "idle" &&
-          "opacity-0 group-hover/tile:opacity-100 group-hover/stage:opacity-100 focus-visible:opacity-100 max-md:opacity-100",
-        state === "loading" && "pointer-events-none text-fg-muted",
-        state === "ready" &&
-          "pointer-events-none opacity-0 group-hover/tile:opacity-100 group-hover/stage:opacity-100",
+        live
+          ? "sr-only"
+          : "absolute bottom-3 left-3 z-10 inline-flex h-7 items-center rounded-full bg-bg/90 px-3 text-2xs font-medium text-fg opacity-0 shadow-tile focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
         className,
       )}
     >
-      {state === "idle" && <Icon name="play" size={11} />}
-      {state === "loading" && (
-        <span className="size-1.5 animate-pulse rounded-full bg-fg-subtle motion-reduce:animate-none" />
-      )}
-      {state === "ready" && <span className="size-1.5 rounded-full bg-accent" />}
-      {state === "idle"
-        ? "Interact live"
-        : state === "loading"
-          ? "Loading live…"
-          : "Live · interact"}
+      {live ? (ready ? "" : "Loading preview") : "Try it"}
     </button>
   );
 }
