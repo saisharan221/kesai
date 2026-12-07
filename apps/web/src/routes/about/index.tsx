@@ -92,7 +92,8 @@ function AboutPage() {
         <div className="min-w-0">
           <dt className="meta-label">Made by</dt>
           <dd className="mt-2 text-fg-muted">
-            Built and maintained by <span className="font-medium text-fg">Sai Sharan</span> (
+            Built and maintained by <span className="font-medium text-fg">Keenan Arsianto</span> and{" "}
+            <span className="font-medium text-fg">Saisharan Raja</span> (
             <span className="font-medium text-fg">Videntic</span>).
           </dd>
         </div>

@@ -1,4 +1,38 @@
-// Client-safe helpers for the `/blog` pages (formatting and WordPress.com image sizing).
+// Client-safe helpers for the `/blog` pages (bylines, formatting, and WordPress.com image sizing).
+
+/** Default Kesai editorial co-authors shown on blog posts and `/about`. */
+export const DEFAULT_BLOG_AUTHORS = ["Keenan Arsianto", "Saisharan Raja"] as const;
+export const DEFAULT_BLOG_BYLINE = "Keenan Arsianto and Saisharan Raja";
+
+const LEGACY_KESAI_AUTHOR_RE =
+  /^(sai\s*sharan(\s+raja)?|saisharan(\s+raja)?|keenan(\s+arsianto)?|kesai(\s+team)?)$/i;
+
+/**
+ * Normalize a CMS author field into a clean display byline. Blank or legacy single-founder /
+ * generic Kesai labels resolve to `Keenan Arsianto and Saisharan Raja`; explicit external guest
+ * authors pass through unchanged.
+ */
+export function normalizeBlogAuthorName(raw: string | null | undefined): string {
+  const trimmed = raw?.trim() ?? "";
+  if (!trimmed || LEGACY_KESAI_AUTHOR_RE.test(trimmed)) {
+    return DEFAULT_BLOG_BYLINE;
+  }
+  return trimmed;
+}
+
+/** Split a display byline (e.g. `Keenan Arsianto and Saisharan Raja`) into individual names. */
+export function splitAuthorNames(byline: string | readonly string[] | null | undefined): string[] {
+  if (!byline) return [];
+  if (typeof byline !== "string") {
+    return byline.flatMap((entry) => splitAuthorNames(entry));
+  }
+  const trimmed = byline.trim();
+  if (!trimmed) return [];
+  return trimmed
+    .split(/\s*(?:,\s*and\s+|\s+and\s+|\s*&\s*|,)\s*/i)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
 
 /** `3 Dec 2026` in UTC, or null for a missing or unparseable timestamp. */
 export function formatBlogDate(iso: string | null | undefined): string | null {

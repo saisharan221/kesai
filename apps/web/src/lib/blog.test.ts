@@ -2,7 +2,15 @@ import { describe, expect, it } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PoweredByVidenticCta, VIDENTIC_CTA_URL } from "../components/BlogCards.tsx";
-import { blogImageSrcSet, blogImageUrl, formatBlogDate, wasUpdated } from "./blog.ts";
+import {
+  blogImageSrcSet,
+  blogImageUrl,
+  DEFAULT_BLOG_BYLINE,
+  formatBlogDate,
+  normalizeBlogAuthorName,
+  splitAuthorNames,
+  wasUpdated,
+} from "./blog.ts";
 
 describe("blog helpers", () => {
   it("formats dates in UTC", () => {
@@ -37,5 +45,14 @@ describe("blog helpers", () => {
     expect(html).toContain(`href="${VIDENTIC_CTA_URL}"`);
     expect(html).toContain("Powered by Videntic");
     expect(html).not.toMatch(/rel="[^"]*(nofollow|ugc|sponsored)/i);
+  });
+
+  it("normalizes default/legacy author bylines and splits co-authors", () => {
+    expect(normalizeBlogAuthorName(null)).toBe(DEFAULT_BLOG_BYLINE);
+    expect(normalizeBlogAuthorName("")).toBe(DEFAULT_BLOG_BYLINE);
+    expect(normalizeBlogAuthorName("Sai Sharan")).toBe(DEFAULT_BLOG_BYLINE);
+    expect(normalizeBlogAuthorName("Kesai Team")).toBe(DEFAULT_BLOG_BYLINE);
+    expect(normalizeBlogAuthorName("Ada Lovelace")).toBe("Ada Lovelace");
+    expect(splitAuthorNames(DEFAULT_BLOG_BYLINE)).toEqual(["Keenan Arsianto", "Saisharan Raja"]);
   });
 });

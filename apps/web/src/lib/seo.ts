@@ -1,3 +1,4 @@
+import { splitAuthorNames } from "./blog.ts";
 import { OG_IMAGES } from "./og-images.ts";
 
 type JsonLd = Record<string, unknown>;
@@ -37,7 +38,7 @@ export interface SeoInput {
   article?: {
     publishedTime?: string;
     modifiedTime?: string;
-    author?: string | null;
+    author?: string | readonly string[] | null;
     section?: string | null;
     tags?: string[];
   };
@@ -97,7 +98,9 @@ export function seo({
     if (article.modifiedTime) {
       meta.push({ property: "article:modified_time", content: article.modifiedTime });
     }
-    if (article.author) meta.push({ property: "article:author", content: article.author });
+    for (const author of splitAuthorNames(article.author)) {
+      meta.push({ property: "article:author", content: author });
+    }
     if (article.section) meta.push({ property: "article:section", content: article.section });
     for (const tag of article.tags ?? []) meta.push({ property: "article:tag", content: tag });
   }
@@ -200,7 +203,7 @@ export interface BlogPostingInput {
   image?: string | null;
   publishedAt: string;
   updatedAt: string;
-  authorName?: string | null;
+  authorName?: string | readonly string[] | null;
   section?: string | null;
   keywords?: string[];
   siteName: string;
@@ -209,6 +212,13 @@ export interface BlogPostingInput {
 /** schema.org `BlogPosting` for a `/blog/<slug>` article. */
 export function blogPostingJsonLd(siteUrl: string, input: BlogPostingInput): JsonLd {
   const url = canonicalUrl(siteUrl, input.path);
+  const authorNames = splitAuthorNames(input.authorName);
+  const authorLd =
+    authorNames.length > 1
+      ? authorNames.map((name) => ({ "@type": "Person", name }))
+      : authorNames.length === 1
+        ? { "@type": "Person", name: authorNames[0] }
+        : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -219,7 +229,7 @@ export function blogPostingJsonLd(siteUrl: string, input: BlogPostingInput): Jso
     dateModified: input.updatedAt,
     ...(input.description ? { description: input.description } : {}),
     ...(input.image ? { image: [input.image] } : {}),
-    ...(input.authorName ? { author: { "@type": "Person", name: input.authorName } } : {}),
+    ...(authorLd ? { author: authorLd } : {}),
     ...(input.section ? { articleSection: input.section } : {}),
     ...(input.keywords?.length ? { keywords: input.keywords.join(", ") } : {}),
     publisher: {

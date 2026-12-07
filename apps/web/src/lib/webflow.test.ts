@@ -74,7 +74,35 @@ describe("webflow CMS mapping", () => {
       height: null,
     });
     expect(mapped?.categories).toEqual([{ slug: "announcements", name: "Announcements" }]);
-    expect(mapped?.author).toEqual({ name: "Sai Sharan", avatarUrl: null });
+    expect(mapped?.author).toEqual({ name: "Keenan Arsianto and Saisharan Raja", avatarUrl: null });
+  });
+
+  it("defaults missing or legacy Kesai authors to Keenan Arsianto and Saisharan Raja and keeps guest authors", () => {
+    const missing = mapWebflowItem(
+      {
+        id: "6b11854ee05ed57537d7dab9",
+        fieldData: { name: "No Author", slug: "no-author", "post-body": "<p>Body</p>" },
+      },
+      "https://kesai.dev",
+    );
+    expect(missing?.author).toEqual({
+      name: "Keenan Arsianto and Saisharan Raja",
+      avatarUrl: null,
+    });
+
+    const guest = mapWebflowItem(
+      {
+        id: "6b11854ee05ed57537d7daba",
+        fieldData: {
+          name: "Guest Post",
+          slug: "guest-post",
+          author: "Ada Lovelace",
+          "post-body": "<p>Body</p>",
+        },
+      },
+      "https://kesai.dev",
+    );
+    expect(guest?.author).toEqual({ name: "Ada Lovelace", avatarUrl: null });
   });
 
   it("skips drafts, archived items, and invalid slugs", () => {
