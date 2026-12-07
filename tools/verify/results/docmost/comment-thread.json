@@ -1,0 +1,350 @@
+{
+  "behaviour": {
+    "passed": 2,
+    "total": 2,
+    "checks": [
+      {
+        "id": "buttons-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.92,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.95
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.9
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.93
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.89
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 286,
+            "h": 410
+          },
+          "original": {
+            "w": 286,
+            "h": 410
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 286,
+            "h": 410
+          },
+          "original": {
+            "w": 286,
+            "h": 410
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 286,
+            "h": 410
+          },
+          "original": {
+            "w": 286,
+            "h": 410
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 286,
+            "h": 448
+          },
+          "original": {
+            "w": 286,
+            "h": 448
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 286,
+            "h": 448
+          },
+          "original": {
+            "w": 286,
+            "h": 448
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T14:38:48.836Z",
+  "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/comment-thread/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/comment-thread/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/docmost/comment-thread/kit-default-phone.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/docmost/comment-thread/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/docmost/comment-thread/kit-focus-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 0,
+      "total": 2,
+      "checks": [
+        {
+          "id": "buttons-named",
+          "pass": false,
+          "note": "1 icon buttons have no name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "1 of 2 Tab stops show neither an outline nor a box-shadow (div \"Comment\")",
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T14:47:28.676Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4142/demo/?part=docmost/comment-thread",
+      "checkedAt": "2026-12-07T14:38:48.836Z",
+      "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
+      "behaviour": {
+        "passed": 2,
+        "total": 2,
+        "checks": [
+          {
+            "id": "buttons-named",
+            "pass": true,
+            "observed": {
+              "controls": 1
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "textarea \"Reply\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Save\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 92,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.974,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 286,
+                "h": 410
+              },
+              "original": {
+                "w": 286,
+                "h": 410
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 90,
+            "structure": 0.941,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 286,
+                "h": 410
+              },
+              "original": {
+                "w": 286,
+                "h": 410
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 93,
+            "structure": 0.962,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 286,
+                "h": 410
+              },
+              "original": {
+                "w": 286,
+                "h": 410
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.956,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 286,
+                "h": 448
+              },
+              "original": {
+                "w": 286,
+                "h": 448
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.935,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 286,
+                "h": 448
+              },
+              "original": {
+                "w": 286,
+                "h": 448
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/docmost/site.json",
+      "checkedAt": "2026-12-07T14:47:28.676Z",
+      "behaviour": {
+        "passed": 0,
+        "total": 2,
+        "checks": [
+          {
+            "id": "buttons-named",
+            "pass": false,
+            "note": "1 icon buttons have no name",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "1 of 2 Tab stops show neither an outline nor a box-shadow (div \"Comment\")",
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Comments, 1 control, not expanded",
+              "complementary, Comments"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T14:13:00.534Z"
+      }
+    }
+  ]
+}
