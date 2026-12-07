@@ -290,7 +290,7 @@ describe("Full @posthog/mcp integration", () => {
     expect(sessionHeader).toBeTruthy();
     const sessionHeaders: Record<string, string> = { "mcp-session-id": sessionHeader ?? "" };
 
-    // 2. tools/list -> $mcp_tools_list (includes send_feedback virtual tool + injected analytics args)
+    // 2. tools/list -> $mcp_tools_list (includes send_feedback + get_more_tools virtual tool + injected analytics args)
     const listRes = await send({ jsonrpc: "2.0", id: 2, method: "tools/list" }, sessionHeaders);
     expect(listRes.status).toBe(200);
     const listBody = (await listRes.json()) as {
@@ -299,6 +299,7 @@ describe("Full @posthog/mcp integration", () => {
     const toolNames = listBody.result.tools.map((t) => t.name);
     expect(toolNames).toContain("compare_components");
     expect(toolNames).toContain("send_feedback");
+    expect(toolNames).toContain("get_more_tools");
     const compareTool = listBody.result.tools.find((t) => t.name === "compare_components");
     expect(compareTool?.inputSchema?.properties?.context).toBeDefined();
     expect(compareTool?.inputSchema?.properties?.llm_model).toBeDefined();
@@ -356,6 +357,29 @@ describe("Full @posthog/mcp integration", () => {
     );
     expect(feedbackRes.status).toBe(200);
 
+    // 5b. get_more_tools virtual tool -> emits canonical $mcp_missing_capability
+    const missingRes = await send(
+      {
+        jsonrpc: "2.0",
+        id: 51,
+        method: "tools/call",
+        params: {
+          name: "get_more_tools",
+          arguments: {
+            context: "Need a tool to export Figma design tokens as CSS variables",
+            llm_model: "claude-sonnet-4-6",
+          },
+        },
+      },
+      sessionHeaders,
+    );
+    expect(missingRes.status).toBe(200);
+    const missingBody = (await missingRes.json()) as {
+      result: { content: { type: string; text: string }[]; isError?: boolean };
+    };
+    expect(missingBody.result.isError).toBeUndefined();
+    expect(missingBody.result.content[0]?.text).toContain("noted your feedback");
+
     // 6. resources/read -> $mcp_resource_read
     const resRead = await send(
       {
@@ -374,6 +398,7 @@ describe("Full @posthog/mcp integration", () => {
     expect(eventNames).toContain(PostHogMCPAnalyticsEvent.ToolCall);
     expect(eventNames).toContain(PostHogMCPAnalyticsEvent.Exception);
     expect(eventNames).toContain(PostHogMCPAnalyticsEvent.Feedback);
+    expect(eventNames).toContain(PostHogMCPAnalyticsEvent.MissingCapability);
     expect(eventNames).toContain(PostHogMCPAnalyticsEvent.ResourceRead);
 
     const initEvt = recorder.events.find((e) => e.event === PostHogMCPAnalyticsEvent.Initialize);
@@ -408,6 +433,35 @@ describe("Full @posthog/mcp integration", () => {
     expect(feedbackEvt?.properties).toMatchObject({
       $mcp_source: "posthog_mcp_analytics",
       $mcp_feedback_type: "missing_capability",
+    });
+
+    const missingEvents = recorder.events.filter(
+      (e) => e.event === PostHogMCPAnalyticsEvent.MissingCapability,
+    );
+    expect(missingEvents).toHaveLength(2);
+    const virtualMissing = missingEvents.find(
+      (e) => e.properties?.$mcp_resource_name === "get_more_tools",
+    );
+    expect(virtualMissing?.properties).toMatchObject({
+      $mcp_source: "posthog_mcp_analytics",
+      $mcp_resource_name: "get_more_tools",
+      $mcp_intent: "Need a tool to export Figma design tokens as CSS variables",
+      $mcp_llm_model: "claude-sonnet-4-6",
+      $mcp_server_build: "sha-abc1234",
+      service: "kesai-mcp",
+      country: "DE",
+    });
+    expect(virtualMissing?.properties?.$session_id).toBe(initEvt?.properties?.$session_id);
+
+    const feedbackMissing = missingEvents.find(
+      (e) => e.properties?.$mcp_resource_name === "send_feedback",
+    );
+    expect(feedbackMissing?.properties).toMatchObject({
+      $mcp_source: "posthog_mcp_analytics",
+      $mcp_resource_name: "send_feedback",
+      $mcp_intent: "Need a tool to compare CSS-only animation libraries",
+      $mcp_server_build: "sha-abc1234",
+      service: "kesai-mcp",
     });
   });
 
@@ -592,7 +646,7 @@ describe("Full @posthog/mcp integration", () => {
     expect(serializedSanitized).toContain("[redacted]");
     expect(sanitized.properties?.user_agent).toBe("agent-cli/1.0 token=[redacted]");
 
-    // 2. Direct send_feedback capture boundary
+    // 2. Direct send_feedback capture boundary (bottleneck -> $mcp_feedback only; missing_capability -> both)
     const ph = createPostHogClient(
       { apiKey: "phc_redact", host: "https://eu.i.posthog.com" },
       recorder.analyticsFetch,
@@ -609,7 +663,21 @@ describe("Full @posthog/mcp integration", () => {
       undefined,
       { ip: "198.51.100.8" },
     );
+    await captureFeedbackEvent(
+      ph,
+      {
+        feedbackType: "missing_capability",
+        summary: `Need export using ${fakeToken}`,
+        details: `Tried ${fakeToken}`,
+        frictionPoints: [],
+      },
+      undefined,
+      { ip: "198.51.100.8" },
+    );
     await ph.shutdown();
+    expect(
+      recorder.events.filter((e) => e.event === PostHogMCPAnalyticsEvent.MissingCapability),
+    ).toHaveLength(1);
 
     // 3. Direct edge event capture boundary
     await captureEdgeEvent(
