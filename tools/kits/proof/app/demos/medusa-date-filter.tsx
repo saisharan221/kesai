@@ -144,10 +144,7 @@ export default function MedusaDateFilterDemo() {
                 </thead>
                 <tbody>
                   {rows.map((o) => (
-                    <tr
-                      key={o.id}
-                      className="h-12 border-[#e4e4e7] border-t dark:border-white/10"
-                    >
+                    <tr key={o.id} className="h-12 border-[#e4e4e7] border-t dark:border-white/10">
                       <td className="px-6">#{o.id}</td>
                       <td>
                         {new Date(today.getTime() - o.ago * DAY).toLocaleDateString("en-US", {

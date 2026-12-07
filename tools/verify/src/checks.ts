@@ -8,12 +8,18 @@
  */
 import { CHECKS } from "./suite.ts";
 // Loaded for what it adds to CHECKS: a toolbar's checks.
+import "./booker.ts";
 import "./colourpicker.ts";
 import "./commandbar.ts";
 import "./datepicker.ts";
 import "./disclosure.ts";
 import "./nav.ts";
 import "./presets.ts";
+import "./combobox.ts";
+import "./table.ts";
+import "./tabs.ts";
+import "./schedule.ts";
+import "./sidebar.ts";
 import "./toolbar.ts";
 
 export interface RecordedCheck {

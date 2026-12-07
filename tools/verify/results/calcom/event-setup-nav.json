@@ -1,0 +1,625 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "nav-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "current-page-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "links-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "links-tab-order",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "link-focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.88
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.91
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.99
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 256,
+            "h": 428
+          },
+          "original": {
+            "w": 256,
+            "h": 428
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:30:20.870Z",
+  "kitHash": "kh1:sha256:5ebfe5cbde014ab4b45483837f2cd572f6040ff8d61eed05b58ec103c3405e44",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-focus-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/calcom/event-setup-nav/kit-selected-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 4,
+      "total": 5,
+      "checks": [
+        {
+          "id": "nav-named",
+          "pass": false,
+          "note": "the <nav> is named \"Tabs\", which says nothing about what it navigates (the page has a second nav also named \"Tabs\")",
+          "kind": "keyboard"
+        },
+        {
+          "id": "current-page-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "links-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "links-tab-order",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "link-focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T04:30:25.931Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3441/demo/?part=calcom/event-setup-nav",
+      "checkedAt": "2026-12-07T04:30:20.870Z",
+      "kitHash": "kh1:sha256:5ebfe5cbde014ab4b45483837f2cd572f6040ff8d61eed05b58ec103c3405e44",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "nav-named",
+            "pass": true,
+            "observed": {
+              "nav": true,
+              "name": "Event type settings"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-exposed",
+            "pass": true,
+            "observed": {
+              "current": "Basics 15 mins"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "links-named",
+            "pass": true,
+            "observed": [
+              "Basics 15 mins",
+              "Availability Working hours",
+              "Limits How often you can be booked",
+              "Advanced Calendar settings & more...",
+              "Recurring Set up a repeating schedule",
+              "Apps 0 apps, 0 active",
+              "Workflows 0 active",
+              "Webhooks 0 active"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "links-tab-order",
+            "pass": true,
+            "observed": {
+              "order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "link-focus-visible",
+            "pass": true,
+            "observed": {
+              "focused": {
+                "outline": "",
+                "shadow": "rgb(138, 141, 147) 0px 0px 0px 2px"
+              },
+              "rest": {
+                "outline": "",
+                "shadow": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+              }
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 88,
+            "structure": 0.922,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 91,
+            "structure": 0.941,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 428
+              },
+              "original": {
+                "w": 256,
+                "h": 428
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Back to event types"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Basics 15 mins, current page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Availability Working hours"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": [
+              "polite: Availability"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:30:25.914Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/calcom/site.json",
+      "checkedAt": "2026-12-07T04:30:25.931Z",
+      "behaviour": {
+        "passed": 4,
+        "total": 5,
+        "checks": [
+          {
+            "id": "nav-named",
+            "pass": false,
+            "note": "the <nav> is named \"Tabs\", which says nothing about what it navigates (the page has a second nav also named \"Tabs\")",
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-exposed",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "links-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "links-tab-order",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "link-focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button",
+              "link, Event types, current page",
+              "link, Bookings",
+              "link, 2",
+              "link, Availability",
+              "link, Teams",
+              "button, Apps, not expanded",
+              "link, Routing",
+              "link, Workflows",
+              "button, Insights, not expanded",
+              "link, View public page",
+              "button, Copy public page link",
+              "link, Settings",
+              "link, Cal.com, Inc.",
+              "link, v.6.2.0-sh",
+              "button, Go Back",
+              "switch, on, checked",
+              "link",
+              "button",
+              "link, Basics 15 mins, current page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Availability Working hours"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Limits How often you can be booked"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T03:19:50.596Z"
+      }
+    }
+  ]
+}

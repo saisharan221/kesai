@@ -211,15 +211,54 @@ describe("committed content", () => {
     });
   }
 
-  it("keeps screenshots small", () => {
-    let bytes = 0;
-    for (const slug of slugs) {
-      for (const f of fs.readdirSync(path.join(CONTENT_DIR, slug))) {
-        if (f.endsWith(".webp")) bytes += fs.statSync(path.join(CONTENT_DIR, slug, f)).size;
+  // Media budget per site (`content/<slug>/`), so each new product brings its own:
+  // - top-level screenshot .webp: at most 5 MB per site and 300 KB per file;
+  // - recordings/ (.webm plus their frame .webp): at most 4 MB per site and 300 KB per .webm.
+  // Earlier captures (legacy sites) sit well under both today, so they keep their totals with no
+  // exception. Capture runs src/slim.ts on state screenshots and recordings as it writes them;
+  // shrink files, don't raise these.
+  const MB = 1024 * 1024;
+  const KB = 1024;
+  const SCREENSHOTS_PER_SITE = 5 * MB;
+  const SCREENSHOT_PER_FILE = 300 * KB;
+  const RECORDINGS_PER_SITE = 4 * MB;
+  const WEBM_PER_FILE = 300 * KB;
+  const kb = (bytes: number) => `${Math.round(bytes / KB)} KB`;
+  const filesIn = (dir: string) =>
+    fs.existsSync(dir)
+      ? fs
+          .readdirSync(dir, { withFileTypes: true })
+          .filter((e) => e.isFile())
+          .map((e) => ({ name: e.name, bytes: fs.statSync(path.join(dir, e.name)).size }))
+      : [];
+
+  for (const slug of slugs) {
+    it(`${slug} keeps screenshots and recordings within budget`, () => {
+      const problems: string[] = [];
+      const shots = filesIn(path.join(CONTENT_DIR, slug)).filter((f) => f.name.endsWith(".webp"));
+      for (const f of shots) {
+        if (f.bytes > SCREENSHOT_PER_FILE)
+          problems.push(`${slug}/${f.name} is ${kb(f.bytes)}; a screenshot may be 300 KB`);
       }
-    }
-    expect(bytes).toBeLessThan(8 * 1024 * 1024);
-  });
+      const shotTotal = shots.reduce((sum, f) => sum + f.bytes, 0);
+      if (shotTotal > SCREENSHOTS_PER_SITE)
+        problems.push(`${slug} screenshots total ${kb(shotTotal)}; a site may have 5 MB`);
+
+      const recordings = filesIn(path.join(CONTENT_DIR, slug, "recordings")).filter(
+        (f) => f.name.endsWith(".webm") || f.name.endsWith(".webp"),
+      );
+      for (const f of recordings.filter((r) => r.name.endsWith(".webm"))) {
+        const file = `${slug}/recordings/${f.name}`;
+        if (f.bytes > WEBM_PER_FILE)
+          problems.push(`${file} is ${kb(f.bytes)}; a recording may be 300 KB`);
+      }
+      const recTotal = recordings.reduce((sum, f) => sum + f.bytes, 0);
+      if (recTotal > RECORDINGS_PER_SITE)
+        problems.push(`${slug}/recordings totals ${kb(recTotal)}; a site may have 4 MB`);
+
+      expect(problems).toEqual([]);
+    });
+  }
 });
 
 describe("image similarity", () => {

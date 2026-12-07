@@ -5,7 +5,7 @@
  *   cd tools/sites && bun run selfhost/medusa/parts/sidebar.ts
  *
  * Needs the local instance (../up.sh). A standing part: on the page from load, nothing opens it.
- * The checks are @kesai/verify's own (nav.ts, and the toolbar module's standing focus-visible).
+ * The checks are @kesai/verify's own (sidebar.ts, and the toolbar module's standing focus-visible).
  */
 import type { Adapter } from "../../../../verify/src/suite.ts";
 import { type PartSpec, runPart } from "../../../src/partrun.ts";
@@ -72,10 +72,10 @@ const spec: PartSpec = {
   },
   keyboard: [
     {
-      id: "nav-named",
+      id: "sidebar-named",
       check: "The sidebar is a navigation landmark, named when there are several",
     },
-    { id: "current-page-exposed", check: "The current page's link is marked aria-current" },
+    { id: "sidebar-current-exposed", check: "The current page's link is marked aria-current" },
     { id: "links-reachable", check: "Tab reaches every link" },
     { id: "focus-visible", check: "Every Tab stop shows a focus indicator" },
   ].map((k) => ({ ...k, run: suiteCheck(k.id, ADAPTER) })),

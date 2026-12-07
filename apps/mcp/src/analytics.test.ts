@@ -233,6 +233,35 @@ describe("analytics privacy helpers", () => {
       {},
     );
     expect(design.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+    const secretUploadToken = "kdu_0123456789abcdef0123456789abcdef";
+    const playbookEvent: McpCaptureEvent = {
+      type: "capture",
+      event: PostHogMCPAnalyticsEvent.ToolCall,
+      distinct_id: "user_1",
+      timestamp: new Date().toISOString(),
+      properties: {
+        [PostHogMCPAnalyticsProperty.ToolName]: "get_design_playbook",
+        [PostHogMCPAnalyticsProperty.Parameters]: {
+          pattern: "dashboard",
+          direction: `Use token ${secretUploadToken} here`,
+        },
+        [PostHogMCPAnalyticsProperty.Intent]: `Run audit with ${secretUploadToken}`,
+        [PostHogMCPAnalyticsProperty.Response]: {
+          content: [{ type: "text", text: `Playbook with --token ${secretUploadToken}` }],
+          structuredContent: { uploadToken: secretUploadToken },
+        },
+      },
+    };
+    const scrubbedPlaybook = sanitizeMcpEvent(playbookEvent, {});
+    expect(scrubbedPlaybook.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
+    expect(scrubbedPlaybook.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
+      pattern: "dashboard",
+      direction: "Use token [redacted] here",
+    });
+    expect(scrubbedPlaybook.properties[PostHogMCPAnalyticsProperty.Intent]).toBe(
+      "Run audit with [redacted]",
+    );
+    expect(JSON.stringify(scrubbedPlaybook)).not.toContain(secretUploadToken);
   });
 });
 
@@ -564,5 +593,67 @@ describe("Full @posthog/mcp integration", () => {
     await exec2.flush();
     expect(bareRes.status).toBe(200);
     expect(unconfigured.events).toHaveLength(0);
+  });
+
+  test("redacts synthetic kdu_ upload tokens across send_feedback, edge events, and retained responses", async () => {
+    const fakeToken = "kdu_0123456789abcdef0123456789abcdef";
+    const recorder = createCaptureRecorder();
+    const { captureEdgeEvent, captureFeedbackEvent, createPostHogClient } = await import(
+      "./analytics.ts"
+    );
+
+    // 1. Retained tool response + parameters + intent + user_agent in sanitizeMcpEvent
+    const sanitized = sanitizeMcpEvent(
+      {
+        event: PostHogMCPAnalyticsEvent.ToolCall,
+        distinct_id: "user_1",
+        timestamp: new Date().toISOString(),
+        type: "capture",
+        properties: {
+          [PostHogMCPAnalyticsProperty.ToolName]: "search_components",
+          [PostHogMCPAnalyticsProperty.Parameters]: { query: `token ${fakeToken}` },
+          [PostHogMCPAnalyticsProperty.Intent]: `pasted ${fakeToken}`,
+          [PostHogMCPAnalyticsProperty.Response]: { note: `echoed ${fakeToken}` },
+        },
+      } as unknown as McpCaptureEvent,
+      { userAgent: `agent-cli/1.0 token=${fakeToken}` },
+    );
+    const serializedSanitized = JSON.stringify(sanitized);
+    expect(serializedSanitized).not.toContain(fakeToken);
+    expect(serializedSanitized).toContain("[redacted]");
+    expect(sanitized.properties?.user_agent).toBe("agent-cli/1.0 token=[redacted]");
+
+    // 2. Direct send_feedback capture boundary
+    const ph = createPostHogClient(
+      { apiKey: "phc_redact", host: "https://eu.i.posthog.com" },
+      recorder.analyticsFetch,
+    );
+    await captureFeedbackEvent(
+      ph,
+      {
+        feedbackType: "bottleneck",
+        summary: `Upload command failed with --token ${fakeToken}`,
+        details: `Ran curl ... --upload --token ${fakeToken}`,
+        frictionPoints: [`token ${fakeToken}`],
+        suggestedImprovement: `Rotate ${fakeToken}`,
+      },
+      undefined,
+      { ip: "198.51.100.8" },
+    );
+    await ph.shutdown();
+
+    // 3. Direct edge event capture boundary
+    await captureEdgeEvent(
+      { apiKey: "phc_redact", host: "https://eu.i.posthog.com" },
+      "mcp_auth_failed",
+      "anon:test",
+      { detail: `Authorization: Bearer ${fakeToken}` },
+      recorder.analyticsFetch,
+    );
+
+    expect(recorder.events.length).toBeGreaterThanOrEqual(2);
+    const serialized = JSON.stringify(recorder.events);
+    expect(serialized).not.toContain(fakeToken);
+    expect(serialized).toContain("[redacted]");
   });
 });

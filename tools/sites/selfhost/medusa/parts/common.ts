@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import type { Page } from "playwright";
 import { type Adapter, CHECKS } from "../../../../verify/src/suite.ts";
 import "../../../../verify/src/commandbar.ts";
-import "../../../../verify/src/nav.ts";
+import "../../../../verify/src/sidebar.ts";
 import "../../../../verify/src/toolbar.ts";
 import { activeInfo } from "../../../src/partrun.ts";
 

@@ -102,3 +102,28 @@ source. The builder:
   host-theme contrast on highlighted rows.
 
 D's edits: two `biome-ignore` comments on the chevron span (lint only) and the record's theme note.
+
+# Clean-room log: Twenty filter menu and record table
+
+Same rules as the command menu: a spec writer who saw Twenty, a builder who didn't. Thread
+"Kits more" (Sites v2, step 2) wrote both specs and ran one builder per kit.
+
+| Who                                                  | Saw                                                                                                                                                                                                                                                                                                                                                                                       | Wrote                                                                                                                                                                                                                          |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec writer (thread "Kits more")                     | The running product on :3020 (DOM, computed styles, keyboard behaviour), the captures, and these Twenty files at `39f1800726f42361ac719098c9e96965cf490047` (`twenty/v2.68.1`): `RecordTableContent.tsx` and `RecordTable.tsx` (to find which file renders the table, for the capture's source link), plus a directory listing of `views/components` (for the filter menu's source link). | `specs/twenty/filter-menu.md`, `specs/twenty/record-table.md`: only what the product shows ([R]) and the screenshots measure ([S]), no code and no Twenty identifiers; the capture specs in `selfhost/twenty/parts/`; this log |
+| Builder, filter menu (separate agent, own worktree)  | The spec, the ten filter-menu screenshots, the part's `site.json` entry with `source` stripped, Kesai's verify and kits code, the other kits. Not Twenty's source, `evidence/`, `selfhost/twenty`, the cache or the live instance.                                                                                                                                                        | `items/twenty/filter-menu/*`, its demo and states, its record and results (branch `t3/kit-twenty-filter-menu`, `c66cd281`)                                                                                                     |
+| Builder, record table (separate agent, own worktree) | The spec, the nine record-table screenshots, the part's `site.json` entry with `source` stripped, Kesai's verify and kits code, the other kits. Not Twenty's source or the live instance.                                                                                                                                                                                                 | `items/twenty/record-table/*`, its demo and states, its record and results (branch `t3/kit-twenty-record-table`, `13fa9513`)                                                                                                   |
+
+Each builder's task held only the spec path on the pushed branch, the kit conventions, and the
+rule never to read Twenty's source. Both reported what they opened (above); neither fetched a
+page or searched the web. Both branches were merged unchanged except for the proof app's
+`App.tsx` and `states.ts`, where the two kits' entries sat side by side.
+
+Names: `RecordTable` and `FilterMenu` come from the part slugs Kesai chose, not from Twenty.
+
+## Result
+
+| Kit          | Checks (Twenty)                                                                                    | axe | Look | Size  |
+| ------------ | -------------------------------------------------------------------------------------------------- | --- | ---- | ----- |
+| filter-menu  | 14/14 (7/14): fixes search-labelled, highlight-announced, escape-restores-focus and four axe rules | 0   | 0.91 | 0.994 |
+| record-table | 9/9 (4/6 plus 3 axe): fixes rows-are-a-table, row-checkbox-named and three axe rules               | 0   | 0.97 | 1.00  |

@@ -1,0 +1,40 @@
+{
+  "site": "calcom",
+  "screen": "event-setup",
+  "part": "event-setup-nav",
+  "title": "Cal.com-style event setup nav",
+  "description": "The column of section links on an event type's settings page: each link a line icon, a title and a one-line summary, the current one on a grey fill with a chevron. Real links in a named nav landmark, all in the tab order, the current one marked aria-current.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "navigation-menu"
+  },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "nav-named",
+      "note": "The links sit in a <nav> named \"Event type settings\"; the original's nav was named \"Tabs\", the same name as a second nav on the page."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/event-setup-nav.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "calcom-event-setup-nav.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "event-setup-nav.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/event-setup-nav.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <EventSetupNav /> keeps its own section (Basics). Pass value and onValueChange to own it (navigation is then prevented), items for other sections.",
+  "theme": "Cal.com's measured light and dark looks as scoped --kesn-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px."
+}

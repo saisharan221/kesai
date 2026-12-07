@@ -147,8 +147,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:13:47.367Z",
-  "kitHash": "kh1:sha256:ae5792f21f317de6352cb2e5df86e182421ab72429f024d461b6417ac69e0307",
+  "checkedAt": "2026-12-07T08:58:23.256Z",
+  "kitHash": "kh1:sha256:1ca8786e694781fcb158893522a7aafdbcd3b3290b087b44c0dd976f74e76cac",
   "renders": [
     {
       "state": "default",
@@ -236,15 +236,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T08:13:52.114Z"
+    "checkedAt": "2026-12-07T08:58:27.947Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4060/demo/?part=medusa/filter-menu",
-      "checkedAt": "2026-12-07T08:13:47.367Z",
-      "kitHash": "kh1:sha256:ae5792f21f317de6352cb2e5df86e182421ab72429f024d461b6417ac69e0307",
+      "checkedAt": "2026-12-07T08:58:23.256Z",
+      "kitHash": "kh1:sha256:1ca8786e694781fcb158893522a7aafdbcd3b3290b087b44c0dd976f74e76cac",
       "behaviour": {
         "passed": 9,
         "total": 9,
@@ -295,7 +295,8 @@
               ],
               "urlBefore": "http://localhost:4060/demo/?part=medusa/filter-menu",
               "urlAfter": "http://localhost:4060/demo/?part=medusa/filter-menu",
-              "pageChanged": true
+              "pageChanged": true,
+              "nextStep": false
             },
             "kind": "keyboard"
           },
@@ -480,14 +481,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:13:52.098Z"
+        "checkedAt": "2026-12-07T08:58:27.930Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T08:13:52.114Z",
+      "checkedAt": "2026-12-07T08:58:27.947Z",
       "behaviour": {
         "passed": 3,
         "total": 9,

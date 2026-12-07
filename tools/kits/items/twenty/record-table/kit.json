@@ -1,0 +1,48 @@
+{
+  "site": "twenty",
+  "screen": "companies",
+  "part": "record-table",
+  "title": "Twenty-style record table",
+  "description": "A dense, spreadsheet-like record table: a checkbox column with select-all, field-type icons on every header, the record's name as a chip link with a letter avatar, typed cells, an Add New row and a per-column totals footer. Clicking a cell soft-focuses it and the arrow keys move that focus.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "table"
+  },
+  "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "fixes": [
+    {
+      "check": "rows-are-a-table",
+      "note": "A real <table role=\"grid\"> with <th scope=\"col\"> headers, rows and grid cells; the original's rows are plain divs."
+    },
+    {
+      "check": "row-checkbox-named",
+      "note": "Each row's checkbox is named after its record (\"Select Lumen Harbor Bank\"); the original names all twelve \"Select row\"."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/twenty/record-table.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@tabler/icons-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "twenty-record-table.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "twenty-record-table-data.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "record-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/record-table.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <RecordTable /> in a sized box. Pass columns/rows, selected/onSelectedChange, and onRun(value, row) (\"open:<id>\", \"add\"); every action also dispatches kesai:run.",
+  "theme": "Twenty's look as scoped --krt-* variables (light, dark); theme=\"host\" uses shadcn tokens. Deviation: muted labels are #6e6e6e (dark #8f8f8f), not #999999/#818181, for 4.5:1."
+}

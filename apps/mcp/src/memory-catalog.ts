@@ -4,11 +4,13 @@ import { typeLabel } from "@cc/core";
 import {
   type CatalogProvider,
   type ComponentRecord,
-  componentMatches,
+  componentPassesFilters,
   componentRank,
+  countMatchedGroups,
   type LibraryRecord,
   libraryMatches,
   mergeTypes,
+  searchTokenGroups,
 } from "./data.ts";
 
 export interface MemoryCatalogData {
@@ -34,13 +36,33 @@ export function createMemoryCatalog(data: MemoryCatalogData): CatalogProvider {
   return {
     configured: true,
     async searchComponents(search) {
-      return data.components
-        .filter((c) => componentMatches(c, search))
-        .sort(
-          (a, b) =>
-            componentRank(a, search.query) - componentRank(b, search.query) || byFeatured(a, b),
-        )
+      const groups = searchTokenGroups(search.query);
+      if (!groups.length) return [];
+      const filtered = data.components.filter((c) => componentPassesFilters(c, search));
+      const rankCmp = (a: ComponentRecord, b: ComponentRecord) =>
+        componentRank(a, search.query) - componentRank(b, search.query) || byFeatured(a, b);
+
+      // Tier 1: strict AND of synonym groups.
+      const tier1 = filtered
+        .filter((c) => countMatchedGroups(c, groups) === groups.length)
+        .sort(rankCmp)
         .slice(0, search.limit);
+
+      const minTarget = Math.min(3, search.limit);
+      if (tier1.length >= minTarget || groups.length < 2) {
+        return tier1;
+      }
+
+      // Tier 2: ranked OR fallback (at least 1 synonym group matches), deduped against Tier 1.
+      const seen = new Set(tier1.map((c) => c.id));
+      const tier2 = filtered
+        .filter((c) => !seen.has(c.id))
+        .map((c) => ({ c, matched: countMatchedGroups(c, groups) }))
+        .filter((x) => x.matched > 0)
+        .sort((a, b) => b.matched - a.matched || rankCmp(a.c, b.c))
+        .map((x) => x.c);
+
+      return [...tier1, ...tier2].slice(0, search.limit);
     },
     async compare(type, { adapter, limit }) {
       const set = sets.find((s) => s.type === type);

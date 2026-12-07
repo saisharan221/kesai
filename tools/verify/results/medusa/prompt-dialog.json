@@ -41,7 +41,7 @@
     ]
   },
   "visual": {
-    "score": 0.98,
+    "score": 0.99,
     "perState": [
       {
         "state": "default",
@@ -51,7 +51,7 @@
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.98
+        "score": 0.99
       },
       {
         "state": "default",
@@ -66,7 +66,7 @@
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.98
+        "score": 0.99
       },
       {
         "state": "focus",
@@ -76,7 +76,7 @@
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.98
+        "score": 0.99
       }
     ],
     "size": {
@@ -171,8 +171,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:10:59.077Z",
-  "kitHash": "kh1:sha256:489b6933f33a2cf228d5946d1c6600d1b6f86f354da60a4806fd4aaa5dc06936",
+  "checkedAt": "2026-12-07T08:55:34.632Z",
+  "kitHash": "kh1:sha256:2c4a7bf9b29d43f522a0c0080236cce32e7959f1cf1822c34e808bc6b4df94d4",
   "renders": [
     {
       "state": "default",
@@ -255,15 +255,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T08:11:10.337Z"
+    "checkedAt": "2026-12-07T08:55:45.863Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4060/demo/?part=medusa/prompt-dialog",
-      "checkedAt": "2026-12-07T08:10:59.077Z",
-      "kitHash": "kh1:sha256:489b6933f33a2cf228d5946d1c6600d1b6f86f354da60a4806fd4aaa5dc06936",
+      "checkedAt": "2026-12-07T08:55:34.632Z",
+      "kitHash": "kh1:sha256:2c4a7bf9b29d43f522a0c0080236cce32e7959f1cf1822c34e808bc6b4df94d4",
       "behaviour": {
         "passed": 7,
         "total": 7,
@@ -337,13 +337,13 @@
         ]
       },
       "visual": {
-        "score": 98,
+        "score": 99,
         "perState": [
           {
             "state": "default",
             "variant": "light",
             "score": 99,
-            "structure": 0.996,
+            "structure": 0.997,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -362,8 +362,8 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.994,
+            "score": 99,
+            "structure": 0.996,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -403,7 +403,7 @@
             "state": "hover",
             "variant": "light",
             "score": 99,
-            "structure": 0.996,
+            "structure": 0.997,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -422,8 +422,8 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.994,
+            "score": 99,
+            "structure": 0.996,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -443,7 +443,7 @@
             "state": "focus",
             "variant": "light",
             "score": 99,
-            "structure": 0.996,
+            "structure": 0.998,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -462,8 +462,8 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 98,
-            "structure": 0.994,
+            "score": 99,
+            "structure": 0.996,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -521,14 +521,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T08:11:10.319Z"
+        "checkedAt": "2026-12-07T08:55:45.846Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T08:11:10.337Z",
+      "checkedAt": "2026-12-07T08:55:45.863Z",
       "behaviour": {
         "passed": 6,
         "total": 7,

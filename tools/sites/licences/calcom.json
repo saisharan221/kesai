@@ -1,0 +1,56 @@
+{
+  "site": "calcom",
+  "repo": "https://github.com/calcom/cal.com",
+  "commit": "1c193cca8682b33b9866c792186033f7ef886682",
+  "generatedAt": "2026-12-07T03:19:52.199Z",
+  "files": {
+    "apps/web/components/dialog/RejectionReasonDialog.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/bookings/components/Booker.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/bookings/components/BookingListContainer.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/embed/components/Embed.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/event-types/components/EventTypeLayout.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/event-types/views/event-types-listing-view.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/shell/Kbar.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/web/modules/shell/navigation/Navigation.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/features/eventtypes/components/CreateEventTypeForm.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/features/form/components/LocationSelect.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/features/schedules/components/DateOverrideInputDialog.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/features/schedules/components/ScheduleComponent.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

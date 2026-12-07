@@ -133,7 +133,7 @@
   },
   "keyboard": [
     {
-      "id": "nav-named",
+      "id": "sidebar-named",
       "check": "The sidebar is a navigation landmark, named when there are several",
       "pass": true,
       "observed": {
@@ -145,7 +145,7 @@
       }
     },
     {
-      "id": "current-page-exposed",
+      "id": "sidebar-current-exposed",
       "check": "The current page's link is marked aria-current",
       "pass": true,
       "observed": {

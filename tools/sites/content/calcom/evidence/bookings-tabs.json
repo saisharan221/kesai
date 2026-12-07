@@ -1,0 +1,691 @@
+{
+  "capturedAt": "2026-12-07T02:35:18.738Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/bookings/components/BookingListContainer.tsx",
+      "line": 167,
+      "component": "BookingListInner",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/BookingListContainer.tsx#L167",
+      "text": "<ToggleGroup"
+    },
+    "tagged": {
+      "path": "apps/web/modules/bookings/components/BookingListContainer.tsx",
+      "line": 166,
+      "component": "BookingListInner",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/BookingListContainer.tsx#L166",
+      "element": "div",
+      "text": "<div className=\"overflow-x-auto md:overflow-visible\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "bookings.bookings-tabs.default.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f6f6",
+        "observed": "#f7f7f7",
+        "share": 0.865,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "bookings.bookings-tabs.default.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1d1d",
+        "observed": "#1d1d1d",
+        "share": 0.735,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "bookings.bookings-tabs.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 1,
+        "h": 0.0569
+      },
+      "rect": {
+        "x": 8,
+        "y": 53,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f6f6",
+        "observed": "#f8f8f8",
+        "share": 0.868,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "bookings.bookings-tabs.hover.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f6f6",
+        "observed": "#f8f8f8",
+        "share": 0.791,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "bookings.bookings-tabs.hover.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1d1d",
+        "observed": "#1d1d1d",
+        "share": 0.66,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "bookings.bookings-tabs.focus.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f6f6",
+        "observed": "#f7f7f7",
+        "share": 0.834,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "bookings.bookings-tabs.focus.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1d1d",
+        "observed": "#1d1d1d",
+        "share": 0.735,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "bookings.bookings-tabs.selected.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f6f6",
+        "observed": "#f8f8f8",
+        "share": 0.864,
+        "distance": 3
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "bookings.bookings-tabs.selected.dark.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.0989,
+        "w": 0.2834,
+        "h": 0.0533
+      },
+      "rect": {
+        "x": 248,
+        "y": 97,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1d1d",
+        "observed": "#1d1d1d",
+        "share": 0.71,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "phone",
+      "file": "bookings.bookings-tabs.selected.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 1,
+        "h": 0.0569
+      },
+      "rect": {
+        "x": 8,
+        "y": 53,
+        "width": 392.15625,
+        "height": 32
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f6f6f6",
+        "observed": "#f8f8f8",
+        "share": 0.862,
+        "distance": 3
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the switch is always on the page",
+    "loading": "not captured: the list below loads, not the switch",
+    "empty": "not applicable: the five options are fixed",
+    "error": "not applicable: nothing is entered here",
+    "filled": "not applicable: no text field",
+    "disabled": "not applicable: no option is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "tab-reaches-active-tool",
+      "check": "Tab reaches the picked option first",
+      "pass": true,
+      "observed": {
+        "focused": "Past",
+        "on": "Past"
+      }
+    },
+    {
+      "id": "one-tab-stop",
+      "check": "The options are one Tab stop",
+      "pass": true,
+      "observed": {
+        "from": "Upcoming",
+        "to": null,
+        "now": {
+          "tag": "button",
+          "name": "Filter",
+          "src": "packages/ui/components/button/Button.tsx:350"
+        }
+      }
+    },
+    {
+      "id": "arrow-moves",
+      "check": "Arrow Right moves to the next option and picks it",
+      "pass": false,
+      "note": "Arrow Right moved focus from \"Upcoming\" to \"Unconfirmed\"; the picked option is \"Upcoming\"",
+      "observed": {
+        "from": "Upcoming",
+        "to": "Unconfirmed",
+        "on": "Upcoming",
+        "url": "http://localhost:3050/bookings/upcoming"
+      }
+    },
+    {
+      "id": "group-named",
+      "check": "The options sit in a named radio group",
+      "pass": false,
+      "note": "role \"group\" with no name: a screen reader hears \"group\" and nothing says what it switches",
+      "observed": {
+        "role": "group",
+        "label": "",
+        "labelledby": ""
+      }
+    },
+    {
+      "id": "tools-named",
+      "check": "Every option has an accessible name",
+      "pass": true,
+      "observed": {
+        "names": [
+          "Upcoming",
+          "Unconfirmed",
+          "Recurring",
+          "Past",
+          "Canceled"
+        ]
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused option shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "ring": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 14,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T02:35:08.057Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "track",
+        "property": "padding",
+        "value": "2px"
+      },
+      {
+        "element": "track",
+        "property": "gap",
+        "value": "2px"
+      },
+      {
+        "element": "track",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "track",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "track",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "track",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "track",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "track",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "track",
+        "property": "width",
+        "value": "392.2px"
+      },
+      {
+        "element": "option",
+        "property": "padding",
+        "value": "6px"
+      },
+      {
+        "element": "option",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "option",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "option",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "option",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "option",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "option",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "option",
+        "property": "width",
+        "value": "100.4px"
+      },
+      {
+        "element": "option-on",
+        "property": "padding",
+        "value": "6px"
+      },
+      {
+        "element": "option-on",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "option-on",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "option-on",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "option-on",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "option-on",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "option-on",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "option-on",
+        "property": "border",
+        "value": "1px solid #e5e7eb"
+      },
+      {
+        "element": "option-on",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.03) 0px 2px 3px 0px, rgba(0, 0, 0, 0.03) 0px 2px 2px -1px"
+      },
+      {
+        "element": "option-on",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "option-on",
+        "property": "width",
+        "value": "81.9px"
+      },
+      {
+        "element": "track",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "option-on",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "option-on",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "option-on",
+        "property": "border",
+        "value": "1px solid #262626",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "option",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "option-on",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:35:08.092Z",
+    "elements": [
+      {
+        "element": "track",
+        "rect": {
+          "x": 0.0348,
+          "y": 0.2337,
+          "w": 0.9308,
+          "h": 0.5217
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.2387,
+          "y": 0.2663,
+          "w": 0.2383,
+          "h": 0.4565
+        },
+        "variant": "light"
+      },
+      {
+        "element": "option-on",
+        "rect": {
+          "x": 0.0396,
+          "y": 0.2663,
+          "w": 0.1944,
+          "h": 0.4565
+        },
+        "variant": "light"
+      },
+      {
+        "element": "track",
+        "rect": {
+          "x": 0.0348,
+          "y": 0.2337,
+          "w": 0.9308,
+          "h": 0.5217
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option",
+        "rect": {
+          "x": 0.2387,
+          "y": 0.2663,
+          "w": 0.2383,
+          "h": 0.4565
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "option-on",
+        "rect": {
+          "x": 0.0396,
+          "y": 0.2663,
+          "w": 0.1944,
+          "h": 0.4565
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-arrow",
+      "file": "recordings/bookings.bookings-tabs.tab-arrow.light.webm",
+      "frames": [
+        "recordings/bookings.bookings-tabs.tab-arrow.01.light.webp",
+        "recordings/bookings.bookings-tabs.tab-arrow.02.light.webp",
+        "recordings/bookings.bookings-tabs.tab-arrow.03.light.webp",
+        "recordings/bookings.bookings-tabs.tab-arrow.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Tab to Upcoming"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Arrow Right"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "And again"
+        },
+        {
+          "key": "Tab",
+          "note": "Tab leaves the options"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7986
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-arrow",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, mara Avatar Mara Quillon, not expanded, has popup menu",
+          "button",
+          "link, Event types",
+          "link, Bookings, current page",
+          "link, 2",
+          "link, Availability",
+          "link, Teams",
+          "button, Apps, not expanded",
+          "link, Routing",
+          "link, Workflows",
+          "button, Insights, not expanded",
+          "link, View public page",
+          "button, Copy public page link",
+          "link, Settings",
+          "link, Cal.com, Inc.",
+          "link, v.6.2.0-sh",
+          "group",
+          "radio, Upcoming, checked, position 1, set size 5"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": [
+          "radio, Unconfirmed, not checked, position 2, set size 5"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": [
+          "radio, Recurring, not checked, position 3, set size 5"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Filter, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T02:35:18.738Z"
+  },
+  "refusedHosts": []
+}

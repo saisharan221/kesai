@@ -205,8 +205,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:14:48.761Z",
-  "kitHash": "kh1:sha256:580b3f9376e792bf24ad4dd8445c814bd3333b952f09cf3c17c6736f9cd14b35",
+  "checkedAt": "2026-12-07T08:59:23.905Z",
+  "kitHash": "kh1:sha256:f7174070674efce9f5de015c463679e58ff32c542f4e9ede344f719e3017c463",
   "renders": [
     {
       "state": "default",
@@ -299,15 +299,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T08:14:54.258Z"
+    "checkedAt": "2026-12-07T08:59:29.317Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4060/demo/?part=medusa/create-product",
-      "checkedAt": "2026-12-07T08:14:48.761Z",
-      "kitHash": "kh1:sha256:580b3f9376e792bf24ad4dd8445c814bd3333b952f09cf3c17c6736f9cd14b35",
+      "checkedAt": "2026-12-07T08:59:23.905Z",
+      "kitHash": "kh1:sha256:f7174070674efce9f5de015c463679e58ff32c542f4e9ede344f719e3017c463",
       "behaviour": {
         "passed": 7,
         "total": 7,
@@ -600,14 +600,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:14:54.238Z"
+        "checkedAt": "2026-12-07T08:59:29.300Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T08:14:54.258Z",
+      "checkedAt": "2026-12-07T08:59:29.317Z",
       "behaviour": {
         "passed": 6,
         "total": 7,

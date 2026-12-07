@@ -113,8 +113,8 @@
           "a11y": {
             "role": "complementary",
             "keyboard": [
-              { "id": "nav-named", "check": "The sidebar is a navigation landmark, named when there are several", "pass": true },
-              { "id": "current-page-exposed", "check": "The current page's link is marked aria-current", "pass": true },
+              { "id": "sidebar-named", "check": "The sidebar is a navigation landmark, named when there are several", "pass": true },
+              { "id": "sidebar-current-exposed", "check": "The current page's link is marked aria-current", "pass": true },
               { "id": "links-reachable", "check": "Tab reaches every link", "pass": true },
               { "id": "focus-visible", "check": "Every Tab stop shows a focus indicator", "pass": true }
             ],

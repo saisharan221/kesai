@@ -1,128 +1,179 @@
 /**
- * A sidebar navigation's behaviour checks (Medusa's), beside the suite like `toolbar.ts`. Loading
- * it adds them to the suite's `CHECKS`. `generate.ts` inlines it after `suite.ts` in the portable
- * spec of a part that has one of them, so it imports only from the suite and Playwright's `Page`
- * type, and its top-level names differ from the suite's and the other modules'.
+ * A navigation list's behaviour checks (Cal.com's event-type section nav: a column of links, one
+ * of them the current page), beside the suite like `toolbar.ts`. Loading it adds them to the
+ * suite's `CHECKS`. `generate.ts` inlines it after `suite.ts` in the portable spec of a part that
+ * has one of them, so it imports only from the suite and Playwright's `Page` type, and its
+ * top-level names differ from the suite's and the other modules'.
  *
- * The sidebar is a standing part: on the page from load, nothing opens it. Kit hooks: the
- * suite's. `data-kesai-part` on the sidebar, `data-kesai-item` on every destination link, and no
- * `data-kesai-trigger`. The current page's link is the one with `aria-current="page"`.
+ * A navigation list is a standing part: on the page from load, no trigger. Kit hooks:
+ * `data-kesai-part` on the list (or its `<nav>`), `data-kesai-item` on every link. The current
+ * link carries `aria-current="page"`.
  */
 import type { Page } from "playwright";
 import { type Adapter, CHECKS, type Check, describeFocus } from "./suite.ts";
 
-const navPause = (page: Page, ms: number) => page.waitForTimeout(ms);
+const nvPause = (page: Page, ms: number) => page.waitForTimeout(ms);
 
-/** Wait for the page, then for the sidebar. */
-async function navReady(page: Page, a: Adapter) {
+async function nvReady(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
-  await page.locator(a.part).first().waitFor({ state: "visible", timeout: 30_000 });
-  await navPause(page, 300);
+  await page.locator(`${a.part} ${a.item}`).first().waitFor({ state: "visible", timeout: 30_000 });
+  await nvPause(page, 300);
 }
 
-/** The visible destination links in the sidebar, by name. */
-const navLinks = (page: Page, a: Adapter) =>
+/** The links, in DOM order, with their names and whether one has focus. */
+const nvLinks = (page: Page, a: Adapter) =>
   page.evaluate(
-    ({ part, item }) =>
-      [...(document.querySelector(part)?.querySelectorAll<HTMLElement>(item) ?? [])]
-        .filter(
-          (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden",
-        )
-        .map((el, i) => {
-          el.dataset.kesaiNavId ||= String(i);
-          return {
-            id: el.dataset.kesaiNavId,
-            name: (el.getAttribute("aria-label") ?? el.textContent ?? "")
-              .trim()
-              .replace(/\s+/g, " "),
-            current: el.getAttribute("aria-current"),
-          };
-        }),
+    ({ part, item }) => {
+      const root = document.querySelector(part);
+      const text = (s: string | null | undefined) => (s ?? "").trim().replace(/\s+/g, " ");
+      return [...(root?.querySelectorAll<HTMLElement>(item) ?? [])].map((el) => {
+        const link = el.matches("a, button, [tabindex]")
+          ? el
+          : (el.querySelector<HTMLElement>("a, button, [tabindex]") ?? el);
+        const byId = (link.getAttribute("aria-labelledby") ?? "")
+          .split(/\s+/)
+          .map((id) => document.getElementById(id)?.textContent ?? "")
+          .join(" ");
+        return {
+          name: text(link.getAttribute("aria-label")) || text(byId) || text(link.textContent),
+          current: link.getAttribute("aria-current"),
+          focused: document.activeElement === link,
+        };
+      });
+    },
     { part: a.part, item: a.item },
   );
 
+/** Tab from the page start until a link of the part has focus; its index, or -1. */
+async function nvTabIn(page: Page, a: Adapter): Promise<number> {
+  await page.mouse.move(2, 2);
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  for (let i = 0; i < 60; i++) {
+    const at = (await nvLinks(page, a)).findIndex((l) => l.focused);
+    if (at >= 0) return at;
+    await page.keyboard.press("Tab");
+    await nvPause(page, 40);
+  }
+  return -1;
+}
+
+/** The focused element's outline and box-shadow, to compare with the same element at rest. */
+const nvRing = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.activeElement as HTMLElement | null;
+    if (!el) return null;
+    const cs = getComputedStyle(el);
+    return {
+      outline: cs.outlineStyle !== "none" ? `${cs.outlineWidth} ${cs.outlineColor}` : "",
+      shadow: cs.boxShadow === "none" ? "" : cs.boxShadow,
+    };
+  });
+
 export const NAV_CHECKS: Record<string, Check> = {
   async "nav-named"(page, a) {
-    await navReady(page, a);
+    await nvReady(page, a);
     const o = await page.evaluate((part) => {
       const root = document.querySelector(part);
-      const navs = [
-        ...(root?.matches('nav, [role="navigation"]') ? [root] : []),
-        ...(root?.querySelectorAll('nav, [role="navigation"]') ?? []),
-      ];
-      const nameOf = (el: Element) => {
-        const by = el.getAttribute("aria-labelledby");
-        const fromIds = (by ?? "")
-          .split(/\s+/)
-          .filter(Boolean)
-          .map((id) => document.getElementById(id)?.textContent?.trim() ?? "")
-          .join(" ")
-          .trim();
-        return fromIds || el.getAttribute("aria-label")?.trim() || "";
-      };
-      return {
-        landmarks: navs.length,
-        names: navs.map(nameOf),
-        pageLandmarks: document.querySelectorAll('nav, [role="navigation"]').length,
-      };
+      const nav = root?.closest('nav, [role="navigation"]') ?? root?.querySelector("nav");
+      const by = (nav?.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .map((id) => document.getElementById(id)?.textContent ?? "")
+        .join(" ")
+        .trim();
+      return { nav: !!nav, name: nav?.getAttribute("aria-label") ?? by };
     }, a.part);
-    if (o.landmarks === 0)
-      return { pass: false, note: "The sidebar has no navigation landmark (nav)", observed: o };
-    // One navigation landmark on the page may go unnamed; with several, each needs a name.
-    const unnamed = o.names.filter((n) => !n).length;
-    return unnamed === 0 || o.pageLandmarks === 1
-      ? { pass: true, observed: o }
+    const generic = /^(tabs|navigation|nav|menu)$/i.test(o.name.trim());
+    const pass = o.nav && !!o.name && !generic;
+    return pass
+      ? { pass, observed: o }
       : {
-          pass: false,
-          note: `${unnamed} of the sidebar's ${o.landmarks} navigation landmarks have no name, beside ${o.pageLandmarks - o.landmarks} other on the page`,
+          pass,
+          note: !o.nav
+            ? "The links are not in a <nav> landmark"
+            : o.name
+              ? `The <nav> is named "${o.name}", which says nothing about what it navigates`
+              : "The <nav> has no name",
           observed: o,
         };
   },
 
   async "current-page-exposed"(page, a) {
-    await navReady(page, a);
-    const links = await navLinks(page, a);
-    const current = links.filter((l) => l.current === "page" || l.current === "true");
-    return current.length > 0
-      ? { pass: true, observed: { current: current.map((l) => l.name) } }
+    await nvReady(page, a);
+    const links = await nvLinks(page, a);
+    const current = links.filter((l) => l.current && l.current !== "false");
+    const pass = current.length === 1;
+    return pass
+      ? { pass, observed: { current: current[0]?.name } }
       : {
-          pass: false,
-          note: "No link in the sidebar has aria-current, so the current page is shown by colour only",
-          observed: { links: links.map((l) => l.name) },
+          pass,
+          note: current.length
+            ? `${current.length} links are marked current`
+            : "No link carries aria-current, so the current section is shown by colour only",
+          observed: { links: links.map((l) => `${l.name} ${l.current ?? ""}`) },
         };
   },
 
-  async "links-reachable"(page, a) {
-    await navReady(page, a);
-    const links = await navLinks(page, a);
-    const reached = new Set<string>();
-    let entered = false;
-    for (let i = 0; i < links.length + 30; i++) {
+  async "links-named"(page, a) {
+    await nvReady(page, a);
+    const links = await nvLinks(page, a);
+    const nameless = links.filter((l) => !l.name);
+    const pass = links.length > 0 && nameless.length === 0;
+    return pass
+      ? { pass, observed: links.map((l) => l.name) }
+      : { pass, note: `${nameless.length} of ${links.length} links have no name` };
+  },
+
+  async "links-tab-order"(page, a) {
+    await nvReady(page, a);
+    const n = (await nvLinks(page, a)).length;
+    const first = await nvTabIn(page, a);
+    if (first < 0) return { pass: false, note: "Tab never reached a link in 60 presses" };
+    const order = [first];
+    for (let i = 1; i < n; i++) {
       await page.keyboard.press("Tab");
-      await navPause(page, 60);
-      const id = await page.evaluate(
-        (item) =>
-          (document.activeElement?.closest(item) as HTMLElement | null)?.dataset.kesaiNavId ?? null,
-        a.item,
-      );
-      const f = await describeFocus(page, a);
-      if (f.inPart) entered = true;
-      else if (entered) break;
-      if (id) reached.add(id);
+      await nvPause(page, 60);
+      order.push((await nvLinks(page, a)).findIndex((l) => l.focused));
     }
-    const missed = links.filter((l) => !reached.has(l.id));
-    return links.length > 0 && missed.length === 0
-      ? { pass: true, observed: { links: links.length } }
+    const pass = order.every((v, i) => v === i);
+    if (pass) return { pass, observed: { order } };
+    const f = await describeFocus(page, a);
+    return {
+      pass,
+      note: `Tab visited links ${order.join(", ")} (last on ${f.tag} "${f.name}"), not each in order`,
+      observed: { order },
+    };
+  },
+
+  async "link-focus-visible"(page, a) {
+    await nvReady(page, a);
+    const at = await nvTabIn(page, a);
+    if (at < 0) return { pass: false, note: "Tab never reached a link in 60 presses" };
+    const focused = await nvRing(page);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await nvPause(page, 150);
+    const links = page.locator(`${a.part} ${a.item}`);
+    const rest = await links.nth(at).evaluate((el) => {
+      const link = el.matches("a, button, [tabindex]")
+        ? el
+        : (el.querySelector("a, button, [tabindex]") ?? el);
+      const cs = getComputedStyle(link);
+      return {
+        outline: cs.outlineStyle !== "none" ? `${cs.outlineWidth} ${cs.outlineColor}` : "",
+        shadow: cs.boxShadow === "none" ? "" : cs.boxShadow,
+      };
+    });
+    const visible = (s: { outline: string; shadow: string } | null) =>
+      !!s && (s.outline && !/^0px/.test(s.outline) ? true : /\dpx/.test(s.shadow));
+    const pass =
+      !!focused &&
+      visible(focused) &&
+      (focused.outline !== rest.outline || focused.shadow !== rest.shadow);
+    return pass
+      ? { pass, observed: { focused, rest } }
       : {
-          pass: false,
-          note:
-            links.length === 0
-              ? "The sidebar has no visible links"
-              : `Tab never reached ${missed.length} of ${links.length} links (${missed
-                  .slice(0, 3)
-                  .map((m) => m.name)
-                  .join(", ")})`,
-          observed: { links: links.length, missed: missed.map((m) => m.name) },
+          pass,
+          note: "The focused link gains no outline or box-shadow",
+          observed: { focused, rest },
         };
   },
 };

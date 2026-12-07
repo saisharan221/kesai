@@ -149,8 +149,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:12:57.346Z",
-  "kitHash": "kh1:sha256:4811bd077453154ab945e9f22b48876d67bca02fd6918121033facfaf0e17976",
+  "checkedAt": "2026-12-07T08:57:32.820Z",
+  "kitHash": "kh1:sha256:7cee9809910a5e735340cda7751dc1d74f5c0f77d4fc404645bf7d1e84946d5e",
   "renders": [
     {
       "state": "default",
@@ -225,15 +225,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T08:13:07.629Z"
+    "checkedAt": "2026-12-07T08:57:43.080Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4060/demo/?part=medusa/command-bar",
-      "checkedAt": "2026-12-07T08:12:57.346Z",
-      "kitHash": "kh1:sha256:4811bd077453154ab945e9f22b48876d67bca02fd6918121033facfaf0e17976",
+      "checkedAt": "2026-12-07T08:57:32.820Z",
+      "kitHash": "kh1:sha256:7cee9809910a5e735340cda7751dc1d74f5c0f77d4fc404645bf7d1e84946d5e",
       "behaviour": {
         "passed": 6,
         "total": 6,
@@ -353,7 +353,7 @@
             "state": "default",
             "variant": "phone",
             "score": 91,
-            "structure": 0.956,
+            "structure": 0.957,
             "colour": 0.985,
             "reached": true,
             "size": 0.999,
@@ -456,14 +456,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T08:13:07.609Z"
+        "checkedAt": "2026-12-07T08:57:43.058Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T08:13:07.629Z",
+      "checkedAt": "2026-12-07T08:57:43.080Z",
       "behaviour": {
         "passed": 3,
         "total": 6,

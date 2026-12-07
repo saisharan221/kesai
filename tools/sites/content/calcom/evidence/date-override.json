@@ -1,0 +1,1023 @@
+{
+  "capturedAt": "2026-12-07T02:05:29.048Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/features/schedules/components/DateOverrideInputDialog.tsx",
+      "line": 22,
+      "component": "DateOverrideForm",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/DateOverrideInputDialog.tsx#L22",
+      "text": "const DateOverrideForm = ({"
+    },
+    "tagged": {
+      "path": "packages/features/schedules/components/DateOverrideInputDialog.tsx",
+      "line": 146,
+      "component": "DateOverrideForm",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/DateOverrideInputDialog.tsx#L146",
+      "element": "div",
+      "text": "<div className=\"sm:border-subtle w-full sm:border-r sm:p-4 sm:pr-6 md:p-8\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "availability.date-override.default.light.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.863,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "availability.date-override.default.dark.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.861,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "availability.date-override.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1672,
+        "w": 1,
+        "h": 0.6657
+      },
+      "rect": {
+        "x": 9.75,
+        "y": 157.078125,
+        "width": 370.5,
+        "height": 529.84375
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.74,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "availability.date-override.hover.light.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.863,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "availability.date-override.hover.dark.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.861,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "availability.date-override.focus.light.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.863,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "availability.date-override.focus.dark.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.861,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "availability.date-override.selected.light.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.843,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "availability.date-override.selected.dark.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.2216,
+        "w": 0.5556,
+        "h": 0.5568
+      },
+      "rect": {
+        "x": 336,
+        "y": 215.4375,
+        "width": 768,
+        "height": 469.125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.843,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "phone",
+      "file": "availability.date-override.selected.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0818,
+        "w": 1,
+        "h": 0.8363
+      },
+      "rect": {
+        "x": 9.75,
+        "y": 85.078125,
+        "width": 370.5,
+        "height": 673.84375
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.782,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the dialog is the part: default is its open state",
+    "loading": "not applicable: the calendar is local",
+    "empty": "the default state is the empty right half",
+    "error": "not captured: an end before the start is not offered",
+    "filled": "not applicable: no text field",
+    "disabled": "Add Override is disabled until a day is picked; visible in default, not a state of its own"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "View next month",
+        "src": "packages/ui/components/button/Button.tsx:350"
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": false,
+      "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+      "observed": {
+        "role": "dialog",
+        "label": null,
+        "labelledbyText": ""
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog",
+      "pass": true,
+      "observed": {
+        "out": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Add an override",
+        "src": "packages/ui/components/button/Button.tsx:350"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control in the dialog shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "missing": []
+      }
+    },
+    {
+      "id": "grid-arrows",
+      "check": "In the calendar, Arrow Right moves a day and Arrow Down a week",
+      "pass": false,
+      "note": "day 7 → 7 → 7 (button \"7Today\"): days are separate Tab stops and arrows do nothing",
+      "observed": {
+        "a": 7,
+        "b": 7,
+        "c": 7
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_R_5prahinpfiuql5utb_"
+        ]
+      }
+    ],
+    "passes": 18,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T02:05:16.608Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "469.1px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "768px"
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "20px",
+        "source": {
+          "path": "packages/ui/components/dialog/Dialog.tsx",
+          "line": 132
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "28px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "319.3px"
+      },
+      {
+        "element": "calendar",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "calendar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "calendar",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "calendar",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "calendar",
+        "property": "height",
+        "value": "361.1px"
+      },
+      {
+        "element": "calendar",
+        "property": "width",
+        "value": "319.3px"
+      },
+      {
+        "element": "month-label",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "month-label",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "month-label",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "month-label",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "month-label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "month-label",
+        "property": "width",
+        "value": "124.7px"
+      },
+      {
+        "element": "month-nav",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "month-nav",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "month-nav",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "month-nav",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "month-nav",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "month-nav",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "month-nav",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "month-nav",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "month-nav",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "month-nav",
+        "property": "width",
+        "value": "36px"
+      },
+      {
+        "element": "day",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 87
+        }
+      },
+      {
+        "element": "day",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "day",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "day",
+        "property": "background",
+        "value": "#e5e7eb",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 89
+        }
+      },
+      {
+        "element": "day",
+        "property": "border",
+        "value": "2px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "day",
+        "property": "height",
+        "value": "42.2px"
+      },
+      {
+        "element": "day",
+        "property": "width",
+        "value": "42.2px"
+      },
+      {
+        "element": "hours-pane",
+        "property": "padding",
+        "value": "32px"
+      },
+      {
+        "element": "hours-pane",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "hours-pane",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "hours-pane",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "hours-pane",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "hours-pane",
+        "property": "height",
+        "value": "469.1px"
+      },
+      {
+        "element": "hours-pane",
+        "property": "width",
+        "value": "383.7px"
+      },
+      {
+        "element": "close",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "close",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "close",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "close",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "close",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "close",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "close",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "close",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "close",
+        "property": "width",
+        "value": "60px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "calendar",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "month-label",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "month-nav",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "day",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "day",
+        "property": "background",
+        "value": "#404040",
+        "variant": "dark",
+        "source": {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "line": 89
+        }
+      },
+      {
+        "element": "hours-pane",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "month-nav",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "day",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+15 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "close",
+        "property": "box-shadow",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:05:16.651Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0279,
+          "y": 0.0442,
+          "w": 0.9443,
+          "h": 0.9113
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.1064,
+          "w": 0.3925,
+          "h": 0.0544
+        },
+        "variant": "light"
+      },
+      {
+        "element": "calendar",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.1919,
+          "w": 0.3925,
+          "h": 0.7017
+        },
+        "variant": "light"
+      },
+      {
+        "element": "month-label",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.2075,
+          "w": 0.1533,
+          "h": 0.0389
+        },
+        "variant": "light"
+      },
+      {
+        "element": "month-nav",
+        "rect": {
+          "x": 0.4155,
+          "y": 0.1919,
+          "w": 0.0443,
+          "h": 0.0699
+        },
+        "variant": "light"
+      },
+      {
+        "element": "day",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.4526,
+          "w": 0.0519,
+          "h": 0.082
+        },
+        "variant": "light"
+      },
+      {
+        "element": "hours-pane",
+        "rect": {
+          "x": 0.5003,
+          "y": 0.0442,
+          "w": 0.4718,
+          "h": 0.9113
+        },
+        "variant": "light"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.859,
+          "y": 0.8392,
+          "w": 0.0738,
+          "h": 0.0622
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0279,
+          "y": 0.0442,
+          "w": 0.9443,
+          "h": 0.9113
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.1064,
+          "w": 0.3925,
+          "h": 0.0544
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "calendar",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.1919,
+          "w": 0.3925,
+          "h": 0.7017
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "month-label",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.2075,
+          "w": 0.1533,
+          "h": 0.0389
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "month-nav",
+        "rect": {
+          "x": 0.4155,
+          "y": 0.1919,
+          "w": 0.0443,
+          "h": 0.0699
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "day",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.4526,
+          "w": 0.0519,
+          "h": 0.082
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "hours-pane",
+        "rect": {
+          "x": 0.5003,
+          "y": 0.0442,
+          "w": 0.4718,
+          "h": 0.9113
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.859,
+          "y": 0.8392,
+          "w": 0.0738,
+          "h": 0.0622
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-pick-day-close",
+      "file": "recordings/availability.date-override.open-pick-day-close.light.webm",
+      "frames": [
+        "recordings/availability.date-override.open-pick-day-close.01.light.webp",
+        "recordings/availability.date-override.open-pick-day-close.02.light.webp",
+        "recordings/availability.date-override.open-pick-day-close.03.light.webp",
+        "recordings/availability.date-override.open-pick-day-close.04.light.webp",
+        "recordings/availability.date-override.open-pick-day-close.05.light.webp",
+        "recordings/availability.date-override.open-pick-day-close.06.light.webp",
+        "recordings/availability.date-override.open-pick-day-close.07.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the Add an override button"
+        },
+        {
+          "key": "Tab",
+          "note": "Previous month"
+        },
+        {
+          "key": "Tab",
+          "note": "Next month"
+        },
+        {
+          "key": "Tab",
+          "note": "The first open day"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Arrow Right: nothing moves"
+        },
+        {
+          "key": "Enter",
+          "note": "Pick it: the hours appear on the right"
+        },
+        {
+          "key": "Escape",
+          "note": "Escape closes the dialog"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 9563
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-pick-day-close",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Add an override, not expanded, has popup dialog",
+          "dialog",
+          "button, View next month"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, 7 Today"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, 8"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, 9"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": []
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Add an override, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T02:05:29.048Z"
+  },
+  "refusedHosts": []
+}

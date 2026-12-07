@@ -265,19 +265,22 @@ async function referenceView(
     ),
   ].slice(0, 4);
   const urls = kesaiUrls(site.siteUrl);
-  const components = (await Promise.all(ids.map((id) => catalog.getComponent(id)))).flatMap((c) =>
-    c
-      ? [
-          {
-            library: c.lib,
-            item: c.item,
-            title: c.title,
-            installCmd: c.installCmd,
-            url: urls.component(c.lib, c.item),
-          },
-        ]
-      : [],
-  );
+  const components = (await Promise.all(ids.map((id) => catalog.getComponent(id)))).flatMap((c) => {
+    if (!c) return [];
+    const imageLight = asset(c.cardLight ?? c.thumbLight);
+    const imageDark = asset(c.cardDark ?? c.thumbDark);
+    return [
+      {
+        library: c.lib,
+        item: c.item,
+        title: c.title,
+        installCmd: c.installCmd,
+        url: urls.component(c.lib, c.item),
+        ...(imageLight ? { imageLight } : {}),
+        ...(imageDark ? { imageDark } : {}),
+      },
+    ];
+  });
 
   const partCrops = parts.flatMap((p) => {
     const imageUrl = asset(dark && p.cropDark ? p.cropDark : p.crop);

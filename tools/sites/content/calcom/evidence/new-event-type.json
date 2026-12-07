@@ -1,0 +1,1224 @@
+{
+  "capturedAt": "2026-12-07T02:21:53.030Z",
+  "instance": {
+    "tag": "v6.2.0",
+    "commit": "1c193cca8682b33b9866c792186033f7ef886682"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/features/eventtypes/components/CreateEventTypeForm.tsx",
+      "line": 21,
+      "component": "CreateEventTypeForm",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/eventtypes/components/CreateEventTypeForm.tsx#L21",
+      "text": "export default function CreateEventTypeForm({"
+    },
+    "tagged": {
+      "path": "packages/features/eventtypes/components/CreateEventTypeForm.tsx",
+      "line": 49,
+      "component": "CreateEventTypeForm",
+      "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/eventtypes/components/CreateEventTypeForm.tsx#L49",
+      "element": "div",
+      "text": "<div className=\"mt-3 stack-y-6 pb-11\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "event-types.new-event-type.default.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.939,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "event-types.new-event-type.default.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.842,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "event-types.new-event-type.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1055,
+        "w": 1,
+        "h": 0.7891
+      },
+      "rect": {
+        "x": 9.75,
+        "y": 105,
+        "width": 370.5,
+        "height": 634
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.942,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "event-types.new-event-type.focus.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.938,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "event-types.new-event-type.focus.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.842,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "event-types.new-event-type.filled.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.931,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "event-types.new-event-type.filled.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.84,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "phone",
+      "file": "event-types.new-event-type.filled.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1055,
+        "w": 1,
+        "h": 0.7891
+      },
+      "rect": {
+        "x": 9.75,
+        "y": 105,
+        "width": 370.5,
+        "height": 634
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.934,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "event-types.new-event-type.hover.light.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.939,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "event-types.new-event-type.hover.dark.webp",
+      "box": {
+        "x": 0.2944,
+        "y": 0.1411,
+        "w": 0.4111,
+        "h": 0.7178
+      },
+      "rect": {
+        "x": 440,
+        "y": 143,
+        "width": 560,
+        "height": 614
+      },
+      "background": {
+        "pass": true,
+        "measured": "#0f0f0f",
+        "observed": "#0f0f0f",
+        "share": 0.842,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the dialog is the part: default is its open state",
+    "loading": "not captured: Continue was never pressed",
+    "empty": "the default state is the empty form",
+    "error": "not captured: submitting an empty title was not tried, to keep the seed unchanged",
+    "selected": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": false,
+      "note": "focus stayed on body \"\"",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "src": null
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": false,
+      "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+      "observed": {
+        "role": "dialog",
+        "label": null,
+        "labelledbyText": ""
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog",
+      "pass": true,
+      "observed": {
+        "out": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": false,
+      "note": "focus went to the page body",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control in the dialog shows a visible focus ring",
+      "pass": false,
+      "note": "no ring on: (unnamed)",
+      "observed": {
+        "missing": [
+          "(unnamed)"
+        ]
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_1q_"
+        ]
+      },
+      {
+        "id": "aria-input-field-name",
+        "impact": "serious",
+        "help": "ARIA input fields must have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#custom-editor"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".max-w-24",
+          ".relative[data-kesai-component=\"CreateEventTypeForm\"] > div[data-kesai-component=\"InputField\"] > .focus-within\\:border-emphasis.\\[\\&\\:has\\(\\:disabled\\)\\]\\:bg-subtle.\\[\\&\\:has\\(\\:disabled\\)\\]\\:hover\\:border-default > .pointer-events-auto.disabled\\:hover\\:cursor-not-allowed[data-kesai-component=\"Addon\"] > .peer-disabled\\:opacity-50.text-muted[data-kesai-component=\"Addon\"]"
+        ]
+      }
+    ],
+    "passes": 21,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T02:21:42.209Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "padding",
+        "value": "32px 32px 0px"
+      },
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "614px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "560px"
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "20px",
+        "source": {
+          "path": "packages/ui/components/dialog/Dialog.tsx",
+          "line": 132
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "28px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "subtitle",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui/components/dialog/Dialog.tsx",
+          "line": 137
+        }
+      },
+      {
+        "element": "subtitle",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "subtitle",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "subtitle",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "subtitle",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "subtitle",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "label",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui/components/form/inputs/Label.tsx",
+          "line": 8
+        }
+      },
+      {
+        "element": "label",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/ui/components/form/inputs/Label.tsx",
+          "line": 8
+        }
+      },
+      {
+        "element": "label",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#070a0d"
+      },
+      {
+        "element": "label",
+        "property": "height",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "input",
+        "property": "padding",
+        "value": "8px 12px"
+      },
+      {
+        "element": "input",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "input",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "input",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "input",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "input",
+        "property": "color",
+        "value": "#3c3e44"
+      },
+      {
+        "element": "input",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "input",
+        "property": "border",
+        "value": "1px solid #d1d5db"
+      },
+      {
+        "element": "input",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.03) 0px 2px 3px 0px, rgba(0, 0, 0, 0.03) 0px 2px 2px -1px"
+      },
+      {
+        "element": "input",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "input",
+        "property": "width",
+        "value": "496px"
+      },
+      {
+        "element": "slug-prefix",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "slug-prefix",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "slug-prefix",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "slug-prefix",
+        "property": "color",
+        "value": "#9ca3b0"
+      },
+      {
+        "element": "slug-prefix",
+        "property": "height",
+        "value": "14px"
+      },
+      {
+        "element": "slug-prefix",
+        "property": "width",
+        "value": "44px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "padding",
+        "value": "2px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/ui/components/editor/plugins/ToolbarPlugin.tsx",
+          "line": 458
+        }
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "radius",
+        "value": "6px 6px 0px 0px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "width",
+        "value": "492px"
+      },
+      {
+        "element": "footer",
+        "property": "padding",
+        "value": "16px 32px",
+        "source": {
+          "path": "packages/ui/components/dialog/Dialog.tsx",
+          "line": 160
+        }
+      },
+      {
+        "element": "footer",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "footer",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "footer",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "footer",
+        "property": "height",
+        "value": "64px"
+      },
+      {
+        "element": "footer",
+        "property": "width",
+        "value": "558px"
+      },
+      {
+        "element": "close",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "close",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "close",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "close",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "close",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "close",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#6b7280"
+      },
+      {
+        "element": "close",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "close",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "close",
+        "property": "width",
+        "value": "60px"
+      },
+      {
+        "element": "continue",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "continue",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "continue",
+        "property": "radius",
+        "value": "10px"
+      },
+      {
+        "element": "continue",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "continue",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "continue",
+        "property": "lineHeight",
+        "value": "14px"
+      },
+      {
+        "element": "continue",
+        "property": "color",
+        "value": "#ffffff"
+      },
+      {
+        "element": "continue",
+        "property": "background",
+        "value": "#292929"
+      },
+      {
+        "element": "continue",
+        "property": "border",
+        "value": "1px solid #292929"
+      },
+      {
+        "element": "continue",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.06) 0px 2px 3px 0px, rgba(0, 0, 0, 0.08) 0px 1px 1px 0px, rgba(0, 0, 0, 0.12) 1px 4px 8px 0px, rgba(255, 255, 255, 0.12) 0px 2px 0.4px 0px inset, rgba(0, 0, 0, 0.04) 0px -3px 2px 0px inset"
+      },
+      {
+        "element": "continue",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "continue",
+        "property": "width",
+        "value": "82.5px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "subtitle",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "property": "color",
+        "value": "#d4d4d4",
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "property": "border",
+        "value": "1px solid #4d4d4d",
+        "variant": "dark"
+      },
+      {
+        "element": "slug-prefix",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "background",
+        "value": "#0f0f0f",
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#a3a3a3",
+        "variant": "dark"
+      },
+      {
+        "element": "continue",
+        "property": "color",
+        "value": "#000000",
+        "variant": "dark"
+      },
+      {
+        "element": "continue",
+        "property": "background",
+        "value": "#fafafa",
+        "variant": "dark"
+      },
+      {
+        "element": "continue",
+        "property": "border",
+        "value": "1px solid #fafafa",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "dialog",
+        "property": "animation fadeIn",
+        "durationMs": 300,
+        "easing": "ease-in-out",
+        "trigger": "open"
+      },
+      {
+        "element": "input",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "close",
+        "property": "box-shadow",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "continue",
+        "property": "transform, translate, scale, rotate",
+        "durationMs": 100,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:21:42.252Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0374,
+          "y": 0.0349,
+          "w": 0.9251,
+          "h": 0.9312
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.0834,
+          "w": 0.8194,
+          "h": 0.0425
+        },
+        "variant": "light"
+      },
+      {
+        "element": "subtitle",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.132,
+          "w": 0.8194,
+          "h": 0.0303
+        },
+        "variant": "light"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.2048,
+          "w": 0.8194,
+          "h": 0.0212
+        },
+        "variant": "light"
+      },
+      {
+        "element": "input",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.2381,
+          "w": 0.8194,
+          "h": 0.0485
+        },
+        "variant": "light"
+      },
+      {
+        "element": "slug-prefix",
+        "rect": {
+          "x": 0.1118,
+          "y": 0.3686,
+          "w": 0.0728,
+          "h": 0.0212
+        },
+        "variant": "light"
+      },
+      {
+        "element": "editor-toolbar",
+        "rect": {
+          "x": 0.0936,
+          "y": 0.4869,
+          "w": 0.8128,
+          "h": 0.0607
+        },
+        "variant": "light"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0391,
+          "y": 0.8675,
+          "w": 0.9218,
+          "h": 0.0971
+        },
+        "variant": "light"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.6593,
+          "y": 0.8918,
+          "w": 0.0992,
+          "h": 0.0485
+        },
+        "variant": "light"
+      },
+      {
+        "element": "continue",
+        "rect": {
+          "x": 0.7717,
+          "y": 0.8918,
+          "w": 0.1363,
+          "h": 0.0485
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0374,
+          "y": 0.0349,
+          "w": 0.9251,
+          "h": 0.9312
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.0834,
+          "w": 0.8194,
+          "h": 0.0425
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "subtitle",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.132,
+          "w": 0.8194,
+          "h": 0.0303
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.2048,
+          "w": 0.8194,
+          "h": 0.0212
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "rect": {
+          "x": 0.0903,
+          "y": 0.2381,
+          "w": 0.8194,
+          "h": 0.0485
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "slug-prefix",
+        "rect": {
+          "x": 0.1118,
+          "y": 0.3686,
+          "w": 0.0728,
+          "h": 0.0212
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "editor-toolbar",
+        "rect": {
+          "x": 0.0936,
+          "y": 0.4869,
+          "w": 0.8128,
+          "h": 0.0607
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0391,
+          "y": 0.8675,
+          "w": 0.9218,
+          "h": 0.0971
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.6593,
+          "y": 0.8918,
+          "w": 0.0992,
+          "h": 0.0485
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "continue",
+        "rect": {
+          "x": 0.7717,
+          "y": 0.8918,
+          "w": 0.1363,
+          "h": 0.0485
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-type-escape",
+      "file": "recordings/event-types.new-event-type.open-type-escape.light.webm",
+      "frames": [
+        "recordings/event-types.new-event-type.open-type-escape.01.light.webp",
+        "recordings/event-types.new-event-type.open-type-escape.02.light.webp",
+        "recordings/event-types.new-event-type.open-type-escape.03.light.webp",
+        "recordings/event-types.new-event-type.open-type-escape.04.light.webp",
+        "recordings/event-types.new-event-type.open-type-escape.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from New"
+        },
+        {
+          "key": "P",
+          "note": "Type into Title"
+        },
+        {
+          "key": "Tab",
+          "note": "URL slug"
+        },
+        {
+          "key": "Tab",
+          "note": "Description toolbar"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7947
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-type-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, New",
+          "dialog",
+          "textbox, Title, placeholder Quick chat",
+          "textbox, not read only"
+        ]
+      },
+      {
+        "key": "P",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "spinbutton, Duration, 15, required, max value 1440, min value 1"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Close"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:21:53.030Z"
+  },
+  "refusedHosts": []
+}

@@ -49,6 +49,11 @@ export interface Adapter {
    * Excalidraw shows its Stroke swatch only while shapes are selected (click the canvas, ⌘A).
    */
   before?: { click?: { x: number; y: number }; keys?: string[] };
+  /**
+   * A table: how a person puts keyboard focus on a cell, when a plain click doesn't. Click this,
+   * then press the keys. Twenty opens a cell's editor on click: Escape, then Arrow Left.
+   */
+  focusCell?: { click: string; keys?: string[] };
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -431,20 +436,29 @@ export const CHECKS: Record<string, Check> = {
     const urlBefore = page.url();
     await tagPart(page, a);
     const textBefore = await outsideText(page);
+    const listShown = () => visible(page, `${a.part} :is(${a.item})`);
     await page.keyboard.press("Enter");
     await wait(page, 1500);
+    // A menu whose item opens a next step in place (a field's value input) stays open with the
+    // list gone and the chosen item named: that ran it too.
+    const partText = await page
+      .locator(a.part)
+      .first()
+      .textContent({ timeout: 500 })
+      .catch(() => null);
+    const nextStep = !!partText && !!target && partText.includes(target) && !(await listShown());
     const runs = await page.evaluate(
       () => (window as unknown as { __kesaiRuns?: string[] }).__kesaiRuns ?? [],
     );
     const urlAfter = page.url();
     const pageChanged = (await outsideText(page)) !== textBefore;
-    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged);
-    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged };
+    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep);
+    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged, nextStep };
     return pass
       ? { pass, observed }
       : {
           pass,
-          note: `Enter on "${target}" fired no kesai:run event and changed neither the URL nor anything outside the part`,
+          note: `Enter on "${target}" fired no kesai:run event, changed neither the URL nor anything outside the part, and opened no next step for it`,
           observed,
         };
   },
@@ -705,6 +719,30 @@ export const CHECKS: Record<string, Check> = {
       observed: results,
     };
   },
+
+  /**
+   * Enter on what opens the part opens it, whatever its own shortcut is. In Cal.com that is the
+   * "…" menu's Embed row (which ignores Enter); in a kit, its trigger.
+   */
+  async "menu-enter-opens"(page, a) {
+    const trigger = await prepare(page, a);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const opened = await page
+      .locator(a.part)
+      .first()
+      .waitFor({ state: "visible", timeout: 3_000 })
+      .then(() => true)
+      .catch(() => false);
+    const f = await describeFocus(page, a);
+    return opened
+      ? { pass: true, observed: f }
+      : {
+          pass: false,
+          note: `Enter on the trigger left the part closed (focus on ${f.tag} "${f.name}")`,
+          observed: f,
+        };
+  },
 };
 
 // A part without a search field ("opening moves focus into the dialog") is the same check.
@@ -798,17 +836,17 @@ export async function runCheck(
   }
 }
 
-const navPause = (page: Page, ms: number) => page.waitForTimeout(ms);
+const sbPause = (page: Page, ms: number) => page.waitForTimeout(ms);
 
 /** Wait for the page, then for the sidebar. */
-async function navReady(page: Page, a: Adapter) {
+async function sbReady(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   await page.locator(a.part).first().waitFor({ state: "visible", timeout: 30_000 });
-  await navPause(page, 300);
+  await sbPause(page, 300);
 }
 
 /** The visible destination links in the sidebar, by name. */
-const navLinks = (page: Page, a: Adapter) =>
+const sbLinks = (page: Page, a: Adapter) =>
   page.evaluate(
     ({ part, item }) =>
       [...(document.querySelector(part)?.querySelectorAll<HTMLElement>(item) ?? [])]
@@ -828,9 +866,9 @@ const navLinks = (page: Page, a: Adapter) =>
     { part: a.part, item: a.item },
   );
 
-export const NAV_CHECKS: Record<string, Check> = {
-  async "nav-named"(page, a) {
-    await navReady(page, a);
+export const SIDEBAR_CHECKS: Record<string, Check> = {
+  async "sidebar-named"(page, a) {
+    await sbReady(page, a);
     const o = await page.evaluate((part) => {
       const root = document.querySelector(part);
       const navs = [
@@ -866,9 +904,9 @@ export const NAV_CHECKS: Record<string, Check> = {
         };
   },
 
-  async "current-page-exposed"(page, a) {
-    await navReady(page, a);
-    const links = await navLinks(page, a);
+  async "sidebar-current-exposed"(page, a) {
+    await sbReady(page, a);
+    const links = await sbLinks(page, a);
     const current = links.filter((l) => l.current === "page" || l.current === "true");
     return current.length > 0
       ? { pass: true, observed: { current: current.map((l) => l.name) } }
@@ -880,13 +918,13 @@ export const NAV_CHECKS: Record<string, Check> = {
   },
 
   async "links-reachable"(page, a) {
-    await navReady(page, a);
-    const links = await navLinks(page, a);
+    await sbReady(page, a);
+    const links = await sbLinks(page, a);
     const reached = new Set<string>();
     let entered = false;
     for (let i = 0; i < links.length + 30; i++) {
       await page.keyboard.press("Tab");
-      await navPause(page, 60);
+      await sbPause(page, 60);
       const id = await page.evaluate(
         (item) =>
           (document.activeElement?.closest(item) as HTMLElement | null)?.dataset.kesaiNavId ?? null,
@@ -914,16 +952,16 @@ export const NAV_CHECKS: Record<string, Check> = {
   },
 };
 
-Object.assign(CHECKS, NAV_CHECKS);
+Object.assign(CHECKS, SIDEBAR_CHECKS);
 
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    id: "nav-named",
+    id: "sidebar-named",
     check: "The sidebar is a navigation landmark, named when there are several",
   },
   {
-    id: "current-page-exposed",
+    id: "sidebar-current-exposed",
     check: "The current page's link is marked aria-current",
   },
   {

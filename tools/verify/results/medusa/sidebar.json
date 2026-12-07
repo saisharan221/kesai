@@ -4,12 +4,12 @@
     "total": 4,
     "checks": [
       {
-        "id": "nav-named",
+        "id": "sidebar-named",
         "pass": true,
         "kind": "keyboard"
       },
       {
-        "id": "current-page-exposed",
+        "id": "sidebar-current-exposed",
         "pass": true,
         "kind": "keyboard"
       },
@@ -105,8 +105,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T08:12:06.287Z",
-  "kitHash": "kh1:sha256:114ddd53feea4251dbf7c9c28ba70d86f3e9f32b4cf5c4d11f9125935965545e",
+  "checkedAt": "2026-12-07T08:56:41.996Z",
+  "kitHash": "kh1:sha256:d3bc801e1f47c346f953593bf9577b4ca2dcaed1f8de6e2a0457fa7a560af305",
   "renders": [
     {
       "state": "default",
@@ -135,12 +135,12 @@
       "total": 4,
       "checks": [
         {
-          "id": "nav-named",
+          "id": "sidebar-named",
           "pass": true,
           "kind": "keyboard"
         },
         {
-          "id": "current-page-exposed",
+          "id": "sidebar-current-exposed",
           "pass": true,
           "kind": "keyboard"
         },
@@ -158,21 +158,21 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T08:12:11.648Z"
+    "checkedAt": "2026-12-07T08:56:47.335Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4060/demo/?part=medusa/sidebar",
-      "checkedAt": "2026-12-07T08:12:06.287Z",
-      "kitHash": "kh1:sha256:114ddd53feea4251dbf7c9c28ba70d86f3e9f32b4cf5c4d11f9125935965545e",
+      "checkedAt": "2026-12-07T08:56:41.996Z",
+      "kitHash": "kh1:sha256:d3bc801e1f47c346f953593bf9577b4ca2dcaed1f8de6e2a0457fa7a560af305",
       "behaviour": {
         "passed": 4,
         "total": 4,
         "checks": [
           {
-            "id": "nav-named",
+            "id": "sidebar-named",
             "pass": true,
             "observed": {
               "landmarks": 1,
@@ -184,7 +184,7 @@
             "kind": "keyboard"
           },
           {
-            "id": "current-page-exposed",
+            "id": "sidebar-current-exposed",
             "pass": true,
             "observed": {
               "current": [
@@ -384,25 +384,25 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T08:12:11.632Z"
+        "checkedAt": "2026-12-07T08:56:47.321Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/medusa/site.json",
-      "checkedAt": "2026-12-07T08:12:11.648Z",
+      "checkedAt": "2026-12-07T08:56:47.335Z",
       "behaviour": {
         "passed": 4,
         "total": 4,
         "checks": [
           {
-            "id": "nav-named",
+            "id": "sidebar-named",
             "pass": true,
             "kind": "keyboard"
           },
           {
-            "id": "current-page-exposed",
+            "id": "sidebar-current-exposed",
             "pass": true,
             "kind": "keyboard"
           },
