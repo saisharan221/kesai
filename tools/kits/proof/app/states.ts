@@ -195,6 +195,18 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: TARGET("focus") }],
     open: [{ click: TARGET("open") }],
   },
+  "formbricks/question-card": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [
+      {
+        key: withText('[data-kesai-part="question-card"] [role="tab"]', "Content"),
+        code: "ArrowRight",
+        until: () =>
+          document.activeElement?.textContent === "Settings" ? TARGET("focus")() : null,
+      },
+    ],
+    selected: [{ click: TARGET("selected") }],
+  },
   "calcom/new-event-type": {
     focus: [{ focus: TARGET("focus") }],
     filled: [{ type: TARGET("filled"), text: "Portfolio review" }],
