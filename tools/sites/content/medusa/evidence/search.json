@@ -1,0 +1,966 @@
+{
+  "capturedAt": "2026-12-07T02:31:02.626Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/admin/dashboard/src/components/search/search.tsx",
+      "line": 49,
+      "component": "Search",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/search/search.tsx#L49",
+      "text": "export const Search = () => {"
+    },
+    "tagged": {
+      "path": "packages/admin/dashboard/src/components/search/search.tsx",
+      "line": 363,
+      "component": "CommandInput",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/search/search.tsx#L363",
+      "element": "div",
+      "text": "<div className=\"flex flex-col border-b\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "search.search.default.light.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.979,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "search.search.default.dark.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.963,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "search.search.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.2239,
+        "w": 1,
+        "h": 0.5521
+      },
+      "rect": {
+        "x": 8,
+        "y": 205,
+        "width": 374,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.94,
+        "distance": 3
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "search.search.selected.light.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.979,
+        "distance": 2
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "search.search.selected.dark.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.963,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "search.search.hover.light.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.979,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "search.search.hover.dark.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.963,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "search.search.filled.light.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.981,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "search.search.filled.dark.webp",
+      "box": {
+        "x": 0.2556,
+        "y": 0.2411,
+        "w": 0.4889,
+        "h": 0.5178
+      },
+      "rect": {
+        "x": 384,
+        "y": 233,
+        "width": 672,
+        "height": 434
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.978,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "focus": "not applicable: rows are never tab stops; focus stays in the search field while arrows move the highlight",
+    "open": "not applicable: the groups don't collapse",
+    "loading": "not captured: results arrive from the local server before a skeleton paints",
+    "empty": "not captured: a query with no match shows a one-line message",
+    "error": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-with-shortcut",
+      "check": "⌘K opens search from anywhere on the page",
+      "pass": true,
+      "observed": {
+        "key": "ControlOrMeta+k"
+      }
+    },
+    {
+      "id": "open-focuses-input",
+      "check": "Opening puts focus in the search field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "name": "Jump to or find anything...",
+        "inPart": true,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true,
+      "observed": {
+        "from": "Campaigns",
+        "to": "Categories"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "now": "Campaigns"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed to assistive technology",
+      "pass": true,
+      "observed": {
+        "activeDescendant": "radix-_r_24_",
+        "highlightedId": "radix-_r_24_",
+        "highlightedRole": "option",
+        "highlightedAriaSelected": "true",
+        "focusOnHighlighted": false
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter opens the highlighted destination",
+      "pass": true,
+      "observed": {
+        "highlighted": "Categories",
+        "runs": [],
+        "urlBefore": "http://localhost:3060/orders",
+        "urlAfter": "http://localhost:3060/categories",
+        "pageChanged": true
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes search",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the Search button",
+      "pass": false,
+      "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "inPart": false,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches every control in the dialog",
+      "pass": true,
+      "observed": {
+        "stops": 1,
+        "reached": 1
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus indicator",
+      "pass": false,
+      "note": "1 of 1 Tab stops gain no outline or box-shadow when focused (input \"Jump to or find anything...\")",
+      "observed": [
+        {
+          "name": "input \"Jump to or find anything...\"",
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-allowed-attr",
+        "impact": "critical",
+        "help": "Elements must only use supported ARIA attributes",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_1v_"
+        ]
+      }
+    ],
+    "passes": 25,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T02:29:51.937Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "12px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 1px inset, rgba(228, 228, 231, 0.6) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 8px 16px 0px, rgba(0, 0, 0, 0.08) 0px 16px 32px 0px"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "434px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "672px"
+      },
+      {
+        "element": "search-field",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "search-field",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "search-field",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "search-field",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "search-field",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "search-field",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "search-field",
+        "property": "width",
+        "value": "640px"
+      },
+      {
+        "element": "group-heading",
+        "property": "padding",
+        "value": "12px 8px 4px"
+      },
+      {
+        "element": "group-heading",
+        "property": "fontSize",
+        "value": "12px"
+      },
+      {
+        "element": "group-heading",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "group-heading",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "group-heading",
+        "property": "color",
+        "value": "#71717a"
+      },
+      {
+        "element": "group-heading",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "group-heading",
+        "property": "width",
+        "value": "656px"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "gap",
+        "value": "normal 12px"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "background",
+        "value": "#f4f4f5"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "width",
+        "value": "656px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "row",
+        "property": "gap",
+        "value": "normal 12px"
+      },
+      {
+        "element": "row",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "656px"
+      },
+      {
+        "element": "shortcut",
+        "property": "padding",
+        "value": "0px 4px"
+      },
+      {
+        "element": "shortcut",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "shortcut",
+        "property": "fontSize",
+        "value": "12px"
+      },
+      {
+        "element": "shortcut",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "shortcut",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "shortcut",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "shortcut",
+        "property": "background",
+        "value": "#f4f4f5"
+      },
+      {
+        "element": "shortcut",
+        "property": "border",
+        "value": "1px solid #e4e4e7"
+      },
+      {
+        "element": "shortcut",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "shortcut",
+        "property": "width",
+        "value": "20px"
+      },
+      {
+        "element": "footer",
+        "property": "padding",
+        "value": "12px 16px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/search/search.tsx",
+          "line": 306
+        }
+      },
+      {
+        "element": "footer",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "footer",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "footer",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "footer",
+        "property": "background",
+        "value": "#fafafa",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/search/search.tsx",
+          "line": 306
+        }
+      },
+      {
+        "element": "footer",
+        "property": "border",
+        "value": "1px solid #e4e4e7"
+      },
+      {
+        "element": "footer",
+        "property": "height",
+        "value": "45px"
+      },
+      {
+        "element": "footer",
+        "property": "width",
+        "value": "672px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(24, 24, 27) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1.5px inset, rgba(255, 255, 255, 0.04) 0px -1px 0px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.32) 0px 4px 8px 0px, rgba(0, 0, 0, 0.32) 0px 8px 16px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "search-field",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "highlighted-row",
+        "property": "background",
+        "value": "#27272a",
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "shortcut",
+        "property": "color",
+        "value": "#d4d4d8",
+        "variant": "dark"
+      },
+      {
+        "element": "shortcut",
+        "property": "border",
+        "value": "1px solid rgba(255, 255, 255, 0.06)",
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "property": "border",
+        "value": "1px solid rgba(255, 255, 255, 0.08)",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T02:30:21.968Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0316,
+          "y": 0.048,
+          "w": 0.9368,
+          "h": 0.9054
+        },
+        "variant": "light"
+      },
+      {
+        "element": "search-field",
+        "rect": {
+          "x": 0.0539,
+          "y": 0.1565,
+          "w": 0.8922,
+          "h": 0.0501
+        },
+        "variant": "light"
+      },
+      {
+        "element": "group-heading",
+        "rect": {
+          "x": 0.0428,
+          "y": 0.2337,
+          "w": 0.9145,
+          "h": 0.0751
+        },
+        "variant": "light"
+      },
+      {
+        "element": "highlighted-row",
+        "rect": {
+          "x": 0.0428,
+          "y": 0.3088,
+          "w": 0.9145,
+          "h": 0.0751
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0428,
+          "y": 0.3839,
+          "w": 0.9145,
+          "h": 0.0751
+        },
+        "variant": "light"
+      },
+      {
+        "element": "shortcut",
+        "rect": {
+          "x": 0.8407,
+          "y": 0.4006,
+          "w": 0.0279,
+          "h": 0.0417
+        },
+        "variant": "light"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0316,
+          "y": 0.8595,
+          "w": 0.9368,
+          "h": 0.0939
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0316,
+          "y": 0.048,
+          "w": 0.9368,
+          "h": 0.9054
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "search-field",
+        "rect": {
+          "x": 0.0539,
+          "y": 0.1565,
+          "w": 0.8922,
+          "h": 0.0501
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "group-heading",
+        "rect": {
+          "x": 0.0428,
+          "y": 0.2337,
+          "w": 0.9145,
+          "h": 0.0751
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "highlighted-row",
+        "rect": {
+          "x": 0.0428,
+          "y": 0.3088,
+          "w": 0.9145,
+          "h": 0.0751
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0428,
+          "y": 0.3839,
+          "w": 0.9145,
+          "h": 0.0751
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "shortcut",
+        "rect": {
+          "x": 0.8407,
+          "y": 0.4006,
+          "w": 0.0279,
+          "h": 0.0417
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0.0316,
+          "y": 0.8595,
+          "w": 0.9368,
+          "h": 0.0939
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrows-escape",
+      "file": "recordings/search.search.open-arrows-escape.light.webm",
+      "frames": [
+        "recordings/search.search.open-arrows-escape.01.light.webp",
+        "recordings/search.search.open-arrows-escape.02.light.webp",
+        "recordings/search.search.open-arrows-escape.03.light.webp",
+        "recordings/search.search.open-arrows-escape.04.light.webp",
+        "recordings/search.search.open-arrows-escape.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "⌘K",
+          "note": "⌘K from the Search button opens search, focus in the field"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "The highlight moves to Categories"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Collections"
+        },
+        {
+          "key": "ArrowUp",
+          "note": "Back to Categories"
+        },
+        {
+          "key": "Escape",
+          "note": "Escape closes search; focus is back on the Search button"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7798
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrows-escape",
+    "steps": [
+      {
+        "key": "⌘K",
+        "spoken": [
+          "button, Search ⌘K",
+          "dialog, Search, Search your entire store, including orders, products, customers, and more.",
+          "combobox, has popup listbox, expanded, autocomplete in list, 1 control"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowUp",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:31:02.626Z"
+  },
+  "refusedHosts": [
+    "cdn.jsdelivr.net"
+  ]
+}

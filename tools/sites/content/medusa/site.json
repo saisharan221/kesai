@@ -67,11 +67,49 @@
           "summary": "Store switcher, search, grouped navigation with nested items, settings and the user menu.",
           "type": "sidebar",
           "selector": "aside:has(nav)",
-          "pad": 4,
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.1521, "h": 1 },
           "builtWith": null,
           "notes": "220px column on a sunken surface; 32px rows with a 15px icon and 13px label; the current item sits on a raised white pill with a hairline border.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+            "line": 57,
+            "component": "MainSidebar",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx#L57"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "On Products: its pages (Collections, Categories, Options) open beneath it"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start, past the store menu and Search, to the first link, Orders"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "nav-named", "check": "The sidebar is a navigation landmark, named when there are several", "pass": true },
+              { "id": "current-page-exposed", "check": "The current page's link is marked aria-current", "pass": true },
+              { "id": "links-reachable", "check": "Tab reaches every link", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:58:25.025Z"
+            }
+          }
         },
         {
           "slug": "products-table",
@@ -129,10 +167,59 @@
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]",
           "pad": 12,
+          "box": { "x": 0.1694, "y": 0.1844, "w": 0.225, "h": 0.2489 },
+          "boxPhone": { "x": 0.0615, "y": 0.2204, "w": 0.8308, "h": 0.2654 },
           "builtWith": null,
           "notes": "Dropdown under the Add filter button: 8px padding, 32px items in 13px text, a raised shadow and 8px radius.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+            "line": 177,
+            "component": "DataTableFilter",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx#L177"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Add filter, from the keyboard: the fields that can be filtered on; focus sits on the menu itself"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row, Status"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "open-focuses-first", "check": "Opening puts focus on the first field", "pass": false, "note": "The part has no focusable control" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves to the next field", "pass": false, "note": "No row was highlighted after opening" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves back", "pass": false, "note": "After Down then Up the highlight is on \"\", not \"\"" },
+              { "id": "enter-runs", "check": "Enter adds a filter for the focused field", "pass": false, "note": "Enter on \"\" fired no kesai:run event and changed neither the URL nor anything outside the part" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to Add filter", "pass": true },
+              { "id": "tab-reaches-all", "check": "Every field is reachable from the keyboard", "pass": false, "note": "The part has no tab stop" },
+              { "id": "focus-visible", "check": "The focused field is visibly marked", "pass": false, "note": "Tab never landed on a control inside the part" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 6, "help": "Certain ARIA roles must be contained by particular parents" },
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T02:36:29.077Z"
+            }
+          }
         }
       ]
     },
@@ -200,11 +287,60 @@
           "summary": "Dark floating bar: the selected count and the commands for them, each with its key.",
           "type": "toolbar",
           "selector": "[data-kesai-src*=\"command-bar\"]",
-          "pad": 4,
+          "pad": 12,
+          "box": { "x": 0.4231, "y": 0.9059, "w": 0.154, "h": 0.0711 },
+          "boxPhone": { "x": 0.2154, "y": 0.8993, "w": 0.5685, "h": 0.0758 },
           "builtWith": null,
           "notes": "Fixed 16px above the bottom edge, centred; inverted surface with 8px radius; selection count, then commands each followed by its key in a small kbd chip.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/design-system/ui/src/components/command-bar/command-bar.tsx",
+            "line": 20,
+            "component": "CommandBar",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/command-bar/command-bar.tsx#L20"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Space on the first row's checkbox: 1 selected, and Remove with its key, R"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the first command, Remove"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the selected row (past every later row and section) to Remove: its background lightens"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "select-shows-bar", "check": "Selecting a row from the keyboard (Space) shows the bar", "pass": true },
+              { "id": "count-announced", "check": "The selection count is announced as it changes", "pass": false, "note": "\"1 selected\" sits in no live region (aria-live, role=\"status\"), so a screen reader isn't told the selection changed" },
+              { "id": "shortcut-exposed", "check": "Each command's key is exposed to assistive technology", "pass": false, "note": "1 of 1 commands show a key but don't expose it (no aria-keyshortcuts): Remove (R)" },
+              { "id": "shortcut-runs", "check": "Pressing a command's key runs it", "pass": true },
+              { "id": "commands-reachable", "check": "Tab reaches the commands", "pass": true },
+              { "id": "command-focus-visible", "check": "A focused command shows a focus indicator", "pass": false, "note": "With keyboard focus, button \"RemoveR\" gains neither an outline nor a box-shadow (only its background changes)" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:56:39.821Z"
+            }
+          }
         }
       ]
     },
@@ -385,10 +521,75 @@
           "type": "command-menu",
           "selector": "[role=\"dialog\"]:has(input)",
           "pad": 16,
+          "box": { "x": 0.2556, "y": 0.2411, "w": 0.4889, "h": 0.5178 },
+          "boxPhone": { "x": 0, "y": 0.2239, "w": 1, "h": 0.5521 },
           "builtWith": null,
           "notes": "Centred 640px dialog; the input row on top, results in groups with a small heading, a highlighted row on a sunken background, and a footer listing the keys.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/search/search.tsx",
+            "line": 49,
+            "component": "Search",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/search/search.tsx#L49"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with ⌘K from the sidebar's Search button: every Jump to destination, the first highlighted"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down ×3 from the search field moves the highlight to \"Customer Groups\""
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row, Customer Groups: the pointer moves the highlight"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"ashby\": the matching product and its variants, from the store"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-with-shortcut", "check": "⌘K opens search from anywhere on the page", "pass": true },
+              { "id": "open-focuses-input", "check": "Opening puts focus in the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive technology", "pass": true },
+              { "id": "enter-runs", "check": "Enter opens the highlighted destination", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes search", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the Search button", "pass": false, "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body" },
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the dialog", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus indicator", "pass": false, "note": "1 of 1 Tab stops gain no outline or box-shadow when focused (input \"Jump to or find anything...\")" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-allowed-attr", "impact": "critical", "nodes": 1, "help": "Elements must only use supported ARIA attributes" }
+              ],
+              "checkedAt": "2026-12-07T02:29:51.937Z"
+            }
+          }
         }
       ]
     },
@@ -420,11 +621,70 @@
           "summary": "FocusModal with ProgressTabs: Details, Organize, Variants as steps across the top.",
           "type": "stepper",
           "selector": "[role=\"dialog\"]",
-          "pad": 4,
+          "pad": 0,
+          "box": { "x": 0.0056, "y": 0.0089, "w": 0.9889, "h": 0.9822 },
+          "boxPhone": { "x": 0.0205, "y": 0.0095, "w": 0.959, "h": 0.981 },
           "builtWith": null,
           "notes": "Near full-screen modal inset 8px; a 52px tab row of steps, each with a status circle (dashed, half, check); the form centred at 720px; a footer with three buttons.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx",
+            "line": 18,
+            "component": "ProgressTabs",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx#L18"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Create, from the keyboard: the Details step, focus on the modal itself"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Close, the modal's first button"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab once: keyboard focus on Close"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"Rowan Napkins\" in Title"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the modal", "pass": true },
+              { "id": "dialog-named", "check": "The modal has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab stay inside the modal", "pass": true },
+              { "id": "shift-tab-wraps", "check": "Shift+Tab from the first control wraps to the last", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the modal", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the Create link", "pass": false, "note": "Focus was on the trigger before Enter; after Escape it went to the document body" },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:50:08.098Z"
+            }
+          }
         },
         {
           "slug": "media-upload",

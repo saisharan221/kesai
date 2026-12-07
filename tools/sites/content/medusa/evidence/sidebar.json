@@ -1,0 +1,1006 @@
+{
+  "capturedAt": "2026-12-07T02:58:33.967Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+      "line": 57,
+      "component": "MainSidebar",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx#L57",
+      "text": "const MainSidebar = () => {"
+    },
+    "tagged": {
+      "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+      "line": 60,
+      "component": "MainSidebar",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx#L60",
+      "element": "div",
+      "text": "<div className=\"flex flex-1 flex-col\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "products.sidebar.default.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1521,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 219,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fafafa",
+        "observed": "#fafafa",
+        "share": 0.965,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "products.sidebar.default.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1521,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 219,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#18181b",
+        "observed": "#18181b",
+        "share": 0.934,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "products.sidebar.focus.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1521,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 219,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fafafa",
+        "observed": "#fafafa",
+        "share": 0.963,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "products.sidebar.focus.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1521,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 219,
+        "height": 900
+      },
+      "background": {
+        "pass": true,
+        "measured": "#18181b",
+        "observed": "#18181b",
+        "share": 0.933,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "hover": "not captured: a row darkens a step under the pointer",
+    "selected": "the current page is the default state",
+    "open": "not applicable: the nested pages open with their section's route, not on a toggle",
+    "filled": "not applicable",
+    "loading": "not applicable",
+    "empty": "not applicable",
+    "error": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "nav-named",
+      "check": "The sidebar is a navigation landmark, named when there are several",
+      "pass": true,
+      "observed": {
+        "landmarks": 1,
+        "names": [
+          ""
+        ],
+        "pageLandmarks": 1
+      }
+    },
+    {
+      "id": "current-page-exposed",
+      "check": "The current page's link is marked aria-current",
+      "pass": true,
+      "observed": {
+        "current": [
+          "Products"
+        ]
+      }
+    },
+    {
+      "id": "links-reachable",
+      "check": "Tab reaches every link",
+      "pass": true,
+      "observed": {
+        "links": 10
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus indicator",
+      "pass": true,
+      "observed": [
+        {
+          "name": "button \"HHalden & Moss\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Search⌘K\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Orders\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Products\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Collections\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Categories\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Options\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Inventory\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Customers\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Promotions\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Price Lists\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Settings\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Aadmin@kesai.example\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 19,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T02:58:25.025Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "sidebar",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "sidebar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "sidebar",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "sidebar",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "sidebar",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "sidebar",
+        "property": "width",
+        "value": "219px"
+      },
+      {
+        "element": "store-menu",
+        "property": "padding",
+        "value": "2px 8px 2px 2px"
+      },
+      {
+        "element": "store-menu",
+        "property": "gap",
+        "value": "normal 12px"
+      },
+      {
+        "element": "store-menu",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "store-menu",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "store-menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "store-menu",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "store-menu",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "store-menu",
+        "property": "background",
+        "value": "#fafafa"
+      },
+      {
+        "element": "store-menu",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "store-menu",
+        "property": "width",
+        "value": "195px"
+      },
+      {
+        "element": "search",
+        "property": "padding",
+        "value": "4px 8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+          "line": 335
+        }
+      },
+      {
+        "element": "search",
+        "property": "gap",
+        "value": "normal 10px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+          "line": 335
+        }
+      },
+      {
+        "element": "search",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+          "line": 335
+        }
+      },
+      {
+        "element": "search",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "search",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "search",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "search",
+        "property": "background",
+        "value": "#fafafa",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+          "line": 335
+        }
+      },
+      {
+        "element": "search",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "search",
+        "property": "width",
+        "value": "195px"
+      },
+      {
+        "element": "current-item",
+        "property": "padding",
+        "value": "2px 8px 2px 2px"
+      },
+      {
+        "element": "current-item",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "current-item",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "current-item",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "current-item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "current-item",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "current-item",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "current-item",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "current-item",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 1px 2px -1px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px"
+      },
+      {
+        "element": "current-item",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "current-item",
+        "property": "width",
+        "value": "195px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "2px 8px 2px 2px"
+      },
+      {
+        "element": "item",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "195px"
+      },
+      {
+        "element": "nested-item",
+        "property": "padding",
+        "value": "4px 8px 4px 34px"
+      },
+      {
+        "element": "nested-item",
+        "property": "gap",
+        "value": "normal 8px"
+      },
+      {
+        "element": "nested-item",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "nested-item",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "nested-item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "nested-item",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "nested-item",
+        "property": "color",
+        "value": "#71717a"
+      },
+      {
+        "element": "nested-item",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "nested-item",
+        "property": "width",
+        "value": "195px"
+      },
+      {
+        "element": "account-menu",
+        "property": "padding",
+        "value": "4px 8px 4px 2px"
+      },
+      {
+        "element": "account-menu",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "account-menu",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "account-menu",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "account-menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "account-menu",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "account-menu",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "account-menu",
+        "property": "background",
+        "value": "#fafafa"
+      },
+      {
+        "element": "account-menu",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "account-menu",
+        "property": "width",
+        "value": "195px"
+      },
+      {
+        "element": "sidebar",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "store-menu",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "store-menu",
+        "property": "background",
+        "value": "#18181b",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "background",
+        "value": "#18181b",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+          "line": 335
+        }
+      },
+      {
+        "element": "current-item",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "current-item",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "current-item",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.06) 0px -1px 0px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px, rgb(39, 39, 42) 0px 0px 0px 1px, rgba(0, 0, 0, 0.32) 0px 1px 2px 0px, rgba(0, 0, 0, 0.32) 0px 2px 4px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "account-menu",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "account-menu",
+        "property": "background",
+        "value": "#18181b",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "store-menu",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "store-menu",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "store-menu",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "store-menu",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "store-menu",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-item",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-item",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-item",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-item",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "current-item",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "item",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "item",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "item",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "item",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "nested-item",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "nested-item",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "nested-item",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "nested-item",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "nested-item",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:58:25.048Z",
+    "elements": [
+      {
+        "element": "sidebar",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9985,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "store-menu",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.0133,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.0722,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "current-item",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.1433,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.1078,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "nested-item",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.1767,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "light"
+      },
+      {
+        "element": "account-menu",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.9511,
+          "w": 0.8891,
+          "h": 0.0356
+        },
+        "variant": "light"
+      },
+      {
+        "element": "sidebar",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9985,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "store-menu",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.0133,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.0722,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "current-item",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.1433,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.1078,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "nested-item",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.1767,
+          "w": 0.8891,
+          "h": 0.0311
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "account-menu",
+        "rect": {
+          "x": 0.0547,
+          "y": 0.9511,
+          "w": 0.8891,
+          "h": 0.0356
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/products.sidebar.tab-through.light.webm",
+      "frames": [
+        "recordings/products.sidebar.tab-through.01.light.webp",
+        "recordings/products.sidebar.tab-through.02.light.webp",
+        "recordings/products.sidebar.tab-through.03.light.webp",
+        "recordings/products.sidebar.tab-through.04.light.webp",
+        "recordings/products.sidebar.tab-through.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "The store menu"
+        },
+        {
+          "key": "Tab",
+          "note": "Search"
+        },
+        {
+          "key": "Tab",
+          "note": "Orders"
+        },
+        {
+          "key": "Tab",
+          "note": "Products, the current page"
+        },
+        {
+          "key": "Tab",
+          "note": "Collections, nested under it"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6795
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, H Halden & Moss, not expanded, has popup menu"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Search ⌘K"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Orders"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Products, current page"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Collections"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T02:58:33.967Z"
+  },
+  "refusedHosts": []
+}

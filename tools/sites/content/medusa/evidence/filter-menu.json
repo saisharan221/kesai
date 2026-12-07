@@ -1,0 +1,764 @@
+{
+  "capturedAt": "2026-12-07T02:36:38.735Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+      "line": 177,
+      "component": "DataTableFilter",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx#L177",
+      "text": "<RadixPopover.Root modal open={open} onOpenChange={setOpen}>"
+    },
+    "tagged": {
+      "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+      "line": 204,
+      "component": "DataTableFilter",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx#L204",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "filter-menu.filter-menu.default.light.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.978,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "filter-menu.filter-menu.default.dark.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#212124",
+        "share": 0.978,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "filter-menu.filter-menu.default.phone.webp",
+      "box": {
+        "x": 0.0615,
+        "y": 0.2204,
+        "w": 0.8308,
+        "h": 0.2654
+      },
+      "rect": {
+        "x": 36,
+        "y": 198,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.982,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "filter-menu.filter-menu.hover.light.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.978,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "filter-menu.filter-menu.hover.dark.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.978,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "selected": "not reachable: Arrow keys move nothing, the rows are neither focusable nor highlighted",
+    "focus": "not reachable: the rows aren't tab stops, and the menu has no other control",
+    "open": "not applicable",
+    "filled": "not applicable: no search field",
+    "loading": "not applicable",
+    "empty": "not captured: the menu disappears once every field has a filter",
+    "error": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "TypeTagSales ChannelStatusCreatedUpdated",
+        "inPart": true,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "open-focuses-first",
+      "check": "Opening puts focus on the first field",
+      "pass": false,
+      "note": "The part has no focusable control",
+      "observed": {
+        "focused": {
+          "tag": "div",
+          "name": "TypeTagSales ChannelStatusCreatedUpdated",
+          "inPart": true,
+          "isTrigger": false
+        }
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves to the next field",
+      "pass": false,
+      "note": "No row was highlighted after opening",
+      "observed": {
+        "from": "",
+        "to": ""
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves back",
+      "pass": false,
+      "note": "After Down then Up the highlight is on \"\", not \"\"",
+      "observed": {
+        "first": "",
+        "back": ""
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter adds a filter for the focused field",
+      "pass": false,
+      "note": "Enter on \"\" fired no kesai:run event and changed neither the URL nor anything outside the part",
+      "observed": {
+        "highlighted": "",
+        "runs": [],
+        "urlBefore": "http://localhost:3060/products",
+        "urlAfter": "http://localhost:3060/products",
+        "pageChanged": false
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to Add filter",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Add filter",
+        "inPart": false,
+        "isTrigger": true
+      }
+    },
+    {
+      "id": "tab-reaches-all",
+      "check": "Every field is reachable from the keyboard",
+      "pass": false,
+      "note": "The part has no tab stop",
+      "observed": {
+        "stops": 0,
+        "reached": 0
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused field is visibly marked",
+      "pass": false,
+      "note": "Tab never landed on a control inside the part",
+      "observed": []
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_16_"
+        ]
+      },
+      {
+        "id": "aria-required-parent",
+        "impact": "critical",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "nodes": 6,
+        "targets": [
+          ".transition-colors.focus-visible\\:bg-ui-bg-base-pressed.data-disabled\\:pointer-events-none:nth-child(1)",
+          ".transition-colors.focus-visible\\:bg-ui-bg-base-pressed.data-disabled\\:pointer-events-none:nth-child(2)",
+          ".transition-colors.focus-visible\\:bg-ui-bg-base-pressed.data-disabled\\:pointer-events-none:nth-child(3)",
+          ".transition-colors.focus-visible\\:bg-ui-bg-base-pressed.data-disabled\\:pointer-events-none:nth-child(4)",
+          ".transition-colors.focus-visible\\:bg-ui-bg-base-pressed.data-disabled\\:pointer-events-none:nth-child(5)"
+        ]
+      }
+    ],
+    "passes": 9,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T02:36:29.077Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "menu",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 4px 8px 0px, rgba(0, 0, 0, 0.08) 0px 8px 16px 0px"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "200px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "300px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "6px 8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "292px"
+      },
+      {
+        "element": "hovered-item",
+        "property": "padding",
+        "value": "6px 8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      },
+      {
+        "element": "hovered-item",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      },
+      {
+        "element": "hovered-item",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "hovered-item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "hovered-item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "hovered-item",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "hovered-item",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      },
+      {
+        "element": "hovered-item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "hovered-item",
+        "property": "width",
+        "value": "292px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.04) 0px -1px 0px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.32) 0px 4px 8px 0px, rgba(0, 0, 0, 0.32) 0px 8px 16px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      },
+      {
+        "element": "hovered-item",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "hovered-item",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+          "line": 205
+        }
+      }
+    ],
+    "motion": [
+      {
+        "element": "item",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "hovered-item",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-item",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T02:36:29.096Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0553,
+          "y": 0.0787,
+          "w": 0.8893,
+          "h": 0.8427
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.0955,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "light"
+      },
+      {
+        "element": "hovered-item",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.5,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0553,
+          "y": 0.0787,
+          "w": 0.8893,
+          "h": 0.8427
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.0955,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "hovered-item",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.5,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrows-escape",
+      "file": "recordings/filter-menu.filter-menu.open-arrows-escape.light.webm",
+      "frames": [
+        "recordings/filter-menu.filter-menu.open-arrows-escape.01.light.webp",
+        "recordings/filter-menu.filter-menu.open-arrows-escape.02.light.webp",
+        "recordings/filter-menu.filter-menu.open-arrows-escape.03.light.webp",
+        "recordings/filter-menu.filter-menu.open-arrows-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Enter on Add filter opens the menu; focus goes to the menu box"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Nothing moves: the rows can't take focus"
+        },
+        {
+          "key": "Tab",
+          "note": "Tab finds no row either"
+        },
+        {
+          "key": "Escape",
+          "note": "Escape closes it"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6802
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrows-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Add filter, not expanded, has popup dialog",
+          "dialog"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Add filter, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T02:36:38.735Z"
+  },
+  "refusedHosts": []
+}

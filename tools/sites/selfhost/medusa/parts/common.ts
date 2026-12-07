@@ -2,6 +2,10 @@
 // so a re-seed keeps the specs working), and small keyboard helpers the checks share.
 import { execFileSync } from "node:child_process";
 import type { Page } from "playwright";
+import { type Adapter, CHECKS } from "../../../../verify/src/suite.ts";
+import "../../../../verify/src/commandbar.ts";
+import "../../../../verify/src/nav.ts";
+import "../../../../verify/src/toolbar.ts";
 import { activeInfo } from "../../../src/partrun.ts";
 
 /** One value from the local `medusa` database in kesai-pg (loopback, the seed's own records). */
@@ -17,6 +21,8 @@ function one(sql: string): string {
 
 /** Ashby Tea Towel: 12 variants (Colour × Pack), so its variant table pages. */
 export const productId = () => one("select id from product where handle = 'ashby-tea-towel'");
+/** The Linen collection: seven products, so its table has rows to select. */
+export const collectionId = () => one("select id from product_collection where handle = 'linen'");
 /** Order #1: paid, shipped and delivered, so its activity has every kind of event. */
 export const orderId = () => one('select id from "order" where display_id = 1');
 
@@ -74,4 +80,17 @@ export async function tabAround(page: Page, sel: string, keys: string[]) {
     if (!(await focusIn(page, sel))) out.push(`${k} → ${w}`);
   }
   return { seen, out };
+}
+
+/**
+ * One of @kesai/verify's behaviour checks, run on the original through `adapter`: the capture and
+ * a kit are then judged by the same script.
+ */
+export function suiteCheck(id: string, adapter: Adapter) {
+  return async (page: Page) => {
+    const check = CHECKS[id];
+    if (!check) throw new Error(`verify has no check "${id}"`);
+    const r = await check(page, adapter);
+    return { pass: r.pass, note: r.note, observed: r.observed };
+  };
 }
