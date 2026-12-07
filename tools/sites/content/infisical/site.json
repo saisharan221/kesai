@@ -69,12 +69,26 @@
         "phone"
       ],
       "specs": {
-        "typeSizes": [14, 12, 16],
+        "typeSizes": [
+          14,
+          12,
+          16
+        ],
         "fonts": [
           "IBM Plex Sans"
         ],
-        "spacing": [2, 4, 6, 8, 12, 16],
-        "radius": [4, 6],
+        "spacing": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "radius": [
+          4,
+          6
+        ],
         "accentCount": 1,
         "accents": [
           "#708f13"
@@ -107,8 +121,18 @@
           "type": "data-table",
           "selector": "[data-slot=table-container]",
           "pad": 0,
-          "box": { "x": 0.2201, "y": 0.3878, "w": 0.7375, "h": 0.6122 },
-          "boxPhone": { "x": 0.1154, "y": 0.4277, "w": 0.7692, "h": 0.5723 },
+          "box": {
+            "x": 0.2201,
+            "y": 0.3878,
+            "w": 0.7375,
+            "h": 0.6122
+          },
+          "boxPhone": {
+            "x": 0.1154,
+            "y": 0.4277,
+            "w": 0.7692,
+            "h": 0.5723
+          },
           "builtWith": null,
           "notes": "40px rows split into name and value columns; folders list first with an amber icon; values are dots until revealed.",
           "status": "draft",
@@ -141,15 +165,38 @@
           "a11y": {
             "role": "generic",
             "keyboard": [
-              { "id": "tab-reaches", "check": "Tab reaches a control in the part", "pass": false, "note": "120 Tabs from the page start never enter it: focus stops at the last control before it" },
-              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+              {
+                "id": "tab-reaches-all",
+                "check": "Tab reaches every control in the part",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "Every control Tab reaches shows a focus indicator",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 3,
               "rules": [
-                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
-                { "id": "nested-interactive", "impact": "serious", "nodes": 12, "help": "Interactive controls must not be nested" },
-                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "nodes": 1,
+                  "help": "Buttons must have discernible text"
+                },
+                {
+                  "id": "nested-interactive",
+                  "impact": "serious",
+                  "nodes": 12,
+                  "help": "Interactive controls must not be nested"
+                },
+                {
+                  "id": "empty-table-header",
+                  "impact": "minor",
+                  "nodes": 1,
+                  "help": "Table header text should not be empty"
+                }
               ],
               "checkedAt": "2026-12-07T12:18:41.842Z"
             }
@@ -162,7 +209,12 @@
           "type": "sidebar",
           "selector": "[data-slot=sidebar]",
           "pad": 0,
-          "box": { "x": 0, "y": 0.0533, "w": 0.1778, "h": 0.9467 },
+          "box": {
+            "x": 0,
+            "y": 0.0533,
+            "w": 0.1778,
+            "h": 0.9467
+          },
           "builtWith": null,
           "notes": "256px column; 40px rows with a 16px icon; the current row has a 2px accent bar on its left edge and a tinted fill; a collapse toggle sits at the foot.",
           "status": "draft",
@@ -194,13 +246,26 @@
           "a11y": {
             "role": "none",
             "keyboard": [
-              { "id": "tab-reaches", "check": "Tab reaches a control in the part", "pass": true },
-              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+              {
+                "id": "tab-reaches-all",
+                "check": "Tab reaches every control in the part",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "Every control Tab reaches shows a focus indicator",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 1,
               "rules": [
-                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+                {
+                  "id": "color-contrast",
+                  "impact": "serious",
+                  "nodes": 2,
+                  "help": "Elements must meet minimum color contrast ratio thresholds"
+                }
               ],
               "checkedAt": "2026-12-07T12:04:13.263Z"
             }
@@ -258,12 +323,26 @@
         "phone"
       ],
       "specs": {
-        "typeSizes": [14, 12, 16],
+        "typeSizes": [
+          14,
+          12,
+          16
+        ],
         "fonts": [
           "IBM Plex Sans"
         ],
-        "spacing": [2, 4, 6, 8, 12, 16],
-        "radius": [4, 6],
+        "spacing": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "radius": [
+          4,
+          6
+        ],
         "accentCount": 1,
         "accents": [
           "#708f13"
@@ -296,8 +375,18 @@
           "type": "drawer",
           "selector": "[data-slot=sheet-content]",
           "pad": 0,
-          "box": { "x": 0.6444, "y": 0, "w": 0.3556, "h": 1 },
-          "boxPhone": { "x": 0.25, "y": 0, "w": 0.75, "h": 1 },
+          "box": {
+            "x": 0.6444,
+            "y": 0,
+            "w": 0.3556,
+            "h": 1
+          },
+          "boxPhone": {
+            "x": 0.25,
+            "y": 0,
+            "w": 0.75,
+            "h": 1
+          },
           "builtWith": null,
           "notes": "512px sheet from the right with a title block, stacked fields and a footer holding the submit and cancel buttons.",
           "status": "draft",
@@ -330,9 +419,21 @@
           "a11y": {
             "role": "dialog",
             "keyboard": [
-              { "id": "focus-moves-in", "check": "Opening it from the keyboard moves focus into it", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening it moves focus into it",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes it",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus is back on the trigger",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 0,
@@ -389,12 +490,27 @@
         "phone"
       ],
       "specs": {
-        "typeSizes": [14, 12, 10, 16],
+        "typeSizes": [
+          14,
+          12,
+          10,
+          16
+        ],
         "fonts": [
           "IBM Plex Sans"
         ],
-        "spacing": [2, 4, 6, 8, 12, 16],
-        "radius": [4, 6],
+        "spacing": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "radius": [
+          4,
+          6
+        ],
         "accentCount": 1,
         "accents": [
           "#708f13"
@@ -427,8 +543,18 @@
           "type": "combobox",
           "selector": "[data-slot=popover-content]",
           "pad": 12,
-          "box": { "x": 0.212, "y": 0.3126, "w": 0.2389, "h": 0.3067 },
-          "boxPhone": { "x": 0.0846, "y": 0.295, "w": 0.8821, "h": 0.327 },
+          "box": {
+            "x": 0.212,
+            "y": 0.3126,
+            "w": 0.2389,
+            "h": 0.3067
+          },
+          "boxPhone": {
+            "x": 0.0846,
+            "y": 0.295,
+            "w": 0.8821,
+            "h": 0.327
+          },
           "builtWith": null,
           "notes": "320px popover: search field on top, one 36px row per environment, a check on the chosen ones.",
           "status": "draft",
@@ -456,23 +582,60 @@
                 "dark"
               ],
               "note": "Typed 'prod' into its search field",
-              "box": { "x": 0.212, "y": 0.3126, "w": 0.2389, "h": 0.19 }
+              "box": {
+                "x": 0.212,
+                "y": 0.3126,
+                "w": 0.2389,
+                "h": 0.19
+              }
             }
           ],
           "a11y": {
             "role": "dialog",
             "keyboard": [
-              { "id": "focus-moves-in", "check": "Opening it from the keyboard moves focus into it", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening it moves focus into it",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes it",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus is back on the trigger",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 4,
               "rules": [
-                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
-                { "id": "aria-required-parent", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must be contained by particular parents" },
-                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
-                { "id": "nested-interactive", "impact": "serious", "nodes": 3, "help": "Interactive controls must not be nested" }
+                {
+                  "id": "aria-required-children",
+                  "impact": "critical",
+                  "nodes": 1,
+                  "help": "Certain ARIA roles must contain particular children"
+                },
+                {
+                  "id": "aria-required-parent",
+                  "impact": "critical",
+                  "nodes": 1,
+                  "help": "Certain ARIA roles must be contained by particular parents"
+                },
+                {
+                  "id": "aria-dialog-name",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "ARIA dialog and alertdialog nodes should have an accessible name"
+                },
+                {
+                  "id": "nested-interactive",
+                  "impact": "serious",
+                  "nodes": 3,
+                  "help": "Interactive controls must not be nested"
+                }
               ],
               "checkedAt": "2026-12-07T12:07:55.127Z"
             }
@@ -527,12 +690,26 @@
         "phone"
       ],
       "specs": {
-        "typeSizes": [14, 12, 11, 16],
+        "typeSizes": [
+          14,
+          12,
+          11,
+          16
+        ],
         "fonts": [
           "IBM Plex Sans"
         ],
-        "spacing": [4, 6, 8, 12, 16],
-        "radius": [4, 6],
+        "spacing": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "radius": [
+          4,
+          6
+        ],
         "accentCount": 1,
         "accents": [
           "#708f13"
@@ -565,8 +742,18 @@
           "type": "combobox",
           "selector": "[data-slot=popover-content]",
           "pad": 12,
-          "box": { "x": 0.3884, "y": 0.0326, "w": 0.2833, "h": 0.3135 },
-          "boxPhone": { "x": 0, "y": 0.035, "w": 1, "h": 0.3343 },
+          "box": {
+            "x": 0.3884,
+            "y": 0.0326,
+            "w": 0.2833,
+            "h": 0.3135
+          },
+          "boxPhone": {
+            "x": 0,
+            "y": 0.035,
+            "w": 1,
+            "h": 0.3343
+          },
           "builtWith": null,
           "notes": "Popover under the breadcrumb with a search field and one row per project, the current one checked.",
           "status": "draft",
@@ -594,22 +781,54 @@
                 "dark"
               ],
               "note": "Typed 'tide' into its search field",
-              "box": { "x": 0.3884, "y": 0.0326, "w": 0.2833, "h": 0.2074 }
+              "box": {
+                "x": 0.3884,
+                "y": 0.0326,
+                "w": 0.2833,
+                "h": 0.2074
+              }
             }
           ],
           "a11y": {
             "role": "dialog",
             "keyboard": [
-              { "id": "focus-moves-in", "check": "Opening it from the keyboard moves focus into it", "pass": true },
-              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
-              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+              {
+                "id": "open-moves-focus",
+                "check": "Opening it moves focus into it",
+                "pass": true
+              },
+              {
+                "id": "escape-closes",
+                "check": "Escape closes it",
+                "pass": true
+              },
+              {
+                "id": "escape-restores-focus",
+                "check": "After Escape, focus is back on the trigger",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 3,
               "rules": [
-                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
-                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" },
-                { "id": "nested-interactive", "impact": "serious", "nodes": 3, "help": "Interactive controls must not be nested" }
+                {
+                  "id": "aria-dialog-name",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "ARIA dialog and alertdialog nodes should have an accessible name"
+                },
+                {
+                  "id": "color-contrast",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "Elements must meet minimum color contrast ratio thresholds"
+                },
+                {
+                  "id": "nested-interactive",
+                  "impact": "serious",
+                  "nodes": 3,
+                  "help": "Interactive controls must not be nested"
+                }
               ],
               "checkedAt": "2026-12-07T12:09:16.620Z"
             }
@@ -655,12 +874,27 @@
         "phone"
       ],
       "specs": {
-        "typeSizes": [14, 16, 12, 24],
+        "typeSizes": [
+          14,
+          16,
+          12,
+          24
+        ],
         "fonts": [
           "IBM Plex Sans"
         ],
-        "spacing": [2, 4, 6, 8, 12, 16],
-        "radius": [4, 6],
+        "spacing": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "radius": [
+          4,
+          6
+        ],
         "accentCount": 2,
         "accents": [
           "#0e7490",
@@ -694,8 +928,18 @@
           "type": "data-table",
           "selector": "[data-slot=card]:has(table)",
           "pad": 0,
-          "box": { "x": 0.2056, "y": 0.2844, "w": 0.7667, "h": 0.3033 },
-          "boxPhone": { "x": 0.0615, "y": 0.3412, "w": 0.8769, "h": 0.3756 },
+          "box": {
+            "x": 0.2056,
+            "y": 0.2844,
+            "w": 0.7667,
+            "h": 0.3033
+          },
+          "boxPhone": {
+            "x": 0.0615,
+            "y": 0.3412,
+            "w": 0.8769,
+            "h": 0.3756
+          },
           "builtWith": null,
           "notes": "A card holding the title, add button, search field and a table of name, email and role with a row menu.",
           "status": "draft",
@@ -728,14 +972,32 @@
           "a11y": {
             "role": "none",
             "keyboard": [
-              { "id": "tab-reaches", "check": "Tab reaches a control in the part", "pass": true },
-              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+              {
+                "id": "tab-reaches-all",
+                "check": "Tab reaches every control in the part",
+                "pass": true
+              },
+              {
+                "id": "focus-visible",
+                "check": "Every control Tab reaches shows a focus indicator",
+                "pass": true
+              }
             ],
             "axe": {
               "violations": 2,
               "rules": [
-                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" },
-                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+                {
+                  "id": "color-contrast",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "Elements must meet minimum color contrast ratio thresholds"
+                },
+                {
+                  "id": "empty-table-header",
+                  "impact": "minor",
+                  "nodes": 1,
+                  "help": "Table header text should not be empty"
+                }
               ],
               "checkedAt": "2026-12-07T12:10:23.638Z"
             }

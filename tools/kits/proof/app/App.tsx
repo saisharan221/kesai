@@ -29,6 +29,12 @@ import FormbricksResponseFilterDemo from "./demos/formbricks-response-filter";
 import FormbricksShareModalDemo from "./demos/formbricks-share-modal";
 import FormbricksSurveyActionsDemo from "./demos/formbricks-survey-actions";
 import FormbricksSurveyListDemo from "./demos/formbricks-survey-list";
+import InfisicalSecretsTableDemo from "./demos/infisical-secrets-table";
+import InfisicalNewSecretDemo from "./demos/infisical-new-secret";
+import InfisicalProjectSwitcherDemo from "./demos/infisical-project-switcher";
+import InfisicalEnvironmentSelectDemo from "./demos/infisical-environment-select";
+import InfisicalMembersTableDemo from "./demos/infisical-members-table";
+import InfisicalSidebarDemo from "./demos/infisical-sidebar";
 import MedusaCommandBarDemo from "./demos/medusa-command-bar";
 import MedusaCreateProductDemo from "./demos/medusa-create-product";
 import MedusaDateFilterDemo from "./demos/medusa-date-filter";
@@ -71,6 +77,12 @@ const TITLES: Record<string, string> = {
   "umami/date-filter": "Umami date filter",
   "umami/filter-bar": "Umami filter bar",
   "umami/metrics-bar": "Umami metrics bar",
+  "infisical/secrets-table": "Infisical secrets table",
+  "infisical/new-secret": "Infisical new secret sheet",
+  "infisical/project-switcher": "Infisical project switcher",
+  "infisical/environment-select": "Infisical environment picker",
+  "infisical/members-table": "Infisical members table",
+  "infisical/sidebar": "Infisical project sidebar",
   "medusa/command-bar": "Medusa command bar",
   "medusa/create-product": "Medusa create product",
   "medusa/date-filter": "Medusa date filter",
@@ -125,6 +137,12 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/date-filter": UmamiDateFilterDemo,
   "umami/filter-bar": UmamiFilterBarDemo,
   "umami/metrics-bar": UmamiMetricsBarDemo,
+  "infisical/secrets-table": InfisicalSecretsTableDemo,
+  "infisical/new-secret": InfisicalNewSecretDemo,
+  "infisical/project-switcher": InfisicalProjectSwitcherDemo,
+  "infisical/environment-select": InfisicalEnvironmentSelectDemo,
+  "infisical/members-table": InfisicalMembersTableDemo,
+  "infisical/sidebar": InfisicalSidebarDemo,
   "medusa/command-bar": MedusaCommandBarDemo,
   "medusa/create-product": MedusaCreateProductDemo,
   "medusa/date-filter": MedusaDateFilterDemo,
