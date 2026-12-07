@@ -930,7 +930,7 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(CHECK_COUNT).toBe(66);
     expect(CHECK_IDS.length).toBe(66);
     expect(AUDIT_VERSION).toBe("kesai-audit/8");
-    expect(PLAYBOOK_VERSION).toBe("2026-12-06.v3.8");
+    expect(PLAYBOOK_VERSION).toBe("2026-12-07.v3.9");
     expect(TELLS.length).toBe(30);
     expect(CHECK_IDS).toContain("visual-appeal");
   });
@@ -1314,5 +1314,318 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(mot?.status).toBe("pass");
     expect(mot?.measured).toContain("reduced-motion unverified");
     expect(mot?.measured).not.toContain("reduced-motion safe");
+  });
+});
+
+describe("Wave A.1: truthful selfReport, bounded shares, and check IDs", () => {
+  test("selfReport never fabricates size ladders, honors primaryActionVisible, and labels findings reported", () => {
+    const r = checkDesign({
+      selfReport: {
+        distinctFontSizes: 16,
+        smallestTextPx: 11.5,
+        primaryActionVisible: true,
+        accentColors: 2,
+      },
+      primaryAction: "Kolla mitt företag",
+      mode: "website",
+      specs: { typeSizes: [16, 20, 48] },
+      verbose: true,
+    });
+    expect(r.confidence).toBe("self-reported");
+    const by = Object.fromEntries(r.findings.map((f) => [f.id, f]));
+
+    // 1. type-scale scores reported count without inventing a 11.5/13.5/15.5... ladder
+    expect(by["type-scale"]?.status).toBe("fail");
+    expect(by["type-scale"]?.measured).toContain("16 distinct font sizes");
+    expect(by["type-scale"]?.measured).not.toContain("13.5");
+    expect(by["type-scale"]?.measured).not.toContain("0 weights");
+
+    // 2. primary-action honors primaryActionVisible: true instead of failing against buttons: []
+    expect(by["primary-action"]?.status).toBe("pass");
+    expect(by["primary-action"]?.measured).toContain("Kolla mitt företag");
+
+    // 3. spec-type does NOT synthesize off-spec sizes or >100% shares in selfReport mode
+    expect(by["spec-type"]).toBeUndefined();
+
+    // 4. accent-count does not invent fake "accent-1" family names
+    expect(by["accent-count"]?.measured).not.toContain("accent-1");
+
+    // 5. Every self-reported finding is explicitly labeled reported, not measured
+    for (const f of r.findings) {
+      expect(f.measured).toContain("reported");
+    }
+
+    // 6. primaryActionVisible: false still fails
+    const hidden = checkDesign({
+      selfReport: { primaryActionVisible: false },
+      primaryAction: "Kolla mitt företag",
+    });
+    expect(hidden.findings.find((f) => f.id === "primary-action")?.status).toBe("fail");
+  });
+
+  test("spec-type caps off-spec share at 100% and audit.ts clamps permille shares with shareUnit", () => {
+    const oversized = JSON.stringify({
+      ...JSON.parse(audit("strong-landing", "desktop")),
+      textChars: 100,
+      type: {
+        ...JSON.parse(audit("strong-landing", "desktop")).type,
+        sizes: [
+          [13, 80],
+          [22, 90],
+        ],
+      },
+    });
+    const r = checkDesign({
+      audits: [oversized],
+      specs: { typeSizes: [16, 48] },
+      verbose: true,
+    });
+    const st = r.findings.find((f) => f.id === "spec-type");
+    expect(st?.status).toBe("fail");
+    expect(st?.measured).toContain("100% of text");
+    expect(st?.measured).not.toMatch(/1[1-9]\d%|170%/);
+
+    expect(AUDIT_SCRIPT).toContain("Math.min(1000");
+    expect(AUDIT_SCRIPT).toContain('shareUnit:"permille"');
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+  });
+
+  test("renderCheckResult prints finding titles beside check IDs and default playbook surfaces tell check IDs", () => {
+    const r = checkDesign({
+      selfReport: { nestedFrames: 2 },
+    });
+    const md = renderCheckResult(r);
+    expect(md).toContain("(`nested-frames`)");
+
+    const pb = renderPlaybook({
+      pattern: "landing",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    expect(pb).toContain("`glow` (purple-gradient");
+  });
+});
+
+describe("Wave A.2: focus-visible, settle coverage, DOM edge cases, and selector evidence", () => {
+  test("focus check downgrades unverifiable programmatic :focus-visible to warn instead of hard fail", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.focus = {
+      tested: 37,
+      none: 0,
+      fv: false,
+      unverified: 37,
+      examples: [],
+      unverifiedExamples: ["header > nav > a.cta [120,24 140×40]"],
+    };
+    const r = checkDesign({ audits: [JSON.stringify(a)], verbose: true });
+    const f = r.findings.find((x) => x.id === "focus");
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toContain("could not verify :focus-visible");
+    expect(f?.evidence?.[0]).toContain("a.cta");
+    expect(r.summary.fail).toBe(0);
+  });
+
+  test("contrast surfaces coverage and warns when less than half of text elements were measured", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.contrast = { checked: 40, fails: 0, greyOnTint: 0, worst: [] };
+    a.coverage = { textElements: 200, contrastChecked: 40 };
+    const r = checkDesign({ audits: [JSON.stringify(a)], verbose: true });
+    const f = r.findings.find((x) => x.id === "contrast");
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toContain("40/200");
+  });
+
+  test("polish-cramped, glow, headings, spacing-scale, and spec-radius surface CSS-selector evidence", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.polish = {
+      ...a.polish,
+      cramped: 2,
+      crampedExamples: ["main > a.chip [20,100 64×22] pad=4px h=22px"],
+    };
+    a.effects = {
+      ...a.effects,
+      glows: 2,
+      glowExamples: ["section.hero > div.card [40,120 320×200]"],
+    };
+    a.headings = {
+      skipped: 1,
+      rhythm: 0,
+      stragglers: 1,
+      examples: [
+        "main > h4.sub [20,400 240×24] skipped H2→H4",
+        "main > h2.title [20,200 400×64] straggler",
+      ],
+    };
+    a.spacing = {
+      ...a.spacing,
+      distinct: 20,
+      off4: 250,
+      off4Examples: ["section.faq > div.item [20,600 600×80] paddingTop=13px"],
+    };
+    a.shape = {
+      ...a.shape,
+      radius: [[8, 4]],
+      radiusExamples: { "8": ["form > input.email [40,500 300×44]"] },
+    };
+    a.shadowRoots = 2;
+    const r = checkDesign({
+      audits: [JSON.stringify(a)],
+      specs: { radius: [2] },
+      mode: "website",
+      verbose: true,
+    });
+    const by = Object.fromEntries(r.findings.map((f) => [f.id, f]));
+    expect(by["polish-cramped"]?.evidence?.[0]).toContain("main > a.chip");
+    expect(by.glow?.evidence?.[0]).toContain("section.hero > div.card");
+    expect(by.headings?.evidence?.[0]).toContain("main > h4.sub");
+    expect(by["spacing-scale"]?.evidence?.[0]).toContain("paddingTop=13px");
+    expect(by["spec-radius"]?.evidence?.[0]).toContain("form > input.email");
+    expect(renderCheckResult(r)).toContain("shadow DOM");
+  });
+
+  test("audit script stays under 70k cap, parses cleanly, and includes Wave A.2 guards", () => {
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
+    expect(AUDIT_SCRIPT).toContain("focusVisible");
+    expect(AUDIT_SCRIPT).toContain("getAnimations");
+    expect(AUDIT_SCRIPT).toContain("shadowRoots");
+    expect(AUDIT_SCRIPT).toContain("crampedExamples");
+    expect(AUDIT_SCRIPT).toContain("glowExamples");
+    expect(AUDIT_SCRIPT).toContain("off4Examples");
+    expect(AUDIT_SCRIPT).toContain("radiusExamples");
+  });
+});
+
+describe("Wave B: brand preservation, direction checkpoint, calibration overhaul, and sparse refs", () => {
+  test("calibration section always retains aggressiveness block and includes website keep-list case", () => {
+    const cal = renderPlaybook({
+      section: "calibration",
+      aggressiveness: "overhaul",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    expect(cal).toContain("## Refactor aggressiveness: Overhaul");
+    expect(cal).toContain("keep-list");
+    expect(cal).toContain("decent-marketing-aggressive");
+  });
+
+  test("verdict explicitly states hygiene check, not visual appeal, and protectedBrand prevents brand-stripping", () => {
+    const a = JSON.parse(audit("slop-tasteful", "desktop"));
+    a.color = {
+      families: [
+        { f: "orange", uses: 8, area: 120, text: 40 },
+        { f: "teal", uses: 6, area: 90, text: 20 },
+        { f: "blue", uses: 5, area: 80, text: 10 },
+      ],
+    };
+    a.fold = { ...a.fold, gradientShare: 720 };
+
+    const protectedResult = checkDesign({
+      audits: [JSON.stringify(a)],
+      mode: "website",
+      aggressiveness: "overhaul",
+      specs: {
+        protectedBrand: {
+          palette: ["#d97706", "#0d9488", "#2563eb"],
+          imagery: "Editorial hero photo",
+          surface: "Warm paper + soft hero gradient",
+          radius: [12],
+          reason: "Established consumer brand identity",
+        },
+      },
+      verbose: true,
+    });
+    const by = Object.fromEntries(protectedResult.findings.map((f) => [f.id, f]));
+    expect(by["tasteful-default"]?.status).toBe("pass");
+    expect(by["accent-count"]?.status).toBe("pass");
+    expect(by["decorative-fold"]?.status).toBe("pass");
+    expect(renderCheckResult(protectedResult)).toContain("hygiene check, not visual appeal");
+  });
+
+  test("overhaul wireframe guard warns when website has zero media on stark light ground", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.theme = "light";
+    a.style = { ...a.style, warmNeutralBg: false, bigImages: 0 };
+    a.visuals = {
+      canvases: 0,
+      canvasArea: 0,
+      videos: 0,
+      largeSvgs: 0,
+      mediumImages: 0,
+      mediaCount: 0,
+      marqueeTracks: 0,
+      reducedMotionSafe: null,
+      totalSections: 4,
+      mediaSections: 0,
+    };
+    const r = checkDesign({
+      audits: [JSON.stringify(a)],
+      mode: "website",
+      aggressiveness: "overhaul",
+      verbose: true,
+    });
+    expect(r.notes?.join("\n")).toContain("Brand-preservation warning");
+  });
+
+  test("approvedBy warns non-blockingly on bold/overhaul when absent, clears when user-approved, and derives states from site", () => {
+    const cleanLight = (w: number, h: number) => {
+      const a = JSON.parse(audit("strong-landing", w <= 480 ? "phone" : "desktop"));
+      a.vp = { w, h };
+      a.theme = "light";
+      a.effects = { ...a.effects, infinite: 0, entrance: 0 };
+      a.visuals = { ...a.visuals, marqueeTracks: 0 };
+      return JSON.stringify(a);
+    };
+    const shared = {
+      audits: [cleanLight(1440, 900), cleanLight(820, 1180), cleanLight(390, 844)],
+      pattern: "landing" as const,
+      mode: "website" as const,
+      aggressiveness: "bold" as const,
+      dials: { theme: "light" as const },
+      references: ["linear/home"],
+      states: ["phone", "tablet"],
+      specs: {
+        character: { decision: "Warm editorial hero with live product preview" },
+        shape: { style: "middle" as const, from: "linear/home", reason: "Crisp cards" },
+        composition: [
+          { decision: "Hero preview beside headline", from: "linear/home" },
+          { decision: "Proof strip below hero", from: "linear/home" },
+        ],
+      },
+      decisions: [
+        "Hero visual → real product preview → immediate trust",
+        "Warm paper → preserved brand palette → familiar identity",
+        "Single CTA → clear conversion path → higher clicks",
+      ],
+    };
+
+    // Without approvedBy: warns in notes, NEVER blocks pass, and does not demand dark or reduced-motion
+    const unapproved = checkDesign(shared);
+    expect(unapproved.missing.join(" ")).not.toContain("dark");
+    expect(unapproved.missing.join(" ")).not.toContain("reduced-motion");
+    expect(unapproved.notes?.join("\n")).toContain("Direction checkpoint");
+
+    // With approvedBy: "user": clears direction checkpoint note
+    const approved = checkDesign({ ...shared, approvedBy: "user" });
+    expect(approved.notes?.join("\n") ?? "").not.toContain("Direction checkpoint");
+  });
+
+  test("sparsePatternRefs (<3) skips reference spec-drift and adds explanatory note", () => {
+    const r = checkDesign({
+      audits: [audit("strong-landing", "desktop")],
+      pattern: "landing",
+      references: ["grafana/dashboard"],
+      resolvedRefs: [
+        {
+          id: "grafana/dashboard",
+          name: "Grafana Dashboard",
+          url: "https://kesai.test/sites/grafana",
+          specs: { typeSizes: [11, 12], radius: [2] },
+        },
+      ],
+      sparsePatternRefs: 1,
+      verbose: true,
+    });
+    expect(r.findings.find((f) => f.id === "spec-type")).toBeUndefined();
+    expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
+    expect(r.notes?.join("\n")).toContain("Skipped reference spec-drift");
   });
 });

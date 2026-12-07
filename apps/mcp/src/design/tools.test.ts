@@ -716,6 +716,59 @@ describe("design tools on MCP", () => {
     const { auditIds } = (await uploadRes.json()) as { auditIds: string[] };
     expect(auditIds).toHaveLength(1);
 
+    // 3b. Cross-origin browser preflight + in-page fetch with scoped kdu_ upload token succeeds,
+    // while cross-origin POST with non-kdu_ bearer or no bearer stays 403.
+    const auditedOrigin = "https://swedish-landing.example";
+    const preflightRes = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "OPTIONS",
+        headers: {
+          origin: auditedOrigin,
+          "access-control-request-method": "POST",
+          "access-control-request-headers": "authorization, content-type",
+        },
+      },
+      authEnv,
+    );
+    expect(preflightRes.status).toBe(204);
+    expect(preflightRes.headers.get("access-control-allow-origin")).toBe(auditedOrigin);
+    expect(preflightRes.headers.get("access-control-allow-headers")?.toLowerCase()).toContain(
+      "authorization",
+    );
+
+    const corsUploadRes = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: {
+          origin: auditedOrigin,
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ audits: [fixture("strong-landing.desktop")] }),
+      },
+      authEnv,
+    );
+    expect(corsUploadRes.status).toBe(201);
+    expect(corsUploadRes.headers.get("access-control-allow-origin")).toBe(auditedOrigin);
+    expect(corsUploadRes.headers.get("vary")).toContain("Origin");
+
+    const blockedKsmCors = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: {
+          origin: auditedOrigin,
+          "content-type": "application/json",
+          authorization: "Bearer ksm_not_allowed_cross_origin_0000",
+        },
+        body: JSON.stringify({ audits: [fixture("strong-landing.desktop")] }),
+      },
+      authEnv,
+    );
+    expect(blockedKsmCors.status).toBe(403);
+
     const checked = await call(
       "check_design",
       { auditIds, mode: "website", pattern: "landing" },
@@ -760,5 +813,28 @@ describe("design tools on MCP", () => {
       (f) => f.id === "primary-action",
     );
     expect(pa2?.status).toBe("pass");
+
+    // 6. approvedBy and specs.protectedBrand persist across sessionId rounds
+    const waveB1 = await call("check_design", {
+      audits: [fixture("strong-landing.desktop")],
+      mode: "website",
+      aggressiveness: "overhaul",
+      approvedBy: "user",
+      specs: {
+        protectedBrand: { palette: ["#d97706", "#0d9488"], imagery: "Hero photo" },
+      },
+    });
+    expect(waveB1.isError).toBeFalsy();
+    expect((waveB1.structuredContent.notes as string[] | undefined)?.join(" ") ?? "").not.toContain(
+      "Direction checkpoint",
+    );
+    const waveB2 = await call("check_design", {
+      sessionId: waveB1.structuredContent.sessionId as string,
+      audits: [fixture("strong-landing.desktop")],
+    });
+    expect(waveB2.isError).toBeFalsy();
+    expect((waveB2.structuredContent.notes as string[] | undefined)?.join(" ") ?? "").not.toContain(
+      "Direction checkpoint",
+    );
   });
 });
