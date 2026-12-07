@@ -5,8 +5,8 @@
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
 import DocumensoDocumentActionsDemo from "./demos/documenso-document-actions";
-import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
+import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
 import DocumensoSignaturePadDemo from "./demos/documenso-signature-pad";
 import DocumensoStatusFilterDemo from "./demos/documenso-status-filter";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
