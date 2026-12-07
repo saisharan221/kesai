@@ -21,6 +21,13 @@ import * as Popover from "@radix-ui/react-popover";
 // Every toggle dispatches a bubbling `kesai:run` CustomEvent ({ detail: { value, checked } })
 // from the popover and calls `onChange(ids)`.
 //
+// Keyboard: Enter, Space or ArrowDown on the pill opens it with the highlight on the first checked
+// row (else the first row); a pointer open highlights nothing until the first arrow key. Arrows,
+// Home and End move the highlight; Enter toggles it (Space too, on the list). While open, Tab and
+// Shift+Tab cycle between the search field and the list, each with a visible focus indicator;
+// Escape or a click outside closes it and returns focus to the pill. The highlighted row alone
+// carries aria-selected="true" (aria-activedescendant points at it); checked rows are aria-checked.
+//
 // Styling ships with the kit (a scoped <style> keyed on `.kms`), so it looks the same in any host
 // app. theme: "auto" (default) follows `.dark` on <html> or the system preference; "light" and
 // "dark" force one; "host" maps it onto the host's shadcn tokens.
@@ -183,6 +190,8 @@ ${ROOTS} {${VARS_LIGHT}
   font-family: var(--kms-font); font-size: 9px; font-weight: 450; line-height: 1;
   text-transform: uppercase; user-select: none;
 }
+/* The initial is decorative: drawn from data-initial so a row's text is just the member's name. */
+.kms-avatar > span::before { content: attr(data-initial); }
 
 /* popover */
 .kms {
@@ -211,11 +220,15 @@ ${ROOTS} {${VARS_LIGHT}
   appearance: none; color: var(--kms-text);
   font: inherit; font-size: 13px; font-weight: 450; line-height: 20px;
 }
+.kms .kms-input:focus, .kms .kms-input:focus-visible { outline: none; box-shadow: none; }
 .kms .kms-input::placeholder { color: var(--kms-muted); opacity: 1; }
 
 .kms .kms-list {
   max-height: 264px; margin: 0; padding: 4px; overflow-y: auto; list-style: none; outline: none;
+  border-radius: 0 0 7px 7px;
 }
+/* The list is the popover's second Tab stop; it shows an inset ring when it has focus. */
+.kms .kms-list:focus-visible { box-shadow: inset 0 0 0 2px var(--kms-focus); }
 .kms .kms-row {
   display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px;
   border-radius: 6px; cursor: pointer; user-select: none;
@@ -227,7 +240,7 @@ ${ROOTS} {${VARS_LIGHT}
   width: 16px; height: 16px; border-radius: 4px;
   box-shadow: inset 0 0 0 1px var(--kms-check-ring); color: var(--kms-check-mark);
 }
-.kms .kms-row[aria-selected="true"] .kms-box { background: var(--kms-check-fill); box-shadow: none; }
+.kms .kms-row[aria-checked="true"] .kms-box { background: var(--kms-check-fill); box-shadow: none; }
 .kms .kms-box svg { width: 12px; height: 12px; }
 .kms .kms-list:empty { display: none; }
 .kms .kms-empty { margin: 4px; padding: 6px 8px; color: var(--kms-muted); }
@@ -269,7 +282,7 @@ const PersonIcon = () => (
 export function MemberAvatar({ member }: { member: Member }) {
   return (
     <span className="kms-avatar" aria-hidden="true">
-      <span style={{ background: colorFor(member) }}>{member.name.trim().charAt(0)}</span>
+      <span style={{ background: colorFor(member) }} data-initial={member.name.trim().charAt(0)} />
     </span>
   );
 }
@@ -286,15 +299,14 @@ function sortMembers(members: Member[], checked: string[], me: string | undefine
     .map((m) => m.id);
 }
 
-/** The next tabbable element after `from` in document order (for Tab out of the popover). */
-function nextTabbable(from: HTMLElement): HTMLElement | null {
-  const all = [
-    ...document.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    ),
-  ].filter((el) => el.tabIndex >= 0 && !el.closest(".kms") && el.getClientRects().length > 0);
-  return (
-    all.find((el) => from.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) ?? null
+const TABBABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** The popover's own Tab stops, in document order (the search field, then the list). */
+function tabbablesIn(root: HTMLElement | null): HTMLElement[] {
+  if (!root) return [];
+  return [...root.querySelectorAll<HTMLElement>(TABBABLE)].filter(
+    (el) => el.tabIndex >= 0 && el.getClientRects().length > 0 && !el.closest("[inert]"),
   );
 }
 
@@ -333,16 +345,24 @@ export function MemberSelect({
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
-  const tabbingOut = React.useRef(false);
+  // Opened from the keyboard (Enter, Space or ArrowDown on the pill)? Then the highlight starts on
+  // the first checked row (the ARIA combobox pattern); a pointer open highlights nothing.
+  const keyboardOpenRef = React.useRef(false);
 
   const byId = React.useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
 
   const setOpen = (next: boolean) => {
     if (next) {
-      setOrder(sortMembers(members, selected, me));
+      const nextOrder = sortMembers(members, selected, me);
+      setOrder(nextOrder);
       setQuery("");
-      setHighlight(null);
+      setHighlight(
+        keyboardOpenRef.current
+          ? (nextOrder.find((i) => selected.includes(i)) ?? nextOrder[0] ?? null)
+          : null,
+      );
     }
+    keyboardOpenRef.current = false;
     if (openProp === undefined) setOpenInner(next);
     onOpenChange?.(next);
   };
@@ -398,7 +418,10 @@ export function MemberSelect({
     setHighlight(visible[i]?.id ?? null);
   };
 
-  const onInputKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  // Keys for the whole popover: the search field and the list share them.
+  const onContentKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.nativeEvent.isComposing) return;
+    const onList = e.target !== inputRef.current;
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
@@ -409,24 +432,45 @@ export function MemberSelect({
         move("prev");
         break;
       case "Home":
+        if (!visible.length) break;
         e.preventDefault();
         move("first");
         break;
       case "End":
+        if (!visible.length) break;
         e.preventDefault();
         move("last");
         break;
       case "Enter":
+      case " ": {
+        if (e.key === " " && !onList) break; // a space in the search field is text
         e.preventDefault();
         if (highlight && visible.some((m) => m.id === highlight)) toggle(highlight);
         break;
+      }
       case "Tab": {
-        // Close without a change; Tab moves on from the pill, Shift+Tab lands on it.
+        // Focus stays in the popover while it is open: Tab and Shift+Tab cycle over its own stops
+        // (the search field and the list). Escape or a click outside closes it.
         e.preventDefault();
-        tabbingOut.current = !e.shiftKey;
-        setOpen(false);
+        const stops = tabbablesIn(contentRef.current);
+        if (!stops.length) break;
+        const at = stops.indexOf(document.activeElement as HTMLElement);
+        const next = e.shiftKey
+          ? (at <= 0 ? stops.length : at) - 1
+          : at < 0 || at === stops.length - 1
+            ? 0
+            : at + 1;
+        const target = stops[next];
+        // After the event: the popover's own focus handling sees the same Tab after this handler
+        // and would otherwise send focus back to the first stop.
+        if (target) queueMicrotask(() => target.focus({ preventScroll: true }));
         break;
       }
+      default:
+        // Typing on the list goes back to the search field, which takes the character.
+        if (onList && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          inputRef.current?.focus({ preventScroll: true });
+        }
     }
   };
 
@@ -453,8 +497,13 @@ export function MemberSelect({
           onKeyDown={(e) => {
             if (!open && e.key === "ArrowDown") {
               e.preventDefault();
+              keyboardOpenRef.current = true;
               setOpen(true);
             }
+          }}
+          onClick={(e) => {
+            // A click with detail 0 came from Enter or Space on the pill.
+            keyboardOpenRef.current = !open && e.detail === 0;
           }}
         >
           {assignees.length ? (
@@ -482,14 +531,17 @@ export function MemberSelect({
           collisionPadding={8}
           onOpenAutoFocus={(e) => {
             e.preventDefault();
-            inputRef.current?.focus();
+            inputRef.current?.focus({ preventScroll: true });
           }}
+          onKeyDown={onContentKeyDown}
           onCloseAutoFocus={(e) => {
-            if (!tabbingOut.current) return; // Radix returns focus to the pill
-            tabbingOut.current = false;
+            // Escape or a click outside: focus goes back to the pill, unless the click outside put
+            // it on another control.
             e.preventDefault();
-            const trigger = triggerRef.current;
-            (trigger && nextTabbable(trigger))?.focus();
+            const active = document.activeElement;
+            if (!active || active === document.body || contentRef.current?.contains(active)) {
+              triggerRef.current?.focus({ preventScroll: true });
+            }
           }}
         >
           <div className="kms-search">
@@ -512,7 +564,6 @@ export function MemberSelect({
                 setQuery(e.target.value);
                 setHighlight(null);
               }}
-              onKeyDown={onInputKey}
             />
           </div>
           <div
@@ -521,21 +572,29 @@ export function MemberSelect({
             role="listbox"
             aria-label={label}
             aria-multiselectable="true"
+            aria-activedescendant={activeId ? optionId(activeId) : undefined}
+            tabIndex={0}
           >
             {visible.map((m) => {
               const checked = selected.includes(m.id);
+              const highlighted = activeId === m.id;
               return (
-                // biome-ignore lint/a11y/useFocusableInteractive: an option of the combobox's listbox (aria-activedescendant)
+                // Rows are reached with the arrow keys through aria-activedescendant (the search
+                // field or the list keeps focus), and clicked with the pointer.
                 // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard path is Enter in the combobox
                 <div
                   key={m.id}
                   id={optionId(m.id)}
                   className="kms-row"
                   role="option"
-                  aria-selected={checked}
+                  tabIndex={-1}
+                  // The ARIA listbox pattern: aria-selected follows the highlight (the row
+                  // aria-activedescendant points at); checked members are aria-checked.
+                  aria-selected={highlighted}
+                  aria-checked={checked}
                   data-kesai-item=""
                   data-value={m.id}
-                  data-highlighted={activeId === m.id ? "" : undefined}
+                  data-highlighted={highlighted ? "" : undefined}
                   onPointerMove={() => {
                     if (highlight !== m.id) setHighlight(m.id);
                   }}

@@ -3,7 +3,7 @@
   "screen": "work-items",
   "part": "member-select",
   "title": "Plane-style assignee select",
-  "description": "A work-item assignee pill of overlapping avatars that opens a searchable checkbox list of members. Multi-choice: Enter or a click toggles a row and the list stays open. The highlight is announced and the search row shows a focus underline.",
+  "description": "A work-item assignee pill of overlapping avatars that opens a searchable checkbox list of members. Multi-choice: Enter or a click toggles a row and the list stays open. The highlight is announced, and the search row and the list show focus indicators.",
   "kind": "rebuild",
   "licence": "MIT",
   "basis": {
@@ -11,7 +11,12 @@
     "item": "popover"
   },
   "credit": "Behaviour modelled on Plane (AGPL-3.0); no Plane code",
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "focus-visible",
+      "note": "While open, Tab stays inside, cycling the search field (focus underline) and the list (inset 2px ring); the pill shows an outline ring when focused by keyboard."
+    }
+  ],
   "cleanRoom": {
     "specPath": "tools/kits/specs/plane/member-select.md",
     "builderSawSource": false
