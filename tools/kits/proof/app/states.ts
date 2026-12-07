@@ -129,6 +129,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: TARGET("focus") }],
     selected: [{ click: TARGET("selected") }],
   },
+  "calcom/embed-dialog": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+  },
 };
 
 let hoverRulesAdded = false;
