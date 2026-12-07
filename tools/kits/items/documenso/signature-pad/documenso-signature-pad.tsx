@@ -122,7 +122,7 @@ const CSS = `
   :root:not(.light):not(.dark) .ksp {${VARS_DARK}
   }
 }
-.ksp, .ksp * { box-sizing: border-box; }
+.ksp, .ksp * { box-sizing: border-box; font-feature-settings: "calt", "rlig"; }
 .ksp-overlay {
   position: fixed; inset: 0; z-index: 50;
   background: var(--ksp-backdrop);
@@ -156,7 +156,7 @@ const CSS = `
   from { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
-.ksp-title { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.ksp-title { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; letter-spacing: -0.025em; }
 .ksp-close {
   position: absolute; top: 16px; right: 16px; width: 16px; height: 16px; padding: 0;
   display: grid; place-items: center; border: 0; background: transparent; color: inherit;
@@ -194,11 +194,12 @@ const CSS = `
 }
 .ksp-colour {
   position: absolute; top: 7px; right: 12px; height: 24px;
-  display: inline-flex; align-items: center; gap: 7px; padding: 0 2px 0 4px;
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px;
   border: 0; border-radius: 6px; background: transparent; cursor: pointer;
-  font: inherit; font-size: 12px; line-height: 16px; color: var(--ksp-text);
+  font: inherit; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ksp-text);
 }
-.ksp-colour svg { width: 12px; height: 12px; margin-left: -4px; }
+.ksp-colour svg { width: 12px; height: 12px; margin-left: -6px; }
+.ksp-colour .ksp-dot { width: 12px; height: 12px; }
 .ksp-dot {
   width: 10px; height: 10px; border-radius: 9999px; flex: none;
   box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.25);
@@ -206,7 +207,7 @@ const CSS = `
 .ksp-clear {
   position: absolute; bottom: 12px; right: 12px; padding: 0 2px;
   border: 0; background: transparent; cursor: pointer; border-radius: 4px;
-  font: inherit; font-size: 11px; line-height: 16px; color: var(--ksp-clear);
+  font: inherit; font-size: 11px; line-height: 16.5px; color: var(--ksp-clear);
   transition: color 150ms;
 }
 .ksp-clear:hover { color: var(--ksp-text); }
@@ -302,11 +303,30 @@ function useKitStyles(loadFonts: boolean) {
 
 type Point = { x: number; y: number };
 type Stroke = { colour: string; points: Point[] };
-const PEN_WIDTH = 2.75;
+const PEN_WIDTH = 3.75;
 
 function resolveColour(el: Element, value: string) {
   if (value !== "pen") return value;
   return getComputedStyle(el).getPropertyValue("--ksp-pen").trim() || "#000000";
+}
+
+// Ease the turns: drop samples under 2px apart, then two passes of a [1/4, 1/2, 1/4] kernel.
+// The ends stay put, so ink starts and stops under the pointer.
+function smooth(points: Point[]): Point[] {
+  let pts: Point[] = [];
+  for (const [i, p] of points.entries()) {
+    const q = pts[pts.length - 1];
+    if (!q || i === points.length - 1 || Math.hypot(p.x - q.x, p.y - q.y) >= 2) pts.push(p);
+  }
+  for (let pass = 0; pass < 2 && pts.length > 2; pass++) {
+    pts = pts.map((p, i) => {
+      if (i === 0 || i === pts.length - 1) return p;
+      const a = pts[i - 1];
+      const c = pts[i + 1];
+      return { x: (a.x + 2 * p.x + c.x) / 4, y: (a.y + 2 * p.y + c.y) / 4 };
+    });
+  }
+  return pts;
 }
 
 function paint(canvas: HTMLCanvasElement, strokes: Stroke[]) {
@@ -319,7 +339,7 @@ function paint(canvas: HTMLCanvasElement, strokes: Stroke[]) {
   ctx.lineJoin = "round";
   ctx.lineWidth = PEN_WIDTH;
   for (const s of strokes) {
-    const pts = s.points;
+    const pts = smooth(s.points);
     const colour = resolveColour(canvas, s.colour);
     ctx.strokeStyle = colour;
     ctx.fillStyle = colour;
