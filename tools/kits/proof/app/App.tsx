@@ -7,6 +7,7 @@ import { type JSX, useEffect, useState } from "react";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
+import PlaneStateSelectDemo from "./demos/plane-state-select";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
@@ -18,6 +19,7 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
+  "plane/state-select": "Plane state select",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -27,6 +29,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
+  "plane/state-select": PlaneStateSelectDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

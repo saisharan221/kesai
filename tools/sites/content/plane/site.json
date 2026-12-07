@@ -606,6 +606,7 @@
           "selector": "[data-kesai-src=\"apps/web/components/issues/peek-overview/view.tsx:150\"]",
           "pad": 0,
           "box": { "x": 0.5, "y": 0.0456, "w": 0.4938, "h": 0.9444 },
+          "boxPhone": { "x": 0.0231, "y": 0.0486, "w": 0.9538, "h": 0.9408 },
           "builtWith": {
             "name": "Plane peek overview",
             "tag": "confirmed",
@@ -614,7 +615,51 @@
           },
           "notes": "Half-width panel from the right with a shadow; a 60px header of icon buttons (close, full screen, layout), the ID, a 20px title, a row of property pills and the description.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/issues/peek-overview/view.tsx",
+            "line": 48,
+            "component": "IssueView",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/peek-overview/view.tsx#L48"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "ORB-17 opened from the list: title, description, properties and activity in the side peek"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the State row of the property list: the row's value takes a hover tint"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into it", "pass": false, "note": "focus stayed on a \"ORB-17Cache job attachments for offline viewingBacklogMedium\"" },
+              { "id": "dialog-named", "check": "It has an accessible name", "pass": false, "note": "no aria-label, and aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside it", "pass": false, "note": "focus left it on 15 of 15 presses, to State, Backlog, Priority, Medium, Dec 08 - 16, 2026" },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to what opened it", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches inside it shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 1, "help": "Form elements must have labels" },
+                { "id": "heading-order", "impact": "moderate", "nodes": 1, "help": "Heading levels should only increase by one" }
+              ],
+              "checkedAt": "2026-12-07T05:07:32.351Z"
+            }
+          }
         }
       ]
     },
@@ -712,7 +757,51 @@
           },
           "notes": "340px columns on a tinted background with a 16px state icon, name and count; white cards with the ID, title and a wrap of 24px property pills.",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx",
+            "line": 56,
+            "component": "BaseKanBanRoot",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx#L56"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Board layout: Backlog, Todo, In Progress and In Review columns with their cards"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the ORB-17 card: the card's border darkens and its actions show"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Tab onto the ORB-17 card: a focus ring around it"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab visits its controls one after another without skipping any", "pass": true },
+              { "id": "focus-visible", "check": "Each control shows a visible focus ring when reached with Tab", "pass": false, "note": "no ring on 2 of 15: ORB-17Cache job attachme, ORB-12Badge count on the" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "link-name", "impact": "serious", "nodes": 2, "help": "Links must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T05:10:13.269Z"
+            }
+          }
         }
       ]
     },

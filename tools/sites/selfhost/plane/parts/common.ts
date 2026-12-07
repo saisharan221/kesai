@@ -390,7 +390,12 @@ export function dialogChecks(o: {
           await pause(page, 80);
           if (!(await focusIn(page, o.dialog))) out.push(`${k} → ${(await activeInfo(page)).name}`);
         }
-        return { pass: out.length === 0, note: `focus left it: ${out.join("; ")}`, observed: { out } };
+        const names = [...new Set(out.map((o) => o.split(" → ")[1]?.split("\n")[0]?.slice(0, 24)))];
+        return {
+          pass: out.length === 0,
+          note: `focus left it on ${out.length} of 15 presses, to ${names.slice(0, 3).join(", ")}`.slice(0, 200),
+          observed: { out },
+        };
       },
     },
     {
@@ -436,7 +441,7 @@ export function dialogChecks(o: {
         }
         return {
           pass: missing.length === 0,
-          note: `no ring on: ${[...new Set(missing)].join(", ")}`,
+          note: `no ring on: ${[...new Set(missing)].join(", ")}`.slice(0, 200),
           observed: { missing },
         };
       },
@@ -472,4 +477,94 @@ export async function restoreRow(): Promise<void> {
     stdin: new TextEncoder().encode(sql),
   });
   if (p.exitCode !== 0) throw new Error(`restoreRow: ${p.stderr.toString()}`);
+}
+
+/** Outline and box-shadow of an element, to compare at rest and focused. */
+const ringOf = (page: Page, id: string) =>
+  page.evaluate((id) => {
+    const el = document.querySelector(`[data-kesai-stop="${id}"]`);
+    if (!el) return "";
+    const cs = getComputedStyle(el);
+    const ol = cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0 ? `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}` : "";
+    return `${ol}|${cs.boxShadow}|${cs.borderColor}`;
+  }, id);
+
+/**
+ * Checks for a part that stands on the page (a board, a table, a sidebar): Tab walks its controls
+ * in order, and each one shows a focus ring it doesn't have at rest. `start` is focused first
+ * (inside the part); at most `limit` stops are walked.
+ */
+export function standingChecks(o: {
+  setup: (page: Page) => Promise<void>;
+  root: string;
+  start: string;
+  limit?: number;
+}): KCheck[] {
+  const limit = o.limit ?? 40;
+  const mark = (page: Page) =>
+    page.evaluate((root) => {
+      const r = document.querySelector(root);
+      const all = [...(r?.querySelectorAll("a[href],button,input,select,textarea,[tabindex]") ?? [])].filter(
+        (e) => (e as HTMLElement).tabIndex >= 0 && !(e as HTMLButtonElement).disabled && e.getBoundingClientRect().width > 0,
+      );
+      all.forEach((e, i) => e.setAttribute("data-kesai-stop", String(i)));
+      return all.length;
+    }, o.root);
+  const here = (page: Page) =>
+    page.evaluate(() => document.activeElement?.getAttribute("data-kesai-stop") ?? null);
+  return [
+    {
+      id: "tab-reaches-all",
+      check: "Tab visits its controls one after another without skipping any",
+      run: async (page) => {
+        await o.setup(page);
+        const total = await mark(page);
+        await page.locator(o.start).first().focus();
+        const seen: number[] = [];
+        let first = await here(page);
+        if (first !== null) seen.push(Number(first));
+        for (let i = 0; i < Math.min(total, limit); i++) {
+          await page.keyboard.press("Tab");
+          const id = await here(page);
+          if (id === null) break;
+          seen.push(Number(id));
+        }
+        first = null;
+        const skips = seen.slice(1).filter((n, i) => n !== seen[i]! + 1).length;
+        const left = seen.length < Math.min(total, limit + 1);
+        return {
+          pass: skips === 0 && !left,
+          note: left ? `Tab left the part after ${seen.length} of ${total} controls` : `${skips} skips or jumps in ${seen.length} stops`,
+          observed: { total, walked: seen.length, skips },
+        };
+      },
+    },
+    {
+      id: "focus-visible",
+      check: "Each control shows a visible focus ring when reached with Tab",
+      run: async (page) => {
+        await o.setup(page);
+        const total = await mark(page);
+        const n = Math.min(total, 15);
+        const rest: string[] = [];
+        for (let i = 0; i < n; i++) rest.push(await ringOf(page, String(i)));
+        await page.locator(o.start).first().focus();
+        await page.keyboard.press("Shift+Tab");
+        const missing: string[] = [];
+        for (let i = 0; i < n + 1; i++) {
+          await page.keyboard.press("Tab");
+          await pause(page, 80);
+          const id = await here(page);
+          if (id === null || Number(id) >= n) continue;
+          const now = await ringOf(page, id);
+          if (now === rest[Number(id)]) missing.push((await activeInfo(page)).name.split("\n")[0]!.slice(0, 24));
+        }
+        return {
+          pass: missing.length === 0,
+          note: `no ring on ${missing.length} of ${n}: ${[...new Set(missing)].slice(0, 3).join(", ")}`.slice(0, 200),
+          observed: { checked: n, missing },
+        };
+      },
+    },
+  ];
 }
