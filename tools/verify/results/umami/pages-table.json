@@ -1,0 +1,1372 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 8,
+    "checks": [
+      {
+        "id": "tabs-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tab-arrows",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tab-enter-activates",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "rows-are-a-table",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "row-links-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "row-link-purpose",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "more-activates",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.95
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.95
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.95
+      },
+      {
+        "state": "loading",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "loading",
+        "variant": "dark",
+        "score": 0.97
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 366,
+            "h": 489
+          },
+          "original": {
+            "w": 366,
+            "h": 489
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "loading",
+          "variant": "light",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        },
+        {
+          "state": "loading",
+          "variant": "dark",
+          "kit": {
+            "w": 562,
+            "h": 570
+          },
+          "original": {
+            "w": 562,
+            "h": 570
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T04:18:27.748Z",
+  "kitHash": "kh1:sha256:46dde1f06027ccef43a7c52ce3659b12eeb5c53b9de9237ea52011d56c0d29c0",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/umami/pages-table/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/pages-table/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/umami/pages-table/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/umami/pages-table/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/pages-table/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/umami/pages-table/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/pages-table/kit-focus-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/umami/pages-table/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/pages-table/kit-selected-dark.webp"
+    },
+    {
+      "state": "loading",
+      "variant": "light",
+      "key": "tools/verify/results/umami/pages-table/kit-loading-light.webp"
+    },
+    {
+      "state": "loading",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/pages-table/kit-loading-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 5,
+      "total": 9,
+      "checks": [
+        {
+          "id": "tabs-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tab-arrows",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tab-enter-activates",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "rows-are-a-table",
+          "pass": false,
+          "note": "No table, grid or treegrid role: the rows are plain elements, so a screen reader gets no rows, columns or headers",
+          "kind": "keyboard"
+        },
+        {
+          "id": "row-links-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "row-link-purpose",
+          "pass": false,
+          "note": "The link is named only \"/\"; it filters the dashboard to that row, which nothing tells a screen reader",
+          "kind": "keyboard"
+        },
+        {
+          "id": "more-activates",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "1 of 10 Tab stops show neither an outline nor a box-shadow (div \"PathVisitors/3032%/reference/cli1415%/guides/sync1213%/getti\")",
+          "kind": "keyboard"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "New: the original did not violate this. axe color-contrast (serious, 1 node): Elements must meet minimum color contrast ratio thresholds; in hover.light",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.85,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.93
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 0.93
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 0,
+          "reached": false,
+          "note": "Could not render: screenshot: Expected options.clip.height to be greater than 0."
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.93
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.93
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 0.93
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 0.93
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "score": 0.89
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "score": 0.89
+        },
+        {
+          "state": "loading",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "loading",
+          "variant": "dark",
+          "score": 0.99
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "light",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "dark",
+            "kit": {
+              "w": 562,
+              "h": 570
+            },
+            "original": {
+              "w": 562,
+              "h": 570
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T03:51:42.424Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=umami/pages-table",
+      "checkedAt": "2026-12-07T04:18:27.748Z",
+      "kitHash": "kh1:sha256:46dde1f06027ccef43a7c52ce3659b12eeb5c53b9de9237ea52011d56c0d29c0",
+      "behaviour": {
+        "passed": 8,
+        "total": 8,
+        "checks": [
+          {
+            "id": "tabs-exposed",
+            "pass": true,
+            "observed": {
+              "tablist": true,
+              "tabs": 4,
+              "selected": "Path",
+              "controls": true,
+              "labelledby": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-arrows",
+            "pass": true,
+            "observed": "Arrow Right from \"Path\" → \"URL\"; Arrow Left twice → \"Exit page\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-enter-activates",
+            "pass": true,
+            "observed": {
+              "before": "Path",
+              "target": "URL",
+              "after": "URL",
+              "shown": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rows-are-a-table",
+            "pass": true,
+            "observed": {
+              "roles": [
+                "tablist",
+                "tab",
+                "presentation",
+                "tabpanel",
+                "table",
+                "rowgroup",
+                "row",
+                "columnheader",
+                "cell"
+              ],
+              "headers": 3
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-links-reachable",
+            "pass": true,
+            "observed": {
+              "links": 8
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-link-purpose",
+            "pass": true,
+            "observed": {
+              "text": "/",
+              "label": null,
+              "title": "/",
+              "description": "Filters the dashboard by this page",
+              "href": "#path=eq.%2F"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "more-activates",
+            "pass": true,
+            "observed": {
+              "role": null,
+              "moved": true,
+              "runs": 1,
+              "url": "http://localhost:3421/demo/?part=umami/pages-table#view=path"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Path\"",
+                "visible": true
+              },
+              {
+                "name": "div \"PathVisitorsShare/3431%/getting-started1615%/reference/cli14\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/getting-started\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/reference/cli\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/guides/sync\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/changelog\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/guides/offline\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/reference/config\"",
+                "visible": true
+              },
+              {
+                "name": "a \"More\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 95,
+            "structure": 0.973,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 489
+              },
+              "original": {
+                "w": 366,
+                "h": 489
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.975,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 95,
+            "structure": 0.973,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 95,
+            "structure": 0.973,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "loading",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.979,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-loading-light.webp"
+          },
+          {
+            "state": "loading",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.979,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            },
+            "render": "kit-loading-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tabs-then-rows",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Path, selected, 1 control, not disabled, position 1, set size 4"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "tab, URL, not selected, not disabled, position 2, set size 4"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "ArrowLeft",
+            "spoken": [
+              "tab, Path, not selected, not disabled, position 1, set size 4"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tabpanel, Path"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, /, Filters the dashboard by this page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, /getting-started, Filters the dashboard by this page"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T04:18:35.617Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+      "checkedAt": "2026-12-07T03:51:42.424Z",
+      "behaviour": {
+        "passed": 5,
+        "total": 9,
+        "checks": [
+          {
+            "id": "tabs-exposed",
+            "pass": true,
+            "observed": {
+              "tablist": true,
+              "tabs": 4,
+              "selected": "Path",
+              "controls": true,
+              "labelledby": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-arrows",
+            "pass": true,
+            "observed": "Arrow Right from \"Path\" → \"URL\"; Arrow Left twice → \"Exit page\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-enter-activates",
+            "pass": true,
+            "observed": {
+              "before": "Path",
+              "target": "URL",
+              "after": "URL",
+              "shown": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "rows-are-a-table",
+            "pass": false,
+            "note": "No table, grid or treegrid role: the rows are plain elements, so a screen reader gets no rows, columns or headers",
+            "observed": {
+              "roles": [
+                "tablist",
+                "tab",
+                "presentation",
+                "tabpanel",
+                "button"
+              ],
+              "headers": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-links-reachable",
+            "pass": true,
+            "observed": {
+              "links": 8
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-link-purpose",
+            "pass": false,
+            "note": "The link is named only \"/\"; it filters the dashboard to that row, which nothing tells a screen reader",
+            "observed": {
+              "text": "/",
+              "label": null,
+              "title": "/",
+              "description": null,
+              "href": "/websites/00000000-0000-4000-8000-00000000a002?path=eq.%2F"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "more-activates",
+            "pass": true,
+            "observed": {
+              "role": "button",
+              "moved": true,
+              "runs": 0,
+              "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002?view=path"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "1 of 10 Tab stops show neither an outline nor a box-shadow (div \"PathVisitors/3032%/reference/cli1415%/guides/sync1213%/getti\")",
+            "observed": [
+              {
+                "name": "button \"Path\"",
+                "visible": true
+              },
+              {
+                "name": "div \"PathVisitors/3032%/reference/cli1415%/guides/sync1213%/getti\"",
+                "visible": false
+              },
+              {
+                "name": "a \"/\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/reference/cli\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/guides/sync\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/getting-started\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/guides/offline\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/changelog\"",
+                "visible": true
+              },
+              {
+                "name": "a \"/reference/config\"",
+                "visible": true
+              },
+              {
+                "name": "a \"More\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "New: the original did not violate this. axe color-contrast (serious, 1 node): Elements must meet minimum color contrast ratio thresholds; in hover.light",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 85,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.952,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.951,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 0,
+            "structure": 0,
+            "colour": 0,
+            "reached": false,
+            "note": "Could not render: screenshot: Expected options.clip.height to be greater than 0."
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.955,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.956,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.952,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.951,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 89,
+            "structure": 0.926,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.924,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.996,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          },
+          {
+            "state": "loading",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 1,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 562,
+                "h": 570
+              },
+              "original": {
+                "w": 562,
+                "h": 570
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tabs-then-rows",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Path, selected, 1 control, not disabled, position 1, set size 4"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "tab, URL, not selected, not disabled, position 2, set size 4"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "ArrowLeft",
+            "spoken": [
+              "tab, Path, not selected, not disabled, position 1, set size 4"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "tabpanel, Path"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, /"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, /getting-started"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-06T22:15:27.497Z"
+      }
+    }
+  ]
+}

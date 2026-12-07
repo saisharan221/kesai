@@ -15,8 +15,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
+import { COMBOBOX_CHECKS } from "./combobox.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { TABLE_CHECKS } from "./table.ts";
+import { TABS_CHECKS } from "./tabs.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
 
 const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
@@ -25,6 +28,9 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "toolbar.ts"), checks: TOOLBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "datepicker.ts"), checks: DATEPICKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "combobox.ts"), checks: COMBOBOX_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "tabs.ts"), checks: TABS_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "table.ts"), checks: TABLE_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 
@@ -36,7 +42,12 @@ export const generatedPath = (site: string, part: string) =>
  * its imports, so it follows the suite in the same module. Other parts' specs don't carry them.
  */
 function extraSource(part: PartData): string {
-  return EXTRA_CHECKS.filter(({ checks }) => part.checks.some((c) => c.id in checks))
+  const has = (checks: Record<string, unknown>) => part.checks.some((c) => c.id in checks);
+  // A standing panel (tabs) checks focus-visible from the page start: toolbar.ts carries that.
+  const standingFocus = has(TABS_CHECKS) && part.checks.some((c) => c.id === "focus-visible");
+  return EXTRA_CHECKS.filter(
+    ({ checks }) => has(checks) || (standingFocus && checks === TOOLBAR_CHECKS),
+  )
     .map(({ file }) =>
       fs
         .readFileSync(file, "utf8")

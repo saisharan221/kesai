@@ -1,0 +1,49 @@
+{
+  "site": "umami",
+  "screen": "website-switcher",
+  "part": "website-switcher",
+  "title": "Umami website switcher",
+  "description": "Umami's top-bar website switcher: a globe and the current website, opening a list with a search field, the current one checked. Standalone: Base UI's Select directly, no react-zen, English inlined, Umami's look scoped to the switcher.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "empty-announced",
+      "note": "\"No results found\" sits in a polite live region, so a screen reader says it as the list empties; Umami shows it in a plain div and says nothing."
+    },
+    {
+      "check": "search-reachable",
+      "note": "From a website, Shift+Tab returns to the search field and a letter types into it; in Umami, Shift+Tab leaves for the switcher and a letter jumps to a website."
+    }
+  ],
+  "sourceFiles": [
+    "src/components/input/WebsiteSelect.tsx",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Select, ListItem and SearchField structure and styles"
+    }
+  ],
+  "dependencies": ["@base-ui/react@^1.8.0", "@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "umami-website-switcher.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "website-switcher.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/website-switcher.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <WebsiteSwitcher websites={[{ id, name }]} websiteId onChange />: it filters by name itself. To search on your server as Umami does, pass onSearch and the results as websites.",
+  "theme": "Umami's colours as --umami-* variables on the switcher and its list (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami."
+}

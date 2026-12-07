@@ -10,10 +10,14 @@ type Find = () => Element | null | undefined;
 type Step =
   | { focus: Find }
   | { hover: Find }
+  /** Pointer events on the target, for a highlight that JS keeps (Base UI's list rows). */
+  | { point: Find }
   | { click: Find }
   /** Press `code` until `until` finds something (at most 20 times). */
   | { key: Find; code: string; until: Find }
-  | { type: Find; text: string };
+  | { type: Find; text: string }
+  /** Mark <html> data-kesai-hold, so the demo holds back what it would load next. */
+  | { hold: Find };
 
 const q = (sel: string) => () => document.querySelector(sel);
 /** The first element matching `sel` whose text (or aria-label) contains `text`. */
@@ -32,6 +36,7 @@ const dayIn = (month: number, day: RegExp) => () =>
   ].find((b) => day.test(b.getAttribute("aria-label") ?? ""));
 
 const INPUT = q("[data-kesai-input]");
+const TABLE = '[data-kesai-part="record-table"]';
 
 export const STATES: Record<string, Record<string, Step[]>> = {
   "twenty/command-menu": {
@@ -46,6 +51,34 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: withText("[data-kesai-item]", "Export View") }],
     open: [{ click: q("[data-kesai-expand]") }],
     filled: [{ type: INPUT, text: "compan" }],
+  },
+  "twenty/filter-menu": {
+    hover: [{ hover: q('[data-kesai-part="filter-menu"] [data-kesai-item]:nth-child(3)') }],
+    focus: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][data-highlighted="true"]', "Created by"),
+      },
+    ],
+    filled: [{ type: INPUT, text: "dom" }],
+    empty: [{ type: INPUT, text: "zzz" }],
+  },
+  "twenty/record-table": {
+    hover: [{ hover: q(`${TABLE} tbody tr:nth-child(3) [data-kesai-item]`) }],
+    // :not(:checked), so running the steps again doesn't uncheck the rows.
+    selected: [
+      { click: q(`${TABLE} input[aria-label="Select Lumen Harbor Bank"]:not(:checked)`) },
+      { click: q(`${TABLE} input[aria-label="Select Aurora Kiln Ceramics"]:not(:checked)`) },
+    ],
+    focus: [
+      { click: withText(`${TABLE} [data-kesai-item]`, "Aarhus") },
+      {
+        key: withText(`${TABLE} [data-kesai-item]`, "Aarhus"),
+        code: "ArrowLeft",
+        until: q('[data-kesai-item][data-highlighted][data-col="linkedin"]'),
+      },
+    ],
   },
   "excalidraw/help-dialog": {
     focus: [{ focus: withText("[data-kesai-part] a", "Found an issue") }],
@@ -68,6 +101,30 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     selected: [{ click: radio("Rectangle") }],
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
+  },
+  "umami/website-switcher": {
+    hover: [{ point: q("[data-kesai-part] [data-kesai-item]") }],
+    filled: [{ type: INPUT, text: "fern" }],
+    empty: [{ type: INPUT, text: "zzz" }],
+  },
+  "umami/pages-table": {
+    hover: [{ hover: q('[data-kesai-part="pages-table"] [data-kesai-item]:nth-child(2)') }],
+    focus: [
+      {
+        key: withText('[data-kesai-part="pages-table"] [role="tab"]', "Path"),
+        code: "ArrowRight",
+        until: () =>
+          document.activeElement?.matches('[role="tab"]') &&
+          document.activeElement.textContent === "URL"
+            ? document.activeElement
+            : null,
+      },
+    ],
+    selected: [{ click: withText('[data-kesai-part="pages-table"] [role="tab"]', "Entry page") }],
+    loading: [
+      { hold: () => document.documentElement },
+      { click: withText('[data-kesai-part="pages-table"] [role="tab"]', "Exit page") },
+    ],
   },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
@@ -123,15 +180,23 @@ async function run(step: Step) {
       ? step.focus
       : "hover" in step
         ? step.hover
-        : "click" in step
-          ? step.click
-          : "key" in step
-            ? step.key
-            : step.type;
+        : "point" in step
+          ? step.point
+          : "click" in step
+            ? step.click
+            : "key" in step
+              ? step.key
+              : "hold" in step
+                ? step.hold
+                : step.type;
   let el = find();
   for (let i = 0; !el && i < 40; i++) {
     await wait(50);
     el = find();
+  }
+  if ("hold" in step) {
+    document.documentElement.setAttribute("data-kesai-hold", "");
+    return true;
   }
   if (!(el instanceof HTMLElement)) return false;
   if ("focus" in step) el.focus();
@@ -139,6 +204,13 @@ async function run(step: Step) {
     emulateHover();
     // A hovered element's ancestors match :hover too.
     for (let n: Element | null = el; n; n = n.parentElement) n.setAttribute("data-kesai-hover", "");
+  } else if ("point" in step) {
+    const r = el.getBoundingClientRect();
+    const at = { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
+    for (const type of ["pointerover", "pointerenter", "pointermove"])
+      el.dispatchEvent(new PointerEvent(type, { ...at, pointerType: "mouse" }));
+    for (const type of ["mouseover", "mouseenter", "mousemove"])
+      el.dispatchEvent(new MouseEvent(type, at));
   } else if ("click" in step) el.click();
   else if ("key" in step) {
     el.focus();
