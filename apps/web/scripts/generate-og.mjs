@@ -145,45 +145,84 @@ function mainCard() {
   );
 }
 
-// -----------------------------------------------------------------------------
-// 2. /design: the Harbor Desk dashboard Kesai's design workflow built (media/design/builds/palette),
-// rendered at 2x into og-assets/design-dashboard.jpg, set on the site's own dunes photograph.
-// -----------------------------------------------------------------------------
-function designCard() {
+/**
+ * The /design and /design/tells cards share the homepage's composition: a tilted wall of real
+ * screens (same angle as the hero), the brand's fluid tiles between them, the name and one line.
+ */
+function wallCard({ title, tiles, line, light = false }) {
+  const tile = (f) => `<img src="${dataUri(path.join(ASSET_DIR, f))}" alt="" />`;
+  const fluid = (k) =>
+    `<img class="fluid" src="${dataUri(path.join(PUBLIC_DIR, "media", `fluid-${k}.webp`))}" alt="" />`;
+  // Five columns of six, filled round-robin like the hero; a fluid tile in alternate columns.
+  const cols = [0, 1, 2, 3, 4].map((c) => {
+    const items = [0, 1, 2, 3, 4, 5].map((r) => tile(tiles[(r * 5 + c * 2) % tiles.length]));
+    if (c % 2 === 0) items[[1, 4, 2][c / 2]] = fluid(c / 2 + 1);
+    return `<div class="col" style="translate:0 ${c % 2 ? -14 : 0}%">${items.join("")}</div>`;
+  });
   return page(
-    "Kesai Design",
+    title,
     /* html */ `
-    <img src="${dataUri(path.join(PUBLIC_DIR, "media", "dunes.webp"))}" style="inset:0; width:1200px; height:630px; object-fit:cover; object-position:50% 70%" alt="" />
-    <div class="sky"></div>
-    <img class="dash" src="${dataUri(path.join(ASSET_DIR, "design-dashboard.jpg"))}" alt="" />
-    <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:24px">
-      <div style="display:flex; align-items:center; gap:16px">
-        ${mark(52)}
-        <span class="wordmark" style="font-size:56px">Kesai</span>
+    <div class="plane">${cols.join("")}</div>
+    <div class="fade"></div>
+    <div class="brand" style="left:80px; top:220px; flex-direction:column; align-items:flex-start; gap:28px">
+      <div style="display:flex; align-items:center; gap:22px">
+        ${mark(76)}
+        <span class="wordmark" style="font-size:88px">Kesai</span>
       </div>
-      <p class="line" style="font-size:26px; color:#d5dbea; width:250px">
-        Designed by an agent, from real product references.
-      </p>
+      <p class="line" style="font-size:32px; color:#c4c8d2; white-space:nowrap">${line}</p>
     </div>`,
     /* css */ `
-      .sky {
-        position: absolute; inset: 0;
-        background: linear-gradient(90deg, rgb(6 10 22 / 82%) 0%, rgb(6 10 22 / 45%) 30%, rgb(6 10 22 / 0%) 50%);
+      .plane {
+        position: absolute;
+        left: 66%; top: 50%;
+        display: flex; gap: 22px;
+        width: 1500px;
+        align-items: flex-start;
+        transform: translate(-50%, -50%) rotateX(50deg) rotateZ(-34deg) scale(0.74);
       }
-      .dash {
-        left: 400px; top: 88px; width: 960px;
-        border-radius: 16px;
-        outline: 1px solid rgb(255 255 255 / 30%);
-        box-shadow: 0 30px 70px -10px rgb(2 6 20 / 70%);
+      .col { display: flex; flex: 1; flex-direction: column; gap: 22px; }
+      .col img {
+        position: static; display: block; width: 100%;
+        border-radius: 18px;
+        outline: 1px solid rgb(255 255 255 / ${light ? 0 : 12}%);
+      }
+      .col img.fluid { outline: none; aspect-ratio: 16 / 10; object-fit: cover; }
+      .fade {
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(90deg, #0b0c0f 0%, #0b0c0f 34%, rgb(11 12 15 / 0%) 62%),
+          linear-gradient(0deg, rgb(11 12 15 / 55%) 0%, rgb(11 12 15 / 0%) 30%);
       }
     `,
   );
 }
 
+const B = (n) => `<b style="color:#f4f5f8; font-weight:650">${n}</b>`;
+
 // -----------------------------------------------------------------------------
-// 3. /design/tells: every fix on the page is a real component. They're laid out as a tilted wall,
-// the same treatment as the homepage hero, with the brand's fluid tiles between them. No slop.
-// The tiles are captured from kesai.dev/design/tells (the "Fixed" side of each tell).
+// 2. /design: screens built with Kesai's design workflow (media/design/builds), rendered from
+// their HTML and cropped to their strongest part into og-assets/design/. Numbers from kesai.dev/design on 2026-12-07.
+// -----------------------------------------------------------------------------
+function designCard() {
+  return wallCard({
+    title: "Kesai Design",
+    light: true,
+    tiles: [
+      "pal-chart",
+      "price-tiers",
+      "set-members",
+      "pal-workload",
+      "price-hero",
+      "dash-kpi",
+      "set-integrations",
+    ].map((f) => `design/${f}.jpg`),
+    line: `${B("66")} design checks and references<br />from shipped products.`,
+  });
+}
+
+// -----------------------------------------------------------------------------
+// 3. /design/tells: the "Fixed" side of each tell, captured from kesai.dev/design/tells into
+// og-assets/tells/. No slop on the card.
 // -----------------------------------------------------------------------------
 const TELL_TILES = [
   "f01",
@@ -204,56 +243,11 @@ const TELL_TILES = [
 ];
 
 function tellsCard() {
-  const tile = (f) => `<img src="${dataUri(path.join(ASSET_DIR, "tells", `${f}.jpg`))}" alt="" />`;
-  const fluid = (k) =>
-    `<img class="fluid" src="${dataUri(path.join(PUBLIC_DIR, "media", `fluid-${k}.webp`))}" alt="" />`;
-  // Five columns of six, filled round-robin like the hero; a fluid tile in alternate columns.
-  const cols = [0, 1, 2, 3, 4].map((c) => {
-    const items = [0, 1, 2, 3, 4, 5].map((r) =>
-      tile(TELL_TILES[(r * 5 + c * 2) % TELL_TILES.length]),
-    );
-    if (c % 2 === 0) items[[1, 4, 2][c / 2]] = fluid(c / 2 + 1);
-    return `<div class="col" style="translate:0 ${c % 2 ? -14 : 0}%">${items.join("")}</div>`;
+  return wallCard({
+    title: "Kesai Tells",
+    tiles: TELL_TILES.map((f) => `tells/${f}.jpg`),
+    line: `${B("30")} tells of AI&#8209;generated UI,<br />and the fix for each.`,
   });
-  return page(
-    "Kesai Tells",
-    /* html */ `
-    <div class="plane">${cols.join("")}</div>
-    <div class="fade"></div>
-    <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:24px">
-      <div style="display:flex; align-items:center; gap:16px">
-        ${mark(52)}
-        <span class="wordmark" style="font-size:56px">Kesai</span>
-      </div>
-      <p class="line" style="font-size:26px; color:#b4b8c2; width:290px">
-        30 tells of AI&#8209;generated UI, and the fix for each.
-      </p>
-    </div>`,
-    /* css */ `
-      .plane {
-        position: absolute;
-        left: 64%; top: 50%;
-        display: flex; gap: 22px;
-        width: 1500px;
-        align-items: flex-start;
-        transform: translate(-50%, -50%) rotateX(50deg) rotateZ(-34deg) scale(0.74);
-      }
-      .col { display: flex; flex: 1; flex-direction: column; gap: 22px; }
-      .col img {
-        position: static; display: block; width: 100%;
-        
-        border-radius: 18px;
-        outline: 1px solid rgb(255 255 255 / 12%);
-      }
-      .col img.fluid { outline: none; aspect-ratio: 16 / 10; object-fit: cover; }
-      .fade {
-        position: absolute; inset: 0;
-        background:
-          linear-gradient(90deg, #0b0c0f 0%, #0b0c0f 26%, rgb(11 12 15 / 0%) 52%),
-          linear-gradient(0deg, rgb(11 12 15 / 60%) 0%, rgb(11 12 15 / 0%) 30%);
-      }
-    `,
-  );
 }
 
 const CARDS = [
