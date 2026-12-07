@@ -1,5 +1,5 @@
 /**
- * Cal.com's embed dialog, first step (Event types → … → Embed): three ways to put the booker on
+ * Cal.com's embed dialog, first step (Event types → … → Embed): four ways to put the booker on
  * a website, each a card with a small diagram.
  *
  *   cd tools/sites && bun run selfhost/calcom/parts/embed-dialog.ts
@@ -58,7 +58,7 @@ const spec: PartSpec = {
     {
       state: "default",
       variants: ["light", "dark"],
-      note: "Embed chosen from Intro call's menu: Inline, Floating pop-up button and Pop up via element click",
+      note: "Embed chosen from Intro call's menu: Inline embed, Floating pop-up button, Pop up via element click and Email embed",
     },
     {
       state: "hover",

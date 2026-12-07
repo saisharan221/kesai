@@ -85,13 +85,16 @@ const spec: PartSpec = {
     item: '[role="menuitem"]',
   }),
   source: {
-    // The rows are composed in event-types-listing-view.tsx (InfiniteEventTypeList), but every
-    // element of the open menu is rendered by Cal.com's dropdown in packages/ui.
-    path: "packages/ui/components/dropdown/Dropdown.tsx",
-    component: "DropdownMenuContent",
-    line: /^export const DropdownMenuContent = /,
-    tagged: `${MENU} [data-kesai-src^="packages/ui/components/dropdown/Dropdown.tsx"]`,
+    // Every element of the open menu is rendered by Cal.com's dropdown in packages/ui, which is
+    // MIT; the menu itself (its items, their order and actions) is composed in the AGPL listing
+    // view, so that is the anchor, tied to the row's button group around the trigger.
+    path: "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+    component: "InfiniteEventTypeList",
+    line: /^export const InfiniteEventTypeList = /,
+    tagged:
+      'div[data-kesai-src="apps/web/modules/event-types/views/event-types-listing-view.tsx:601"]',
   },
+
   anatomy: [
     { element: "menu", selector: MENU, trigger: "open" },
     { element: "item", selector: ITEM, trigger: "hover" },

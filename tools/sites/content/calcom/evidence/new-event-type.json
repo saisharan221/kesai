@@ -937,28 +937,7 @@
       },
       {
         "element": "continue",
-        "property": "transform",
-        "durationMs": 100,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "hover"
-      },
-      {
-        "element": "continue",
-        "property": "translate",
-        "durationMs": 100,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "hover"
-      },
-      {
-        "element": "continue",
-        "property": "scale",
-        "durationMs": 100,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "hover"
-      },
-      {
-        "element": "continue",
-        "property": "rotate",
+        "property": "transform, translate, scale, rotate",
         "durationMs": 100,
         "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
         "trigger": "hover"

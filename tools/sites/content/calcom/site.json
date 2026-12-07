@@ -249,10 +249,10 @@
           "status": "draft",
           "matches": [],
           "source": {
-            "path": "packages/ui/components/dropdown/Dropdown.tsx",
-            "line": 32,
-            "component": "DropdownMenuContent",
-            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dropdown/Dropdown.tsx#L32"
+            "path": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+            "line": 284,
+            "component": "InfiniteEventTypeList",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/event-types/views/event-types-listing-view.tsx#L284"
           },
           "states": [
             {
@@ -294,7 +294,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T02:44:26.491Z"
+              "checkedAt": "2026-12-07T03:18:41.763Z"
             }
           }
         },
@@ -452,13 +452,13 @@
         {
           "slug": "embed-dialog",
           "label": "Embed options",
-          "summary": "Three cards to choose how to embed the booker: inline, floating button or element click.",
+          "summary": "Four cards to choose how to embed the booker: inline, floating, on click or email.",
           "type": "dialog",
           "selector": "[role=\"dialog\"]:has([data-testid=\"inline\"])",
           "pad": 16,
           "box": { "x": 0.1, "y": 0.2219, "w": 0.8, "h": 0.5563 },
           "builtWith": null,
-          "notes": "1120px dialog, 40px padding: a 24px heading and muted line, then three equal cards (radius 6, muted fill, 24px padding), each a 198x171 line diagram over a 16px bold name and a 14px muted sentence.",
+          "notes": "1120px dialog, 40px padding: a 24px heading and muted line, then four 248px cards (radius 8, muted fill, 24px padding), each a 198x171 line diagram over a 16px bold name and a 14px muted sentence.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -474,7 +474,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Embed chosen from Intro call's menu: Inline, Floating pop-up button and Pop up via element click"
+              "note": "Embed chosen from Intro call's menu: Inline embed, Floating pop-up button, Pop up via element click and Email embed"
             },
             {
               "state": "hover",
@@ -732,10 +732,10 @@
           "status": "draft",
           "matches": [],
           "source": {
-            "path": "packages/ui/components/navigation/tabs/VerticalTabs.tsx",
-            "line": 20,
-            "component": "NavTabs",
-            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/navigation/tabs/VerticalTabs.tsx#L20"
+            "path": "apps/web/modules/event-types/components/EventTypeLayout.tsx",
+            "line": 57,
+            "component": "EventTypeSingleLayout",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/event-types/components/EventTypeLayout.tsx#L57"
           },
           "states": [
             {
@@ -782,7 +782,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-07T03:07:30.774Z"
+              "checkedAt": "2026-12-07T03:19:38.949Z"
             }
           }
         }

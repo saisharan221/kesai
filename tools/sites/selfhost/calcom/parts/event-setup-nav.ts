@@ -162,16 +162,24 @@ const spec: PartSpec = {
         await page.locator("body").focus();
         await tabUntil(page, LINK, 60);
         const on = await ring(page);
-        return { pass: on, note: "no outline or shadow on the focused link", observed: { ring: on } };
+        return {
+          pass: on,
+          note: "no outline or shadow on the focused link",
+          observed: { ring: on },
+        };
       },
     },
   ],
   source: {
-    path: "packages/ui/components/navigation/tabs/VerticalTabs.tsx",
-    component: "NavTabs",
-    line: /^const NavTabs = /,
-    tagged: ROOT,
+    // The nav's elements come from Cal.com's VerticalTabs in packages/ui, which is MIT; the event
+    // type layout (AGPL) places it and gives it its sections, so that is the anchor, tied to the
+    // wrapper it renders around the nav.
+    path: "apps/web/modules/event-types/components/EventTypeLayout.tsx",
+    component: "EventTypeSingleLayout",
+    line: /^function EventTypeSingleLayout\(/,
+    tagged: 'div[data-kesai-src="apps/web/modules/event-types/components/EventTypeLayout.tsx:299"]',
   },
+
   anatomy: [
     { element: "nav", selector: ROOT },
     { element: "link-current", selector: `${LINK}[aria-current="page"]` },

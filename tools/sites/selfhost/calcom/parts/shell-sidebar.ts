@@ -103,7 +103,7 @@ const spec: PartSpec = {
           pass,
           note: name
             ? `the <nav> is named "${name}", which says nothing about what it navigates`
-            : "the <nav> has no name, so it is announced as plain \"navigation\" beside the page's other navs",
+            : 'the <nav> has no name, so it is announced as plain "navigation" beside the page\'s other navs',
           observed: { name },
         };
       },
@@ -166,7 +166,11 @@ const spec: PartSpec = {
         await page.locator("body").focus();
         await tabUntil(page, LINK, 60);
         const on = await ring(page);
-        return { pass: on, note: "no outline or shadow on the focused link", observed: { ring: on } };
+        return {
+          pass: on,
+          note: "no outline or shadow on the focused link",
+          observed: { ring: on },
+        };
       },
     },
   ],

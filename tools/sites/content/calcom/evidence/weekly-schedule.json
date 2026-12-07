@@ -941,140 +941,14 @@
     "motion": [
       {
         "element": "day-switch",
-        "property": "color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "background-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "border-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "outline-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "text-decoration-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "fill",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "stroke",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "--tw-gradient-from",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "--tw-gradient-via",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "select"
-      },
-      {
-        "element": "day-switch",
-        "property": "--tw-gradient-to",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+2 more)",
         "durationMs": 150,
         "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
         "trigger": "select"
       },
       {
         "element": "day-switch-off",
-        "property": "color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "background-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "border-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "outline-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "text-decoration-color",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "fill",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "stroke",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "--tw-gradient-from",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "--tw-gradient-via",
-        "durationMs": 150,
-        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "trigger": "state change"
-      },
-      {
-        "element": "day-switch-off",
-        "property": "--tw-gradient-to",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+2 more)",
         "durationMs": 150,
         "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
         "trigger": "state change"
@@ -1404,7 +1278,6 @@
       {
         "key": "Tab",
         "spoken": [
-          "button, not expanded, has popup menu",
           "button",
           "combobox, has popup menu, not expanded, autocomplete in list",
           "button",
