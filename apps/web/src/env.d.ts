@@ -5,6 +5,8 @@ declare const __KESAI_BUILD_ID__: string | undefined;
 
 interface ImportMetaEnv {
   readonly VITE_CLERK_PUBLISHABLE_KEY?: string;
+  readonly VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?: string;
+  readonly VITE_PUBLIC_POSTHOG_HOST?: string;
   readonly SITE_NAME?: string;
   readonly SITE_URL?: string;
   readonly SITE_TAGLINE?: string;

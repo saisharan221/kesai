@@ -1,3 +1,4 @@
+import { splitAuthorNames } from "./blog.ts";
 import { OG_IMAGES } from "./og-images.ts";
 
 type JsonLd = Record<string, unknown>;
@@ -37,7 +38,7 @@ export interface SeoInput {
   article?: {
     publishedTime?: string;
     modifiedTime?: string;
-    author?: string | null;
+    author?: string | readonly string[] | null;
     section?: string | null;
     tags?: string[];
   };
@@ -97,7 +98,14 @@ export function seo({
     if (article.modifiedTime) {
       meta.push({ property: "article:modified_time", content: article.modifiedTime });
     }
-    if (article.author) meta.push({ property: "article:author", content: article.author });
+    const authors = splitAuthorNames(article.author);
+    if (authors.length > 0) {
+      // TanStack Router deduplicates <meta> tags by `property`, so join co-authors into one tag.
+      meta.push({
+        property: "article:author",
+        content: typeof article.author === "string" ? article.author.trim() : authors.join(", "),
+      });
+    }
     if (article.section) meta.push({ property: "article:section", content: article.section });
     for (const tag of article.tags ?? []) meta.push({ property: "article:tag", content: tag });
   }
@@ -193,6 +201,12 @@ export function softwareSourceCodeJsonLd(siteUrl: string, input: SourceCodeInput
   };
 }
 
+export interface BlogPostingAuthorInput {
+  name: string;
+  role?: string;
+  url?: string;
+}
+
 export interface BlogPostingInput {
   title: string;
   path: string;
@@ -200,7 +214,8 @@ export interface BlogPostingInput {
   image?: string | null;
   publishedAt: string;
   updatedAt: string;
-  authorName?: string | null;
+  authorName?: string | readonly string[] | null;
+  authors?: readonly BlogPostingAuthorInput[];
   section?: string | null;
   keywords?: string[];
   siteName: string;
@@ -209,6 +224,22 @@ export interface BlogPostingInput {
 /** schema.org `BlogPosting` for a `/blog/<slug>` article. */
 export function blogPostingJsonLd(siteUrl: string, input: BlogPostingInput): JsonLd {
   const url = canonicalUrl(siteUrl, input.path);
+  const structuredAuthors: BlogPostingAuthorInput[] =
+    input.authors && input.authors.length > 0
+      ? [...input.authors]
+      : splitAuthorNames(input.authorName).map((name) => ({ name }));
+  const toPerson = (author: BlogPostingAuthorInput) => ({
+    "@type": "Person",
+    name: author.name,
+    ...(author.role ? { jobTitle: author.role } : {}),
+    ...(author.url ? { url: author.url } : {}),
+  });
+  const authorLd =
+    structuredAuthors.length > 1
+      ? structuredAuthors.map(toPerson)
+      : structuredAuthors.length === 1 && structuredAuthors[0]
+        ? toPerson(structuredAuthors[0])
+        : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -219,7 +250,7 @@ export function blogPostingJsonLd(siteUrl: string, input: BlogPostingInput): Jso
     dateModified: input.updatedAt,
     ...(input.description ? { description: input.description } : {}),
     ...(input.image ? { image: [input.image] } : {}),
-    ...(input.authorName ? { author: { "@type": "Person", name: input.authorName } } : {}),
+    ...(authorLd ? { author: authorLd } : {}),
     ...(input.section ? { articleSection: input.section } : {}),
     ...(input.keywords?.length ? { keywords: input.keywords.join(", ") } : {}),
     publisher: {

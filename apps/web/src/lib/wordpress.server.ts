@@ -24,7 +24,11 @@ export interface BlogCategory {
 }
 
 export interface BlogAuthor {
+  id?: string;
   name: string;
+  role?: string;
+  bio?: string;
+  url?: string;
   avatarUrl: string | null;
 }
 
@@ -49,6 +53,8 @@ export interface BlogPostSummary {
   updatedAt: string;
   readingMinutes: number;
   author: BlogAuthor | null;
+  /** Separate structured author profiles when a post has one or more known authors. */
+  authors?: BlogAuthor[];
   featuredImage: BlogImage | null;
   categories: BlogTerm[];
 }
