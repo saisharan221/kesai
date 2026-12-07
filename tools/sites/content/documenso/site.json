@@ -1,0 +1,1457 @@
+{
+  "slug": "documenso",
+  "name": "Documenso",
+  "url": "https://documenso.com",
+  "category": "productivity",
+  "summary": "Open-source e-signing: documents, an envelope editor and a signature pad.",
+  "ossAlternativeTo": "DocuSign",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/documenso/documenso",
+  "version": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "seed": {
+    "description": "Fictional seed (selfhost/documenso/overlay/kesai-seed.ts): made-up owner Mara Quell of Harbourline Studio with eight documents and three templates on one generated venue-hire PDF; made-up recipients on .example domains. Mail goes to a JSON transport, never sent.",
+    "fictional": true
+  },
+  "position": 36,
+  "logo": {
+    "source": "https://framerusercontent.com/images/n1YjYo5anGvu7ELsJPaFfluXGvE.png"
+  },
+  "archived": false,
+  "builtWith": [],
+  "screens": [
+    {
+      "slug": "documents",
+      "title": "Documents",
+      "route": "/t/harbourline/documents",
+      "patterns": [
+        "table",
+        "dashboard"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Venue hire agreement",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T04:45:43.949Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 16, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [1, 8, 16],
+        "grid": 8,
+        "radius": [6, 4, 8],
+        "accentCount": 3,
+        "accents": [
+          "#a2e771",
+          "#fef08a",
+          "#4764ae"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#e6e5e2",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "documents-table",
+          "label": "Documents table",
+          "summary": "Each document with its date, title, sender, recipient avatars, status and one main action.",
+          "type": "data-table",
+          "selector": "table",
+          "pad": 4,
+          "box": { "x": 0.075, "y": 0.1667, "w": 0.85, "h": 0.7839 },
+          "boxPhone": { "x": 0.0308, "y": 0.0735, "w": 0.9385, "h": 0.8928 },
+          "builtWith": null,
+          "notes": "rows 72px, avatar stack of initials, status with a coloured icon, a green primary action button per row",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "hextaui/data-table-demo",
+              "score": 0.607,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A bordered card around a <table> with a checkbox column and a select-all header",
+                  "Footer with Rows per page select, Page x of y and first/prev/next/last buttons"
+                ],
+                "missing": [
+                  "A recipient column of overlapping initial avatars",
+                  "A per-row primary action (Edit or Download) and a ⋯ menu"
+                ],
+                "differs": [
+                  "Status is a small pill with a dot; Documenso shows a coloured icon and plain label",
+                  "Sortable headers and a View column menu; Documenso's headers are static"
+                ]
+              }
+            },
+            {
+              "id": "niko-table/shipments-table",
+              "score": 0.577,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Dashed-border filter buttons (Status, Carrier) above a bordered table",
+                  "A ⋯ button at the end of every row and a pagination footer"
+                ],
+                "missing": [
+                  "Row checkboxes and a select-all header",
+                  "Avatar stack for recipients and a green per-row action button"
+                ],
+                "differs": [
+                  "Resizable pinned columns with a title block above; Documenso has a fixed layout",
+                  "Status pills with dots instead of an icon and label"
+                ]
+              }
+            },
+            {
+              "id": "uiable/checkbox-table",
+              "score": 0.655,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A leading checkbox per row with a select-all box in the header"
+                ],
+                "missing": [
+                  "Card border, pagination footer and a filter bar",
+                  "Avatar stack, status icon, primary action and ⋯ menu per row"
+                ],
+                "differs": [
+                  "Uppercase bold column headers; Documenso uses muted sentence-case headers"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/remix/app/components/tables/documents-table.tsx",
+            "line": 40,
+            "component": "DocumentsTable",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/documents-table.tsx#L40"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Eight seeded documents across draft, pending, rejected and completed, newest first"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row (Photography licence)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the first title link"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The first two rows ticked with their checkboxes"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tbl-headers", "check": "The table has column headers, one per column, each with text or a named control", "pass": true },
+              { "id": "tbl-select-named", "check": "The select-all and per-row checkboxes have accessible names", "pass": true },
+              { "id": "tbl-select-space", "check": "Space on a row checkbox ticks it, and the select-all box then reads mixed", "pass": false, "note": "row aria-checked true, select-all aria-checked false" },
+              { "id": "tbl-title-link", "check": "Each title is a link Tab can reach, and Enter on it opens the document", "pass": true },
+              { "id": "tbl-recipients-named", "check": "The recipient avatars are named with the people's names, not only their initials", "pass": false, "note": "the first row's avatar stack reads \"JB IO SW TV\"" },
+              { "id": "tbl-row-menu-named", "check": "Each row's more-actions button has an accessible name", "pass": false, "note": "8 of 8 row menu buttons have no name (an icon only ⋯)" },
+              { "id": "tbl-row-menu-keyboard", "check": "Enter on a row's ⋯ opens its menu with focus inside; Escape closes it and returns focus", "pass": true },
+              { "id": "tbl-pager-named", "check": "The pager's page buttons have names and the rows-per-page select is labelled", "pass": true },
+              { "id": "tbl-focus-visible", "check": "Every Tab stop in the table shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 9, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 10, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T03:58:58.340Z"
+            }
+          }
+        },
+        {
+          "slug": "status-filter",
+          "label": "Status filter",
+          "summary": "A dashed filter button that opens a checkable list of statuses with counts.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"]:has([cmdk-list])",
+          "pad": 8,
+          "box": { "x": 0.2333, "y": 0.5089, "w": 0.1556, "h": 0.2778 },
+          "boxPhone": { "x": 0.4462, "y": 0.5664, "w": 0.5538, "h": 0.2962 },
+          "builtWith": null,
+          "notes": "dashed-border trigger, popover 208px wide with a searchless cmdk list: icon, label, count right-aligned",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "ballmac/combobox-demo",
+              "score": 0.555,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A trigger that opens a cmdk-style popover list of options"
+                ],
+                "missing": [
+                  "Dashed-border trigger with a filter icon, label and chevron",
+                  "A status icon per option and a count right-aligned"
+                ],
+                "differs": [
+                  "Single value shown in the trigger with a clear button; Documenso checks several statuses",
+                  "A search field sits over the list; Documenso's list has no search"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/remix/app/components/general/filter-pill.tsx",
+            "line": 65,
+            "component": "FilterPill",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/filter-pill.tsx#L65"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Status pressed: Inbox, Pending, Completed, Canceled, Draft, Rejected and Expired, each with its count"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Completed. The arrows can't move this highlight: focus lands on the popover, not the list"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": false, "note": "highlight \"1. Inbox0\" → \"1. Inbox0\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": false, "note": "focus is not on the highlighted row" },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": false, "note": "Enter on the first row did nothing visible" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T04:39:02.353Z"
+            }
+          }
+        },
+        {
+          "slug": "document-actions",
+          "label": "Document actions",
+          "summary": "A row's ⋯ menu: edit, rename, download, duplicate, move, delete, share.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 8,
+          "box": { "x": 0.85, "y": 0.217, "w": 0.15, "h": 0.42 },
+          "boxPhone": { "x": 0.4462, "y": 0.388, "w": 0.5538, "h": 0.4479 },
+          "builtWith": null,
+          "notes": "menu headed Action, rows with 16px icons, Share group under a rule",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/tables/documents-table-action-dropdown.tsx",
+            "line": 55,
+            "component": "DocumentsTableActionDropdown",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/documents-table-action-dropdown.tsx#L55"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The first row's ⋯ pressed (Venue hire agreement, a draft): nine actions in two groups"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Duplicate"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:32:10.427Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The dropdown-menu previews show only a closed trigger, so none can be compared with a grouped action menu (Action, Share) with disabled share items."
+          }
+        },
+        {
+          "slug": "org-menu",
+          "label": "Organisation menu",
+          "summary": "The header account button opens a three-column menu: organisations, teams, settings.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 8,
+          "box": { "x": 0.4722, "y": 0.057, "w": 0.4556, "h": 0.4644 },
+          "builtWith": null,
+          "notes": "three columns with icon headings, the current organisation and team tinted",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/general/org-menu-switcher.tsx",
+            "line": 36,
+            "component": "OrgMenuSwitcher",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/org-menu-switcher.tsx#L36"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The team name pressed: Harbourline Studio's organisation, its team, and account links. No phone capture: the header hides it"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": false, "note": "highlight \"Harbourline Studio\" → \"Harbourline Studio\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "link-name", "impact": "serious", "nodes": 2, "help": "Links must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T04:33:59.949Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The dropdown-menu previews show only a closed trigger, and none suggests a three-column menu of organisations, teams and account links."
+          }
+        },
+        {
+          "slug": "command-menu",
+          "label": "Command menu",
+          "summary": "⌘K search over documents, templates and settings, with scope chips.",
+          "type": "command-menu",
+          "selector": "[role=\"dialog\"]:has([cmdk-input])",
+          "pad": 16,
+          "box": { "x": 0.2736, "y": 0.0922, "w": 0.4528, "h": 0.6578 },
+          "boxPhone": { "x": 0, "y": 0.091, "w": 1, "h": 0.7014 },
+          "builtWith": null,
+          "notes": "modal 620px, scope chips with counts, grouped rows with icon tiles, footer legend",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "spectrumui/command-search-demo",
+              "score": 0.739,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A search input over grouped results with small group headings",
+                  "Footer legend with arrow keys for Navigate and Enter to select"
+                ],
+                "missing": [
+                  "Scope chips with counts (All 11, Settings 5) under the input",
+                  "Bordered icon tiles, right-aligned shortcut letters and an esc badge in the input"
+                ],
+                "differs": [
+                  "Matches are highlighted in yellow and rows lead with an arrow, not a document icon"
+                ]
+              }
+            },
+            {
+              "id": "blocks-so/command-menu-01",
+              "score": 0.747,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A cmdk dialog over a dimmed backdrop: search, grouped rows with icons",
+                  "Footer with Close and an Esc key badge"
+                ],
+                "missing": [
+                  "Scope chips with counts and an items total in the footer",
+                  "Shortcut letters and an enter glyph on the active row"
+                ],
+                "differs": [
+                  "Bare 16px icons; Documenso puts each icon in a bordered tile"
+                ]
+              }
+            },
+            {
+              "id": "diceui/command-stack-demo",
+              "score": 0.737,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Grouped rows with icons and a right-aligned shortcut letter"
+                ],
+                "missing": [
+                  "Modal overlay, scope chips and the keyboard legend footer"
+                ],
+                "differs": [
+                  "Rows open nested pages (chevron); Documenso's rows navigate directly",
+                  "Rendered inline, not as a ⌘K dialog"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/remix/app/components/general/app-command-menu.tsx",
+            "line": 71,
+            "component": "AppCommandMenu",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/app-command-menu.tsx#L71"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "⌘K on the documents page: the search field, All and Settings chips, then the team's rows"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"lease\": the rows narrow to the studio lease renewal",
+              "box": { "x": 0.2736, "y": 0.0922, "w": 0.4528, "h": 0.3944 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "⌘K opens the menu and focus lands in the search field", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "named \"\"" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to where it was before ⌘K", "pass": false, "note": "focus went to body \"\"" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 9, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T04:42:56.472Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "editor",
+      "title": "Envelope editor",
+      "route": "/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit",
+      "patterns": [
+        "editor",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Add recipients to your document",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T04:45:52.484Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 18],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 8, 2],
+        "accentCount": 3,
+        "accents": [
+          "#14532d",
+          "#a2e771",
+          "#854d0e"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#14532d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "recipients-editor",
+          "label": "Recipients editor",
+          "summary": "Recipients in signing order: numbered groups with email, name, role and remove.",
+          "type": "form",
+          "selector": "section:has-text(\"Add recipients to your document\")",
+          "pad": 8,
+          "box": { "x": 0.3167, "y": 0.1544, "w": 0.5889, "h": 0.7444 },
+          "builtWith": null,
+          "notes": "signing-order checkboxes on a grey band, one card per group with a drag handle, email and name inputs, role icon menu, delete",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx",
+            "line": 39,
+            "component": "EnvelopeEditorRecipientForm",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx#L39"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Four recipients in signing order: three numbered groups (two signers, one approver) and a CC under Receives Copy"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Jonah Bramwell's role menu button"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus in Jonah Bramwell's email field"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Jonah Bramwell's role menu open: Needs to sign (checked), approve, view, Receives copy, Can prepare"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Add Signer pressed and a fourth signer typed in: rui@achterberg.example, Rui Achterberg",
+              "box": { "x": 0.3167, "y": 0.1544, "w": 0.5889, "h": 0.8456 }
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "rec-fields-named", "check": "Every email and name field has an accessible name", "pass": true },
+              { "id": "rec-buttons-named", "check": "Every button in the editor (drag handles, role menus, remove) has an accessible name", "pass": false, "note": "11 of 19 have no name: the drag handles, the remove buttons and the AI recipient button are icons only" },
+              { "id": "rec-role-keyboard", "check": "Enter on a role button opens its options; Arrow Down and Enter pick another role", "pass": true },
+              { "id": "rec-add-focuses", "check": "Enter on Add Signer adds a recipient and moves focus to its email field", "pass": false, "note": "recipients 4 → 5; focus stayed on button \"Add Signer\", so a keyboard user has to Tab back up to the new row" },
+              { "id": "rec-reorder-keyboard", "check": "A recipient can be moved down the signing order with the keyboard (Space, Arrow Down, Space on its handle)", "pass": true },
+              { "id": "rec-order-toggle", "check": "Space on Enable signing order turns it off and the numbered groups go away", "pass": true },
+              { "id": "rec-focus-visible", "check": "Every Tab stop in the editor shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 5, "help": "Buttons must have discernible text" },
+                { "id": "aria-command-name", "impact": "serious", "nodes": 6, "help": "ARIA commands must have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T03:56:15.789Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No form previews in the catalogue to compare: nothing ships signing-order groups with drag handles, a role menu per recipient and a Receives Copy group."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fields",
+      "title": "Field placement",
+      "route": "/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit?step=addFields",
+      "patterns": [
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Selected Recipient",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T04:46:01.876Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [6, 8, 12, 16],
+        "radius": [6, 8, 5],
+        "accentCount": 3,
+        "accents": [
+          "#14532d",
+          "#a2e771",
+          "#854d0e"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#14532d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "field-palette",
+          "label": "Field palette",
+          "summary": "A two-column grid of field types to drag onto the page, under the recipient they are for.",
+          "type": "toolbar",
+          "selector": "div:has(> div > div > button:has-text(\"Signature\"))",
+          "pad": 8,
+          "box": { "x": 0.7729, "y": 0.2344, "w": 0.2271, "h": 0.4178 },
+          "builtWith": null,
+          "notes": "2-column grid of 48px tiles with icon and label; Signature in a script face",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+            "line": 93,
+            "component": "EnvelopeEditorFieldDragDrop",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx#L93"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Add Fields for Jonah Bramwell: Signature in the signing script, then Email, Name, Initials, Date and the rest"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over Name"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "fld-controls-named", "check": "Every control in the part has an accessible name", "pass": true },
+              { "id": "fld-focus-visible", "check": "Every Tab stop in the part shows a visible focus ring", "pass": true },
+              { "id": "fld-selected-exposed", "check": "After Enter on a field type, the picked button says so (aria-pressed or similar)", "pass": false, "note": "only data-selected=\"true\" marks it" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:44:13.502Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No toolbar previews in the catalogue to compare: nothing offers a two-column grid of document field types to drag onto a page for the selected recipient."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "send",
+      "title": "Send document",
+      "route": "/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit",
+      "patterns": [
+        "editor",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Add recipients to your document",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T04:46:10.707Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 18],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 8, 2],
+        "accentCount": 3,
+        "accents": [
+          "#14532d",
+          "#a2e771",
+          "#854d0e"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#14532d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "send-dialog",
+          "label": "Send document dialog",
+          "summary": "Confirms sending: Email or None, reply-to, subject and message, then Send.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]",
+          "pad": 8,
+          "box": { "x": 0.3167, "y": 0.2156, "w": 0.3667, "h": 0.5689 },
+          "builtWith": null,
+          "notes": "512px dialog, segmented Email/None, optional fields with grey (Optional) labels, Cancel and green Send",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.573,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A dialog with bold title and muted description over labelled fields",
+                  "A textarea field, then grey Cancel and filled primary button bottom-right"
+                ],
+                "missing": [
+                  "A segmented Email/None switch under the description",
+                  "Grey (Optional) suffixes on labels and an info icon on Message"
+                ],
+                "differs": [
+                  "A close X in the header; Documenso closes only via Cancel or Escape"
+                ]
+              }
+            },
+            {
+              "id": "blocks-so/dialog-10",
+              "score": 0.798,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A form dialog: labelled inputs, a multi-line textarea, Cancel then primary action"
+                ],
+                "missing": [
+                  "A description line and the segmented Email/None switch"
+                ],
+                "differs": [
+                  "Header and footer split off by rules; Documenso's dialog is one unbroken panel",
+                  "Date and time pickers; Documenso has reply-to, subject and message only"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx",
+            "line": 64,
+            "component": "EnvelopeDistributeDialog",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx#L64"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Send Document pressed on the venue hire draft: Email chosen, the subject and message filled from the document"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Tab to the subject field: a green ring, and the text selected"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true },
+              { "id": "send-tabs-arrows", "check": "Arrow Right moves from Email to None (the choice is a tab list)", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 1, "help": "ARIA attributes must conform to valid values" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:41:26.799Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "signing",
+      "title": "Signing page",
+      "route": "/sign/kesai-sign-jonah-photo-licence",
+      "patterns": [
+        "form",
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "[data-kesai-src*=\"pdf-viewer-page-image\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T03:23:02.552Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16],
+        "radius": [6, 5],
+        "accentCount": 2,
+        "accents": [
+          "#a2e771",
+          "#15803d"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f9fafb",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "signature-pad",
+          "label": "Signature pad",
+          "summary": "A dialog with Draw, Type and Upload tabs, a colour menu, Clear, Cancel and Next.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]",
+          "pad": 16,
+          "box": { "x": 0.3111, "y": 0.2038, "w": 0.3778, "h": 0.5924 },
+          "boxPhone": { "x": 0, "y": 0.1684, "w": 1, "h": 0.6632 },
+          "builtWith": null,
+          "notes": "512px dialog, underline tabs with icons, a 200px pale drawing area with colour menu and Clear, Cancel and green Next",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.551,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Dialog shell: bold title, close X top-right, grey Cancel and primary button"
+                ],
+                "missing": [
+                  "Draw, Type and Upload underline tabs with icons",
+                  "A pale drawing canvas with a colour menu and Clear Signature",
+                  "Consent text with a disclosure link above the buttons"
+                ],
+                "differs": [
+                  "Text inputs fill the body; Documenso's body is a drawing area"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx",
+            "line": 18,
+            "component": "SignFieldSignatureDialog",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx#L18"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened by pressing the Signature field on the page: Draw tab, an empty drawing area, Sign disabled"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Type tab"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the Type tab (Tab from the dialog)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "A stroke drawn across the area with the pointer: Sign turns on"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Type tab chosen: the signer's name typed in a script face"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "field-keyboard-reachable", "check": "Tab reaches the Signature field on the page, and Enter opens the pad", "pass": false, "note": "the fields are drawn on a canvas with no focusable element: Tab passes the sidebar and toolbar, never the field" },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": false, "note": "focus went to the page body" },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true },
+              { "id": "sig-tabs-exposed", "check": "Draw, Type and Upload are a tablist with the current tab selected", "pass": true },
+              { "id": "sig-tab-arrows", "check": "Arrow Right on the focused Draw tab moves to Type", "pass": false, "note": "focus went to \"Draw\": the tabs only answer Tab and Enter" },
+              { "id": "sig-type-with-keyboard", "check": "Enter on the Type tab shows a field holding the signer's name", "pass": true },
+              { "id": "sig-sign-needs-signature", "check": "Sign stays disabled until something is drawn or typed", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T03:32:05.522Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "complete",
+      "title": "Signing complete",
+      "route": "/sign/kesai-done-odile-mutual-nda/complete",
+      "patterns": [
+        "empty-state",
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Document Signed",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T03:08:43.531Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [16, 14, 12, 20, 36, 48],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [6, 8, 12, 16, 24, 32, 48],
+        "radius": [6, 8],
+        "accentCount": 1,
+        "accents": [
+          "#a2e771"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f1f5f9",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "signing-complete",
+          "label": "Signing complete",
+          "summary": "The finished state: a signature card, a heading, a status line and three actions.",
+          "type": "card",
+          "selector": "div:has(> h2:has-text(\"Document Signed\"))",
+          "pad": 16,
+          "box": { "x": 0.0111, "y": 0.1067, "w": 0.9778, "h": 0.7556 },
+          "boxPhone": { "x": 0, "y": 0.0948, "w": 1, "h": 0.9052 },
+          "builtWith": null,
+          "notes": "3D-tilted signature card on a dotted radial background, 36px heading, green check line, three buttons",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx",
+            "line": 105,
+            "component": "CompletedSigningPage",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx#L105"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Odile signed the mutual NDA: her signature on a card, Document Signed, and what happens next"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Tab to Share, the first action: its focus ring"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "done-controls-named", "check": "Every control in the part has an accessible name", "pass": true },
+              { "id": "done-focus-visible", "check": "Every Tab stop in the part shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:56:48.679Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The card previews are generic content cards; none has a finished-signing layout: a signature card, a heading, a status line and follow-up actions."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "templates",
+      "title": "Templates",
+      "route": "/t/harbourline/templates",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Model release form",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T03:08:52.221Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 16],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [1, 8, 16],
+        "grid": 8,
+        "radius": [6, 4, 8],
+        "accentCount": 1,
+        "accents": [
+          "#a2e771"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f1f5f9",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "templates-table",
+          "label": "Templates table",
+          "summary": "Each template with its date, title, type and a Use action.",
+          "type": "data-table",
+          "selector": "table",
+          "pad": 8,
+          "box": { "x": 0.0722, "y": 0.5311, "w": 0.8556, "h": 0.3872 },
+          "boxPhone": { "x": 0.0205, "y": 0.6564, "w": 0.959, "h": 0.3436 },
+          "builtWith": null,
+          "notes": "rows with created date, title, type icon and label, Use button and ⋯ menu",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "uiable/checkbox-table",
+              "score": 0.751,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A leading checkbox per row with a select-all box in the header"
+                ],
+                "missing": [
+                  "Card border and a Rows per page / Page x of y footer",
+                  "Type with a lock icon, an outlined Use Template button and a ⋯ menu"
+                ],
+                "differs": [
+                  "Uppercase bold headers; Documenso uses muted sentence-case headers"
+                ]
+              }
+            },
+            {
+              "id": "radix-themes/data-table",
+              "score": 0.67,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A semantic <table> with hairline row rules and plain text cells"
+                ],
+                "missing": [
+                  "Checkbox column, card border and pagination footer",
+                  "Type icon, Use Template button and ⋯ menu per row"
+                ],
+                "differs": [
+                  "Bold dark headers; Documenso's headers are muted grey"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/remix/app/components/tables/templates-table.tsx",
+            "line": 41,
+            "component": "TemplatesTable",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/templates-table.tsx#L41"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Three seeded templates, newest first, each with its type and a Use button"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the second row"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tpl-controls-named", "check": "Every control in the part has an accessible name", "pass": false, "note": "5 of 19 controls have no name" },
+              { "id": "tpl-focus-visible", "check": "Every Tab stop in the part shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 5, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T04:43:25.114Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "site": "documenso",
+  "screen": "documents",
+  "part": "documents-table",
+  "title": "Documenso-style documents table",
+  "description": "A team's documents list: select boxes, created date, title link, sender, recipients as coloured initials by progress, status, the action that fits (Edit or Download) and a row menu. A pager underneath and a floating bulk-action bar.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "table"
+  },
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "fixes": [
+    {
+      "check": "tbl-select-space",
+      "note": "Space on a row checkbox selects only that row and the header box reads \"mixed\"; Documenso's header box stays \"not checked\"."
+    },
+    {
+      "check": "tbl-recipients-named",
+      "note": "The avatar stack is named \"Recipients: Jonah Bramwell, Ines Okafor-Lind, …\"; Documenso reads it as bare initials."
+    },
+    {
+      "check": "tbl-row-menu-named",
+      "note": "Each ⋯ is named \"More actions for <title>\"; Documenso's are unnamed icon buttons."
+    },
+    {
+      "check": "button-name",
+      "note": "Same fix as tbl-row-menu-named, as axe reports it."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: the initials on three avatar fills are a little darker (#985d06, #4461a8, #3f7c14) to reach 4.5:1."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/documents-table.md",
+    "builderSawSource": false
+  },
+  "dependencies": [
+    "@radix-ui/react-dropdown-menu@^2.1.6",
+    "@radix-ui/react-popover@^1.1.6",
+    "lucide-react"
+  ],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "documenso-documents-table.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "documents-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/documents-table.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired with eight fictional rows. Pass documents, onAction(id, action) and onBulk(action, ids); titles link to each row's href.",
+  "theme": "Documenso's measured look as scoped --kdt-* variables (light, and dark via .dark or the system). Initials darkened for 4.5:1: waiting #985d06, opened #4461a8, done #3f7c14."
+}

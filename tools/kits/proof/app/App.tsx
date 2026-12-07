@@ -16,6 +16,10 @@ import CalcomNewEventTypeDemo from "./demos/calcom-new-event-type";
 import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
 import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
+import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
+import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
+import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
+import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
@@ -36,6 +40,10 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
+  "documenso/recipients-editor": "Documenso recipients editor",
+  "documenso/documents-table": "Documenso documents table",
+  "documenso/send-dialog": "Documenso send dialog",
+  "documenso/command-menu": "Documenso command menu",
   "calcom/booker": "Cal.com booker",
   "calcom/weekly-schedule": "Cal.com weekly hours",
   "calcom/date-override": "Cal.com date override",
@@ -61,6 +69,10 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
+  "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
+  "documenso/documents-table": DocumensoDocumentsTableDemo,
+  "documenso/send-dialog": DocumensoSendDialogDemo,
+  "documenso/command-menu": DocumensoCommandMenuDemo,
   "calcom/booker": CalcomBookerDemo,
   "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
   "calcom/date-override": CalcomDateOverrideDemo,
