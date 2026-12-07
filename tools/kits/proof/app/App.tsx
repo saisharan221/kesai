@@ -12,6 +12,7 @@ import CalcomEmbedDialogDemo from "./demos/calcom-embed-dialog";
 import CalcomEventSetupNavDemo from "./demos/calcom-event-setup-nav";
 import CalcomEventTypeMenuDemo from "./demos/calcom-event-type-menu";
 import CalcomLocationSelectDemo from "./demos/calcom-location-select";
+import CalcomNewEventTypeDemo from "./demos/calcom-new-event-type";
 import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
 import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
@@ -40,6 +41,7 @@ const TITLES: Record<string, string> = {
   "calcom/event-setup-nav": "Cal.com event setup nav",
   "calcom/embed-dialog": "Cal.com embed options",
   "calcom/shell-sidebar": "Cal.com app sidebar",
+  "calcom/new-event-type": "Cal.com new event type",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -60,6 +62,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/event-setup-nav": CalcomEventSetupNavDemo,
   "calcom/embed-dialog": CalcomEmbedDialogDemo,
   "calcom/shell-sidebar": CalcomShellSidebarDemo,
+  "calcom/new-event-type": CalcomNewEventTypeDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
