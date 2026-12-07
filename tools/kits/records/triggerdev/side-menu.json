@@ -1,0 +1,46 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/triggerdev/side-menu.json",
+  "registryPath": "r/triggerdev/side-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/side-menu.json",
+  "files": [
+    "components/triggerdev-side-menu-icons.tsx",
+    "components/triggerdev-side-menu.tsx",
+    "tests/triggerdev-side-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Icon buttons are named."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Headings and links read at 4.5:1."
+    }
+  ],
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your names and sections; route in onNavigate or give links an href.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/navigation/SideMenu.tsx",
+    "apps/webapp/app/components/navigation/SideMenuSection.tsx",
+    "apps/webapp/app/components/navigation/SideMenuItem.tsx",
+    "apps/webapp/app/tailwind.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "hash": "kh1:sha256:7e775d42be5de938a1f23f1781c44a15ed94135311fbaf3f7cc3916c0d99b848"
+}

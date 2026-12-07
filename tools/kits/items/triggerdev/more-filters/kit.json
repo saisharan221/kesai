@@ -1,0 +1,55 @@
+{
+  "site": "triggerdev",
+  "screen": "runs",
+  "part": "more-filters",
+  "title": "Trigger.dev more filters menu",
+  "description": "A searchable popover of filters, each with a number key.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named More filters."
+    }
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/geist@^5.2.8", "radix-ui@^1.8.1"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "triggerdev-more-filters-icons.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-more-filters.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-more-filters.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/triggerdev-more-filters.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your filters as rows and open the chosen one in onSelect.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/runs/v3/RunFilters.tsx",
+    "apps/webapp/app/components/primitives/Select.tsx",
+    "apps/webapp/app/tailwind.css"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "site": "triggerdev",
+  "screen": "navigation",
+  "part": "environment-switcher",
+  "title": "Trigger.dev environment switcher",
+  "description": "A popover that switches between colour-coded environments.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Environments."
+    }
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/geist@^5.2.8", "radix-ui@^1.8.1"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "triggerdev-environment-switcher-icons.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-environment-switcher.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-environment-switcher.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/triggerdev-environment-switcher.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your environments, the current id and onChange.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/navigation/EnvironmentSelector.tsx",
+    "apps/webapp/app/components/environments/EnvironmentLabel.tsx",
+    "apps/webapp/app/tailwind.css"
+  ]
+}

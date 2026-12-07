@@ -1,0 +1,355 @@
+{
+  "behaviour": {
+    "passed": 2,
+    "total": 2,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.91,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.9
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.91
+      }
+    ],
+    "size": {
+      "score": 0.997,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1213,
+            "h": 332
+          },
+          "original": {
+            "w": 1213,
+            "h": 331
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 191,
+            "h": 332
+          },
+          "original": {
+            "w": 191,
+            "h": 331
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1213,
+            "h": 332
+          },
+          "original": {
+            "w": 1213,
+            "h": 331
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T18:37:29.362Z",
+  "kitHash": "kh1:sha256:632cbfcbfbdcbc43ad4b1d3ba55bb5f1e6186d7c908bd0778c999053cdfc7338",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/env-vars-table/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/triggerdev/env-vars-table/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/env-vars-table/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 2,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T18:37:32.912Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=triggerdev/env-vars-table",
+      "checkedAt": "2026-12-07T18:37:29.362Z",
+      "kitHash": "kh1:sha256:632cbfcbfbdcbc43ad4b1d3ba55bb5f1e6186d7c908bd0778c999053cdfc7338",
+      "behaviour": {
+        "passed": 2,
+        "total": 2,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 19,
+              "reached": 19
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "input \"Select all\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select DATABASE_URL\"",
+                "visible": true
+              },
+              {
+                "name": "button \"DATABASE_URL\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy DATABASE_URL\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select FEATURE_BULK_EXPORT\"",
+                "visible": true
+              },
+              {
+                "name": "button \"FEATURE_BULK_EXPORT\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy FEATURE_BULK_EXPORT\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select LOG_LEVEL\"",
+                "visible": true
+              },
+              {
+                "name": "button \"LOG_LEVEL\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy LOG_LEVEL\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select MAILER_FROM\"",
+                "visible": true
+              },
+              {
+                "name": "button \"MAILER_FROM\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy MAILER_FROM\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select PAYMENTS_API_KEY\"",
+                "visible": true
+              },
+              {
+                "name": "button \"PAYMENTS_API_KEY\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy PAYMENTS_API_KEY\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select WAREHOUSE_BUCKET\"",
+                "visible": true
+              },
+              {
+                "name": "button \"WAREHOUSE_BUCKET\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy WAREHOUSE_BUCKET\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 91,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.953,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.997,
+            "sizes": {
+              "kit": {
+                "w": 1213,
+                "h": 332
+              },
+              "original": {
+                "w": 1213,
+                "h": 331
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 90,
+            "structure": 0.942,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.997,
+            "sizes": {
+              "kit": {
+                "w": 191,
+                "h": 332
+              },
+              "original": {
+                "w": 191,
+                "h": 331
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.944,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.997,
+            "sizes": {
+              "kit": {
+                "w": 1213,
+                "h": 332
+              },
+              "original": {
+                "w": 1213,
+                "h": 331
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.997
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select all, not checked"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select DATABASE_URL, not checked"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T18:37:32.866Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/triggerdev/site.json",
+      "checkedAt": "2026-12-07T18:37:32.912Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 2,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "radio, Prod, checked, position 5, set size 5"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "switch, Reveal values, on, not checked"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T17:28:50.040Z"
+      }
+    }
+  ]
+}

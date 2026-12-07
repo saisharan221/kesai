@@ -1,0 +1,250 @@
+{
+  "capturedAt": "2026-12-07T17:22:14.839Z",
+  "instance": {
+    "tag": "v4.9.3",
+    "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/webapp/app/components/runs/v3/TaskRunsTable.tsx",
+      "line": 615,
+      "component": "TaskRunsTable",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/TaskRunsTable.tsx#L615",
+      "text": "export function TaskRunsTable({"
+    },
+    "tagged": {
+      "path": "apps/webapp/app/components/primitives/Table.tsx",
+      "line": 118,
+      "component": "Table",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/primitives/Table.tsx#L118",
+      "element": "table",
+      "text": "<table ref={ref} className={cn(\"w-full\", className)}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "runs.runs-table.default.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.8424,
+        "h": 0.9111
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 1213,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.906,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "runs.runs-table.default.phone.webp",
+      "box": {
+        "x": 0.5744,
+        "y": 0.1303,
+        "w": 0.4256,
+        "h": 0.8697
+      },
+      "rect": {
+        "x": 224,
+        "y": 110,
+        "width": 797,
+        "height": 2106
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.912,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "runs.runs-table.hover.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.8424,
+        "h": 0.9111
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 1213,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.902,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 31,
+        "targets": [
+          "th:nth-child(4) > .gap-1[data-kesai-component=\"TableHeaderCell\"] > .h-fit",
+          "th[colspan=\"3\"] > .gap-1[data-kesai-component=\"TableHeaderCell\"] > .h-fit",
+          ".pl-4 > .gap-1[data-kesai-component=\"TableHeaderCell\"] > .h-fit",
+          "th:nth-child(13) > .gap-1[data-kesai-component=\"TableHeaderCell\"] > .h-fit",
+          "th:nth-child(14) > .gap-1[data-kesai-component=\"TableHeaderCell\"] > .h-fit"
+        ]
+      },
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "help": "Table header text should not be empty",
+        "nodes": 1,
+        "targets": [
+          "th:nth-child(1)"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 26,
+        "targets": [
+          "th:nth-child(1) > .checked\\:bg-indigo-500\\!.group-hover\\:bg-background-deep.checked\\:group-hover\\:bg-indigo-500",
+          "tr:nth-child(1) > .pl-3.cursor-default.align-middle > .checked\\:bg-indigo-500\\!.group-hover\\:bg-background-deep.checked\\:group-hover\\:bg-indigo-500",
+          "tr:nth-child(2) > .pl-3.cursor-default.align-middle > .checked\\:bg-indigo-500\\!.group-hover\\:bg-background-deep.checked\\:group-hover\\:bg-indigo-500",
+          "tr:nth-child(3) > .pl-3.cursor-default.align-middle > .checked\\:bg-indigo-500\\!.group-hover\\:bg-background-deep.checked\\:group-hover\\:bg-indigo-500",
+          "tr:nth-child(4) > .pl-3.cursor-default.align-middle > .checked\\:bg-indigo-500\\!.group-hover\\:bg-background-deep.checked\\:group-hover\\:bg-indigo-500"
+        ]
+      }
+    ],
+    "passes": 19,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T17:22:02.609Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#878c99"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #272a2e"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "820px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1213px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T17:22:02.714Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9997,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/runs.runs-table.keys.light.webm",
+      "frames": [
+        "recordings/runs.runs-table.keys.01.light.webp",
+        "recordings/runs.runs-table.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7199
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Ti Tidepool Labs, not expanded, has popup dialog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T17:22:14.839Z"
+  },
+  "refusedHosts": []
+}

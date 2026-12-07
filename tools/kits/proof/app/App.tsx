@@ -59,6 +59,13 @@ import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
 import MedusaSearchDemo from "./demos/medusa-search";
 import MedusaSidebarDemo from "./demos/medusa-sidebar";
 import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
+import TriggerdevEnvVarsTableDemo from "./demos/triggerdev-env-vars-table";
+import TriggerdevEnvironmentSwitcherDemo from "./demos/triggerdev-environment-switcher";
+import TriggerdevMoreFiltersDemo from "./demos/triggerdev-more-filters";
+import TriggerdevProjectSwitcherDemo from "./demos/triggerdev-project-switcher";
+import TriggerdevRunsTableDemo from "./demos/triggerdev-runs-table";
+import TriggerdevSideMenuDemo from "./demos/triggerdev-side-menu";
+import TriggerdevTraceViewDemo from "./demos/triggerdev-trace-view";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
@@ -97,6 +104,13 @@ const TITLES: Record<string, string> = {
   "umami/date-filter": "Umami date filter",
   "umami/filter-bar": "Umami filter bar",
   "umami/metrics-bar": "Umami metrics bar",
+  "triggerdev/more-filters": "Trigger.dev more filters menu",
+  "triggerdev/environment-switcher": "Trigger.dev environment switcher",
+  "triggerdev/project-switcher": "Trigger.dev project switcher",
+  "triggerdev/side-menu": "Trigger.dev side menu",
+  "triggerdev/env-vars-table": "Trigger.dev environment variables table",
+  "triggerdev/runs-table": "Trigger.dev runs table",
+  "triggerdev/trace-view": "Trigger.dev run trace",
   "infisical/secrets-table": "Infisical secrets table",
   "infisical/new-secret": "Infisical new secret sheet",
   "infisical/project-switcher": "Infisical project switcher",
@@ -171,6 +185,13 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/date-filter": UmamiDateFilterDemo,
   "umami/filter-bar": UmamiFilterBarDemo,
   "umami/metrics-bar": UmamiMetricsBarDemo,
+  "triggerdev/more-filters": TriggerdevMoreFiltersDemo,
+  "triggerdev/environment-switcher": TriggerdevEnvironmentSwitcherDemo,
+  "triggerdev/project-switcher": TriggerdevProjectSwitcherDemo,
+  "triggerdev/side-menu": TriggerdevSideMenuDemo,
+  "triggerdev/env-vars-table": TriggerdevEnvVarsTableDemo,
+  "triggerdev/runs-table": TriggerdevRunsTableDemo,
+  "triggerdev/trace-view": TriggerdevTraceViewDemo,
   "infisical/secrets-table": InfisicalSecretsTableDemo,
   "infisical/new-secret": InfisicalNewSecretDemo,
   "infisical/project-switcher": InfisicalProjectSwitcherDemo,
