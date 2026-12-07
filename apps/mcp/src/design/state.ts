@@ -26,6 +26,7 @@ import { connectionString, type Env } from "../env.ts";
 import type { Dials, Specs } from "./checks.ts";
 
 export const DESIGN_STATE_TTL_MS = 24 * 60 * 60 * 1000;
+export const UPLOAD_TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
 export const MIN_AUDIT_LENGTH = 2;
 export const MAX_AUDIT_LENGTH = 40_000;
 export const MAX_AUDITS_PER_UPLOAD = 6;
@@ -34,7 +35,12 @@ export const MAX_URL_LENGTH = 300;
 
 export const AUDIT_ID_RE = /^aud_[0-9a-f]{24}$/;
 export const SESSION_ID_RE = /^ds_[0-9a-f]{24}$/;
+export const UPLOAD_TOKEN_RE = /^kdu_[0-9a-f]{32}$/;
 const EXCEPTION_ID_RE = /^\s*([a-z0-9-]+)\s*:/i;
+
+export function isUploadToken(token: string): boolean {
+  return UPLOAD_TOKEN_RE.test(token);
+}
 
 export type DesignStateErrorCode =
   | "INVALID_AUDIT"
@@ -58,7 +64,7 @@ export interface DesignSessionState {
   aggressiveness?: Aggressiveness;
   dials?: Dials;
   specs?: Specs;
-  primaryAction?: string;
+  primaryAction?: string | string[];
   references?: string[];
   states?: string[];
   screens?: string[];
@@ -92,6 +98,16 @@ export interface UpsertSessionResult {
   sessionReset?: boolean;
 }
 
+export interface MintUploadTokenResult {
+  token: string;
+  expiresAt: string;
+}
+
+export interface VerifiedUploadToken {
+  principalId: string | null;
+  expiresAt: string;
+}
+
 export interface DesignStateProvider {
   readonly configured: boolean;
   putAudits(rawAudits: readonly string[], principalId?: string): Promise<PutAuditsResult>;
@@ -102,6 +118,8 @@ export interface DesignStateProvider {
     patch: Partial<DesignSessionState>,
     principalId?: string,
   ): Promise<UpsertSessionResult>;
+  mintUploadToken(principalId?: string): Promise<MintUploadTokenResult>;
+  verifyUploadToken(token: string): Promise<VerifiedUploadToken | null>;
 }
 
 export type ValidateRawAuditResult =
@@ -301,7 +319,9 @@ export function mergeSessionState(
 
   const primaryAction =
     patch.primaryAction !== undefined ? patch.primaryAction : base?.primaryAction;
-  if (primaryAction !== undefined) out.primaryAction = primaryAction;
+  if (primaryAction !== undefined) {
+    out.primaryAction = Array.isArray(primaryAction) ? [...primaryAction] : primaryAction;
+  }
 
   const references = patch.references !== undefined ? patch.references : base?.references;
   if (references !== undefined) out.references = [...references];
@@ -329,6 +349,34 @@ function mintId(prefix: "aud" | "ds"): string {
     hex += byte.toString(16).padStart(2, "0");
   }
   return `${prefix}_${hex}`;
+}
+
+function mintUploadTokenRaw(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const byte of bytes) {
+    hex += byte.toString(16).padStart(2, "0");
+  }
+  return `kdu_${hex}`;
+}
+
+async function hashUploadTokenId(token: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  let hex = "";
+  for (const byte of new Uint8Array(digest)) {
+    hex += byte.toString(16).padStart(2, "0");
+  }
+  return `utok_${hex.slice(0, 32)}`;
+}
+
+function isUploadTokenRowState(raw: unknown): boolean {
+  return Boolean(
+    raw &&
+      typeof raw === "object" &&
+      !Array.isArray(raw) &&
+      (raw as Record<string, unknown>)._kind === "upload_token",
+  );
 }
 
 function normalizePrincipal(principalId: string | undefined): string | null {
@@ -398,6 +446,12 @@ export function emptyDesignState(): DesignStateProvider {
     async upsertSession(): Promise<UpsertSessionResult> {
       throw new DesignStateError("UNCONFIGURED", "Design state storage is not configured.");
     },
+    async mintUploadToken(): Promise<MintUploadTokenResult> {
+      throw new DesignStateError("UNCONFIGURED", "Design state storage is not configured.");
+    },
+    async verifyUploadToken(): Promise<VerifiedUploadToken | null> {
+      return null;
+    },
   };
 }
 
@@ -411,16 +465,17 @@ interface MemoryAuditEntry {
 }
 
 interface MemorySessionEntry {
-  state: DesignSessionState;
+  state: Record<string, unknown>;
   principalId: string | null;
   expiresAtMs: number;
 }
 
 /** In-memory design state store with TTL and principal isolation (for tests and local dev). */
 export function createMemoryDesignState(
-  opts: { ttlMs?: number; now?: () => number } = {},
+  opts: { ttlMs?: number; uploadTokenTtlMs?: number; now?: () => number } = {},
 ): DesignStateProvider {
   const ttlMs = opts.ttlMs ?? DESIGN_STATE_TTL_MS;
+  const uploadTokenTtlMs = opts.uploadTokenTtlMs ?? UPLOAD_TOKEN_TTL_MS;
   const now = opts.now ?? Date.now;
   const auditsStore = new Map<string, MemoryAuditEntry>();
   const sessionsStore = new Map<string, MemorySessionEntry>();
@@ -510,7 +565,7 @@ export function createMemoryDesignState(
         return null;
       }
       if (!canAccessRow(entry.principalId, owner)) return null;
-      return structuredClone(entry.state);
+      return hydrateSessionState(entry.state);
     },
 
     async upsertSession(
@@ -530,9 +585,9 @@ export function createMemoryDesignState(
           ? sessionsStore.get(requestedId)
           : undefined;
         if (existing && existing.expiresAtMs > nowMs && canAccessRow(existing.principalId, owner)) {
-          const state = mergeSessionState(existing.state, patch);
+          const state = mergeSessionState(hydrateSessionState(existing.state), patch);
           sessionsStore.set(requestedId, {
-            state: structuredClone(state),
+            state: structuredClone(state) as Record<string, unknown>,
             principalId: existing.principalId ?? owner,
             expiresAtMs,
           });
@@ -542,7 +597,7 @@ export function createMemoryDesignState(
         const freshId = mintId("ds");
         const state = mergeSessionState(null, patch);
         sessionsStore.set(freshId, {
-          state: structuredClone(state),
+          state: structuredClone(state) as Record<string, unknown>,
           principalId: owner,
           expiresAtMs,
         });
@@ -552,11 +607,43 @@ export function createMemoryDesignState(
       const freshId = mintId("ds");
       const state = mergeSessionState(null, patch);
       sessionsStore.set(freshId, {
-        state: structuredClone(state),
+        state: structuredClone(state) as Record<string, unknown>,
         principalId: owner,
         expiresAtMs,
       });
       return { sessionId: freshId, state, expiresAt };
+    },
+
+    async mintUploadToken(principalId?: string): Promise<MintUploadTokenResult> {
+      const owner = normalizePrincipal(principalId);
+      const nowMs = now();
+      sweepExpired(nowMs);
+      const token = mintUploadTokenRaw();
+      const id = await hashUploadTokenId(token);
+      const expiresAtMs = nowMs + uploadTokenTtlMs;
+      sessionsStore.set(id, {
+        state: { _kind: "upload_token" },
+        principalId: owner,
+        expiresAtMs,
+      });
+      return { token, expiresAt: new Date(expiresAtMs).toISOString() };
+    },
+
+    async verifyUploadToken(token: string): Promise<VerifiedUploadToken | null> {
+      if (!isUploadToken(token)) return null;
+      const id = await hashUploadTokenId(token);
+      const nowMs = now();
+      const entry = sessionsStore.get(id);
+      if (!entry) return null;
+      if (entry.expiresAtMs <= nowMs) {
+        sessionsStore.delete(id);
+        return null;
+      }
+      if (!isUploadTokenRowState(entry.state)) return null;
+      return {
+        principalId: entry.principalId,
+        expiresAt: new Date(entry.expiresAtMs).toISOString(),
+      };
     },
   };
 }
@@ -571,12 +658,18 @@ function ownerCondition(
 /** Postgres-backed design state provider via Drizzle + Hyperdrive-safe `expires_at > now()` reads. */
 export function createDbDesignState(
   env: Env,
-  opts: { ttlMs?: number; now?: () => number; cleanupChance?: number } = {},
+  opts: {
+    ttlMs?: number;
+    uploadTokenTtlMs?: number;
+    now?: () => number;
+    cleanupChance?: number;
+  } = {},
 ): DesignStateProvider {
   const conn = connectionString(env);
   if (!conn) return emptyDesignState();
 
   const ttlMs = opts.ttlMs ?? DESIGN_STATE_TTL_MS;
+  const uploadTokenTtlMs = opts.uploadTokenTtlMs ?? UPLOAD_TOKEN_TTL_MS;
   const now = opts.now ?? Date.now;
   const cleanupChance = opts.cleanupChance ?? 0.05;
 
@@ -791,6 +884,69 @@ export function createDbDesignState(
         },
         { max: 1 },
       );
+    },
+
+    async mintUploadToken(principalId?: string): Promise<MintUploadTokenResult> {
+      const owner = normalizePrincipal(principalId);
+      const nowDate = new Date(now());
+      const expiresAt = new Date(nowDate.getTime() + uploadTokenTtlMs);
+      const token = mintUploadTokenRaw();
+      const id = await hashUploadTokenId(token);
+
+      await withDbClient(
+        conn,
+        async (db) => {
+          await db.insert(mcpDesignSessions).values({
+            id,
+            principalId: owner,
+            state: { _kind: "upload_token" },
+            createdAt: nowDate,
+            updatedAt: nowDate,
+            expiresAt,
+          });
+          if (Math.random() < cleanupChance) {
+            try {
+              await db.delete(mcpDesignSessions).where(lt(mcpDesignSessions.expiresAt, sql`now()`));
+            } catch {
+              // Best-effort TTL cleanup must never fail token minting.
+            }
+          }
+        },
+        { max: 1 },
+      );
+
+      return { token, expiresAt: expiresAt.toISOString() };
+    },
+
+    async verifyUploadToken(token: string): Promise<VerifiedUploadToken | null> {
+      if (!isUploadToken(token)) return null;
+      const id = await hashUploadTokenId(token);
+      const rows = await withDbClient(
+        conn,
+        async (db) =>
+          db
+            .select({
+              principalId: mcpDesignSessions.principalId,
+              state: mcpDesignSessions.state,
+              expiresAt: mcpDesignSessions.expiresAt,
+            })
+            .from(mcpDesignSessions)
+            .where(
+              and(
+                eq(mcpDesignSessions.id, id),
+                // Volatile `now()` prevents Cloudflare Hyperdrive from caching this SELECT.
+                gt(mcpDesignSessions.expiresAt, sql`now()`),
+              ),
+            )
+            .limit(1),
+        { max: 1 },
+      );
+      const row = rows[0];
+      if (!row || !isUploadTokenRowState(row.state)) return null;
+      return {
+        principalId: row.principalId,
+        expiresAt: row.expiresAt.toISOString(),
+      };
     },
   };
 }

@@ -30,6 +30,7 @@ import {
   type DesignStateProvider,
   MAX_AUDITS_PER_UPLOAD,
   MAX_EXCEPTIONS,
+  type MintUploadTokenResult,
   mergeSessionState,
   SESSION_ID_RE,
   safeErrorTag,
@@ -91,8 +92,6 @@ export async function resolveReferences(
   }
   return { resolved, unknown };
 }
-
-const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
 
 const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
 const aggressivenessSchema = z
@@ -272,6 +271,22 @@ export interface RegisterDesignDeps {
   principalId?: string;
 }
 
+async function tryMintUploadToken(
+  stateProvider: DesignStateProvider | undefined,
+  principalId: string | undefined,
+): Promise<MintUploadTokenResult | null> {
+  if (!stateProvider?.configured || !principalId?.trim()) return null;
+  try {
+    const minted = await stateProvider.mintUploadToken(principalId);
+    if (minted && typeof minted.token === "string" && minted.token) {
+      return minted;
+    }
+  } catch (err) {
+    console.error("[mcp] design upload token mint failed", safeErrorTag(err));
+  }
+  return null;
+}
+
 function extractSessionPatch(
   input: CheckInput & { specs?: Specs & { fonts?: string[] } },
 ): Partial<DesignSessionState> {
@@ -315,9 +330,20 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
             "The user's style direction, if they gave one, e.g. `sharp, dense, technical`, `soft, very rounded, calm` or free text. Omit it to pick from the brief and references.",
           ),
       },
-      annotations: { title: "Get design playbook", ...READ_ONLY, openWorldHint: false },
+      annotations: {
+        title: "Get design playbook",
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async (args) => {
+      const shouldMintToken =
+        args.section === "start" || args.section === "audit" || args.section === "full";
+      const minted = shouldMintToken
+        ? await tryMintUploadToken(deps.designState, deps.principalId)
+        : null;
       const text = renderPlaybook({
         pattern: args.pattern,
         mode: args.mode,
@@ -326,6 +352,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         auditUrl,
         runnerUrl,
         uploadUrl,
+        uploadToken: minted?.token,
         direction: args.direction,
       });
       return {
@@ -339,6 +366,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           auditUrl,
           runnerUrl,
           uploadUrl,
+          ...(minted ? { uploadToken: minted.token, uploadTokenExpiresAt: minted.expiresAt } : {}),
           auditVersion: AUDIT_VERSION,
           direction: args.direction ?? null,
           // Include full Markdown inside structuredContent too, since clients like Claude Code
@@ -390,11 +418,11 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         dials: dialsSchema.optional(),
         specs: specsSchema.optional(),
         primaryAction: z
-          .string()
-          .min(1)
-          .max(60)
+          .union([z.string().min(1).max(60), z.array(z.string().min(1).max(60)).min(1).max(8)])
           .optional()
-          .describe("Label of the screen's main action from your brief, e.g. `New invoice`."),
+          .describe(
+            'Label of the screen\'s main action from your brief, e.g. `New invoice`, or an array of translated/i18n labels such as `["Rent a GPU", "Hyr en GPU"]` (passes if any matches).',
+          ),
         references: z
           .array(z.string().min(1).max(120))
           .max(4)
@@ -557,6 +585,10 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       }
 
       const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
+      const mintedUpload =
+        combinedAudits.length === 0
+          ? await tryMintUploadToken(stateProvider, deps.principalId)
+          : null;
 
       const mergedInput: CheckInput = {
         ...mergeSessionState(null, effectiveState),
@@ -588,11 +620,23 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         ...(activeSessionId ? { sessionId: activeSessionId } : {}),
         ...(sessionExpiresAt ? { sessionExpiresAt } : {}),
         ...(sessionReset ? { sessionReset: true } : {}),
+        ...(mintedUpload
+          ? { uploadToken: mintedUpload.token, uploadTokenExpiresAt: mintedUpload.expiresAt }
+          : {}),
       };
       const baseText = renderCheckResult(out);
-      const text = activeSessionId
-        ? `${baseText}\n\nSession: \`${activeSessionId}\` (pass \`sessionId\` next round so pattern, specs, references, states, decisions & exceptions carry forward; expires ${sessionExpiresAt}).`
-        : baseText;
+      const extraLines: string[] = [];
+      if (activeSessionId) {
+        extraLines.push(
+          `Session: \`${activeSessionId}\` (pass \`sessionId\` next round so pattern, specs, references, states, decisions & exceptions carry forward; expires ${sessionExpiresAt}).`,
+        );
+      }
+      if (mintedUpload) {
+        extraLines.push(
+          `Upload audits with: \`curl -fsSL ${runnerUrl} | node - http://localhost:5173 --theme both --upload --token ${mintedUpload.token}\` (scoped upload token, valid 2h until ${mintedUpload.expiresAt}).`,
+        );
+      }
+      const text = extraLines.length ? `${baseText}\n\n${extraLines.join("\n\n")}` : baseText;
       return result(text, payload);
     },
   );
