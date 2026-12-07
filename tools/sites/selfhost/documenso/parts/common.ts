@@ -260,7 +260,9 @@ export function menuChecks(o: {
           rows.find((r) => r.contains(document.activeElement)) ??
           rows.find((r) => r.hasAttribute("data-highlighted")) ??
           rows.find((r) => r.getAttribute("data-selected") === "true" || r.getAttribute("aria-selected") === "true");
-        return (h?.textContent ?? "").trim();
+        // The row's position as well as its text: two rows can share a label (an organisation and
+        // its team are both "Harbourline Studio").
+        return h ? `${rows.indexOf(h) + 1}. ${(h.textContent ?? "").trim()}` : "";
       },
       { menu: o.menu, item: o.item },
     );
@@ -628,4 +630,68 @@ export async function readOnly(page: Page): Promise<void> {
     (route) =>
       route.request().method() === "POST" ? new Promise<void>(() => {}) : route.continue(),
   );
+}
+
+/**
+ * Checks for a part that stands on the page (nothing opens it): every control in it has an
+ * accessible name, and every Tab stop inside it shows a ring. Ids are `<prefix>-controls-named`
+ * and `<prefix>-focus-visible`.
+ */
+export function standingChecks(o: {
+  ready: (page: Page) => Promise<void>;
+  /** The part (CSS only: queried with querySelector). */
+  part: string;
+  prefix: string;
+}): KCheck[] {
+  const CONTROLS = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [tabindex="0"]';
+  return [
+    {
+      id: `${o.prefix}-controls-named`,
+      check: "Every control in the part has an accessible name",
+      run: async (page) => {
+        await o.ready(page);
+        const all = page.locator(o.part).first().locator(CONTROLS);
+        const n = await all.count();
+        const unnamed: string[] = [];
+        for (let i = 0; i < n; i++) {
+          const el = all.nth(i);
+          if (!(await el.isVisible().catch(() => false))) continue;
+          await el.focus().catch(() => {});
+          if (!(await el.evaluate((e) => e === document.activeElement).catch(() => false))) continue;
+          if (!(await focusedName(page))) unnamed.push(await el.evaluate((e) => e.getAttribute("data-kesai-src") ?? e.tagName.toLowerCase()));
+        }
+        return {
+          pass: unnamed.length === 0,
+          note: `${unnamed.length} of ${n} controls have no name`,
+          observed: { unnamed, total: n },
+        };
+      },
+    },
+    {
+      id: `${o.prefix}-focus-visible`,
+      check: "Every Tab stop in the part shows a visible focus ring",
+      run: async (page) => {
+        await o.ready(page);
+        await page.locator(o.part).first().locator(CONTROLS).first().focus();
+        const missing: string[] = [];
+        let stops = 0;
+        for (let i = 0; i < 60; i++) {
+          const inside = await page.evaluate((s) => !!document.querySelector(s)?.contains(document.activeElement), o.part);
+          if (!inside) break;
+          stops++;
+          if (!(await ring(page))) {
+            const a = await activeInfo(page);
+            missing.push(`${a.tag} "${a.name.slice(0, 24)}"`);
+          }
+          await page.keyboard.press("Tab");
+          await pause(page, 50);
+        }
+        return {
+          pass: stops > 0 && missing.length === 0,
+          note: `${missing.length} of ${stops} stops show no ring: ${missing.slice(0, 4).join(", ")}`,
+          observed: { stops, missing },
+        };
+      },
+    },
+  ];
 }

@@ -191,11 +191,55 @@
           "summary": "A row's ⋯ menu: edit, rename, download, duplicate, move, delete, share.",
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]",
-          "pad": 4,
+          "pad": 8,
+          "box": { "x": 0.85, "y": 0.217, "w": 0.15, "h": 0.42 },
+          "boxPhone": { "x": 0.4462, "y": 0.388, "w": 0.5538, "h": 0.4479 },
           "builtWith": null,
           "notes": "menu headed Action, rows with 16px icons, Share group under a rule",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/tables/documents-table-action-dropdown.tsx",
+            "line": 55,
+            "component": "DocumentsTableActionDropdown",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/documents-table-action-dropdown.tsx#L55"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The first row's ⋯ (Venue hire agreement, a draft): eleven actions in two groups"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Duplicate"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T04:32:10.427Z"
+            }
+          }
         },
         {
           "slug": "org-menu",
@@ -203,11 +247,58 @@
           "summary": "The header account button opens a three-column menu: organisations, teams, settings.",
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]",
-          "pad": 4,
+          "pad": 8,
+          "box": { "x": 0.4722, "y": 0.057, "w": 0.4556, "h": 0.4644 },
           "builtWith": null,
           "notes": "three columns with icon headings, the current organisation and team tinted",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/general/org-menu-switcher.tsx",
+            "line": 36,
+            "component": "OrgMenuSwitcher",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/org-menu-switcher.tsx#L36"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The team name pressed: Harbourline Studio's organisation, its team, and account links. No phone capture: the header hides it"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": false, "note": "highlight \"Harbourline Studio\" → \"Harbourline Studio\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "link-name", "impact": "serious", "nodes": 2, "help": "Links must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T04:33:59.949Z"
+            }
+          }
         },
         {
           "slug": "command-menu",
@@ -251,30 +342,6 @@
       },
       "variants": [],
       "parts": [
-        {
-          "slug": "editor-steps",
-          "label": "Editor steps",
-          "summary": "Three step cards in the editor sidebar, the current one tinted, under a progress bar.",
-          "type": "stepper",
-          "selector": "aside:has-text(\"Document Editor\")",
-          "pad": 4,
-          "builtWith": null,
-          "notes": "step cards with an icon tile, title and description; progress bar above",
-          "status": "draft",
-          "matches": []
-        },
-        {
-          "slug": "upload-dropzone",
-          "label": "Document dropzone",
-          "summary": "A dashed drop area for PDFs, with the envelope's files listed below it.",
-          "type": "file-upload",
-          "selector": "section:has-text(\"Add and configure multiple documents\")",
-          "pad": 4,
-          "builtWith": null,
-          "notes": "card with a dashed green-edged drop area, stacked-paper illustration, then one row per file",
-          "status": "draft",
-          "matches": []
-        },
         {
           "slug": "recipients-editor",
           "label": "Recipients editor",
