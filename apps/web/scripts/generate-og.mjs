@@ -147,7 +147,8 @@ function mainCard() {
 }
 
 // -----------------------------------------------------------------------------
-// 2. /design: the real dashboard built with Kesai, set on the site's own dunes photograph.
+// 2. /design: the Harbor Desk dashboard Kesai's design workflow built (media/design/builds/palette),
+// rendered at 2x into og-assets/design-dashboard.jpg, set on the site's own dunes photograph.
 // -----------------------------------------------------------------------------
 function designCard() {
   return page(
@@ -155,7 +156,7 @@ function designCard() {
     /* html */ `
     <img src="${dataUri(path.join(PUBLIC_DIR, "media", "dunes.webp"))}" style="inset:0; width:1200px; height:630px; object-fit:cover; object-position:50% 70%" alt="" />
     <div class="sky"></div>
-    <img class="dash" src="${media("dashboard-kesai.webp")}" alt="" />
+    <img class="dash" src="${dataUri(path.join(ASSET_DIR, "design-dashboard.jpg"))}" alt="" />
     <div class="brand" style="left:72px; top:72px; flex-direction:column; align-items:flex-start; gap:24px">
       <div style="display:flex; align-items:center; gap:16px">
         ${mark(52)}
@@ -171,8 +172,8 @@ function designCard() {
         background: linear-gradient(90deg, rgb(6 10 22 / 82%) 0%, rgb(6 10 22 / 45%) 30%, rgb(6 10 22 / 0%) 50%);
       }
       .dash {
-        left: 400px; top: 96px; width: 900px;
-        border-radius: 12px;
+        left: 400px; top: 88px; width: 960px;
+        border-radius: 16px;
         outline: 1px solid rgb(255 255 255 / 30%);
         box-shadow: 0 30px 70px -10px rgb(2 6 20 / 70%);
       }
