@@ -107,7 +107,63 @@
           "builtWith": null,
           "notes": "rows 72px, avatar stack of initials, status with a coloured icon, a green primary action button per row",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "hextaui/data-table-demo",
+              "score": 0.607,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A bordered card around a <table> with a checkbox column and a select-all header",
+                  "Footer with Rows per page select, Page x of y and first/prev/next/last buttons"
+                ],
+                "missing": [
+                  "A recipient column of overlapping initial avatars",
+                  "A per-row primary action (Edit or Download) and a ⋯ menu"
+                ],
+                "differs": [
+                  "Status is a small pill with a dot; Documenso shows a coloured icon and plain label",
+                  "Sortable headers and a View column menu; Documenso's headers are static"
+                ]
+              }
+            },
+            {
+              "id": "niko-table/shipments-table",
+              "score": 0.577,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Dashed-border filter buttons (Status, Carrier) above a bordered table",
+                  "A ⋯ button at the end of every row and a pagination footer"
+                ],
+                "missing": [
+                  "Row checkboxes and a select-all header",
+                  "Avatar stack for recipients and a green per-row action button"
+                ],
+                "differs": [
+                  "Resizable pinned columns with a title block above; Documenso has a fixed layout",
+                  "Status pills with dots instead of an icon and label"
+                ]
+              }
+            },
+            {
+              "id": "uiable/checkbox-table",
+              "score": 0.655,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A leading checkbox per row with a select-all box in the header"
+                ],
+                "missing": [
+                  "Card border, pagination footer and a filter bar",
+                  "Avatar stack, status icon, primary action and ⋯ menu per row"
+                ],
+                "differs": [
+                  "Uppercase bold column headers; Documenso uses muted sentence-case headers"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/remix/app/components/tables/documents-table.tsx",
             "line": 40,
@@ -184,7 +240,26 @@
           "builtWith": null,
           "notes": "dashed-border trigger, popover 208px wide with a searchless cmdk list: icon, label, count right-aligned",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "ballmac/combobox-demo",
+              "score": 0.555,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A trigger that opens a cmdk-style popover list of options"
+                ],
+                "missing": [
+                  "Dashed-border trigger with a filter icon, label and chevron",
+                  "A status icon per option and a count right-aligned"
+                ],
+                "differs": [
+                  "Single value shown in the trigger with a clear button; Documenso checks several statuses",
+                  "A search field sits over the list; Documenso's list has no search"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/remix/app/components/general/filter-pill.tsx",
             "line": 65,
@@ -358,7 +433,61 @@
           "builtWith": null,
           "notes": "modal 620px, scope chips with counts, grouped rows with icon tiles, footer legend",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "spectrumui/command-search-demo",
+              "score": 0.739,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A search input over grouped results with small group headings",
+                  "Footer legend with arrow keys for Navigate and Enter to select"
+                ],
+                "missing": [
+                  "Scope chips with counts (All 11, Settings 5) under the input",
+                  "Bordered icon tiles, right-aligned shortcut letters and an esc badge in the input"
+                ],
+                "differs": [
+                  "Matches are highlighted in yellow and rows lead with an arrow, not a document icon"
+                ]
+              }
+            },
+            {
+              "id": "blocks-so/command-menu-01",
+              "score": 0.747,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A cmdk dialog over a dimmed backdrop: search, grouped rows with icons",
+                  "Footer with Close and an Esc key badge"
+                ],
+                "missing": [
+                  "Scope chips with counts and an items total in the footer",
+                  "Shortcut letters and an enter glyph on the active row"
+                ],
+                "differs": [
+                  "Bare 16px icons; Documenso puts each icon in a bordered tile"
+                ]
+              }
+            },
+            {
+              "id": "diceui/command-stack-demo",
+              "score": 0.737,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Grouped rows with icons and a right-aligned shortcut letter"
+                ],
+                "missing": [
+                  "Modal overlay, scope chips and the keyboard legend footer"
+                ],
+                "differs": [
+                  "Rows open nested pages (chevron); Documenso's rows navigate directly",
+                  "Rendered inline, not as a ⌘K dialog"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/remix/app/components/general/app-command-menu.tsx",
             "line": 71,
@@ -768,7 +897,43 @@
           "builtWith": null,
           "notes": "512px dialog, segmented Email/None, optional fields with grey (Optional) labels, Cancel and green Send",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.573,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A dialog with bold title and muted description over labelled fields",
+                  "A textarea field, then grey Cancel and filled primary button bottom-right"
+                ],
+                "missing": [
+                  "A segmented Email/None switch under the description",
+                  "Grey (Optional) suffixes on labels and an info icon on Message"
+                ],
+                "differs": [
+                  "A close X in the header; Documenso closes only via Cancel or Escape"
+                ]
+              }
+            },
+            {
+              "id": "blocks-so/dialog-10",
+              "score": 0.798,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A form dialog: labelled inputs, a multi-line textarea, Cancel then primary action"
+                ],
+                "missing": [
+                  "A description line and the segmented Email/None switch"
+                ],
+                "differs": [
+                  "Header and footer split off by rules; Documenso's dialog is one unbroken panel",
+                  "Date and time pickers; Documenso has reply-to, subject and message only"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx",
             "line": 64,
@@ -896,7 +1061,26 @@
           "builtWith": null,
           "notes": "512px dialog, underline tabs with icons, a 200px pale drawing area with colour menu and Clear, Cancel and green Next",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.551,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Dialog shell: bold title, close X top-right, grey Cancel and primary button"
+                ],
+                "missing": [
+                  "Draw, Type and Upload underline tabs with icons",
+                  "A pale drawing canvas with a colour menu and Clear Signature",
+                  "Consent text with a disclosure link above the buttons"
+                ],
+                "differs": [
+                  "Text inputs fill the body; Documenso's body is a drawing area"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx",
             "line": 18,
@@ -1172,7 +1356,42 @@
           "builtWith": null,
           "notes": "rows with created date, title, type icon and label, Use button and ⋯ menu",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "uiable/checkbox-table",
+              "score": 0.751,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A leading checkbox per row with a select-all box in the header"
+                ],
+                "missing": [
+                  "Card border and a Rows per page / Page x of y footer",
+                  "Type with a lock icon, an outlined Use Template button and a ⋯ menu"
+                ],
+                "differs": [
+                  "Uppercase bold headers; Documenso uses muted sentence-case headers"
+                ]
+              }
+            },
+            {
+              "id": "radix-themes/data-table",
+              "score": 0.67,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A semantic <table> with hairline row rules and plain text cells"
+                ],
+                "missing": [
+                  "Checkbox column, card border and pagination footer",
+                  "Type icon, Use Template button and ⋯ menu per row"
+                ],
+                "differs": [
+                  "Bold dark headers; Documenso's headers are muted grey"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/remix/app/components/tables/templates-table.tsx",
             "line": 41,

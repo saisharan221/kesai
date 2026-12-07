@@ -1,6 +1,6 @@
 {
   "behaviour": {
-    "passed": 8,
+    "passed": 9,
     "total": 9,
     "checks": [
       {
@@ -15,8 +15,7 @@
       },
       {
         "id": "rec-role-keyboard",
-        "pass": false,
-        "note": "opened true, picked \"Needs to approve\", closed true, focus back false",
+        "pass": true,
         "kind": "keyboard"
       },
       {
@@ -102,7 +101,7 @@
       {
         "state": "filled",
         "variant": "dark",
-        "score": 0.93
+        "score": 0.92
       }
     ],
     "size": {
@@ -233,8 +232,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:24:37.161Z",
-  "kitHash": "kh1:sha256:d90691c40a6ae2772c562a6ba6f9743e26ef432b5cbd8d368df77e54f2240e0a",
+  "checkedAt": "2026-12-07T04:52:02.374Z",
+  "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
   "renders": [
     {
       "state": "default",
@@ -345,17 +344,17 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:24:44.364Z"
+    "checkedAt": "2026-12-07T04:52:09.634Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/recipients-editor&embed",
-      "checkedAt": "2026-12-07T04:24:37.161Z",
-      "kitHash": "kh1:sha256:d90691c40a6ae2772c562a6ba6f9743e26ef432b5cbd8d368df77e54f2240e0a",
+      "checkedAt": "2026-12-07T04:52:02.374Z",
+      "kitHash": "kh1:sha256:859bf4bee37151e5ebfa11e02d7042e01fafaf15d2101c771fda90a54ce7622f",
       "behaviour": {
-        "passed": 8,
+        "passed": 9,
         "total": 9,
         "checks": [
           {
@@ -405,13 +404,13 @@
           },
           {
             "id": "rec-role-keyboard",
-            "pass": false,
-            "note": "opened true, picked \"Needs to approve\", closed true, focus back false",
+            "pass": true,
             "observed": {
               "opened": true,
               "picked": "Needs to approve",
               "closed": true,
-              "back": false
+              "back": true,
+              "keptPlace": true
             },
             "kind": "keyboard"
           },
@@ -549,7 +548,7 @@
             "state": "hover",
             "variant": "light",
             "score": 97,
-            "structure": 0.985,
+            "structure": 0.986,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -569,7 +568,7 @@
             "state": "hover",
             "variant": "dark",
             "score": 96,
-            "structure": 0.978,
+            "structure": 0.977,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -609,7 +608,7 @@
             "state": "focus",
             "variant": "dark",
             "score": 93,
-            "structure": 0.961,
+            "structure": 0.959,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -649,7 +648,7 @@
             "state": "open",
             "variant": "dark",
             "score": 97,
-            "structure": 0.981,
+            "structure": 0.98,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -688,8 +687,8 @@
           {
             "state": "filled",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.955,
+            "score": 92,
+            "structure": 0.953,
             "colour": 0.997,
             "reached": true,
             "size": 0.986,
@@ -753,14 +752,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:24:44.333Z"
+        "checkedAt": "2026-12-07T04:52:09.580Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T04:24:44.364Z",
+      "checkedAt": "2026-12-07T04:52:09.634Z",
       "behaviour": {
         "passed": 5,
         "total": 9,

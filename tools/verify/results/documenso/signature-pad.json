@@ -76,27 +76,27 @@
       {
         "state": "default",
         "variant": "light",
-        "score": 0.82
+        "score": 0.83
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.75
+        "score": 0.76
       },
       {
         "state": "default",
         "variant": "phone",
-        "score": 0.9
+        "score": 0.91
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.82
+        "score": 0.83
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.75
+        "score": 0.76
       },
       {
         "state": "focus",
@@ -106,12 +106,12 @@
       {
         "state": "focus",
         "variant": "dark",
-        "score": 0.73
+        "score": 0.74
       },
       {
         "state": "filled",
         "variant": "light",
-        "score": 0.55
+        "score": 0.54
       },
       {
         "state": "filled",
@@ -121,7 +121,7 @@
       {
         "state": "filled",
         "variant": "phone",
-        "score": 0.89
+        "score": 0.92
       },
       {
         "state": "selected",
@@ -131,7 +131,7 @@
       {
         "state": "selected",
         "variant": "dark",
-        "score": 0.8
+        "score": 0.81
       }
     ],
     "size": {
@@ -286,8 +286,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:15:02.770Z",
-  "kitHash": "kh1:sha256:825b30e16728823116ed41bd8987eadf5f361777152b9e02f6c0397bc637d79d",
+  "checkedAt": "2026-12-07T04:53:29.132Z",
+  "kitHash": "kh1:sha256:2d07689a62e24c7ebc077d7db3658ab0ce10daf840bd55a62c721cecf172cd44",
   "renders": [
     {
       "state": "default",
@@ -429,15 +429,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:15:09.098Z"
+    "checkedAt": "2026-12-07T04:53:35.420Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/signature-pad&embed",
-      "checkedAt": "2026-12-07T04:15:02.770Z",
-      "kitHash": "kh1:sha256:825b30e16728823116ed41bd8987eadf5f361777152b9e02f6c0397bc637d79d",
+      "checkedAt": "2026-12-07T04:53:29.132Z",
+      "kitHash": "kh1:sha256:2d07689a62e24c7ebc077d7db3658ab0ce10daf840bd55a62c721cecf172cd44",
       "behaviour": {
         "passed": 13,
         "total": 13,
@@ -623,8 +623,8 @@
           {
             "state": "default",
             "variant": "light",
-            "score": 82,
-            "structure": 0.888,
+            "score": 83,
+            "structure": 0.893,
             "colour": 0.993,
             "reached": true,
             "size": 1,
@@ -643,8 +643,8 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 75,
-            "structure": 0.842,
+            "score": 76,
+            "structure": 0.845,
             "colour": 0.986,
             "reached": true,
             "size": 1,
@@ -663,8 +663,8 @@
           {
             "state": "default",
             "variant": "phone",
-            "score": 90,
-            "structure": 0.943,
+            "score": 91,
+            "structure": 0.95,
             "colour": 0.992,
             "reached": true,
             "size": 1,
@@ -683,9 +683,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 82,
-            "structure": 0.888,
-            "colour": 0.992,
+            "score": 83,
+            "structure": 0.893,
+            "colour": 0.993,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -703,8 +703,8 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 75,
-            "structure": 0.842,
+            "score": 76,
+            "structure": 0.845,
             "colour": 0.986,
             "reached": true,
             "size": 1,
@@ -724,7 +724,7 @@
             "state": "focus",
             "variant": "light",
             "score": 83,
-            "structure": 0.889,
+            "structure": 0.894,
             "colour": 0.993,
             "reached": true,
             "size": 1,
@@ -743,8 +743,8 @@
           {
             "state": "focus",
             "variant": "dark",
-            "score": 73,
-            "structure": 0.829,
+            "score": 74,
+            "structure": 0.832,
             "colour": 0.985,
             "reached": true,
             "size": 1,
@@ -763,8 +763,8 @@
           {
             "state": "filled",
             "variant": "light",
-            "score": 55,
-            "structure": 0.677,
+            "score": 54,
+            "structure": 0.674,
             "colour": 0.989,
             "reached": true,
             "size": 1,
@@ -784,7 +784,7 @@
             "state": "filled",
             "variant": "dark",
             "score": 59,
-            "structure": 0.723,
+            "structure": 0.72,
             "colour": 0.983,
             "reached": true,
             "size": 1,
@@ -803,9 +803,9 @@
           {
             "state": "filled",
             "variant": "phone",
-            "score": 89,
-            "structure": 0.937,
-            "colour": 0.991,
+            "score": 92,
+            "structure": 0.956,
+            "colour": 0.992,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -824,7 +824,7 @@
             "state": "selected",
             "variant": "light",
             "score": 89,
-            "structure": 0.935,
+            "structure": 0.938,
             "colour": 0.992,
             "reached": true,
             "size": 1,
@@ -843,8 +843,8 @@
           {
             "state": "selected",
             "variant": "dark",
-            "score": 80,
-            "structure": 0.882,
+            "score": 81,
+            "structure": 0.885,
             "colour": 0.984,
             "reached": true,
             "size": 1,
@@ -907,14 +907,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:15:09.077Z"
+        "checkedAt": "2026-12-07T04:53:35.402Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T04:15:09.098Z",
+      "checkedAt": "2026-12-07T04:53:35.420Z",
       "behaviour": {
         "passed": 8,
         "total": 13,

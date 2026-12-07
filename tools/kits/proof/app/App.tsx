@@ -4,9 +4,9 @@
 // page's live "See it" frame. The page is marked data-kesai-reproduction: everything on it is the
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
+import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
 import DocumensoDocumentActionsDemo from "./demos/documenso-document-actions";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
-import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
 import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import DocumensoSignaturePadDemo from "./demos/documenso-signature-pad";
