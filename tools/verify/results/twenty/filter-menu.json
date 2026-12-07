@@ -1,0 +1,372 @@
+{
+  "runs": [
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3020/objects/companies",
+      "checkedAt": "2026-12-07T02:44:42.926Z",
+      "behaviour": {
+        "passed": 7,
+        "total": 14,
+        "checks": [
+          {
+            "id": "open-with-keyboard",
+            "pass": true,
+            "observed": {
+              "key": "Enter"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search fields",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "search-labelled",
+            "pass": false,
+            "note": "The search field's only name is its placeholder (\"Search fields\"), which goes as soon as you type",
+            "observed": {
+              "ariaLabel": null,
+              "labelledby": null,
+              "label": null,
+              "placeholder": "Search fields"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "type-filters",
+            "pass": true,
+            "observed": {
+              "query": "nam",
+              "before": 14,
+              "after": [
+                "Name",
+                "Domain Name",
+                "Search any field",
+                "Advanced filter"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-down-moves",
+            "pass": true,
+            "observed": {
+              "from": "Name",
+              "to": "Domain Name"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-up-moves",
+            "pass": true,
+            "observed": {
+              "now": "Name"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "highlight-announced",
+            "pass": false,
+            "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only",
+            "observed": {
+              "activeDescendant": null,
+              "highlightedId": null,
+              "highlightedRole": null,
+              "highlightedAriaSelected": null,
+              "focusOnHighlighted": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "enter-runs",
+            "pass": true,
+            "observed": {
+              "highlighted": "Domain Name",
+              "runs": [],
+              "urlBefore": "http://localhost:3020/objects/companies",
+              "urlAfter": "http://localhost:3020/objects/companies",
+              "pageChanged": false,
+              "nextStep": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus was on the trigger before Enter; after Escape it went to the document body",
+            "observed": {
+              "tag": "body",
+              "name": "",
+              "inPart": false,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": false,
+            "note": "Still violated, as on the original. axe aria-required-children (critical, 2 nodes): Certain ARIA roles must contain particular children; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": false,
+            "note": "Still violated, as on the original. axe aria-input-field-name (serious, 2 nodes): ARIA input fields must have an accessible name; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "Still violated, as on the original. axe color-contrast (serious, 2 nodes): Elements must meet minimum color contrast ratio thresholds; in default.light, default.phone, hover.light, focus.light, …",
+            "kind": "axe"
+          },
+          {
+            "id": "listitem",
+            "pass": false,
+            "note": "Still violated, as on the original. axe listitem (serious, 1 node): <li> elements must be contained in a <ul> or <ol>; in default.light, default.dark, default.phone, hover.light, …",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 98,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 604
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 604
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 94,
+            "structure": 0.961,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 226,
+                "h": 650
+              },
+              "original": {
+                "w": 226,
+                "h": 650
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 604
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 604
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 604
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 604
+              },
+              "original": {
+                "w": 320,
+                "h": 604
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.994,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 203
+              },
+              "original": {
+                "w": 320,
+                "h": 203
+              }
+            }
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.995,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 203
+              },
+              "original": {
+                "w": 320,
+                "h": 203
+              }
+            }
+          },
+          {
+            "state": "empty",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.955,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 142
+              },
+              "original": {
+                "w": 320,
+                "h": 142
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-arrow-enter-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "textbox, placeholder Search fields"
+            ]
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "ArrowUp",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T02:44:49.457Z"
+      }
+    }
+  ]
+}

@@ -308,7 +308,15 @@ export async function runPart(spec: PartSpec): Promise<void> {
         commit: spec.lock.commit,
         checkout: spec.checkout,
       });
-      if (tagged.path !== spec.source.path) {
+      // A defining file that renders only components (no DOM of its own) is tied through the
+      // first tagged element it renders directly: the element's component appears in the file.
+      const rendersTagged =
+        !!tagged.component &&
+        fs
+          .readFileSync(path.join(spec.checkout, spec.source.path), "utf8")
+          .split("\n")
+          .some((l) => l.includes(`<${tagged.component} `) || l.includes(`<${tagged.component}>`));
+      if (tagged.path !== spec.source.path && !rendersTagged) {
         throw new Error(
           `${spec.source.tagged} is tagged from ${tagged.path}, not ${spec.source.path}: pick an element the defining file renders`,
         );

@@ -1,0 +1,117 @@
+{
+  "runs": [
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3020/objects/companies",
+      "checkedAt": "2026-12-07T02:47:46.098Z",
+      "behaviour": {
+        "passed": 4,
+        "total": 6,
+        "checks": [
+          {
+            "id": "rows-are-a-table",
+            "pass": false,
+            "note": "No table, grid or treegrid role: the rows are plain elements, so a screen reader gets no rows, columns or headers",
+            "observed": {
+              "roles": [
+                "checkbox",
+                "button",
+                "separator"
+              ],
+              "headers": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "select-all",
+            "pass": true,
+            "observed": {
+              "rows": 12
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-checkbox-named",
+            "pass": false,
+            "note": "The 12 row checkboxes share one name (\"Select row\"): none says which record it selects",
+            "observed": [
+              "Select row",
+              "Select row",
+              "Select row"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "checkbox-space",
+            "pass": true,
+            "observed": {
+              "name": "Select row"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "cell-arrows",
+            "pass": true,
+            "observed": {
+              "start": {
+                "x": 995,
+                "y": 154,
+                "text": ""
+              },
+              "left": {
+                "x": 845,
+                "y": 154,
+                "text": "about 9 hours ago"
+              },
+              "down": {
+                "x": 845,
+                "y": 187,
+                "text": "about 9 hours ago"
+              }
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-links-reachable",
+            "pass": true,
+            "observed": {
+              "links": 24
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": null,
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-into-table",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Northstar Demo, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Search"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar"
+            ]
+          },
+          {
+            "key": "Space",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T02:47:52.656Z"
+      }
+    }
+  ]
+}

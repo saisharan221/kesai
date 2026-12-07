@@ -15,7 +15,15 @@ import { getPublicConfig } from "@cc/config";
 import type { PartMatch, ScreenVariant } from "@cc/core/sites";
 import sharp from "sharp";
 import { type Candidate, readCandidates } from "./candidates.ts";
-import { imageFile, loadSites, type Part, type Screen, type Site, saveSite } from "./content.ts";
+import {
+  imageFile,
+  loadSites,
+  type Part,
+  type Screen,
+  type Site,
+  saveSite,
+  stateImageFile,
+} from "./content.ts";
 import {
   cropToBuffer,
   DEFAULT_WEIGHTS,
@@ -80,8 +88,15 @@ export async function partFeatures(
 ): Promise<PartFeatures | null> {
   if (!part.box) return null;
   const crop = async (variant: ScreenVariant) => {
+    if (!part.box) return null;
+    // The part's own default-state shot when it has one (the part is open in it, as the box was
+    // measured); the screen image otherwise. A screen shows one moment: a menu captured on its
+    // own is closed there, or covered by another part.
+    const own = stateImageFile(site.slug, screen.slug, part.slug, "default", variant);
+    const hasOwn = part.states?.some((s) => s.state === "default" && s.variants.includes(variant));
+    if (hasOwn && fs.existsSync(own)) return featuresOf(sharp(await cropToBuffer(own, part.box)));
     const file = imageFile(site.slug, screen.slug, variant);
-    if (!screen.variants.includes(variant) || !fs.existsSync(file) || !part.box) return null;
+    if (!screen.variants.includes(variant) || !fs.existsSync(file)) return null;
     return featuresOf(sharp(await cropToBuffer(file, part.box)));
   };
   const light = await crop("light");
@@ -157,7 +172,11 @@ async function writeSheet(
   const tile = 300;
   const items: { input: Buffer; left: number; top: number }[] = [];
   if (!part.box) throw new Error(`${part.slug} has no box`);
-  const crop = await cropToBuffer(imageFile(site.slug, screen.slug, "light"), part.box);
+  const own = stateImageFile(site.slug, screen.slug, part.slug, "default", "light");
+  const crop = await cropToBuffer(
+    fs.existsSync(own) ? own : imageFile(site.slug, screen.slug, "light"),
+    part.box,
+  );
   items.push({
     input: await sharp(crop)
       .resize(tile, tile, { fit: "contain", background: "#ff00ff" })

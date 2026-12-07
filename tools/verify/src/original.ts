@@ -58,6 +58,31 @@ export const ORIGINALS: Record<string, Original> = {
         '[data-kesai-el="StyledCommandMenu"][data-kesai-component="CommandMenuOpenContainer"]',
     },
   },
+  "twenty/filter-menu": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      part: '[id^="view-bar-main-filter-dropdown-id-"]:not([id$="-options"])',
+      trigger: '[aria-controls^="view-bar-main-filter-dropdown-id-"] button',
+      openKey: "Enter",
+      input: 'input[placeholder="Search fields"]',
+      item: '[data-kesai-component="SelectableListItem"] > button',
+      highlighted: '[data-kesai-component="SelectableListItem"] > button[data-highlighted]',
+      expand: "[data-kesai-none]",
+      ready: "text=Lumen Harbor Bank",
+    },
+  },
+  "twenty/record-table": {
+    url: "http://localhost:3020/objects/companies",
+    adapter: {
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src$="RecordTableContent.tsx:146"]',
+      item: '[data-kesai-src*="RecordTableCellBaseContainer"]',
+      highlighted: '[data-kesai-src*="RecordTableCellFocusedPortalContent"]',
+      ready: "text=Lumen Harbor Bank",
+      // A click opens the cell's editor; Escape leaves it, Arrow Left puts soft focus beside it.
+      focusCell: { click: "text=Aarhus", keys: ["Escape", "ArrowLeft"] },
+    },
+  },
   "excalidraw/toolbar": {
     url: "http://localhost:3030/",
     adapter: {

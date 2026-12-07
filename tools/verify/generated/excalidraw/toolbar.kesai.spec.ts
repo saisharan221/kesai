@@ -41,6 +41,16 @@ export interface Adapter {
   phonePart?: string;
   /** The part stays mounted (and visible to Playwright) while closed; judge open by its contents. */
   mountedWhenClosed?: boolean;
+  /**
+   * Steps that make the trigger appear, once the page is ready: a click at a point, then keys.
+   * Excalidraw shows its Stroke swatch only while shapes are selected (click the canvas, ⌘A).
+   */
+  before?: { click?: { x: number; y: number }; keys?: string[] };
+  /**
+   * A table: how a person puts keyboard focus on a cell, when a plain click doesn't. Click this,
+   * then press the keys. Twenty opens a cell's editor on click: Escape, then Arrow Left.
+   */
+  focusCell?: { click: string; keys?: string[] };
 }
 
 /** The hooks agreed with the kits (tools/kits): what `@kesai/verify` looks for by default. */
@@ -127,8 +137,15 @@ async function afterOpen(page: Page, a: Adapter, key: string): Promise<Opened> {
 }
 
 /** Make sure the page is ready and the part closed, with the trigger on screen. */
+/** The adapter's `before` steps, which make the trigger appear. */
+export async function runBefore(page: Page, a: Adapter): Promise<void> {
+  if (a.before?.click) await page.mouse.click(a.before.click.x, a.before.click.y);
+  for (const key of a.before?.keys ?? []) await page.keyboard.press(key);
+}
+
 async function prepare(page: Page, a: Adapter) {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  await runBefore(page, a);
   const trigger = page.locator(a.trigger).first();
   await trigger.waitFor({ state: "visible", timeout: 30_000 });
   await ensureClosed(page, a);
@@ -416,20 +433,29 @@ export const CHECKS: Record<string, Check> = {
     const urlBefore = page.url();
     await tagPart(page, a);
     const textBefore = await outsideText(page);
+    const listShown = () => visible(page, `${a.part} :is(${a.item})`);
     await page.keyboard.press("Enter");
     await wait(page, 1500);
+    // A menu whose item opens a next step in place (a field's value input) stays open with the
+    // list gone and the chosen item named: that ran it too.
+    const partText = await page
+      .locator(a.part)
+      .first()
+      .textContent({ timeout: 500 })
+      .catch(() => null);
+    const nextStep = !!partText && !!target && partText.includes(target) && !(await listShown());
     const runs = await page.evaluate(
       () => (window as unknown as { __kesaiRuns?: string[] }).__kesaiRuns ?? [],
     );
     const urlAfter = page.url();
     const pageChanged = (await outsideText(page)) !== textBefore;
-    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged);
-    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged };
+    const pass = !!target && (runs.length > 0 || urlAfter !== urlBefore || pageChanged || nextStep);
+    const observed = { highlighted: target, runs, urlBefore, urlAfter, pageChanged, nextStep };
     return pass
       ? { pass, observed }
       : {
           pass,
-          note: `Enter on "${target}" fired no kesai:run event and changed neither the URL nor anything outside the part`,
+          note: `Enter on "${target}" fired no kesai:run event, changed neither the URL nor anything outside the part, and opened no next step for it`,
           observed,
         };
   },
@@ -807,6 +833,8 @@ const onScreen = (page: Page, selector: string): Promise<boolean> =>
  */
 export async function standing(page: Page, a: Adapter): Promise<boolean> {
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
+  // Steps that reveal a trigger: there is one, it's just not on the page yet.
+  if (a.before) return false;
   const hasTrigger = async () => !!a.trigger && (await page.locator(a.trigger).count()) > 0;
   const deadline = Date.now() + 30_000;
   while (!(await hasTrigger()) && !(await onScreen(page, a.part))) {
