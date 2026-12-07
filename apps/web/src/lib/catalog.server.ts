@@ -1286,21 +1286,45 @@ const HERO_TYPES = [
   "combobox",
   "calendar",
 ];
-/** The landing board: these date pickers render full-size when live; others fill in. */
-// Real pickers that read well side by side, Origin UI first. Extras cover any that drop out of the
-// set, so the board never falls through to an entry that isn't a picker.
+/** The landing board's comparison: sliders, because no two libraries build one alike. */
+const STAGE_TYPE = "slider";
+// Sliders that each take a different idea of the control, at similar sizes. Extras cover any that
+// drop out of the set, so the board never falls through to a bare default.
 const STAGE_IDS = [
-  "coss/p-date-picker-1",
-  "watermelon/date-picker-1",
-  "chakra-ui/date-picker",
-  "uiarc/date-picker",
-  "mantine/date-picker",
-  "react-aria-components/date-picker",
-  "intentui/date-picker-example",
+  "kokonutui/liquid-slider",
+  "watermelon/adaptive-slider",
+  "smoothui/exposure-slider",
+  "diceui/angle-slider-demo",
+  "ballmac/slider-demo",
+  "audio-ui/xypad-bipolar-range-demo",
+  "react-aria-components/slider",
+  "mantine/slider",
 ];
 /** Libraries tried first for "Drag the line": well-made, familiar, and fair to compare. */
-const SWIPE_LEAD_LIBS = ["coss", "shadcn", "react-aria-components", "intentui", "hextaui"];
-const SWIPE_TYPES = ["calendar", "accordion", "chart", "tabs", "card", "date-picker"];
+const SWIPE_LEAD_LIBS = [
+  "coss",
+  "shadcn",
+  "react-aria-components",
+  "intentui",
+  "mantine",
+  "chakra-ui",
+  "watermelon",
+  "uiarc",
+];
+/** Never used for "Drag the line" (demos that read poorly side by side). */
+const SWIPE_SKIP_LIBS = new Set(["astryx", "hextaui"]);
+const SWIPE_TYPES = ["calendar", "accordion", "chart", "tabs", "card"];
+/**
+ * Hand-picked "Drag the line" pairs: the same kind of component (two area charts, two inline
+ * calendars), close in size, so the line compares like with like. Types without one, or whose
+ * pick has dropped out, fall back to the automatic pairing.
+ */
+const SWIPE_PAIRS: Record<string, readonly [string, string]> = {
+  calendar: ["coss/calendar", "shadcn/calendar"],
+  accordion: ["mantine/accordion", "chakra-ui/accordion"],
+  chart: ["ballmac/chart-demo", "shadcn-dashboard/area-chart-01"],
+  tabs: ["kokonutui/smooth-tab", "cult-ui/halo-tabs-demo"],
+};
 const VIEWER_ID = "panelo/balance-chart";
 /** How many of each set's entries are sampled for tiles. */
 const SAMPLE_PER_SET = 16;
@@ -1320,9 +1344,9 @@ export function getLandingData(): Promise<LandingData> {
       ]);
       const setByType = new Map(sets.map((s) => [s.type, s]));
 
-      // The stage: date pickers when published, else the widest comparison.
+      // The stage: the board's comparison when published, else the widest one.
       const stageSet =
-        setByType.get("date-picker") ??
+        setByType.get(STAGE_TYPE) ??
         [...sets].sort((a, b) => b.entryIds.length - a.entryIds.length)[0];
       const stageIds = stageSet
         ? [
@@ -1331,7 +1355,11 @@ export function getLandingData(): Promise<LandingData> {
           ].slice(0, 12)
         : [];
 
-      const sampleIds = [...sets.flatMap((s) => s.entryIds.slice(0, SAMPLE_PER_SET)), VIEWER_ID];
+      const sampleIds = [
+        ...sets.flatMap((s) => s.entryIds.slice(0, SAMPLE_PER_SET)),
+        ...Object.values(SWIPE_PAIRS).flat(),
+        VIEWER_ID,
+      ];
       const [tileRows, stagePool, chartFallback] = await Promise.all([
         tileRowsByIds(db, sampleIds),
         entriesByIds(db, stageIds),
@@ -1426,6 +1454,7 @@ export function getLandingData(): Promise<LandingData> {
           logo: previewAsset(lib?.logoUrl) || null,
           src,
           height: row.heightDesktop ?? MIN_STAGE,
+          thumb: previewAsset(row.thumbLight) || null,
           tone: row.tone?.light ?? "#ffffff",
           href: componentPath(row.lib, row.item),
         };
@@ -1444,7 +1473,14 @@ export function getLandingData(): Promise<LandingData> {
         const pool = set.entryIds.flatMap((id) => {
           const row = tileRows.get(id);
           const h = row?.heightDesktop ?? 0;
-          return row && showable(row) && !row.autoOpen && h >= 220 && h <= 480 ? [row] : [];
+          return row &&
+            showable(row) &&
+            !row.autoOpen &&
+            !SWIPE_SKIP_LIBS.has(row.lib) &&
+            h >= 220 &&
+            h <= 480
+            ? [row]
+            : [];
         });
         const lead = (lib: string) => {
           const i = SWIPE_LEAD_LIBS.indexOf(lib);
@@ -1453,6 +1489,15 @@ export function getLandingData(): Promise<LandingData> {
         // Stable: within the same lead rank the set's own order holds.
         pool.sort((a, b) => lead(a.lib) - lead(b.lib));
         let pair: SwipePair | null = null;
+        const picked = SWIPE_PAIRS[type];
+        if (picked) {
+          const [a, b] = picked.map((id) =>
+            set.entryIds.includes(id) ? tileRows.get(id) : undefined,
+          );
+          const sa = a && showable(a) ? side(a) : null;
+          const sb = b && showable(b) ? side(b) : null;
+          if (sa && sb) pair = { type, label: set.label || typeLabel(type), left: sa, right: sb };
+        }
         for (let i = 0; i < pool.length && !pair; i++) {
           for (let j = i + 1; j < pool.length && !pair; j++) {
             const a = pool[i];

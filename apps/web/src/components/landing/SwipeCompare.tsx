@@ -3,7 +3,8 @@
 // The first time the frame is seen, the line sweeps once to show what it does. Frames load only from
 // the preview origin, and only ready messages from those frames (origin + source checked) are read.
 // Geometry comes from build-time heights only, so nothing resizes or jumps once the frames boot, and
-// both sides share one top edge so the two components line up across the line.
+// both sides share one top edge so the two components line up across the line. Each side shows its
+// screenshot in the same place until its live preview has rendered, so the frame is never empty.
 import { button, chip, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { animate } from "motion";
@@ -147,11 +148,26 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
 
   const sideFrame = (side: Side) => {
     const s = pair[side];
+    const thumb = safeImage(s.thumb);
     return (
       <div
         className={cn("swipe-side", side === "left" ? "swipe-a" : "swipe-b")}
-        style={{ background: s.tone }}
+        style={{ background: s.tone, "--own": `${contentH}px` } as React.CSSProperties}
       >
+        {/* The screenshot holds the place (same geometry) until the live preview has rendered. */}
+        {thumb ? (
+          <img
+            key={`${side}:${thumb}`}
+            src={thumb}
+            alt=""
+            width={1280}
+            height={800}
+            decoding="async"
+            draggable={false}
+            className="swipe-thumb"
+            data-hidden={loaded[side] ? "" : undefined}
+          />
+        ) : null}
         {armed ? (
           <iframe
             key={`${side}:${s.src}`}
@@ -163,7 +179,6 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
             sandbox={PREVIEW_SANDBOX}
             loading="lazy"
             referrerPolicy="no-referrer"
-            style={{ "--own": `${contentH}px` } as React.CSSProperties}
             data-loaded={loaded[side] ? "" : undefined}
             onLoad={() => {
               clearTimeout(fallback.current[side]);

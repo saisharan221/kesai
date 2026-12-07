@@ -402,6 +402,22 @@
 .swipe-side iframe[data-loaded] {
   opacity: 1;
 }
+/* Captured at the gate's 1024px viewport: centred at that width, on the frame's top edge. */
+.swipe-thumb {
+  position: absolute;
+  left: 50%;
+  width: 1024px;
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  top: max(0px, calc((min(var(--h), 70svh) - var(--own)) / 2 - 16px));
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.4s ease;
+}
+.swipe-thumb[data-hidden] {
+  opacity: 0;
+}
 .swipe-label {
   position: absolute;
   bottom: 1rem;

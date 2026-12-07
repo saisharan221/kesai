@@ -33,6 +33,8 @@ export interface SwipeSide {
   src: string;
   /** Reported desktop height in px. */
   height: number;
+  /** Light desktop screenshot, shown until the live preview has rendered. */
+  thumb: string | null;
   tone: string;
   href: string;
 }
