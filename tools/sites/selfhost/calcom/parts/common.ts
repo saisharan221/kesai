@@ -1,6 +1,6 @@
 // Helpers shared by Cal.com's part specs (selfhost/calcom/parts/*.ts).
 import type { Page } from "playwright";
-import { activeInfo } from "../../../src/partrun.ts";
+import { activeInfo, type KeyboardResult } from "../../../src/partrun.ts";
 
 export const pause = (page: Page, ms = 150) => page.waitForTimeout(ms);
 
@@ -64,3 +64,339 @@ export async function focusedName(page: Page): Promise<string> {
 }
 
 export { activeInfo };
+
+type KCheck = { id: string; check: string; run: (page: Page) => Promise<KeyboardResult> };
+
+/**
+ * The suite's dialog checks (ids the verify CLI runs on a kit), run on the original: open with
+ * the keyboard from `trigger`, then each check on a fresh page.
+ */
+export function dialogChecks(o: {
+  /** Prepare the page (wait for it) before the trigger is focused. */
+  ready: (page: Page) => Promise<void>;
+  /** Focus the trigger. */
+  focusTrigger: (page: Page) => Promise<void>;
+  /** The open dialog. */
+  dialog: string;
+  /** Keys that open it from the focused trigger (default Enter). */
+  openKey?: string;
+}): KCheck[] {
+  const open = async (page: Page) => {
+    await o.ready(page);
+    await o.focusTrigger(page);
+    // Remember the element that opened it, to check where focus returns.
+    await page.evaluate(() => document.activeElement?.setAttribute("data-kesai-opener", ""));
+    await page.keyboard.press(o.openKey ?? "Enter");
+    await page.locator(o.dialog).first().waitFor({ state: "visible", timeout: 10_000 });
+    await pause(page, 600);
+  };
+  const isOpen = (page: Page) =>
+    page
+      .locator(o.dialog)
+      .first()
+      .isVisible()
+      .catch(() => false);
+  return [
+    {
+      id: "open-moves-focus",
+      check: "Opening moves focus into the dialog",
+      run: async (page) => {
+        await open(page);
+        const inside = await focusIn(page, o.dialog);
+        const now = await activeInfo(page);
+        return { pass: inside, note: `focus stayed on ${now.tag} "${now.name}"`, observed: now };
+      },
+    },
+    {
+      id: "dialog-named",
+      check: "The dialog has an accessible name",
+      run: async (page) => {
+        await open(page);
+        const info = await page
+          .locator(o.dialog)
+          .first()
+          .evaluate((d) => {
+            const by = d.getAttribute("aria-labelledby");
+            return {
+              role: d.getAttribute("role"),
+              label: d.getAttribute("aria-label"),
+              labelledbyText: by
+                ? by
+                    .split(/\s+/)
+                    .map((id) => document.getElementById(id)?.textContent ?? "")
+                    .join(" ")
+                    .trim()
+                : null,
+            };
+          });
+        return {
+          pass:
+            (info.role === "dialog" || info.role === "alertdialog") &&
+            !!(info.label || info.labelledbyText),
+          note: "the dialog has no aria-label and its aria-labelledby names nothing",
+          observed: info,
+        };
+      },
+    },
+    {
+      id: "focus-trapped",
+      check: "Tab and Shift+Tab keep focus inside the dialog",
+      run: async (page) => {
+        await open(page);
+        const out: string[] = [];
+        for (const k of [
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Shift+Tab",
+          "Shift+Tab",
+          "Shift+Tab",
+        ]) {
+          await page.keyboard.press(k);
+          await pause(page, 80);
+          if (!(await focusIn(page, o.dialog))) out.push(`${k} → ${(await activeInfo(page)).name}`);
+        }
+        return {
+          pass: out.length === 0,
+          note: `focus left the dialog: ${out.join("; ")}`,
+          observed: { out },
+        };
+      },
+    },
+    {
+      id: "escape-closes",
+      check: "Escape closes the dialog",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("Escape");
+        await pause(page, 600);
+        const still = await isOpen(page);
+        return { pass: !still, note: "Escape left the dialog open", observed: { still } };
+      },
+    },
+    {
+      id: "escape-restores-focus",
+      check: "After Escape, focus returns to the button that opened it",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("Escape");
+        await pause(page, 700);
+        const back = await page.evaluate(
+          () => !!document.activeElement?.hasAttribute("data-kesai-opener"),
+        );
+        const now = await activeInfo(page);
+        return {
+          pass: back,
+          note: `focus went to ${now.tag === "body" ? "the page body" : `${now.tag} "${now.name}"`}`,
+          observed: now,
+        };
+      },
+    },
+    {
+      id: "focus-visible",
+      check: "Every control in the dialog shows a visible focus ring",
+      run: async (page) => {
+        await open(page);
+        const missing: string[] = [];
+        for (let i = 0; i < 8; i++) {
+          if (!(await ring(page))) missing.push((await activeInfo(page)).name || "(unnamed)");
+          await page.keyboard.press("Tab");
+          await pause(page, 80);
+        }
+        return {
+          pass: missing.length === 0,
+          note: `no ring on: ${[...new Set(missing)].join(", ")}`,
+          observed: { missing },
+        };
+      },
+    },
+  ];
+}
+
+/**
+ * The suite's menu checks (a menu of rows that opens from a button), run on the original:
+ * open-moves-focus, arrow-down-moves, arrow-up-moves, highlight-announced, enter-runs,
+ * escape-closes, escape-restores-focus, focus-visible.
+ */
+export function menuChecks(o: {
+  ready: (page: Page) => Promise<void>;
+  focusTrigger: (page: Page) => Promise<void>;
+  /** The open menu. */
+  menu: string;
+  /** Its rows. */
+  item: string;
+  openKey?: string;
+}): KCheck[] {
+  const open = async (page: Page) => {
+    await o.ready(page);
+    await o.focusTrigger(page);
+    await page.evaluate(() => document.activeElement?.setAttribute("data-kesai-opener", ""));
+    await page.keyboard.press(o.openKey ?? "Enter");
+    await page.locator(o.menu).first().waitFor({ state: "visible", timeout: 10_000 });
+    await pause(page, 400);
+  };
+  /** The highlighted row's text: the focused row, or one marked data-highlighted. */
+  const highlighted = (page: Page) =>
+    page.evaluate(
+      ({ menu, item }) => {
+        const m = document.querySelector(menu);
+        const rows = [...(m?.querySelectorAll(item) ?? [])];
+        const h =
+          rows.find((r) => r.contains(document.activeElement)) ??
+          rows.find((r) => r.hasAttribute("data-highlighted"));
+        return (h?.textContent ?? "").trim();
+      },
+      { menu: o.menu, item: o.item },
+    );
+  return [
+    {
+      id: "open-moves-focus",
+      check: "Opening moves focus into the menu",
+      run: async (page) => {
+        await open(page);
+        const inside = await focusIn(page, o.menu);
+        const now = await activeInfo(page);
+        return { pass: inside, note: `focus stayed on ${now.tag} "${now.name}"`, observed: now };
+      },
+    },
+    {
+      id: "arrow-down-moves",
+      check: "Arrow Down moves the highlight to the next row",
+      run: async (page) => {
+        await open(page);
+        const from = await highlighted(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        const to = await highlighted(page);
+        return {
+          pass: !!to && to !== from,
+          note: `highlight "${from}" → "${to}"`,
+          observed: { from, to },
+        };
+      },
+    },
+    {
+      id: "arrow-up-moves",
+      check: "Arrow Up moves it back",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        const first = await highlighted(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        await page.keyboard.press("ArrowUp");
+        await pause(page);
+        const back = await highlighted(page);
+        return {
+          pass: !!first && back === first,
+          note: `back on "${back}", not "${first}"`,
+          observed: { first, back },
+        };
+      },
+    },
+    {
+      id: "highlight-announced",
+      check: "The highlighted row has focus, so a screen reader announces it",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        const o2 = await page.evaluate(
+          ({ menu, item }) => {
+            const m = document.querySelector(menu);
+            const el = document.activeElement;
+            return {
+              onRow: !!el && !!m?.contains(el) && !!el.closest(item),
+              role: el?.getAttribute("role") ?? null,
+            };
+          },
+          { menu: o.menu, item: o.item },
+        );
+        return { pass: o2.onRow, note: "focus is not on the highlighted row", observed: o2 };
+      },
+    },
+    {
+      id: "enter-runs",
+      check: "Enter runs the highlighted row",
+      run: async (page) => {
+        await open(page);
+        const url = page.url();
+        const before = await page.evaluate(() => document.body.innerText.length);
+        await page.keyboard.press("Enter");
+        await pause(page, 1500);
+        const closed = !(await page
+          .locator(o.menu)
+          .first()
+          .isVisible()
+          .catch(() => false));
+        const after = await page.evaluate(() => document.body.innerText.length);
+        const pass = page.url() !== url || (closed && after !== before);
+        return {
+          pass,
+          note: "Enter on the first row did nothing visible",
+          observed: { url: page.url(), closed },
+        };
+      },
+    },
+    {
+      id: "escape-closes",
+      check: "Escape closes the menu",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("Escape");
+        await pause(page, 500);
+        const still = await page
+          .locator(o.menu)
+          .first()
+          .isVisible()
+          .catch(() => false);
+        return { pass: !still, note: "Escape left the menu open", observed: { still } };
+      },
+    },
+    {
+      id: "escape-restores-focus",
+      check: "After Escape, focus returns to the button that opened it",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("Escape");
+        await pause(page, 500);
+        const back = await page.evaluate(
+          () => !!document.activeElement?.hasAttribute("data-kesai-opener"),
+        );
+        const now = await activeInfo(page);
+        return { pass: back, note: `focus went to ${now.tag} "${now.name}"`, observed: now };
+      },
+    },
+    {
+      id: "focus-visible",
+      check: "The highlighted row shows a visible focus indicator",
+      run: async (page) => {
+        await open(page);
+        await page.keyboard.press("ArrowDown");
+        await pause(page);
+        const shown = await page.evaluate(() => {
+          const el = document.activeElement as HTMLElement | null;
+          if (!el) return false;
+          for (const n of [el, el.parentElement]) {
+            if (!n) continue;
+            const cs = getComputedStyle(n);
+            if (cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0) return true;
+            if (cs.boxShadow !== "none") return true;
+          }
+          return false;
+        });
+        return {
+          pass: shown,
+          note: "the highlighted row changes background only: no outline or ring",
+          observed: { shown },
+        };
+      },
+    },
+  ];
+}

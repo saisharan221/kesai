@@ -14,16 +14,14 @@ export async function login(page: Page): Promise<void> {
   // Captures run in UTC while the host lives in Europe/London: without this cookie every signed-in
   // page opens "Want to update your timezone?" (Cal.com's own dismissal, set as its Don't update
   // button does).
-  await page
-    .context()
-    .addCookies([
-      {
-        name: "calcom-timezone-dialog",
-        value: "1",
-        url: origin,
-        expires: Date.now() / 1000 + 86_400 * 90,
-      },
-    ]);
+  await page.context().addCookies([
+    {
+      name: "calcom-timezone-dialog",
+      value: "1",
+      url: origin,
+      expires: Date.now() / 1000 + 86_400 * 90,
+    },
+  ]);
   // The booker keeps its own timezone choice in localStorage; without it a UTC browser shows
   // "Select..." (UTC is not in Cal.com's list). The host's own zone.
   await page.evaluate(() => localStorage.setItem("timeOption.preferredTimeZone", "Europe/London"));

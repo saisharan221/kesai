@@ -232,7 +232,145 @@
           "controlHeight": "dom"
         }
       },
-      "parts": []
+      "parts": [
+        {
+          "slug": "event-type-menu",
+          "label": "Event type actions",
+          "summary": "A row's actions menu: Edit, Duplicate, Embed, then Delete under a rule.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 12,
+          "box": { "x": 0.8044, "y": 0.177, "w": 0.1694, "h": 0.19 },
+          "builtWith": null,
+          "notes": "220px menu, radius 8, 1px border, soft shadow, 4px padding; 32px rows with a 16px icon, 8px gap, 14px label; Delete in red below a 1px rule; opens under the … button, right-aligned.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/ui/components/dropdown/Dropdown.tsx",
+            "line": 32,
+            "component": "DropdownMenuContent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dropdown/Dropdown.tsx#L32"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Intro call's … button clicked: Edit, Duplicate, Embed, a rule, Delete in red"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Duplicate: a grey row"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice from the keyboard-opened menu: Embed highlighted"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row has focus, so a screen reader announces it", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The highlighted row shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:08:47.976Z"
+            }
+          }
+        },
+        {
+          "slug": "command-menu",
+          "label": "Command menu",
+          "summary": "⌘K search over bookings, pages, settings and actions, with a key hint footer.",
+          "type": "command-menu",
+          "selector": "div:has(> [data-kesai-src=\"apps/web/modules/shell/Kbar.tsx:339\"])",
+          "pad": 16,
+          "box": { "x": 0.2667, "y": 0.1222, "w": 0.4667, "h": 0.5622 },
+          "builtWith": null,
+          "notes": "640px panel near the top of a dimmed page, radius 6, large shadow: a search row with a 16px icon and a 1px rule under it, bold upper-case 12px group headings, 40px rows (14px text, highlighted row grey with a left bar), a footer of key hints.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/modules/shell/Kbar.tsx",
+            "line": 332,
+            "component": "KBarContent",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/Kbar.tsx#L332"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "⌘K on Event types: the search field over Upcoming (the host's next bookings), first row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row: the highlight follows the pointer"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down three times: the highlight on the third booking"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"avail\": the rows narrow to availability pages and actions",
+              "box": { "x": 0.2667, "y": 0.1222, "w": 0.4667, "h": 0.5356 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "⌘K opens the menu and focus lands in the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to where it was before ⌘K", "pass": true },
+              { "id": "dialog-named", "check": "The menu has an accessible name", "pass": false, "note": "no dialog role or name around the menu: only the search field's placeholder describes it" },
+              { "id": "focus-visible", "check": "The search field shows where focus is", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
+              ],
+              "checkedAt": "2026-12-07T02:10:42.288Z"
+            }
+          }
+        }
+      ]
     },
     {
       "slug": "event-setup",
@@ -467,6 +605,82 @@
                 { "id": "label", "impact": "critical", "nodes": 10, "help": "Form elements must have labels" }
               ],
               "checkedAt": "2026-12-07T01:54:53.460Z"
+            }
+          }
+        },
+        {
+          "slug": "date-override",
+          "label": "Date override",
+          "summary": "A dialog to pick days on a calendar and set their hours, or mark them unavailable.",
+          "type": "dialog",
+          "selector": "[data-testid=\"dialog-creation\"]",
+          "pad": 16,
+          "box": { "x": 0.2222, "y": 0.2216, "w": 0.5556, "h": 0.5568 },
+          "boxPhone": { "x": 0, "y": 0.1672, "w": 1, "h": 0.6657 },
+          "builtWith": null,
+          "notes": "768px two-pane dialog, radius 12: a month calendar (42px day tiles, open days filled grey) under the title on the left; a 1px rule; on the right, once days are picked, a 09:00–17:00 range, a Mark unavailable switch and Close / Add Override.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/features/schedules/components/DateOverrideInputDialog.tsx",
+            "line": 22,
+            "component": "DateOverrideForm",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/DateOverrideInputDialog.tsx#L22"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "\"Add an override\": the month calendar, the right half empty until a day is picked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third open day: a dark border on its tile"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the title onto the first open day: the browser's focus ring"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The fourth open day picked: the right half asks which hours, 09:00–17:00, with a Mark unavailable switch",
+              "boxPhone": { "x": 0, "y": 0.0818, "w": 1, "h": 0.8363 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "the dialog has no aria-label and its aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "Every control in the dialog shows a visible focus ring", "pass": true },
+              { "id": "grid-arrows", "check": "In the calendar, Arrow Right moves a day and Arrow Down a week", "pass": false, "note": "day 7 → 7 → 7 (button \"7Today\"): days are separate Tab stops and arrows do nothing" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T02:05:16.608Z"
             }
           }
         }
