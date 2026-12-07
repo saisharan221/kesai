@@ -1,0 +1,965 @@
+{
+  "capturedAt": "2026-12-07T03:21:51.455Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+      "line": 144,
+      "component": "DateFilter",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx#L144",
+      "text": "<RadixPopover.Content"
+    },
+    "tagged": {
+      "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+      "line": 163,
+      "component": "DateFilter",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx#L163",
+      "element": "ul",
+      "text": "<ul className=\"w-full p-1\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "date-filter.date-filter.default.light.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.971,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "date-filter.date-filter.default.dark.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.971,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "date-filter.date-filter.default.phone.webp",
+      "box": {
+        "x": 0.0615,
+        "y": 0.1967,
+        "w": 0.8308,
+        "h": 0.2654
+      },
+      "rect": {
+        "x": 36,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.977,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "date-filter.date-filter.hover.light.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.971,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "date-filter.date-filter.hover.dark.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.971,
+        "distance": 2
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "date-filter.date-filter.selected.light.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.971,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "date-filter.date-filter.selected.dark.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.2489
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 200
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#212124",
+        "share": 0.971,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "date-filter.date-filter.open.light.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.4189
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 353
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.964,
+        "distance": 2
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "date-filter.date-filter.open.dark.webp",
+      "box": {
+        "x": 0.1694,
+        "y": 0.1844,
+        "w": 0.225,
+        "h": 0.4189
+      },
+      "rect": {
+        "x": 256,
+        "y": 178,
+        "width": 300,
+        "height": 353
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#222225",
+        "share": 0.944,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "focus": "not captured: a focused preset's background darkens one step, like hover",
+    "filled": "not captured: typing a date into From or To",
+    "loading": "not applicable",
+    "empty": "not applicable",
+    "error": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening the filter moves focus into it",
+      "pass": true,
+      "observed": {
+        "focus": "button \"Today\""
+      }
+    },
+    {
+      "id": "presets-reachable",
+      "check": "Tab reaches every preset and Custom",
+      "pass": true,
+      "observed": {
+        "reached": 6,
+        "total": 6
+      }
+    },
+    {
+      "id": "selected-exposed",
+      "check": "The chosen preset is exposed as chosen",
+      "pass": false,
+      "note": "the chosen preset shows a dot and nothing else: no aria-pressed, aria-checked or aria-current",
+      "observed": {
+        "pressed": null,
+        "checked": null,
+        "current": null,
+        "selected": null,
+        "role": null
+      }
+    },
+    {
+      "id": "custom-dates-labelled",
+      "check": "Custom's From and To fields are labelled",
+      "pass": false,
+      "note": "2 date fields; 0 named From or To (the words above them are plain text)",
+      "observed": {
+        "groups": [
+          "mm/dd/yyyy",
+          "mm/dd/yyyy"
+        ]
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the filter",
+      "pass": true,
+      "observed": {
+        "open": false
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "A focused preset shows a focus indicator",
+      "pass": false,
+      "note": "button \"Last 7 days\" only darkens its background on focus: no outline or ring",
+      "observed": {
+        "ring": false
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_1s_"
+        ]
+      }
+    ],
+    "passes": 11,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T03:21:42.483Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "popover",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "popover",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "popover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "popover",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "popover",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 4px 8px 0px, rgba(0, 0, 0, 0.08) 0px 8px 16px 0px"
+      },
+      {
+        "element": "popover",
+        "property": "height",
+        "value": "200px"
+      },
+      {
+        "element": "popover",
+        "property": "width",
+        "value": "300px"
+      },
+      {
+        "element": "preset",
+        "property": "padding",
+        "value": "6px 8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "preset",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "preset",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "preset",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "preset",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "preset",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "preset",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "preset",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "preset",
+        "property": "width",
+        "value": "292px"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "padding",
+        "value": "6px 8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "hovered-preset",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "hovered-preset",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "background",
+        "value": "#f4f4f5",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "hovered-preset",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "width",
+        "value": "292px"
+      },
+      {
+        "element": "custom",
+        "property": "padding",
+        "value": "6px 8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 194
+        }
+      },
+      {
+        "element": "custom",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 194
+        }
+      },
+      {
+        "element": "custom",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "custom",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "custom",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "custom",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "custom",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 194
+        }
+      },
+      {
+        "element": "custom",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "custom",
+        "property": "width",
+        "value": "292px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.04) 0px -1px 0px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.32) 0px 4px 8px 0px, rgba(0, 0, 0, 0.32) 0px 8px 16px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "preset",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "preset",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "hovered-preset",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "background",
+        "value": "#27272a",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "custom",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "custom",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+          "line": 194
+        }
+      }
+    ],
+    "motion": [
+      {
+        "element": "preset",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "preset",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "hovered-preset",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "custom",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "custom",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      }
+    ],
+    "checkedAt": "2026-12-07T03:21:42.499Z",
+    "elements": [
+      {
+        "element": "popover",
+        "rect": {
+          "x": 0.0553,
+          "y": 0.0787,
+          "w": 0.8893,
+          "h": 0.8427
+        },
+        "variant": "light"
+      },
+      {
+        "element": "preset",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.0955,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "light"
+      },
+      {
+        "element": "hovered-preset",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.3652,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "light"
+      },
+      {
+        "element": "custom",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.7697,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "light"
+      },
+      {
+        "element": "popover",
+        "rect": {
+          "x": 0.0553,
+          "y": 0.0787,
+          "w": 0.8893,
+          "h": 0.8427
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "preset",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.0955,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "hovered-preset",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.3652,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "custom",
+        "rect": {
+          "x": 0.0672,
+          "y": 0.7697,
+          "w": 0.8656,
+          "h": 0.1348
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "preset",
+      "file": "recordings/date-filter.date-filter.preset.light.webm",
+      "frames": [
+        "recordings/date-filter.date-filter.preset.01.light.webp",
+        "recordings/date-filter.date-filter.preset.02.light.webp",
+        "recordings/date-filter.date-filter.preset.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus moves from Today to Last 7 days"
+        },
+        {
+          "key": "Enter",
+          "note": "Last 7 days applies; its dot shows"
+        },
+        {
+          "key": "Escape",
+          "note": "Escape closes the filter"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6172
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "preset",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Add filter, not expanded, has popup dialog",
+          "dialog",
+          "dialog",
+          "button, Today",
+          "button, Last 7 days"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T03:21:51.455Z"
+  },
+  "refusedHosts": [
+    "cdn.jsdelivr.net"
+  ]
+}

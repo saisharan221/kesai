@@ -1,0 +1,705 @@
+{
+  "capturedAt": "2026-12-07T03:07:45.113Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+      "line": 28,
+      "component": "FileUpload",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx#L28",
+      "text": "export const FileUpload = ({"
+    },
+    "tagged": {
+      "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+      "line": 114,
+      "component": "FileUpload",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx#L114",
+      "element": "button",
+      "text": "<button",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "create-product.media-upload.default.light.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.1871
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 152.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfbfb",
+        "share": 0.959,
+        "distance": 7
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "create-product.media-upload.default.dark.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.1871
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 152.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#262629",
+        "share": 0.959,
+        "distance": 9
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "create-product.media-upload.default.phone.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.6517,
+        "w": 0.6667,
+        "h": 0.2232
+      },
+      "rect": {
+        "x": 73,
+        "y": 558,
+        "width": 244,
+        "height": 172.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfbfb",
+        "share": 0.946,
+        "distance": 7
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "create-product.media-upload.hover.light.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.1871
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 152.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfbfb",
+        "share": 0.957,
+        "distance": 7
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "create-product.media-upload.hover.dark.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.1871
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 152.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#262629",
+        "share": 0.957,
+        "distance": 9
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "create-product.media-upload.focus.light.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.1871
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 152.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfbfb",
+        "share": 0.949,
+        "distance": 7
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "create-product.media-upload.focus.dark.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.1871
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 152.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#262629",
+        "share": 0.92,
+        "distance": 9
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "create-product.media-upload.filled.light.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.3205
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 272.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfbfb",
+        "share": 0.954,
+        "distance": 7
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "create-product.media-upload.filled.dark.webp",
+      "box": {
+        "x": 0.2444,
+        "y": 0.4422,
+        "w": 0.5111,
+        "h": 0.3205
+      },
+      "rect": {
+        "x": 360,
+        "y": 406,
+        "width": 720,
+        "height": 272.40625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#262629",
+        "share": 0.937,
+        "distance": 9
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "selected": "not captured: a lifted item (Space on its handle) moves at once",
+    "open": "not applicable",
+    "loading": "not applicable: chosen files show at once; upload waits for Save",
+    "empty": "the default state is the empty zone",
+    "error": "not captured: a wrong file type is rejected with a toast",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "opens-chooser-with-keyboard",
+      "check": "Enter on the drop zone opens the file chooser",
+      "pass": false,
+      "note": "Enter does nothing on the drop zone (the product form takes Enter); only Space opens the chooser",
+      "observed": {
+        "opened": false
+      }
+    },
+    {
+      "id": "chosen-files-listed",
+      "check": "Chosen images are listed by name",
+      "pass": true,
+      "observed": {
+        "listed": [
+          "ashby-oat.png",
+          "7.69 KB",
+          "ashby-moss.png",
+          "7.69 KB"
+        ]
+      }
+    },
+    {
+      "id": "handle-named",
+      "check": "Each image's drag handle has an accessible name",
+      "pass": false,
+      "note": "the handle (sortable) has no name: a screen reader says only \"sortable\"",
+      "observed": {
+        "label": null,
+        "roledescription": "sortable",
+        "text": ""
+      }
+    },
+    {
+      "id": "reorder-with-keyboard",
+      "check": "Space on a handle, Arrow Down, Space moves the image down",
+      "pass": true,
+      "observed": {
+        "before": [
+          "ashby-oat.png",
+          "7.69 KB",
+          "ashby-moss.png",
+          "7.69 KB"
+        ],
+        "after": [
+          "ashby-moss.png",
+          "7.69 KB",
+          "ashby-oat.png",
+          "7.69 KB"
+        ]
+      }
+    },
+    {
+      "id": "reorder-announced",
+      "check": "Moving an image is announced by its name",
+      "pass": false,
+      "note": "the live region says \"Draggable item 615900a9-d617-43de-aff6-28991b25a5b4 was moved over droppable area 03275c88-c5a6-44e4-a42d-1aceeec86ad0.\": ids, not the image's name",
+      "observed": {
+        "said": "Draggable item 615900a9-d617-43de-aff6-28991b25a5b4 was moved over droppable area 03275c88-c5a6-44e4-a42d-1aceeec86ad0."
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The drop zone, handles and menus show a focus indicator",
+      "pass": true,
+      "observed": [
+        {
+          "at": "button \"Upload imagesDrag and drop images here or click to upload.\"",
+          "ring": true
+        },
+        {
+          "at": "button \"\"",
+          "ring": true
+        },
+        {
+          "at": "button \"\"",
+          "ring": true
+        },
+        {
+          "at": "button \"\"",
+          "ring": true
+        },
+        {
+          "at": "button \"\"",
+          "ring": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 2,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T03:06:37.005Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "media",
+        "property": "gap",
+        "value": "8px normal",
+        "source": {
+          "path": "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/components/product-create-details-media-section/product-create-details-media-section.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "media",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "media",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "media",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "media",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "media",
+        "property": "height",
+        "value": "152.4px"
+      },
+      {
+        "element": "media",
+        "property": "width",
+        "value": "720px"
+      },
+      {
+        "element": "drop-zone",
+        "property": "padding",
+        "value": "32px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "drop-zone",
+        "property": "gap",
+        "value": "8px normal",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "drop-zone",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "drop-zone",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "drop-zone",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "drop-zone",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "drop-zone",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "drop-zone",
+        "property": "background",
+        "value": "#fafafa",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "drop-zone",
+        "property": "border",
+        "value": "1px dashed #d4d4d8",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "drop-zone",
+        "property": "height",
+        "value": "116.4px"
+      },
+      {
+        "element": "drop-zone",
+        "property": "width",
+        "value": "720px"
+      },
+      {
+        "element": "label",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/form/form.tsx",
+          "line": 122
+        }
+      },
+      {
+        "element": "label",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/form/form.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "label",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "label",
+        "property": "width",
+        "value": "38.1px"
+      },
+      {
+        "element": "media",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "drop-zone",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "drop-zone",
+        "property": "background",
+        "value": "#27272a",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "drop-zone",
+        "property": "border",
+        "value": "1px dashed rgba(255, 255, 255, 0.16)",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+          "line": 123
+        }
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "drop-zone",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "drop-zone",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "drop-zone",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "drop-zone",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "drop-zone",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T03:07:07.112Z",
+    "elements": [
+      {
+        "element": "media",
+        "rect": {
+          "x": 0.0196,
+          "y": 0.0806,
+          "w": 0.9609,
+          "h": 0.8374
+        },
+        "variant": "light"
+      },
+      {
+        "element": "drop-zone",
+        "rect": {
+          "x": 0.0196,
+          "y": 0.2344,
+          "w": 0.9609,
+          "h": 0.6396
+        },
+        "variant": "light"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0196,
+          "y": 0.0806,
+          "w": 0.0508,
+          "h": 0.1099
+        },
+        "variant": "light"
+      },
+      {
+        "element": "media",
+        "rect": {
+          "x": 0.0196,
+          "y": 0.0806,
+          "w": 0.9609,
+          "h": 0.8374
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "drop-zone",
+        "rect": {
+          "x": 0.0196,
+          "y": 0.2344,
+          "w": 0.9609,
+          "h": 0.6396
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0196,
+          "y": 0.0806,
+          "w": 0.0508,
+          "h": 0.1099
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "choose-and-reorder",
+      "file": "recordings/create-product.media-upload.choose-and-reorder.light.webm",
+      "frames": [
+        "recordings/create-product.media-upload.choose-and-reorder.01.light.webp",
+        "recordings/create-product.media-upload.choose-and-reorder.02.light.webp",
+        "recordings/create-product.media-upload.choose-and-reorder.03.light.webp",
+        "recordings/create-product.media-upload.choose-and-reorder.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Space",
+          "note": "Space on the drop zone opens the chooser (Enter doesn't); two images are chosen"
+        },
+        {
+          "key": "Space",
+          "note": "Space on the first image's handle lifts it"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Arrow Down moves it below the second"
+        },
+        {
+          "key": "Space",
+          "note": "Space drops it"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5580
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "choose-and-reorder",
+    "steps": [
+      {
+        "key": "Space",
+        "spoken": []
+      },
+      {
+        "key": "Space",
+        "spoken": [
+          "assertive: Draggable item 634b3957-cbf2-475b-9bbf-4061d15a5dcf was moved over droppable area 634b3957-cbf2-475b-9bbf-4061d15a5dcf.",
+          "assertive: Draggable item 634b3957-cbf2-475b-9bbf-4061d15a5dcf was moved over droppable area 634b3957-cbf2-475b-9bbf-4061d15a5dcf."
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "assertive: Draggable item 634b3957-cbf2-475b-9bbf-4061d15a5dcf was moved over droppable area c123e903-00de-4ecc-b709-e6ab05930a02."
+        ]
+      },
+      {
+        "key": "Space",
+        "spoken": [
+          "assertive: Draggable item 634b3957-cbf2-475b-9bbf-4061d15a5dcf was dropped over droppable area c123e903-00de-4ecc-b709-e6ab05930a02"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T03:07:45.113Z"
+  },
+  "refusedHosts": []
+}

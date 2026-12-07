@@ -8,14 +8,19 @@
 
 type Find = () => Element | null | undefined;
 type Step =
-  | { focus: Find }
+  /** With `select`: also select the field's text, as a capture of a focused, filled input. */
+  | { focus: Find; select?: boolean }
   | { hover: Find }
   /** Pointer events on the target, for a highlight that JS keeps (Base UI's list rows). */
   | { point: Find }
-  | { click: Find }
+  /** With `until`: skip the click when `until` already finds something (a toggle, or a step a
+   * second run of applyState would repeat, as React's StrictMode does in development). */
+  | { click: Find; until?: Find }
   /** Press `code` until `until` finds something (at most 20 times). */
   | { key: Find; code: string; until: Find }
   | { type: Find; text: string }
+  /** A pointer stroke across `draw`, through points given as fractions of its box. */
+  | { draw: Find; path: [number, number][] }
   /** Mark <html> data-kesai-hold, so the demo holds back what it would load next. */
   | { hold: Find };
 
@@ -36,6 +41,12 @@ const dayIn = (month: number, day: RegExp) => () =>
   ].find((b) => day.test(b.getAttribute("aria-label") ?? ""));
 
 const INPUT = q("[data-kesai-input]");
+const RECIPIENTS = '[data-kesai-part="recipients-editor"]';
+/** The n-th recipient row's input (0-based row; `field` is the placeholder, Email or Name). */
+const recipientInput = (n: number, field: string) => () =>
+  document
+    .querySelectorAll(`${RECIPIENTS} [data-kesai-item]`)
+    [n]?.querySelector(`input[placeholder="${field}"]`);
 /** The control a kit marks for a state with data-kesai-target. */
 const TARGET = (state: string) => q(`[data-kesai-part] [data-kesai-target~="${state}"]`);
 const TABLE = '[data-kesai-part="record-table"]';
@@ -103,6 +114,96 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     selected: [{ click: radio("Rectangle") }],
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
+  },
+  "medusa/command-bar": {
+    hover: [{ hover: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
+    focus: [{ focus: q('[data-kesai-part="command-bar"] [data-kesai-item]') }],
+  },
+  "medusa/create-product": {
+    hover: [{ hover: q('[data-kesai-part="create-product"] button[aria-label="Close"]') }],
+    focus: [{ focus: q('[data-kesai-part="create-product"] button[aria-label="Close"]') }],
+    filled: [
+      { type: q('[data-kesai-part="create-product"] input[name="title"]'), text: "Rowan Napkins" },
+    ],
+  },
+  "medusa/filter-menu": {
+    hover: [{ hover: withText('[data-kesai-part="filter-menu"] [data-kesai-item]', "Status") }],
+  },
+  "medusa/prompt-dialog": {
+    hover: [{ hover: withText("[data-kesai-part] button", "Cancel") }],
+    focus: [{ focus: withText("[data-kesai-part] button", "Delete") }],
+  },
+  "medusa/search": {
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][data-selected="true"]', "Customer Groups"),
+      },
+    ],
+    hover: [{ hover: withText("[data-kesai-item]", "Customer Groups") }],
+    filled: [{ type: INPUT, text: "ashby" }],
+  },
+  "medusa/date-filter": {
+    hover: [
+      { hover: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Last 30 days") },
+    ],
+    selected: [
+      { click: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Last 7 days") },
+    ],
+    open: [{ click: withText('[data-kesai-part="date-filter"] [data-kesai-item]', "Custom") }],
+  },
+  "medusa/order-summary": {
+    open: [{ click: q('[data-kesai-part="order-summary"] [data-kesai-expand]') }],
+  },
+  "medusa/order-timeline": {
+    hover: [{ hover: q('[data-kesai-part="order-timeline"] [data-kesai-item]') }],
+    focus: [{ focus: q('[data-kesai-part="order-timeline"] [data-kesai-expand]') }],
+    open: [{ click: q('[data-kesai-part="order-timeline"] [data-kesai-expand]') }],
+  },
+  "medusa/sidebar": {
+    focus: [{ focus: withText('[data-kesai-part="sidebar"] [data-kesai-item]', "Orders") }],
+  },
+  "plane/kanban-board": {
+    hover: [{ hover: withText("[data-kesai-item]", "ORB-17") }],
+    focus: [{ focus: q('[data-kesai-item][data-value="ORB-17"] .kkb-card-link') }],
+  },
+  "documenso/recipients-editor": {
+    hover: [{ hover: q(`${RECIPIENTS} [data-kesai-target~="hover"]`) }],
+    focus: [{ focus: q(`${RECIPIENTS} [data-kesai-target~="focus"]`) }],
+    open: [
+      {
+        click: q(`${RECIPIENTS} [data-kesai-target~="open"]`),
+        until: q(`${RECIPIENTS} [role="listbox"]`),
+      },
+    ],
+    filled: [
+      {
+        click: q(`${RECIPIENTS} [data-kesai-add]`),
+        until: () => document.querySelectorAll(`${RECIPIENTS} [data-kesai-item]`)[4],
+      },
+      { type: recipientInput(3, "Email"), text: "rui@achterberg.example" },
+      { type: recipientInput(3, "Name"), text: "Rui Achterberg" },
+    ],
+  },
+  "documenso/documents-table": {
+    hover: [{ hover: q('[data-kesai-part="documents-table"] [data-kesai-target~="hover"]') }],
+    focus: [{ focus: q('[data-kesai-part="documents-table"] [data-kesai-target~="focus"]') }],
+    // Only an unticked box: the state may run twice (React StrictMode) and must not untick.
+    selected: [1, 2].map((n) => ({
+      click: q(
+        `[data-kesai-part="documents-table"] tbody tr:nth-child(${n}) [role="checkbox"][aria-checked="false"]`,
+      ),
+    })),
+  },
+
+  "documenso/send-dialog": {
+    focus: [
+      { focus: q('[data-kesai-part="send-dialog"] [data-kesai-target~="focus"]'), select: true },
+    ],
+  },
+  "documenso/command-menu": {
+    filled: [{ type: q('[data-kesai-part="command-menu"] [data-kesai-input]'), text: "lease" }],
   },
   "umami/website-switcher": {
     hover: [{ point: q("[data-kesai-part] [data-kesai-item]") }],
@@ -303,9 +404,11 @@ async function run(step: Step) {
             ? step.click
             : "key" in step
               ? step.key
-              : "hold" in step
-                ? step.hold
-                : step.type;
+              : "draw" in step
+                ? step.draw
+                : "hold" in step
+                  ? step.hold
+                  : step.type;
   let el = find();
   for (let i = 0; !el && i < 40; i++) {
     await wait(50);
@@ -316,8 +419,10 @@ async function run(step: Step) {
     return true;
   }
   if (!(el instanceof HTMLElement)) return false;
-  if ("focus" in step) el.focus();
-  else if ("hover" in step) {
+  if ("focus" in step) {
+    el.focus();
+    if (step.select && el instanceof HTMLInputElement) el.select();
+  } else if ("hover" in step) {
     emulateHover();
     // A hovered element's ancestors match :hover too.
     for (let n: Element | null = el; n; n = n.parentElement) n.setAttribute("data-kesai-hover", "");
@@ -328,8 +433,9 @@ async function run(step: Step) {
       el.dispatchEvent(new PointerEvent(type, { ...at, pointerType: "mouse" }));
     for (const type of ["mouseover", "mouseenter", "mousemove"])
       el.dispatchEvent(new MouseEvent(type, at));
-  } else if ("click" in step) el.click();
-  else if ("key" in step) {
+  } else if ("click" in step) {
+    if (!step.until?.()) el.click();
+  } else if ("key" in step) {
     el.focus();
     for (let i = 0; i < 20 && !step.until(); i++) {
       el.dispatchEvent(
@@ -337,6 +443,34 @@ async function run(step: Step) {
       );
       await wait(30);
     }
+  } else if ("draw" in step) {
+    const r = el.getBoundingClientRect();
+    const pts = step.path.flatMap(([x0, y0], i) => {
+      // Fill in between the given points so the pad sees a dense stroke, as a real pointer gives.
+      const [x1, y1] = step.path[i + 1] ?? [x0, y0];
+      const n = i + 1 < step.path.length ? 3 : 1;
+      return Array.from({ length: n }, (_, k) => [
+        x0 + ((x1 - x0) * k) / n,
+        y0 + ((y1 - y0) * k) / n,
+      ]);
+    });
+    const fire = (type: string, [x, y]: number[]) =>
+      el.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          pointerId: 1,
+          pointerType: "mouse",
+          isPrimary: true,
+          button: type === "pointermove" ? -1 : 0,
+          buttons: type === "pointerup" ? 0 : 1,
+          clientX: r.left + x * r.width,
+          clientY: r.top + y * r.height,
+        }),
+      );
+    fire("pointerdown", pts[0]);
+    for (const p of pts.slice(1)) fire("pointermove", p);
+    fire("pointerup", pts[pts.length - 1]);
   } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
     el.focus();
     setValue(el, step.text);

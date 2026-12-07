@@ -1,0 +1,674 @@
+{
+  "capturedAt": "2026-12-07T04:44:21.044Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+      "line": 93,
+      "component": "EnvelopeEditorFieldDragDrop",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx#L93",
+      "text": "export const EnvelopeEditorFieldDragDrop = ({"
+    },
+    "tagged": {
+      "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+      "line": 252,
+      "component": "EnvelopeEditorFieldDragDrop",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx#L252",
+      "element": "div",
+      "text": "<div className=\"grid grid-cols-2 gap-x-2 gap-y-2.5\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "fields.field-palette.default.light.webp",
+      "box": {
+        "x": 0.7729,
+        "y": 0.2344,
+        "w": 0.2271,
+        "h": 0.4178
+      },
+      "rect": {
+        "x": 1121,
+        "y": 219,
+        "width": 319,
+        "height": 360
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.934,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "fields.field-palette.default.dark.webp",
+      "box": {
+        "x": 0.7729,
+        "y": 0.2344,
+        "w": 0.2271,
+        "h": 0.4178
+      },
+      "rect": {
+        "x": 1121,
+        "y": 219,
+        "width": 319,
+        "height": 360
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.908,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "fields.field-palette.hover.light.webp",
+      "box": {
+        "x": 0.7729,
+        "y": 0.2344,
+        "w": 0.2271,
+        "h": 0.4178
+      },
+      "rect": {
+        "x": 1121,
+        "y": 219,
+        "width": 319,
+        "height": 360
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.879,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the palette stands in the sidebar",
+    "focus": "not captured separately: checked by keyboard",
+    "selected": "not captured: a picked type follows the pointer as a ghost field until it is dropped",
+    "empty": "not applicable",
+    "loading": "not captured",
+    "error": "not applicable",
+    "filled": "not applicable",
+    "disabled": "not captured: the buttons turn off once the document is sent"
+  },
+  "keyboard": [
+    {
+      "id": "fld-controls-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": true,
+      "observed": {
+        "unnamed": [],
+        "total": 11
+      }
+    },
+    {
+      "id": "fld-focus-visible",
+      "check": "Every Tab stop in the part shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "stops": 11,
+        "missing": []
+      }
+    },
+    {
+      "id": "fld-selected-exposed",
+      "check": "After Enter on a field type, the picked button says so (aria-pressed or similar)",
+      "pass": false,
+      "note": "only data-selected=\"true\" marks it",
+      "observed": {
+        "pressed": null,
+        "checked": null,
+        "selected": null,
+        "data": "true"
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 6,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:44:13.502Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "section",
+        "property": "padding",
+        "value": "0px 16px",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx",
+          "line": 434
+        }
+      },
+      {
+        "element": "section",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "section",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "section",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "section",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "section",
+        "property": "height",
+        "value": "360px"
+      },
+      {
+        "element": "section",
+        "property": "width",
+        "value": "319px"
+      },
+      {
+        "element": "heading",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx",
+          "line": 435
+        }
+      },
+      {
+        "element": "heading",
+        "property": "fontWeight",
+        "value": "600",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx",
+          "line": 435
+        }
+      },
+      {
+        "element": "heading",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "heading",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "heading",
+        "property": "width",
+        "value": "287px"
+      },
+      {
+        "element": "grid",
+        "property": "gap",
+        "value": "10px 8px",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 252
+        }
+      },
+      {
+        "element": "grid",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "grid",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "grid",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "grid",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "grid",
+        "property": "height",
+        "value": "280px"
+      },
+      {
+        "element": "grid",
+        "property": "width",
+        "value": "287px"
+      },
+      {
+        "element": "button",
+        "property": "padding",
+        "value": "0px 16px",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      },
+      {
+        "element": "button",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      },
+      {
+        "element": "button",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "button",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "button",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "button",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "button",
+        "property": "border",
+        "value": "1px solid #e2e8f0",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      },
+      {
+        "element": "button",
+        "property": "height",
+        "value": "48px"
+      },
+      {
+        "element": "button",
+        "property": "width",
+        "value": "139.5px"
+      },
+      {
+        "element": "button-hover",
+        "property": "padding",
+        "value": "0px 16px",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      },
+      {
+        "element": "button-hover",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      },
+      {
+        "element": "button-hover",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "button-hover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "button-hover",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "button-hover",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "button-hover",
+        "property": "border",
+        "value": "1px solid #e2e8f0",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      },
+      {
+        "element": "button-hover",
+        "property": "height",
+        "value": "48px"
+      },
+      {
+        "element": "button-hover",
+        "property": "width",
+        "value": "139.5px"
+      },
+      {
+        "element": "section",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "grid",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "button",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "button",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      },
+      {
+        "element": "button-hover",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "button-hover",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark",
+        "source": {
+          "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx",
+          "line": 262
+        }
+      }
+    ],
+    "motion": [
+      {
+        "element": "button",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "button",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "button",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "button",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "button",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "button",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "button-hover",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "button-hover",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "button-hover",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "button-hover",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "button-hover",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "button-hover",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:44:13.528Z",
+    "elements": [
+      {
+        "element": "section",
+        "rect": {
+          "x": 0.0449,
+          "y": 0.0385,
+          "w": 0.9551,
+          "h": 0.9247
+        },
+        "variant": "light"
+      },
+      {
+        "element": "heading",
+        "rect": {
+          "x": 0.0928,
+          "y": 0.0385,
+          "w": 0.8593,
+          "h": 0.0514
+        },
+        "variant": "light"
+      },
+      {
+        "element": "grid",
+        "rect": {
+          "x": 0.0928,
+          "y": 0.1104,
+          "w": 0.8593,
+          "h": 0.7192
+        },
+        "variant": "light"
+      },
+      {
+        "element": "button",
+        "rect": {
+          "x": 0.5344,
+          "y": 0.1104,
+          "w": 0.4177,
+          "h": 0.1233
+        },
+        "variant": "light"
+      },
+      {
+        "element": "button-hover",
+        "rect": {
+          "x": 0.0928,
+          "y": 0.2594,
+          "w": 0.4177,
+          "h": 0.1233
+        },
+        "variant": "light"
+      },
+      {
+        "element": "section",
+        "rect": {
+          "x": 0.0449,
+          "y": 0.0385,
+          "w": 0.9551,
+          "h": 0.9247
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "heading",
+        "rect": {
+          "x": 0.0928,
+          "y": 0.0385,
+          "w": 0.8593,
+          "h": 0.0514
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "grid",
+        "rect": {
+          "x": 0.0928,
+          "y": 0.1104,
+          "w": 0.8593,
+          "h": 0.7192
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "button",
+        "rect": {
+          "x": 0.5344,
+          "y": 0.1104,
+          "w": 0.4177,
+          "h": 0.1233
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "button-hover",
+        "rect": {
+          "x": 0.0928,
+          "y": 0.2594,
+          "w": 0.4177,
+          "h": 0.1233
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/fields.field-palette.tab-through.light.webm",
+      "frames": [
+        "recordings/fields.field-palette.tab-through.01.light.webp",
+        "recordings/fields.field-palette.tab-through.02.light.webp",
+        "recordings/fields.field-palette.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus Signature"
+        },
+        {
+          "key": "Tab",
+          "note": "Next field type"
+        },
+        {
+          "key": "Tab",
+          "note": "Next field type"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 4747
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Signature"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Email"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Name"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:44:21.044Z"
+  },
+  "refusedHosts": []
+}

@@ -104,12 +104,17 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
         fs.rmSync(path.join(o.rendersDir, f));
     }
   }
+  // The capture clicked the trigger ("Status pressed: …"): open every state that way.
+  const clicked = part.states.some(
+    (s) => s.state === "default" && /\bpressed\b/i.test(s.note ?? ""),
+  );
   for (const st of part.states) {
     const phone = st.variant === "phone";
     const viewport = phone ? PHONE : part.viewport;
     // Render at the original's pixel density (desktop 1.5×, phone 2×), so the kit's render and
     // the original crop are the same size for the same CSS box.
-    const shotWidth = (await sharp(st.file).metadata()).width ?? viewport.width;
+    const meta = await sharp(st.file).metadata();
+    const shotWidth = meta.width ?? viewport.width;
     const dpr = Math.round((shotWidth / viewport.width) * 100) / 100;
     const ctx = await browser.newContext({
       viewport,
@@ -126,7 +131,7 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
       const page = await ctx.newPage();
       await page.goto(o.url, { waitUntil: "load", timeout: 60_000 });
       await applyTheme(page, st.variant);
-      const why = await driveState(page, o.adapter, st);
+      const why = await driveState(page, o.adapter, st, clicked);
       if (why) {
         perState.push(unreached(why));
         continue;
@@ -134,7 +139,11 @@ async function visual(browser: Browser, part: PartData, o: RunOptions, axeFound:
       const root = phone ? (o.adapter.phonePart ?? o.adapter.part) : o.adapter.part;
       const { shot, box } = await renderPart(page, root, st, dpr);
       const vp = page.viewportSize() ?? viewport;
-      const { w: ow, h: oh } = originalSizeFor(originalElementSize(st, vp), box);
+      // The box is a fraction of the shot, which can be shorter than the screen's own height
+      // (a part captured at 900 on a 1400-tall page).
+      const shotHeight = meta.height ? (meta.height * vp.width) / shotWidth : vp.height;
+      const original = originalElementSize(st, { width: vp.width, height: shotHeight });
+      const { w: ow, h: oh } = originalSizeFor(original, box);
       const ratio = (a: number, b: number) => (a && b ? Math.min(a, b) / Math.max(a, b) : 0);
       const size = Math.round(ratio(box.w, ow) * ratio(box.h, oh) * 1000) / 1000;
       const px = (w: number, h: number) => ({ w: Math.round(w), h: Math.round(h) });

@@ -2,17 +2,21 @@
  * Drives a render of the part into each captured state, using only the adapter. These are the
  * same recipes the capture used on the original (see each state's note in site.json):
  *
- *   default   opened from the trigger
- *   selected  Arrow Down ×3
+ *   default   opened from the trigger (clicked, in every state, when its note says "pressed")
+ *   selected  Arrow Down ×3 (the note's arrow), or the item the note names as chosen, clicked
  *   hover     pointer over the 4th row (a dialog: its first link or button)
  *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
- *   open      the first collapsed section's toggle (aria-expanded="false") clicked
+ *   open      the first collapsed section's toggle (aria-expanded="false") clicked, pointer away
  *   filled    the capture's query typed into the search field
  *
  * A kit may name the element a state acts on: `data-kesai-target="hover focus"` (space-separated
  * states). That element is then used, before any recipe below: pointed at (hover), given keyboard
  * focus (focus) or clicked (selected, open, filled). It lets a part whose capture acted on one
  * particular control (Cal.com's booker: "pointer over the next open day") be put in the same state.
+ * For filled, a drawing surface (a canvas or `data-kesai-pad`) gets a pointer stroke instead of a
+ * click (Documenso's signature pad), and a target with `data-kesai-fill="a|b"` is clicked and
+ * then each value is typed where focus lands, Tab between them (Documenso's "Add Signer", then an
+ * email and a name).
  *
  * A list part's focus note may name arrows instead ("Arrow Down twice: the highlight on the third
  * field"); they are pressed. `empty` types the note's query, like `filled`.
@@ -22,8 +26,10 @@
  *
  *   default   as loaded
  *   selected  the key in the note pressed on the page ("2"), or on a phone the named tool tapped
- *   hover     pointer over the tool the note names ("Pointer over the Ellipse tool")
- *   focus     Tab from the page start until a tool has keyboard focus
+ *   hover     pointer over the tool or card the note names ("Pointer over the Ellipse tool"); with
+ *             none named, over the row the note names ("the first …"), else the first row
+ *   focus     Tab from the page start until a tool (a card: its fold toggle) has keyboard focus
+ *   open      a card's first collapsed toggle (aria-expanded="false") clicked
  *
  * A standing table's notes name rows and cells instead:
  *
@@ -47,19 +53,22 @@ export function queryOf(note: string | undefined): string {
   return /typed\s+"([^"]+)"/i.exec(n)?.[1] ?? /"([^"]+)"\s+typed/i.exec(n)?.[1] ?? "a";
 }
 
-async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
-  if (!phone) {
+async function open(page: Page, a: Adapter, phone: boolean, click = false): Promise<void> {
+  if (!phone && !click) {
     await openPart(page, a);
     return;
   }
-  // No keyboard shortcut on a phone: tap the trigger.
+  // No keyboard shortcut on a phone: tap the trigger. Also used when the capture clicked it
+  // ("Status pressed: …"), since a keyboard open highlights the first row and a click doesn't.
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   await ensureClosed(page, a);
   await page
-    .locator(a.phoneTrigger ?? a.trigger)
+    .locator((phone && a.phoneTrigger) || a.trigger)
     .first()
     .click();
   await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
+  // The pointer leaves the trigger, so its hover fill doesn't stay in the picture.
+  if (!phone) await page.mouse.move(2, 2);
   await page.waitForTimeout(500);
 }
 
@@ -70,6 +79,11 @@ export function arrowOf(note: string | undefined): { key: string; times: number 
   const dir = m[1].toLowerCase();
   const times = m[2]?.toLowerCase() === "twice" ? 2 : m[3] ? Number(m[3]) : 1;
   return { key: `Arrow${dir[0]?.toUpperCase()}${dir.slice(1)}`, times };
+}
+
+/** The item a selected state's note names as chosen: `Last 7 days chosen: its dot shows` → "Last 7 days". */
+export function chosenOf(note: string | undefined): string | null {
+  return /^(.+?) chosen\b/i.exec(note ?? "")?.[1]?.trim() ?? null;
 }
 
 const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
@@ -85,7 +99,7 @@ export function ordinalOf(note: string | undefined): number | null {
 export function toolOf(note: string | undefined): string | null {
   const n = note ?? "";
   return (
-    /over the ([\w-]+(?: [\w-]+)?) tool/i.exec(n)?.[1] ??
+    /over the ([\w-]+(?: [\w-]+)?) (?:tool|card)/i.exec(n)?.[1] ??
     /^([\w-]+(?: [\w-]+)?) made the active tool/i.exec(n)?.[1] ??
     null
   );
@@ -215,18 +229,39 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
     }
     case "hover": {
       const name = toolOf(state.note);
-      const tool = name ? await itemNamed(page, a, name) : null;
-      if (!tool) return `no tool named "${name ?? "?"}" to point at`;
+      if (!name) {
+        // Not a toolbar: the row the note names ("the first relative time"), else the first.
+        const row = page
+          .locator(a.part)
+          .first()
+          .locator(a.item)
+          .nth(ordinalOf(state.note) ?? 0);
+        if (!(await row.count())) return "the part has nothing to hover";
+        await row.hover();
+        return null;
+      }
+      const tool = await itemNamed(page, a, name);
+      if (!tool) return `no tool named "${name}" to point at`;
       await tool.hover();
+      return null;
+    }
+    case "open": {
+      // A card with a fold (a breakdown, "Show more"): its first collapsed toggle, clicked.
+      const toggle = page.locator(a.part).first().locator(a.expand).first();
+      if (!(await toggle.count())) return "the part has no collapsible section (no expand toggle)";
+      await toggle.click();
+      await page.mouse.move(2, 2);
       return null;
     }
     case "focus": {
       await page.mouse.move(2, 2);
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");
+        // A tool, or (a card) its fold toggle: the first one Tab lands on.
         const on = await page.evaluate(
-          ({ p, item }) => !!document.activeElement?.closest(`${p} ${item}`),
-          { p: a.part, item: a.item },
+          ({ p, item, expand }) =>
+            !!document.activeElement?.closest(`${p} ${item}, ${p} ${expand}`),
+          { p: a.part, item: a.item, expand: a.expand },
         );
         if (on) return null;
       }
@@ -235,6 +270,29 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
     default:
       return `no recipe for the "${state.state}" state of a standing part`;
   }
+}
+
+/** A signature-like stroke across a drawing surface, with the pointer. */
+async function strokeAcross(page: Page, target: ReturnType<Page["locator"]>): Promise<void> {
+  const box = await target.boundingBox();
+  if (!box) return;
+  const y = box.y + box.height * 0.6;
+  await page.mouse.move(box.x + box.width * 0.2, y);
+  await page.mouse.down();
+  for (const [fx, dy] of [
+    [0.25, -0.25],
+    [0.3, 0.1],
+    [0.36, -0.2],
+    [0.42, 0.05],
+    [0.5, -0.15],
+    [0.58, 0.08],
+    [0.66, -0.1],
+    [0.78, 0],
+  ] as const)
+    await page.mouse.move(box.x + box.width * fx, y + box.height * dy, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  await page.mouse.move(2, 2);
 }
 
 /** The kit's own target for a state (`data-kesai-target`), driven as that state's action. */
@@ -251,9 +309,30 @@ async function targetState(page: Page, a: Adapter, state: string): Promise<boole
       await page.keyboard.press("Shift");
       await target.focus();
       return true;
-    case "selected":
+    case "filled": {
+      if (
+        await target.evaluate((e) => e.tagName === "CANVAS" || e.hasAttribute("data-kesai-pad"))
+      ) {
+        await strokeAcross(page, target);
+        return true;
+      }
+      const fill = await target.getAttribute("data-kesai-fill");
+      await target.click();
+      for (const [i, value] of (fill ? fill.split("|") : []).entries()) {
+        if (i) await page.keyboard.press("Tab");
+        await page.keyboard.type(value);
+      }
+      await page.mouse.move(2, 2);
+      return true;
+    }
+    case "selected": {
+      // Every marked element, in order: a capture may select more than one (two table rows).
+      const all = page.locator(`${a.part} [data-kesai-target~="selected"]`);
+      for (let i = 0; i < (await all.count()); i++) await all.nth(i).click();
+      await page.mouse.move(2, 2);
+      return true;
+    }
     case "open":
-    case "filled":
       await target.click();
       await page.mouse.move(2, 2);
       return true;
@@ -267,6 +346,8 @@ export async function driveState(
   page: Page,
   a: Adapter,
   state: OriginalState,
+  /** Open with a click (as the capture did) rather than from the keyboard. */
+  clicked = false,
 ): Promise<string | null> {
   const phone = state.variant === "phone";
   if (phone && a.phonePart) a = { ...a, part: a.phonePart };
@@ -279,7 +360,7 @@ export async function driveState(
     await page.waitForTimeout(600);
     return null;
   }
-  await open(page, a, phone);
+  await open(page, a, phone, clicked);
   const part = page.locator(a.part).first();
   if (state.state !== "default" && (await targetState(page, a, state.state))) {
     await page.addStyleTag({ content: FREEZE_CSS });
@@ -291,6 +372,14 @@ export async function driveState(
       break;
     case "selected": {
       // The note's arrow ("Arrow Right once", "Arrow Down ×2"), else Arrow Down ×3 (a list).
+      // A preset the note names as chosen ("Last 7 days chosen: …") is clicked, pointer away.
+      const chosen = chosenOf(state.note);
+      const pick = chosen ? await itemNamed(page, a, chosen) : null;
+      if (pick) {
+        await pick.click();
+        await page.mouse.move(2, 2);
+        break;
+      }
       const arrow = arrowOf(state.note);
       for (let i = 0; i < arrow.times; i++) await page.keyboard.press(arrow.key);
       break;
@@ -336,6 +425,8 @@ export async function driveState(
       const toggle = part.locator(a.expand).first();
       if (!(await toggle.count())) return "the part has no collapsible section (no expand toggle)";
       await toggle.click();
+      // As the captures do: the pointer leaves, so the toggle isn't caught mid-hover.
+      await page.mouse.move(2, 2);
       break;
     }
     case "empty":

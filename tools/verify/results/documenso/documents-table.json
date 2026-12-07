@@ -1,0 +1,854 @@
+{
+  "behaviour": {
+    "passed": 11,
+    "total": 11,
+    "checks": [
+      {
+        "id": "tbl-headers",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-select-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-select-space",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-title-link",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-recipients-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-row-menu-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-row-menu-keyboard",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-pager-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tbl-focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.96
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.96
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 358,
+            "h": 746
+          },
+          "original": {
+            "w": 358,
+            "h": 746
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 1216,
+            "h": 698
+          },
+          "original": {
+            "w": 1216,
+            "h": 698
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T05:12:35.478Z",
+  "kitHash": "kh1:sha256:19922ba6b89369f437dafdcb5361e6b312601476c09fbed1de4bfab0ba28bd53",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/documents-table/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/documents-table/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/documenso/documents-table/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/documents-table/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/documents-table/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/documents-table/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/documents-table/kit-focus-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/documenso/documents-table/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/documenso/documents-table/kit-selected-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 6,
+      "total": 11,
+      "checks": [
+        {
+          "id": "tbl-headers",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-select-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-select-space",
+          "pass": false,
+          "note": "row aria-checked true, select-all aria-checked false",
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-title-link",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-recipients-named",
+          "pass": false,
+          "note": "the first row's avatar stack reads \"JB IO SW TV\"",
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-row-menu-named",
+          "pass": false,
+          "note": "8 of 8 row menu buttons have no name (an icon only ⋯)",
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-row-menu-keyboard",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-pager-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tbl-focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T05:12:42.305Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3496/demo/?part=documenso/documents-table&embed",
+      "checkedAt": "2026-12-07T05:12:35.478Z",
+      "kitHash": "kh1:sha256:19922ba6b89369f437dafdcb5361e6b312601476c09fbed1de4bfab0ba28bd53",
+      "behaviour": {
+        "passed": 11,
+        "total": 11,
+        "checks": [
+          {
+            "id": "tbl-headers",
+            "pass": true,
+            "observed": {
+              "heads": [
+                "Select all",
+                "Created",
+                "Title",
+                "Sender",
+                "Recipient",
+                "Status",
+                "Actions"
+              ],
+              "cells": 7
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-select-named",
+            "pass": true,
+            "observed": {
+              "head": "Select all",
+              "row": "Select row"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-select-space",
+            "pass": true,
+            "observed": {
+              "row": "true",
+              "all": "mixed"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-title-link",
+            "pass": true,
+            "observed": {
+              "href": "#doc-101",
+              "name": "Venue hire agreement – Saltmarsh Hall",
+              "moved": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-recipients-named",
+            "pass": true,
+            "observed": {
+              "name": "Recipients: Jonah Bramwell, Ines Okafor-Lind, Sam Whitlock, Tess Varga"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-row-menu-named",
+            "pass": true,
+            "observed": {
+              "names": [
+                "More actions for Venue hire agreement – Saltmarsh Hall",
+                "More actions for Photography licence – Spring catalogue",
+                "More actions for Freelance services contract – R. Achterberg",
+                "More actions for Workshop booking terms",
+                "More actions for Studio lease renewal 2027",
+                "More actions for Mutual NDA – Copperleaf Labs",
+                "More actions for Equipment loan form – lighting kit",
+                "More actions for Catering quote acceptance"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-row-menu-keyboard",
+            "pass": true,
+            "observed": {
+              "opened": true,
+              "inside": true,
+              "back": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-pager-named",
+            "pass": true,
+            "observed": {
+              "names": [
+                "Go to first page",
+                "Go to previous page",
+                "Go to next page",
+                "Go to last page"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-focus-visible",
+            "pass": true,
+            "observed": {
+              "stops": 39,
+              "missing": []
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "selected.light",
+                "selected.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "focus.light",
+                "focus.dark",
+                "selected.light",
+                "selected.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.98,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 97,
+            "structure": 0.987,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 358,
+                "h": 746
+              },
+              "original": {
+                "w": 358,
+                "h": 746
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.993,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.981,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.979,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 96,
+            "structure": 0.979,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1216,
+                "h": 698
+              },
+              "original": {
+                "w": 1216,
+                "h": 698
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-row",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select all, not checked"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select row, not checked"
+            ]
+          },
+          {
+            "key": "Space",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Venue hire agreement – Saltmarsh Hall"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Recipients: Jonah Bramwell, Ines Okafor-Lind, Sam Whitlock, Tess Varga, not expanded, has popup dialog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Edit"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, More actions for Venue hire agreement – Saltmarsh Hall, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T05:12:42.286Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/documenso/site.json",
+      "checkedAt": "2026-12-07T05:12:42.305Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 11,
+        "checks": [
+          {
+            "id": "tbl-headers",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-select-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-select-space",
+            "pass": false,
+            "note": "row aria-checked true, select-all aria-checked false",
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-title-link",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-recipients-named",
+            "pass": false,
+            "note": "the first row's avatar stack reads \"JB IO SW TV\"",
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-row-menu-named",
+            "pass": false,
+            "note": "8 of 8 row menu buttons have no name (an icon only ⋯)",
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-row-menu-keyboard",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-pager-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "tbl-focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through-row",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select all, on, not checked"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select row, on, not checked"
+            ]
+          },
+          {
+            "key": "Space",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select row, on, checked"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Venue hire agreement – Saltmarsh Hall"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, JB IO SW TV, not expanded, has popup dialog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Edit"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T03:59:08.960Z"
+      }
+    }
+  ]
+}

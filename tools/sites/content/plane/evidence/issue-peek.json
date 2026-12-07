@@ -1,0 +1,687 @@
+{
+  "capturedAt": "2026-12-07T05:07:49.849Z",
+  "instance": {
+    "tag": "v1.5.1",
+    "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/components/issues/peek-overview/view.tsx",
+      "line": 48,
+      "component": "IssueView",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/peek-overview/view.tsx#L48",
+      "text": "export const IssueView = observer(function IssueView(props: IIssueView) {"
+    },
+    "tagged": {
+      "path": "apps/web/components/issues/peek-overview/view.tsx",
+      "line": 150,
+      "component": "IssueView",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/peek-overview/view.tsx#L150",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "peek.issue-peek.default.light.webp",
+      "box": {
+        "x": 0.5,
+        "y": 0.0456,
+        "w": 0.4938,
+        "h": 0.9444
+      },
+      "rect": {
+        "x": 720,
+        "y": 41,
+        "width": 711,
+        "height": 850
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.97,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "peek.issue-peek.default.dark.webp",
+      "box": {
+        "x": 0.5,
+        "y": 0.0456,
+        "w": 0.4938,
+        "h": 0.9444
+      },
+      "rect": {
+        "x": 720,
+        "y": 41,
+        "width": 711,
+        "height": 850
+      },
+      "background": {
+        "pass": true,
+        "measured": "#141415",
+        "observed": "#141415",
+        "share": 0.957,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "peek.issue-peek.default.phone.webp",
+      "box": {
+        "x": 0.0231,
+        "y": 0.0486,
+        "w": 0.9538,
+        "h": 0.9408
+      },
+      "rect": {
+        "x": 9,
+        "y": 41,
+        "width": 372,
+        "height": 794
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.964,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "peek.issue-peek.hover.light.webp",
+      "box": {
+        "x": 0.5,
+        "y": 0.0456,
+        "w": 0.4938,
+        "h": 0.9444
+      },
+      "rect": {
+        "x": 720,
+        "y": 41,
+        "width": 711,
+        "height": 850
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.97,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the peek is the open state; closed there is no part",
+    "focus": "not captured: opening leaves focus on the row in the list, not in the peek",
+    "loading": "not captured: the work item is already in the store when the peek opens",
+    "empty": "not applicable",
+    "error": "not applicable",
+    "filled": "not captured",
+    "selected": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into it",
+      "pass": false,
+      "note": "focus stayed on a \"ORB-17Cache job attachments for offline viewingBacklogMedium\"",
+      "observed": {
+        "tag": "a",
+        "name": "ORB-17Cache job attachments for offline viewingBacklogMedium",
+        "src": "packages/blocks/src/layout/control-link/control-link.tsx:48"
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "It has an accessible name",
+      "pass": false,
+      "note": "no aria-label, and aria-labelledby names nothing",
+      "observed": {
+        "role": null,
+        "label": null,
+        "labelledbyText": null
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside it",
+      "pass": false,
+      "note": "focus left it on 15 of 15 presses, to State, Backlog, Priority, Medium, Dec 08 - 16, 2026",
+      "observed": {
+        "out": [
+          "Tab → State, Backlog",
+          "Tab → Priority, Medium",
+          "Tab → Dec 08 - 16, 2026",
+          "Tab → Assignees, priya",
+          "Tab → Modules, Offline sync",
+          "Tab → Cycle, Sprint 15",
+          "Tab → Labels, Performance, Offline",
+          "Tab → More actions",
+          "Tab → ORB-12Badge count on the app iconBacklogNoneStart dateDue da",
+          "Tab → State, Backlog",
+          "Tab → Priority, None",
+          "Tab → Start date",
+          "Shift+Tab → Priority, None",
+          "Shift+Tab → State, Backlog",
+          "Shift+Tab → ORB-12Badge count on the app iconBacklogNoneStart dateDue da"
+        ]
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to what opened it",
+      "pass": true,
+      "observed": {
+        "tag": "a",
+        "name": "ORB-17Cache job attachments for offline viewingBacklogMedium",
+        "src": "packages/blocks/src/layout/control-link/control-link.tsx:48"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control Tab reaches inside it shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "missing": []
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          "#drag-handle"
+        ]
+      },
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "nodes": 1,
+        "targets": [
+          "h5"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 1,
+        "targets": [
+          "input[type=\"file\"]"
+        ]
+      }
+    ],
+    "passes": 28,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T05:07:32.351Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "panel",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "panel",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "panel",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "panel",
+        "property": "lineHeight",
+        "value": "21.56px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "panel",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.12) 0px 4px 8px 0px, rgba(16, 24, 40, 0.12) 0px 6px 12px 0px, rgba(16, 24, 40, 0.12) 0px 1px 16px 0px"
+      },
+      {
+        "element": "panel",
+        "property": "height",
+        "value": "850px"
+      },
+      {
+        "element": "panel",
+        "property": "width",
+        "value": "711px"
+      },
+      {
+        "element": "header",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/components/issues/peek-overview/header.tsx",
+          "line": 171
+        }
+      },
+      {
+        "element": "header",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "header",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "header",
+        "property": "lineHeight",
+        "value": "21.56px"
+      },
+      {
+        "element": "header",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "header",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "header",
+        "property": "width",
+        "value": "100px"
+      },
+      {
+        "element": "close",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "close",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "close",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "close",
+        "property": "lineHeight",
+        "value": "21.56px"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#313435"
+      },
+      {
+        "element": "close",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "close",
+        "property": "width",
+        "value": "28px"
+      },
+      {
+        "element": "title",
+        "property": "padding",
+        "value": "0px 12px"
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "20px"
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "600"
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "25px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "25px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "658px"
+      },
+      {
+        "element": "property-row",
+        "property": "padding",
+        "value": "0px 10px"
+      },
+      {
+        "element": "property-row",
+        "property": "gap",
+        "value": "6px"
+      },
+      {
+        "element": "property-row",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "property-row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "property-row",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "property-row",
+        "property": "lineHeight",
+        "value": "21.56px"
+      },
+      {
+        "element": "property-row",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "property-row",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "property-row",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "property-row",
+        "property": "width",
+        "value": "122.8px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#141415",
+        "variant": "dark"
+      },
+      {
+        "element": "header",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "property": "color",
+        "value": "#cacdce",
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "property-row",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "panel",
+        "property": "all",
+        "durationMs": 300,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "close",
+        "property": "all",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "property-row",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "property-row",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "property-row",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "property-row",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T05:07:32.490Z",
+    "elements": [
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9995,
+          "h": 0.9996
+        },
+        "variant": "light"
+      },
+      {
+        "element": "header",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0184,
+          "w": 0.1406,
+          "h": 0.0329
+        },
+        "variant": "light"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0184,
+          "w": 0.0394,
+          "h": 0.0329
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0295,
+          "y": 0.1455,
+          "w": 0.925,
+          "h": 0.0294
+        },
+        "variant": "light"
+      },
+      {
+        "element": "property-row",
+        "rect": {
+          "x": 0.0351,
+          "y": 0.1961,
+          "w": 0.1726,
+          "h": 0.0376
+        },
+        "variant": "light"
+      },
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9995,
+          "h": 0.9996
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "header",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0184,
+          "w": 0.1406,
+          "h": 0.0329
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "close",
+        "rect": {
+          "x": 0.0239,
+          "y": 0.0184,
+          "w": 0.0394,
+          "h": 0.0329
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0295,
+          "y": 0.1455,
+          "w": 0.925,
+          "h": 0.0294
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "property-row",
+        "rect": {
+          "x": 0.0351,
+          "y": 0.1961,
+          "w": 0.1726,
+          "h": 0.0376
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/peek.issue-peek.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/peek.issue-peek.open-tab-escape.01.light.webp",
+        "recordings/peek.issue-peek.open-tab-escape.02.light.webp",
+        "recordings/peek.issue-peek.open-tab-escape.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Enter on ORB-17 in the list opens the peek; focus stays on the row"
+        },
+        {
+          "key": "Tab",
+          "note": "Tab moves on through the list's pills, not into the peek"
+        },
+        {
+          "key": "Escape",
+          "note": "Escape closes the peek"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 11026
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "link, ORB-17 Cache job attachments for offline viewing Backlog Medium Dec 08 - 16, 2026 priya Offline sync Sprint 15 2 labels"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, State, Backlog, not expanded, has popup listbox"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "link, ORB-17 Cache job attachments for offline viewing Backlog Medium Dec 08 - 16, 2026 priya Offline sync Sprint 15 2 labels"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T05:07:49.849Z"
+  },
+  "refusedHosts": []
+}

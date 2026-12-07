@@ -16,6 +16,10 @@ import CalcomNewEventTypeDemo from "./demos/calcom-new-event-type";
 import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
 import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
+import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
+import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
+import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
+import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
@@ -25,6 +29,16 @@ import FormbricksResponseFilterDemo from "./demos/formbricks-response-filter";
 import FormbricksShareModalDemo from "./demos/formbricks-share-modal";
 import FormbricksSurveyActionsDemo from "./demos/formbricks-survey-actions";
 import FormbricksSurveyListDemo from "./demos/formbricks-survey-list";
+import MedusaCommandBarDemo from "./demos/medusa-command-bar";
+import MedusaCreateProductDemo from "./demos/medusa-create-product";
+import MedusaDateFilterDemo from "./demos/medusa-date-filter";
+import MedusaFilterMenuDemo from "./demos/medusa-filter-menu";
+import MedusaOrderSummaryDemo from "./demos/medusa-order-summary";
+import MedusaOrderTimelineDemo from "./demos/medusa-order-timeline";
+import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
+import MedusaSearchDemo from "./demos/medusa-search";
+import MedusaSidebarDemo from "./demos/medusa-sidebar";
+import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
@@ -42,6 +56,20 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
+  "medusa/command-bar": "Medusa command bar",
+  "medusa/create-product": "Medusa create product",
+  "medusa/date-filter": "Medusa date filter",
+  "medusa/filter-menu": "Medusa filter menu",
+  "medusa/order-summary": "Medusa order summary",
+  "medusa/order-timeline": "Medusa order timeline",
+  "medusa/prompt-dialog": "Medusa delete prompt",
+  "medusa/search": "Medusa search",
+  "medusa/sidebar": "Medusa sidebar",
+  "plane/kanban-board": "Plane kanban board",
+  "documenso/recipients-editor": "Documenso recipients editor",
+  "documenso/documents-table": "Documenso documents table",
+  "documenso/send-dialog": "Documenso send dialog",
+  "documenso/command-menu": "Documenso command menu",
   "calcom/booker": "Cal.com booker",
   "calcom/weekly-schedule": "Cal.com weekly hours",
   "calcom/date-override": "Cal.com date override",
@@ -73,6 +101,20 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
+  "medusa/command-bar": MedusaCommandBarDemo,
+  "medusa/create-product": MedusaCreateProductDemo,
+  "medusa/date-filter": MedusaDateFilterDemo,
+  "medusa/filter-menu": MedusaFilterMenuDemo,
+  "medusa/order-summary": MedusaOrderSummaryDemo,
+  "medusa/order-timeline": MedusaOrderTimelineDemo,
+  "medusa/prompt-dialog": MedusaPromptDialogDemo,
+  "medusa/search": MedusaSearchDemo,
+  "medusa/sidebar": MedusaSidebarDemo,
+  "plane/kanban-board": PlaneKanbanBoardDemo,
+  "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
+  "documenso/documents-table": DocumensoDocumentsTableDemo,
+  "documenso/send-dialog": DocumensoSendDialogDemo,
+  "documenso/command-menu": DocumensoCommandMenuDemo,
   "calcom/booker": CalcomBookerDemo,
   "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
   "calcom/date-override": CalcomDateOverrideDemo,

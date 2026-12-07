@@ -1,0 +1,236 @@
+{
+  "site": "medusa",
+  "repo": "https://github.com/medusajs/medusa",
+  "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0",
+  "generatedAt": "2026-12-07T05:07:13.454Z",
+  "files": {
+    "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/common/form/form.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/common/skeleton/skeleton.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/common/switch-box/switch-box.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/data-grid/components/data-grid-root.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/inputs/handle-input/handle-input.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/layout/nav-item/nav-item.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/layout/shell/shell.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/layout/user-menu/user-menu.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/modals/route-focus-modal/route-focus-modal.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/search/search.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/components/table/data-table/data-table-filter/filter-chip.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/providers/search-provider/search-provider.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/orders/order-detail/components/order-activity-section/order-activity-section.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/orders/order-detail/components/order-activity-section/order-timeline.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/components/product-create-details-general-section/product-create-general-section.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/components/product-create-details-variant-section/product-create-details-variant-section.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-details-form/product-create-details-form.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/components/product-create-form/product-create-form.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/admin/dashboard/src/routes/products/product-create/product-create.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/admin/dashboard"
+    },
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui-preset"
+    },
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui-preset"
+    },
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui-preset"
+    },
+    "packages/design-system/ui/src/blocks/data-table/data-table.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/avatar/avatar.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/badge/badge.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/button/button.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/command-bar/command-bar.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/container/container.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/date-picker/date-picker-button.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/date-picker/date-picker-field.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/date-picker/date-picker.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/divider/divider.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/dropdown-menu/dropdown-menu.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/focus-modal/focus-modal.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/heading/heading.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/hint/hint.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/input/input.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/kbd/kbd.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/label/label.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/popover/popover.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/prompt/prompt.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/switch/switch.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/text/text.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/textarea/textarea.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/components/tooltip/tooltip.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/hooks/use-prompt/render-prompt.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/hooks/use-prompt/use-prompt.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/utils/clx.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    },
+    "packages/design-system/ui/src/utils/is-input-element.ts": {
+      "licence": "MIT",
+      "evidence": "LICENSE at packages/design-system/ui"
+    }
+  }
+}

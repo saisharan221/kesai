@@ -1,0 +1,59 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/order-timeline.json",
+  "registryPath": "r/medusa/order-timeline.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/order-timeline.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-order-timeline.tsx",
+    "tests/order-timeline.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "expand-keeps-focus",
+      "note": "Show more removes itself as it opens; focus moves to the first event it revealed instead of falling to the page body."
+    },
+    {
+      "check": "events-are-a-list",
+      "note": "The events are an ordered list, one item per event."
+    },
+    {
+      "check": "full-time-reachable",
+      "note": "Each time is a <time datetime> with the full date as hidden text, so it isn't only in a pointer-hover tooltip."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <OrderTimeline events={…}> newest first, each with a title, time and optional detail; past three events the middle ones fold behind Show more.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
+  "sourceFiles": [
+    "packages/admin/dashboard/src/routes/orders/order-detail/components/order-activity-section/order-timeline.tsx",
+    "packages/admin/dashboard/src/routes/orders/order-detail/components/order-activity-section/order-activity-section.tsx",
+    "packages/design-system/ui/src/components/tooltip/tooltip.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "Tooltip, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:53da6d79e9696fe9664234b20e012be7090cb53f42050893ac3e287d88144335"
+}

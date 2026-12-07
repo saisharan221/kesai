@@ -1,0 +1,45 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "table"
+  },
+  "registryUrl": "http://localhost:3421/r/documenso/documents-table.json",
+  "registryPath": "r/documenso/documents-table.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/documenso/documents-table.json",
+  "files": [
+    "components/documenso-documents-table.tsx",
+    "tests/documents-table.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "tbl-select-space",
+      "note": "Space on a row checkbox selects only that row and the header box reads \"mixed\"; Documenso's header box stays \"not checked\"."
+    },
+    {
+      "check": "tbl-recipients-named",
+      "note": "The avatar stack is named \"Recipients: Jonah Bramwell, Ines Okafor-Lind, …\"; Documenso reads it as bare initials."
+    },
+    {
+      "check": "tbl-row-menu-named",
+      "note": "Each ⋯ is named \"More actions for <title>\"; Documenso's are unnamed icon buttons."
+    },
+    {
+      "check": "button-name",
+      "note": "Same fix as tbl-row-menu-named, as axe reports it."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: the initials on three avatar fills are a little darker (#985d06, #4461a8, #3f7c14) to reach 4.5:1."
+    }
+  ],
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "wiring": "Works unwired with eight fictional rows. Pass documents, onAction(id, action) and onBulk(action, ids); titles link to each row's href.",
+  "theme": "Documenso's measured look as scoped --kdt-* variables (light, and dark via .dark or the system). Initials darkened for 4.5:1: waiting #985d06, opened #4461a8, done #3f7c14.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/documents-table.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:19922ba6b89369f437dafdcb5361e6b312601476c09fbed1de4bfab0ba28bd53"
+}
