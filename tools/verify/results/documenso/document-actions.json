@@ -46,7 +46,7 @@
     ]
   },
   "visual": {
-    "score": 0.87,
+    "score": 0.89,
     "perState": [
       {
         "state": "default",
@@ -66,12 +66,12 @@
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.82
+        "score": 0.89
       },
       {
         "state": "hover",
         "variant": "dark",
-        "score": 0.83
+        "score": 0.87
       }
     ],
     "size": {
@@ -142,8 +142,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T05:13:50.454Z",
-  "kitHash": "kh1:sha256:ef904577c09417a1e40c216c07c6bc45968c88bb5f863d262076b0beabf472de",
+  "checkedAt": "2026-12-07T08:35:24.025Z",
+  "kitHash": "kh1:sha256:53f1a6c2e697cdd88fbc82e0b8d62744b9546a9d9597a62638c564202890e82e",
   "renders": [
     {
       "state": "default",
@@ -220,15 +220,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T05:13:55.353Z"
+    "checkedAt": "2026-12-07T08:35:28.909Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/document-actions&embed",
-      "checkedAt": "2026-12-07T05:13:50.454Z",
-      "kitHash": "kh1:sha256:ef904577c09417a1e40c216c07c6bc45968c88bb5f863d262076b0beabf472de",
+      "checkedAt": "2026-12-07T08:35:24.025Z",
+      "kitHash": "kh1:sha256:53f1a6c2e697cdd88fbc82e0b8d62744b9546a9d9597a62638c564202890e82e",
       "behaviour": {
         "passed": 8,
         "total": 8,
@@ -317,7 +317,7 @@
         ]
       },
       "visual": {
-        "score": 87,
+        "score": 89,
         "perState": [
           {
             "state": "default",
@@ -382,9 +382,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 82,
-            "structure": 0.885,
-            "colour": 0.992,
+            "score": 89,
+            "structure": 0.934,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -402,9 +402,9 @@
           {
             "state": "hover",
             "variant": "dark",
-            "score": 83,
-            "structure": 0.89,
-            "colour": 0.994,
+            "score": 87,
+            "structure": 0.92,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -453,14 +453,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T05:13:55.335Z"
+        "checkedAt": "2026-12-07T08:35:28.842Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T05:13:55.353Z",
+      "checkedAt": "2026-12-07T08:35:28.909Z",
       "behaviour": {
         "passed": 8,
         "total": 8,

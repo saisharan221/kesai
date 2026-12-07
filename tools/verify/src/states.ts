@@ -54,6 +54,8 @@ async function open(page: Page, a: Adapter, phone: boolean, click = false): Prom
     .first()
     .click();
   await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
+  // The pointer leaves the trigger, so its hover fill doesn't stay in the picture.
+  if (!phone) await page.mouse.move(2, 2);
   await page.waitForTimeout(500);
 }
 

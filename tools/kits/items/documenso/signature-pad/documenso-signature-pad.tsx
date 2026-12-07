@@ -136,7 +136,6 @@ const CSS = `
   border: 1px solid var(--ksp-border); border-radius: 8px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   font-family: var(--ksp-font); font-size: 14px; line-height: 20px;
-  -webkit-font-smoothing: antialiased;
 }
 @media (max-width: 639.98px) {
   .ksp-dialog { border-radius: 0 0 12px 12px; }

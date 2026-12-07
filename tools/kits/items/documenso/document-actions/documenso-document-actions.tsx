@@ -182,7 +182,8 @@ const CSS = `
   background: var(--kda-hl-bg); color: var(--kda-hl-text);
 }
 .kda-item[data-disabled] { opacity: 0.5; pointer-events: none; }
-.kda-item:focus-visible { box-shadow: inset 0 0 0 1px var(--kda-ring); }
+/* A ring only while the keyboard drives the menu; the pointer gets the fill alone. */
+.kda-menu[data-kbd] .kda-item:focus-visible { box-shadow: inset 0 0 0 1px var(--kda-ring); }
 `;
 
 const FONTS_HREF = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap";
@@ -224,6 +225,7 @@ export function DocumentActionsMenu({
   useKitStyles(loadFonts);
   const uid = React.useId();
   const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const [kbd, setKbd] = React.useState(false);
   // Resolved after mount, before paint: the portal waits for it, so a menu that is open on load
   // mounts once, in the right place.
   const [landmark, setLandmark] = React.useState<HTMLElement | null | undefined>(undefined);
@@ -259,6 +261,8 @@ export function DocumentActionsMenu({
         <DropdownMenuPrimitive.Trigger
           ref={triggerRef}
           className="kda-trigger"
+          onKeyDown={() => setKbd(true)}
+          onPointerDown={() => setKbd(false)}
           aria-label={`More actions for ${doc.title}`}
           data-kesai-trigger=""
         >
@@ -269,6 +273,11 @@ export function DocumentActionsMenu({
         <DropdownMenuPrimitive.Portal container={mountIn ?? undefined}>
           <DropdownMenuPrimitive.Content
             className="kda kda-menu"
+            data-kbd={kbd ? "" : undefined}
+            onKeyDown={() => setKbd(true)}
+            onPointerMove={(e) => {
+              if (e.pointerType === "mouse") setKbd(false);
+            }}
             data-kesai-part="document-actions"
             side="bottom"
             align={align}

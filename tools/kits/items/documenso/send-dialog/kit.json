@@ -11,7 +11,16 @@
     "item": "dialog"
   },
   "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "aria-valid-attr-value",
+      "note": "The tab's aria-controls points only at a panel that exists."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: in light the unchosen tab text is #556170 (not #64748b) for 4.5:1 on the track."
+    }
+  ],
   "cleanRoom": {
     "specPath": "tools/kits/specs/documenso/send-dialog.md",
     "builderSawSource": false

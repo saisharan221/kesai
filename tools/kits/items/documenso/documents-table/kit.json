@@ -11,7 +11,28 @@
     "item": "table"
   },
   "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "tbl-select-space",
+      "note": "Space on a row checkbox selects only that row and the header box reads \"mixed\"; Documenso's header box stays \"not checked\"."
+    },
+    {
+      "check": "tbl-recipients-named",
+      "note": "The avatar stack is named \"Recipients: Jonah Bramwell, Ines Okafor-Lind, …\"; Documenso reads it as bare initials."
+    },
+    {
+      "check": "tbl-row-menu-named",
+      "note": "Each ⋯ is named \"More actions for <title>\"; Documenso's are unnamed icon buttons."
+    },
+    {
+      "check": "button-name",
+      "note": "Same fix as tbl-row-menu-named, as axe reports it."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: the initials on three avatar fills are a little darker (#985d06, #4461a8, #3f7c14) to reach 4.5:1."
+    }
+  ],
   "cleanRoom": {
     "specPath": "tools/kits/specs/documenso/documents-table.md",
     "builderSawSource": false
