@@ -1335,13 +1335,13 @@ CHECKS["focus-visible"] = async (page, a) =>
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "tab-reaches-all",
-    "check": "Tab reaches every control in the part"
+    id: "tab-reaches-all",
+    check: "Tab reaches every control in the part",
   },
   {
-    "id": "focus-visible",
-    "check": "Every control Tab reaches shows a focus indicator"
-  }
+    id: "focus-visible",
+    check: "Every control Tab reaches shows a focus indicator",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1353,28 +1353,33 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "button-name",
-    "impact": "critical",
-    "nodes": 1,
-    "help": "Buttons must have discernible text"
+    id: "button-name",
+    impact: "critical",
+    nodes: 1,
+    help: "Buttons must have discernible text",
   },
   {
-    "id": "nested-interactive",
-    "impact": "serious",
-    "nodes": 12,
-    "help": "Interactive controls must not be nested"
+    id: "nested-interactive",
+    impact: "serious",
+    nodes: 12,
+    help: "Interactive controls must not be nested",
   },
   {
-    "id": "empty-table-header",
-    "impact": "minor",
-    "nodes": 1,
-    "help": "Table header text should not be empty"
-  }
+    id: "empty-table-header",
+    impact: "minor",
+    nodes: 1,
+    help: "Table header text should not be empty",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Secrets table behaviour (kesai infisical/secrets-table)", () => {

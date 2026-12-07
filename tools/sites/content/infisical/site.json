@@ -168,12 +168,14 @@
               {
                 "id": "tab-reaches-all",
                 "check": "Tab reaches every control in the part",
-                "pass": true
+                "pass": false,
+                "note": "Tab from the page start never reached the part"
               },
               {
                 "id": "focus-visible",
                 "check": "Every control Tab reaches shows a focus indicator",
-                "pass": true
+                "pass": false,
+                "note": "Tab never landed on a control inside the part"
               }
             ],
             "axe": {
@@ -413,7 +415,7 @@
                 "light",
                 "dark"
               ],
-              "note": "A name typed into the first field"
+              "note": "Focus in the first field, Environments"
             }
           ],
           "a11y": {
@@ -581,7 +583,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Typed 'prod' into its search field",
+              "note": "Typed \"prod\" into its search field",
               "box": {
                 "x": 0.212,
                 "y": 0.3126,
@@ -780,7 +782,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Typed 'tide' into its search field",
+              "note": "Typed \"tide\" into its search field",
               "box": {
                 "x": 0.3884,
                 "y": 0.0326,
@@ -966,7 +968,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Typed 'admin' into the member search"
+              "note": "Typed \"admin\" into the member search"
             }
           ],
           "a11y": {
@@ -980,7 +982,8 @@
               {
                 "id": "focus-visible",
                 "check": "Every control Tab reaches shows a focus indicator",
-                "pass": true
+                "pass": false,
+                "note": "1 of 9 Tab stops show neither an outline nor a box-shadow (a \"admin@kesai.example\")"
               }
             ],
             "axe": {

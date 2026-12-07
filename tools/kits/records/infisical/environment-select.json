@@ -1,0 +1,48 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/infisical/environment-select.json",
+  "registryPath": "r/infisical/environment-select.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/infisical/environment-select.json",
+  "files": [
+    "components/infisical-ui.tsx",
+    "components/infisical-environment-select.tsx",
+    "tests/infisical-environment-select.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Environments."
+    },
+    {
+      "check": "aria-required-children",
+      "note": "No separator or note sits inside a listbox."
+    },
+    {
+      "check": "aria-required-parent",
+      "note": "Rows are plain buttons with no orphaned option roles."
+    },
+    {
+      "check": "nested-interactive",
+      "note": "The checkbox sits beside the row button."
+    }
+  ],
+  "credit": "From Infisical v0.167.23 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your environments and keep the selected ids in your state.",
+  "theme": "Infisical's colour tokens as --color-inf-* theme entries over --inf-* values (light, and .dark); IBM Plex Sans 400/500.",
+  "sourceFiles": [
+    "frontend/src/pages/secret-manager/OverviewPage/components/EnvironmentSelect/EnvironmentSelect.tsx",
+    "frontend/src/components/v3/generic/Popover/Popover.tsx",
+    "frontend/src/components/v3/generic/Checkbox/Checkbox.tsx",
+    "frontend/src/index.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The v3 components these files come from started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:cdedd01d40d2fd220d7e3a88f8845d3ae57ffce5843b41db6d4aef9081f76a2c"
+}

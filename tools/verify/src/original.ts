@@ -42,8 +42,8 @@ export const ORIGINALS: Record<string, Original> = {
     url: "http://localhost:3100/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
     adapter: {
       ...KIT_ADAPTER,
-      part: '[data-slot=table-container]',
-      trigger: '[data-kesai-none]',
+      part: "[data-slot=table-container]",
+      trigger: "[data-kesai-none]",
       openKey: "Enter",
       ready: "[data-slot=table-container], table",
     },
@@ -52,8 +52,8 @@ export const ORIGINALS: Record<string, Original> = {
     url: "http://localhost:3100/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
     adapter: {
       ...KIT_ADAPTER,
-      part: '[data-slot=sidebar]',
-      trigger: '[data-kesai-none]',
+      part: "[data-slot=sidebar]",
+      trigger: "[data-kesai-none]",
       openKey: "Enter",
       ready: "[data-slot=table-container], table",
     },
@@ -62,7 +62,7 @@ export const ORIGINALS: Record<string, Original> = {
     url: "http://localhost:3100/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
     adapter: {
       ...KIT_ADAPTER,
-      part: '[data-slot=sheet-content]',
+      part: "[data-slot=sheet-content]",
       trigger: 'button:has-text("Add New")',
       openKey: "Enter",
       ready: "[data-slot=table-container], table",
@@ -72,8 +72,8 @@ export const ORIGINALS: Record<string, Original> = {
     url: "http://localhost:3100/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
     adapter: {
       ...KIT_ADAPTER,
-      part: '[data-slot=popover-content]',
-      trigger: 'button[role="combobox"]:has-text("Development")',
+      part: "[data-slot=popover-content]",
+      trigger: 'button[role="combobox"]',
       openKey: "Enter",
       ready: "[data-slot=table-container], table",
     },
@@ -82,7 +82,7 @@ export const ORIGINALS: Record<string, Original> = {
     url: "http://localhost:3100/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
     adapter: {
       ...KIT_ADAPTER,
-      part: '[data-slot=popover-content]',
+      part: "[data-slot=popover-content]",
       trigger: 'button[aria-label="switch-project"]',
       openKey: "Enter",
       ready: "[data-slot=table-container], table",
@@ -92,8 +92,8 @@ export const ORIGINALS: Record<string, Original> = {
     url: "http://localhost:3100/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/access-management",
     adapter: {
       ...KIT_ADAPTER,
-      part: '[data-slot=card]:has(table)',
-      trigger: '[data-kesai-none]',
+      part: "[data-slot=card]:has(table)",
+      trigger: "[data-kesai-none]",
       openKey: "Enter",
       ready: "[data-slot=table-container], table",
     },

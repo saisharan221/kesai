@@ -72,7 +72,12 @@ const ROW = "group transition-colors duration-75 hover:bg-inf-container-hover";
 const CHIP =
   "inline-flex min-h-4.5 cursor-pointer items-center gap-x-1 rounded-[4px] px-1.5 py-0.5 font-normal text-xs outline-0 focus-visible:ring-2 focus-visible:ring-inf-ring [&>svg]:size-3 [&>svg]:stroke-[2.25]";
 
-function Lead({ icon, name, checked, onCheck }: {
+function Lead({
+  icon,
+  name,
+  checked,
+  onCheck,
+}: {
   icon: ReactNode;
   name: string;
   checked: boolean;
@@ -147,13 +152,20 @@ export function SecretsTable({
                 />
               </div>
             </th>
-            <th className={cn(CELL, "border-r pr-3 pl-1 text-left font-medium text-inf-muted dark:text-inf-label")}>
+            <th
+              className={cn(
+                CELL,
+                "border-r pr-3 pl-1 text-left font-medium text-inf-muted dark:text-inf-label",
+              )}
+            >
               <span className="flex items-center justify-between">
                 Name
                 <ChevronDown aria-hidden className="size-3.5" />
               </span>
             </th>
-            <th className={cn(CELL, "px-3 text-left font-medium text-inf-muted dark:text-inf-label")}>
+            <th
+              className={cn(CELL, "px-3 text-left font-medium text-inf-muted dark:text-inf-label")}
+            >
               <div className="flex w-full items-center justify-between gap-2">
                 Value
                 <div className="-mr-1.5 flex items-center gap-2">
@@ -167,7 +179,10 @@ export function SecretsTable({
                   </button>
                   <button
                     type="button"
-                    className={cn(CHIP, "border border-inf-neutral/10 bg-inf-neutral/15 text-inf-neutral hover:bg-inf-neutral/35")}
+                    className={cn(
+                      CHIP,
+                      "border border-inf-neutral/10 bg-inf-neutral/15 text-inf-neutral hover:bg-inf-neutral/35",
+                    )}
                     onClick={onHistory}
                   >
                     <GitCommitHorizontal />
@@ -264,7 +279,10 @@ export function SecretsTable({
                       >
                         <PencilLine />
                       </IconButton>
-                      <span aria-hidden className="pointer-events-none absolute right-[-24px] bottom-full z-20 mb-1 hidden rounded-[6px] border border-inf-border bg-inf-popover px-3 py-1.5 text-xs shadow-md group-hover/tip:block">
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute right-[-24px] bottom-full z-20 mb-1 hidden rounded-[6px] border border-inf-border bg-inf-popover px-3 py-1.5 text-xs shadow-md group-hover/tip:block"
+                      >
                         Annotate
                       </span>
                     </span>
@@ -289,7 +307,10 @@ export function SecretsTable({
                     >
                       <Copy />
                     </IconButton>
-                    <IconButton aria-label={`More actions for ${secret.name}`} onClick={() => onMore?.(secret)}>
+                    <IconButton
+                      aria-label={`More actions for ${secret.name}`}
+                      onClick={() => onMore?.(secret)}
+                    >
                       <Ellipsis />
                     </IconButton>
                   </div>

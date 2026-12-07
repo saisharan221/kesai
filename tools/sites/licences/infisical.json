@@ -2,13 +2,21 @@
   "site": "infisical",
   "repo": "https://github.com/Infisical/infisical",
   "commit": "9e9493b037fd86566ba61561c6d06420885b0e05",
-  "generatedAt": "2026-12-07T12:38:18.717Z",
+  "generatedAt": "2026-12-07T13:14:22.566Z",
   "files": {
+    "frontend/src/components/v3/generic/Button/Button.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
     "frontend/src/components/v3/generic/Checkbox/Checkbox.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },
     "frontend/src/components/v3/generic/IconButton/IconButton.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "frontend/src/components/v3/generic/Popover/Popover.tsx": {
       "licence": "MIT",
       "evidence": "LICENSE at /"
     },

@@ -2,7 +2,7 @@
 // From Infisical v0.167.23 (MIT); made standalone by Kesai Teardowns
 //
 // Demo for the Infisical secrets table kit: the fictional Lantern API project's dev secrets.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type Secret, SecretsTable } from "@/components/infisical-secrets-table";
 
 const SECRETS: Secret[] = [
@@ -23,6 +23,12 @@ const SECRETS: Secret[] = [
 
 export default function InfisicalSecretsTableDemo() {
   const [secrets, setSecrets] = useState(SECRETS);
+  // Tells the check where the captured hover put the pointer.
+  useEffect(() => {
+    document
+      .querySelector('button[aria-label="Annotate JWT_SIGNING_KEY"]')
+      ?.setAttribute("data-kesai-target", "hover");
+  }, []);
   return (
     <div className="infisical-ui fixed inset-0 overflow-auto bg-[#f5f5f5] dark:bg-[#1a1a1d]">
       <div className="mx-[45px] pt-[361px] md:mr-[61px] md:ml-[317px] md:pt-[349px]">
