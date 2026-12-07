@@ -113,6 +113,10 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       { type: recipientInput(3, "Name"), text: "Rui Achterberg" },
     ],
   },
+  "documenso/document-actions": {
+    // default: the demo opens the menu on load, with no row highlighted.
+    hover: [{ hover: q('[data-kesai-part="document-actions"] [data-kesai-target~="hover"]') }],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],

@@ -4,6 +4,7 @@
 // page's live "See it" frame. The page is marked data-kesai-reproduction: everything on it is the
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
+import DocumensoDocumentActionsDemo from "./demos/documenso-document-actions";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
 import DocumensoSignaturePadDemo from "./demos/documenso-signature-pad";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
@@ -22,6 +23,7 @@ const TITLES: Record<string, string> = {
   "umami/date-range": "Umami custom date range",
   "documenso/signature-pad": "Documenso signature pad",
   "documenso/recipients-editor": "Documenso recipients editor",
+  "documenso/document-actions": "Documenso document actions",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -33,6 +35,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/date-range": UmamiDateRangeDemo,
   "documenso/signature-pad": DocumensoSignaturePadDemo,
   "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
+  "documenso/document-actions": DocumensoDocumentActionsDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
