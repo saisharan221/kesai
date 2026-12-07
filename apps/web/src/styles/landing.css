@@ -972,3 +972,84 @@
     display: none;
   }
 }
+
+/* "Start comparing": the button fills with Kesai's pill mark rising from its floor (CompareCta). */
+.cta-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.25s var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color 0.2s ease 0.18s;
+}
+.cta-pills {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.cta-pills > span {
+  position: absolute;
+  /* Rooted below the floor so only the rounded tops ever show. */
+  bottom: -35%;
+  left: calc(var(--i) * (100% / 8) - 2%);
+  width: 16.5%;
+  height: 205%;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--accent) 70%, white) 0,
+    var(--accent) 1.1rem
+  );
+  transform: translateY(101%);
+  /* Draining: a touch quicker, in the reverse order. */
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.75, 0) calc((4 - var(--o)) * 30ms);
+}
+.cta-label,
+.cta-arrow {
+  position: relative;
+  display: inline-flex;
+}
+.cta-arrow {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cta-fill:hover,
+.cta-fill:focus-visible,
+.cta-fill:active {
+  color: var(--accent-fg);
+  transition:
+    transform 0.25s var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color 0.25s ease 0.38s;
+}
+.cta-fill:hover .cta-pills > span,
+.cta-fill:focus-visible .cta-pills > span,
+.cta-fill:active .cta-pills > span {
+  transform: translateY(0);
+  /* Rising: each pill springs up past the brim and settles. */
+  transition: transform 0.85s cubic-bezier(0.42, 0, 0.25, 1.15) calc(var(--o) * 55ms);
+}
+.cta-fill:hover .cta-arrow,
+.cta-fill:focus-visible .cta-arrow {
+  transform: translateX(4px);
+}
+.cta-fill:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-pills > span,
+  .cta-fill:hover .cta-pills > span,
+  .cta-fill:focus-visible .cta-pills > span {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .cta-fill:hover .cta-pills > span,
+  .cta-fill:focus-visible .cta-pills > span {
+    opacity: 1;
+  }
+  .cta-arrow,
+  .cta-fill:active {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,9 +1,11 @@
 // The bookend: the last headline, and under it the brand's mark made real (two glass panels, one
 // picked; one image per theme). The image fades into the page at every edge, so it holds up from
 // phone to ultrawide.
-import { button, buttonRow, cn, Icon } from "@cc/ui";
+
+import { button, buttonRow, cn } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "../../lib/reveal.ts";
+import { CompareCta } from "./CompareCta.tsx";
 import { SplitText } from "./primitives.tsx";
 
 export function ClosingCta() {
@@ -25,10 +27,7 @@ export function ClosingCta() {
           data-reveal=""
           data-reveal-delay="0.35"
         >
-          <Link to="/compare" className={button("primary", "xl")}>
-            Start comparing
-            <Icon name="arrowRight" size={18} />
-          </Link>
+          <CompareCta />
           <Link to="/libraries" className={button("secondary", "xl")}>
             Browse libraries
           </Link>

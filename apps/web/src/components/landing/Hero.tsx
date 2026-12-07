@@ -4,10 +4,12 @@
 // every preview tile is a link to its component page. With no previews yet, quiet architectural
 // blocks hold the wall's shape. The copy layer passes the pointer through, so visible tiles respond.
 // Under the CTAs, the MCP bar (HeroAgent): pick your agent, copy its line.
-import { button, buttonRow, cn, Icon } from "@cc/ui";
+
+import { button, buttonRow, cn } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useReveal } from "../../lib/reveal.ts";
+import { CompareCta } from "./CompareCta.tsx";
 import { HeroAgent } from "./HeroAgent.tsx";
 import { ComponentLink, isPreviewUrl, SplitText } from "./primitives.tsx";
 import type { HeroTile } from "./types.ts";
@@ -176,10 +178,7 @@ export function Hero({ tiles, libraryCount, previewCount, previewLibraryCount }:
             {heroSubtitle({ libraryCount, previewCount, previewLibraryCount })}
           </p>
           <div className={cn("mt-10", buttonRow)} data-reveal="" data-reveal-delay="0.6">
-            <Link to="/compare" className={button("primary", "xl")}>
-              Start comparing
-              <Icon name="arrowRight" size={18} />
-            </Link>
+            <CompareCta />
             <Link to="/libraries" className={button("secondary", "xl")}>
               Browse libraries
             </Link>
