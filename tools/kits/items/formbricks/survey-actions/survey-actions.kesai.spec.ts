@@ -838,37 +838,37 @@ export async function runCheck(
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "open-moves-focus",
-    "check": "Opening moves focus into the menu"
+    id: "open-moves-focus",
+    check: "Opening moves focus into the menu",
   },
   {
-    "id": "arrow-down-moves",
-    "check": "Arrow Down moves the highlight to the next row"
+    id: "arrow-down-moves",
+    check: "Arrow Down moves the highlight to the next row",
   },
   {
-    "id": "arrow-up-moves",
-    "check": "Arrow Up moves it back"
+    id: "arrow-up-moves",
+    check: "Arrow Up moves it back",
   },
   {
-    "id": "highlight-announced",
-    "check": "The highlighted row has focus, so a screen reader announces it"
+    id: "highlight-announced",
+    check: "The highlighted row has focus, so a screen reader announces it",
   },
   {
-    "id": "enter-runs",
-    "check": "Enter runs the highlighted row"
+    id: "enter-runs",
+    check: "Enter runs the highlighted row",
   },
   {
-    "id": "escape-closes",
-    "check": "Escape closes the menu"
+    id: "escape-closes",
+    check: "Escape closes the menu",
   },
   {
-    "id": "escape-restores-focus",
-    "check": "After Escape, focus returns to the button that opened it"
+    id: "escape-restores-focus",
+    check: "After Escape, focus returns to the button that opened it",
   },
   {
-    "id": "focus-visible",
-    "check": "The highlighted row shows a visible focus indicator"
-  }
+    id: "focus-visible",
+    check: "The highlighted row shows a visible focus indicator",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -882,7 +882,12 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Survey options menu behaviour (kesai formbricks/survey-actions)", () => {

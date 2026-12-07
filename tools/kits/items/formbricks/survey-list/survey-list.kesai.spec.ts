@@ -1352,21 +1352,21 @@ Object.assign(CHECKS, TABLE_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "rows-are-a-table",
-    "check": "Rows are exposed as a table with column headers"
+    id: "rows-are-a-table",
+    check: "Rows are exposed as a table with column headers",
   },
   {
-    "id": "row-links-reachable",
-    "check": "Tab reaches each row's link"
+    id: "row-links-reachable",
+    check: "Tab reaches each row's link",
   },
   {
-    "id": "buttons-named",
-    "check": "Every control in the part has an accessible name"
+    id: "buttons-named",
+    check: "Every control in the part has an accessible name",
   },
   {
-    "id": "focus-visible",
-    "check": "Controls show a visible focus ring"
-  }
+    id: "focus-visible",
+    check: "Controls show a visible focus ring",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1380,7 +1380,12 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Survey list behaviour (kesai formbricks/survey-list)", () => {
