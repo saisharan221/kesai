@@ -9,6 +9,7 @@ import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
 import MedusaSearchDemo from "./demos/medusa-search";
+import MedusaSidebarDemo from "./demos/medusa-sidebar";
 import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
@@ -22,6 +23,7 @@ const TITLES: Record<string, string> = {
   "umami/date-range": "Umami custom date range",
   "medusa/prompt-dialog": "Medusa delete prompt",
   "medusa/search": "Medusa search",
+  "medusa/sidebar": "Medusa sidebar",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -33,6 +35,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/date-range": UmamiDateRangeDemo,
   "medusa/prompt-dialog": MedusaPromptDialogDemo,
   "medusa/search": MedusaSearchDemo,
+  "medusa/sidebar": MedusaSidebarDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };

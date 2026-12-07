@@ -1,0 +1,50 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/sidebar.json",
+  "registryPath": "r/medusa/sidebar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/sidebar.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-sidebar.tsx",
+    "tests/sidebar.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <MedusaSidebar> in a full-height column with your store, user, items and currentPath; pass renderLink for your router's link and onSearch to open search.",
+  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "sourceFiles": [
+    "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+    "packages/admin/dashboard/src/components/layout/nav-item/nav-item.tsx",
+    "packages/admin/dashboard/src/components/layout/user-menu/user-menu.tsx",
+    "packages/admin/dashboard/src/components/layout/shell/shell.tsx",
+    "packages/design-system/ui/src/components/avatar/avatar.tsx",
+    "packages/design-system/ui/src/components/divider/divider.tsx",
+    "packages/design-system/ui/src/components/dropdown-menu/dropdown-menu.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "Avatar, Divider, DropdownMenu, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:5d57e38b3f633f2875e13c1e1d1d528dce374104a28cb5eaeaea49a82c6c63eb"
+}

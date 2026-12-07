@@ -1,0 +1,460 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "nav-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "current-page-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "links-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.86
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.88
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 219,
+            "h": 900
+          },
+          "original": {
+            "w": 219,
+            "h": 900
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 219,
+            "h": 900
+          },
+          "original": {
+            "w": 219,
+            "h": 900
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 219,
+            "h": 900
+          },
+          "original": {
+            "w": 219,
+            "h": 900
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 219,
+            "h": 900
+          },
+          "original": {
+            "w": 219,
+            "h": 900
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T03:40:40.343Z",
+  "kitHash": "kh1:sha256:5d57e38b3f633f2875e13c1e1d1d528dce374104a28cb5eaeaea49a82c6c63eb",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/sidebar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/sidebar/kit-default-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/sidebar/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/sidebar/kit-focus-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        {
+          "id": "nav-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "current-page-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "links-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T03:40:45.696Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4060/demo/?part=medusa/sidebar",
+      "checkedAt": "2026-12-07T03:40:40.343Z",
+      "kitHash": "kh1:sha256:5d57e38b3f633f2875e13c1e1d1d528dce374104a28cb5eaeaea49a82c6c63eb",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "nav-named",
+            "pass": true,
+            "observed": {
+              "landmarks": 1,
+              "names": [
+                ""
+              ],
+              "pageLandmarks": 1
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-exposed",
+            "pass": true,
+            "observed": {
+              "current": [
+                "Products"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "links-reachable",
+            "pass": true,
+            "observed": {
+              "links": 10
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"HHalden & Moss\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Search⌘K\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Orders\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Products\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Collections\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Categories\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Options\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Inventory\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Customers\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Promotions\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Price Lists\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Settings\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Aadmin@kesai.example\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.952,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 219,
+                "h": 900
+              },
+              "original": {
+                "w": 219,
+                "h": 900
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 86,
+            "structure": 0.914,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 219,
+                "h": 900
+              },
+              "original": {
+                "w": 219,
+                "h": 900
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.955,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 219,
+                "h": 900
+              },
+              "original": {
+                "w": 219,
+                "h": 900
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 88,
+            "structure": 0.922,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 219,
+                "h": 900
+              },
+              "original": {
+                "w": 219,
+                "h": 900
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, H Halden & Moss, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Search ⌘K, key shortcuts Meta+K Control+K"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Orders"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Products, current page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Collections"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T03:40:45.683Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/medusa/site.json",
+      "checkedAt": "2026-12-07T03:40:45.696Z",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "nav-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "current-page-exposed",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "links-reachable",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, H Halden & Moss, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Search ⌘K"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Orders"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Products, current page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Collections"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T02:58:33.967Z"
+      }
+    }
+  ]
+}
