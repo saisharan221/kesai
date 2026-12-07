@@ -621,10 +621,13 @@ export function DocumensoRecipientsEditor({
     const nextR = { ...r, ...patch };
     let next = list.map((x) => (x.id === id ? nextR : x));
     if (patch.role && patch.role !== r.role) {
-      // Into or out of the copy group: copies go last; a former copy becomes the last group.
-      next = next.filter((x) => x.id !== id);
-      const at = patch.role === "cc" ? next.length : next.filter((x) => x.role !== "cc").length;
-      next.splice(at, 0, nextR);
+      // Only a move into or out of the copy group changes the order: copies go last, a former
+      // copy becomes the last group. Switching between the other roles keeps the place.
+      if ((patch.role === "cc") !== (r.role === "cc")) {
+        next = next.filter((x) => x.id !== id);
+        const at = patch.role === "cc" ? next.length : next.filter((x) => x.role !== "cc").length;
+        next.splice(at, 0, nextR);
+      }
       setAnnouncement(
         `${label(r, "Recipient")}: ${recipientRoles.find((o) => o.value === patch.role)?.label}`,
       );
