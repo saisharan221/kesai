@@ -1,0 +1,48 @@
+{
+  "site": "triggerdev",
+  "repo": "https://github.com/triggerdotdev/trigger.dev",
+  "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363",
+  "generatedAt": "2026-12-07T17:31:39.878Z",
+  "files": {
+    "apps/webapp/app/components/navigation/EnvironmentSelector.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/navigation/SideMenu.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/runs/v3/RunFilters.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/runs/v3/SharedFilters.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/runs/v3/TaskRunsTable.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam._index/route.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

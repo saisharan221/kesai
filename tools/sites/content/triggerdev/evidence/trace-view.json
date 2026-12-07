@@ -1,0 +1,250 @@
+{
+  "capturedAt": "2026-12-07T17:28:04.368Z",
+  "instance": {
+    "tag": "v4.9.3",
+    "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx",
+      "line": 60,
+      "component": "TasksTreeView",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx#L60",
+      "text": "export function TasksTreeView({"
+    },
+    "tagged": {
+      "path": "apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx",
+      "line": 154,
+      "component": "TasksTreeView",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx#L154",
+      "element": "div",
+      "text": "<div className=\"grid h-full grid-rows-[2rem_1fr] overflow-hidden\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "trace.trace-view.default.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.4951,
+        "h": 0.9111
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 713,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.902,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "trace.trace-view.default.phone.webp",
+      "box": {
+        "x": 0.5744,
+        "y": 0,
+        "w": 0.4256,
+        "h": 1
+      },
+      "rect": {
+        "x": 224,
+        "y": -32,
+        "width": 297,
+        "height": 2136
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.874,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "trace.trace-view.hover.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0889,
+        "w": 0.4951,
+        "h": 0.9111
+      },
+      "rect": {
+        "x": 224,
+        "y": 80,
+        "width": 713,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#15171a",
+        "observed": "#15171a",
+        "share": 0.885,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-input-field-name",
+        "impact": "serious",
+        "help": "ARIA input fields must have an accessible name",
+        "nodes": 1,
+        "targets": [
+          ".group\\/thumb"
+        ]
+      },
+      {
+        "id": "aria-treeitem-name",
+        "impact": "serious",
+        "help": "ARIA treeitem nodes should have an accessible name",
+        "nodes": 5,
+        "targets": [
+          ".scrollbar-hide > div[data-kesai-component=\"TreeView\"] > div[data-kesai-component=\"TreeView\"] > .overflow-clip[data-index=\"2\"][aria-level=\"3\"]",
+          ".scrollbar-hide > div[data-kesai-component=\"TreeView\"] > div[data-kesai-component=\"TreeView\"] > .overflow-clip[data-index=\"10\"][aria-level=\"6\"]",
+          ".scrollbar-hide > div[data-kesai-component=\"TreeView\"] > div[data-kesai-component=\"TreeView\"] > .overflow-clip[data-index=\"12\"][aria-level=\"3\"]",
+          ".scrollbar-hide > div[data-kesai-component=\"TreeView\"] > div[data-kesai-component=\"TreeView\"] > .overflow-clip[data-index=\"16\"][aria-level=\"3\"]",
+          ".scrollbar-hide > div[data-kesai-component=\"TreeView\"] > div[data-kesai-component=\"TreeView\"] > .overflow-clip[data-index=\"18\"][aria-level=\"3\"]"
+        ]
+      },
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".gap-1.items-center[data-kesai-component=\"SpanTreeRow\"] > .h-fit[type=\"button\"][data-state=\"closed\"]"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".text-text-faint"
+        ]
+      }
+    ],
+    "passes": 19,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T17:27:49.879Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#878c99"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "820px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "713px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T17:27:49.949Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/trace.trace-view.keys.light.webm",
+      "frames": [
+        "recordings/trace.trace-view.keys.01.light.webp",
+        "recordings/trace.trace-view.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8423
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "separator, Resize Handle, orientated horizontally, max value 100, min value 0.07012622720897616, 1 control, 0.502112676056338"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Shortcuts, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T17:28:04.367Z"
+  },
+  "refusedHosts": []
+}
