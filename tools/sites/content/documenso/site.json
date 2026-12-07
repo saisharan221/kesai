@@ -168,11 +168,81 @@
           "summary": "Recipients in signing order: numbered groups with email, name, role and remove.",
           "type": "form",
           "selector": "section:has-text(\"Add recipients to your document\")",
-          "pad": 4,
+          "pad": 8,
+          "box": { "x": 0.3167, "y": 0.1544, "w": 0.5889, "h": 0.7444 },
           "builtWith": null,
           "notes": "signing-order checkboxes on a grey band, one card per group with a drag handle, email and name inputs, role icon menu, delete",
           "status": "draft",
-          "matches": []
+          "matches": [],
+          "source": {
+            "path": "apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx",
+            "line": 39,
+            "component": "EnvelopeEditorRecipientForm",
+            "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx#L39"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Four recipients in signing order: three numbered groups (two signers, one approver) and a CC under Receives Copy"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Jonah Bramwell's role menu button"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus in Jonah Bramwell's email field"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Jonah Bramwell's role menu open: Needs to sign (checked), approve, view, Receives copy, Can prepare"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Add Signer pressed and a fourth signer typed in: rui@achterberg.example, Rui Achterberg",
+              "box": { "x": 0.3167, "y": 0.1544, "w": 0.5889, "h": 0.8456 }
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "rec-fields-named", "check": "Every email and name field has an accessible name", "pass": true },
+              { "id": "rec-buttons-named", "check": "Every button in the editor (drag handles, role menus, remove) has an accessible name", "pass": false, "note": "11 of 19 have no name: the drag handles, the remove buttons and the AI recipient button are icons only" },
+              { "id": "rec-role-keyboard", "check": "Enter on a role button opens its options; Arrow Down and Enter pick another role", "pass": true },
+              { "id": "rec-add-focuses", "check": "Enter on Add Signer adds a recipient and moves focus to its email field", "pass": false, "note": "recipients 4 → 5; focus stayed on button \"Add Signer\", so a keyboard user has to Tab back up to the new row" },
+              { "id": "rec-reorder-keyboard", "check": "A recipient can be moved down the signing order with the keyboard (Space, Arrow Down, Space on its handle)", "pass": true },
+              { "id": "rec-order-toggle", "check": "Space on Enable signing order turns it off and the numbered groups go away", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop in the editor shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 5, "help": "Buttons must have discernible text" },
+                { "id": "aria-command-name", "impact": "serious", "nodes": 6, "help": "ARIA commands must have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T03:56:15.789Z"
+            }
+          }
         }
       ]
     },

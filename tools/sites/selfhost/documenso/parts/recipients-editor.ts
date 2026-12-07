@@ -17,7 +17,10 @@ import { focusedName, pause, readOnly, ring } from "./common.ts";
 
 const FILE = "apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx";
 /** The Recipients card (a CSS-only selector: checks query it with querySelector). */
-const CARD = 'div[data-kesai-src="packages/ui/primitives/card.tsx:21"]:has([data-kesai-src="' + FILE + ':380"])';
+const CARD =
+  'div[data-kesai-src="packages/ui/primitives/card.tsx:21"]:has([data-kesai-src="' +
+  FILE +
+  ':380"])';
 const EMAILS = `${CARD} input[name$=".email"], ${CARD} input[type="email"]`;
 const ROLE = `${CARD} button[role="combobox"]`;
 const LISTBOX = '[role="listbox"]';
@@ -26,16 +29,22 @@ const HANDLES = `${CARD} span[role="button"]`;
 const ready = async (page: Page) => {
   await readOnly(page);
   await page.locator(CARD).first().waitFor({ state: "visible", timeout: 30_000 });
-  await page.locator(CARD).first().evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await page
+    .locator(CARD)
+    .first()
+    .evaluate((el) => el.scrollIntoView({ block: "start" }));
   await pause(page, 500);
 };
 
 const emails = (page: Page) =>
   page
-    .locator(`${CARD} [role="group"] input`)
+    .locator(`${CARD} input`)
     .evaluateAll((es) =>
       es
-        .filter((e) => (e as HTMLInputElement).type === "email" || /email/i.test(e.getAttribute("name") ?? ""))
+        .filter(
+          (e) =>
+            (e as HTMLInputElement).type === "email" || /email/i.test(e.getAttribute("name") ?? ""),
+        )
         .map((e) => (e as HTMLInputElement).value),
     );
 
@@ -54,9 +63,11 @@ const spec: PartSpec = {
   pad: 8,
   selector: () => CARD,
   states: [
+    // No phone capture: at 390 wide the editor keeps its steps sidebar full width and the card
+    // sits off screen to the right.
     {
       state: "default",
-      variants: ["light", "dark", "phone"],
+      variants: ["light", "dark"],
       note: "Four recipients in signing order: three numbered groups (two signers, one approver) and a CC under Receives Copy",
     },
     {
@@ -74,7 +85,7 @@ const spec: PartSpec = {
       note: "Keyboard focus in Jonah Bramwell's email field",
       drive: async (page) => {
         await page.keyboard.press("Shift");
-        await page.locator(`${CARD} [role="group"] input`).first().focus();
+        await page.locator(`${CARD} input`).first().focus();
         await pause(page, 200);
       },
     },
@@ -96,7 +107,7 @@ const spec: PartSpec = {
       drive: async (page) => {
         await page.locator(`${CARD} button:has-text("Add Signer")`).click();
         await pause(page, 600);
-        const inputs = page.locator(`${CARD} [role="group"] input`);
+        const inputs = page.locator(`${CARD} input`);
         const n = await inputs.count();
         // The new group is the last numbered one, just above Receives Copy: email then name.
         await inputs.nth(n - 4).fill("rui@achterberg.example");
@@ -108,7 +119,8 @@ const spec: PartSpec = {
     },
   ],
   notApplicable: {
-    selected: "not listed separately: the chosen role shows as the icon on each role button (default)",
+    selected:
+      "not listed separately: the chosen role shows as the icon on each role button (default)",
     empty: "not captured: the draft always has recipients; removing them all leaves one blank row",
     loading: "not captured: recipients load with the page",
     error: "not captured: an invalid email only shows after the step is submitted",
@@ -121,8 +133,15 @@ const spec: PartSpec = {
       run: async (page) => {
         await ready(page);
         const names = await page
-          .locator(`${CARD} [role="group"] input`)
-          .evaluateAll((es) => es.map((e) => (e as HTMLInputElement).labels?.[0]?.textContent?.trim() ?? e.getAttribute("aria-label") ?? ""));
+          .locator(`${CARD} input`)
+          .evaluateAll((es) =>
+            es.map(
+              (e) =>
+                (e as HTMLInputElement).labels?.[0]?.textContent?.trim() ??
+                e.getAttribute("aria-label") ??
+                "",
+            ),
+          );
         return {
           pass: names.length > 0 && names.every((n) => !!n),
           note: `labels ${JSON.stringify(names)}`,
@@ -142,7 +161,10 @@ const spec: PartSpec = {
           if (!(await el.isVisible())) continue;
           await el.focus();
           const name = await focusedName(page);
-          if (!name) unnamed.push(await el.evaluate((e) => e.getAttribute("data-kesai-src") ?? e.tagName.toLowerCase()));
+          if (!name)
+            unnamed.push(
+              await el.evaluate((e) => e.getAttribute("data-kesai-src") ?? e.tagName.toLowerCase()),
+            );
         }
         return {
           pass: unnamed.length === 0,
@@ -170,11 +192,18 @@ const spec: PartSpec = {
         const picked = await focusedName(page);
         await page.keyboard.press("Enter");
         await pause(page, 400);
-        const closed = !(await page.locator(LISTBOX).first().isVisible().catch(() => false));
+        const closed = !(await page
+          .locator(LISTBOX)
+          .first()
+          .isVisible()
+          .catch(() => false));
         const back = await role.evaluate((e) => e === document.activeElement);
         // The role shows as an icon; read the picked option's value from the combobox itself.
         const after = await role
-          .evaluate((e) => `${e.getAttribute("aria-label") ?? ""} ${e.textContent ?? ""} ${e.innerHTML.length}`)
+          .evaluate(
+            (e) =>
+              `${e.getAttribute("aria-label") ?? ""} ${e.textContent ?? ""} ${e.innerHTML.length}`,
+          )
           .catch(() => "");
         return {
           pass: opened && closed && back && /approve/i.test(picked),
@@ -207,7 +236,8 @@ const spec: PartSpec = {
     },
     {
       id: "rec-reorder-keyboard",
-      check: "A recipient can be moved down the signing order with the keyboard (Space, Arrow Down, Space on its handle)",
+      check:
+        "A recipient can be moved down the signing order with the keyboard (Space, Arrow Down, Space on its handle)",
       run: async (page) => {
         await ready(page);
         const before = await emails(page);
@@ -253,10 +283,14 @@ const spec: PartSpec = {
         const missing: string[] = [];
         let stops = 0;
         for (let i = 0; i < 40; i++) {
-          const inside = await page.evaluate((s) => !!document.querySelector(s)?.contains(document.activeElement), CARD);
+          const inside = await page.evaluate(
+            (s) => !!document.querySelector(s)?.contains(document.activeElement),
+            CARD,
+          );
           if (!inside) break;
           stops++;
-          if (!(await ring(page))) missing.push((await activeInfo(page)).name || (await activeInfo(page)).tag);
+          if (!(await ring(page)))
+            missing.push((await activeInfo(page)).name || (await activeInfo(page)).tag);
           await page.keyboard.press("Tab");
           await pause(page, 60);
         }
@@ -279,10 +313,10 @@ const spec: PartSpec = {
     { element: "title", selector: `${CARD} h3` },
     { element: "add-signer", selector: `${CARD} button:has-text("Add Signer")`, trigger: "hover" },
     { element: "options", selector: `${CARD} [role="checkbox"] >> xpath=../..` },
-    { element: "group", selector: `${CARD} [role="group"] >> nth=0` },
+    { element: "group", selector: `${CARD} [role="status"] >> nth=0 >> xpath=..` },
     { element: "group-label", selector: `${CARD} [role="status"] >> nth=0` },
     { element: "handle", selector: `${HANDLES} >> nth=0` },
-    { element: "email", selector: `${CARD} [role="group"] input >> nth=0`, trigger: "focus" },
+    { element: "email", selector: `${CARD} input >> nth=0`, trigger: "focus" },
     { element: "role", selector: `${ROLE} >> nth=0`, trigger: "hover" },
     { element: "copy-group", selector: `${CARD} [role="status"]:has-text("Receives Copy")` },
   ],
@@ -295,7 +329,7 @@ const spec: PartSpec = {
         key: "Tab",
         note: "Into Jonah Bramwell's email",
         run: async (page) => {
-          await page.locator(`${CARD} [role="group"] input`).first().focus();
+          await page.locator(`${CARD} input`).first().focus();
         },
       },
       { key: "Tab", note: "Name" },

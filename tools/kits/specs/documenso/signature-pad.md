@@ -95,32 +95,32 @@ Cancel full width under it, each 40px tall with 8px between them.
 
 ## 4. States (what the captures show)
 
-| State    | Variants           | What                                                               |
-| -------- | ------------------ | ------------------------------------------------------------------ |
-| default  | light, dark, phone | Just opened: Draw tab, empty pad, Sign disabled                    |
-| hover    | light, dark        | Pointer over the Type tab: its text darkens to the main colour      |
+| State    | Variants           | What                                                                                      |
+| -------- | ------------------ | ----------------------------------------------------------------------------------------- |
+| default  | light, dark, phone | Just opened: Draw tab, empty pad, Sign disabled                                           |
+| hover    | light, dark        | Pointer over the Type tab: its text darkens to the main colour                            |
 | focus    | light, dark        | Keyboard focus on the Type tab: a 2px green ring (#a2e771) around the tab, square corners |
-| filled   | light, dark, phone | A pointer stroke across the pad: undo arrow appears, Sign enabled  |
-| selected | light, dark        | Type tab chosen: the name in the script face fills the pad         |
+| filled   | light, dark, phone | A pointer stroke across the pad: undo arrow appears, Sign enabled                         |
+| selected | light, dark        | Type tab chosen: the name in the script face fills the pad                                |
 
 ## 5. Keyboard and accessibility
 
 Each check below is run by the verify suite on the kit. Documenso fails three of them; the kit
 must pass all of them.
 
-| id                         | Must hold                                                                                                                                       | Documenso |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| `field-keyboard-reachable` | Tab from the page start reaches the trigger (the field stand-in), and Enter on it opens the dialog                                              | fails (the field is painted on a canvas) |
-| `open-moves-focus`         | Opening moves focus inside the dialog                                                                                                           | passes    |
-| `dialog-named`             | The dialog has an accessible name (its title)                                                                                                   | passes    |
-| `focus-trapped`            | Tab and Shift+Tab stay inside the dialog                                                                                                        | passes    |
-| `escape-closes`            | Escape closes it                                                                                                                                | passes    |
-| `escape-restores-focus`    | After Escape, focus is back on the trigger                                                                                                      | fails (focus drops to the page body) |
-| `focus-visible`            | Every Tab stop inside shows an outline or box-shadow ring                                                                                       | passes    |
-| `sig-tabs-exposed`         | Draw, Type and Upload are `role="tab"` inside one `role="tablist"`, the current one `aria-selected="true"`                                       | passes    |
-| `sig-tab-arrows`           | With focus on the Draw tab, Arrow Right moves focus to Type (and Arrow Left back; roving tabindex is fine)                                      | fails (arrows do nothing) |
-| `sig-type-with-keyboard`   | Enter (or Space) on the focused Type tab shows a text field holding the signer's name                                                           | passes    |
-| `sig-sign-needs-signature` | Sign is `disabled` until a stroke is drawn, then enabled                                                                                        | passes    |
+| id                         | Must hold                                                                                                  | Documenso                                |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `field-keyboard-reachable` | Tab from the page start reaches the trigger (the field stand-in), and Enter on it opens the dialog         | fails (the field is painted on a canvas) |
+| `open-moves-focus`         | Opening moves focus inside the dialog                                                                      | passes                                   |
+| `dialog-named`             | The dialog has an accessible name (its title)                                                              | passes                                   |
+| `focus-trapped`            | Tab and Shift+Tab stay inside the dialog                                                                   | passes                                   |
+| `escape-closes`            | Escape closes it                                                                                           | passes                                   |
+| `escape-restores-focus`    | After Escape, focus is back on the trigger                                                                 | fails (focus drops to the page body)     |
+| `focus-visible`            | Every Tab stop inside shows an outline or box-shadow ring                                                  | passes                                   |
+| `sig-tabs-exposed`         | Draw, Type and Upload are `role="tab"` inside one `role="tablist"`, the current one `aria-selected="true"` | passes                                   |
+| `sig-tab-arrows`           | With focus on the Draw tab, Arrow Right moves focus to Type (and Arrow Left back; roving tabindex is fine) | fails (arrows do nothing)                |
+| `sig-type-with-keyboard`   | Enter (or Space) on the focused Type tab shows a text field holding the signer's name                      | passes                                   |
+| `sig-sign-needs-signature` | Sign is `disabled` until a stroke is drawn, then enabled                                                   | passes                                   |
 
 Also, with no axe violations in light or dark: the close button needs an accessible name
 ("Close"), and "Clear Signature" needs at least 4.5:1 contrast (Documenso's is at 60% opacity and
@@ -134,37 +134,37 @@ Escape closes the colour menu first if it is open, then the dialog.
 
 ### Light [M]
 
-| Token                | Value                                              |
-| -------------------- | -------------------------------------------------- |
-| dialog               | #ffffff, 1px #e2e8f0, radius 8, padding 24, gap 16 |
-| text                 | #0f172a                                            |
-| muted text           | #64748b                                            |
-| tab active / muted   | #0f172a / #64748b                                  |
-| tab rule             | 1px #e2e8f0                                        |
-| pad                  | fill #f8fafc, 1px #e2e8f0, radius 8                |
-| clear                | #64748b at 60% (darken for contrast)               |
-| link                 | #66c622                                            |
-| cancel               | #f1f5f9 fill, #0f172a text                         |
-| sign                 | #a2e771 fill, #162c07 text, 0.5 opacity disabled   |
-| focus ring           | 2px #a2e771                                        |
-| page behind          | #ffffff, blurred                                   |
+| Token              | Value                                              |
+| ------------------ | -------------------------------------------------- |
+| dialog             | #ffffff, 1px #e2e8f0, radius 8, padding 24, gap 16 |
+| text               | #0f172a                                            |
+| muted text         | #64748b                                            |
+| tab active / muted | #0f172a / #64748b                                  |
+| tab rule           | 1px #e2e8f0                                        |
+| pad                | fill #f8fafc, 1px #e2e8f0, radius 8                |
+| clear              | #64748b at 60% (darken for contrast)               |
+| link               | #66c622                                            |
+| cancel             | #f1f5f9 fill, #0f172a text                         |
+| sign               | #a2e771 fill, #162c07 text, 0.5 opacity disabled   |
+| focus ring         | 2px #a2e771                                        |
+| page behind        | #ffffff, blurred                                   |
 
 ### Dark [M][S]
 
-| Token                | Value                                              |
-| -------------------- | -------------------------------------------------- |
-| dialog               | #262626, 1px #474747                               |
-| text                 | #f7f7f7                                            |
-| muted text           | #d9d9d9                                            |
-| tab active / muted   | #f7f7f7 / #d9d9d9                                  |
-| tab rule             | 1px #474747                                        |
-| pad                  | fill #2b2b2b, 1px #474747, radius 8                |
-| clear                | #d9d9d9 at 60%                                     |
-| link                 | #66c622                                            |
-| cancel               | #3c3c3c fill, #a2e771 text                         |
-| sign                 | #a2e771 fill, #162c07 text, 0.5 opacity disabled   |
-| pen                  | white                                              |
-| page behind          | #262626, blurred                                   |
+| Token              | Value                                            |
+| ------------------ | ------------------------------------------------ |
+| dialog             | #262626, 1px #474747                             |
+| text               | #f7f7f7                                          |
+| muted text         | #d9d9d9                                          |
+| tab active / muted | #f7f7f7 / #d9d9d9                                |
+| tab rule           | 1px #474747                                      |
+| pad                | fill #2b2b2b, 1px #474747, radius 8              |
+| clear              | #d9d9d9 at 60%                                   |
+| link               | #66c622                                          |
+| cancel             | #3c3c3c fill, #a2e771 text                       |
+| sign               | #a2e771 fill, #162c07 text, 0.5 opacity disabled |
+| pen                | white                                            |
+| page behind        | #262626, blurred                                 |
 
 Font: Inter (system sans fallback); the typed signature uses Caveat (load it from Google Fonts
 or fall back to a cursive family). Motion: the dialog fades and zooms in from 95% over 150ms;
@@ -172,13 +172,13 @@ tab and button colours transition over 150ms.
 
 ## 7. Test hooks (required)
 
-| Hook                              | On                                                                    |
-| --------------------------------- | --------------------------------------------------------------------- |
-| `data-kesai-trigger`              | the field stand-in button that opens the dialog                       |
-| `data-kesai-part="signature-pad"` | the dialog panel (role=dialog), only rendered while open              |
-| `data-kesai-pad`                  | the drawing surface (the canvas)                                      |
-| `data-kesai-confirm`              | the Sign button                                                       |
-| `data-kesai-target`               | state targets: the Type tab gets `hover focus selected`               |
+| Hook                              | On                                                       |
+| --------------------------------- | -------------------------------------------------------- |
+| `data-kesai-trigger`              | the field stand-in button that opens the dialog          |
+| `data-kesai-part="signature-pad"` | the dialog panel (role=dialog), only rendered while open |
+| `data-kesai-pad`                  | the drawing surface (the canvas)                         |
+| `data-kesai-confirm`              | the Sign button                                          |
+| `data-kesai-target`               | state targets: the Type tab gets `hover focus selected`  |
 
 Fire `kesai:run` (a bubbling CustomEvent on `document`, `detail: { value }`) when Sign is pressed,
 with the signature kind as `value`.

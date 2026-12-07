@@ -26,7 +26,8 @@ const PAGE_IMAGE = '[data-kesai-src*="pdf-viewer-page-image"]';
 /** Next Field scrolls to the unsigned field (desktop header; the bottom sheet on a phone). */
 const NEXT_FIELD = 'button:has-text("Next Field"):visible';
 /** The page's field layer: one canvas over the PDF. */
-const FIELDS = '[data-kesai-src*="envelope-signer-page-renderer"] canvas, canvas:not([role="dialog"] canvas)';
+const FIELDS =
+  '[data-kesai-src*="envelope-signer-page-renderer"] canvas, canvas:not([role="dialog"] canvas)';
 
 const ready = async (page: Page) => {
   await page.locator(PAGE_IMAGE).first().waitFor({ state: "visible", timeout: 30_000 });
@@ -157,7 +158,11 @@ const spec: PartSpec = {
           if (a.tag === "canvas" || /signature/i.test(a.name)) {
             await page.keyboard.press("Enter");
             await pause(page, 700);
-            opened = await page.locator(DIALOG).first().isVisible().catch(() => false);
+            opened = await page
+              .locator(DIALOG)
+              .first()
+              .isVisible()
+              .catch(() => false);
           }
         }
         return {
@@ -183,15 +188,13 @@ const spec: PartSpec = {
       check: "Draw, Type and Upload are a tablist with the current tab selected",
       run: async (page) => {
         await open(page);
-        const info = await page
-          .locator(ONE)
-          .evaluate((d) => ({
-            tablists: d.querySelectorAll('[role="tablist"]').length,
-            tabs: [...d.querySelectorAll('[role="tab"]')].map((t) => ({
-              name: (t.textContent ?? "").trim(),
-              selected: t.getAttribute("aria-selected"),
-            })),
-          }));
+        const info = await page.locator(ONE).evaluate((d) => ({
+          tablists: d.querySelectorAll('[role="tablist"]').length,
+          tabs: [...d.querySelectorAll('[role="tab"]')].map((t) => ({
+            name: (t.textContent ?? "").trim(),
+            selected: t.getAttribute("aria-selected"),
+          })),
+        }));
         const pass = info.tablists === 1 && info.tabs.some((t) => t.selected === "true");
         return {
           pass,
@@ -275,7 +278,10 @@ const spec: PartSpec = {
     { element: "colour", selector: `${ONE} button:has-text("Black")` },
     { element: "clear", selector: `${ONE} button:has-text("Clear")` },
     { element: "cancel", selector: `${ONE} button:has-text("Cancel")` },
-    { element: "disclosure", selector: `${ONE} [data-kesai-src$="document-signing-disclosure.tsx:11"]` },
+    {
+      element: "disclosure",
+      selector: `${ONE} [data-kesai-src$="document-signing-disclosure.tsx:11"]`,
+    },
     { element: "sign", selector: `${ONE} button:has-text("Sign") >> nth=-1` },
   ],
   flow: {
