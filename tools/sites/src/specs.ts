@@ -422,7 +422,9 @@ export function summarizeSamples(samples: StyleSamples): ScreenSpecs {
       const share = (n: number) =>
         samples.spacing.filter((v) => v % n === 0).length / samples.spacing.length;
       const grid = share(8) >= 0.85 ? 8 : share(4) >= 0.85 ? 4 : undefined;
-      if (grid) {
+      // Declared only when every listed value is on it: a frequent off-grid step (6px) means
+      // the interface is not on that grid, whatever share of the rest is.
+      if (grid && spacing.every((v) => v % grid === 0)) {
         specs.grid = grid;
         specs.method.grid = "dom";
       }

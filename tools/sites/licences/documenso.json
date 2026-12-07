@@ -1,0 +1,52 @@
+{
+  "site": "documenso",
+  "repo": "https://github.com/documenso/documenso",
+  "commit": "d32d049165db230820465b4f566061ba8fa27012",
+  "generatedAt": "2026-12-07T04:45:10.197Z",
+  "files": {
+    "apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/general/app-command-menu.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/general/filter-pill.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/general/org-menu-switcher.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/tables/documents-table-action-dropdown.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/tables/documents-table.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/components/tables/templates-table.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

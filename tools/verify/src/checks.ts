@@ -18,6 +18,7 @@ import "./presets.ts";
 import "./combobox.ts";
 import "./table.ts";
 import "./tabs.ts";
+import "./documenso.ts";
 import "./schedule.ts";
 import "./sidebar.ts";
 import "./toolbar.ts";

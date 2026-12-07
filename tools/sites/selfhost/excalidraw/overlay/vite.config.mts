@@ -1,7 +1,7 @@
 // Kesai capture overlay (local builds only): the upstream excalidraw-app config, unchanged, with
 // the source-tag plugin first. apply.sh moves upstream's file to vite.upstream.config.ts.
 // Synchronous and extensionless on purpose: upstream's vite-plugin-checker type-checks this file.
-import path from "path";
+import path from "node:path";
 import { type ConfigEnv, defineConfig, type Plugin, type UserConfig } from "vite";
 // @ts-expect-error: a plain .mjs plugin with no type declarations
 import { kesaiSourceTags } from "./kesai-source-tags.mjs";

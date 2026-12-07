@@ -25,6 +25,7 @@ const show = async (page: Page) => {
   await page.waitForTimeout(800);
 };
 
+// biome-ignore lint/performance/useDomNodeTextContent: the rendered text, as a reader sees it
 const selectedTab = (page: Page) => page.locator(`${TABS}[aria-selected="true"]`).innerText();
 
 const ring = (page: Page) =>
@@ -162,6 +163,7 @@ const spec: PartSpec = {
         await page.keyboard.press("Enter");
         await page.waitForTimeout(1200);
         const after = await selectedTab(page);
+        // biome-ignore lint/performance/useDomNodeTextContent: the rendered text, as a reader sees it
         const header = await page.locator(HEADER).first().innerText();
         return {
           pass: before === "Path" && after === "URL" && header === "URL",
