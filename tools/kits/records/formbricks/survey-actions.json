@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "registryUrl": "http://localhost:3421/r/formbricks/survey-actions.json",
+  "registryPath": "r/formbricks/survey-actions.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/survey-actions.json",
+  "files": [
+    "components/formbricks-survey-actions.tsx",
+    "tests/survey-actions.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "wiring": "Works unwired: <SurveyActions />. Commands dispatch kesai:run and call onSelect(id); pass actions to change them.",
+  "theme": "Light only, like the product. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/survey-actions.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:e84968e0903377cec6ffa4912cb7cf3136ff1e69d5d0ba16fd097add1f9388c0"
+}

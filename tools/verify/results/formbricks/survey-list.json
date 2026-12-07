@@ -1,0 +1,225 @@
+{
+  "behaviour": {
+    "passed": 0,
+    "total": 4,
+    "checks": [
+      {
+        "id": "rows-are-a-table",
+        "pass": false,
+        "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+        "kind": "keyboard"
+      },
+      {
+        "id": "row-links-reachable",
+        "pass": false,
+        "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+        "kind": "keyboard"
+      },
+      {
+        "id": "buttons-named",
+        "pass": false,
+        "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": false,
+        "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0,
+        "reached": false,
+        "note": "Could not render: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html"
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0,
+        "reached": false,
+        "note": "Could not render: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html"
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0,
+        "reached": false,
+        "note": "Could not render: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html"
+      }
+    ]
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T10:32:39.138Z",
+  "kitHash": "kh1:sha256:4c1bd52e84c61160889c4bec644460d74682e35dcbd15e846151dc693ce57f3b",
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 4,
+      "checks": [
+        {
+          "id": "rows-are-a-table",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "row-links-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "buttons-named",
+          "pass": false,
+          "note": "7 controls without a name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T10:32:39.294Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4091/demo/survey-list.html",
+      "checkedAt": "2026-12-07T10:32:39.138Z",
+      "kitHash": "kh1:sha256:4c1bd52e84c61160889c4bec644460d74682e35dcbd15e846151dc693ce57f3b",
+      "behaviour": {
+        "passed": 0,
+        "total": 4,
+        "checks": [
+          {
+            "id": "rows-are-a-table",
+            "pass": false,
+            "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-links-reachable",
+            "pass": false,
+            "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": false,
+            "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "The check could not run: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html",
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 0,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 0,
+            "structure": 0,
+            "colour": 0,
+            "reached": false,
+            "note": "Could not render: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 0,
+            "structure": 0,
+            "colour": 0,
+            "reached": false,
+            "note": "Could not render: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 0,
+            "structure": 0,
+            "colour": 0,
+            "reached": false,
+            "note": "Could not render: goto: net::ERR_CONNECTION_REFUSED at http://localhost:4091/demo/survey-list.html"
+          }
+        ],
+        "missing": [],
+        "size": null
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/formbricks/site.json",
+      "checkedAt": "2026-12-07T10:32:39.294Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 4,
+        "checks": [
+          {
+            "id": "rows-are-a-table",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "row-links-reachable",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "buttons-named",
+            "pass": false,
+            "note": "7 controls without a name",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Open options, not expanded, has popup menu"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "row, Shared Boards feedback , Visible to Quillfern App Active 42 Link Oct 28, 2026 11 days ago Ines Varga-Holm Open options"
+            ]
+          },
+          {
+            "key": "Shift+Tab",
+            "spoken": [
+              "button, Open options, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T09:32:37.834Z"
+      }
+    }
+  ]
+}

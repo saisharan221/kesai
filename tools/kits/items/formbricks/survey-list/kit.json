@@ -1,0 +1,35 @@
+{
+  "site": "formbricks",
+  "screen": "surveys",
+  "part": "survey-list",
+  "title": "Formbricks-style survey list",
+  "description": "A table of surveys with status pill, completed count, type, dates, author and an options button per row.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "table"
+  },
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/survey-list.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "formbricks-survey-list.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "survey-list.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/survey-list.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <SurveyList />. Pass surveys, onOpen and onOptions.",
+  "theme": "Light only, like the product. Deviation: each options button is named after its survey."
+}

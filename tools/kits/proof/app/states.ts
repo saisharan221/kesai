@@ -167,6 +167,28 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
   },
+  "formbricks/survey-actions": {
+    hover: [
+      {
+        key: q("[data-kesai-trigger]"),
+        code: "Enter",
+        until: q('[data-kesai-part="survey-actions"]'),
+      },
+      { hover: TARGET("hover") },
+    ],
+    focus: [
+      {
+        key: q("[data-kesai-trigger]"),
+        code: "Enter",
+        until: q('[data-kesai-part="survey-actions"]'),
+      },
+      { focus: TARGET("focus") },
+    ],
+  },
+  "formbricks/survey-list": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+  },
   "formbricks/add-question": {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
