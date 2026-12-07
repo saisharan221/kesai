@@ -249,7 +249,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:28:02.023Z",
+  "checkedAt": "2026-12-07T10:49:40.042Z",
   "kitHash": "kh1:sha256:3bc4974d065d41419e4bbf0daa380629dc94558c38164b84f5c99587d2e20618",
   "renders": [
     {
@@ -572,7 +572,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/record-fields",
-      "checkedAt": "2026-12-07T09:28:02.023Z",
+      "checkedAt": "2026-12-07T10:49:40.042Z",
       "kitHash": "kh1:sha256:3bc4974d065d41419e4bbf0daa380629dc94558c38164b84f5c99587d2e20618",
       "behaviour": {
         "passed": 9,
@@ -1005,7 +1005,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T09:28:07.393Z"
+        "checkedAt": "2026-12-07T10:49:45.392Z"
       }
     },
     {

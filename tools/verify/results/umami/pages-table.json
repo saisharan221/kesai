@@ -96,7 +96,7 @@
       {
         "state": "loading",
         "variant": "light",
-        "score": 0.97
+        "score": 0.96
       },
       {
         "state": "loading",
@@ -244,7 +244,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:18:27.748Z",
+  "checkedAt": "2026-12-07T10:52:43.534Z",
   "kitHash": "kh1:sha256:46dde1f06027ccef43a7c52ce3659b12eeb5c53b9de9237ea52011d56c0d29c0",
   "renders": [
     {
@@ -555,7 +555,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=umami/pages-table",
-      "checkedAt": "2026-12-07T04:18:27.748Z",
+      "checkedAt": "2026-12-07T10:52:43.534Z",
       "kitHash": "kh1:sha256:46dde1f06027ccef43a7c52ce3659b12eeb5c53b9de9237ea52011d56c0d29c0",
       "behaviour": {
         "passed": 8,
@@ -696,7 +696,7 @@
             "state": "default",
             "variant": "light",
             "score": 98,
-            "structure": 0.988,
+            "structure": 0.987,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -796,7 +796,7 @@
             "state": "focus",
             "variant": "light",
             "score": 98,
-            "structure": 0.988,
+            "structure": 0.987,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -836,7 +836,7 @@
             "state": "selected",
             "variant": "light",
             "score": 98,
-            "structure": 0.988,
+            "structure": 0.987,
             "colour": 0.998,
             "reached": true,
             "size": 1,
@@ -875,8 +875,8 @@
           {
             "state": "loading",
             "variant": "light",
-            "score": 97,
-            "structure": 0.979,
+            "score": 96,
+            "structure": 0.978,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -896,7 +896,7 @@
             "state": "loading",
             "variant": "dark",
             "score": 97,
-            "structure": 0.979,
+            "structure": 0.978,
             "colour": 0.999,
             "reached": true,
             "size": 1,
@@ -965,7 +965,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:18:35.617Z"
+        "checkedAt": "2026-12-07T10:52:51.458Z"
       }
     },
     {

@@ -1,0 +1,695 @@
+{
+  "capturedAt": "2026-12-07T05:16:43.233Z",
+  "instance": {
+    "tag": "v1.5.1",
+    "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx",
+      "line": 45,
+      "component": "FiltersDropdown",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx#L45",
+      "text": "export function FiltersDropdown(props: Props) {"
+    },
+    "tagged": {
+      "path": "apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx",
+      "line": 121,
+      "component": "FiltersDropdown",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx#L121",
+      "element": "button",
+      "text": "<button",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "work-items.display-menu.default.light.webp",
+      "box": {
+        "x": 0.6215,
+        "y": 0.0819,
+        "w": 0.2222,
+        "h": 0.3667
+      },
+      "rect": {
+        "x": 907,
+        "y": 85.66666412353516,
+        "width": 296,
+        "height": 305.99999237060547
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.904,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "work-items.display-menu.default.dark.webp",
+      "box": {
+        "x": 0.6215,
+        "y": 0.0819,
+        "w": 0.2222,
+        "h": 0.3667
+      },
+      "rect": {
+        "x": 907,
+        "y": 85.66666412353516,
+        "width": 296,
+        "height": 305.99999237060547
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1d1f20",
+        "observed": "#1d1f20",
+        "share": 0.728,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "work-items.display-menu.focus.light.webp",
+      "box": {
+        "x": 0.6215,
+        "y": 0.0819,
+        "w": 0.2222,
+        "h": 0.3667
+      },
+      "rect": {
+        "x": 907,
+        "y": 85.66666412353516,
+        "width": 296,
+        "height": 305.99999237060547
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.9,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "state": "default",
+      "variant": "phone",
+      "why": "TimeoutError: click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-kesai-src=\"apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx:121\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"base-ui-_r_af_\" aria-haspopup=\"menu\" aria-l"
+    }
+  ],
+  "notApplicable": {
+    "open": "the menu is the part: default is its open state",
+    "hover": "not captured: a pointer over a chip gives the same tint as focus",
+    "filled": "not applicable: no search field",
+    "loading": "not applicable",
+    "empty": "not applicable",
+    "error": "not applicable",
+    "selected": "not captured separately: the chips show which properties are on",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Enter on the button opens it and moves focus into it",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "ID",
+        "src": "apps/web/components/issues/issue-layouts/filters/header/display-filters/display-properties.tsx:72"
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to another row",
+      "pass": true,
+      "observed": {
+        "from": "ID",
+        "to": "Assignee"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "Assignee",
+        "back": "Assignee"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option",
+      "pass": true,
+      "observed": {
+        "focusOnHighlighted": true,
+        "activeDescendant": null,
+        "highlightedId": "base-ui-_r_1cf_",
+        "role": "menuitemcheckbox",
+        "ariaSelected": null
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter on the highlighted row applies it",
+      "pass": true,
+      "observed": {
+        "target": "Assignee",
+        "checkedBefore": [
+          "ID",
+          "Assignee",
+          "Start date",
+          "Due date",
+          "Labels",
+          "Priority",
+          "State",
+          "Sub-work item count",
+          "Attachment count",
+          "Link",
+          "Estimate",
+          "Module",
+          "Cycle",
+          "Show sub-work items",
+          "Show empty groups"
+        ],
+        "open": true,
+        "trigger": "Display DisplayDisplay",
+        "checked": [
+          "ID",
+          "Start date",
+          "Due date",
+          "Labels",
+          "Priority",
+          "State",
+          "Sub-work item count",
+          "Attachment count",
+          "Link",
+          "Estimate",
+          "Module",
+          "Cycle",
+          "Show sub-work items",
+          "Show empty groups"
+        ]
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Display",
+        "src": "apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx:121"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused button and the field or row in focus show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "trigger": true,
+        "inside": true,
+        "focused": {
+          "tag": "div",
+          "name": "Assignee",
+          "src": "apps/web/components/issues/issue-layouts/filters/header/display-filters/display-properties.tsx:72"
+        }
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 19,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T05:16:31.172Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "306px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "296px"
+      },
+      {
+        "element": "chip",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "chip",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "chip",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "chip",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "apps/web/components/issues/issue-layouts/filters/header/display-filters/display-properties.tsx",
+          "line": 72
+        }
+      },
+      {
+        "element": "chip",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "chip",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "chip",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "chip",
+        "property": "background",
+        "value": "#f9f9f9"
+      },
+      {
+        "element": "chip",
+        "property": "border",
+        "value": "1px solid #d5d7d9"
+      },
+      {
+        "element": "chip",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "chip",
+        "property": "width",
+        "value": "30.9px"
+      },
+      {
+        "element": "chip-off",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "chip-off",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "chip-off",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "chip-off",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "apps/web/components/issues/issue-layouts/filters/header/display-filters/display-properties.tsx",
+          "line": 72
+        }
+      },
+      {
+        "element": "chip-off",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "chip-off",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "chip-off",
+        "property": "color",
+        "value": "#5d6265"
+      },
+      {
+        "element": "chip-off",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "chip-off",
+        "property": "border",
+        "value": "1px solid #e1e2e3"
+      },
+      {
+        "element": "chip-off",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "chip-off",
+        "property": "width",
+        "value": "75.1px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "property": "background",
+        "value": "#2c2e30",
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "property": "border",
+        "value": "1px solid #36393a",
+        "variant": "dark"
+      },
+      {
+        "element": "chip-off",
+        "property": "color",
+        "value": "#959a9d",
+        "variant": "dark"
+      },
+      {
+        "element": "chip-off",
+        "property": "background",
+        "value": "#1d1f20",
+        "variant": "dark"
+      },
+      {
+        "element": "chip-off",
+        "property": "border",
+        "value": "1px solid #2c2e30",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "menu",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "open"
+      },
+      {
+        "element": "chip",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "focus"
+      },
+      {
+        "element": "chip-off",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "chip-off",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T05:16:31.230Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.057,
+          "y": 0.0534,
+          "w": 0.888,
+          "h": 0.8913
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chip",
+        "rect": {
+          "x": 0.093,
+          "y": 0.1408,
+          "w": 0.0927,
+          "h": 0.0699
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.057,
+          "y": 0.0534,
+          "w": 0.888,
+          "h": 0.8913
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "rect": {
+          "x": 0.093,
+          "y": 0.1408,
+          "w": 0.0927,
+          "h": 0.0699
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/work-items.display-menu.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/work-items.display-menu.open-arrow-escape.01.light.webp",
+        "recordings/work-items.display-menu.open-arrow-escape.02.light.webp",
+        "recordings/work-items.display-menu.open-arrow-escape.03.light.webp",
+        "recordings/work-items.display-menu.open-arrow-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Enter on Display opens the menu, focus on the first chip"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "Escape",
+          "note": "Close; focus back on the button"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7969
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Display, not expanded, has popup menu",
+          "menuitemcheckbox, ID, checked, position 1, set size 13"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitemcheckbox, Assignee, not checked, position 2, set size 13"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitemcheckbox, Start date, checked, position 3, set size 13"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Display, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T05:16:43.233Z"
+  },
+  "refusedHosts": []
+}

@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/documenso/documenso",
+  "tag": "v2.22.0",
+  "commit": "d32d049165db230820465b4f566061ba8fa27012",
+  "licence": "AGPL-3.0",
+  "licenceNotes": "Root LICENSE is the GNU AGPL v3. packages/ee is under the Documenso Commercial License (off limits). packages/ui/package.json declares MIT, but the parts are traced to apps/remix files (root LICENSE, AGPL) and every kit is a clean-room rebuild."
+}

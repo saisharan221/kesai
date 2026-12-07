@@ -2,7 +2,7 @@
  * Drives a render of the part into each captured state, using only the adapter. These are the
  * same recipes the capture used on the original (see each state's note in site.json):
  *
- *   default   opened from the trigger
+ *   default   opened from the trigger (clicked, in every state, when its note says "pressed")
  *   selected  Arrow Down ×3
  *   hover     pointer over the 4th row (a dialog: its first link or button)
  *   focus     Tab from the search field until a row has keyboard focus (a dialog: Tab once)
@@ -13,6 +13,10 @@
  * states). That element is then used, before any recipe below: pointed at (hover), given keyboard
  * focus (focus) or clicked (selected, open, filled). It lets a part whose capture acted on one
  * particular control (Cal.com's booker: "pointer over the next open day") be put in the same state.
+ * For filled, a drawing surface (a canvas or `data-kesai-pad`) gets a pointer stroke instead of a
+ * click (Documenso's signature pad), and a target with `data-kesai-fill="a|b"` is clicked and
+ * then each value is typed where focus lands, Tab between them (Documenso's "Add Signer", then an
+ * email and a name).
  *
  * A list part's focus note may name arrows instead ("Arrow Down twice: the highlight on the third
  * field"); they are pressed. `empty` types the note's query, like `filled`.
@@ -22,7 +26,7 @@
  *
  *   default   as loaded
  *   selected  the key in the note pressed on the page ("2"), or on a phone the named tool tapped
- *   hover     pointer over the tool the note names ("Pointer over the Ellipse tool")
+ *   hover     pointer over the tool or card the note names ("Pointer over the Ellipse tool")
  *   focus     Tab from the page start until a tool has keyboard focus
  *
  * A standing table's notes name rows and cells instead:
@@ -54,19 +58,22 @@ export function queryOf(note: string | undefined): string {
   return /typed\s+"([^"]+)"/i.exec(n)?.[1] ?? /"([^"]+)"\s+typed/i.exec(n)?.[1] ?? "a";
 }
 
-async function open(page: Page, a: Adapter, phone: boolean): Promise<void> {
-  if (!phone) {
+async function open(page: Page, a: Adapter, phone: boolean, click = false): Promise<void> {
+  if (!phone && !click) {
     await openPart(page, a);
     return;
   }
-  // No keyboard shortcut on a phone: tap the trigger.
+  // No keyboard shortcut on a phone: tap the trigger. Also used when the capture clicked it
+  // ("Status pressed: …"), since a keyboard open highlights the first row and a click doesn't.
   if (a.ready) await page.locator(a.ready).first().waitFor({ timeout: 30_000 });
   await ensureClosed(page, a);
   await page
-    .locator(a.phoneTrigger ?? a.trigger)
+    .locator((phone && a.phoneTrigger) || a.trigger)
     .first()
     .click();
   await page.locator(a.part).first().waitFor({ state: "visible", timeout: 10_000 });
+  // The pointer leaves the trigger, so its hover fill doesn't stay in the picture.
+  if (!phone) await page.mouse.move(2, 2);
   await page.waitForTimeout(500);
 }
 
@@ -266,6 +273,29 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
   }
 }
 
+/** A signature-like stroke across a drawing surface, with the pointer. */
+async function strokeAcross(page: Page, target: ReturnType<Page["locator"]>): Promise<void> {
+  const box = await target.boundingBox();
+  if (!box) return;
+  const y = box.y + box.height * 0.6;
+  await page.mouse.move(box.x + box.width * 0.2, y);
+  await page.mouse.down();
+  for (const [fx, dy] of [
+    [0.25, -0.25],
+    [0.3, 0.1],
+    [0.36, -0.2],
+    [0.42, 0.05],
+    [0.5, -0.15],
+    [0.58, 0.08],
+    [0.66, -0.1],
+    [0.78, 0],
+  ] as const)
+    await page.mouse.move(box.x + box.width * fx, y + box.height * dy, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  await page.mouse.move(2, 2);
+}
+
 /** The kit's own target for a state (`data-kesai-target`), driven as that state's action. */
 async function targetState(page: Page, a: Adapter, state: string): Promise<boolean> {
   const target = page.locator(`${a.part} [data-kesai-target~="${state}"]`).first();
@@ -280,9 +310,30 @@ async function targetState(page: Page, a: Adapter, state: string): Promise<boole
       await page.keyboard.press("Shift");
       await target.focus();
       return true;
-    case "selected":
+    case "filled": {
+      if (
+        await target.evaluate((e) => e.tagName === "CANVAS" || e.hasAttribute("data-kesai-pad"))
+      ) {
+        await strokeAcross(page, target);
+        return true;
+      }
+      const fill = await target.getAttribute("data-kesai-fill");
+      await target.click();
+      for (const [i, value] of (fill ? fill.split("|") : []).entries()) {
+        if (i) await page.keyboard.press("Tab");
+        await page.keyboard.type(value);
+      }
+      await page.mouse.move(2, 2);
+      return true;
+    }
+    case "selected": {
+      // Every marked element, in order: a capture may select more than one (two table rows).
+      const all = page.locator(`${a.part} [data-kesai-target~="selected"]`);
+      for (let i = 0; i < (await all.count()); i++) await all.nth(i).click();
+      await page.mouse.move(2, 2);
+      return true;
+    }
     case "open":
-    case "filled":
       await target.click();
       await page.mouse.move(2, 2);
       return true;
@@ -296,6 +347,8 @@ export async function driveState(
   page: Page,
   a: Adapter,
   state: OriginalState,
+  /** Open with a click (as the capture did) rather than from the keyboard. */
+  clicked = false,
 ): Promise<string | null> {
   const phone = state.variant === "phone";
   if (phone && a.phonePart) a = { ...a, part: a.phonePart };
@@ -308,7 +361,7 @@ export async function driveState(
     await page.waitForTimeout(600);
     return null;
   }
-  await open(page, a, phone);
+  await open(page, a, phone, clicked);
   const part = page.locator(a.part).first();
   if (state.state !== "default" && (await targetState(page, a, state.state))) {
     await page.addStyleTag({ content: FREEZE_CSS });

@@ -198,7 +198,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:23:48.193Z",
+  "checkedAt": "2026-12-07T10:48:49.050Z",
   "kitHash": "kh1:sha256:fc316e5ab60fcdb0fe30175d93c585b45854c07d99843873ef41bfa301f53755",
   "renders": [
     {
@@ -453,7 +453,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/navigation-drawer",
-      "checkedAt": "2026-12-07T09:23:48.193Z",
+      "checkedAt": "2026-12-07T10:48:49.050Z",
       "kitHash": "kh1:sha256:fc316e5ab60fcdb0fe30175d93c585b45854c07d99843873ef41bfa301f53755",
       "behaviour": {
         "passed": 9,
@@ -834,7 +834,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T09:23:53.540Z"
+        "checkedAt": "2026-12-07T10:48:54.410Z"
       }
     },
     {

@@ -256,6 +256,7 @@ const spec: PartSpec = {
         await waitForItems(page, (xs) => xs.length === 0);
         await page.waitForTimeout(300);
         const info = await page.locator(POPOVER).evaluate((el) => ({
+          // biome-ignore lint/performance/useDomNodeTextContent: the rendered text, as a reader sees it
           text: (el as HTMLElement).innerText.trim(),
           live: [...el.querySelectorAll("[role=status],[role=alert],[aria-live]")].length,
           listbox: el.querySelector("[role=listbox]")?.getAttribute("aria-label") ?? null,

@@ -447,8 +447,21 @@ export async function buildSite(
     });
     for (const [j, part] of screen.parts.entries()) {
       if (!part.box) continue;
+      const states =
+        part.status === "hidden" ? [] : await stateCrops(site, screen, part, files, contentDir);
+      // A part captured in states (a menu, a popover) is pictured by its default state: the
+      // screen shot has it closed, so a crop of the screen would show the page behind it.
+      const lead = states.find((st) => st.state === "default")?.crops;
       let crop: PartCrop | null = null;
-      if (part.status !== "hidden") {
+      if (lead?.light) {
+        crop = {
+          light: lead.light.key,
+          dark: lead.dark?.key ?? null,
+          width: lead.light.width,
+          height: lead.light.height,
+          tone: { light: lead.light.tone, dark: lead.dark?.tone ?? null },
+        };
+      } else if (part.status !== "hidden") {
         const l = await cropOne(light, part.box, cropMargin(part));
         const lightKey = imageKey(
           site.slug,
@@ -493,8 +506,7 @@ export async function buildSite(
         matches: part.noMatch ? [] : part.matches,
         status: part.status,
         source: part.source ?? null,
-        states:
-          part.status === "hidden" ? [] : await stateCrops(site, screen, part, files, contentDir),
+        states,
         a11y: part.a11y ?? null,
         // "No match" is said only after a reviewer signed it off, never by default.
         noMatch: part.noMatch && part.review?.by && part.review.at ? part.noMatch : null,

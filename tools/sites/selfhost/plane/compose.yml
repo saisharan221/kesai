@@ -1,0 +1,30 @@
+# Plane's supporting services for the local teardown. The web app, API and worker run on the
+# host from source (see up.sh); Postgres is the shared kesai-pg (database `plane`).
+# Memory limits are tight on purpose: Docker has 8 GB and other projects run in it.
+name: kesai-plane
+services:
+  redis:
+    image: valkey/valkey:7.2.11-alpine
+    command: ["valkey-server", "--save", "", "--appendonly", "no", "--maxmemory", "48mb"]
+    ports: ["127.0.0.1:6390:6379"]
+    mem_limit: 64m
+    restart: unless-stopped
+  mq:
+    image: rabbitmq:3.13.6-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: plane
+      RABBITMQ_DEFAULT_PASS: plane
+      RABBITMQ_DEFAULT_VHOST: plane
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 1:1 +MBas ageffcbf +MHas ageffcbf"
+    ports: ["127.0.0.1:5680:5672"]
+    mem_limit: 256m
+    restart: unless-stopped
+  minio:
+    image: docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: kesai-plane
+      MINIO_ROOT_PASSWORD: kesai-plane-local-only
+    ports: ["127.0.0.1:9080:9000"]
+    mem_limit: 160m
+    restart: unless-stopped

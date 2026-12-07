@@ -723,6 +723,32 @@ export const CHECKS: Record<string, Check> = {
     const startOn = await focusedId(page);
     for (const s of stops)
       if (s.id !== startOn) rest.set(s.id, await ringStyles(page, a.part, s.id));
+    // A part that keeps focus on its one stop (a listbox, a menu that traps Tab) never lets
+    // focus move off it: take its rest while a throwaway target inside the part holds focus
+    // (inside, so a popup doesn't close on focus leaving), then put focus back.
+    if (startOn && stops.length === 1 && stops[0]?.id === startOn) {
+      const parked = await page.evaluate((part) => {
+        const root = document.querySelector(part);
+        if (!root) return false;
+        const sink = document.createElement("span");
+        sink.tabIndex = -1;
+        sink.dataset.kesaiVerifySink = "";
+        sink.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;";
+        root.appendChild(sink);
+        sink.focus();
+        return document.activeElement === sink;
+      }, a.part);
+      if (parked) {
+        rest.set(startOn, await ringStyles(page, a.part, startOn));
+        await page.evaluate(
+          ({ part, id }) => {
+            document.querySelector<HTMLElement>(`${part} [data-kesai-verify-id="${id}"]`)?.focus();
+            document.querySelector(`${part} [data-kesai-verify-sink]`)?.remove();
+          },
+          { part: a.part, id: startOn },
+        );
+      }
+    }
     const results: { name: string; visible: boolean }[] = [];
     const seen = new Set<string>();
     for (let i = 0; i < stops.length + 3; i++) {

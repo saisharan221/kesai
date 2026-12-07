@@ -22,6 +22,7 @@ import { COMBOBOX_CHECKS } from "./combobox.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEFILTER_CHECKS } from "./datefilter.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { DOCUMENSO_CHECKS } from "./documenso.ts";
 import { DRAWER_CHECKS } from "./drawer.ts";
 import { FIELDS_CHECKS } from "./fields.ts";
 import { FILTERBAR_CHECKS } from "./filterbar.ts";
@@ -40,6 +41,7 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "toolbar.ts"), checks: TOOLBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "datepicker.ts"), checks: DATEPICKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "documenso.ts"), checks: DOCUMENSO_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "booker.ts"), checks: BOOKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "schedule.ts"), checks: SCHEDULE_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
@@ -73,7 +75,10 @@ function extraSource(part: PartData): string {
     (has(TABS_CHECKS) || has(DRAWER_CHECKS) || has(BOARD_CHECKS) || has(FIELDS_CHECKS)) &&
     part.checks.some((c) => c.id === "focus-visible");
   return EXTRA_CHECKS.filter(
-    ({ checks }) => has(checks) || (standingFocus && checks === TOOLBAR_CHECKS),
+    ({ checks }) =>
+      has(checks) ||
+      // A standing part (a board) is walked from the page start: toolbar.ts carries that too.
+      ((standingFocus || standingPart(part)) && checks === TOOLBAR_CHECKS),
   )
     .map(({ file }) =>
       fs
@@ -83,6 +88,13 @@ function extraSource(part: PartData): string {
     )
     .join("");
 }
+
+/** Checks that make sense on a part nothing opens. */
+const STANDING_CHECKS = new Set(["tab-reaches-all", "focus-visible"]);
+
+/** A part whose checks never open it: it stands on the page (a board, a sidebar). */
+export const standingPart = (part: PartData) =>
+  part.checks.length > 0 && part.checks.every((c) => STANDING_CHECKS.has(c.id));
 
 export function generateSpec(part: PartData): string {
   const suite = fs.readFileSync(SUITE, "utf8") + extraSource(part);

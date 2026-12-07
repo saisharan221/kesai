@@ -1,0 +1,692 @@
+{
+  "capturedAt": "2026-12-07T05:10:23.219Z",
+  "instance": {
+    "tag": "v1.5.1",
+    "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx",
+      "line": 56,
+      "component": "BaseKanBanRoot",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx#L56",
+      "text": "export const BaseKanBanRoot = observer(function BaseKanBanRoot(props: IBaseKanBanLayout) {"
+    },
+    "tagged": {
+      "path": "apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx",
+      "line": 225,
+      "component": "BaseKanBanRoot",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx#L225",
+      "element": "div",
+      "text": "<div className=\"relative h-full w-max min-w-full\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "board.kanban-board.default.light.webp",
+      "box": {
+        "x": 0.1799,
+        "y": 0.0989,
+        "w": 0.8139,
+        "h": 0.8911
+      },
+      "rect": {
+        "x": 259,
+        "y": 89,
+        "width": 1172,
+        "height": 802
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.946,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "board.kanban-board.default.dark.webp",
+      "box": {
+        "x": 0.1799,
+        "y": 0.0989,
+        "w": 0.8139,
+        "h": 0.8911
+      },
+      "rect": {
+        "x": 259,
+        "y": 89,
+        "width": 1172,
+        "height": 802
+      },
+      "background": {
+        "pass": true,
+        "measured": "#141415",
+        "observed": "#1d1f20",
+        "share": 0.535,
+        "distance": 18
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "board.kanban-board.hover.light.webp",
+      "box": {
+        "x": 0.1799,
+        "y": 0.0989,
+        "w": 0.8139,
+        "h": 0.8911
+      },
+      "rect": {
+        "x": 259,
+        "y": 89,
+        "width": 1172,
+        "height": 802
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.945,
+        "distance": 3
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "board.kanban-board.focus.light.webp",
+      "box": {
+        "x": 0.1799,
+        "y": 0.0989,
+        "w": 0.8139,
+        "h": 0.8911
+      },
+      "rect": {
+        "x": 259,
+        "y": 89,
+        "width": 1172,
+        "height": 802
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.946,
+        "distance": 3
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the board stands on the page",
+    "loading": "not captured: the work items are already in the store",
+    "empty": "not captured: every column in the seed has cards",
+    "error": "not applicable",
+    "filled": "not applicable",
+    "selected": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab visits its controls one after another without skipping any",
+      "pass": true,
+      "observed": {
+        "total": 163,
+        "walked": 41,
+        "skips": 0
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Each control shows a visible focus ring when reached with Tab",
+      "pass": false,
+      "note": "no ring on 2 of 15: ORB-17Cache job attachme, ORB-12Badge count on the",
+      "observed": {
+        "checked": 15,
+        "missing": [
+          "ORB-17Cache job attachme",
+          "ORB-12Badge count on the"
+        ]
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "help": "Links must have discernible text",
+        "nodes": 2,
+        "targets": [
+          "#issue_4d315abd-c8a4-4f88-a62d-e60f6def2794_8b126dac-5742-4509-8edd-67448c0c70b1_null",
+          "#issue_362209bd-eea4-45db-a1b8-5bcfd7cf8f40_8767acaf-8045-40d3-bb97-0f2a2584a75f_null"
+        ]
+      }
+    ],
+    "passes": 18,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T05:10:13.269Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "board",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "board",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "board",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "board",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "board",
+        "property": "height",
+        "value": "802px"
+      },
+      {
+        "element": "board",
+        "property": "width",
+        "value": "1172px"
+      },
+      {
+        "element": "column-header",
+        "property": "padding",
+        "value": "6px 4px",
+        "source": {
+          "path": "apps/web/components/issues/issue-layouts/kanban/default.tsx",
+          "line": 228
+        }
+      },
+      {
+        "element": "column-header",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "column-header",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "column-header",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "column-header",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "column-header",
+        "property": "background",
+        "value": "#f9f9f9",
+        "source": {
+          "path": "apps/web/components/issues/issue-layouts/kanban/default.tsx",
+          "line": 228
+        }
+      },
+      {
+        "element": "column-header",
+        "property": "height",
+        "value": "33.5px"
+      },
+      {
+        "element": "column-header",
+        "property": "width",
+        "value": "320px"
+      },
+      {
+        "element": "card",
+        "property": "padding",
+        "value": "12px"
+      },
+      {
+        "element": "card",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "card",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "card",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "card",
+        "property": "lineHeight",
+        "value": "20.02px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#0f0f10"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "card",
+        "property": "border",
+        "value": "1px solid #e1e2e3"
+      },
+      {
+        "element": "card",
+        "property": "height",
+        "value": "173.9px"
+      },
+      {
+        "element": "card",
+        "property": "width",
+        "value": "320px"
+      },
+      {
+        "element": "card-id",
+        "property": "fontSize",
+        "value": "12px"
+      },
+      {
+        "element": "card-id",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "card-id",
+        "property": "lineHeight",
+        "value": "14.4px"
+      },
+      {
+        "element": "card-id",
+        "property": "color",
+        "value": "#494d50"
+      },
+      {
+        "element": "card-id",
+        "property": "height",
+        "value": "14.4px"
+      },
+      {
+        "element": "card-id",
+        "property": "width",
+        "value": "42.3px"
+      },
+      {
+        "element": "pill",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "pill",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "pill",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "pill",
+        "property": "fontSize",
+        "value": "12px"
+      },
+      {
+        "element": "pill",
+        "property": "fontWeight",
+        "value": "450"
+      },
+      {
+        "element": "pill",
+        "property": "lineHeight",
+        "value": "14.4px"
+      },
+      {
+        "element": "pill",
+        "property": "color",
+        "value": "#313435"
+      },
+      {
+        "element": "pill",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "pill",
+        "property": "border",
+        "value": "1px solid #e1e2e3"
+      },
+      {
+        "element": "pill",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "pill",
+        "property": "width",
+        "value": "81.8px"
+      },
+      {
+        "element": "board",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "column-header",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "column-header",
+        "property": "background",
+        "value": "#181a1b",
+        "variant": "dark",
+        "source": {
+          "path": "apps/web/components/issues/issue-layouts/kanban/default.tsx",
+          "line": 228
+        }
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#e4e6e7",
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#1d1f20",
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "property": "border",
+        "value": "1px solid #2c2e30",
+        "variant": "dark"
+      },
+      {
+        "element": "card-id",
+        "property": "color",
+        "value": "#afb3b6",
+        "variant": "dark"
+      },
+      {
+        "element": "pill",
+        "property": "color",
+        "value": "#cacdce",
+        "variant": "dark"
+      },
+      {
+        "element": "pill",
+        "property": "background",
+        "value": "#1d1f20",
+        "variant": "dark"
+      },
+      {
+        "element": "pill",
+        "property": "border",
+        "value": "1px solid #2c2e30",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "card",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "outline-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "--tw-gradient-from",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "--tw-gradient-via",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "pill",
+        "property": "--tw-gradient-to",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T05:10:13.335Z",
+    "elements": [
+      {
+        "element": "board",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9997,
+          "h": 0.9996
+        },
+        "variant": "light"
+      },
+      {
+        "element": "column-header",
+        "rect": {
+          "x": 0.0202,
+          "y": 0.0295,
+          "w": 0.273,
+          "h": 0.0418
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0202,
+          "y": 0.0838,
+          "w": 0.273,
+          "h": 0.2169
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card-id",
+        "rect": {
+          "x": 0.0313,
+          "y": 0.1,
+          "w": 0.036,
+          "h": 0.0179
+        },
+        "variant": "light"
+      },
+      {
+        "element": "pill",
+        "rect": {
+          "x": 0.0313,
+          "y": 0.1748,
+          "w": 0.0698,
+          "h": 0.0299
+        },
+        "variant": "light"
+      },
+      {
+        "element": "board",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9997,
+          "h": 0.9996
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "column-header",
+        "rect": {
+          "x": 0.0202,
+          "y": 0.0295,
+          "w": 0.273,
+          "h": 0.0418
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0202,
+          "y": 0.0838,
+          "w": 0.273,
+          "h": 0.2169
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card-id",
+        "rect": {
+          "x": 0.0313,
+          "y": 0.1,
+          "w": 0.036,
+          "h": 0.0179
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "pill",
+        "rect": {
+          "x": 0.0313,
+          "y": 0.1748,
+          "w": 0.0698,
+          "h": 0.0299
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through-card",
+      "file": "recordings/board.kanban-board.tab-through-card.light.webm",
+      "frames": [
+        "recordings/board.kanban-board.tab-through-card.01.light.webp",
+        "recordings/board.kanban-board.tab-through-card.02.light.webp",
+        "recordings/board.kanban-board.tab-through-card.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "From the column's add button, Tab reaches the first card"
+        },
+        {
+          "key": "Tab",
+          "note": "Then the card's own actions"
+        },
+        {
+          "key": "Tab",
+          "note": "Then each property pill on the card"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5669
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through-card",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Add",
+          "link, ORB-17 Cache job attachments for offline viewing Backlog Medium Dec 08 - 16, 2026 priya Offline sync Sprint 15 2 labels"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, More actions, not expanded, has popup menu"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, State, Backlog, not expanded, has popup listbox"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T05:10:23.219Z"
+  },
+  "refusedHosts": []
+}

@@ -730,6 +730,32 @@ export const CHECKS: Record<string, Check> = {
     const startOn = await focusedId(page);
     for (const s of stops)
       if (s.id !== startOn) rest.set(s.id, await ringStyles(page, a.part, s.id));
+    // A part that keeps focus on its one stop (a listbox, a menu that traps Tab) never lets
+    // focus move off it: take its rest while a throwaway target inside the part holds focus
+    // (inside, so a popup doesn't close on focus leaving), then put focus back.
+    if (startOn && stops.length === 1 && stops[0]?.id === startOn) {
+      const parked = await page.evaluate((part) => {
+        const root = document.querySelector(part);
+        if (!root) return false;
+        const sink = document.createElement("span");
+        sink.tabIndex = -1;
+        sink.dataset.kesaiVerifySink = "";
+        sink.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;";
+        root.appendChild(sink);
+        sink.focus();
+        return document.activeElement === sink;
+      }, a.part);
+      if (parked) {
+        rest.set(startOn, await ringStyles(page, a.part, startOn));
+        await page.evaluate(
+          ({ part, id }) => {
+            document.querySelector<HTMLElement>(`${part} [data-kesai-verify-id="${id}"]`)?.focus();
+            document.querySelector(`${part} [data-kesai-verify-sink]`)?.remove();
+          },
+          { part: a.part, id: startOn },
+        );
+      }
+    }
     const results: { name: string; visible: boolean }[] = [];
     const seen = new Set<string>();
     for (let i = 0; i < stops.length + 3; i++) {
@@ -1233,7 +1259,69 @@ const standingFocusVisible: Check = async (page, a) => {
   };
 };
 
+/**
+ * `tab-reaches-all` on a standing part (a board, a sidebar): Tab from the page start into the
+ * part, then on until focus leaves it; every control in it must have been a stop on the way.
+ */
+const standingTabReachesAll: Check = async (page, a) => {
+  // Every tabbable control in the part, marked so each Tab can be matched to one.
+  const total = await page.evaluate((part) => {
+    const root = document.querySelector(part);
+    if (!root) return 0;
+    const els = [
+      ...root.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter(
+      (el) =>
+        el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled && el.getClientRects().length > 0,
+    );
+    const controls = els.filter((el) => !els.some((o) => o !== el && el.contains(o)));
+    controls.forEach((el, i) => {
+      el.dataset.kesaiStandingStop = String(i);
+    });
+    return controls.length;
+  }, a.part);
+  if (!total) return { pass: false, note: "The part has no tab stop" };
+  const where = () =>
+    page.evaluate((part) => {
+      const el = document.activeElement as HTMLElement | null;
+      return {
+        inPart: !!el && el !== document.body && !!el.closest(part),
+        stop: el?.dataset.kesaiStandingStop ?? null,
+      };
+    }, a.part);
+  const reached = new Set<string>();
+  let entered = false;
+  for (let i = 0; i < total + 60; i++) {
+    await page.keyboard.press("Tab");
+    const f = await where();
+    if (!f.inPart) {
+      if (entered) break;
+      continue;
+    }
+    entered = true;
+    if (f.stop === null) continue;
+    if (reached.has(f.stop)) break; // Tab came round: every stop it has was visited
+    reached.add(f.stop);
+  }
+  const observed = { stops: total, reached: reached.size };
+  if (reached.size === total) return { pass: true, observed };
+  return {
+    pass: false,
+    note: entered
+      ? `Tab reached ${reached.size} of the ${total} controls in the part`
+      : "Tab from the page start never reached the part",
+    observed,
+  };
+};
+
 Object.assign(CHECKS, TOOLBAR_CHECKS);
+
+// The suite's tab-reaches-all opens the part first; a standing part is walked from the page start.
+const openedTabReachesAll = CHECKS["tab-reaches-all"] as Check;
+CHECKS["tab-reaches-all"] = async (page, a) =>
+  (await standing(page, a)) ? standingTabReachesAll(page, a) : openedTabReachesAll(page, a);
 
 // The suite's focus-visible stays the check for a part that opens; a standing part gets the one
 // above. Only the dispatch is added here.

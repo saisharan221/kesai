@@ -181,7 +181,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:20:51.744Z",
+  "checkedAt": "2026-12-07T10:46:03.903Z",
   "kitHash": "kh1:sha256:cad185d6f31bd1d8557a5bf7090cdf15c7d73d3514cc89de4697ce6e6ff6402c",
   "renders": [
     {
@@ -417,7 +417,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=umami/filter-bar",
-      "checkedAt": "2026-12-07T09:20:51.744Z",
+      "checkedAt": "2026-12-07T10:46:03.903Z",
       "kitHash": "kh1:sha256:cad185d6f31bd1d8557a5bf7090cdf15c7d73d3514cc89de4697ce6e6ff6402c",
       "behaviour": {
         "passed": 9,
@@ -688,7 +688,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T09:20:55.690Z"
+        "checkedAt": "2026-12-07T10:46:07.841Z"
       }
     },
     {

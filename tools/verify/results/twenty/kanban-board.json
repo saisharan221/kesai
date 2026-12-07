@@ -264,8 +264,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:24:37.945Z",
-  "kitHash": "kh1:sha256:4260233a722c0c9b347b293a0e3085f1c4e837c6a01bc5b9e458a81f578f42cf",
+  "checkedAt": "2026-12-07T10:45:12.594Z",
+  "kitHash": "kh1:sha256:7693d93748f0125358d7b27c727b3a20b45e49c9cd7bee147fd1ef77d77478b2",
   "renders": [
     {
       "state": "default",
@@ -609,8 +609,8 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/kanban-board",
-      "checkedAt": "2026-12-07T09:24:37.945Z",
-      "kitHash": "kh1:sha256:4260233a722c0c9b347b293a0e3085f1c4e837c6a01bc5b9e458a81f578f42cf",
+      "checkedAt": "2026-12-07T10:45:12.594Z",
+      "kitHash": "kh1:sha256:7693d93748f0125358d7b27c727b3a20b45e49c9cd7bee147fd1ef77d77478b2",
       "behaviour": {
         "passed": 12,
         "total": 12,
@@ -1229,7 +1229,7 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-07T09:24:42.835Z"
+        "checkedAt": "2026-12-07T10:45:17.493Z"
       }
     },
     {

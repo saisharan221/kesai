@@ -58,9 +58,9 @@
       "type": "registry:component"
     },
     {
-      "path": "kanban-board.kesai.spec.ts",
+      "path": "twenty-kanban-board.kesai.spec.ts",
       "type": "registry:file",
-      "target": "~/tests/kanban-board.kesai.spec.ts"
+      "target": "~/tests/twenty-kanban-board.kesai.spec.ts"
     }
   ],
   "wiring": "Works unwired: <KanbanBoard /> in a sized box. Pass stages, cards/onCardsChange, selected/onSelectedChange, onOpen(card) and onRun(value); every action also fires kesai:run.",

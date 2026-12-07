@@ -11,7 +11,7 @@
   "files": [
     "components/twenty-kanban-board.tsx",
     "components/twenty-kanban-board-data.ts",
-    "tests/kanban-board.kesai.spec.ts"
+    "tests/twenty-kanban-board.kesai.spec.ts"
   ],
   "fixes": [
     {
@@ -50,5 +50,5 @@
     "specPath": "tools/kits/specs/twenty/kanban-board.md",
     "builderSawSource": false
   },
-  "hash": "kh1:sha256:4260233a722c0c9b347b293a0e3085f1c4e837c6a01bc5b9e458a81f578f42cf"
+  "hash": "kh1:sha256:7693d93748f0125358d7b27c727b3a20b45e49c9cd7bee147fd1ef77d77478b2"
 }

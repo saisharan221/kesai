@@ -257,7 +257,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T09:33:39.121Z",
+  "checkedAt": "2026-12-07T10:50:24.656Z",
   "kitHash": "kh1:sha256:3792e275fdc49953c334e2df4df8d346c77d74a86a9c24491fa5797fb2729419",
   "renders": [
     {
@@ -584,7 +584,7 @@
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3421/demo/?part=twenty/filter-menu",
-      "checkedAt": "2026-12-07T09:33:39.121Z",
+      "checkedAt": "2026-12-07T10:50:24.656Z",
       "kitHash": "kh1:sha256:3792e275fdc49953c334e2df4df8d346c77d74a86a9c24491fa5797fb2729419",
       "behaviour": {
         "passed": 14,
@@ -1020,7 +1020,7 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T09:33:44.558Z"
+        "checkedAt": "2026-12-07T10:50:30.097Z"
       }
     },
     {

@@ -23,6 +23,7 @@ import "./datefilter.ts";
 import "./datepicker.ts";
 import "./fields.ts";
 import "./drawer.ts";
+import "./documenso.ts";
 import "./nav.ts";
 import "./schedule.ts";
 import "./toolbar.ts";
