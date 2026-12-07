@@ -26,7 +26,8 @@ import { Code, Copy, Ellipsis, ExternalLink, Link, Pencil, Trash } from "lucide-
 //
 // Styling ships with the kit as a scoped <style> keyed on `.ketm`, with Cal.com's measured light
 // and dark looks as --ketm-* variables; dark follows `.dark` on <html> (or the system setting when
-// <html> has neither `.dark` nor `.light`).
+// <html> has neither `.dark` nor `.light`). One deliberate difference: a keyboard-focused row adds a
+// 2px bar on its left edge, so focus shows at 3:1 (the grey fill alone is too faint).
 import * as React from "react";
 import { createPortal } from "react-dom";
 
@@ -84,12 +85,12 @@ const VARS_LIGHT = `
   --ketm-border: #e5e7eb;
   --ketm-text: #3c3e44;
   --ketm-text-strong: #030712;
-  --ketm-highlight: #f3f4f6;
+  --ketm-highlight: #edeff1;
   --ketm-rule: #e5e7eb;
   --ketm-danger: #811d1d;
   --ketm-danger-highlight: #fef2f2;
   --ketm-ring: #6b7280;
-  --ketm-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ketm-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
   --ketm-btn-bg: #ffffff;
   --ketm-btn-hover: #f3f4f6;
   --ketm-btn-border: #d1d5db;
@@ -236,7 +237,8 @@ export function EventTypeMenu({
     setOpen(true);
   };
 
-  // Position under the button, 4px below; right edges aligned (align="end") or left edges.
+  // Position just under the button (1px below, where the capture has it); right edges aligned
+  // (align="end") or left edges.
   React.useLayoutEffect(() => {
     if (!open) return;
     const place = () => {
@@ -245,7 +247,7 @@ export function EventTypeMenu({
       if (!t || !m) return;
       const w = m.offsetWidth;
       const left = align === "end" ? t.right - w : t.left;
-      setPos({ top: t.bottom + 4, left: Math.max(8, Math.min(left, window.innerWidth - w - 8)) });
+      setPos({ top: t.bottom + 1, left: Math.max(8, Math.min(left, window.innerWidth - w - 8)) });
     };
     place();
     window.addEventListener("resize", place);
