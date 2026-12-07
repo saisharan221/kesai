@@ -68,7 +68,9 @@ export async function slimFile(
   box: { x: number; y: number; w: number; h: number },
   margin: number,
 ): Promise<Slimmed | null> {
-  const img = fs.readFileSync(file);
+  // Read it directly (no exists-then-read race): a state that was never shot has nothing to slim.
+  const img = readIfExists(file);
+  if (!img) return null;
   const meta = await sharp(img).metadata();
   const width = meta.width ?? 0;
   const height = meta.height ?? 0;
@@ -82,6 +84,26 @@ export async function slimFile(
     .toBuffer();
   if (out.length >= img.length) return null;
   return { file, before: img.length, after: out.length, data: out };
+}
+
+/** The file's bytes, or null when it doesn't exist. */
+function readIfExists(file: string): Buffer | null {
+  try {
+    return fs.readFileSync(file);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw e;
+  }
+}
+
+/** A directory's entries, or none when it doesn't exist. */
+function listIfExists(dir: string): string[] {
+  try {
+    return fs.readdirSync(dir);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw e;
+  }
 }
 
 /** The budget's cap for one recording; re-encode above this. */
@@ -108,37 +130,40 @@ export function findFfmpeg(): string {
 
 /** Re-encode a recording at the lowest CRF that fits under WEBM_MAX, or null if it already fits. */
 export function slimRecording(file: string, ffmpeg?: string): Slimmed | null {
-  const before = fs.statSync(file).size;
+  // Its size from the bytes read, not a separate stat: one read, no check-then-use.
+  const before = fs.readFileSync(file).length;
   if (before <= WEBM_MAX) return null;
   const bin = ffmpeg ?? findFfmpeg();
-  const tmp = path.join(os.tmpdir(), `kesai-slim-${process.pid}.webm`);
-  for (const crf of [36, 40, 44, 48, 52]) {
-    const r = spawnSync(
-      bin,
-      [
-        "-v",
-        "error",
-        "-y",
-        "-i",
-        file,
-        "-c:v",
-        "libvpx-vp9",
-        "-crf",
-        String(crf),
-        "-b:v",
-        "0",
-      ].concat(["-row-mt", "1", "-deadline", "good", "-cpu-used", "2", "-an", tmp]),
-      { stdio: "inherit" },
-    );
-    if (r.status !== 0) throw new Error(`ffmpeg failed on ${file}`);
-    const data = fs.readFileSync(tmp);
-    if (data.length <= WEBM_MAX) {
-      fs.rmSync(tmp, { force: true });
-      return { file, before, after: data.length, data };
+  // A private directory, not a predictable name in the shared temp dir.
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "kesai-slim-"));
+  const tmp = path.join(tmpDir, "out.webm");
+  try {
+    for (const crf of [36, 40, 44, 48, 52]) {
+      const r = spawnSync(
+        bin,
+        [
+          "-v",
+          "error",
+          "-y",
+          "-i",
+          file,
+          "-c:v",
+          "libvpx-vp9",
+          "-crf",
+          String(crf),
+          "-b:v",
+          "0",
+        ].concat(["-row-mt", "1", "-deadline", "good", "-cpu-used", "2", "-an", tmp]),
+        { stdio: "inherit" },
+      );
+      if (r.status !== 0) throw new Error(`ffmpeg failed on ${file}`);
+      const data = fs.readFileSync(tmp);
+      if (data.length <= WEBM_MAX) return { file, before, after: data.length, data };
     }
+    throw new Error(`${file} stays over ${WEBM_MAX / 1024} KB even at CRF 52: shorten the flow`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-  fs.rmSync(tmp, { force: true });
-  throw new Error(`${file} stays over ${WEBM_MAX / 1024} KB even at CRF 52: shorten the flow`);
 }
 
 async function main() {
@@ -154,7 +179,7 @@ async function main() {
           for (const variant of s.variants) {
             const box = variant === "phone" ? (s.boxPhone ?? part.boxPhone) : (s.box ?? part.box);
             const file = stateImageFile(site.slug, screen.slug, part.slug, s.state, variant);
-            if (!box || !fs.existsSync(file)) continue;
+            if (!box) continue;
             const r = await slimFile(file, box, cropMargin({ pad: part.pad ?? 4 }));
             if (!r) continue;
             before += r.before;
@@ -168,7 +193,7 @@ async function main() {
       }
     }
     const recDir = path.join(CONTENT_DIR, site.slug, "recordings");
-    for (const f of fs.existsSync(recDir) ? fs.readdirSync(recDir) : []) {
+    for (const f of listIfExists(recDir)) {
       if (!f.endsWith(".webm")) continue;
       const r = slimRecording(path.join(recDir, f));
       if (!r) continue;
