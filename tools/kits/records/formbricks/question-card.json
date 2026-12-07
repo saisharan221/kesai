@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "tabs"
+  },
+  "registryUrl": "http://localhost:3421/r/formbricks/question-card.json",
+  "registryPath": "r/formbricks/question-card.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/question-card.json",
+  "files": [
+    "components/formbricks-question-card.tsx",
+    "tests/question-card.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "wiring": "Works unwired: <QuestionCard />. Pass defaultQuestion, code, canMoveUp and canMoveDown; onAction (or the kesai:run event on document) tells you a header action was pressed.",
+  "theme": "Formbricks' measured light look, scoped to .kfq; the product has no dark mode. Inter.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/question-card.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:a941a2a9456d22ce01d4b58e7173003a3f999fa7c31e09fbec37c517ae1dee08"
+}
