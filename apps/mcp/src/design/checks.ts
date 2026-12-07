@@ -84,6 +84,7 @@ export interface AuditReport {
     shadows: number;
     distinctShadows: number;
     glows: number;
+    glowExamples?: string[];
     glass: number;
     textGlow: number;
     blobs: number;
@@ -103,8 +104,10 @@ export interface AuditReport {
     /** Children in a parent's tight corner whose radius isn't concentric. */
     offCorner?: number;
     cornerEx?: string[];
+    /** CSS-path examples keyed by rounded px radius. */
+    radiusExamples?: Record<string, string[]>;
   };
-  spacing: { values: Pair[]; distinct: number; off4: number };
+  spacing: { values: Pair[]; distinct: number; off4: number; off4Examples?: string[] };
   frames: {
     n: number;
     nested: number;
@@ -143,7 +146,14 @@ export interface AuditReport {
     worst: { t: string; r: number; px: number }[];
   };
   targets: { n: number; under24: number; under44: number; examples: string[] };
-  focus: { tested: number; none: number; fv: boolean; examples: string[] };
+  focus: {
+    tested: number;
+    none: number;
+    fv: boolean;
+    examples: string[];
+    unverified?: number;
+    unverifiedExamples?: string[];
+  };
   fold: {
     buttons: string[];
     filled: number;
@@ -227,15 +237,18 @@ export interface AuditReport {
   /** Ellipsis / line-clamp that cuts text with no title, tooltip or link to it (audit v3). */
   truncation: { n: number; identity: number; examples: string[] };
   resources: { failed: number; examples: string[] };
-  headings: { skipped: number; rhythm: number; stragglers: number };
+  headings: { skipped: number; rhythm: number; stragglers: number; examples?: string[] };
   polish: {
     justified: number;
     cramped: number;
+    crampedExamples?: string[];
     bounce: number;
     wideTrack: number;
     halos: number;
     blobShapes: number;
   };
+  coverage?: { textElements: number; contrastChecked: number };
+  shadowRoots?: number;
 }
 
 type DeepPartial<T> = T extends (infer U)[]
@@ -408,6 +421,7 @@ export interface CheckResult {
   missing: string[];
   next: string[];
   aggressivenessGuidance?: string;
+  notes?: string[];
   selfCheck?: string[];
 }
 
@@ -1114,13 +1128,19 @@ export const CHECKS: CheckDef[] = [
       if (!isNum(g)) return null;
       const tg = a.effects?.textGlow ?? 0;
       const b = (a.effects?.blobs ?? 0) + (a.polish?.halos ?? 0);
+      const ev = strs(a.effects?.glowExamples);
       if (g + tg >= 1 && (c.mode === "platform" || g + tg >= 3))
         return {
           status: "fail",
           measured: `${g} glowing boxes, ${tg} glowing text, ${b} halos/blobs`,
+          evidence: ev,
         };
       if (g + tg + b >= 1)
-        return { status: "warn", measured: `${g} glows, ${b} radial halos/blurred blobs` };
+        return {
+          status: "warn",
+          measured: `${g} glows, ${b} radial halos/blurred blobs`,
+          evidence: ev,
+        };
       return pass("no glow");
     },
   },
@@ -1378,6 +1398,7 @@ export const CHECKS: CheckDef[] = [
         return {
           status: "warn",
           measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid`,
+          evidence: strs(a.spacing?.off4Examples),
         };
       if (d <= 3 && (a.textChars ?? 0) > 400)
         return {
@@ -1659,17 +1680,26 @@ export const CHECKS: CheckDef[] = [
         .slice(0, 2)
         .map((x) => `"${x?.t}" ${x?.r}:1`)
         .join(", ");
+      const checked = a.contrast?.checked ?? 0;
+      const covTotal = a.coverage?.textElements;
+      const covSuffix =
+        isNum(covTotal) && covTotal > 0 ? ` (${checked}/${covTotal} text elements measured)` : "";
       if (f >= 1)
         return {
           status: "fail",
-          measured: `${f} of ${a.contrast?.checked} text nodes below contrast (${w})`,
+          measured: `${f} of ${checked} text nodes below contrast (${w})${covSuffix}`,
         };
       if ((a.contrast?.greyOnTint ?? 0) >= 3)
         return {
           status: "warn",
-          measured: `${a.contrast?.greyOnTint} grey text on tinted backgrounds`,
+          measured: `${a.contrast?.greyOnTint} grey text on tinted backgrounds${covSuffix}`,
         };
-      return pass(`${a.contrast?.checked} text nodes pass`);
+      if (isNum(covTotal) && covTotal >= 10 && checked / covTotal < 0.5)
+        return {
+          status: "warn",
+          measured: `only ${checked}/${covTotal} text elements measured (scroll or settle animations before auditing)`,
+        };
+      return pass(`${checked} text nodes pass${covSuffix}`);
     },
   },
   {
@@ -1701,12 +1731,20 @@ export const CHECKS: CheckDef[] = [
       const t = a.focus?.tested;
       if (!isNum(t) || t === 0) return null;
       const n = a.focus?.none ?? 0;
-      return n >= 1
-        ? {
-            status: "fail",
-            measured: `${n} of ${t} controls show no focus change (${list(a.focus?.examples as string[], 2)})`,
-          }
-        : pass(`${t} controls show focus`);
+      if (n >= 1)
+        return {
+          status: "fail",
+          measured: `${n} of ${t} controls show no focus change (${list(a.focus?.examples as string[], 2)})`,
+          evidence: strs(a.focus?.examples),
+        };
+      const unv = a.focus?.unverified ?? 0;
+      if (unv >= 1)
+        return {
+          status: "warn",
+          measured: `${unv} of ${t} controls could not verify :focus-visible programmatically (tab through to confirm)`,
+          evidence: strs(a.focus?.unverifiedExamples),
+        };
+      return pass(`${t} controls show focus`);
     },
   },
   {
@@ -2088,7 +2126,9 @@ export const CHECKS: CheckDef[] = [
         (h.rhythm ?? 0) >= 2 ? `${h.rhythm} headings closer to the section above` : "",
         (h.stragglers ?? 0) >= 1 ? `${h.stragglers} one-word last lines` : "",
       ].filter(Boolean);
-      return issues.length ? { status: "warn", measured: issues.join("; ") } : pass("headings ok");
+      return issues.length
+        ? { status: "warn", measured: issues.join("; "), evidence: strs(h.examples) }
+        : pass("headings ok");
     },
   },
   {
@@ -2113,7 +2153,11 @@ export const CHECKS: CheckDef[] = [
       const n = a.polish?.cramped;
       if (!isNum(n)) return null;
       return n >= 1
-        ? { status: "warn", measured: `${n} cramped filled button${n === 1 ? "" : "s"}` }
+        ? {
+            status: "warn",
+            measured: `${n} cramped filled button${n === 1 ? "" : "s"}`,
+            evidence: strs(a.polish?.crampedExamples),
+          }
         : pass("button padding ok");
     },
   },
@@ -2223,6 +2267,18 @@ export const CHECKS: CheckDef[] = [
       "Rendered non-zero, non-pill radii not within ±1px of specs.radius (or per-role against specs.shape.controlRadii / containerRadii).",
     fix: "Use the spec radii (by role); remove one-off values.",
     run(a, c) {
+      const radEvidence = (offPairs: Pair[]) => {
+        const map = a.shape?.radiusExamples;
+        if (!map) return undefined;
+        const out: string[] = [];
+        for (const [r] of offPairs) {
+          const hits = map[String(r)];
+          if (Array.isArray(hits)) {
+            for (const h of hits) if (typeof h === "string" && out.length < 3) out.push(h);
+          }
+        }
+        return out.length ? out : undefined;
+      };
       const sh = c.specs?.shape;
       const ctlSpec = sh?.controlRadii?.length ? sh.controlRadii : undefined;
       const boxSpec = sh?.containerRadii?.length ? sh.containerRadii : undefined;
@@ -2260,6 +2316,7 @@ export const CHECKS: CheckDef[] = [
         return {
           status: offDistinct >= 2 || ctlMajorityOff || boxMajorityOff ? "fail" : "warn",
           measured: parts.join("; "),
+          evidence: radEvidence([...ctl.off, ...box.off]),
         };
       }
       const spec = c.specs?.radius;
@@ -2271,6 +2328,7 @@ export const CHECKS: CheckDef[] = [
         ? {
             status: off.length >= 2 ? "fail" : "warn",
             measured: `off-spec radii ${off.map(([r]) => r).join("/")}px; spec ${spec.join("/")}px`,
+            evidence: radEvidence(off),
           }
         : pass("radii on spec");
     },
@@ -2647,6 +2705,14 @@ export function checkDesign(input: CheckInput): CheckResult {
         : `Action required (\`${input.aggressiveness ?? "bold"}\`): ${warn} warning${warn === 1 ? "" : "s"} remain. Do NOT stop on \`0 fail, ${warn} warn\` — warnings flag the exact slop tells (card rows, uniform radii, explainers, default kits, missing character) that make refactors look too subtle. Fix them (or pass explicit reasoned exceptions) and verify Before vs After is unmistakable at 50% zoom.`
       : undefined;
 
+  const maxShadowRoots = Math.max(0, ...parsed.map((p) => p.audit.shadowRoots ?? 0));
+  const notes: string[] = [];
+  if (maxShadowRoots > 0) {
+    notes.push(
+      `Skipped ${maxShadowRoots} shadow DOM root${maxShadowRoots === 1 ? "" : "s"} (light DOM audited only).`,
+    );
+  }
+
   return {
     playbook: PLAYBOOK_VERSION,
     audit: AUDIT_VERSION,
@@ -2657,6 +2723,7 @@ export function checkDesign(input: CheckInput): CheckResult {
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
+    ...(notes.length ? { notes } : {}),
     ...(aggressivenessGuidance ? { aggressivenessGuidance } : {}),
     ...(verdict === "pass" ? { selfCheck: SELF_CHECK } : {}),
   };
@@ -2682,6 +2749,7 @@ export function renderCheckResult(r: CheckResult): string {
     }
   }
   if (r.missing.length) lines.push("", "Missing:", ...r.missing.map((m) => `- ${m}`));
+  if (r.notes?.length) lines.push("", "Notes:", ...r.notes.map((n) => `- ${n}`));
   if (r.aggressivenessGuidance) lines.push("", r.aggressivenessGuidance);
   if (r.selfCheck?.length) {
     lines.push("", "Self-check on your screenshots:", ...r.selfCheck.map((q) => `- ${q}`));

@@ -1404,3 +1404,93 @@ describe("Wave A.1: truthful selfReport, bounded shares, and check IDs", () => {
     expect(pb).toContain("`glow` (purple-gradient");
   });
 });
+
+describe("Wave A.2: focus-visible, settle coverage, DOM edge cases, and selector evidence", () => {
+  test("focus check downgrades unverifiable programmatic :focus-visible to warn instead of hard fail", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.focus = {
+      tested: 37,
+      none: 0,
+      fv: false,
+      unverified: 37,
+      examples: [],
+      unverifiedExamples: ["header > nav > a.cta [120,24 140×40]"],
+    };
+    const r = checkDesign({ audits: [JSON.stringify(a)], verbose: true });
+    const f = r.findings.find((x) => x.id === "focus");
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toContain("could not verify :focus-visible");
+    expect(f?.evidence?.[0]).toContain("a.cta");
+    expect(r.summary.fail).toBe(0);
+  });
+
+  test("contrast surfaces coverage and warns when less than half of text elements were measured", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.contrast = { checked: 40, fails: 0, greyOnTint: 0, worst: [] };
+    a.coverage = { textElements: 200, contrastChecked: 40 };
+    const r = checkDesign({ audits: [JSON.stringify(a)], verbose: true });
+    const f = r.findings.find((x) => x.id === "contrast");
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toContain("40/200");
+  });
+
+  test("polish-cramped, glow, headings, spacing-scale, and spec-radius surface CSS-selector evidence", () => {
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.polish = {
+      ...a.polish,
+      cramped: 2,
+      crampedExamples: ["main > a.chip [20,100 64×22] pad=4px h=22px"],
+    };
+    a.effects = {
+      ...a.effects,
+      glows: 2,
+      glowExamples: ["section.hero > div.card [40,120 320×200]"],
+    };
+    a.headings = {
+      skipped: 1,
+      rhythm: 0,
+      stragglers: 1,
+      examples: [
+        "main > h4.sub [20,400 240×24] skipped H2→H4",
+        "main > h2.title [20,200 400×64] straggler",
+      ],
+    };
+    a.spacing = {
+      ...a.spacing,
+      distinct: 20,
+      off4: 250,
+      off4Examples: ["section.faq > div.item [20,600 600×80] paddingTop=13px"],
+    };
+    a.shape = {
+      ...a.shape,
+      radius: [[8, 4]],
+      radiusExamples: { "8": ["form > input.email [40,500 300×44]"] },
+    };
+    a.shadowRoots = 2;
+    const r = checkDesign({
+      audits: [JSON.stringify(a)],
+      specs: { radius: [2] },
+      mode: "website",
+      verbose: true,
+    });
+    const by = Object.fromEntries(r.findings.map((f) => [f.id, f]));
+    expect(by["polish-cramped"]?.evidence?.[0]).toContain("main > a.chip");
+    expect(by.glow?.evidence?.[0]).toContain("section.hero > div.card");
+    expect(by.headings?.evidence?.[0]).toContain("main > h4.sub");
+    expect(by["spacing-scale"]?.evidence?.[0]).toContain("paddingTop=13px");
+    expect(by["spec-radius"]?.evidence?.[0]).toContain("form > input.email");
+    expect(renderCheckResult(r)).toContain("shadow DOM");
+  });
+
+  test("audit script stays under 70k cap, parses cleanly, and includes Wave A.2 guards", () => {
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
+    expect(AUDIT_SCRIPT).toContain("focusVisible");
+    expect(AUDIT_SCRIPT).toContain("getAnimations");
+    expect(AUDIT_SCRIPT).toContain("shadowRoots");
+    expect(AUDIT_SCRIPT).toContain("crampedExamples");
+    expect(AUDIT_SCRIPT).toContain("glowExamples");
+    expect(AUDIT_SCRIPT).toContain("off4Examples");
+    expect(AUDIT_SCRIPT).toContain("radiusExamples");
+  });
+});

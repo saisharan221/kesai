@@ -232,6 +232,7 @@ const RUNNER_SOURCE = String.raw`(async () => {
         page.on("pageerror", (err) => addErr(err?.message || String(err)));
         await page.goto(o.url, { waitUntil: "load", timeout: 30000 });
         await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+        await page.evaluate(() => (document.fonts ? document.fonts.ready.catch(() => {}) : undefined));
         if (o.waitFor) await page.waitForSelector(o.waitFor, { timeout: 15000 });
 
         const d = await page.evaluate(() => ({
@@ -243,8 +244,14 @@ const RUNNER_SOURCE = String.raw`(async () => {
           await page.evaluate((pos) => window.scrollTo(0, pos), y);
           await page.waitForTimeout(80);
         }
-        await page.evaluate(() => window.scrollTo(0, 0));
-        if (o.wait > 0) await page.waitForTimeout(o.wait);
+        await page.evaluate(() => {
+          window.scrollTo(0, 0);
+          for (const an of document.getAnimations ? document.getAnimations() : []) {
+            const it = an.effect && an.effect.getComputedTiming && an.effect.getComputedTiming().iterations;
+            if (it !== Infinity) { try { an.finish(); } catch {} }
+          }
+        });
+        await page.waitForTimeout(Math.max(120, o.wait || 0));
 
         if (o.root || o.maxExamples !== undefined) {
           await page.evaluate(({ r, m }) => {
