@@ -14,7 +14,11 @@ export const kesaiSourceTags = () => ({
   name: "kesai-source-tags",
   enforce: "pre",
   transform(code, id) {
-    const out = stampSourceTags(code, id.split("?")[0], { repoRoot: repoRoot.replace(/\/$/, ""), roots, ts });
+    const out = stampSourceTags(code, id.split("?")[0], {
+      repoRoot: repoRoot.replace(/\/$/, ""),
+      roots,
+      ts,
+    });
     return out ? { code: out.code, map: null } : null;
   },
 });

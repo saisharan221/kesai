@@ -1,0 +1,36 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/triggerdev/env-vars-table.json",
+  "registryPath": "r/triggerdev/env-vars-table.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/env-vars-table.json",
+  "files": [
+    "components/triggerdev-env-vars-table-icons.tsx",
+    "components/triggerdev-env-vars-table.tsx",
+    "tests/triggerdev-env-vars-table.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your variables; open one in onOpen.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx",
+    "apps/webapp/app/components/primitives/Table.tsx",
+    "apps/webapp/app/tailwind.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "hash": "kh1:sha256:023a324e2279884e56af689fa3ad88582d1390bb0c0e6b7f40a9f7e6a44054b5"
+}

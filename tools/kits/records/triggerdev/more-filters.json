@@ -1,0 +1,41 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/triggerdev/more-filters.json",
+  "registryPath": "r/triggerdev/more-filters.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/more-filters.json",
+  "files": [
+    "components/triggerdev-more-filters-icons.tsx",
+    "components/triggerdev-more-filters.tsx",
+    "tests/triggerdev-more-filters.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named More filters."
+    }
+  ],
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your filters as rows and open the chosen one in onSelect.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/runs/v3/RunFilters.tsx",
+    "apps/webapp/app/components/primitives/Select.tsx",
+    "apps/webapp/app/tailwind.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "hash": "kh1:sha256:e0a3698b38324bdb4d519718f21ae3008569bc73524cec04b5967304a6b8960f"
+}

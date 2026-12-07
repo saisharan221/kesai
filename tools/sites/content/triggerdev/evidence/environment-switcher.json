@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T17:26:35.502Z",
+  "capturedAt": "2026-12-07T17:45:57.975Z",
   "instance": {
     "tag": "v4.9.3",
     "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "navigation.environment-switcher.default.light.webp",
       "box": {
-        "x": 0.0014,
-        "y": 0.1422,
-        "w": 0.1667,
-        "h": 0.1702
+        "x": 0.0069,
+        "y": 0.1511,
+        "w": 0.1556,
+        "h": 0.1524
       },
       "rect": {
         "x": 10,
@@ -52,10 +52,10 @@
       "variant": "light",
       "file": "navigation.environment-switcher.hover.light.webp",
       "box": {
-        "x": 0.0014,
-        "y": 0.1422,
-        "w": 0.1667,
-        "h": 0.1702
+        "x": 0.0069,
+        "y": 0.1511,
+        "w": 0.1556,
+        "h": 0.1524
       },
       "rect": {
         "x": 10,
@@ -105,7 +105,7 @@
     ],
     "passes": 16,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T17:26:18.966Z"
+    "checkedAt": "2026-12-07T17:45:40.669Z"
   },
   "measured": {
     "values": [
@@ -169,15 +169,15 @@
         "trigger": "mount"
       }
     ],
-    "checkedAt": "2026-12-07T17:26:19.030Z",
+    "checkedAt": "2026-12-07T17:45:40.724Z",
     "elements": [
       {
         "element": "root",
         "rect": {
-          "x": 0.0402,
-          "y": 0.088,
-          "w": 0.9008,
-          "h": 0.8231
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9989
         },
         "variant": "light"
       }
@@ -202,7 +202,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 10322
+      "durationMs": 10590
     }
   ],
   "screenReader": {
@@ -220,7 +220,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T17:26:35.502Z"
+    "checkedAt": "2026-12-07T17:45:57.974Z"
   },
   "refusedHosts": []
 }

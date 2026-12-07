@@ -1,0 +1,397 @@
+{
+  "behaviour": {
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-input-field-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-treeitem-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.84
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 713,
+            "h": 820
+          },
+          "original": {
+            "w": 713,
+            "h": 820
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 166,
+            "h": 844
+          },
+          "original": {
+            "w": 166,
+            "h": 844
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 713,
+            "h": 820
+          },
+          "original": {
+            "w": 713,
+            "h": 820
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T18:00:25.686Z",
+  "kitHash": "kh1:sha256:1326f6b0316b02e3eb8b129bebe3ab40800dd6be3481b3796f0f862eb3c3412a",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/trace-view/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/triggerdev/trace-view/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/trace-view/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 6,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-input-field-name",
+          "pass": false,
+          "note": "axe aria-input-field-name (serious): ARIA input fields must have an accessible name",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-treeitem-name",
+          "pass": false,
+          "note": "axe aria-treeitem-name (serious): ARIA treeitem nodes should have an accessible name",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T18:00:45.054Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4151/demo/?part=triggerdev/trace-view",
+      "checkedAt": "2026-12-07T18:00:25.686Z",
+      "kitHash": "kh1:sha256:1326f6b0316b02e3eb8b129bebe3ab40800dd6be3481b3796f0f862eb3c3412a",
+      "behaviour": {
+        "passed": 6,
+        "total": 6,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 1,
+              "reached": 1
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "div \"Spans\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-treeitem-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.959,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 713,
+                "h": 820
+              },
+              "original": {
+                "w": 713,
+                "h": 820
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 84,
+            "structure": 0.902,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 166,
+                "h": 844
+              },
+              "original": {
+                "w": 166,
+                "h": 844
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.957,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 713,
+                "h": 820
+              },
+              "original": {
+                "w": 713,
+                "h": 820
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "tree, Spans, orientated vertically, active descendant fulfil-order"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T18:00:28.952Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/triggerdev/site.json",
+      "checkedAt": "2026-12-07T18:00:45.054Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 6,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-input-field-name",
+            "pass": false,
+            "note": "axe aria-input-field-name (serious): ARIA input fields must have an accessible name",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-treeitem-name",
+            "pass": false,
+            "note": "axe aria-treeitem-name (serious): ARIA treeitem nodes should have an accessible name",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "separator, Resize Handle, orientated horizontally, max value 100, min value 0.07012622720897616, 1 control, 0.502112676056338"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Shortcuts, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T17:28:04.367Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.98,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 224,
+            "h": 137
+          },
+          "original": {
+            "w": 224,
+            "h": 137
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 224,
+            "h": 137
+          },
+          "original": {
+            "w": 224,
+            "h": 137
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T17:59:07.471Z",
+  "kitHash": "kh1:sha256:a91412ebf1bd835e33ba6c51cee5e9cc6753958cd7de898189f823adf994fe1e",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/environment-switcher/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/environment-switcher/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 4,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T18:00:44.191Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4151/demo/?part=triggerdev/environment-switcher",
+      "checkedAt": "2026-12-07T17:59:07.471Z",
+      "kitHash": "kh1:sha256:a91412ebf1bd835e33ba6c51cee5e9cc6753958cd7de898189f823adf994fe1e",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Development",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Production",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 98,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 224,
+                "h": 137
+              },
+              "original": {
+                "w": 224,
+                "h": 137
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.982,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 224,
+                "h": 137
+              },
+              "original": {
+                "w": 224,
+                "h": 137
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Environments",
+              "button, Development, not current item"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Staging, not current item"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T17:59:10.512Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/triggerdev/site.json",
+      "checkedAt": "2026-12-07T18:00:44.191Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 4,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Ti Tidepool Labs, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T17:45:57.974Z"
+      }
+    }
+  ]
+}

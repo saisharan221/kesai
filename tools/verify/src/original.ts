@@ -38,6 +38,34 @@ const LOOPBACK_ONLY = {
 
 /** How to find each original part. Selectors only; the checks are the suite's. */
 export const ORIGINALS: Record<string, Original> = {
+  "triggerdev/more-filters": {
+    url: "http://localhost:3150/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
+    adapter: { ...KIT_ADAPTER, part: "[role=dialog]" },
+  },
+  "triggerdev/environment-switcher": {
+    url: "http://localhost:3150/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
+    adapter: { ...KIT_ADAPTER, part: "[role=dialog]" },
+  },
+  "triggerdev/project-switcher": {
+    url: "http://localhost:3150/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
+    adapter: { ...KIT_ADAPTER, part: "[role=dialog]" },
+  },
+  "triggerdev/side-menu": {
+    url: "http://localhost:3150/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
+    adapter: { ...KIT_ADAPTER, part: "nav" },
+  },
+  "triggerdev/env-vars-table": {
+    url: "http://localhost:3150/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/environment-variables",
+    adapter: { ...KIT_ADAPTER, part: "table" },
+  },
+  "triggerdev/runs-table": {
+    url: "http://localhost:3150/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs",
+    adapter: { ...KIT_ADAPTER, part: "table" },
+  },
+  "triggerdev/trace-view": {
+    url: "http://localhost:3150/orgs/tidepool-labs-b8d4/projects/lumen-api-FUmq/env/prod/runs/run_kesaiorder0000000001",
+    adapter: { ...KIT_ADAPTER, part: "[role=tree]" },
+  },
   "infisical/secrets-table": {
     url: "http://localhost:3100/organizations/57ef15dc-c6e3-43f4-828f-9d5c786d9e66/projects/secret-management/51cce0b1-86ac-44b9-b409-95bd419e27d8/overview",
     adapter: {

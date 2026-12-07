@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T17:24:58.392Z",
+  "capturedAt": "2026-12-07T17:45:10.147Z",
   "instance": {
     "tag": "v4.9.3",
     "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "runs.date-filter.default.light.webp",
       "box": {
-        "x": 0.3866,
-        "y": 0.077,
-        "w": 0.2539,
-        "h": 0.4804
+        "x": 0.3921,
+        "y": 0.0859,
+        "w": 0.2428,
+        "h": 0.4627
       },
       "rect": {
         "x": 564.6666870117188,
@@ -52,10 +52,10 @@
       "variant": "phone",
       "file": "runs.date-filter.default.phone.webp",
       "box": {
-        "x": 0.5321,
-        "y": 0.0818,
-        "w": 0.4679,
-        "h": 0.5123
+        "x": 0.5526,
+        "y": 0.0912,
+        "w": 0.4474,
+        "h": 0.4934
       },
       "rect": {
         "x": 215.5,
@@ -76,10 +76,10 @@
       "variant": "light",
       "file": "runs.date-filter.hover.light.webp",
       "box": {
-        "x": 0.3866,
-        "y": 0.077,
-        "w": 0.2539,
-        "h": 0.4804
+        "x": 0.3921,
+        "y": 0.0859,
+        "w": 0.2428,
+        "h": 0.4627
       },
       "rect": {
         "x": 564.6666870117188,
@@ -151,7 +151,7 @@
     ],
     "passes": 19,
     "incomplete": 2,
-    "checkedAt": "2026-12-07T17:24:39.767Z"
+    "checkedAt": "2026-12-07T17:44:52.507Z"
   },
   "measured": {
     "values": [
@@ -215,15 +215,15 @@
         "trigger": "mount"
       }
     ],
-    "checkedAt": "2026-12-07T17:24:39.833Z",
+    "checkedAt": "2026-12-07T17:44:52.559Z",
     "elements": [
       {
         "element": "root",
         "rect": {
-          "x": 0.0387,
-          "y": 0.0329,
-          "w": 0.9233,
-          "h": 0.9336
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9993
         },
         "variant": "light"
       }
@@ -248,7 +248,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 11502
+      "durationMs": 11515
     }
   ],
   "screenReader": {
@@ -266,7 +266,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-07T17:24:58.391Z"
+    "checkedAt": "2026-12-07T17:45:10.147Z"
   },
   "refusedHosts": []
 }

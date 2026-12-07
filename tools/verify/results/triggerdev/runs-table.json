@@ -1,0 +1,502 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "label",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "empty-table-header",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.86
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1213,
+            "h": 820
+          },
+          "original": {
+            "w": 1213,
+            "h": 820
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 166,
+            "h": 734
+          },
+          "original": {
+            "w": 166,
+            "h": 734
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1213,
+            "h": 820
+          },
+          "original": {
+            "w": 1213,
+            "h": 820
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T18:00:13.520Z",
+  "kitHash": "kh1:sha256:900e18425c905810ff36875573b273bc72762cf651e2d72e457870f17412b21e",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/runs-table/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/triggerdev/runs-table/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/runs-table/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 5,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "label",
+          "pass": false,
+          "note": "axe label (critical): Form elements must have labels",
+          "kind": "axe"
+        },
+        {
+          "id": "empty-table-header",
+          "pass": false,
+          "note": "axe empty-table-header (minor): Table header text should not be empty",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T18:00:44.876Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4151/demo/?part=triggerdev/runs-table",
+      "checkedAt": "2026-12-07T18:00:13.520Z",
+      "kitHash": "kh1:sha256:900e18425c905810ff36875573b273bc72762cf651e2d72e457870f17412b21e",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 33,
+              "reached": 33
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "section \"Runs\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select all runs\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run h7fuv5bw\"",
+                "visible": true
+              },
+              {
+                "name": "button \"h7fuv5bw\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run 2gmd3z9x\"",
+                "visible": true
+              },
+              {
+                "name": "button \"2gmd3z9x\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run r34txur6\"",
+                "visible": true
+              },
+              {
+                "name": "button \"r34txur6\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run 00000001\"",
+                "visible": true
+              },
+              {
+                "name": "button \"00000001\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run dxhgpts4\"",
+                "visible": true
+              },
+              {
+                "name": "button \"dxhgpts4\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run wmyafhxa\"",
+                "visible": true
+              },
+              {
+                "name": "button \"wmyafhxa\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run 4wwdbfqk\"",
+                "visible": true
+              },
+              {
+                "name": "button \"4wwdbfqk\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run zxn9kp7q\"",
+                "visible": true
+              },
+              {
+                "name": "button \"zxn9kp7q\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run auuw8nun\"",
+                "visible": true
+              },
+              {
+                "name": "button \"auuw8nun\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run nzitg343\"",
+                "visible": true
+              },
+              {
+                "name": "button \"nzitg343\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run d3ftpnek\"",
+                "visible": true
+              },
+              {
+                "name": "button \"d3ftpnek\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run 9vvdbnpz\"",
+                "visible": true
+              },
+              {
+                "name": "button \"9vvdbnpz\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run hx398t8w\"",
+                "visible": true
+              },
+              {
+                "name": "button \"hx398t8w\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run 4v8kzyra\"",
+                "visible": true
+              },
+              {
+                "name": "button \"4v8kzyra\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run h4smaedy\"",
+                "visible": true
+              },
+              {
+                "name": "button \"h4smaedy\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Select run jv99t6db\"",
+                "visible": true
+              },
+              {
+                "name": "button \"jv99t6db\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "label",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.953,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1213,
+                "h": 820
+              },
+              "original": {
+                "w": 1213,
+                "h": 820
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 86,
+            "structure": 0.91,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 166,
+                "h": 734
+              },
+              "original": {
+                "w": 166,
+                "h": 734
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.96,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1213,
+                "h": 820
+              },
+              "original": {
+                "w": 1213,
+                "h": 820
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "region, Runs"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Select all runs, not checked"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T18:00:16.815Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/triggerdev/site.json",
+      "checkedAt": "2026-12-07T18:00:44.876Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "label",
+            "pass": false,
+            "note": "axe label (critical): Form elements must have labels",
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": false,
+            "note": "axe empty-table-header (minor): Table header text should not be empty",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Ti Tidepool Labs, not expanded, has popup dialog"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T17:22:14.839Z"
+      }
+    }
+  ]
+}

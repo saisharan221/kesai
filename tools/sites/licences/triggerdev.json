@@ -2,8 +2,12 @@
   "site": "triggerdev",
   "repo": "https://github.com/triggerdotdev/trigger.dev",
   "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363",
-  "generatedAt": "2026-12-07T17:31:39.878Z",
+  "generatedAt": "2026-12-07T17:58:32.686Z",
   "files": {
+    "apps/webapp/app/components/environments/EnvironmentLabel.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
     "apps/webapp/app/components/navigation/EnvironmentSelector.tsx": {
       "licence": "Apache-2.0",
       "evidence": "LICENSE at /"
@@ -12,11 +16,35 @@
       "licence": "Apache-2.0",
       "evidence": "LICENSE at /"
     },
+    "apps/webapp/app/components/navigation/SideMenuItem.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/navigation/SideMenuSection.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/primitives/Select.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/primitives/Table.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/primitives/TreeView/TreeView.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
     "apps/webapp/app/components/runs/v3/RunFilters.tsx": {
       "licence": "Apache-2.0",
       "evidence": "LICENSE at /"
     },
     "apps/webapp/app/components/runs/v3/SharedFilters.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/components/runs/v3/TaskRunStatus.tsx": {
       "licence": "Apache-2.0",
       "evidence": "LICENSE at /"
     },
@@ -41,6 +69,10 @@
       "evidence": "LICENSE at /"
     },
     "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/webapp/app/tailwind.css": {
       "licence": "Apache-2.0",
       "evidence": "LICENSE at /"
     }

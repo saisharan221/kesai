@@ -155,7 +155,11 @@ const ENTRIES: Entry[] = [
     part: "runs-table",
     selector: TABLE,
     ready: ROWS,
-    source: [`${APP}/components/runs/v3/TaskRunsTable.tsx`, "TaskRunsTable", /export function TaskRunsTable\b/],
+    source: [
+      `${APP}/components/runs/v3/TaskRunsTable.tsx`,
+      "TaskRunsTable",
+      /export function TaskRunsTable\b/,
+    ],
     interactive: hoverRow(2, "Pointer over the third row"),
   },
   {
@@ -163,9 +167,14 @@ const ENTRIES: Entry[] = [
     part: "status-filter",
     selector: DIALOG,
     ready: ROWS,
-    source: [`${APP}/components/runs/v3/RunFilters.tsx`, "StatusDropdown", /function StatusDropdown\b/],
-    ...(({ trigger, ...interactive }) => ({ trigger, interactive }))(popup(STATUS)),
-    pad: 8,
+    source: [
+      `${APP}/components/runs/v3/RunFilters.tsx`,
+      "StatusDropdown",
+      /function StatusDropdown\b/,
+    ],
+    trigger: STATUS,
+    interactive: { ...popup(STATUS), note: "Pointer over the second row" },
+    pad: 0,
   },
   {
     screen: "runs",
@@ -174,21 +183,25 @@ const ENTRIES: Entry[] = [
     ready: ROWS,
     source: [`${APP}/components/runs/v3/RunFilters.tsx`, "FilterMenu", /function FilterMenu\b/],
     ...(({ trigger, ...interactive }) => ({ trigger, interactive }))(popup(MORE)),
-    pad: 8,
+    pad: 0,
   },
   {
     screen: "runs",
     part: "date-filter",
     selector: DIALOG,
     ready: ROWS,
-    source: [`${APP}/components/runs/v3/SharedFilters.tsx`, "TimeFilter", /export function TimeFilter\b/],
+    source: [
+      `${APP}/components/runs/v3/SharedFilters.tsx`,
+      "TimeFilter",
+      /export function TimeFilter\b/,
+    ],
     trigger: CREATED,
     interactive: {
       state: "hover",
       note: "Pointer over the third preset",
       drive: (page) => page.locator(`${DIALOG} button`).nth(2).hover(),
     },
-    pad: 8,
+    pad: 0,
   },
   {
     screen: "navigation",
@@ -208,9 +221,13 @@ const ENTRIES: Entry[] = [
     part: "environment-switcher",
     selector: DIALOG,
     ready: ROWS,
-    source: [`${APP}/components/navigation/EnvironmentSelector.tsx`, "EnvironmentSelector", /export function EnvironmentSelector\b/],
+    source: [
+      `${APP}/components/navigation/EnvironmentSelector.tsx`,
+      "EnvironmentSelector",
+      /export function EnvironmentSelector\b/,
+    ],
     ...(({ trigger, ...interactive }) => ({ trigger, interactive }))(popup(ENV)),
-    pad: 8,
+    pad: 0,
     phone: false,
   },
   {
@@ -218,9 +235,13 @@ const ENTRIES: Entry[] = [
     part: "project-switcher",
     selector: DIALOG,
     ready: ROWS,
-    source: [`${APP}/components/navigation/SideMenu.tsx`, "ProjectSelector", /function ProjectSelector\b/],
+    source: [
+      `${APP}/components/navigation/SideMenu.tsx`,
+      "ProjectSelector",
+      /function ProjectSelector\b/,
+    ],
     ...(({ trigger, ...interactive }) => ({ trigger, interactive }))(popup(PROJECT)),
-    pad: 8,
+    pad: 0,
     phone: false,
   },
   {
@@ -228,7 +249,11 @@ const ENTRIES: Entry[] = [
     part: "trace-view",
     selector: TRACE,
     ready: "[role=treeitem]",
-    source: [`${APP}/components/runs/v3/trace/TasksTreeView.tsx`, "TasksTreeView", /export function TasksTreeView\b/],
+    source: [
+      `${APP}/components/runs/v3/trace/TasksTreeView.tsx`,
+      "TasksTreeView",
+      /export function TasksTreeView\b/,
+    ],
     interactive: {
       state: "hover",
       note: "Pointer over the fourth row",
@@ -240,7 +265,11 @@ const ENTRIES: Entry[] = [
     part: "env-vars-table",
     selector: TABLE,
     ready: ROWS,
-    source: [`${APP}/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx`, "Page", /export default function Page\b/],
+    source: [
+      `${APP}/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx`,
+      "Page",
+      /export default function Page\b/,
+    ],
     interactive: hoverRow(2, "Pointer over the third row"),
   },
   {
@@ -248,7 +277,11 @@ const ENTRIES: Entry[] = [
     part: "schedule-form",
     selector: "form[method=post]:has(input[name=cron])",
     ready: "input[name=cron]",
-    source: [`${APP}/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx`, "UpsertScheduleForm", /export function UpsertScheduleForm\b/],
+    source: [
+      `${APP}/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new/route.tsx`,
+      "UpsertScheduleForm",
+      /export function UpsertScheduleForm\b/,
+    ],
     interactive: {
       state: "filled",
       note: "A CRON pattern typed",
@@ -260,7 +293,11 @@ const ENTRIES: Entry[] = [
     part: "tasks-table",
     selector: TABLE,
     ready: ROWS,
-    source: [`${APP}/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam._index/route.tsx`, "Page", /export default function Page\b/],
+    source: [
+      `${APP}/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam._index/route.tsx`,
+      "Page",
+      /export default function Page\b/,
+    ],
     interactive: hoverRow(2, "Pointer over the third row"),
   },
   {
@@ -268,7 +305,11 @@ const ENTRIES: Entry[] = [
     part: "deployments-table",
     selector: TABLE,
     ready: ROWS,
-    source: [`${APP}/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx`, "Page", /export default function Page\b/],
+    source: [
+      `${APP}/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deployments/route.tsx`,
+      "Page",
+      /export default function Page\b/,
+    ],
     interactive: hoverRow(1, "Pointer over the second row"),
   },
 ];
