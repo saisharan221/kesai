@@ -16,13 +16,8 @@
     "specPath": "tools/kits/specs/docmost/space-switcher.md",
     "builderSawSource": false
   },
-  "dependencies": [
-    "lucide-react"
-  ],
-  "devDependencies": [
-    "@playwright/test",
-    "@axe-core/playwright"
-  ],
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {

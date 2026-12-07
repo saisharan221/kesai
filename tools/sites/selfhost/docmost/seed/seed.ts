@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { OWNER, origin } from "../session.ts";
 
 let cookie = "";
-async function api<T = any>(path: string, body: unknown = {}): Promise<T> {
+async function api<T = unknown>(path: string, body: unknown = {}): Promise<T> {
   const res = await fetch(`${origin}/api/${path}`, {
     method: "POST",
     headers: { "content-type": "application/json", cookie },
@@ -52,11 +52,15 @@ const SPACES: { name: string; slug: string; description: string; pages: Node[] }
     slug: "ops",
     description: "Daily running of the marina",
     pages: [
-      ["⚓", "Harbour handbook", [
-        ["🌅", "Opening checklist"],
-        ["🌙", "Closing checklist"],
-        ["📻", "Radio procedure", [["🆘", "Distress calls"]]],
-      ]],
+      [
+        "⚓",
+        "Harbour handbook",
+        [
+          ["🌅", "Opening checklist"],
+          ["🌙", "Closing checklist"],
+          ["📻", "Radio procedure", [["🆘", "Distress calls"]]],
+        ],
+      ],
       ["🛠️", "Maintenance log", [["🪝", "Crane inspection"]]],
       ["📅", "Season calendar"],
       ["📝", "Duty notes"],
@@ -67,7 +71,10 @@ const SPACES: { name: string; slug: string; description: string; pages: Node[] }
     name: "Members",
     slug: "members",
     description: "Berth holders and visitors",
-    pages: [["👋", "Welcome pack"], ["🛟", "Safety briefing"]],
+    pages: [
+      ["👋", "Welcome pack"],
+      ["🛟", "Safety briefing"],
+    ],
   },
   {
     name: "Committee",
@@ -85,14 +92,20 @@ async function main() {
     return;
   }
   const roles = new Map<string, string>(MEMBERS.map(([, email, role]) => [email, role]));
-  for (const [email, role] of roles) await api("workspace/invites/create", { emails: [email], role });
+  for (const [email, role] of roles)
+    await api("workspace/invites/create", { emails: [email], role });
   const owner = cookie;
   for (const [name, email] of MEMBERS) {
     const [id, token] = sql(
       `select id, token from workspace_invitations where email='${email}'`,
     ).split("|");
     cookie = "";
-    await api("workspace/invites/accept", { invitationId: id, token, name, password: OWNER.password });
+    await api("workspace/invites/accept", {
+      invitationId: id,
+      token,
+      name,
+      password: OWNER.password,
+    });
   }
   cookie = owner;
   let handbook = "";
@@ -120,7 +133,10 @@ async function main() {
     for (const node of space.pages) await make(node);
   }
   const say = (text: string) =>
-    JSON.stringify({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text }] }] });
+    JSON.stringify({
+      type: "doc",
+      content: [{ type: "paragraph", content: [{ type: "text", text }] }],
+    });
   const first = await api<{ id: string }>("comments/create", {
     pageId: handbook,
     type: "page",
@@ -129,7 +145,11 @@ async function main() {
   const reply = async (email: string, text: string) => {
     cookie = "";
     await api("auth/login", { email, password: OWNER.password });
-    await api("comments/create", { pageId: handbook, parentCommentId: first.id, content: say(text) });
+    await api("comments/create", {
+      pageId: handbook,
+      parentCommentId: first.id,
+      content: say(text),
+    });
   };
   await reply("teodor@harbourline.example", "Yes, the office is staffed from seven.");
   await reply("wren@harbourline.example", "I will update the order after Friday.");

@@ -5,7 +5,11 @@ import { arrowsAfter, pagePath, part, pause } from "./common.ts";
 
 const BOX = ".mantine-Spotlight-content";
 const open = async (page: Page) => {
-  if ((page.viewportSize()?.width ?? 1440) < 600) await page.getByRole("button", { name: /search/i }).first().click();
+  if ((page.viewportSize()?.width ?? 1440) < 600)
+    await page
+      .getByRole("button", { name: /search/i })
+      .first()
+      .click();
   else await page.keyboard.press("ControlOrMeta+k");
   await page.locator(BOX).waitFor();
   await pause(page);
@@ -21,7 +25,10 @@ const spec = part({
   ready: ".ProseMirror h2",
   selector: BOX,
   pad: 0,
-  open: async (page) => { await open(page); await type(page); },
+  open: async (page) => {
+    await open(page);
+    await type(page);
+  },
   adapter: {
     trigger: 'button[data-kesai-src*="search-control.tsx"]',
     openKey: "ControlOrMeta+k",
@@ -30,16 +37,53 @@ const spec = part({
     highlighted: `${BOX} .mantine-Spotlight-action[data-selected]`,
   },
   states: [
-    { state: "default", variants: ["light", "dark", "phone"], note: 'Typed "check": matching pages with the matched words in bold' },
-    { state: "selected", variants: ["light", "dark"], note: "Arrow Down three times", drive: async (p) => { for (let i = 0; i < 3; i++) await p.keyboard.press("ArrowDown"); } },
-    { state: "empty", variants: ["light", "dark"], note: 'Typed "checkzzz": nothing matches', drive: async (p) => { await p.keyboard.type("zzz"); await pause(p, 1500); } },
+    {
+      state: "default",
+      variants: ["light", "dark", "phone"],
+      note: 'Typed "check": matching pages with the matched words in bold',
+    },
+    {
+      state: "selected",
+      variants: ["light", "dark"],
+      note: "Arrow Down three times",
+      drive: async (p) => {
+        for (let i = 0; i < 3; i++) await p.keyboard.press("ArrowDown");
+      },
+    },
+    {
+      state: "empty",
+      variants: ["light", "dark"],
+      note: 'Typed "checkzzz": nothing matches',
+      drive: async (p) => {
+        await p.keyboard.type("zzz");
+        await pause(p, 1500);
+      },
+    },
   ],
-  checks: ["open-focuses-input", "arrow-down-moves", "arrow-up-moves", "highlight-announced", "enter-runs", "escape-closes", "escape-restores-focus", "dialog-named"],
+  checks: [
+    "open-focuses-input",
+    "arrow-down-moves",
+    "arrow-up-moves",
+    "highlight-announced",
+    "enter-runs",
+    "escape-closes",
+    "escape-restores-focus",
+    "dialog-named",
+  ],
   file: "features/search/components/search-spotlight.tsx",
   component: "SearchSpotlight",
   line: /^export function SearchSpotlight\(/,
 });
-arrowsAfter(spec, async (p) => { await open(p); await type(p); await p.keyboard.press("ArrowDown"); await pause(p, 200); }, `${BOX} .mantine-Spotlight-action[data-selected]`);
+arrowsAfter(
+  spec,
+  async (p) => {
+    await open(p);
+    await type(p);
+    await p.keyboard.press("ArrowDown");
+    await pause(p, 200);
+  },
+  `${BOX} .mantine-Spotlight-action[data-selected]`,
+);
 for (const k of spec.keyboard) {
   if (k.id !== "enter-runs") continue;
   k.run = async (page) => {

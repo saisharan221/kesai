@@ -19,10 +19,21 @@ const spec = part({
   selector: MENU,
   pad: 12,
   open,
-  adapter: { trigger: TRIGGER, item: `${MENU} [role=menuitem]`, highlighted: `${MENU} [role=menuitem]:focus` },
+  adapter: {
+    trigger: TRIGGER,
+    item: `${MENU} [role=menuitem]`,
+    highlighted: `${MENU} [role=menuitem]:focus`,
+  },
   states: [
     { state: "default", variants: ["light", "dark"], note: "A row's menu button pressed" },
-    { state: "hover", variants: ["light", "dark"], note: "Pointer over the second row", drive: async (p) => { await p.locator(`${MENU} [role=menuitem]`).nth(1).hover(); } },
+    {
+      state: "hover",
+      variants: ["light", "dark"],
+      note: "Pointer over the second row",
+      drive: async (p) => {
+        await p.locator(`${MENU} [role=menuitem]`).nth(1).hover();
+      },
+    },
   ],
   checks: ["open-moves-focus", "arrow-down-moves", "escape-closes"],
   file: "features/page/tree/components/space-tree-node-menu.tsx",
@@ -30,6 +41,14 @@ const spec = part({
   line: /^export function NodeMenu\(/,
   tagged: '[data-kesai-src*="space-tree-node-menu.tsx"]',
 });
-arrowsAfter(spec, async (p) => { await open(p); await p.keyboard.press("ArrowDown"); await pause(p, 200); }, `${MENU} [role=menuitem]:focus`);
+arrowsAfter(
+  spec,
+  async (p) => {
+    await open(p);
+    await p.keyboard.press("ArrowDown");
+    await pause(p, 200);
+  },
+  `${MENU} [role=menuitem]:focus`,
+);
 if (import.meta.main) await runPart(spec);
 export default spec;

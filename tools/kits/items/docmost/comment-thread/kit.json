@@ -26,10 +26,7 @@
     "builderSawSource": false
   },
   "dependencies": [],
-  "devDependencies": [
-    "@playwright/test",
-    "@axe-core/playwright"
-  ],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {

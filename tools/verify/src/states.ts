@@ -81,7 +81,9 @@ async function open(page: Page, a: Adapter, phone: boolean, click = false): Prom
 
 /** The arrow a selected state's note presses: `Arrow Right once`, `Arrow Down ×3`. */
 export function arrowOf(note: string | undefined): { key: string; times: number } {
-  const m = /\barrow (right|left|up|down)\b(?:\s*(once|twice|three times|×\s*(\d+)))?/i.exec(note ?? "");
+  const m = /\barrow (right|left|up|down)\b(?:\s*(once|twice|three times|×\s*(\d+)))?/i.exec(
+    note ?? "",
+  );
   if (!m?.[1]) return { key: "ArrowDown", times: 3 };
   const dir = m[1].toLowerCase();
   const word = m[2]?.toLowerCase();

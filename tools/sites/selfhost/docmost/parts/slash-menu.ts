@@ -36,12 +36,43 @@ const spec = part({
     before: { keys: ["ControlOrMeta+a", "Backspace", "Enter"] },
   },
   states: [
-    { state: "default", variants: ["light", "dark", "phone"], note: '"/" pressed on an empty line: first command highlighted' },
-    { state: "selected", variants: ["light", "dark"], note: "Arrow Down three times", drive: async (p) => { for (let i = 0; i < 3; i++) await p.keyboard.press("ArrowDown"); } },
-    { state: "hover", variants: ["light", "dark"], note: "Pointer over the fourth command", drive: async (p) => { await p.locator(`${MENU} [role=option]`).nth(3).hover(); } },
-    { state: "filled", variants: ["light", "dark"], note: 'Typed "heading": only the heading commands remain', drive: async (p) => { await p.keyboard.type("heading"); } },
+    {
+      state: "default",
+      variants: ["light", "dark", "phone"],
+      note: '"/" pressed on an empty line: first command highlighted',
+    },
+    {
+      state: "selected",
+      variants: ["light", "dark"],
+      note: "Arrow Down three times",
+      drive: async (p) => {
+        for (let i = 0; i < 3; i++) await p.keyboard.press("ArrowDown");
+      },
+    },
+    {
+      state: "hover",
+      variants: ["light", "dark"],
+      note: "Pointer over the fourth command",
+      drive: async (p) => {
+        await p.locator(`${MENU} [role=option]`).nth(3).hover();
+      },
+    },
+    {
+      state: "filled",
+      variants: ["light", "dark"],
+      note: 'Typed "heading": only the heading commands remain',
+      drive: async (p) => {
+        await p.keyboard.type("heading");
+      },
+    },
   ],
-  checks: ["arrow-down-moves", "arrow-up-moves", "highlight-announced", "enter-runs", "escape-closes"],
+  checks: [
+    "arrow-down-moves",
+    "arrow-up-moves",
+    "highlight-announced",
+    "enter-runs",
+    "escape-closes",
+  ],
   file: "features/editor/components/slash-menu/command-list.tsx",
   component: "CommandList",
   line: /^const CommandList = /,

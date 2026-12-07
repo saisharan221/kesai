@@ -126,10 +126,12 @@ function marked(text: string, query: string) {
   if (!query) return text;
   const safe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // The capture group puts the matches at the odd positions.
-  return text
-    .split(new RegExp(`(${safe}\\w*)`, "gi"))
-    // biome-ignore lint/suspicious/noArrayIndexKey: fragments of a fixed string
-    .map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+  return (
+    text
+      .split(new RegExp(`(${safe}\\w*)`, "gi"))
+      // biome-ignore lint/suspicious/noArrayIndexKey: fragments of a fixed string
+      .map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part))
+  );
 }
 
 export interface SearchSpotlightProps {

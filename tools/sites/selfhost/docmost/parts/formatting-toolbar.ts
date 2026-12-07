@@ -20,8 +20,20 @@ const spec = part({
   open,
   adapter: { before: { keys: [] } },
   states: [
-    { state: "default", variants: ["light", "dark"], note: "A list item selected: the toolbar floats above it" },
-    { state: "hover", variants: ["light", "dark"], note: "Pointer over the Bold button", drive: async (p) => { await p.locator(`${BAR} [aria-label="Bold"]`).hover(); await pause(p); } },
+    {
+      state: "default",
+      variants: ["light", "dark"],
+      note: "A list item selected: the toolbar floats above it",
+    },
+    {
+      state: "hover",
+      variants: ["light", "dark"],
+      note: "Pointer over the Bold button",
+      drive: async (p) => {
+        await p.locator(`${BAR} [aria-label="Bold"]`).hover();
+        await pause(p);
+      },
+    },
   ],
   checks: ["toolbar-role", "toggle-state", "buttons-named"],
   file: FILE,
@@ -31,7 +43,10 @@ const spec = part({
 // The checks start from a loaded page: select the text first.
 for (const k of spec.keyboard) {
   const run = k.run;
-  k.run = async (page) => { await open(page); return run(page); };
+  k.run = async (page) => {
+    await open(page);
+    return run(page);
+  };
 }
 if (import.meta.main) await runPart(spec);
 export default spec;

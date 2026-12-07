@@ -21,13 +21,8 @@
     "specPath": "tools/kits/specs/docmost/page-actions-menu.md",
     "builderSawSource": false
   },
-  "dependencies": [
-    "lucide-react"
-  ],
-  "devDependencies": [
-    "@playwright/test",
-    "@axe-core/playwright"
-  ],
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {

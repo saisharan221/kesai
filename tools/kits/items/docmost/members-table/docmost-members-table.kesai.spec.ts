@@ -1978,17 +1978,17 @@ Object.assign(CHECKS, TABLE_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "rows-are-a-table",
-    "check": "Rows and columns are exposed as a table"
+    id: "rows-are-a-table",
+    check: "Rows and columns are exposed as a table",
   },
   {
-    "id": "buttons-named",
-    "check": "Every icon button has an accessible name"
+    id: "buttons-named",
+    check: "Every icon button has an accessible name",
   },
   {
-    "id": "focus-visible",
-    "check": "Every Tab stop shows a focus mark"
-  }
+    id: "focus-visible",
+    check: "Every Tab stop shows a focus mark",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -2000,16 +2000,21 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "empty-table-header",
-    "impact": "minor",
-    "nodes": 1,
-    "help": "Table header text should not be empty"
-  }
+    id: "empty-table-header",
+    impact: "minor",
+    nodes: 1,
+    help: "Table header text should not be empty",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Members table behaviour (kesai docmost/members-table)", () => {

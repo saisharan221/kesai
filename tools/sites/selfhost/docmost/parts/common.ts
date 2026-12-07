@@ -84,9 +84,12 @@ export async function pagePath(title: string): Promise<string> {
     headers: { "content-type": "application/json", cookie },
     body: JSON.stringify({ query: title, titleOnly: true }),
   });
-  const json = (await res.json()) as any;
-  const items = json.data?.items ?? json.items ?? json.data ?? [];
-  const hit = items.find((i: any) => i.title === title);
+  type Hit = { title: string; slugId: string; space?: { slug: string } };
+  type Hits = Hit[] | { items?: Hit[] };
+  const json = (await res.json()) as { data?: Hits; items?: Hit[] };
+  const data = json.data;
+  const items = (Array.isArray(data) ? data : data?.items) ?? json.items ?? [];
+  const hit = items.find((i) => i.title === title);
   if (!hit) throw new Error(`no page called ${title}`);
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   return `/s/${hit.space?.slug ?? "ops"}/p/${slug}-${hit.slugId}`;
