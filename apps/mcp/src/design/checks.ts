@@ -46,6 +46,9 @@ export interface AuditReport {
     titleCase: number;
     /** The five largest text sizes on the page with their text (audit v3). */
     largest: [number, string][];
+    /** Self-reported counts when no DOM audit was run. */
+    reportedDistinctSizes?: number;
+    reportedSmallestPx?: number;
   };
   text: {
     centered: number;
@@ -69,7 +72,10 @@ export interface AuditReport {
     emDash: number;
     words: number;
   };
-  color: { families: { f: string; uses: number; area: number; text: number }[] };
+  color: {
+    families: { f: string; uses: number; area: number; text: number }[];
+    reportedAccentCount?: number;
+  };
   gradients: { n: number; area: number; text: number; purple: boolean; families: string[] };
   effects: {
     borderShadow: number;
@@ -145,6 +151,8 @@ export interface AuditReport {
     firstControlY: number;
     summaryCardsH: number;
     gradientShare: number;
+    /** Self-reported primary action visibility when no DOM audit was run. */
+    primaryActionVisible?: boolean;
   };
   style: {
     warmNeutralBg: boolean;
@@ -581,24 +589,43 @@ export const CHECKS: CheckDef[] = [
     lookFor:
       "where the reference puts its primary action and how much of the first screen serves the job",
     run(a, c) {
+      const wants = (
+        c.primaryAction
+          ? Array.isArray(c.primaryAction)
+            ? c.primaryAction
+            : [c.primaryAction]
+          : []
+      )
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const expected = wants.map((w) => `"${w}"`).join(" / ");
+      if (a.fold?.primaryActionVisible !== undefined) {
+        if (a.fold.primaryActionVisible) {
+          return pass(
+            expected
+              ? `${expected} visible above the fold`
+              : "primary action visible above the fold",
+          );
+        }
+        return {
+          status: "fail",
+          measured: expected
+            ? `${expected} not visible above the fold`
+            : "primary action not visible above the fold",
+        };
+      }
       const labels = a.fold?.buttons;
       if (!labels) return null;
-      if (c.primaryAction) {
-        const wants = (Array.isArray(c.primaryAction) ? c.primaryAction : [c.primaryAction])
-          .map((s) => s.trim())
-          .filter(Boolean);
-        if (wants.length) {
-          const matched = wants.find((w) => {
-            const lower = w.toLowerCase();
-            return labels.some((l) => (l ?? "").toLowerCase().includes(lower));
-          });
-          if (matched) return pass(`"${matched}" visible above the fold`);
-          const expected = wants.map((w) => `"${w}"`).join(" / ");
-          return {
-            status: "fail",
-            measured: `${expected} not among first-viewport buttons [${list(labels as string[], 6)}]`,
-          };
-        }
+      if (wants.length) {
+        const matched = wants.find((w) => {
+          const lower = w.toLowerCase();
+          return labels.some((l) => (l ?? "").toLowerCase().includes(lower));
+        });
+        if (matched) return pass(`"${matched}" visible above the fold`);
+        return {
+          status: "fail",
+          measured: `${expected} not among first-viewport buttons [${list(labels as string[], 6)}]`,
+        };
       }
       if (c.mode === "website")
         return (a.fold?.filled ?? 0) >= 1
@@ -1493,9 +1520,16 @@ export const CHECKS: CheckDef[] = [
     fix: "4–6 sizes with named roles (≥1.125× apart), 2–3 weights, 1–2 families.",
     lookFor: "the reference's measured type sizes (specs.typeSizes)",
     run(a, c) {
-      const sizes = usedSizes(a);
-      if (!sizes.length) return null;
       const limit = (c.mode === "website" ? 8 : 6) + (c.dials.density === "dense" ? 1 : 0);
+      const sizes = usedSizes(a);
+      if (!sizes.length) {
+        const reported = a.type?.reportedDistinctSizes;
+        if (!isNum(reported)) return null;
+        const m = `${reported} distinct font size${reported === 1 ? "" : "s"}`;
+        if (reported > limit + 2) return { status: "fail", measured: m };
+        if (reported > limit) return { status: "warn", measured: m };
+        return pass(m);
+      }
       const close = sizes.filter(
         (s, i) => i > 0 && s / (sizes[i - 1] ?? s) < 1.08 && s - (sizes[i - 1] ?? s) >= 0.5,
       );
@@ -1526,7 +1560,15 @@ export const CHECKS: CheckDef[] = [
     fix: "Body ≥14px in apps (≥16px on websites and phones' reading text); metadata ≥12px; reflow instead of shrinking.",
     run(a, c) {
       const small = a.type?.small;
-      if (!isNum(small)) return null;
+      if (!isNum(small)) {
+        const reportedMin = a.type?.reportedSmallestPx;
+        if (!isNum(reportedMin)) return null;
+        if (reportedMin < 11)
+          return { status: "fail", measured: `smallest text ${fmt(reportedMin, "px")} (<11px)` };
+        if (reportedMin < 12)
+          return { status: "warn", measured: `smallest text ${fmt(reportedMin, "px")} (<12px)` };
+        return pass(`smallest text ${fmt(reportedMin, "px")}`);
+      }
       const sizes = usedSizes(a);
       const min = sizes[0];
       const body = a.type?.bodyPx;
@@ -1557,11 +1599,18 @@ export const CHECKS: CheckDef[] = [
     fix: "One accent for primary action, selection and focus (2–3 on expressive websites); status colours only for status.",
     lookFor: "how many accents the reference uses and where",
     run(a, c) {
-      if (!a.color?.families) return null;
-      const { brand, status } = accentFamilies(a);
       const limit =
         c.specs?.accentCount ??
         (c.dials.expression === "expressive" ? 3 : c.dials.expression === "quiet" ? 1 : 2);
+      if (!a.color?.families) {
+        const reported = a.color?.reportedAccentCount;
+        if (!isNum(reported)) return null;
+        const m = `${reported} accent color${reported === 1 ? "" : "s"}`;
+        if (reported > limit + 1) return { status: "fail", measured: m };
+        if (reported > limit) return { status: "warn", measured: m };
+        return pass(m);
+      }
+      const { brand, status } = accentFamilies(a);
       const m = `${brand.length} accents (${brand.join(", ") || "none"})${status.length ? ` + status ${status.join("/")}` : ""}`;
       if (brand.length > limit + 1) return { status: "fail", measured: m };
       if (brand.length > limit) return { status: "warn", measured: m };
@@ -2142,8 +2191,9 @@ export const CHECKS: CheckDef[] = [
     fix: "Map each off-spec size to its role's spec value, or update the spec with a reason.",
     run(a, c) {
       const spec = c.specs?.typeSizes;
-      if (!spec?.length || !a.type?.sizes) return null;
-      const total = Math.max(1, a.textChars ?? 0);
+      if (!spec?.length || !a.type?.sizes?.length) return null;
+      const sizeSum = (a.type.sizes as Pair[]).reduce((acc, [, n]) => acc + (isNum(n) ? n : 0), 0);
+      const total = Math.max(1, a.textChars ?? 0, sizeSum);
       let phoneScale: number | null = null;
       if (c.phone && isNum(a.type.bodyPx)) {
         const specBody = pickSpecBody(spec, c.mode);
@@ -2159,7 +2209,7 @@ export const CHECKS: CheckDef[] = [
             (phoneScale !== null && Math.abs(x * phoneScale - rendered) <= 1),
         );
       const off = (a.type.sizes as Pair[]).filter(([s, n]) => n / total >= 0.01 && !matches(s));
-      const share = off.reduce((acc, [, n]) => acc + n, 0) / total;
+      const share = Math.min(1, off.reduce((acc, [, n]) => acc + n, 0) / total);
       const m = `${off.length} off-spec sizes (${off.map(([s]) => s).join("/")}px) = ${Math.round(share * 100)}% of text; spec ${spec.join("/")}px`;
       if (share > 0.15) return { status: "fail", measured: m };
       if (off.length) return { status: "warn", measured: m };
@@ -2321,27 +2371,16 @@ export function auditFromSelfReport(s: SelfReport): Audit {
   if (isNum(s.contrastFails)) a.contrast = { fails: s.contrastFails, checked: 0 };
   if (isNum(s.overlaps)) a.overlap = { text: s.overlaps, boxes: 0, seams: 0, sampled: 0 };
   if (isNum(s.clippedText)) a.clip = { text: s.clippedText, scrollNoCue: 0 };
-  if (isNum(s.accentColors))
-    a.color = {
-      families: Array.from({ length: s.accentColors }, (_, i) => ({
-        f: `accent-${i + 1}`,
-        uses: 5,
-        area: 10,
-        text: 0,
-      })),
-    };
+  if (isNum(s.accentColors)) a.color = { reportedAccentCount: s.accentColors };
   if (isNum(s.distinctFontSizes) || isNum(s.smallestTextPx)) {
-    const n = s.distinctFontSizes ?? 0;
-    const min = s.smallestTextPx ?? 14;
-    a.textChars = 1000;
     a.type = {
-      sizes: Array.from({ length: Math.max(n, 1) }, (_, i) => [min + i * 2, 100] as Pair),
-      small: min < 12 ? 200 : 0,
+      ...(isNum(s.distinctFontSizes) ? { reportedDistinctSizes: s.distinctFontSizes } : {}),
+      ...(isNum(s.smallestTextPx) ? { reportedSmallestPx: s.smallestTextPx } : {}),
     };
   }
   if (s.primaryActionVisible !== undefined)
     a.fold = {
-      buttons: [],
+      primaryActionVisible: s.primaryActionVisible,
       filled: s.primaryActionVisible ? 1 : 0,
       firstControlY: s.primaryActionVisible ? 100 : 9999,
     };
@@ -2476,11 +2515,12 @@ export function checkDesign(input: CheckInput): CheckResult {
     }
     // Committed specs are a contract (fail); a reference's measured specs are a comparison (warn).
     if (specFromRef(def.id) && worst.status === "fail") worst.status = "warn";
+    const measured = selfReported ? `${worst.measured} (reported, not measured)` : worst.measured;
     const finding: Finding = {
       id: def.id,
       status: worst.status,
       title: def.title,
-      measured: worst.measured,
+      measured,
       fix: worst.fix ?? def.fix,
     };
     if (worst.where.length && parsed.length > 1) finding.where = worst.where;
@@ -2632,7 +2672,7 @@ export function renderCheckResult(r: CheckResult): string {
   const lines = [head];
   for (const f of r.findings) {
     lines.push(
-      `${icon[f.status]} **${f.id}** — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,
+      `${icon[f.status]} **${f.title}** (\`${f.id}\`) — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,
     );
     if (f.status !== "pass") {
       for (const e of f.evidence ?? []) lines.push(`  - ${e}`);

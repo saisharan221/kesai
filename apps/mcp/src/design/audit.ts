@@ -24,7 +24,7 @@ const SOURCE = String.raw`(() => {
   const st = (el) => { let s = styles.get(el); if (!s) { s = getComputedStyle(el); styles.set(el, s); } return s; };
   const px = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
   const r1 = (n) => Math.round(n * 10) / 10;
-  const per = (a, b) => r1((a / Math.max(b, 1)) * 1000);
+  const per = (a, b) => Math.min(1000, Math.max(0, r1((a / Math.max(b, 1)) * 1000)));
   const bump = (m, k, by) => m.set(k, (m.get(k) || 0) + (by === undefined ? 1 : by));
   const top = (m, n) => Array.from(m.entries()).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, c]) => [k, Math.round(c)]);
   const clip = (t, n) => (t || "").trim().replace(/\s+/g, " ").slice(0, n);
@@ -1001,7 +1001,7 @@ const SOURCE = String.raw`(() => {
   const pillText = pillEl ? clip(pillEl.innerText, 40) : null;
   const cleanUrl = ((location.origin && location.origin !== "null" ? location.origin : "") + (location.pathname || "")).slice(0, 160);
   return JSON.stringify({
-    v: VERSION, url: cleanUrl, title: document.title.slice(0, 80),
+    v: VERSION, shareUnit:"permille", url: cleanUrl, title: document.title.slice(0, 80),
     vp: { w: W, h: H }, page: { h: pageH }, theme: lum(bodyBg) < 0.18 ? "dark" : "light",
     elements: all.length, truncated: all.length > MAX, textChars,
     type: { sizes: top(sizes, 16), weights: top(weights, 6), families: top(fams, 5), bodyPx: (top(sizes, 1)[0] || [null])[0], h1Px: h1 && rects.has(h1) ? r1(px(st(h1).fontSize)) : null,
