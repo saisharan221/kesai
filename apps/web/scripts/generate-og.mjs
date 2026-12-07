@@ -108,7 +108,9 @@ html, body {
 .line { font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; }
 `;
 
-const mark = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">
+const mark = (
+  size,
+) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">
   <rect x="2" y="3" width="9" height="18" rx="4.5" fill="#f4f5f8" />
   <rect x="13" y="3" width="9" height="18" rx="4.5" fill="#4f74ff" />
 </svg>`;
@@ -184,9 +186,21 @@ function designCard() {
 // The tiles are captured from kesai.dev/design/tells (the "Fixed" side of each tell).
 // -----------------------------------------------------------------------------
 const TELL_TILES = [
-  "f01", "f09", "f23", "f04", "f02",
-  "f15", "f28", "f20", "f13", "f29",
-  "f03", "f22", "f30", "f16", "f11",
+  "f01",
+  "f09",
+  "f23",
+  "f04",
+  "f02",
+  "f15",
+  "f28",
+  "f20",
+  "f13",
+  "f29",
+  "f03",
+  "f22",
+  "f30",
+  "f16",
+  "f11",
 ];
 
 function tellsCard() {
@@ -195,7 +209,9 @@ function tellsCard() {
     `<img class="fluid" src="${dataUri(path.join(PUBLIC_DIR, "media", `fluid-${k}.webp`))}" alt="" />`;
   // Five columns of six, filled round-robin like the hero; a fluid tile in alternate columns.
   const cols = [0, 1, 2, 3, 4].map((c) => {
-    const items = [0, 1, 2, 3, 4, 5].map((r) => tile(TELL_TILES[(r * 5 + c * 2) % TELL_TILES.length]));
+    const items = [0, 1, 2, 3, 4, 5].map((r) =>
+      tile(TELL_TILES[(r * 5 + c * 2) % TELL_TILES.length]),
+    );
     if (c % 2 === 0) items[[1, 4, 2][c / 2]] = fluid(c / 2 + 1);
     return `<div class="col" style="translate:0 ${c % 2 ? -14 : 0}%">${items.join("")}</div>`;
   });
