@@ -1,0 +1,515 @@
+{
+  "slug": "documenso",
+  "name": "Documenso",
+  "url": "https://documenso.com",
+  "category": "productivity",
+  "summary": "Open-source document signing: a documents table with status filters, an envelope editor for recipients and fields, and a signing page with a signature pad.",
+  "ossAlternativeTo": "DocuSign",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/documenso/documenso",
+  "version": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "seed": {
+    "description": "Fictional seed (selfhost/documenso/overlay/kesai-seed.ts): made-up owner Mara Quell of Harbourline Studio with eight documents and three templates on one generated venue-hire PDF; made-up recipients on .example domains. Mail goes to a JSON transport, never sent.",
+    "fictional": true
+  },
+  "position": 36,
+  "archived": false,
+  "builtWith": [],
+  "screens": [
+    {
+      "slug": "documents",
+      "title": "Documents",
+      "route": "/t/harbourline/documents",
+      "patterns": [
+        "table",
+        "dashboard"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Venue hire agreement",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "documents-table",
+          "label": "Documents table",
+          "summary": "Each document with its date, title, sender, recipient avatars, status and one main action.",
+          "type": "data-table",
+          "selector": "table",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "rows 72px, avatar stack of initials, status with a coloured icon, a green primary action button per row",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "status-filter",
+          "label": "Status filter",
+          "summary": "A dashed filter button that opens a checkable list of statuses with counts.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"]:has([cmdk-list])",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "dashed-border trigger, popover 208px wide with a searchless cmdk list: icon, label, count right-aligned",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "document-actions",
+          "label": "Document actions",
+          "summary": "A row's ⋯ menu: edit, rename, download, duplicate, move, delete, share.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "menu headed Action, rows with 16px icons, Share group under a rule",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "org-menu",
+          "label": "Organisation menu",
+          "summary": "The header account button opens a three-column menu: organisations, teams, settings.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "three columns with icon headings, the current organisation and team tinted",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "command-menu",
+          "label": "Command menu",
+          "summary": "⌘K search over documents, templates and settings, with scope chips.",
+          "type": "command-menu",
+          "selector": "[role=\"dialog\"]:has([cmdk-input])",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "modal 620px, scope chips with counts, grouped rows with icon tiles, footer legend",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "editor",
+      "title": "Envelope editor",
+      "route": "/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit",
+      "patterns": [
+        "editor",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Add recipients to your document",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "editor-steps",
+          "label": "Editor steps",
+          "summary": "Three step cards in the editor sidebar, the current one tinted, under a progress bar.",
+          "type": "stepper",
+          "selector": "aside:has-text(\"Document Editor\")",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "step cards with an icon tile, title and description; progress bar above",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "upload-dropzone",
+          "label": "Document dropzone",
+          "summary": "A dashed drop area for PDFs, with the envelope's files listed below it.",
+          "type": "file-upload",
+          "selector": "section:has-text(\"Add and configure multiple documents\")",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "card with a dashed green-edged drop area, stacked-paper illustration, then one row per file",
+          "status": "draft",
+          "matches": []
+        },
+        {
+          "slug": "recipients-editor",
+          "label": "Recipients editor",
+          "summary": "Recipients in signing order: numbered groups with email, name, role and remove.",
+          "type": "form",
+          "selector": "section:has-text(\"Add recipients to your document\")",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "signing-order checkboxes on a grey band, one card per group with a drag handle, email and name inputs, role icon menu, delete",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "fields",
+      "title": "Field placement",
+      "route": "/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit?step=addFields",
+      "patterns": [
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Selected Recipient",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "field-palette",
+          "label": "Field palette",
+          "summary": "A two-column grid of field types to drag onto the page, under the recipient they are for.",
+          "type": "toolbar",
+          "selector": "div:has(> div > div > button:has-text(\"Signature\"))",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "2-column grid of 48px tiles with icon and label; Signature in a script face",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "send",
+      "title": "Send document",
+      "route": "/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit",
+      "patterns": [
+        "editor",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Add recipients to your document",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "variants": [],
+      "parts": [
+        {
+          "slug": "send-dialog",
+          "label": "Send document dialog",
+          "summary": "Confirms sending: Email or None, reply-to, subject and message, then Send.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "512px dialog, segmented Email/None, optional fields with grey (Optional) labels, Cancel and green Send",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "signing",
+      "title": "Signing page",
+      "route": "/sign/kesai-sign-jonah-photo-licence",
+      "patterns": [
+        "form",
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "[data-kesai-src*=\"pdf-viewer-page-image\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T03:23:02.552Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16],
+        "radius": [6, 5],
+        "accentCount": 2,
+        "accents": [
+          "#a2e771",
+          "#15803d"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f9fafb",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "signature-pad",
+          "label": "Signature pad",
+          "summary": "A dialog with Draw, Type and Upload tabs, a colour menu, Clear, Cancel and Next.",
+          "type": "dialog",
+          "selector": "[role=\"dialog\"]",
+          "pad": 4,
+          "builtWith": null,
+          "notes": "512px dialog, underline tabs with icons, a 200px pale drawing area with colour menu and Clear, Cancel and green Next",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "complete",
+      "title": "Signing complete",
+      "route": "/sign/kesai-done-odile-mutual-nda/complete",
+      "patterns": [
+        "empty-state",
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Document Signed",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T03:08:43.531Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [16, 14, 12, 20, 36, 48],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [6, 8, 12, 16, 24, 32, 48],
+        "grid": 4,
+        "radius": [6, 8],
+        "accentCount": 1,
+        "accents": [
+          "#a2e771"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f1f5f9",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "signing-complete",
+          "label": "Signing complete",
+          "summary": "The finished state: a signature card, a heading, a status line and three actions.",
+          "type": "card",
+          "selector": "div:has(> h2:has-text(\"Document Signed\"))",
+          "pad": 4,
+          "box": { "x": 0.0611, "y": 0.2267, "w": 0.477, "h": 0.6222 },
+          "builtWith": null,
+          "notes": "3D-tilted signature card on a dotted radial background, 36px heading, green check line, three buttons",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "slug": "templates",
+      "title": "Templates",
+      "route": "/t/harbourline/templates",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Model release form",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T03:08:52.221Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 16],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [1, 8, 16],
+        "grid": 8,
+        "radius": [6, 4, 8],
+        "accentCount": 1,
+        "accents": [
+          "#a2e771"
+        ],
+        "controlHeight": 40,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f1f5f9",
+          "text": "#0f172a",
+          "mutedText": "#64748b",
+          "border": "#e2e8f0",
+          "accent": "#a2e771"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "templates-table",
+          "label": "Templates table",
+          "summary": "Each template with its date, title, type and a Use action.",
+          "type": "data-table",
+          "selector": "table",
+          "pad": 4,
+          "box": { "x": 0.0757, "y": 0.5367, "w": 0.8486, "h": 0.305 },
+          "builtWith": null,
+          "notes": "rows with created date, title, type icon and label, Use button and ⋯ menu",
+          "status": "draft",
+          "matches": []
+        }
+      ]
+    }
+  ]
+}
