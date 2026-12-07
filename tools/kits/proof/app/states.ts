@@ -8,7 +8,8 @@
 
 type Find = () => Element | null | undefined;
 type Step =
-  | { focus: Find }
+  /** With `select`: also select the field's text, as a capture of a focused, filled input. */
+  | { focus: Find; select?: boolean }
   | { hover: Find }
   /** With `until`: skip the click when `until` already finds something (a toggle, or a step a
    * second run of applyState would repeat, as React's StrictMode does in development). */
@@ -113,6 +114,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       { type: recipientInput(3, "Name"), text: "Rui Achterberg" },
     ],
   },
+  "documenso/send-dialog": {
+    focus: [
+      { focus: q('[data-kesai-part="send-dialog"] [data-kesai-target~="focus"]'), select: true },
+    ],
+  },
   "umami/date-range": {
     hover: [{ hover: dayIn(0, /\b10th\b/) }],
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
@@ -180,8 +186,10 @@ async function run(step: Step) {
     el = find();
   }
   if (!(el instanceof HTMLElement)) return false;
-  if ("focus" in step) el.focus();
-  else if ("hover" in step) {
+  if ("focus" in step) {
+    el.focus();
+    if (step.select && el instanceof HTMLInputElement) el.select();
+  } else if ("hover" in step) {
     emulateHover();
     // A hovered element's ancestors match :hover too.
     for (let n: Element | null = el; n; n = n.parentElement) n.setAttribute("data-kesai-hover", "");

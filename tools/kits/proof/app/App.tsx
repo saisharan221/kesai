@@ -5,6 +5,7 @@
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
+import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import DocumensoSignaturePadDemo from "./demos/documenso-signature-pad";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
@@ -22,6 +23,7 @@ const TITLES: Record<string, string> = {
   "umami/date-range": "Umami custom date range",
   "documenso/signature-pad": "Documenso signature pad",
   "documenso/recipients-editor": "Documenso recipients editor",
+  "documenso/send-dialog": "Documenso send dialog",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
 };
 
@@ -33,6 +35,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "umami/date-range": UmamiDateRangeDemo,
   "documenso/signature-pad": DocumensoSignaturePadDemo,
   "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
+  "documenso/send-dialog": DocumensoSendDialogDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).
   "twenty/command-menu/bare": TwentyCommandMenuBare,
 };
