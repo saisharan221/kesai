@@ -1283,8 +1283,9 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
   test("audit counts multiple accented spans per heading and reports unknown reduced-motion on marquees", () => {
     // 1. Audit script counts each accented span within a heading (not just once per heading)
     expect(AUDIT_SCRIPT).toContain("accentWord += accSpans.length");
-    // And checks marquee reduced-motion against actual marquee selectors (not any unrelated media query)
-    expect(AUDIT_SCRIPT).toContain("el.matches(u.selectorText)");
+    // And checks marquee reduced-motion strictly against the animated element (not a non-animated wrapper)
+    expect(AUDIT_SCRIPT).toContain("if (el.matches(u.selectorText)) cov.add(el)");
+    expect(AUDIT_SCRIPT).not.toContain("mr0.matches(u.selectorText)");
 
     // 2. Two accented words in one website headline trigger gradient-text warn
     const twoAccentsAudit = makeAudit((a) => {

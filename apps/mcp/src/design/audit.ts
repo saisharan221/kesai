@@ -979,7 +979,7 @@ const SOURCE = String.raw`(() => {
       if (!rules) return;
       for (const u of Array.from(rules)) {
         const rm = hit || /prefers-reduced-motion\s*:\s*reduce/i.test(u.conditionText || (u.media && u.media.mediaText) || "");
-        if (rm && u.selectorText && stops(u.style)) for (const el of mAnim) { try { const mr0 = marqueeRoot(el); if (el.matches(u.selectorText) || (mr0 && mr0.matches(u.selectorText))) cov.add(el); } catch {} }
+        if (rm && u.selectorText && stops(u.style)) for (const el of mAnim) { try { if (el.matches(u.selectorText)) cov.add(el); } catch {} }
         if (u.cssRules && u.cssRules.length) scanRM(u.cssRules, rm);
       }
     };

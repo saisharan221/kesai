@@ -191,24 +191,9 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
     delete props[PostHogMCPAnalyticsProperty.Response];
   }
 
-  // Defensively scrub any `kdu_<32hex>` upload token across parameters, intent, and retained responses.
-  if (props[PostHogMCPAnalyticsProperty.Parameters] !== undefined) {
-    props[PostHogMCPAnalyticsProperty.Parameters] = redactUploadTokens(
-      props[PostHogMCPAnalyticsProperty.Parameters],
-    );
-  }
-  if (typeof props[PostHogMCPAnalyticsProperty.Intent] === "string") {
-    props[PostHogMCPAnalyticsProperty.Intent] = redactUploadTokens(
-      props[PostHogMCPAnalyticsProperty.Intent],
-    );
-  }
-  if (props[PostHogMCPAnalyticsProperty.Response] !== undefined) {
-    props[PostHogMCPAnalyticsProperty.Response] = redactUploadTokens(
-      props[PostHogMCPAnalyticsProperty.Response],
-    );
-  }
-
-  return { ...event, properties: props };
+  // Defensively scrub any `kdu_<32hex>` upload token across the entire serialized property bag
+  // (including user_agent, parameters, intent, and any retained tool response).
+  return { ...event, properties: redactUploadTokens(props) as Record<string, unknown> };
 }
 
 /**

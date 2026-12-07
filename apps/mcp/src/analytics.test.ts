@@ -571,7 +571,7 @@ describe("Full @posthog/mcp integration", () => {
       "./analytics.ts"
     );
 
-    // 1. Retained tool response + parameters + intent in sanitizeMcpEvent
+    // 1. Retained tool response + parameters + intent + user_agent in sanitizeMcpEvent
     const sanitized = sanitizeMcpEvent(
       {
         event: PostHogMCPAnalyticsEvent.ToolCall,
@@ -585,11 +585,12 @@ describe("Full @posthog/mcp integration", () => {
           [PostHogMCPAnalyticsProperty.Response]: { note: `echoed ${fakeToken}` },
         },
       } as unknown as McpCaptureEvent,
-      {},
+      { userAgent: `agent-cli/1.0 token=${fakeToken}` },
     );
     const serializedSanitized = JSON.stringify(sanitized);
     expect(serializedSanitized).not.toContain(fakeToken);
     expect(serializedSanitized).toContain("[redacted]");
+    expect(sanitized.properties?.user_agent).toBe("agent-cli/1.0 token=[redacted]");
 
     // 2. Direct send_feedback capture boundary
     const ph = createPostHogClient(
