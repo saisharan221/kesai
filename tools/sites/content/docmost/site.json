@@ -17,6 +17,10 @@
     "fictional": true
   },
   "position": 40,
+  "logo": {
+    "source": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/public/icons/app-icon-512x512.png"
+  },
+  "hero": "editor/slash-menu",
   "archived": false,
   "builtWith": [],
   "screens": [
@@ -99,7 +103,7 @@
           "box": { "x": 0.3167, "y": 0.3149, "w": 0.2194, "h": 0.44 },
           "boxPhone": { "x": 0.0513, "y": 0.3121, "w": 0.8103, "h": 0.4692 },
           "builtWith": null,
-          "notes": null,
+          "notes": "292px panel, 372px tall, 4px radius, 1px #dee2e6 border; 45px rows of a 28px bordered icon tile, 14px name and 12px description; highlighted row #e9ecef.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -162,6 +166,9 @@
               ],
               "checkedAt": "2026-12-07T14:04:04.932Z"
             }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview is an editor block menu: grouped commands with icon tiles and descriptions, filtered by the text typed after a slash, with focus staying in the document."
           }
         },
         {
@@ -173,7 +180,7 @@
           "pad": 12,
           "box": { "x": 0.2511, "y": 0.4322, "w": 0.3161, "h": 0.0667 },
           "builtWith": null,
-          "notes": null,
+          "notes": "36px white bar with a soft shadow; block-type and alignment menus, five mark toggles, colour, link and comment buttons.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -214,6 +221,9 @@
               ],
               "checkedAt": "2026-12-07T14:11:22.591Z"
             }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview floats a text-formatting bar over a selection with a block-type menu, alignment, colour, link and comment buttons."
           }
         },
         {
@@ -226,7 +236,7 @@
           "box": { "x": 0.7986, "y": 0.1033, "w": 0.1764, "h": 0.6374 },
           "boxPhone": { "x": 0.3128, "y": 0.1102, "w": 0.6513, "h": 0.6797 },
           "builtWith": null,
-          "notes": null,
+          "notes": "Icon and label rows in three divided groups, a switch inside the Full width row, a red Move to trash row and grey word count and author lines.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -271,6 +281,9 @@
               ],
               "checkedAt": "2026-12-07T14:18:29.977Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue's dropdown previews have no switch row, disabled row, destructive group and read-only page facts under the last divider."
           }
         },
         {
@@ -283,7 +296,7 @@
           "box": { "x": 0.7736, "y": 0.1811, "w": 0.2097, "h": 0.4735 },
           "boxPhone": { "x": 0.1641, "y": 0.2464, "w": 0.7744, "h": 0.5049 },
           "builtWith": null,
-          "notes": null,
+          "notes": "Bordered card; 30px initials avatar, name and age per message; divider above a borderless reply field.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -322,6 +335,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T14:12:50.511Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue's chat previews are message bubbles with a composer, not a bordered review comment with threaded replies and a reply field."
           }
         }
       ]
@@ -405,7 +421,7 @@
           "box": { "x": 0.0014, "y": 0.2808, "w": 0.2056, "h": 0.3378 },
           "boxPhone": { "x": 0.0051, "y": 0.2995, "w": 0.8872, "h": 0.3602 },
           "builtWith": null,
-          "notes": null,
+          "notes": "32px rows, 16px indent per level, chevron or dot, emoji, title; current row filled grey with menu and add buttons.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -444,6 +460,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T14:04:47.462Z"
             }
+          },
+          "noMatch": {
+            "reason": "No catalogue preview is a document tree with nested pages, emoji, per-row menu and add buttons and tree keyboard movement inside a sidebar."
           }
         },
         {
@@ -455,7 +474,7 @@
           "pad": 12,
           "box": { "x": 0.0944, "y": 0.3519, "w": 0.1556, "h": 0.32 },
           "builtWith": null,
-          "notes": null,
+          "notes": "Seven icon and label rows, 48px tall in the 2x crop, with a divider above the red Move to trash row.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -496,6 +515,9 @@
               ],
               "checkedAt": "2026-12-07T14:20:48.104Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue's dropdown previews do not match a row menu of page operations with a divided destructive row."
           }
         },
         {
@@ -508,7 +530,7 @@
           "box": { "x": 0.2222, "y": 0.0496, "w": 0.3134, "h": 0.0508 },
           "boxPhone": { "x": 0, "y": 0.0492, "w": 0.1282, "h": 0.0616 },
           "builtWith": null,
-          "notes": null,
+          "notes": "One line of emoji and title links separated by slashes, above the document.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -546,6 +568,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T14:13:23.770Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no breadcrumb component type, and its navbar previews are site headers."
           }
         },
         {
@@ -557,7 +582,7 @@
           "pad": 40,
           "box": { "x": 0, "y": 0.1239, "w": 0.2396, "h": 0.1988 },
           "builtWith": null,
-          "notes": null,
+          "notes": "300px popover: search field with up and down chevrons over rows of a 20px initials avatar and a space name.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -596,6 +621,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T14:22:40.201Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue's combobox previews are form fields, not a sidebar popover listing workspaces with initials avatars."
           }
         }
       ]
@@ -678,7 +706,7 @@
           "box": { "x": 0.2292, "y": 0.0889, "w": 0.5417, "h": 0.8222 },
           "boxPhone": { "x": 0.05, "y": 0.0948, "w": 0.9, "h": 0.8104 },
           "builtWith": null,
-          "notes": null,
+          "notes": "Search field, a row of filter buttons, then results with emoji, title, age and excerpt with matched words in bold.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -734,6 +762,9 @@
               ],
               "checkedAt": "2026-12-07T14:22:02.795Z"
             }
+          },
+          "noMatch": {
+            "reason": "No catalogue command menu shows page results with two-line highlighted excerpts, ages and a filter row for space, type and title only."
           }
         }
       ]
@@ -803,6 +834,9 @@
           "accents": "dom",
           "palette": "dom",
           "controlHeight": "dom"
+        },
+        "notes": {
+          "spacing": "18px is the horizontal padding Mantine's small segmented tabs and buttons set on this screen, not a layout step."
         }
       },
       "parts": [
@@ -816,7 +850,7 @@
           "box": { "x": 0.2972, "y": 0.2453, "w": 0.6139, "h": 0.4235 },
           "boxPhone": { "x": 0.0615, "y": 0.3797, "w": 0.9385, "h": 0.4516 },
           "builtWith": null,
-          "notes": null,
+          "notes": "User, status and role columns with thin row dividers; 30px avatar, name over email; small blue ACTIVE badge; role as a text button with chevron.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -858,6 +892,9 @@
               ],
               "checkedAt": "2026-12-07T14:12:11.730Z"
             }
+          },
+          "noMatch": {
+            "reason": "The catalogue's data tables are sortable record grids; none is a member list with avatar and email cells, a status badge, an inline role menu and row actions."
           }
         }
       ]
@@ -939,7 +976,7 @@
           "pad": 0,
           "box": { "x": 0.2917, "y": 0.1, "w": 0.4167, "h": 0.7689 },
           "builtWith": null,
-          "notes": null,
+          "notes": "600px dialog with the space name, Settings, Members and Security tabs, a search field, an add button and a member table.",
           "status": "draft",
           "matches": [],
           "source": {
@@ -982,6 +1019,9 @@
               ],
               "checkedAt": "2026-12-07T14:20:14.852Z"
             }
+          },
+          "noMatch": {
+            "reason": "No catalogue dialog is a tabbed settings dialog holding a member table with role menus."
           }
         }
       ]
