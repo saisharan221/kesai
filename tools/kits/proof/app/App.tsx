@@ -17,12 +17,9 @@ import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
 import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
 import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
-import DocumensoDocumentActionsDemo from "./demos/documenso-document-actions";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
 import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
-import DocumensoSignaturePadDemo from "./demos/documenso-signature-pad";
-import DocumensoStatusFilterDemo from "./demos/documenso-status-filter";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
@@ -43,11 +40,8 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
-  "documenso/signature-pad": "Documenso signature pad",
   "documenso/recipients-editor": "Documenso recipients editor",
   "documenso/documents-table": "Documenso documents table",
-  "documenso/status-filter": "Documenso status filter",
-  "documenso/document-actions": "Documenso document actions",
   "documenso/send-dialog": "Documenso send dialog",
   "documenso/command-menu": "Documenso command menu",
   "calcom/booker": "Cal.com booker",
@@ -75,11 +69,8 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
-  "documenso/signature-pad": DocumensoSignaturePadDemo,
   "documenso/recipients-editor": DocumensoRecipientsEditorDemo,
   "documenso/documents-table": DocumensoDocumentsTableDemo,
-  "documenso/status-filter": DocumensoStatusFilterDemo,
-  "documenso/document-actions": DocumensoDocumentActionsDemo,
   "documenso/send-dialog": DocumensoSendDialogDemo,
   "documenso/command-menu": DocumensoCommandMenuDemo,
   "calcom/booker": CalcomBookerDemo,

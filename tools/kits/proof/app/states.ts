@@ -47,7 +47,6 @@ const recipientInput = (n: number, field: string) => () =>
   document
     .querySelectorAll(`${RECIPIENTS} [data-kesai-item]`)
     [n]?.querySelector(`input[placeholder="${field}"]`);
-const TYPE_TAB = q('[data-kesai-part="signature-pad"] [data-kesai-target~="selected"]');
 /** The control a kit marks for a state with data-kesai-target. */
 const TARGET = (state: string) => q(`[data-kesai-part] [data-kesai-target~="${state}"]`);
 const TABLE = '[data-kesai-part="record-table"]';
@@ -116,21 +115,6 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: radioIcon("Ellipse") }],
     focus: [{ focus: q('[data-kesai-part="toolbar"] input[type="radio"]:checked') }],
   },
-  "documenso/signature-pad": {
-    hover: [{ hover: TYPE_TAB }],
-    focus: [{ focus: TYPE_TAB }],
-    selected: [{ click: TYPE_TAB }],
-    filled: [
-      {
-        draw: q('[data-kesai-part="signature-pad"] [data-kesai-pad]'),
-        // A scribble like a quick signature: a wave that flattens out to the right.
-        path: Array.from({ length: 60 }, (_, i): [number, number] => {
-          const t = i / 59;
-          return [0.17 + 0.5 * t, 0.52 - 0.17 * Math.sin(t * 5.5 * Math.PI + 0.5) * (1 - 0.6 * t)];
-        }),
-      },
-    ],
-  },
   "documenso/recipients-editor": {
     hover: [{ hover: q(`${RECIPIENTS} [data-kesai-target~="hover"]`) }],
     focus: [{ focus: q(`${RECIPIENTS} [data-kesai-target~="focus"]`) }],
@@ -159,13 +143,8 @@ export const STATES: Record<string, Record<string, Step[]>> = {
       ),
     })),
   },
-  "documenso/status-filter": {
-    hover: [{ hover: q('[data-kesai-part="status-filter"] [data-kesai-target~="hover"]') }],
-  },
-  "documenso/document-actions": {
-    // default: the demo opens the menu on load, with no row highlighted.
-    hover: [{ hover: q('[data-kesai-part="document-actions"] [data-kesai-target~="hover"]') }],
-  },
+
+
   "documenso/send-dialog": {
     focus: [
       { focus: q('[data-kesai-part="send-dialog"] [data-kesai-target~="focus"]'), select: true },
