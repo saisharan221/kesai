@@ -74,6 +74,11 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     focus: [{ focus: q('[data-kesai-part] .rdp-day button[tabindex="0"]') }],
     selected: [{ click: dayIn(0, /\b10th\b/) }, { click: dayIn(0, /\b20th\b/) }],
   },
+  "calcom/booker": {
+    hover: [{ hover: q('[data-kesai-part="booker"] [data-kesai-day="2026-12-09"]') }],
+    focus: [{ focus: q('[data-kesai-part="booker"] [data-kesai-day][tabindex="0"]') }],
+    selected: [{ click: q('[data-kesai-part="booker"] [data-kesai-day="2026-12-10"]') }],
+  },
 };
 
 let hoverRulesAdded = false;
