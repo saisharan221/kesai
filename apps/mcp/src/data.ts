@@ -295,7 +295,9 @@ export function searchTokenGroups(query: string): string[][] {
   const seenKeys = new Set<string>();
   for (const token of tokens) {
     // Always preserve the literal user token so synonym expansion never drops an exact spelling.
-    const expanded = [...new Set([token, ...(SEARCH_SYNONYMS[token] ?? [])])];
+    // Own keys only: "constructor" or "__proto__" must not read Object.prototype.
+    const synonyms = Object.hasOwn(SEARCH_SYNONYMS, token) ? SEARCH_SYNONYMS[token] : undefined;
+    const expanded = [...new Set([token, ...(synonyms ?? [])])];
     const key = [...expanded].sort().join("\0");
     if (seenKeys.has(key)) continue;
     seenKeys.add(key);
