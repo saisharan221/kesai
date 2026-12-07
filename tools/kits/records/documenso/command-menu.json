@@ -13,7 +13,28 @@
     "components/documenso-command-menu-data.ts",
     "tests/documenso-command-menu.kesai.spec.ts"
   ],
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "dialog-named",
+      "note": "The dialog is named \"Search\"; Documenso's has no name."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Escape returns focus to what had it before opening; Documenso drops it to the page body."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "Same fix as dialog-named, as axe reports it."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Changes the look: light muted text is #5e6c80 (not #64748b) so hints keep 4.5:1 on the highlighted row."
+    },
+    {
+      "check": "nested-interactive",
+      "note": "Each row is a single option with no link inside it."
+    }
+  ],
   "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
   "wiring": "Works unwired: <DocumensoCommandMenu onRun /> renders the Search button and dialog (⌘K opens it), or render <CommandMenu open onOpenChange groups onRun /> yourself.",
   "theme": "Documenso's look as scoped --kdk-* variables (light; dark via .dark or the system). Deviation for 4.5:1: light muted text is #5e6c80, not #64748b.",

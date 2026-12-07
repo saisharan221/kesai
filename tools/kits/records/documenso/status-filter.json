@@ -12,7 +12,24 @@
     "components/documenso-status-filter.tsx",
     "tests/status-filter.kesai.spec.ts"
   ],
-  "fixes": [],
+  "fixes": [
+    {
+      "check": "arrow-down-moves",
+      "note": "The rows are a listbox: Arrow Down moves the highlight; in Documenso focus lands on the popover and the arrows do nothing."
+    },
+    {
+      "check": "highlight-announced",
+      "note": "The listbox points aria-activedescendant at the highlighted row, so a screen reader reads it."
+    },
+    {
+      "check": "enter-runs",
+      "note": "Enter toggles the highlighted status; Documenso's rows answer only the pointer."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named \"Status\"."
+    }
+  ],
   "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
   "wiring": "Works unwired: <DocumensoStatusFilter /> renders the button and its list with seven example statuses. Pass options, value and onChange to filter your own table.",
   "theme": "Documenso's measured look as scoped --ksf-* variables (light, and dark via .dark or the system), so the host's shadcn tokens don't restyle it.",

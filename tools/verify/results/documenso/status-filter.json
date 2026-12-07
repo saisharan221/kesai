@@ -51,17 +51,17 @@
     ]
   },
   "visual": {
-    "score": 0.84,
+    "score": 0.85,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.84
+        "score": 0.85
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.83
+        "score": 0.85
       },
       {
         "state": "default",
@@ -147,7 +147,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T05:13:07.733Z",
+  "checkedAt": "2026-12-07T08:38:29.222Z",
   "kitHash": "kh1:sha256:6b9a9b25ab48aa7698344f0d152e231daef07ca14b61ea4a0c33699e9c44614b",
   "renders": [
     {
@@ -234,14 +234,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T05:13:12.418Z"
+    "checkedAt": "2026-12-07T08:38:34.100Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3496/demo/?part=documenso/status-filter&embed",
-      "checkedAt": "2026-12-07T05:13:07.733Z",
+      "checkedAt": "2026-12-07T08:38:29.222Z",
       "kitHash": "kh1:sha256:6b9a9b25ab48aa7698344f0d152e231daef07ca14b61ea4a0c33699e9c44614b",
       "behaviour": {
         "passed": 9,
@@ -345,14 +345,14 @@
         ]
       },
       "visual": {
-        "score": 84,
+        "score": 85,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 84,
-            "structure": 0.901,
-            "colour": 0.992,
+            "score": 85,
+            "structure": 0.903,
+            "colour": 0.993,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -370,9 +370,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 83,
-            "structure": 0.895,
-            "colour": 0.992,
+            "score": 85,
+            "structure": 0.904,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -483,14 +483,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T05:13:12.401Z"
+        "checkedAt": "2026-12-07T08:38:34.081Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/documenso/site.json",
-      "checkedAt": "2026-12-07T05:13:12.418Z",
+      "checkedAt": "2026-12-07T08:38:34.100Z",
       "behaviour": {
         "passed": 5,
         "total": 9,
