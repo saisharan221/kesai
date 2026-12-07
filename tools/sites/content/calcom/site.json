@@ -103,7 +103,12 @@
           "pad": 0,
           "box": { "x": 0.1389, "y": 0.1835, "w": 0.7222, "h": 0.5442 },
           "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Cal.com Booker",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/bookings/components/Booker.tsx",
+            "note": "Its own component; the month grid is Cal.com's DatePicker."
+          },
           "notes": "Three columns in a 1040px bordered box: 280px event details, a 7-column month grid of 59px rounded day tiles (open days filled grey, closed days plain text, today marked with a dot), and a 240px column of full-width slot buttons under the day's name and a 12h/24h toggle.",
           "status": "draft",
           "matches": [
@@ -272,7 +277,12 @@
           "selector": "[role=\"menu\"]",
           "pad": 12,
           "box": { "x": 0.8044, "y": 0.177, "w": 0.1694, "h": 0.19 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Radix Dropdown Menu (Cal.com's Dropdown wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dropdown/Dropdown.tsx",
+            "note": null
+          },
           "notes": "220px menu, radius 14, 1px border, soft shadow, 4px padding; 32px rows with a 16px icon, 8px gap, 14px label; Delete in red below a 1px rule; opens under the … button, right-aligned.",
           "status": "draft",
           "matches": [
@@ -354,7 +364,12 @@
           "selector": "div:has(> [data-kesai-src=\"apps/web/modules/shell/Kbar.tsx:339\"])",
           "pad": 16,
           "box": { "x": 0.2667, "y": 0.1222, "w": 0.4667, "h": 0.5622 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "kbar",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/Kbar.tsx",
+            "note": null
+          },
           "notes": "640px panel near the top of a dimmed page, radius 6, large shadow: a search row with a 16px icon and a 1px rule under it, bold upper-case 12px group headings, 40px rows (14px text, highlighted row grey with a left bar), a footer of key hints.",
           "status": "draft",
           "matches": [
@@ -450,7 +465,12 @@
           "pad": 16,
           "box": { "x": 0.2944, "y": 0.1411, "w": 0.4111, "h": 0.7178 },
           "boxPhone": { "x": 0, "y": 0.1055, "w": 1, "h": 0.7891 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": null
+          },
           "notes": "560px dialog, radius 12, 32px padding: a 20px title and muted subtitle, 14px labels over 32px inputs (the URL field carries a /mara/ prefix, duration a minutes suffix), a small rich-text box, and a footer under a rule with Close and a dark Continue.",
           "status": "draft",
           "matches": [
@@ -546,7 +566,12 @@
           "selector": "[role=\"dialog\"]:has([data-testid=\"inline\"])",
           "pad": 16,
           "box": { "x": 0.1, "y": 0.2219, "w": 0.8, "h": 0.5563 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": null
+          },
           "notes": "1120px dialog, 40px padding: a 24px heading and muted line, then four 248px cards (radius 8, muted fill, 24px padding), each a 198x171 line diagram over a 16px bold name and a 14px muted sentence.",
           "status": "draft",
           "matches": [
@@ -629,7 +654,12 @@
           "selector": "aside[data-kesai-src=\"apps/web/modules/shell/SideBar.tsx:81\"]",
           "pad": 8,
           "box": { "x": 0, "y": 0, "w": 0.1611, "h": 1 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Cal.com SideBar and Navigation",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/apps/web/modules/shell/navigation/Navigation.tsx",
+            "note": "Plain links and buttons; no headless library."
+          },
           "notes": "A grey column: the user menu and search on top, then 40px links (16px icon, 14px label), the current one on a darker grey fill (radius 6); Bookings carries an amber count badge; Apps and Insights unfold their sub-links.",
           "status": "draft",
           "matches": [
@@ -795,7 +825,12 @@
           "pad": 12,
           "box": { "x": 0.3757, "y": 0.7111, "w": 0.5708, "h": 0.2889 },
           "boxPhone": { "x": 0.0538, "y": 0.7026, "w": 0.8103, "h": 0.2974 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "react-select (Cal.com's Select wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/form/select/Select.tsx",
+            "note": null
+          },
           "notes": "Opens under an 800px field: radius 8, 1px border, soft shadow; grey upper-case group labels, 36px rows with a 14px icon and 14px label; the current place in a darker row with a check.",
           "status": "draft",
           "matches": [
@@ -879,7 +914,12 @@
           "selector": "nav[data-kesai-src=\"packages/ui/components/navigation/tabs/VerticalTabs.tsx:32\"]",
           "pad": 8,
           "box": { "x": 0.1667, "y": 0.0844, "w": 0.1889, "h": 0.4933 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Cal.com VerticalTabs",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/navigation/tabs/VerticalTabs.tsx",
+            "note": "Plain links; no headless library."
+          },
           "notes": "256px column of 50px links, 4px apart: a 16px icon, a 14px title with a 12px grey summary under it; the current one on a grey fill (radius 8) with a chevron at the right.",
           "status": "draft",
           "matches": [
@@ -1043,7 +1083,12 @@
           "pad": 0,
           "box": { "x": 0.1722, "y": 0.1067, "w": 0.4944, "h": 0.4244 },
           "boxPhone": { "x": 0.0205, "y": 0.1244, "w": 0.959, "h": 0.7417 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Cal.com ScheduleComponent",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/features/schedules/components/ScheduleComponent.tsx",
+            "note": null
+          },
           "notes": "Bordered card, 16px padding, rows 36px tall with 16px between: a 44x24 switch and the day name in a 128px column, then 100px start and end selects joined by a dash, a plus and a copy icon button (36px). Off days show only the switch and name.",
           "status": "draft",
           "matches": [],
@@ -1141,7 +1186,12 @@
           "pad": 16,
           "box": { "x": 0.2222, "y": 0.2216, "w": 0.5556, "h": 0.5568 },
           "boxPhone": { "x": 0, "y": 0.1672, "w": 1, "h": 0.6657 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": "The calendar inside is Cal.com's own DatePicker."
+          },
           "notes": "768px two-pane dialog, radius 12: a month calendar (42px day tiles, open days filled grey) under the title on the left; a 1px rule; on the right, once days are picked, a 09:00–17:00 range, a Mark unavailable switch and Close / Add Override.",
           "status": "draft",
           "matches": [
@@ -1309,7 +1359,12 @@
           "pad": 8,
           "box": { "x": 0.1667, "y": 0.0989, "w": 0.2834, "h": 0.0533 },
           "boxPhone": { "x": 0, "y": 0.0533, "w": 1, "h": 0.0569 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Radix Toggle Group (Cal.com's ToggleGroup wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/form/toggleGroup/ToggleGroup.tsx",
+            "note": null
+          },
           "notes": "Five options in a grey track (radius 10, 2px padding); the picked one is a white raised segment with a 1px border; 14px labels, 28px tall.",
           "status": "draft",
           "matches": [
@@ -1399,7 +1454,12 @@
           "pad": 16,
           "box": { "x": 0.2944, "y": 0.2967, "w": 0.4111, "h": 0.4067 },
           "boxPhone": { "x": 0, "y": 0.2713, "w": 1, "h": 0.4573 },
-          "builtWith": null,
+          "builtWith": {
+            "name": "Radix Dialog (Cal.com's Dialog wrapper)",
+            "tag": "confirmed",
+            "url": "https://github.com/calcom/cal.com/blob/1c193cca8682b33b9866c792186033f7ef886682/packages/ui/components/dialog/Dialog.tsx",
+            "note": null
+          },
           "notes": "560px dialog, radius 16: a 20px display title, a grey warning line, a labelled 80px reason box, then Close and a dark Reject the booking button in a footer.",
           "status": "draft",
           "matches": [
