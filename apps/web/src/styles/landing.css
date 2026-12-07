@@ -973,82 +973,100 @@
   }
 }
 
-/* "Start comparing": cobalt pills rise, fuse and catch the light (CompareCta). */
-.cta-fill {
+/* Button fill (GooFill): pills rise, fuse and catch the light. Cobalt for the main action and
+   Copy; silver (the primary ink: white in dark, near-black in light) for the secondary action. */
+.goo-fill {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  --goo: var(--accent);
+  --goo-fg: #fff;
+  --goo-glow: var(--accent);
   transition:
     transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
     color 0.3s ease,
     box-shadow 0.5s ease;
 }
-.cta-fill[data-full] {
-  color: #fff;
-  box-shadow:
-    0 14px 40px -14px color-mix(in oklab, var(--accent) 80%, transparent),
-    0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent);
+.goo-fill[data-tone="silver"] {
+  --goo: var(--primary);
+  --goo-fg: var(--primary-fg);
+  --goo-glow: var(--primary);
 }
-.cta-defs {
+.goo-fill[data-full] {
+  color: var(--goo-fg);
+  box-shadow:
+    0 14px 40px -14px color-mix(in oklab, var(--goo-glow) 70%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--goo-glow) 55%, transparent);
+}
+.goo-defs {
   position: absolute;
   width: 0;
   height: 0;
 }
-.cta-mass {
+.goo-mass {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.cta-mass > span {
+.goo-mass > span {
   position: absolute;
   border-radius: 999px;
   will-change: transform;
 }
-/* Deep cobalt at the root, brighter toward the crest, like light through coloured glass. */
-.cta-pill {
+/* Deepest at the root, brighter toward the crest, like light through coloured glass. */
+.goo-pill {
   background: linear-gradient(
     to bottom,
-    color-mix(in oklab, var(--accent) 78%, white) 0,
-    var(--accent) 22%,
-    color-mix(in oklab, var(--accent) 70%, black) 100%
+    color-mix(in oklab, var(--goo) 78%, white) 0,
+    var(--goo) 22%,
+    color-mix(in oklab, var(--goo) 72%, black) 100%
   );
 }
-.cta-bubble {
-  background: color-mix(in oklab, var(--accent) 85%, white);
+.goo-mass[data-tone="silver"] .goo-pill {
+  background: linear-gradient(
+    to bottom,
+    var(--goo) 0,
+    var(--goo) 30%,
+    color-mix(in oklab, var(--goo) 82%, var(--accent)) 100%
+  );
 }
-.cta-label,
-.cta-arrow {
+.goo-bubble {
+  background: color-mix(in oklab, var(--goo) 85%, white);
+}
+.goo-label,
+.goo-arrow {
   position: relative;
   display: inline-flex;
+  align-items: center;
 }
-.cta-label {
+.goo-label {
   transition: text-shadow 0.4s ease;
 }
-.cta-fill[data-full] .cta-label {
+.goo-fill[data-full][data-tone="cobalt"] .goo-label {
   text-shadow: 0 1px 10px color-mix(in oklab, var(--accent) 50%, black);
 }
-.cta-arrow {
+.goo-arrow {
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.cta-fill:hover .cta-arrow,
-.cta-fill:focus-visible .cta-arrow {
+.goo-fill:hover .goo-arrow,
+.goo-fill:focus-visible .goo-arrow {
   transform: translateX(4px);
 }
-.cta-fill:active {
+.goo-fill:active {
   transform: scale(0.97);
 }
 @media (prefers-reduced-motion: reduce) {
-  .cta-mass {
+  .goo-mass {
     display: none;
   }
-  .cta-fill:hover,
-  .cta-fill:focus-visible {
-    background: var(--accent);
-    color: #fff;
+  .goo-fill:hover,
+  .goo-fill:focus-visible {
+    background: var(--goo);
+    color: var(--goo-fg);
   }
-  .cta-arrow,
-  .cta-fill:active {
+  .goo-arrow,
+  .goo-fill:active {
     transition: none;
     transform: none;
   }

@@ -2,10 +2,9 @@
 // picked; one image per theme). The image fades into the page at every edge, so it holds up from
 // phone to ultrawide.
 
-import { button, buttonRow, cn } from "@cc/ui";
-import { Link } from "@tanstack/react-router";
+import { buttonRow, cn } from "@cc/ui";
 import { useReveal } from "../../lib/reveal.ts";
-import { CompareCta } from "./CompareCta.tsx";
+import { BrowseCta, CompareCta } from "./CompareCta.tsx";
 import { SplitText } from "./primitives.tsx";
 
 export function ClosingCta() {
@@ -28,9 +27,7 @@ export function ClosingCta() {
           data-reveal-delay="0.35"
         >
           <CompareCta />
-          <Link to="/libraries" className={button("secondary", "xl")}>
-            Browse libraries
-          </Link>
+          <BrowseCta />
         </div>
       </div>
       <div className="closing-stage" data-reveal="lead">

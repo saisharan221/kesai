@@ -5,11 +5,10 @@
 // blocks hold the wall's shape. The copy layer passes the pointer through, so visible tiles respond.
 // Under the CTAs, the MCP bar (HeroAgent): pick your agent, copy its line.
 
-import { button, buttonRow, cn } from "@cc/ui";
-import { Link } from "@tanstack/react-router";
+import { buttonRow, cn } from "@cc/ui";
 import { useEffect, useRef } from "react";
 import { useReveal } from "../../lib/reveal.ts";
-import { CompareCta } from "./CompareCta.tsx";
+import { BrowseCta, CompareCta } from "./CompareCta.tsx";
 import { HeroAgent } from "./HeroAgent.tsx";
 import { ComponentLink, isPreviewUrl, SplitText } from "./primitives.tsx";
 import type { HeroTile } from "./types.ts";
@@ -179,9 +178,7 @@ export function Hero({ tiles, libraryCount, previewCount, previewLibraryCount }:
           </p>
           <div className={cn("mt-10", buttonRow)} data-reveal="" data-reveal-delay="0.6">
             <CompareCta />
-            <Link to="/libraries" className={button("secondary", "xl")}>
-              Browse libraries
-            </Link>
+            <BrowseCta />
           </div>
           <HeroAgent />
         </div>
