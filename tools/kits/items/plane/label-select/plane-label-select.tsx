@@ -223,14 +223,14 @@ const KIT_CSS = `
   display: flex; flex-direction: column; margin: 0; padding: 4px;
   max-height: 264px; overflow-x: hidden; overflow-y: auto; outline: none; list-style: none;
 }
+/* Not in the original: the list is the popover's second Tab stop; an inset ring while it has focus. */
+.kls-pop .kls-list:focus-visible { box-shadow: inset 0 0 0 2px var(--kls-ring); }
 .kls-pop .kls-option {
   display: flex; flex: 0 0 auto; align-items: center; gap: 6px;
   height: 32px; margin: 0; padding: 0 8px; border-radius: 6px;
   background: transparent; color: var(--kls-text); cursor: pointer; user-select: none; outline: none;
 }
 .kls-pop .kls-option[data-highlighted] { background: var(--kls-highlight); }
-/* Not in the original: a row reached with Tab shows a ring. */
-.kls-pop .kls-option:focus-visible { box-shadow: inset 0 0 0 2px var(--kls-ring); }
 .kls-pop .kls-option .kls-dot-slot { width: 16px; height: 16px; }
 .kls-pop .kls-option-label { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .kls-pop .kls-option-icon { flex: 0 0 auto; width: 16px; height: 16px; color: var(--kls-text); }
@@ -280,17 +280,12 @@ function Dot({ color }: { color: string }) {
 const TABBABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/** The first tabbable element after `from` in document order, outside `skip`. */
-function nextTabbable(from: HTMLElement, skip: HTMLElement | null): HTMLElement | null {
-  const all = [...document.querySelectorAll<HTMLElement>(TABBABLE)].filter(
-    (el) =>
-      el.tabIndex >= 0 &&
-      !skip?.contains(el) &&
-      el.getClientRects().length > 0 &&
-      !el.closest("[inert]"),
+/** The popover's own Tab stops, in document order (the search field, then the list). */
+function tabbablesIn(root: HTMLElement | null): HTMLElement[] {
+  if (!root) return [];
+  return [...root.querySelectorAll<HTMLElement>(TABBABLE)].filter(
+    (el) => el.tabIndex >= 0 && el.getClientRects().length > 0 && !el.closest("[inert]"),
   );
-  const index = all.indexOf(from);
-  return index >= 0 ? (all[index + 1] ?? null) : null;
 }
 
 const CREATE = "\u0000create";
@@ -360,20 +355,24 @@ export function LabelSelect({
   const [query, setQuery] = React.useState("");
   const [highlight, setHighlight] = React.useState<string | null>(null);
 
-  // Every open starts fresh: empty search, nothing highlighted, checked labels first.
+  // Opened from the keyboard (Enter, Space or ArrowDown on the pills)? Then the highlight starts
+  // on the first checked label (else the first row), so the arrow keys move from there (the ARIA
+  // combobox pattern). Opened by pointer or open on mount: nothing is highlighted.
+  const keyboardOpenRef = React.useRef(false);
+
+  // Every open starts fresh: empty search, checked labels first, highlight as above.
   React.useLayoutEffect(() => {
     if (!isOpen) return;
-    setOrder(orderOnOpen(labels, value));
+    const next = orderOnOpen(labels, value);
+    setOrder(next);
     setQuery("");
-    setHighlight(null);
+    setHighlight(keyboardOpenRef.current ? (next[0] ?? null) : null);
+    keyboardOpenRef.current = false;
   }, [isOpen]);
 
   const ordered = React.useMemo(() => {
     const seen = new Set(order);
-    return [
-      ...order.flatMap((id) => byId.get(id) ?? []),
-      ...labels.filter((l) => !seen.has(l.id)),
-    ];
+    return [...order.flatMap((id) => byId.get(id) ?? []), ...labels.filter((l) => !seen.has(l.id))];
   }, [order, byId, labels]);
 
   const rows = React.useMemo<Row[]>(() => {
@@ -388,24 +387,14 @@ export function LabelSelect({
   const optionId = (index: number) => `${baseId}-option-${index}`;
   const highlightIndex = highlight === null ? -1 : rows.findIndex((r) => r.key === highlight);
   const activeId = highlightIndex >= 0 ? optionId(highlightIndex) : undefined;
-  // The one row Tab reaches (roving tab stop): the highlighted row, else the first.
-  const tabIndexRow = Math.max(highlightIndex, 0);
 
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const tabAwayRef = React.useRef(false);
-  const focusRowRef = React.useRef(false);
 
-  // Keep the highlighted row in view; move DOM focus with it when the list has focus.
+  // Keep the highlighted row in view.
   React.useEffect(() => {
-    if (!activeId) return;
-    const el = document.getElementById(activeId);
-    el?.scrollIntoView({ block: "nearest" });
-    if (focusRowRef.current) {
-      focusRowRef.current = false;
-      el?.focus({ preventScroll: true });
-    }
+    if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
   }, [activeId]);
 
   /* ---- running a row ---- */
@@ -438,93 +427,68 @@ export function LabelSelect({
     else create(row.name);
   };
 
-  const move = (to: number, focusRow = false) => {
+  const move = (to: number) => {
     if (rows.length === 0) return;
     const index = Math.min(rows.length - 1, Math.max(0, to));
-    focusRowRef.current = focusRow;
-    const key = rows[index]?.key ?? null;
-    setHighlight(key);
-    // Already highlighted: the effect won't run, so focus here.
-    if (focusRow && key === highlight) {
-      focusRowRef.current = false;
-      document.getElementById(optionId(index))?.focus({ preventScroll: true });
-    }
+    setHighlight(rows[index]?.key ?? null);
   };
 
-  /** Close with no change and move focus on past the trigger (Shift: onto the trigger). */
-  const tabAway = (forward: boolean) => {
-    tabAwayRef.current = forward;
-    setOpen(false);
-  };
-
-  /** Arrow keys, Home and End; shared by the search field and a focused row. */
-  const navigate = (e: React.KeyboardEvent, focusRow: boolean): boolean => {
+  // Keys for the whole popover: the search field and the list share them.
+  const onContentKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.nativeEvent.isComposing) return;
+    const onList = e.target !== inputRef.current;
     switch (e.key) {
       case "ArrowDown":
+        e.preventDefault();
         // First press lands on the first row; then down, stopping at the last.
-        move(highlightIndex < 0 ? 0 : highlightIndex + 1, focusRow);
-        return true;
+        move(highlightIndex < 0 ? 0 : highlightIndex + 1);
+        break;
       case "ArrowUp":
-        move(highlightIndex < 0 ? rows.length - 1 : highlightIndex - 1, focusRow);
-        return true;
+        e.preventDefault();
+        move(highlightIndex < 0 ? rows.length - 1 : highlightIndex - 1);
+        break;
       case "Home":
-        if (rows.length === 0) return false;
-        move(0, focusRow);
-        return true;
+        if (rows.length === 0) break;
+        e.preventDefault();
+        move(0);
+        break;
       case "End":
-        if (rows.length === 0) return false;
-        move(rows.length - 1, focusRow);
-        return true;
-    }
-    return false;
-  };
-
-  const onInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.nativeEvent.isComposing) return;
-    if (navigate(e, false)) {
-      e.preventDefault();
-      return;
-    }
-    if (e.key === "Enter") {
-      const row = highlightIndex >= 0 ? rows[highlightIndex] : undefined;
-      if (!row) return;
-      e.preventDefault();
-      run(row);
-    } else if (e.key === "Tab") {
-      e.preventDefault();
-      // Tab steps into the list (its highlighted row, else the first); Shift+Tab, or Tab with
-      // no rows, closes with no change.
-      if (e.shiftKey || rows.length === 0) tabAway(!e.shiftKey);
-      else move(tabIndexRow, true);
-    }
-  };
-
-  const onRowKeyDown = (e: React.KeyboardEvent<HTMLDivElement>, row: Row) => {
-    if (navigate(e, true)) {
-      e.preventDefault();
-      return;
-    }
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      run(row);
-    } else if (e.key === "Tab") {
-      e.preventDefault();
-      if (e.shiftKey) inputRef.current?.focus();
-      else tabAway(true);
-    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      // Typing goes back to the search field (the key lands there).
-      inputRef.current?.focus();
-    }
-  };
-
-  const onCloseAutoFocus = (e: Event) => {
-    if (!tabAwayRef.current) return; // Radix returns focus to the trigger.
-    tabAwayRef.current = false;
-    const trigger = triggerRef.current;
-    const next = trigger ? nextTabbable(trigger, contentRef.current) : null;
-    if (next) {
-      e.preventDefault();
-      next.focus();
+        if (rows.length === 0) break;
+        e.preventDefault();
+        move(rows.length - 1);
+        break;
+      case "Enter":
+      case " ": {
+        if (e.key === " " && !onList) break; // a space in the search field is text
+        const row = highlightIndex >= 0 ? rows[highlightIndex] : undefined;
+        if (!row) break;
+        e.preventDefault();
+        run(row);
+        break;
+      }
+      case "Tab": {
+        // Focus stays in the popover while it is open: Tab and Shift+Tab cycle over its own stops
+        // (the search field and the list). Escape or a click outside closes it.
+        e.preventDefault();
+        const stops = tabbablesIn(contentRef.current);
+        if (stops.length === 0) break;
+        const at = stops.indexOf(document.activeElement as HTMLElement);
+        const next = e.shiftKey
+          ? (at <= 0 ? stops.length : at) - 1
+          : at < 0 || at === stops.length - 1
+            ? 0
+            : at + 1;
+        const target = stops[next];
+        // After the event: the popover's own focus loop handles the same Tab key on this element
+        // after this handler and would otherwise send focus back to the first stop.
+        if (target) queueMicrotask(() => target.focus({ preventScroll: true }));
+        break;
+      }
+      default:
+        // Typing on the list goes back to the search field, which takes the character.
+        if (onList && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          inputRef.current?.focus({ preventScroll: true });
+        }
     }
   };
 
@@ -586,8 +550,13 @@ export function LabelSelect({
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !isOpen) {
             e.preventDefault();
+            keyboardOpenRef.current = true;
             setOpen(true);
           }
+        }}
+        onClick={(e) => {
+          // A click with detail 0 came from Enter or Space on the pills.
+          keyboardOpenRef.current = !isOpen && e.detail === 0;
         }}
         className={cn("kls kls-trigger", className)}
       >
@@ -607,7 +576,16 @@ export function LabelSelect({
             e.preventDefault();
             inputRef.current?.focus({ preventScroll: true });
           }}
-          onCloseAutoFocus={onCloseAutoFocus}
+          onKeyDown={onContentKeyDown}
+          onCloseAutoFocus={(e) => {
+            // Escape or a click outside: focus goes back to the pills, unless the click outside
+            // put it on another control.
+            e.preventDefault();
+            const active = document.activeElement;
+            if (!active || active === document.body || contentRef.current?.contains(active)) {
+              triggerRef.current?.focus({ preventScroll: true });
+            }
+          }}
           className={cn("kls kls-pop", contentClassName)}
         >
           <div className="kls-search">
@@ -630,7 +608,6 @@ export function LabelSelect({
                 setQuery(e.target.value);
                 setHighlight(null);
               }}
-              onKeyDown={onInputKeyDown}
               data-kesai-input=""
               className="kls-input"
             />
@@ -643,6 +620,8 @@ export function LabelSelect({
               role="listbox"
               aria-label={label}
               aria-multiselectable="true"
+              aria-activedescendant={activeId}
+              tabIndex={0}
               className="kls-list"
             >
               {rows.map((row, index) => {
@@ -650,26 +629,26 @@ export function LabelSelect({
                 const isLabel = "label" in row;
                 const on = isLabel && checked.has(row.label.id);
                 return (
-                  // The search field keeps focus (combobox pattern) and points at the highlighted
-                  // row; Tab also steps onto one row (roving tab stop), where Space/Enter toggle.
+                  // The search field keeps focus (combobox pattern): rows are reached with the
+                  // arrow keys through aria-activedescendant, and clicked with the pointer.
+                  // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard toggling lives on the combobox and the list
                   <div
                     key={row.key}
                     id={optionId(index)}
                     role="option"
-                    tabIndex={index === tabIndexRow ? 0 : -1}
-                    aria-selected={on}
+                    tabIndex={-1}
+                    // The ARIA listbox pattern: aria-selected follows the highlight (the row
+                    // aria-activedescendant points at); a checked label is aria-checked.
+                    aria-selected={highlighted}
+                    aria-checked={on}
                     data-kesai-item=""
                     data-value={isLabel ? row.label.id : "create"}
                     data-highlighted={highlighted ? "" : undefined}
                     onPointerMove={() => {
                       if (!highlighted) setHighlight(row.key);
                     }}
-                    onFocus={() => {
-                      if (!highlighted) setHighlight(row.key);
-                    }}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => run(row)}
-                    onKeyDown={(e) => onRowKeyDown(e, row)}
                     className="kls-option"
                   >
                     {isLabel ? (

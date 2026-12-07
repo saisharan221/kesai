@@ -14,7 +14,7 @@
   "fixes": [
     {
       "check": "focus-visible",
-      "note": "The search row shows a 2px underline while the field has focus, Tab steps onto a row that shows a 2px ring, and the pills show an outline ring when focused by keyboard."
+      "note": "While open, Tab stays inside, cycling the search field (2px underline) and the list (inset 2px ring); the pills show an outline ring when focused by keyboard."
     }
   ],
   "cleanRoom": {

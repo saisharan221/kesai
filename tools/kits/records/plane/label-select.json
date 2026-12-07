@@ -16,7 +16,7 @@
   "fixes": [
     {
       "check": "focus-visible",
-      "note": "The search row shows a 2px underline while the field has focus, Tab steps onto a row that shows a 2px ring, and the pills show an outline ring when focused by keyboard."
+      "note": "While open, Tab stays inside, cycling the search field (2px underline) and the list (inset 2px ring); the pills show an outline ring when focused by keyboard."
     }
   ],
   "credit": "Behaviour modelled on Plane (AGPL-3.0); no Plane code",
@@ -26,5 +26,5 @@
     "specPath": "tools/kits/specs/plane/label-select.md",
     "builderSawSource": false
   },
-  "hash": "kh1:sha256:ebfd1e754d67f989032288582801189b232c1a7ac834ca0c884cc21826fe6db9"
+  "hash": "kh1:sha256:ca2a712e1e0c26d3ab5f14dde663c7d59f6a3df68e512ced60dcfca2f3d5edf5"
 }
