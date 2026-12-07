@@ -23,6 +23,12 @@ import DocumensoSendDialogDemo from "./demos/documenso-send-dialog";
 import ExcalidrawColourPickerDemo from "./demos/excalidraw-colour-picker";
 import ExcalidrawHelpDialogDemo from "./demos/excalidraw-help-dialog";
 import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
+import FormbricksAddQuestionDemo from "./demos/formbricks-add-question";
+import FormbricksQuestionCardDemo from "./demos/formbricks-question-card";
+import FormbricksResponseFilterDemo from "./demos/formbricks-response-filter";
+import FormbricksShareModalDemo from "./demos/formbricks-share-modal";
+import FormbricksSurveyActionsDemo from "./demos/formbricks-survey-actions";
+import FormbricksSurveyListDemo from "./demos/formbricks-survey-list";
 import MedusaCommandBarDemo from "./demos/medusa-command-bar";
 import MedusaCreateProductDemo from "./demos/medusa-create-product";
 import MedusaDateFilterDemo from "./demos/medusa-date-filter";
@@ -91,6 +97,12 @@ const TITLES: Record<string, string> = {
   "calcom/embed-dialog": "Cal.com embed options",
   "calcom/shell-sidebar": "Cal.com app sidebar",
   "calcom/new-event-type": "Cal.com new event type",
+  "formbricks/question-card": "Formbricks question card",
+  "formbricks/add-question": "Formbricks add question menu",
+  "formbricks/share-modal": "Formbricks distribute dialog",
+  "formbricks/response-filter": "Formbricks response filter",
+  "formbricks/survey-actions": "Formbricks survey options menu",
+  "formbricks/survey-list": "Formbricks survey list",
   "umami/pages-table": "Umami pages table",
   "umami/pageviews-chart": "Umami pageviews chart",
   "umami/website-settings": "Umami website settings form",
@@ -139,6 +151,12 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/embed-dialog": CalcomEmbedDialogDemo,
   "calcom/shell-sidebar": CalcomShellSidebarDemo,
   "calcom/new-event-type": CalcomNewEventTypeDemo,
+  "formbricks/question-card": FormbricksQuestionCardDemo,
+  "formbricks/add-question": FormbricksAddQuestionDemo,
+  "formbricks/share-modal": FormbricksShareModalDemo,
+  "formbricks/response-filter": FormbricksResponseFilterDemo,
+  "formbricks/survey-actions": FormbricksSurveyActionsDemo,
+  "formbricks/survey-list": FormbricksSurveyListDemo,
   "umami/pages-table": UmamiPagesTableDemo,
   "umami/pageviews-chart": UmamiPageviewsChartDemo,
   "umami/website-settings": UmamiWebsiteSettingsDemo,

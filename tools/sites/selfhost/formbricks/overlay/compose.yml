@@ -1,0 +1,24 @@
+# The two services Formbricks 6 cannot start without, as compose project `kesai-formbricks`
+# (memory-limited, loopback only). Postgres is the shared kesai-pg; nothing else runs here.
+#   - SpiceDB: v6 authorises every request through it. The in-memory datastore keeps it small;
+#     up.sh writes the schema and backfills relationships from Postgres on every start.
+#   - Valkey: caching and rate limits.
+name: kesai-formbricks
+services:
+  spicedb:
+    image: authzed/spicedb:v1.56.2
+    command: serve
+    mem_limit: 256m
+    environment:
+      SPICEDB_DATASTORE_ENGINE: memory
+      SPICEDB_GRPC_PRESHARED_KEY: kesai-local-only
+      SPICEDB_LOG_LEVEL: warn
+      SPICEDB_TELEMETRY_ENDPOINT: ""
+    ports:
+      - 127.0.0.1:3092:50051
+  valkey:
+    image: valkey/valkey:8.1-alpine
+    command: valkey-server --maxmemory 96mb --maxmemory-policy noeviction --save ""
+    mem_limit: 128m
+    ports:
+      - 127.0.0.1:3091:6379

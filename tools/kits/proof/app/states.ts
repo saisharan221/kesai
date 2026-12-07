@@ -383,6 +383,36 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
   },
+  "formbricks/survey-actions": {
+    hover: [
+      {
+        key: q("[data-kesai-trigger]"),
+        code: "Enter",
+        until: q('[data-kesai-part="survey-actions"]'),
+      },
+      { hover: TARGET("hover") },
+    ],
+    focus: [
+      {
+        key: q("[data-kesai-trigger]"),
+        code: "Enter",
+        until: q('[data-kesai-part="survey-actions"]'),
+      },
+      { focus: TARGET("focus") },
+    ],
+  },
+  "formbricks/survey-list": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
+  },
+  "formbricks/add-question": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
+  "formbricks/response-filter": {
+    hover: [{ click: q("[data-kesai-trigger]") }, { point: TARGET("hover") }],
+    focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],
+  },
   "calcom/bookings-tabs": {
     hover: [{ hover: TARGET("hover") }],
     focus: [{ focus: TARGET("focus") }],
@@ -410,6 +440,22 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     hover: [{ hover: TARGET("hover") }],
     focus: [{ focus: TARGET("focus") }],
     open: [{ click: TARGET("open") }],
+  },
+  "formbricks/question-card": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [
+      {
+        key: withText('[data-kesai-part="question-card"] [role="tab"]', "Content"),
+        code: "ArrowRight",
+        until: () =>
+          document.activeElement?.textContent === "Settings" ? TARGET("focus")() : null,
+      },
+    ],
+    selected: [{ click: TARGET("selected") }],
+  },
+  "formbricks/share-modal": {
+    hover: [{ hover: TARGET("hover") }],
+    focus: [{ focus: TARGET("focus") }],
   },
   "calcom/new-event-type": {
     focus: [{ focus: TARGET("focus") }],
@@ -551,8 +597,31 @@ async function run(step: Step) {
 }
 
 /** Run `state` for `part`; resolves to false when the part has no such state. */
+const OPENS_FRAMED: Record<string, Step> = {
+  "formbricks/add-question": { click: q("[data-kesai-trigger]") },
+  "formbricks/response-filter": { click: q("[data-kesai-trigger]") },
+  "formbricks/share-modal": { click: q("[data-kesai-trigger]") },
+  "formbricks/survey-actions": {
+    key: q("[data-kesai-trigger]"),
+    code: "Enter",
+    until: () => document.querySelector('[data-kesai-part="survey-actions"]'),
+  },
+};
+
+let openedFramed = false;
+
 export async function applyState(part: string, state: string | null): Promise<boolean> {
-  if (!state || state === "default") return true;
+  // A framed Formbricks demo opens its menu or dialog, so the page shows the part, not a button.
+  const framedOpen = new URLSearchParams(location.search).has("embed") && part in OPENS_FRAMED;
+  if (!state || state === "default") {
+    // Once only: the effect can run twice, and a second press would close it again.
+    if (framedOpen && !openedFramed) {
+      openedFramed = true;
+      await wait(300);
+      await run(OPENS_FRAMED[part] as Step);
+    }
+    return true;
+  }
   const steps = STATES[part.split("/").slice(0, 2).join("/")]?.[state];
   if (!steps) return false;
   await wait(300); // let open animations settle, as the capture did

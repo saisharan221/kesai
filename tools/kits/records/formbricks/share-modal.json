@@ -1,0 +1,33 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "registryUrl": "http://localhost:3421/r/formbricks/share-modal.json",
+  "registryPath": "r/formbricks/share-modal.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/share-modal.json",
+  "files": [
+    "components/formbricks-share-modal.tsx",
+    "tests/share-modal.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "escape-closes",
+      "note": "Escape closes the dialog; the original did not."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Focus returns to the Distribute button; the original lost it."
+    }
+  ],
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "wiring": "Works unwired: <ShareModal />. Pass url; Copy dispatches kesai:run and calls onCopy(url).",
+  "theme": "Light only, like the product.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/share-modal.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:4f3eaa734243ecfa47d001280fbdf4da947aafa8a5631880f97748261522eaab"
+}

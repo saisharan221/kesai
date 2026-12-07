@@ -1,0 +1,357 @@
+{
+  "capturedAt": "2026-12-07T10:23:54.314Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx",
+      "line": 257,
+      "component": "FilterMenu",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx#L257",
+      "text": "export const FilterMenu = ({"
+    },
+    "tagged": {
+      "path": "apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx",
+      "line": 337,
+      "component": "FilterMenu",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/filter-menu.tsx#L337",
+      "element": "div",
+      "text": "<div className=\"min-h-0 overflow-y-auto p-1\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "responses.response-filter.default.light.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.1263,
+        "w": 0.1556,
+        "h": 0.1061
+      },
+      "rect": {
+        "x": 288,
+        "y": 235.3333282470703,
+        "width": 208,
+        "height": 174.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfdfe",
+        "share": 0.947,
+        "distance": 4
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "responses.response-filter.hover.light.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.1263,
+        "w": 0.1556,
+        "h": 0.1061
+      },
+      "rect": {
+        "x": 288,
+        "y": 235.3333282470703,
+        "width": 208,
+        "height": 174.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfdfe",
+        "share": 0.948,
+        "distance": 4
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "responses.response-filter.focus.light.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.1263,
+        "w": 0.1556,
+        "h": 0.1061
+      },
+      "rect": {
+        "x": 288,
+        "y": 235.3333282470703,
+        "width": 208,
+        "height": 174.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfdfe",
+        "share": 0.948,
+        "distance": 4
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "Status",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true,
+      "observed": {
+        "from": "Status",
+        "to": "Date"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "Date",
+        "back": "Date"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row has focus, so a screen reader announces it",
+      "pass": true,
+      "observed": {
+        "onRow": true,
+        "role": "menuitem"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Filter",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The highlighted row shows a visible focus indicator",
+      "pass": false,
+      "note": "the highlighted row changes background only: no outline or ring",
+      "observed": {
+        "shown": false
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 17,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T10:23:37.568Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "175px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "208px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "item",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "198px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T10:23:37.656Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0618,
+          "y": 0.0719,
+          "w": 0.8764,
+          "h": 0.8578
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0829,
+          "y": 0.3905,
+          "w": 0.8343,
+          "h": 0.1569
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/responses.response-filter.tab-through.light.webm",
+      "frames": [
+        "recordings/responses.response-filter.tab-through.01.light.webp",
+        "recordings/responses.response-filter.tab-through.02.light.webp",
+        "recordings/responses.response-filter.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from its button"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 11325
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Filter, not expanded, has popup menu",
+          "menuitem, Status, not expanded, has popup menu, position 1, set size 3",
+          "menu, Filter, orientated vertically"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Filter, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T10:23:54.312Z"
+  },
+  "refusedHosts": []
+}

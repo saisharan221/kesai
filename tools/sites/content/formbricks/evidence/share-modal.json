@@ -1,0 +1,382 @@
+{
+  "capturedAt": "2026-12-07T09:35:55.817Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/share-view.tsx",
+      "line": 43,
+      "component": "ShareView",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/share-view.tsx#L43",
+      "text": "export const ShareView = ({ tabs, activeId, setActiveId }: ShareViewProps) => {"
+    },
+    "tagged": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/share-view.tsx",
+      "line": 88,
+      "component": "ShareView",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/share-view.tsx#L88",
+      "element": "div",
+      "text": "<div className=\"h-full\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "summary.share-modal.default.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.2308,
+        "w": 0.6667,
+        "h": 0.5385
+      },
+      "rect": {
+        "x": 240,
+        "y": 300,
+        "width": 960,
+        "height": 700
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfcfd",
+        "share": 0.947,
+        "distance": 5
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "summary.share-modal.hover.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.2308,
+        "w": 0.6667,
+        "h": 0.5385
+      },
+      "rect": {
+        "x": 240,
+        "y": 300,
+        "width": 960,
+        "height": 700
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfcfd",
+        "share": 0.946,
+        "distance": 5
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "summary.share-modal.focus.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.2308,
+        "w": 0.6667,
+        "h": 0.5385
+      },
+      "rect": {
+        "x": 240,
+        "y": 300,
+        "width": 960,
+        "height": 700
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fbfcfd",
+        "share": 0.944,
+        "distance": 5
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Anonymous links",
+        "src": null
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": false,
+      "note": "the dialog has no aria-label and its aria-labelledby names nothing",
+      "observed": {
+        "role": "dialog",
+        "label": null,
+        "labelledbyText": ""
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog",
+      "pass": true,
+      "observed": {
+        "out": []
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": false,
+      "note": "Escape left the dialog open",
+      "observed": {
+        "still": true
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": false,
+      "note": "focus went to button \"Anonymous links\"",
+      "observed": {
+        "tag": "button",
+        "name": "Anonymous links",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control in the dialog shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "missing": []
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_R_94lfiv5ubsnqniv5vpffb_"
+        ]
+      },
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "nodes": 2,
+        "targets": [
+          ".text-info-foreground > h5",
+          ".gap-3.flex-col[data-kesai-component=\"DocumentationLinks\"]:nth-child(1) > .text-foreground.border-border.\\[\\&_button\\]\\:bg-transparent > .shrink"
+        ]
+      }
+    ],
+    "passes": 24,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T09:35:45.483Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e5e7eb"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "700px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "960px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "206.5px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      },
+      {
+        "element": "item",
+        "property": "width, height, padding",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T09:35:45.506Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0177,
+          "y": 0.1729,
+          "w": 0.2151,
+          "h": 0.0457
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/summary.share-modal.tab-through.light.webm",
+      "frames": [
+        "recordings/summary.share-modal.tab-through.01.light.webp",
+        "recordings/summary.share-modal.tab-through.02.light.webp",
+        "recordings/summary.share-modal.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from its button"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6651
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Distribute",
+          "dialog",
+          "button, Anonymous links"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Personal links"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T09:35:55.817Z"
+  },
+  "refusedHosts": []
+}

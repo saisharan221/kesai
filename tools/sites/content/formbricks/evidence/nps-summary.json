@@ -1,0 +1,310 @@
+{
+  "capturedAt": "2026-12-07T09:35:09.886Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+      "line": 39,
+      "component": "NPSSummary",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx#L39",
+      "text": "export const NPSSummary = ({ elementSummary, survey, setFilter }: NPSSummaryProps) => {"
+    },
+    "tagged": {
+      "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+      "line": 80,
+      "component": "NPSSummary",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx#L80",
+      "element": "div",
+      "text": "<div className=\"rounded-xl border border-slate-200 bg-white shadow-xs\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "summary.nps-summary.default.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.3715,
+        "w": 0.8222,
+        "h": 0.5485
+      },
+      "rect": {
+        "x": 248,
+        "y": 491,
+        "width": 1168,
+        "height": 697
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.855,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "summary.nps-summary.hover.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.3715,
+        "w": 0.8222,
+        "h": 0.5485
+      },
+      "rect": {
+        "x": 248,
+        "y": 491,
+        "width": 1168,
+        "height": 697
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.855,
+        "distance": 1
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "summary.nps-summary.focus.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.3715,
+        "w": 0.8222,
+        "h": 0.5485
+      },
+      "rect": {
+        "x": 248,
+        "y": 491,
+        "width": 1168,
+        "height": 697
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.854,
+        "distance": 1
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "buttons-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": true,
+      "observed": {
+        "bad": []
+      }
+    },
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the part's controls",
+      "pass": true,
+      "observed": {
+        "ok": true
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Controls show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 20,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T09:35:01.998Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "12px",
+        "source": {
+          "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+          "line": 80
+        }
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+          "line": 80
+        }
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e2e8f0",
+        "source": {
+          "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+          "line": 80
+        }
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "source": {
+          "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/NPSSummary.tsx",
+          "line": 80
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "697px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1168px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "52px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "1118px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T09:35:02.019Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0122,
+          "y": 0.0206,
+          "w": 0.9755,
+          "h": 0.9592
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0331,
+          "y": 0.3908,
+          "w": 0.9337,
+          "h": 0.0716
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/summary.nps-summary.tab-through.light.webm",
+      "frames": [
+        "recordings/summary.nps-summary.tab-through.01.light.webp",
+        "recordings/summary.nps-summary.tab-through.02.light.webp",
+        "recordings/summary.nps-summary.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus a control"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Shift+Tab",
+          "note": "Back"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 4943
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "tab, Aggregated, selected, 1 control, position 1, set size 2"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "tabpanel, Aggregated"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "spoken": [
+          "tab, Aggregated, selected, 1 control, position 1, set size 2"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T09:35:09.885Z"
+  },
+  "refusedHosts": []
+}

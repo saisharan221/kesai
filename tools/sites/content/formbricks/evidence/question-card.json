@@ -1,0 +1,902 @@
+{
+  "capturedAt": "2026-12-07T09:29:52.561Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+      "line": 575,
+      "component": "BlockCard",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/block-card.tsx#L575",
+      "text": "export const BlockCard = memo(BlockCardComponent, areBlockCardPropsEqual);"
+    },
+    "tagged": {
+      "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+      "line": 409,
+      "component": "BlockCardComponent",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/survey/editor/components/block-card.tsx#L409",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "editor.question-card.default.light.webp",
+      "box": {
+        "x": 0.0479,
+        "y": 0.3655,
+        "w": 0.5986,
+        "h": 0.4664
+      },
+      "rect": {
+        "x": 77,
+        "y": 410,
+        "width": 846,
+        "height": 497
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.946,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "editor.question-card.hover.light.webp",
+      "box": {
+        "x": 0.0479,
+        "y": 0.3655,
+        "w": 0.5986,
+        "h": 0.4664
+      },
+      "rect": {
+        "x": 77,
+        "y": 410,
+        "width": 846,
+        "height": 497
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.946,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "editor.question-card.focus.light.webp",
+      "box": {
+        "x": 0.0479,
+        "y": 0.3655,
+        "w": 0.5986,
+        "h": 0.3882
+      },
+      "rect": {
+        "x": 77,
+        "y": 410,
+        "width": 846,
+        "height": 411
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.948,
+        "distance": 2
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "editor.question-card.selected.light.webp",
+      "box": {
+        "x": 0.0479,
+        "y": 0.3655,
+        "w": 0.5986,
+        "h": 0.3882
+      },
+      "rect": {
+        "x": 77,
+        "y": 410,
+        "width": 846,
+        "height": 411
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.949,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the card loads open; clicking the header folds it to the header alone",
+    "filled": "the question text and labels are filled by the seed: default shows them",
+    "empty": "not captured: a new question starts with an empty text field",
+    "disabled": "not applicable: nothing on the card is disabled for the owner",
+    "loading": "not applicable: the card renders with the editor",
+    "error": "not captured: an empty required question is flagged only on save"
+  },
+  "keyboard": [
+    {
+      "id": "tabs-exposed",
+      "check": "Content and Settings are a tablist with the current tab selected and its panel labelled",
+      "pass": true,
+      "observed": {
+        "tablist": true,
+        "tabs": 2,
+        "selected": "Content",
+        "linked": true
+      }
+    },
+    {
+      "id": "tab-arrows",
+      "check": "Arrow Right and Left move between the tabs, wrapping at the ends",
+      "pass": true,
+      "observed": {
+        "right": {
+          "tag": "button",
+          "name": "Settings",
+          "src": null
+        },
+        "wrapped": {
+          "tag": "button",
+          "name": "Settings",
+          "src": null
+        }
+      }
+    },
+    {
+      "id": "tab-enter-activates",
+      "check": "Enter on a focused tab shows its panel",
+      "pass": true,
+      "observed": {
+        "onArrow": "Settings",
+        "after": "Settings"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The tabs and the header's actions show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "tab": true,
+        "action": true,
+        "headerFocusable": false
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-allowed-attr",
+        "impact": "critical",
+        "help": "Elements must only use supported ARIA attributes",
+        "nodes": 2,
+        "targets": [
+          ".rounded-t-lg.bg-slate-50[aria-label=\"Toggle question details\"]",
+          ".h-0"
+        ]
+      },
+      {
+        "id": "aria-input-field-name",
+        "impact": "serious",
+        "help": "ARIA input fields must have an accessible name",
+        "nodes": 1,
+        "targets": [
+          ".editor-input"
+        ]
+      },
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 5,
+        "targets": [
+          ".rounded-t-lg.bg-slate-50[aria-label=\"Toggle question details\"] > .gap-x-2.items-center[data-kesai-component=\"BlockCardComponent\"] > .flex[data-kesai-component=\"EditorCardMenu\"] > span[data-kesai-component=\"TooltipRenderer\"]:nth-child(1) > .w-9.disabled\\:border-none.text-primary",
+          ".rounded-t-lg.bg-slate-50[aria-label=\"Toggle question details\"] > .gap-x-2.items-center[data-kesai-component=\"BlockCardComponent\"] > .flex[data-kesai-component=\"EditorCardMenu\"] > .disabled\\:border-none[data-kesai-component=\"TooltipRenderer\"]:nth-child(2) > .w-9.disabled\\:border-none.text-primary",
+          ".rounded-t-lg.bg-slate-50[aria-label=\"Toggle question details\"] > .gap-x-2.items-center[data-kesai-component=\"BlockCardComponent\"] > .flex[data-kesai-component=\"EditorCardMenu\"] > .disabled\\:border-none[data-kesai-component=\"TooltipRenderer\"]:nth-child(3) > .w-9.disabled\\:border-none.text-primary",
+          ".rounded-t-lg.bg-slate-50[aria-label=\"Toggle question details\"] > .gap-x-2.items-center[data-kesai-component=\"BlockCardComponent\"] > .flex[data-kesai-component=\"EditorCardMenu\"] > .disabled\\:border-none[data-kesai-component=\"TooltipRenderer\"]:nth-child(4) > .w-9.disabled\\:border-none.text-primary",
+          "#radix-_R_5prdhaqbav5ubsnpfiv5vpffb_"
+        ]
+      }
+    ],
+    "passes": 25,
+    "incomplete": 3,
+    "checkedAt": "2026-12-07T09:29:41.768Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "card",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+          "line": 413
+        }
+      },
+      {
+        "element": "card",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "card",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "card",
+        "property": "border",
+        "value": "1px solid #90a1b9"
+      },
+      {
+        "element": "card",
+        "property": "height",
+        "value": "497px"
+      },
+      {
+        "element": "card",
+        "property": "width",
+        "value": "846px"
+      },
+      {
+        "element": "header",
+        "property": "padding",
+        "value": "16px"
+      },
+      {
+        "element": "header",
+        "property": "gap",
+        "value": "16px"
+      },
+      {
+        "element": "header",
+        "property": "radius",
+        "value": "8px 8px 0px 0px"
+      },
+      {
+        "element": "header",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "header",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "header",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "header",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "header",
+        "property": "background",
+        "value": "#f8fafc"
+      },
+      {
+        "element": "header",
+        "property": "height",
+        "value": "72px"
+      },
+      {
+        "element": "header",
+        "property": "width",
+        "value": "844px"
+      },
+      {
+        "element": "title",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+          "line": 440
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+          "line": 440
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "600",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+          "line": 440
+        }
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "584px"
+      },
+      {
+        "element": "meta",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/block-card.tsx",
+          "line": 456
+        }
+      },
+      {
+        "element": "meta",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "meta",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "meta",
+        "property": "color",
+        "value": "#62748e"
+      },
+      {
+        "element": "meta",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "meta",
+        "property": "width",
+        "value": "73.6px"
+      },
+      {
+        "element": "actions",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "actions",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "actions",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "actions",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "actions",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "actions",
+        "property": "width",
+        "value": "184px"
+      },
+      {
+        "element": "tablist",
+        "property": "gap",
+        "value": "12px"
+      },
+      {
+        "element": "tablist",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "tablist",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "tablist",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "tablist",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "tablist",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "tablist",
+        "property": "width",
+        "value": "812px"
+      },
+      {
+        "element": "tab-active",
+        "property": "padding",
+        "value": "8px 12px"
+      },
+      {
+        "element": "tab-active",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "tab-active",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "tab-active",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "tab-active",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "tab-active",
+        "property": "color",
+        "value": "#0f172b"
+      },
+      {
+        "element": "tab-active",
+        "property": "height",
+        "value": "35px"
+      },
+      {
+        "element": "tab-active",
+        "property": "width",
+        "value": "76.9px"
+      },
+      {
+        "element": "required-switch",
+        "property": "radius",
+        "value": "3.35544e+07px"
+      },
+      {
+        "element": "required-switch",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "required-switch",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "required-switch",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "required-switch",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "required-switch",
+        "property": "background",
+        "value": "#0f172b"
+      },
+      {
+        "element": "required-switch",
+        "property": "border",
+        "value": "2px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "required-switch",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "required-switch",
+        "property": "width",
+        "value": "40px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "padding",
+        "value": "2px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "radius",
+        "value": "6px 6px 0px 0px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "editor-toolbar",
+        "property": "width",
+        "value": "764px"
+      },
+      {
+        "element": "text-field",
+        "property": "padding",
+        "value": "8px 12px",
+        "source": {
+          "path": "apps/web/modules/ui/components/input/index.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "text-field",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "apps/web/modules/ui/components/input/index.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "text-field",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/web/modules/ui/components/input/index.tsx",
+          "line": 19
+        }
+      },
+      {
+        "element": "text-field",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "text-field",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "text-field",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "text-field",
+        "property": "border",
+        "value": "1px solid #cad5e2",
+        "source": {
+          "path": "apps/web/modules/ui/components/input/index.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "text-field",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "text-field",
+        "property": "width",
+        "value": "390px"
+      },
+      {
+        "element": "dropdown",
+        "property": "padding",
+        "value": "8px 12px",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/rating-type-dropdown.tsx",
+          "line": 38
+        }
+      },
+      {
+        "element": "dropdown",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/rating-type-dropdown.tsx",
+          "line": 38
+        }
+      },
+      {
+        "element": "dropdown",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/rating-type-dropdown.tsx",
+          "line": 38
+        }
+      },
+      {
+        "element": "dropdown",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dropdown",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "dropdown",
+        "property": "color",
+        "value": "#1d293d"
+      },
+      {
+        "element": "dropdown",
+        "property": "border",
+        "value": "1px solid #cad5e2",
+        "source": {
+          "path": "apps/web/modules/survey/editor/components/rating-type-dropdown.tsx",
+          "line": 38
+        }
+      },
+      {
+        "element": "dropdown",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "dropdown",
+        "property": "width",
+        "value": "390px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "tab-active",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "select"
+      },
+      {
+        "element": "required-switch",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+2 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T09:29:41.858Z",
+    "elements": [
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0171,
+          "y": 0.0278,
+          "w": 0.9665,
+          "h": 0.9437
+        },
+        "variant": "light"
+      },
+      {
+        "element": "header",
+        "rect": {
+          "x": 0.0183,
+          "y": 0.0297,
+          "w": 0.9642,
+          "h": 0.1367
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0685,
+          "y": 0.0601,
+          "w": 0.6672,
+          "h": 0.038
+        },
+        "variant": "light"
+      },
+      {
+        "element": "meta",
+        "rect": {
+          "x": 0.0685,
+          "y": 0.1057,
+          "w": 0.0841,
+          "h": 0.0304
+        },
+        "variant": "light"
+      },
+      {
+        "element": "actions",
+        "rect": {
+          "x": 0.754,
+          "y": 0.0601,
+          "w": 0.2102,
+          "h": 0.0759
+        },
+        "variant": "light"
+      },
+      {
+        "element": "tablist",
+        "rect": {
+          "x": 0.0366,
+          "y": 0.1816,
+          "w": 0.9276,
+          "h": 0.0684
+        },
+        "variant": "light"
+      },
+      {
+        "element": "tab-active",
+        "rect": {
+          "x": 0.0366,
+          "y": 0.1826,
+          "w": 0.0879,
+          "h": 0.0655
+        },
+        "variant": "light"
+      },
+      {
+        "element": "required-switch",
+        "rect": {
+          "x": 0.9185,
+          "y": 0.3032,
+          "w": 0.0457,
+          "h": 0.038
+        },
+        "variant": "light"
+      },
+      {
+        "element": "editor-toolbar",
+        "rect": {
+          "x": 0.0388,
+          "y": 0.3601,
+          "w": 0.8728,
+          "h": 0.0759
+        },
+        "variant": "light"
+      },
+      {
+        "element": "text-field",
+        "rect": {
+          "x": 0.0366,
+          "y": 0.8633,
+          "w": 0.4455,
+          "h": 0.0759
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dropdown",
+        "rect": {
+          "x": 0.0366,
+          "y": 0.7114,
+          "w": 0.4455,
+          "h": 0.0759
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tabs-arrows",
+      "file": "recordings/editor.question-card.tabs-arrows.light.webm",
+      "frames": [
+        "recordings/editor.question-card.tabs-arrows.01.light.webp",
+        "recordings/editor.question-card.tabs-arrows.02.light.webp",
+        "recordings/editor.question-card.tabs-arrows.03.light.webp",
+        "recordings/editor.question-card.tabs-arrows.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus on the Content tab"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Settings"
+        },
+        {
+          "key": "Enter",
+          "note": "Show it"
+        },
+        {
+          "key": "ArrowLeft",
+          "note": "Back to Content"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7484
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tabs-arrows",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "tab, Content, selected, 1 control, position 1, set size 2"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": [
+          "tab, Settings, selected, 1 control, position 2, set size 2"
+        ]
+      },
+      {
+        "key": "Enter",
+        "spoken": []
+      },
+      {
+        "key": "ArrowLeft",
+        "spoken": [
+          "tab, Content, selected, 1 control, position 1, set size 2"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T09:29:52.561Z"
+  },
+  "refusedHosts": []
+}
