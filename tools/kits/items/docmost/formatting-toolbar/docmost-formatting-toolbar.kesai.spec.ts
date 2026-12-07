@@ -1255,17 +1255,17 @@ Object.assign(CHECKS, SCHEDULE_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "toolbar-role",
-    "check": "The buttons sit in a named toolbar"
+    id: "toolbar-role",
+    check: "The buttons sit in a named toolbar",
   },
   {
-    "id": "toggle-state",
-    "check": "Format buttons expose whether they are on"
+    id: "toggle-state",
+    check: "Format buttons expose whether they are on",
   },
   {
-    "id": "buttons-named",
-    "check": "Every icon button has an accessible name"
-  }
+    id: "buttons-named",
+    check: "Every icon button has an accessible name",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1277,16 +1277,21 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "button-name",
-    "impact": "critical",
-    "nodes": 1,
-    "help": "Buttons must have discernible text"
-  }
+    id: "button-name",
+    impact: "critical",
+    nodes: 1,
+    help: "Buttons must have discernible text",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Formatting toolbar behaviour (kesai docmost/formatting-toolbar)", () => {

@@ -267,12 +267,16 @@ export function PageActionsMenu({
             {actions.map((action, i) => (
               <React.Fragment key={action.id}>
                 {/* biome-ignore lint/a11y/useFocusableInteractive: a separator, not a control */}
+                {/* biome-ignore lint/a11y/useSemanticElements: an hr cannot be a menu child here */}
                 {action.separatorBefore && <div role="separator" className="kdpa-rule" />}
                 {/* biome-ignore lint/a11y/useKeyWithClickEvents: the menu's onKeyDown runs rows */}
+                {/* biome-ignore lint/a11y/noStaticElementInteractions: role is menuitem or menuitemcheckbox */}
+                {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-checked only on the checkbox row */}
                 <div
                   ref={(el) => {
                     items.current[i] = el;
                   }}
+                  // biome-ignore lint/a11y/useSemanticElements: a menu row that is a checkbox
                   role={action.checkbox ? "menuitemcheckbox" : "menuitem"}
                   aria-checked={action.checkbox ? checked : undefined}
                   aria-disabled={action.disabled || undefined}

@@ -112,8 +112,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T15:56:33.765Z",
-  "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
+  "checkedAt": "2026-12-07T16:46:37.917Z",
+  "kitHash": "kh1:sha256:903196637aa365e6937fb735417291270227a6e06b22c3a83bcf2b7610765e3a",
   "renders": [
     {
       "state": "default",
@@ -162,15 +162,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T15:56:36.555Z"
+    "checkedAt": "2026-12-07T16:46:42.130Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4141/demo/?part=docmost/comment-thread",
-      "checkedAt": "2026-12-07T15:56:33.765Z",
-      "kitHash": "kh1:sha256:ce9506bb5db688492a819ff55cd8205f8b9311731ec533c29c8d84a53691e8c7",
+      "checkedAt": "2026-12-07T16:46:37.917Z",
+      "kitHash": "kh1:sha256:903196637aa365e6937fb735417291270227a6e06b22c3a83bcf2b7610765e3a",
       "behaviour": {
         "passed": 2,
         "total": 2,
@@ -318,14 +318,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T15:56:36.330Z"
+        "checkedAt": "2026-12-07T16:46:40.890Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/docmost/site.json",
-      "checkedAt": "2026-12-07T15:56:36.555Z",
+      "checkedAt": "2026-12-07T16:46:42.130Z",
       "behaviour": {
         "passed": 0,
         "total": 2,
