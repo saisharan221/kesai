@@ -1,0 +1,30 @@
+{
+  "site": "documenso",
+  "screen": "documents",
+  "part": "document-actions",
+  "title": "Documenso-style document actions menu",
+  "description": "The ⋯ at the end of a documents-table row and its menu: an Action group (Edit, Rename, Download, Duplicate, Save as Template, Move to Folder, Delete) and a Share group that is turned off for drafts.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/document-actions.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-dropdown-menu@^2.1.6", "lucide-react"],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "documenso-document-actions.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "wiring": "Works unwired: <DocumentActionsMenu /> shows a draft's menu. Pass document {id, title, status} and onAction(id, document); every choice also dispatches kesai:run.",
+  "theme": "Documenso's measured look as scoped --kda-* variables (light, and dark via .dark or the system), so host shadcn tokens don't restyle it."
+}
