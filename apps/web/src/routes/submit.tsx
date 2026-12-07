@@ -1,11 +1,14 @@
 import { SUBMISSION_KINDS, type SubmissionKind } from "@cc/core";
 import { button, cn, input, SegmentedControl } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
+import { usePostHog } from "@posthog/react";
 import { type FormEvent, useState } from "react";
 import { submissionInput } from "../lib/schemas.ts";
 import { seo } from "../lib/seo.ts";
 import { site } from "../lib/site.ts";
 import { createSubmission } from "../lib/submissions.functions.ts";
+
+const postHogConfigured = Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim());
 
 interface SubmitSearch {
   kind?: SubmissionKind;
@@ -62,6 +65,7 @@ type Status =
   | { state: "error"; message: string };
 
 function SubmitPage() {
+  const posthog = usePostHog();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const kind = search.kind ?? "submit";
@@ -82,6 +86,10 @@ function SubmitPage() {
     try {
       const result = await createSubmission({ data: { kind, repoUrl, librarySlug, notes } });
       if (result.ok) {
+        if (postHogConfigured) {
+          posthog.capture("submission_created", { submission_kind: kind });
+          posthog.logger.info("submission request created", { submission_kind: kind });
+        }
         setStatus({ state: "done" });
         setRepoUrl("");
         setNotes("");

@@ -1,7 +1,8 @@
 import { THEME_COLOR } from "@cc/ui";
-import { ClerkProvider } from "@clerk/tanstack-react-start";
+import { ClerkProvider, useUser } from "@clerk/tanstack-react-start";
+import { PostHogProvider, usePostHog } from "@posthog/react";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { AppSidebar } from "../components/AppSidebar.tsx";
 import { CommandMenu } from "../components/CommandMenu.tsx";
 import { ConsentBanner } from "../components/ConsentBanner.tsx";
@@ -18,6 +19,18 @@ import { registerWebMcpTools } from "../lib/webmcp.ts";
 import appCss from "../styles/app.css?url";
 
 const GTM_BOOT_SCRIPT = buildGtmConsentBootScript();
+const rawPostHogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+const postHogToken =
+  typeof rawPostHogToken === "string" && rawPostHogToken.trim() ? rawPostHogToken.trim() : undefined;
+const rawPostHogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+const postHogHost =
+  typeof rawPostHogHost === "string" && rawPostHogHost.trim() ? rawPostHogHost.trim() : undefined;
+
+if (typeof window !== "undefined" && !postHogToken && import.meta.env.DEV) {
+  console.error(
+    "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
+  );
+}
 
 /** Kesai says "Log in" (not "Sign in", which is one glance away from "Sign up"); Clerk's own
  *  dialogs follow so the button and the dialog it opens use the same words. */
@@ -101,13 +114,66 @@ function RootComponent() {
       <Outlet />
     </RootDocument>
   );
-  return clerkPublishableKey ? (
-    <ClerkProvider publishableKey={clerkPublishableKey} localization={CLERK_COPY}>
+  const appWithPostHog = postHogToken ? (
+    <PostHogProvider
+      apiKey={postHogToken}
+      options={{
+        ...(postHogHost ? { api_host: postHogHost } : {}),
+        capture_exceptions: true,
+        debug: import.meta.env.DEV,
+        logs: {
+          serviceName: "kesai-web",
+          environment: import.meta.env.MODE,
+        },
+        tracing_headers: typeof window !== "undefined" ? [window.location.hostname] : [],
+      }}
+    >
+      {clerkPublishableKey ? <PostHogIdentity /> : null}
       {app}
-    </ClerkProvider>
+    </PostHogProvider>
   ) : (
     app
   );
+
+  return clerkPublishableKey ? (
+    <ClerkProvider publishableKey={clerkPublishableKey} localization={CLERK_COPY}>
+      {appWithPostHog}
+    </ClerkProvider>
+  ) : (
+    appWithPostHog
+  );
+}
+
+function PostHogIdentity() {
+  const { isLoaded, user } = useUser();
+  const posthog = usePostHog();
+  const identifiedUserId = useRef<string | null>(null);
+  const userId = user?.id;
+  const email = user?.primaryEmailAddress?.emailAddress;
+  const name = user?.fullName;
+  const username = user?.username;
+
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    if (!userId) {
+      if (identifiedUserId.current) posthog.reset();
+      identifiedUserId.current = null;
+      return;
+    }
+
+    if (identifiedUserId.current === userId) return;
+    if (identifiedUserId.current) posthog.reset();
+
+    posthog.identify(userId, {
+      ...(email ? { email } : {}),
+      ...(name ? { name } : {}),
+      ...(username ? { username } : {}),
+    });
+    identifiedUserId.current = userId;
+  }, [email, isLoaded, name, posthog, userId, username]);
+
+  return null;
 }
 
 function RootDocument({ children, clerkEnabled }: { children: ReactNode; clerkEnabled: boolean }) {

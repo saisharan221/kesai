@@ -19,9 +19,11 @@
     "@clerk/tanstack-react-start": "catalog:",
     "@fontsource-variable/geist-mono": "catalog:",
     "@fontsource-variable/manrope": "catalog:",
+    "@posthog/react": "1",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
     "motion": "catalog:",
+    "posthog-js": "^1.368.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"

@@ -32,6 +32,8 @@ export interface SecurityHeaderInput {
   webflowEnabled?: boolean;
   /** When Google Tag Manager is configured, allow GTM and GA4 hosts. */
   gtmEnabled?: boolean;
+  /** PostHog ingestion host, used for browser SDK connections and lazy-loaded assets. */
+  postHogHost?: string | null;
 }
 
 /**
@@ -148,6 +150,13 @@ export function contentSecurityPolicy(input: SecurityHeaderInput): string {
   const frameSrc = [preview, ...(self ? [`${self}${DESIGN_BUILDS_PATH}`] : [])];
   const scriptSrc = ["'self'", "'unsafe-inline'"];
   const connectSrc = ["'self'", preview, "https://mcp.kesai.dev"];
+  const postHogHost = originOf(input.postHogHost?.trim() ?? "", null);
+  if (postHogHost) {
+    const assetsHost = new URL(postHogHost);
+    assetsHost.hostname = assetsHost.hostname.replace(".i.posthog.com", "-assets.i.posthog.com");
+    scriptSrc.push(assetsHost.origin);
+    connectSrc.push(postHogHost);
+  }
   const imgSrc = ["'self'", "data:", "blob:", preview];
   const fontSrc = ["'self'"];
   if (input.clerkEnabled) {
