@@ -146,6 +146,23 @@ export const ORIGINALS: Record<string, Original> = {
       ready: 'button[role="combobox"]:has-text("Tidepool Docs")',
     },
   },
+  "umami/date-filter": {
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The date list has no search field (the website switcher's has one).
+      part: '[data-slot="select-content"]:not(:has(input[type="search"]))',
+      // DateFilter's wrapper (min-w-[200px] from WebsiteDateFilter); the page's other selects are
+      // the website switcher and, after a longer range, the unit filter.
+      trigger: '[class~="min-w-[200px]"] > button[data-slot="select-trigger"]',
+      openKey: "Enter",
+      input: "[data-kesai-none]",
+      item: '[data-kesai-src="src/components/input/DateFilter.tsx:138"]',
+      highlighted:
+        '[data-kesai-src="src/components/input/DateFilter.tsx:138"]:is([data-highlighted], [aria-selected="true"])',
+      expand: "[data-kesai-none]",
+      ready: '[class~="min-w-[200px]"] > button[data-slot="select-trigger"]',
+    },
+  },
   "umami/pages-table": {
     url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
     adapter: {
@@ -185,6 +202,25 @@ export const ORIGINALS: Record<string, Original> = {
       part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(> [data-kesai-component="WorldMap"])',
       item: "path.rsm-geography",
       ready: "path.rsm-geography",
+    },
+  },
+  "umami/website-settings": {
+    url: "http://localhost:3040/settings/websites/00000000-0000-4000-8000-00000000a002",
+    adapter: {
+      // The form stands on the settings page: nothing opens it. Its checks refuse API writes.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(> form[data-kesai-component="WebsiteEditForm"])',
+      ready: 'form[data-kesai-component="WebsiteEditForm"] input[name="name"]',
+    },
+  },
+  "umami/pageviews-chart": {
+    // The window the capture pinned: 25 hours from 08:00 UTC on 6 December 2026.
+    url: "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002?date=range:1796544000000:1796633999999",
+    adapter: {
+      // The chart panel stands on the overview: nothing opens it.
+      ...KIT_ADAPTER,
+      part: '[data-kesai-src="src/components/common/Panel.tsx:52"]:has(canvas[data-kesai-src="src/components/charts/Chart.tsx:229"])',
+      ready: 'canvas[data-kesai-src="src/components/charts/Chart.tsx:229"]',
     },
   },
   "excalidraw/toolbar": {

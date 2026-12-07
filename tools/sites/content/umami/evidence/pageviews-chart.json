@@ -1,0 +1,614 @@
+{
+  "capturedAt": "2026-12-07T08:16:00.672Z",
+  "instance": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "source": {
+    "chosen": {
+      "path": "src/components/charts/Chart.tsx",
+      "line": 48,
+      "component": "Chart",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/charts/Chart.tsx#L48",
+      "text": "export function Chart({"
+    },
+    "tagged": {
+      "path": "src/components/charts/Chart.tsx",
+      "line": 229,
+      "component": "Chart",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/charts/Chart.tsx#L229",
+      "element": "canvas",
+      "text": "<canvas ref={canvas} style={{ position: 'absolute', top: 0, left: 0 }} />",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "overview.pageviews-chart.default.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.2135,
+        "w": 0.8,
+        "h": 0.3165
+      },
+      "rect": {
+        "x": 280,
+        "y": 371,
+        "width": 1136,
+        "height": 522
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.825,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "overview.pageviews-chart.default.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.2135,
+        "w": 0.8,
+        "h": 0.3165
+      },
+      "rect": {
+        "x": 280,
+        "y": 371,
+        "width": 1136,
+        "height": 522
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.825,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "overview.pageviews-chart.default.phone.webp",
+      "box": {
+        "x": 0.0103,
+        "y": 0.372,
+        "w": 0.9795,
+        "h": 0.628
+      },
+      "rect": {
+        "x": 12,
+        "y": 322,
+        "width": 366,
+        "height": 522
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.843,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "overview.pageviews-chart.hover.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.2135,
+        "w": 0.8,
+        "h": 0.3165
+      },
+      "rect": {
+        "x": 280,
+        "y": 371,
+        "width": 1136,
+        "height": 522
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.809,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "overview.pageviews-chart.hover.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.2135,
+        "w": 0.8,
+        "h": 0.3165
+      },
+      "rect": {
+        "x": 280,
+        "y": 371,
+        "width": 1136,
+        "height": 522
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.808,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "focus": "not captured: the bars cannot take focus; only Notes can",
+    "selected": "not applicable: a click on a bar navigates to that hour (drill down), it is not selected",
+    "open": "not captured: Notes opens a separate dialog (AnnotationsModal), another part",
+    "filled": "not applicable: there is no input",
+    "empty": "not captured: the seed has visits in this window; an empty window draws the axes with no bars",
+    "loading": "not captured: the bars arrive with the page",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not applicable: nothing in the chart is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "chart-named",
+      "check": "The chart is exposed as one named image",
+      "pass": false,
+      "note": "the canvas has no role, no name and no fallback content: a screen reader skips the chart",
+      "observed": {
+        "role": null,
+        "label": null,
+        "fallback": ""
+      }
+    },
+    {
+      "id": "chart-data-reachable",
+      "check": "Each hour's visitors and views can be read without a pointer",
+      "pass": false,
+      "note": "the numbers exist only on the canvas and in a pointer tooltip; the panel reads \"Visitors Views Notes\"",
+      "observed": {
+        "text": "Visitors Views Notes"
+      }
+    },
+    {
+      "id": "legend-toggle-reachable",
+      "check": "Tab reaches each legend item that shows or hides a series",
+      "pass": false,
+      "note": "the legend items are divs with a click handler: a click hides a series, the keyboard cannot",
+      "observed": [
+        {
+          "tab": -1,
+          "role": null
+        },
+        {
+          "tab": -1,
+          "role": null
+        }
+      ]
+    },
+    {
+      "id": "legend-toggle-state",
+      "check": "Each legend toggle says whether its series is shown",
+      "pass": false,
+      "note": "a hidden series only greys its legend text: no aria-pressed or checked state",
+      "observed": [
+        {
+          "pressed": null,
+          "checked": null
+        },
+        {
+          "pressed": null,
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "bar-hover-tooltip",
+      "check": "Pointer over a bar shows its hour and count",
+      "pass": true,
+      "observed": {
+        "tip": "10:00 AM - Dec 6, 202612 Views"
+      }
+    },
+    {
+      "id": "notes-named",
+      "check": "Tab reaches Notes, named by its text",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Notes",
+        "src": "src/components/input/DialogButton.tsx:84"
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 11,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T08:14:50.291Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "panel",
+        "property": "padding",
+        "value": "24px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 53
+        }
+      },
+      {
+        "element": "panel",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 59
+        }
+      },
+      {
+        "element": "panel",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 56
+        }
+      },
+      {
+        "element": "panel",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "panel",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "panel",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "panel",
+        "property": "border",
+        "value": "1px solid #d4d4d4",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "panel",
+        "property": "height",
+        "value": "522px"
+      },
+      {
+        "element": "panel",
+        "property": "width",
+        "value": "1136px"
+      },
+      {
+        "element": "chart",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "chart",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "chart",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "chart",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "chart",
+        "property": "height",
+        "value": "400px"
+      },
+      {
+        "element": "chart",
+        "property": "width",
+        "value": "1086px"
+      },
+      {
+        "element": "legend-item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "legend-item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "legend-item",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "legend-item",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "legend-item",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "legend-item",
+        "property": "width",
+        "value": "69.3px"
+      },
+      {
+        "element": "notes",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "notes",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "notes",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "notes",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "notes",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "notes",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "notes",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "notes",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "notes",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "notes",
+        "property": "width",
+        "value": "97.4px"
+      },
+      {
+        "element": "panel",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "panel",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 57
+        }
+      },
+      {
+        "element": "panel",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/common/Panel.tsx",
+          "line": 55
+        }
+      },
+      {
+        "element": "chart",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "legend-item",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "notes",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "notes",
+        "property": "all",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T08:15:20.343Z",
+    "elements": [
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0272,
+          "w": 0.9748,
+          "h": 0.9468
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chart",
+        "rect": {
+          "x": 0.034,
+          "y": 0.0943,
+          "w": 0.9319,
+          "h": 0.7255
+        },
+        "variant": "light"
+      },
+      {
+        "element": "legend-item",
+        "rect": {
+          "x": 0.4394,
+          "y": 0.8779,
+          "w": 0.0595,
+          "h": 0.0363
+        },
+        "variant": "light"
+      },
+      {
+        "element": "notes",
+        "rect": {
+          "x": 0.8823,
+          "y": 0.8634,
+          "w": 0.0836,
+          "h": 0.0653
+        },
+        "variant": "light"
+      },
+      {
+        "element": "panel",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0272,
+          "w": 0.9748,
+          "h": 0.9468
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chart",
+        "rect": {
+          "x": 0.034,
+          "y": 0.0943,
+          "w": 0.9319,
+          "h": 0.7255
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "legend-item",
+        "rect": {
+          "x": 0.4394,
+          "y": 0.8779,
+          "w": 0.0595,
+          "h": 0.0363
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "notes",
+        "rect": {
+          "x": 0.8823,
+          "y": 0.8634,
+          "w": 0.0836,
+          "h": 0.0653
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-past-the-chart",
+      "file": "recordings/overview.pageviews-chart.tab-past-the-chart.light.webm",
+      "frames": [
+        "recordings/overview.pageviews-chart.tab-past-the-chart.01.light.webp",
+        "recordings/overview.pageviews-chart.tab-past-the-chart.02.light.webp",
+        "recordings/overview.pageviews-chart.tab-past-the-chart.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the date range select, the last control before the chart"
+        },
+        {
+          "key": "Tab",
+          "note": "Straight past the chart and its legend to Notes"
+        },
+        {
+          "key": "Tab",
+          "note": "On to the Pages panel: the chart was never read"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6523
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-past-the-chart",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Notes, not expanded, has popup dialog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "tab, Path, selected, 1 control, not disabled, position 1, set size 4"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T08:16:00.672Z"
+  },
+  "refusedHosts": []
+}

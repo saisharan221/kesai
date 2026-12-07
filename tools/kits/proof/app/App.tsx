@@ -11,10 +11,13 @@ import TwentyCommandMenuDemo from "./demos/twenty-command-menu";
 import TwentyCommandMenuBare from "./demos/twenty-command-menu-bare";
 import TwentyFilterMenuDemo from "./demos/twenty-filter-menu";
 import TwentyRecordTableDemo from "./demos/twenty-record-table";
+import UmamiDateFilterDemo from "./demos/umami-date-filter";
 import UmamiDateRangeDemo from "./demos/umami-date-range";
 import UmamiFilterBarDemo from "./demos/umami-filter-bar";
 import UmamiMetricsBarDemo from "./demos/umami-metrics-bar";
 import UmamiPagesTableDemo from "./demos/umami-pages-table";
+import UmamiPageviewsChartDemo from "./demos/umami-pageviews-chart";
+import UmamiWebsiteSettingsDemo from "./demos/umami-website-settings";
 import UmamiWebsiteSwitcherDemo from "./demos/umami-website-switcher";
 import UmamiWorldMapDemo from "./demos/umami-world-map";
 import { applyState } from "./states";
@@ -27,9 +30,12 @@ const TITLES: Record<string, string> = {
   "excalidraw/help-dialog": "Excalidraw help dialog",
   "excalidraw/toolbar": "Excalidraw toolbar",
   "umami/date-range": "Umami custom date range",
+  "umami/date-filter": "Umami date filter",
   "umami/filter-bar": "Umami filter bar",
   "umami/metrics-bar": "Umami metrics bar",
   "umami/pages-table": "Umami pages table",
+  "umami/pageviews-chart": "Umami pageviews chart",
+  "umami/website-settings": "Umami website settings form",
   "umami/website-switcher": "Umami website switcher",
   "umami/world-map": "Umami world map",
   "twenty/command-menu/bare": "Twenty command menu, bare host",
@@ -43,9 +49,12 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "excalidraw/help-dialog": ExcalidrawHelpDialogDemo,
   "excalidraw/toolbar": ExcalidrawToolbarDemo,
   "umami/date-range": UmamiDateRangeDemo,
+  "umami/date-filter": UmamiDateFilterDemo,
   "umami/filter-bar": UmamiFilterBarDemo,
   "umami/metrics-bar": UmamiMetricsBarDemo,
   "umami/pages-table": UmamiPagesTableDemo,
+  "umami/pageviews-chart": UmamiPageviewsChartDemo,
+  "umami/website-settings": UmamiWebsiteSettingsDemo,
   "umami/website-switcher": UmamiWebsiteSwitcherDemo,
   "umami/world-map": UmamiWorldMapDemo,
   // The same kit in a bare host with no wiring (what a fresh install gets).

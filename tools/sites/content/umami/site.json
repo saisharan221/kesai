@@ -499,6 +499,105 @@
               "checkedAt": "2026-12-07T04:47:49.895Z"
             }
           }
+        },
+        {
+          "slug": "pageviews-chart",
+          "label": "Pageviews chart",
+          "summary": "Hourly Visitors bars over paler Views bars in a panel, a centred legend, a Notes button.",
+          "type": "chart",
+          "selector": "[data-kesai-src=\"src/components/common/Panel.tsx:52\"]:has(canvas[data-kesai-src=\"src/components/charts/Chart.tsx:229\"])",
+          "pad": 8,
+          "box": { "x": 0.1889, "y": 0.2135, "w": 0.8, "h": 0.3165 },
+          "boxPhone": { "x": 0.0103, "y": 0.372, "w": 0.9795, "h": 0.628 },
+          "builtWith": {
+            "name": "Chart.js in Umami PageviewsChart",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/PageviewsChart.tsx",
+            "note": "Two overlapping bar datasets on a timeseries axis (chartjs-adapter-date-fns); tooltip is an external zen FloatingTooltip."
+          },
+          "notes": "Both series share one x slot: Visitors at 60% primary sits in front of Views at 40%, so the views overflow shows as a paler cap; hover lifts both to 90% and 70%.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "panelo/balance-chart",
+              "score": 0.764,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Vertical bars over a time axis in a bordered card, with light horizontal gridlines",
+                  "A dark-edged tooltip on hover naming the period and its values"
+                ],
+                "missing": [
+                  "Two overlapping series: Umami draws Visitors over paler Views in one primary blue",
+                  "A legend that hides a series on click",
+                  "Hourly buckets: Umami's axis follows the range, by hour, day or month"
+                ],
+                "differs": [
+                  "Stacked categories in several colours under a balance summary; Umami's card is the chart alone",
+                  "A tooltip listing every category; Umami's names one bar's count"
+                ]
+              }
+            },
+            {
+              "id": "organui/chart-bar-turnaround",
+              "score": 0.758,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Bars by time in a bordered card, value axis on the left",
+                  "Hover shows one bar's date and value"
+                ],
+                "missing": [
+                  "A second series drawn behind the first, as Umami's Views behind Visitors",
+                  "A legend row with a Notes button"
+                ],
+                "differs": [
+                  "Grey bars with dark ones for missed targets and a target line; Umami's bars are blue by series",
+                  "A title, summary and footer note; Umami's panel has none"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/charts/Chart.tsx",
+            "line": 48,
+            "component": "Chart",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/charts/Chart.tsx#L48"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Visitors bars over Views bars by hour from 8:00 AM on 6 December, the busiest 10 AM (5 visitors, 12 views)"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the 10 AM bar's Views (third bucket): both bars darken and a tooltip reads 10:00 AM - Dec 6, 2026, 12 Views"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "chart-named", "check": "The chart is exposed as one named image", "pass": false, "note": "the canvas has no role, no name and no fallback content: a screen reader skips the chart" },
+              { "id": "chart-data-reachable", "check": "Each hour's visitors and views can be read without a pointer", "pass": false, "note": "the numbers exist only on the canvas and in a pointer tooltip; the panel reads \"Visitors Views Notes\"" },
+              { "id": "legend-toggle-reachable", "check": "Tab reaches each legend item that shows or hides a series", "pass": false, "note": "the legend items are divs with a click handler: a click hides a series, the keyboard cannot" },
+              { "id": "legend-toggle-state", "check": "Each legend toggle says whether its series is shown", "pass": false, "note": "a hidden series only greys its legend text: no aria-pressed or checked state" },
+              { "id": "bar-hover-tooltip", "check": "Pointer over a bar shows its hour and count", "pass": true },
+              { "id": "notes-named", "check": "Tab reaches Notes, named by its text", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:14:50.291Z"
+            }
+          }
         }
       ]
     },
@@ -704,6 +803,189 @@
             "axe": {
               "violations": 0,
               "checkedAt": "2026-12-06T22:18:20.748Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "date-filter",
+      "title": "Date filter open",
+      "route": "/websites/00000000-0000-4000-8000-00000000a002",
+      "patterns": [
+        "analytics",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "The overview with the date list open; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "button[role=\"combobox\"]",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[role=\"combobox\"]:has-text(\"Last 24 hours\")"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[data-slot=\"select-content\"] [role=\"listbox\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T08:42:21.256Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 30],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [4, 6],
+        "accentCount": 1,
+        "accents": [
+          "#fb2c36"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#171717",
+          "border": "#d4d4d4",
+          "accent": "#fb2c36"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "date-filter",
+          "label": "Date filter",
+          "summary": "The overview's date range select: presets in groups, the current one checked.",
+          "type": "select",
+          "selector": "[data-slot=\"select-content\"]:not(:has(input[type=\"search\"]))",
+          "pad": 0,
+          "box": { "x": 0.8579, "y": 0.237, "w": 0.1389, "h": 0.5678 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 0.5711 },
+          "builtWith": {
+            "name": "react-zen Select",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/DateFilter.tsx",
+            "note": "DateFilter wraps zen Select (Base UI) with ListItem and ListSeparator; Custom range opens DatePickerForm."
+          },
+          "notes": "Outlined trigger with the preset's name; the list groups twelve presets with rules, ending in Custom range.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "ns-ui/listbox-sticky-groups",
+              "score": 0.899,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A bordered list of short options with the highlighted one on a grey fill",
+                  "Options split into groups, one choice at a time"
+                ],
+                "missing": [
+                  "A trigger that shows the current preset and opens the list",
+                  "A check mark on the current option, and Custom range opening a calendar"
+                ],
+                "differs": [
+                  "Group headings that stick while the list scrolls; Umami separates its groups with thin rules",
+                  "A standing list of time zones; Umami's presets close the list once chosen"
+                ]
+              }
+            },
+            {
+              "id": "headless-ui/select",
+              "score": 0.575,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "An outlined trigger with the value and a chevron opens a list of options",
+                  "Arrow keys move through the options; Escape closes back on the trigger"
+                ],
+                "missing": [
+                  "Rules between groups of presets",
+                  "Full screen on a phone, and a last option that opens a date range dialog"
+                ],
+                "differs": [
+                  "One flat list of names with no rules; Umami groups its presets and checks the current one"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/components/input/DateFilter.tsx",
+            "line": 17,
+            "component": "DateFilter",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/DateFilter.tsx#L17"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: twelve presets in five groups, Last 24 hours checked and highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth preset (Last 7 days)"
+            }
+          ],
+          "a11y": {
+            "role": "listbox",
+            "keyboard": [
+              { "id": "open-with-keyboard", "check": "Enter on the focused date select opens the list", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the list", "pass": true },
+              { "id": "trigger-named", "check": "The select is named for what it picks, not only by its value", "pass": false, "note": "the combobox has no name: a combobox doesn't take one from its text, so a screen reader says \"combobox, Last 24 hours\" with nothing about dates (axe: button-name)" },
+              { "id": "list-named", "check": "The open list has an accessible name", "pass": false, "note": "the listbox has no name or labelledby: it is announced as an unnamed list" },
+              { "id": "arrows-move", "check": "Arrow Up and Down move between presets", "pass": true },
+              { "id": "current-exposed", "check": "The current preset is marked selected for assistive tech", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape closes the list and returns focus to the select", "pass": true },
+              { "id": "enter-chooses", "check": "Enter on a preset switches to it", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:53:28.993Z"
             }
           }
         }
@@ -926,6 +1208,190 @@
                 { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
               ],
               "checkedAt": "2026-12-06T21:50:57.209Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "website-settings",
+      "title": "Website settings",
+      "route": "/settings/websites/00000000-0000-4000-8000-00000000a002",
+      "patterns": [
+        "settings",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "form[data-kesai-component=\"WebsiteEditForm\"]",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1700
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T05:04:15.548Z",
+      "width": 1440,
+      "height": 1700,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 4],
+        "accentCount": 2,
+        "accents": [
+          "#2b7fff",
+          "#fb2c36"
+        ],
+        "controlHeight": 36,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#171717",
+          "mutedText": "#737373",
+          "border": "#d4d4d4",
+          "accent": "#2b7fff"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "website-settings",
+          "label": "Website settings form",
+          "summary": "A bordered panel: a read-only website ID with copy, Name and Domain fields, a blue Save.",
+          "type": "form",
+          "selector": "[data-kesai-src=\"src/components/common/Panel.tsx:52\"]:has(> form[data-kesai-component=\"WebsiteEditForm\"])",
+          "pad": 8,
+          "box": { "x": 0.3056, "y": 0.1418, "w": 0.5667, "h": 0.1906 },
+          "boxPhone": { "x": 0.0103, "y": 0.3472, "w": 0.9795, "h": 0.3839 },
+          "builtWith": {
+            "name": "react-zen Form and TextField in Umami WebsiteEditForm",
+            "tag": "confirmed",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/app/(main)/websites/%5BwebsiteId%5D/settings/WebsiteEditForm.tsx",
+            "note": "zen Form wraps react-hook-form; FormField shows the rule message under the field."
+          },
+          "notes": "Labels are 14px semibold above 36px fields; the read-only ID sits on a grey raised fill with a copy icon inside; errors turn the border and text red.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "moduix-react/settings-page",
+              "score": 0.733,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A settings form: labelled text fields stacked in one panel",
+                  "A single save action at the bottom right"
+                ],
+                "missing": [
+                  "A read-only ID field with a copy button inside it",
+                  "Rule messages in red under a failing field"
+                ],
+                "differs": [
+                  "A page with tabs, a plan badge and two fields side by side; Umami is one narrow panel of three full-width fields",
+                  "Plain text rows with no boxed fields; Umami boxes every field in a 36px bordered input"
+                ]
+              }
+            },
+            {
+              "id": "astryx/example-dialog-form",
+              "score": 0.628,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Semibold labels over full-width bordered fields",
+                  "A blue primary Save at the bottom right"
+                ],
+                "missing": [
+                  "A read-only ID field with a copy button inside it",
+                  "Domain validation with its own message"
+                ],
+                "differs": [
+                  "A modal with a title, close button, textarea and Cancel; Umami is an inline panel with Save only"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx",
+            "line": 5,
+            "component": "WebsiteEditForm",
+            "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx#L5"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Tidepool Docs as saved: its website ID read-only with a copy icon, Name and Domain filled, Save"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus in the Name field: a grey ring around it"
+            },
+            {
+              "state": "error",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Name cleared and Enter pressed in it: Required in red under a red-edged Name field",
+              "box": { "x": 0.3056, "y": 0.1418, "w": 0.5667, "h": 0.2071 }
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "fields-labelled", "check": "Each field has a visible label tied to it", "pass": true },
+              { "id": "required-exposed", "check": "Name and Domain are exposed as required", "pass": false, "note": "the rule lives in react-hook-form only: neither field has required or aria-required, so nothing says they must be filled until Save fails" },
+              { "id": "enter-validates", "check": "Enter in an emptied Name shows Required and saves nothing", "pass": true },
+              { "id": "errors-described", "check": "An invalid field is marked invalid and described by its error", "pass": true },
+              { "id": "invalid-focus-first", "check": "Save with an invalid field moves focus to the first invalid field", "pass": false, "note": "focus stays on button \"Save\": a keyboard user is left on Save, away from the field to fix" },
+              { "id": "error-text-contrast", "check": "Error text meets 4.5:1 contrast on the panel", "pass": false, "note": "\"Required\" is rgb(251,44,54) on rgb(255,255,255): 3.81:1" },
+              { "id": "copy-named", "check": "The copy button says what it copies", "pass": false, "note": "named \"Copy\": the page has two copy buttons with that name (the tracking code's too)" },
+              { "id": "copy-announced", "check": "Copying the website ID is announced", "pass": false, "note": "nothing is said: the name stays \"Copy\" and no live region speaks (only the icon changes)" },
+              { "id": "id-read-only", "check": "The website ID can be read and copied but not edited", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T05:07:05.358Z"
             }
           }
         }

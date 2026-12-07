@@ -1,0 +1,41 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/umami/date-filter.json",
+  "registryPath": "r/umami/date-filter.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/date-filter.json",
+  "files": [
+    "components/umami-date-filter.tsx",
+    "tests/date-filter.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "trigger-named",
+      "note": "The select is named Date range as well as its value. In Umami it has no name at all (axe: button-name): a combobox doesn't take one from its text."
+    },
+    {
+      "check": "list-named",
+      "note": "The open list is named Date range too. In Umami it is announced as an unnamed list."
+    }
+  ],
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <DateFilter value=\"24hour\" onChange onCustomRange />; open umami/date-range's DateRangeDialog from onCustomRange and pass its range value back.",
+  "theme": "Umami's colours as --umami-* variables on the select and its list (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami.",
+  "sourceFiles": [
+    "src/components/input/DateFilter.tsx",
+    "src/components/input/WebsiteDateFilter.tsx",
+    "src/components/common/DateDisplay.tsx",
+    "src/components/hooks/useMobile.ts",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Select, ListItem, ListSeparator and useBreakpoint structure and styles"
+    }
+  ],
+  "hash": "kh1:sha256:62697ed61572d994f78c10bd816f2020a387ce5bf8f9aa89893f04cbec6590ea"
+}
