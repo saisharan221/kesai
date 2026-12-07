@@ -1,0 +1,256 @@
+{
+  "capturedAt": "2026-12-07T22:40:36.686Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/activity/activity-table.tsx",
+      "line": 38,
+      "component": "ActivityTable",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-table.tsx#L38",
+      "text": "export function ActivityTable({"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/activity/activity-table.tsx",
+      "line": 155,
+      "component": "ActivityTable",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-table.tsx#L155",
+      "element": "motion.div",
+      "text": "<motion.div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "activity.activity-runs.default.light.webp",
+      "box": {
+        "x": 0.1979,
+        "y": 0.1656,
+        "w": 0.3948,
+        "h": 0.8111
+      },
+      "rect": {
+        "x": 285,
+        "y": 149,
+        "width": 568.5,
+        "height": 730
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.947,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "activity.activity-runs.default.phone.webp",
+      "box": {
+        "x": 0.0256,
+        "y": 0.3045,
+        "w": 0.4641,
+        "h": 0.6955
+      },
+      "rect": {
+        "x": 10,
+        "y": 257,
+        "width": 181,
+        "height": 674
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.905,
+        "distance": 3
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "activity.activity-runs.selected.light.webp",
+      "box": {
+        "x": 0.1979,
+        "y": 0.1656,
+        "w": 0.3948,
+        "h": 0.8111
+      },
+      "rect": {
+        "x": 285,
+        "y": 149,
+        "width": 568.5,
+        "height": 730
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.941,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 11,
+        "targets": [
+          "button[aria-controls=\"radix-_r_2c_\"]",
+          "button[aria-controls=\"radix-_r_2e_\"]",
+          "button[aria-controls=\"radix-_r_2g_\"]",
+          "button[aria-controls=\"radix-_r_2i_\"]",
+          "button[aria-controls=\"radix-_r_2k_\"]"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 21,
+        "targets": [
+          ".hover\\:bg-neutral-50:nth-child(1) > td:nth-child(1) > .flex-col.flex[data-kesai-component=\"ActivityTableRow\"] > .text-\\[10px\\].leading-\\[14px\\].text-foreground-400 > .rounded-sm.inline-block.bg-bg-weak",
+          ".hover\\:bg-neutral-50:nth-child(1) > .text-right > .mb-0\\.5.text-\\[11px\\].leading-normal",
+          ".hover\\:bg-neutral-50:nth-child(2) > td:nth-child(1) > .flex-col.flex[data-kesai-component=\"ActivityTableRow\"] > .text-\\[10px\\].leading-\\[14px\\].text-foreground-400 > .rounded-sm.inline-block.bg-bg-weak",
+          ".hover\\:bg-neutral-50:nth-child(2) > .text-right > .mb-0\\.5.text-\\[11px\\].leading-normal",
+          ".hover\\:bg-neutral-50:nth-child(3) > td:nth-child(1) > .flex-col.flex[data-kesai-component=\"ActivityTableRow\"] > .text-\\[10px\\].leading-\\[14px\\].text-foreground-400 > .rounded-sm.inline-block.bg-bg-weak"
+        ]
+      },
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "help": "Table header text should not be empty",
+        "nodes": 1,
+        "targets": [
+          ".w-\\[175px\\]"
+        ]
+      }
+    ],
+    "passes": 18,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T22:40:26.501Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "730px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "568.5px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "flex-basis",
+        "durationMs": 300,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T22:40:26.584Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0006,
+          "y": 0,
+          "w": 0.9994,
+          "h": 0.9995
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/activity.activity-runs.keys.light.webm",
+      "frames": [
+        "recordings/activity.activity-runs.keys.01.light.webp",
+        "recordings/activity.activity-runs.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6491
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded, no autocomplete"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Notifications, 1 control, expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T22:40:36.685Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

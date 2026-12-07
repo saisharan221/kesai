@@ -1,0 +1,266 @@
+{
+  "capturedAt": "2026-12-07T22:30:09.362Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/activity/activity-date-range-filter.tsx",
+      "line": 78,
+      "component": "ActivityDateRangeFilter",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-date-range-filter.tsx#L78",
+      "text": "export function ActivityDateRangeFilter({"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/activity/activity-date-range-filter.tsx",
+      "line": 165,
+      "component": "ActivityDateRangeFilter",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-date-range-filter.tsx#L165",
+      "element": "div",
+      "text": "<div className=\"w-[150px] shrink-0 border-r border-stroke-soft bg-bg-white p-2\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "date-filter.date-filter.default.light.webp",
+      "box": {
+        "x": 0.1898,
+        "y": 0.1459,
+        "w": 0.5215,
+        "h": 0.4256
+      },
+      "rect": {
+        "x": 285.3333435058594,
+        "y": 143.3333282470703,
+        "width": 727.0000305175781,
+        "height": 358.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.918,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "date-filter.date-filter.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1552,
+        "w": 0.9744,
+        "h": 0.4727
+      },
+      "rect": {
+        "x": 10,
+        "y": 143,
+        "width": 358,
+        "height": 375
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.922,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "date-filter.date-filter.hover.light.webp",
+      "box": {
+        "x": 0.1898,
+        "y": 0.1459,
+        "w": 0.5215,
+        "h": 0.4256
+      },
+      "rect": {
+        "x": 285.3333435058594,
+        "y": 143.3333282470703,
+        "width": 727.0000305175781,
+        "height": 358.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.918,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening it moves focus into the part",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_j_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 17,
+        "targets": [
+          "table[aria-label=\"November 2026\"] > thead > .rdp-weekdays > .w-10.uppercase[aria-label=\"Sunday\"]",
+          "table[aria-label=\"November 2026\"] > thead > .rdp-weekdays > .w-10.uppercase[aria-label=\"Monday\"]",
+          "table[aria-label=\"November 2026\"] > thead > .rdp-weekdays > .w-10.uppercase[aria-label=\"Tuesday\"]",
+          "table[aria-label=\"November 2026\"] > thead > .rdp-weekdays > .w-10.uppercase[aria-label=\"Wednesday\"]",
+          "table[aria-label=\"November 2026\"] > thead > .rdp-weekdays > .w-10.uppercase[aria-label=\"Thursday\"]"
+        ]
+      }
+    ],
+    "passes": 25,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T22:29:57.829Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e1e4ea"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(14, 18, 27, 0.1) 0px 16px 32px -12px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "359px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "727px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T22:29:57.912Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0244,
+          "y": 0.0471,
+          "w": 0.9516,
+          "h": 0.905
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/date-filter.date-filter.keys.light.webm",
+      "frames": [
+        "recordings/date-filter.date-filter.keys.01.light.webp",
+        "recordings/date-filter.date-filter.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8023
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded, no autocomplete"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T22:30:09.362Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

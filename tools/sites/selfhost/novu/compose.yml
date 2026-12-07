@@ -1,0 +1,21 @@
+# MongoDB and Redis only, both memory capped. Compose project kesai-novu.
+services:
+  mongodb:
+    image: mongo:8.0.17
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    ports: ["127.0.0.1:17170:27017"]
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command:
+      ["redis-server", "--save", "", "--maxmemory", "200mb", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:16170:6379"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20

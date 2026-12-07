@@ -1,0 +1,253 @@
+{
+  "capturedAt": "2026-12-07T22:29:34.956Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/activity/activity-panel.tsx",
+      "line": 7,
+      "component": "ActivityPanel",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-panel.tsx#L7",
+      "text": "export function ActivityPanel({ children }: ActivityPanelProps) {"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/activity/activity-panel.tsx",
+      "line": 9,
+      "component": "ActivityPanel",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-panel.tsx#L9",
+      "element": "motion.div",
+      "text": "<motion.div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "activity.run-detail.default.light.webp",
+      "box": {
+        "x": 0.5983,
+        "y": 0.1656,
+        "w": 0.3948,
+        "h": 0.8111
+      },
+      "rect": {
+        "x": 861.5,
+        "y": 149,
+        "width": 568.5,
+        "height": 730
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.962,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "activity.run-detail.hover.light.webp",
+      "box": {
+        "x": 0.5983,
+        "y": 0.1656,
+        "w": 0.3948,
+        "h": 0.8111
+      },
+      "rect": {
+        "x": 861.5,
+        "y": 149,
+        "width": 568.5,
+        "height": 730
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.962,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "state": "default",
+      "variant": "phone",
+      "why": "TimeoutError: click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('tbody tr:has-text(\\'Shipment delayed\\')').first()\u001b[22m\n\u001b[2m    - locator resolved to <tr data-kesai-component=\"TableRow\" data-kesai-src=\"apps/dashboard/src/components/primitives/table.tsx:123\" class=\"[&>td]:border-"
+    }
+  ],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": false,
+      "note": "120 Tabs from the page start never enter it: focus stops at the last control before it"
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".rounded"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 16,
+        "targets": [
+          ".mb-2 > .justify-between.group[data-kesai-component=\"OverviewItem\"]:nth-child(1) > .font-code.text-text-soft[data-kesai-component=\"OverviewItem\"]",
+          ".justify-between.group[data-kesai-component=\"OverviewItem\"]:nth-child(2) > .font-code.text-text-soft[data-kesai-component=\"OverviewItem\"]",
+          ".justify-between.group[data-kesai-component=\"OverviewItem\"]:nth-child(3) > .font-code.text-text-soft[data-kesai-component=\"OverviewItem\"]",
+          ".text-start > .justify-between.group[data-kesai-component=\"OverviewItem\"] > .font-code.text-text-soft[data-kesai-component=\"OverviewItem\"]",
+          ".justify-between.group[data-kesai-component=\"OverviewItem\"]:nth-child(5) > .font-code.text-text-soft[data-kesai-component=\"OverviewItem\"]"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 1,
+        "targets": [
+          ".text-start"
+        ]
+      }
+    ],
+    "passes": 15,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T22:29:23.518Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/dashboard/src/components/activity/activity-feed-content.tsx",
+          "line": 185
+        }
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/dashboard/src/components/activity/activity-feed-content.tsx",
+          "line": 185
+        }
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e1e4ea",
+        "source": {
+          "path": "apps/dashboard/src/components/activity/activity-feed-content.tsx",
+          "line": 185
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "730px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "568.5px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T22:29:23.683Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.9997,
+          "h": 0.9995
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/activity.run-detail.keys.light.webm",
+      "frames": [
+        "recordings/activity.run-detail.keys.01.light.webp",
+        "recordings/activity.run-detail.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6261
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded, no autocomplete"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T22:29:34.956Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

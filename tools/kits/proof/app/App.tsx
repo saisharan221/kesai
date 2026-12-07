@@ -58,6 +58,13 @@ import MedusaOrderTimelineDemo from "./demos/medusa-order-timeline";
 import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
 import MedusaSearchDemo from "./demos/medusa-search";
 import MedusaSidebarDemo from "./demos/medusa-sidebar";
+import NovuActivityRunsDemo from "./demos/novu-activity-runs";
+import NovuAddStepMenuDemo from "./demos/novu-add-step-menu";
+import NovuApiKeysDemo from "./demos/novu-api-keys";
+import NovuEnvironmentSwitcherDemo from "./demos/novu-environment-switcher";
+import NovuSidebarDemo from "./demos/novu-sidebar";
+import NovuSubscribersTableDemo from "./demos/novu-subscribers-table";
+import NovuWorkflowsTableDemo from "./demos/novu-workflows-table";
 import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
 import TriggerdevEnvVarsTableDemo from "./demos/triggerdev-env-vars-table";
 import TriggerdevEnvironmentSwitcherDemo from "./demos/triggerdev-environment-switcher";
@@ -85,6 +92,13 @@ import UmamiWorldMapDemo from "./demos/umami-world-map";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
+  "novu/workflows-table": "Novu workflows table",
+  "novu/subscribers-table": "Novu subscribers table",
+  "novu/environment-switcher": "Novu environment switcher",
+  "novu/add-step-menu": "Novu add step menu",
+  "novu/activity-runs": "Novu activity runs",
+  "novu/sidebar": "Novu sidebar",
+  "novu/api-keys": "Novu api keys",
   "langfuse/column-menu": "Langfuse column menu",
   "langfuse/command-menu": "Langfuse command menu",
   "langfuse/date-range": "Langfuse time range picker",
@@ -166,6 +180,13 @@ const TITLES: Record<string, string> = {
 };
 
 const DEMOS: Record<string, () => JSX.Element> = {
+  "novu/workflows-table": NovuWorkflowsTableDemo,
+  "novu/subscribers-table": NovuSubscribersTableDemo,
+  "novu/environment-switcher": NovuEnvironmentSwitcherDemo,
+  "novu/add-step-menu": NovuAddStepMenuDemo,
+  "novu/activity-runs": NovuActivityRunsDemo,
+  "novu/sidebar": NovuSidebarDemo,
+  "novu/api-keys": NovuApiKeysDemo,
   "langfuse/column-menu": LangfuseColumnMenuDemo,
   "langfuse/command-menu": LangfuseCommandMenuDemo,
   "langfuse/date-range": LangfuseDateRangeDemo,

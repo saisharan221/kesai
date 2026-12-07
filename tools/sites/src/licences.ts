@@ -118,7 +118,11 @@ export function classifyLicenceFile(text: string): string | null {
 }
 
 /** The licence of one file at the pinned commit. */
-export async function fileLicence(file: string, read: ReadAt): Promise<FileLicence> {
+export async function fileLicence(
+  file: string,
+  read: ReadAt,
+  rootLicence?: string,
+): Promise<FileLicence> {
   const segments = file.split("/");
   if (isExcludedPath(file)) {
     return { licence: "LicenseRef-commercial", evidence: "excluded path", excluded: true };
@@ -156,8 +160,18 @@ export async function fileLicence(file: string, read: ReadAt): Promise<FileLicen
       }
     }
   }
+  const root = rootLicence ? await read(rootLicence) : null;
+  if (root !== null) {
+    return { licence: classifyLicenceFile(root), evidence: `${rootLicence} at /` };
+  }
   return { licence: null, evidence: "no licence header, LICENSE or package.json found" };
 }
+
+/**
+ * Repos with no plain LICENSE at the root, by site. Novu names its two texts LICENSE-MIT and
+ * LICENSE-ENTERPRISE; its README puts only `enterprise/` under the latter (excluded by path).
+ */
+const ROOT_LICENCE: Record<string, string> = { novu: "LICENSE-MIT" };
 
 /** Every repo file a site's teardowns and kits touch, sorted. */
 export function touchedFiles(site: Site): string[] {
@@ -243,7 +257,8 @@ export function gitReader(clone: string, commit: string): ReadAt {
 export async function scanSite(site: Site, read: ReadAt): Promise<LicenceRecord> {
   if (!site.repo || !site.version) throw new Error(`${site.slug} has no repo and version`);
   const files: Record<string, FileLicence> = {};
-  for (const file of touchedFiles(site)) files[file] = await fileLicence(file, read);
+  for (const file of touchedFiles(site))
+    files[file] = await fileLicence(file, read, ROOT_LICENCE[site.slug]);
   return {
     site: site.slug,
     repo: site.repo,

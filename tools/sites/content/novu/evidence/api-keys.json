@@ -1,0 +1,261 @@
+{
+  "capturedAt": "2026-12-07T22:41:23.694Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/pages/api-keys.tsx",
+      "line": 43,
+      "component": "ApiKeysPage",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/pages/api-keys.tsx#L43",
+      "text": "export function ApiKeysPage() {"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/primitives/card.tsx",
+      "line": 6,
+      "component": "Card",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/primitives/card.tsx#L6",
+      "element": "div",
+      "text": "<div ref={ref} className={cn('rounded-xl border border-neutral-200 bg-white shadow', className)} {...props} />",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "api-keys.api-keys.default.light.webp",
+      "box": {
+        "x": 0.3177,
+        "y": 0.0622,
+        "w": 0.5556,
+        "h": 0.7198
+      },
+      "rect": {
+        "x": 457.5,
+        "y": 56,
+        "width": 800,
+        "height": 647.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.961,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "api-keys.api-keys.default.phone.webp",
+      "box": {
+        "x": 0.0205,
+        "y": 0.0664,
+        "w": 0.959,
+        "h": 0.8623
+      },
+      "rect": {
+        "x": 8,
+        "y": 56,
+        "width": 374,
+        "height": 727.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.937,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "api-keys.api-keys.hover.light.webp",
+      "box": {
+        "x": 0.3177,
+        "y": 0.0622,
+        "w": 0.5556,
+        "h": 0.7198
+      },
+      "rect": {
+        "x": 457.5,
+        "y": 56,
+        "width": 800,
+        "height": 647.78125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.961,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".rounded-10"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 10,
+        "targets": [
+          ".shadow-none.rounded-xl[data-kesai-component=\"Card\"]:nth-child(1) > .space-y-1\\.5.bg-neutral-50[data-kesai-component=\"CardHeader\"] > .mt-1.font-normal",
+          ".shadow-none.rounded-xl[data-kesai-component=\"Card\"]:nth-child(1) > .space-y-1\\.5.bg-neutral-50[data-kesai-component=\"CardHeader\"] > .mt-1.font-normal > a[data-kesai-component=\"ExternalLink\"][target=\"_blank\"][rel=\"noopener noreferrer\"] > .underline.underline-offset-\\[3px\\].hover\\:decoration-current",
+          "input[value=\"xqUnTJCa58Yu\"]",
+          ".shadow-none.rounded-xl[data-kesai-component=\"Card\"]:nth-child(2) > .space-y-1\\.5.bg-neutral-50[data-kesai-component=\"CardHeader\"] > .mt-1.font-normal",
+          ".shadow-none.rounded-xl[data-kesai-component=\"Card\"]:nth-child(2) > .space-y-1\\.5.bg-neutral-50[data-kesai-component=\"CardHeader\"] > .mt-1.font-normal > a[data-kesai-component=\"ExternalLink\"][target=\"_blank\"][rel=\"noopener noreferrer\"] > .underline.underline-offset-\\[3px\\].hover\\:decoration-current"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 4,
+        "targets": [
+          "input[value=\"xqUnTJCa58Yu\"]",
+          ".shadow-none.rounded-xl[data-kesai-component=\"Card\"]:nth-child(2) > .rounded-b-xl.border-t[data-kesai-component=\"CardContent\"] > .space-y-4[data-kesai-component=\"ApiKeysPage\"] > .grid.grid-cols-\\[1fr_400px\\].gap-3 > .gap-2.items-center[data-kesai-component=\"SettingField\"] > .text-text-strong.divide-x.divide-stroke-soft > .group\\/input-wrapper.cursor-text.hover\\:\\[\\&\\:not\\(\\&\\:has\\(input\\:focus\\)\\)\\]\\:bg-bg-weak > input",
+          "input[value=\"http://localhost:13170\"]",
+          "input[value=\"http://localhost:13172\"]"
+        ]
+      }
+    ],
+    "passes": 13,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T22:41:15.806Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "56px",
+        "source": {
+          "path": "apps/dashboard/src/components/primitives/container.tsx",
+          "line": 4
+        }
+      },
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "647.8px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "800px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T22:41:15.899Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0002,
+          "y": 0,
+          "w": 0.9998,
+          "h": 0.9997
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/api-keys.api-keys.keys.light.webm",
+      "frames": [
+        "recordings/api-keys.api-keys.keys.01.light.webp",
+        "recordings/api-keys.api-keys.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5007
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded, no autocomplete"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Notifications, 1 control, expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T22:41:23.694Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

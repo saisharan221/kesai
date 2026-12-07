@@ -1,0 +1,365 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.95,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.95
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.95
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 275,
+            "h": 900
+          },
+          "original": {
+            "w": 275,
+            "h": 900
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 275,
+            "h": 900
+          },
+          "original": {
+            "w": 275,
+            "h": 900
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T23:17:30.344Z",
+  "kitHash": "kh1:sha256:2c6b43ddf99231c916bf5b70bdf5e5b9a2b60d24c19a1671b03571d2e2fb5c7b",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/novu/sidebar/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/novu/sidebar/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 4,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T23:17:33.614Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=novu/sidebar",
+      "checkedAt": "2026-12-07T23:17:30.344Z",
+      "kitHash": "kh1:sha256:2c6b43ddf99231c916bf5b70bdf5e5b9a2b60d24c19a1671b03571d2e2fb5c7b",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 18,
+              "reached": 18
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Development\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Notifications\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Workflows\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Layouts\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Translations\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Data\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Subscribers\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Contexts\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Topics\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Monitor\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Activity\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Developer\"",
+                "visible": true
+              },
+              {
+                "name": "a \"API Keys\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Environments\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Variables\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Platform\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Integration Store\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Help and first steps\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 95,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.976,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 275,
+                "h": 900
+              },
+              "original": {
+                "w": 275,
+                "h": 900
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.976,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 275,
+                "h": 900
+              },
+              "original": {
+                "w": 275,
+                "h": 900
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Development"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notifications, expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T23:17:33.593Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/novu/site.json",
+      "checkedAt": "2026-12-07T23:17:33.614Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded, no autocomplete"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notifications, 1 control, expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T22:38:58.297Z"
+      }
+    }
+  ]
+}
