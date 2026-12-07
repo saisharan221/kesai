@@ -123,8 +123,8 @@ Font: Inter (system sans fallback); title in a display face.
 State targets (set by the demo through a prop): the second card gets `hover` and `focus`.
 
 Checks (the suite's dialog checks): open-moves-focus, dialog-named, focus-trapped, escape-closes,
-escape-restores-focus, focus-visible, plus the axe rule aria-dialog-name. The recorded
-menu-enter-opens has no automated suite check; the kit's trigger must still open by Enter.
+escape-restores-focus, focus-visible, menu-enter-opens (Enter on the trigger opens the dialog),
+plus the axe rule aria-dialog-name.
 
 ## 8. Demo
 

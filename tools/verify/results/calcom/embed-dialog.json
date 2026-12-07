@@ -1,12 +1,11 @@
 {
   "behaviour": {
-    "passed": 7,
+    "passed": 8,
     "total": 8,
     "checks": [
       {
         "id": "menu-enter-opens",
-        "pass": false,
-        "note": "No automated check exists for \"menu-enter-opens\"",
+        "pass": true,
         "kind": "keyboard"
       },
       {
@@ -160,7 +159,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-07T04:32:20.604Z",
+  "checkedAt": "2026-12-07T04:37:58.328Z",
   "kitHash": "kh1:sha256:8ce029a3e27b59b193fdbcc64a9da2ff7b18cba8db9e26f223bca58cb2330265",
   "renders": [
     {
@@ -248,23 +247,28 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-07T04:32:24.910Z"
+    "checkedAt": "2026-12-07T04:38:02.526Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:3441/demo/?part=calcom/embed-dialog",
-      "checkedAt": "2026-12-07T04:32:20.604Z",
+      "checkedAt": "2026-12-07T04:37:58.328Z",
       "kitHash": "kh1:sha256:8ce029a3e27b59b193fdbcc64a9da2ff7b18cba8db9e26f223bca58cb2330265",
       "behaviour": {
-        "passed": 7,
+        "passed": 8,
         "total": 8,
         "checks": [
           {
             "id": "menu-enter-opens",
-            "pass": false,
-            "note": "No automated check exists for \"menu-enter-opens\"",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Inline embedLoads your event type directly inline with your ",
+              "inPart": true,
+              "isTrigger": false
+            },
             "kind": "keyboard"
           },
           {
@@ -506,14 +510,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-07T04:32:24.887Z"
+        "checkedAt": "2026-12-07T04:38:02.506Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/calcom/site.json",
-      "checkedAt": "2026-12-07T04:32:24.910Z",
+      "checkedAt": "2026-12-07T04:38:02.526Z",
       "behaviour": {
         "passed": 3,
         "total": 8,
