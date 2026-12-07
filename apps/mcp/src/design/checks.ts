@@ -163,7 +163,7 @@ export interface AuditReport {
     mediumImages?: number;
     mediaCount: number;
     marqueeTracks: number;
-    reducedMotionSafe: boolean;
+    reducedMotionSafe: boolean | null;
     totalSections: number;
     mediaSections: number;
   };
@@ -1152,7 +1152,13 @@ export const CHECKS: CheckDef[] = [
       if (canvases) notes.push(`${canvases} canvas${canvases === 1 ? "" : "es"}`);
       if (marquees)
         notes.push(
-          `${marquees} marquee${marquees === 1 ? "" : "s"}${a.visuals?.reducedMotionSafe ? " (reduced-motion safe)" : ""}`,
+          `${marquees} marquee${marquees === 1 ? "" : "s"}${
+            a.visuals?.reducedMotionSafe === true
+              ? " (reduced-motion safe)"
+              : a.visuals?.reducedMotionSafe === null
+                ? " (reduced-motion unverified)"
+                : ""
+          }`,
         );
       return pass(notes.length ? `motion ok (${notes.join(", ")})` : "motion ok");
     },

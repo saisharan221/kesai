@@ -450,7 +450,9 @@ describe("natural-language search & type alias discovery", () => {
     expect(searchTokenGroups("pricing table plans")).toEqual([
       ["pricing", "plan"],
       ["table", "data-table", "pricing"],
+      ["plans", "pricing", "plan"],
     ]);
+    expect(searchTokenGroups("popup")).toEqual([["popup", "modal", "dialog"]]);
     expect(searchTokenGroups("number ticker counter")).toEqual([
       ["number", "ticker", "counter", "stat", "marquee"],
     ]);
@@ -478,6 +480,56 @@ describe("natural-language search & type alias discovery", () => {
     expect(pricing.map((c) => c.id)).toContain("tailark/pricing-cards");
     // Pricing Table matches both pricing & table directly in title/item.
     expect(pricing[0]?.id).toBe("shadcn/pricing-table");
+
+    // Exact spelling is never dropped by synonym expansion (e.g. a component titled "Popup").
+    const popupCatalog = createMemoryCatalog({
+      libraries: [
+        {
+          slug: "acmelib",
+          name: "Acme UI",
+          description: null,
+          adapter: "registry",
+          framework: "react",
+          licence: "MIT",
+          licenceClass: "osi",
+          stars: 100,
+          itemCount: 1,
+          previewCount: 1,
+          featured: true,
+          homepage: null,
+          repo: null,
+          author: null,
+          archived: false,
+        },
+      ],
+      components: [
+        {
+          id: "acmelib/popup",
+          lib: "acmelib",
+          item: "popup",
+          title: "Popup",
+          description: "Anchored floating surface.",
+          componentType: "popover",
+          adapter: "registry",
+          library: "Acme UI",
+          libraryStars: 100,
+          framework: "react",
+          featured: true,
+          licence: "MIT",
+          licenceClass: "osi",
+          author: null,
+          homepage: null,
+          sizeKB: 3,
+          sizeTotalKB: 12,
+          facts: EMPTY_FACTS,
+          installCmd: null,
+          previewPath: "acmelib/p/popup.html",
+          sourceFile: null,
+        },
+      ],
+    });
+    const popupHits = await popupCatalog.searchComponents({ query: "popup", limit: 5 });
+    expect(popupHits.map((c) => c.id)).toEqual(["acmelib/popup"]);
 
     const ticker = await catalog.searchComponents({ query: "number ticker counter", limit: 10 });
     expect(ticker[0]?.id).toBe("affectui/number-ticker");

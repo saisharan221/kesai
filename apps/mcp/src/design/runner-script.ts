@@ -68,7 +68,7 @@ const RUNNER_SOURCE = String.raw`(async () => {
   const o = {
     url: undefined, viewports: ["desktop", "tablet", "phone"], theme: "light", wait: 300,
     mcpUrl: DEFAULT_MCP_URL, token: process.env.KESAI_TOKEN?.trim() || undefined,
-    browserPath: (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.CHROME_PATH || "").trim() || undefined,
+    browserPath: undefined,
     channel: undefined,
     upload: false, check: false, json: false, help: false, version: false,
   };
@@ -172,6 +172,8 @@ const RUNNER_SOURCE = String.raw`(async () => {
   const launchBrowser = async (pw) => {
     if (o.browserPath) return pw.chromium.launch({ headless: true, executablePath: o.browserPath });
     if (o.channel) return pw.chromium.launch({ headless: true, channel: o.channel });
+    const envPath = (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.CHROME_PATH || "").trim();
+    if (envPath) { try { return await pw.chromium.launch({ headless: true, executablePath: envPath }); } catch {} }
     let err0;
     try { return await pw.chromium.launch({ headless: true }); } catch (err) { err0 = err; }
     for (const executablePath of discoverBrowsers()) {

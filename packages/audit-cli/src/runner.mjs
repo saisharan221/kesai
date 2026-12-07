@@ -126,13 +126,7 @@ export function parseArgs(argv, env = process.env) {
       typeof env?.KESAI_TOKEN === "string" && env.KESAI_TOKEN.trim()
         ? env.KESAI_TOKEN.trim()
         : undefined,
-    browserPath:
-      typeof env?.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH === "string" &&
-      env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH.trim()
-        ? env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH.trim()
-        : typeof env?.CHROME_PATH === "string" && env.CHROME_PATH.trim()
-          ? env.CHROME_PATH.trim()
-          : undefined,
+    browserPath: undefined,
     channel: undefined,
     json: false,
     help: false,
@@ -810,6 +804,21 @@ export async function launchBrowser(playwright, options = {}) {
   }
   if (channel) {
     return playwright.chromium.launch({ headless: true, channel });
+  }
+
+  const envBrowserPath =
+    typeof env?.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH === "string" &&
+    env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH.trim()
+      ? env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH.trim()
+      : typeof env?.CHROME_PATH === "string" && env.CHROME_PATH.trim()
+        ? env.CHROME_PATH.trim()
+        : undefined;
+  if (envBrowserPath) {
+    try {
+      return await playwright.chromium.launch({ headless: true, executablePath: envBrowserPath });
+    } catch {
+      // Stale or invalid env override: fall through to default Playwright and discovered browsers.
+    }
   }
 
   let defaultError;

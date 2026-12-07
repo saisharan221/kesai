@@ -1279,4 +1279,39 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     );
     expect(withTok).toContain("Scoped upload token (valid 2h for POST /design/audits only");
   });
+
+  test("audit counts multiple accented spans per heading and reports unknown reduced-motion on marquees", () => {
+    // 1. Audit script counts each accented span within a heading (not just once per heading)
+    expect(AUDIT_SCRIPT).toContain("accentWord += accSpans.length");
+    // And checks marquee reduced-motion against actual marquee selectors (not any unrelated media query)
+    expect(AUDIT_SCRIPT).toContain("el.matches(u.selectorText)");
+
+    // 2. Two accented words in one website headline trigger gradient-text warn
+    const twoAccentsAudit = makeAudit((a) => {
+      a.gradients = { n: 0, area: 0, text: 0, purple: false, families: [] };
+      a.type = { ...a.type, accentWord: 2, twoTone: 0 };
+    });
+    const rAccent = checkDesign({ audits: [twoAccentsAudit], mode: "website", verbose: true });
+    expect(rAccent.findings.find((f) => f.id === "gradient-text")?.status).toBe("warn");
+
+    // 3. Marquee with reducedMotionSafe: null (cross-origin stylesheets) reports unverified, not safe
+    const unkMarquee = makeAudit((a) => {
+      a.visuals = {
+        canvases: 0,
+        canvasArea: 0,
+        videos: 0,
+        largeSvgs: 0,
+        mediaCount: 0,
+        marqueeTracks: 1,
+        reducedMotionSafe: null,
+        totalSections: 2,
+        mediaSections: 1,
+      };
+    });
+    const rUnk = checkDesign({ audits: [unkMarquee], mode: "website", verbose: true });
+    const mot = rUnk.findings.find((f) => f.id === "motion");
+    expect(mot?.status).toBe("pass");
+    expect(mot?.measured).toContain("reduced-motion unverified");
+    expect(mot?.measured).not.toContain("reduced-motion safe");
+  });
 });

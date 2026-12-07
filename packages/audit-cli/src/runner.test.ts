@@ -112,18 +112,20 @@ describe("parseArgs", () => {
     expect(parsed.auditUrl).toBe("https://cdn.example.com/audit.js");
   });
 
-  test("parses --browser-path, --channel, and browser executable env vars with CLI precedence", () => {
+  test("parses --browser-path and --channel without letting inherited env vars override explicit flags", () => {
     const fromPwEnv = parseArgs(["http://localhost:3000"], {
       PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: "/opt/pw/chrome",
       CHROME_PATH: "/usr/bin/google-chrome",
     });
-    expect(fromPwEnv.browserPath).toBe("/opt/pw/chrome");
+    // Env browser paths stay in env discovery so explicit --channel always wins.
+    expect(fromPwEnv.browserPath).toBeUndefined();
     expect(fromPwEnv.channel).toBeUndefined();
 
-    const fromChromeEnv = parseArgs(["http://localhost:3000"], {
-      CHROME_PATH: "/usr/bin/google-chrome",
+    const fromChannelWithEnv = parseArgs(["http://localhost:3000", "--channel", "msedge"], {
+      CHROME_PATH: "/stale/google-chrome",
     });
-    expect(fromChromeEnv.browserPath).toBe("/usr/bin/google-chrome");
+    expect(fromChannelWithEnv.browserPath).toBeUndefined();
+    expect(fromChannelWithEnv.channel).toBe("msedge");
 
     const fromCli = parseArgs(
       ["http://localhost:3000", "--browser-path=/custom/chromium", "--channel", "chrome"],
@@ -805,10 +807,13 @@ describe("discoverChromiumExecutables & launchBrowser", () => {
     };
 
     await launchBrowser(playwright, { browserPath: "/usr/bin/chromium" });
-    await launchBrowser(playwright, { channel: "chrome" });
+    await launchBrowser(playwright, {
+      channel: "msedge",
+      env: { CHROME_PATH: "/stale/google-chrome" },
+    });
     expect(calls).toEqual([
       { headless: true, executablePath: "/usr/bin/chromium" },
-      { headless: true, channel: "chrome" },
+      { headless: true, channel: "msedge" },
     ]);
 
     const failingPw = {

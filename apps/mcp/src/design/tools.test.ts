@@ -633,30 +633,39 @@ describe("design tools on MCP", () => {
     expect(res.result.contents[0].text).toBe(AUDIT_SCRIPT);
   });
 
-  test("get_design_playbook supports pattern-filtered section:patterns and mints uploadToken when provider supports it", async () => {
+  test("get_design_playbook supports pattern-filtered section:patterns and mints uploadToken only for authenticated callers", async () => {
     const baseState = createMemoryDesignState();
-    const stateWithMint = Object.assign(baseState, {
-      async mintUploadToken() {
-        return {
-          token: "kdu_abcdef0123456789abcdef0123456789",
-          expiresAt: "2026-12-07T02:00:00.000Z",
-        };
-      },
-    });
+    const authEnv = { ...TEST_ENV, CLERK_ISSUER: "https://clerk.kesai.dev" };
     const app = createApp({
       catalog: () => fixtureCatalog(),
       sites: () => createMemorySites(SITES),
-      designState: () => stateWithMint,
+      designState: () => baseState,
       fetch: fakeFetch().fetch,
+      agentTokenLookup: () => async () => ({
+        registrationId: "reg_wave3",
+        claimedByClerkUserId: "user_wave3_owner",
+        scopes: ["openid", "profile", "email"],
+        expiresAt: new Date(Date.now() + 3_600_000),
+        revoked: false,
+      }),
     });
     let id = 1;
-    // biome-ignore lint/suspicious/noExplicitAny: JSON-RPC payloads are untyped in tests.
-    const call = async (name: string, args: Record<string, unknown>): Promise<any> => {
+    const call = async (
+      name: string,
+      args: Record<string, unknown>,
+      opts?: { auth?: boolean },
+      // biome-ignore lint/suspicious/noExplicitAny: JSON-RPC payloads are untyped in tests.
+    ): Promise<any> => {
+      const headers: Record<string, string> = {
+        "content-type": "application/json",
+        accept: ACCEPT,
+      };
+      if (opts?.auth) headers.authorization = "Bearer ksm_wave3_authenticated_agent_token";
       const res = await app.request(
         "https://mcp.kesai.dev/mcp",
         {
           method: "POST",
-          headers: { "content-type": "application/json", accept: ACCEPT },
+          headers,
           body: JSON.stringify({
             jsonrpc: "2.0",
             id: id++,
@@ -664,7 +673,7 @@ describe("design tools on MCP", () => {
             params: { name, arguments: args },
           }),
         },
-        TEST_ENV,
+        opts?.auth ? authEnv : TEST_ENV,
       );
       expect(res.status).toBe(200);
       return ((await res.json()) as { result: unknown }).result;
@@ -676,22 +685,53 @@ describe("design tools on MCP", () => {
     expect(patLines[1]).toBe("## Pattern: pricing");
     expect(pat.structuredContent.uploadToken).toBeUndefined();
 
-    // 2. section: "start" mints uploadToken and injects --token command
-    const start = await call("get_design_playbook", { pattern: "landing", section: "start" });
-    expect(start.structuredContent.uploadToken).toBe("kdu_abcdef0123456789abcdef0123456789");
-    expect(start.structuredContent.uploadTokenExpiresAt).toBe("2026-12-07T02:00:00.000Z");
-    expect(start.content[0].text).toContain(
-      "--upload --token kdu_abcdef0123456789abcdef0123456789",
-    );
+    // 2. Unauthenticated callers (no principal) do not mint upload tokens
+    const anonStart = await call("get_design_playbook", { pattern: "landing", section: "start" });
+    expect(anonStart.structuredContent.uploadToken).toBeUndefined();
 
-    // 3. check_design with no audits (or expired auditIds) also returns a fresh uploadToken
-    const noAudits = await call("check_design", { pattern: "landing" });
-    expect(noAudits.structuredContent.uploadToken).toBe("kdu_abcdef0123456789abcdef0123456789");
+    // 3. Authenticated caller gets a scoped kdu_ upload token and can upload -> check_design end-to-end
+    const start = await call(
+      "get_design_playbook",
+      { pattern: "landing", section: "start" },
+      { auth: true },
+    );
+    const token = start.structuredContent.uploadToken as string;
+    expect(token).toMatch(/^kdu_[0-9a-f]{32}$/);
+    expect(typeof start.structuredContent.uploadTokenExpiresAt).toBe("string");
+    expect(start.content[0].text).toContain(`--upload --token ${token}`);
+
+    const uploadRes = await app.request(
+      `https://mcp.kesai.dev${DESIGN_AUDITS_PATH}`,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ audits: [fixture("strong-landing.desktop")] }),
+      },
+      authEnv,
+    );
+    expect(uploadRes.status).toBe(201);
+    const { auditIds } = (await uploadRes.json()) as { auditIds: string[] };
+    expect(auditIds).toHaveLength(1);
+
+    const checked = await call(
+      "check_design",
+      { auditIds, mode: "website", pattern: "landing" },
+      { auth: true },
+    );
+    expect(checked.isError).toBeFalsy();
+    expect(checked.structuredContent.confidence).toBe("measured");
+
+    // 4. Authenticated check_design with no audits also returns a fresh uploadToken
+    const noAudits = await call("check_design", { pattern: "landing" }, { auth: true });
+    expect(noAudits.structuredContent.uploadToken).toMatch(/^kdu_[0-9a-f]{32}$/);
     expect(noAudits.content[0].text).toContain(
-      "--upload --token kdu_abcdef0123456789abcdef0123456789",
+      `--upload --token ${noAudits.structuredContent.uploadToken}`,
     );
 
-    // 4. check_design accepts multi-language primaryAction array and carries it across sessionId
+    // 5. check_design accepts multi-language primaryAction array and carries it across sessionId
     const svAudit = JSON.stringify({
       ...JSON.parse(fixture("strong-landing.desktop")),
       fold: {

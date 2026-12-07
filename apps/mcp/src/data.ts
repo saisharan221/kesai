@@ -294,7 +294,8 @@ export function searchTokenGroups(query: string): string[][] {
   const groups: string[][] = [];
   const seenKeys = new Set<string>();
   for (const token of tokens) {
-    const expanded = [...new Set(SEARCH_SYNONYMS[token] ?? [token])];
+    // Always preserve the literal user token so synonym expansion never drops an exact spelling.
+    const expanded = [...new Set([token, ...(SEARCH_SYNONYMS[token] ?? [])])];
     const key = [...expanded].sort().join("\0");
     if (seenKeys.has(key)) continue;
     seenKeys.add(key);

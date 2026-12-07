@@ -390,7 +390,11 @@ describe("MCP protocol over Streamable HTTP", () => {
     const tools = result.tools as any[];
     expect(tools.map((t) => t.name).sort()).toEqual([...TOOL_NAMES].sort());
     for (const tool of tools) {
-      if (tool.name === "send_feedback" || tool.name === "check_design") {
+      if (
+        tool.name === "send_feedback" ||
+        tool.name === "check_design" ||
+        tool.name === "get_design_playbook"
+      ) {
         expect(tool.annotations.readOnlyHint).toBe(false);
         expect(tool.annotations.destructiveHint).toBe(false);
         expect(tool.annotations.idempotentHint).toBe(false);
@@ -1128,5 +1132,23 @@ describe("Scoped upload tokens (kdu_...)", () => {
     expect(uploadAuthFailures.length).toBeGreaterThanOrEqual(1);
     expect(JSON.stringify(edgeEvents)).not.toContain(minted.token);
     expect(JSON.stringify(edgeEvents)).not.toContain(anonToken.token);
+
+    // 8. Even when Clerk OAuth is unconfigured, POST /mcp still rejects kdu_ upload tokens unconditionally.
+    const unconfiguredMcpRes = await app.request(
+      "/mcp",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: ACCEPT,
+          authorization: `Bearer ${minted.token}`,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+      },
+      TEST_ENV,
+    );
+    expect(unconfiguredMcpRes.status).toBe(401);
+    const unconfiguredBody = await unconfiguredMcpRes.json();
+    expect(unconfiguredBody.error.message).toContain("only valid for POST /design/audits");
   });
 });

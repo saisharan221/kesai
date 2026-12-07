@@ -93,8 +93,6 @@ export async function resolveReferences(
   return { resolved, unknown };
 }
 
-const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
-
 const patternSchema = z.enum(PATTERNS).describe("Screen pattern.");
 const aggressivenessSchema = z
   .enum(AGGRESSIVENESS_LEVELS)
@@ -277,7 +275,7 @@ async function tryMintUploadToken(
   stateProvider: DesignStateProvider | undefined,
   principalId: string | undefined,
 ): Promise<MintUploadTokenResult | null> {
-  if (!stateProvider?.configured) return null;
+  if (!stateProvider?.configured || !principalId?.trim()) return null;
   try {
     const minted = await stateProvider.mintUploadToken(principalId);
     if (minted && typeof minted.token === "string" && minted.token) {
@@ -332,7 +330,13 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
             "The user's style direction, if they gave one, e.g. `sharp, dense, technical`, `soft, very rounded, calm` or free text. Omit it to pick from the brief and references.",
           ),
       },
-      annotations: { title: "Get design playbook", ...READ_ONLY, openWorldHint: false },
+      annotations: {
+        title: "Get design playbook",
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async (args) => {
       const shouldMintToken =

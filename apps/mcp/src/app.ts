@@ -384,9 +384,18 @@ export function createApp(options: AppOptions = {}) {
     (isRpc: boolean): MiddlewareHandler<AppEnv> =>
     async (c, next) => {
       const auth = clerkAuthConfig(c.env);
+      const token = extractBearerToken(c.req.header("authorization"));
+      // Enforce upload-token scope unconditionally on `/mcp`, even when Clerk OAuth is unconfigured.
+      if (isRpc && token && isUploadBearerToken(token)) {
+        const description =
+          "Upload tokens (kdu_...) are only valid for POST /design/audits, not /mcp.";
+        return c.json(jsonRpcError(-32001, `Unauthorized: ${description}`), 401, {
+          "WWW-Authenticate": buildWwwAuthenticateHeader(c.req.url, "invalid_token", description),
+          "Cache-Control": "no-store",
+        });
+      }
       if (!auth) return next();
       const ph = posthogConfig(c.env);
-      const token = extractBearerToken(c.req.header("authorization"));
       if (!token) {
         if (ph) {
           const meta = readRequestMeta((name) => c.req.header(name));

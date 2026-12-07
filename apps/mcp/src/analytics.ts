@@ -191,7 +191,7 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
     delete props[PostHogMCPAnalyticsProperty.Response];
   }
 
-  // Defensively scrub any `kdu_<32hex>` upload token that could appear in tool parameters or intent.
+  // Defensively scrub any `kdu_<32hex>` upload token across parameters, intent, and retained responses.
   if (props[PostHogMCPAnalyticsProperty.Parameters] !== undefined) {
     props[PostHogMCPAnalyticsProperty.Parameters] = redactUploadTokens(
       props[PostHogMCPAnalyticsProperty.Parameters],
@@ -200,6 +200,11 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
   if (typeof props[PostHogMCPAnalyticsProperty.Intent] === "string") {
     props[PostHogMCPAnalyticsProperty.Intent] = redactUploadTokens(
       props[PostHogMCPAnalyticsProperty.Intent],
+    );
+  }
+  if (props[PostHogMCPAnalyticsProperty.Response] !== undefined) {
+    props[PostHogMCPAnalyticsProperty.Response] = redactUploadTokens(
+      props[PostHogMCPAnalyticsProperty.Response],
     );
   }
 
@@ -262,35 +267,37 @@ export async function captureFeedbackEvent(
   const userAgent = cleanStr(meta.userAgent, 120);
   const build = cleanStr(serverBuild, 256);
 
+  const properties = redactUploadTokens({
+    [PostHogMCPAnalyticsProperty.Source]: POSTHOG_MCP_ANALYTICS_SOURCE,
+    [PostHogMCPAnalyticsProperty.FeedbackType]: entry.feedbackType,
+    [PostHogMCPAnalyticsProperty.FeedbackSummary]: entry.summary,
+    ...(entry.details ? { [PostHogMCPAnalyticsProperty.FeedbackDetails]: entry.details } : {}),
+    ...(entry.toolName ? { [PostHogMCPAnalyticsProperty.FeedbackTool]: entry.toolName } : {}),
+    ...(entry.frictionPoints.length
+      ? { [PostHogMCPAnalyticsProperty.FeedbackFrictionPoints]: entry.frictionPoints }
+      : {}),
+    ...(entry.suggestedImprovement
+      ? {
+          [PostHogMCPAnalyticsProperty.FeedbackSuggestedImprovement]: entry.suggestedImprovement,
+        }
+      : {}),
+    ...(entry.taskCompleted !== undefined
+      ? { [PostHogMCPAnalyticsProperty.FeedbackTaskCompleted]: entry.taskCompleted }
+      : {}),
+    ...(entry.sentiment
+      ? { [PostHogMCPAnalyticsProperty.FeedbackSentiment]: entry.sentiment }
+      : {}),
+    ...(build ? { [PostHogMCPAnalyticsProperty.ServerBuild]: build } : {}),
+    service: "kesai-mcp",
+    server_version: SERVER_VERSION,
+    ...(country ? { country } : {}),
+    ...(userAgent ? { user_agent: userAgent } : {}),
+  }) as Record<string, unknown>;
+
   posthog.capture({
     distinctId,
     event: PostHogMCPAnalyticsEvent.Feedback,
-    properties: {
-      [PostHogMCPAnalyticsProperty.Source]: POSTHOG_MCP_ANALYTICS_SOURCE,
-      [PostHogMCPAnalyticsProperty.FeedbackType]: entry.feedbackType,
-      [PostHogMCPAnalyticsProperty.FeedbackSummary]: entry.summary,
-      ...(entry.details ? { [PostHogMCPAnalyticsProperty.FeedbackDetails]: entry.details } : {}),
-      ...(entry.toolName ? { [PostHogMCPAnalyticsProperty.FeedbackTool]: entry.toolName } : {}),
-      ...(entry.frictionPoints.length
-        ? { [PostHogMCPAnalyticsProperty.FeedbackFrictionPoints]: entry.frictionPoints }
-        : {}),
-      ...(entry.suggestedImprovement
-        ? {
-            [PostHogMCPAnalyticsProperty.FeedbackSuggestedImprovement]: entry.suggestedImprovement,
-          }
-        : {}),
-      ...(entry.taskCompleted !== undefined
-        ? { [PostHogMCPAnalyticsProperty.FeedbackTaskCompleted]: entry.taskCompleted }
-        : {}),
-      ...(entry.sentiment
-        ? { [PostHogMCPAnalyticsProperty.FeedbackSentiment]: entry.sentiment }
-        : {}),
-      ...(build ? { [PostHogMCPAnalyticsProperty.ServerBuild]: build } : {}),
-      service: "kesai-mcp",
-      server_version: SERVER_VERSION,
-      ...(country ? { country } : {}),
-      ...(userAgent ? { user_agent: userAgent } : {}),
-    },
+    properties,
     options: { process_person_profile: Boolean(principal) },
   });
 }
@@ -330,11 +337,11 @@ export async function captureEdgeEvent(
     posthog.capture({
       distinctId,
       event,
-      properties: {
+      properties: redactUploadTokens({
         service: "kesai-mcp",
         server_version: SERVER_VERSION,
         ...properties,
-      },
+      }) as Record<string, unknown>,
       options: { process_person_profile: false },
     });
     await posthog.shutdown();
