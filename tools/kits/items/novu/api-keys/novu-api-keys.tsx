@@ -64,7 +64,7 @@ function Field({
   const [shown, setShown] = useState(false);
   const id = `novu-${label.replace(/\W+/g, "-").toLowerCase()}`;
   return (
-    <div className="grid grid-cols-[minmax(68px,1fr)_minmax(0,400px)] items-center gap-3">
+    <div className="grid grid-cols-[minmax(68px,1fr)_minmax(0,400px)] items-center gap-3 max-md:gap-1.5">
       <label
         htmlFor={id}
         className="inline-flex items-center gap-1 font-medium text-[#525866] text-xs"
@@ -72,9 +72,9 @@ function Field({
         {label}
         <RiQuestionLine aria-hidden className="size-4 text-[#99a0ad]" />
       </label>
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
-        {/* Narrow: the field keeps room for its buttons; what follows it wraps below. */}
-        <div className="flex h-[38px] min-w-[140px] flex-1 divide-x divide-[#e1e4ea] overflow-hidden rounded-lg border border-[#e1e4ea] shadow-xs">
+      <div className="flex min-w-0 items-center gap-2 max-md:gap-1">
+        {/* Narrow: the field shrinks (min-w-0), so its buttons and what follows stay in view. */}
+        <div className="flex h-[38px] min-w-0 flex-1 divide-x divide-[#e1e4ea] overflow-hidden rounded-lg border border-[#e1e4ea] shadow-xs">
           <input
             id={id}
             readOnly
@@ -147,7 +147,7 @@ export function ApiKeys({
   return (
     <div
       data-kesai-part="api-keys"
-      className="novu-ui mx-auto flex w-full max-w-[800px] flex-col gap-6 bg-white px-14 py-14"
+      className="novu-ui mx-auto flex w-full max-w-[800px] flex-col gap-6 bg-white px-14 py-14 max-[359px]:px-2"
     >
       <Card title="<Inbox />" text="Use the public application identifier in Novu <Inbox />.">
         <Field label="Application Identifier" value={applicationIdentifier} />
