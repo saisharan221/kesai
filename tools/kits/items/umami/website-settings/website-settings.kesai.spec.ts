@@ -1069,41 +1069,41 @@ Object.assign(CHECKS, SETTINGSFORM_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "fields-labelled",
-    "check": "Each field has a visible label tied to it"
+    id: "fields-labelled",
+    check: "Each field has a visible label tied to it",
   },
   {
-    "id": "required-exposed",
-    "check": "Name and Domain are exposed as required"
+    id: "required-exposed",
+    check: "Name and Domain are exposed as required",
   },
   {
-    "id": "enter-validates",
-    "check": "Enter in an emptied Name shows Required and saves nothing"
+    id: "enter-validates",
+    check: "Enter in an emptied Name shows Required and saves nothing",
   },
   {
-    "id": "errors-described",
-    "check": "An invalid field is marked invalid and described by its error"
+    id: "errors-described",
+    check: "An invalid field is marked invalid and described by its error",
   },
   {
-    "id": "invalid-focus-first",
-    "check": "Save with an invalid field moves focus to the first invalid field"
+    id: "invalid-focus-first",
+    check: "Save with an invalid field moves focus to the first invalid field",
   },
   {
-    "id": "error-text-contrast",
-    "check": "Error text meets 4.5:1 contrast on the panel"
+    id: "error-text-contrast",
+    check: "Error text meets 4.5:1 contrast on the panel",
   },
   {
-    "id": "copy-named",
-    "check": "The copy button says what it copies"
+    id: "copy-named",
+    check: "The copy button says what it copies",
   },
   {
-    "id": "copy-announced",
-    "check": "Copying the website ID is announced"
+    id: "copy-announced",
+    check: "Copying the website ID is announced",
   },
   {
-    "id": "id-read-only",
-    "check": "The website ID can be read and copied but not edited"
-  }
+    id: "id-read-only",
+    check: "The website ID can be read and copied but not edited",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1115,16 +1115,21 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "color-contrast",
-    "impact": "serious",
-    "nodes": 1,
-    "help": "Elements must meet minimum color contrast ratio thresholds"
-  }
+    id: "color-contrast",
+    impact: "serious",
+    nodes: 1,
+    help: "Elements must meet minimum color contrast ratio thresholds",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Website settings form behaviour (kesai umami/website-settings)", () => {
