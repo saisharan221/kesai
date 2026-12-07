@@ -1,0 +1,990 @@
+{
+  "slug": "docmost",
+  "name": "Docmost",
+  "url": "https://docmost.com",
+  "category": "productivity",
+  "summary": "Open-source wiki and documentation: spaces, nested pages, a block editor, comments and search.",
+  "ossAlternativeTo": "Notion",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/docmost/docmost",
+  "version": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/docmost/seed: a made-up marina workspace (Harbourline) with three spaces, nested pages, five made-up people on .example addresses and one comment thread.",
+    "fictional": true
+  },
+  "position": 40,
+  "archived": false,
+  "builtWith": [],
+  "screens": [
+    {
+      "slug": "editor",
+      "title": "Page editor",
+      "route": "/s/ops/p/harbour-handbook-Tr3K75XxMc",
+      "patterns": [
+        "editor",
+        "docs"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": ".ProseMirror h2",
+        "settleMs": 1000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T14:02:49.641Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [16, 14, 24],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [2, 3, 4, 5, 10, 12, 16],
+        "radius": [4],
+        "accentCount": 2,
+        "accents": [
+          "#bc2727",
+          "#1b72f2"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f6f7f9",
+          "text": "#000000",
+          "mutedText": "#212529",
+          "border": "#ced4da",
+          "accent": "#bc2727"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "slash-menu",
+          "label": "Slash command menu",
+          "summary": "The block menu that opens when you type / on a line.",
+          "type": "command-menu",
+          "selector": "body",
+          "pad": 12,
+          "box": { "x": 0.3167, "y": 0.3149, "w": 0.2194, "h": 0.44 },
+          "boxPhone": { "x": 0.0513, "y": 0.3121, "w": 0.8103, "h": 0.4692 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/editor/components/slash-menu/command-list.tsx",
+            "line": 26,
+            "component": "CommandList",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/editor/components/slash-menu/command-list.tsx#L26"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "\"/\" pressed on an empty line: first command highlighted"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down three times",
+              "box": { "x": 0.3167, "y": 0.3049, "w": 0.2194, "h": 0.44 }
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth command",
+              "box": { "x": 0.3167, "y": 0.2282, "w": 0.2194, "h": 0.44 }
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"head\": only the heading commands remain",
+              "box": { "x": 0.3167, "y": 0.1515, "w": 0.2194, "h": 0.44 }
+            }
+          ],
+          "a11y": {
+            "role": "listbox",
+            "keyboard": [
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive tech", "pass": true },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
+              ],
+              "checkedAt": "2026-12-07T14:04:04.932Z"
+            }
+          }
+        },
+        {
+          "slug": "formatting-toolbar",
+          "label": "Formatting toolbar",
+          "summary": "A floating toolbar over selected text.",
+          "type": "toolbar",
+          "selector": "body",
+          "pad": 12,
+          "box": { "x": 0.2511, "y": 0.4322, "w": 0.3161, "h": 0.0667 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/editor/components/bubble-menu/bubble-menu.tsx",
+            "line": 55,
+            "component": "EditorBubbleMenu",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/editor/components/bubble-menu/bubble-menu.tsx#L55"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "A list item selected: the toolbar floats above it"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Bold button"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "toolbar-role", "check": "The buttons sit in a named toolbar", "pass": false, "note": "No named toolbar role around the buttons" },
+              { "id": "toggle-state", "check": "Format buttons expose whether they are on", "pass": false, "note": "Format buttons expose no pressed state" },
+              { "id": "buttons-named", "check": "Every icon button has an accessible name", "pass": false, "note": "1 icon buttons have no name" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T14:11:22.591Z"
+            }
+          }
+        },
+        {
+          "slug": "page-actions-menu",
+          "label": "Page actions menu",
+          "summary": "The header's … menu: copy, favourite, width, history, export, move, trash.",
+          "type": "dropdown-menu",
+          "selector": "body",
+          "pad": 12,
+          "box": { "x": 0.7986, "y": 0.1033, "w": 0.1764, "h": 0.6374 },
+          "boxPhone": { "x": 0.3128, "y": 0.1102, "w": 0.6513, "h": 0.6797 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/page/components/header/page-header-menu.tsx",
+            "line": 157,
+            "component": "PageActionMenu",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/components/header/page-header-menu.tsx#L157"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Page actions pressed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive tech", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back where it was", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
+              ],
+              "checkedAt": "2026-12-07T14:18:29.977Z"
+            }
+          }
+        },
+        {
+          "slug": "comment-thread",
+          "label": "Comment thread",
+          "summary": "A page comment with replies and a reply field.",
+          "type": "chat",
+          "selector": "body",
+          "pad": 8,
+          "box": { "x": 0.7736, "y": 0.1811, "w": 0.2097, "h": 0.4735 },
+          "boxPhone": { "x": 0.1641, "y": 0.2464, "w": 0.7744, "h": 0.5049 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/comment/components/comment-list-with-tabs.tsx",
+            "line": 35,
+            "component": "CommentListWithTabs",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/comment/components/comment-list-with-tabs.tsx#L35"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "A page comment with two replies and a reply field"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The reply field clicked",
+              "box": { "x": 0.7736, "y": 0.1811, "w": 0.2097, "h": 0.5157 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "buttons-named", "check": "Every icon button has an accessible name", "pass": false, "note": "1 icon buttons have no name" },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus mark", "pass": false, "note": "1 of 2 Tab stops show neither an outline nor a box-shadow (div \"Comment\")" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T14:12:50.511Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "navigation",
+      "title": "Page in the tree",
+      "route": "/s/ops/p/distress-calls-h3ERULOxUK",
+      "patterns": [
+        "docs",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": ".ProseMirror h2",
+        "settleMs": 1000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T14:02:56.130Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [16, 14, 24],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [2, 3, 4, 5, 10, 12, 16],
+        "radius": [4],
+        "accentCount": 2,
+        "accents": [
+          "#bc2727",
+          "#1b72f2"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f6f7f9",
+          "text": "#000000",
+          "mutedText": "#212529",
+          "border": "#ced4da",
+          "accent": "#bc2727"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "page-tree",
+          "label": "Page tree",
+          "summary": "A space's nested pages, with expand toggles, emoji and row actions.",
+          "type": "sidebar",
+          "selector": "body",
+          "pad": 8,
+          "box": { "x": 0.0014, "y": 0.2808, "w": 0.2056, "h": 0.3378 },
+          "boxPhone": { "x": 0.0051, "y": 0.2995, "w": 0.8872, "h": 0.3602 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/page/tree/components/doc-tree.tsx",
+            "line": 130,
+            "component": "DocTree",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/tree/components/doc-tree.tsx#L130"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Harbour handbook and Radio procedure unfolded; Opening checklist is the current page"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row: its menu and add buttons show"
+            }
+          ],
+          "a11y": {
+            "role": "tree",
+            "keyboard": [
+              { "id": "tree-arrows", "check": "Arrow Down moves focus to the next page in the tree", "pass": true },
+              { "id": "tree-expands", "check": "Arrow Right expands a collapsed page", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus mark", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T14:04:47.462Z"
+            }
+          }
+        },
+        {
+          "slug": "page-tree-menu",
+          "label": "Page row menu",
+          "summary": "The menu on a page row in the tree.",
+          "type": "dropdown-menu",
+          "selector": "body",
+          "pad": 12,
+          "box": { "x": 0.0944, "y": 0.3519, "w": 0.1556, "h": 0.32 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/page/tree/components/space-tree-node-menu.tsx",
+            "line": 50,
+            "component": "NodeMenu",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/tree/components/space-tree-node-menu.tsx#L50"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "A row's menu button pressed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
+              ],
+              "checkedAt": "2026-12-07T14:20:48.104Z"
+            }
+          }
+        },
+        {
+          "slug": "breadcrumbs",
+          "label": "Breadcrumbs",
+          "summary": "The page's ancestors above the document.",
+          "type": "navbar",
+          "selector": "body",
+          "pad": 12,
+          "box": { "x": 0.2222, "y": 0.0496, "w": 0.3134, "h": 0.0508 },
+          "boxPhone": { "x": 0, "y": 0.0492, "w": 0.1282, "h": 0.0616 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/page/components/breadcrumbs/breadcrumb.tsx",
+            "line": 33,
+            "component": "Breadcrumb",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/components/breadcrumbs/breadcrumb.tsx#L33"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Harbour handbook › Radio procedure › Distress calls"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the first crumb"
+            }
+          ],
+          "a11y": {
+            "role": "navigation",
+            "keyboard": [
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus mark", "pass": true },
+              { "id": "current-page-exposed", "check": "The current page is marked in the breadcrumbs", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T14:13:23.770Z"
+            }
+          }
+        },
+        {
+          "slug": "space-switcher",
+          "label": "Space switcher",
+          "summary": "Search and jump between spaces from the sidebar.",
+          "type": "combobox",
+          "selector": "body",
+          "pad": 40,
+          "box": { "x": 0, "y": 0.1239, "w": 0.2396, "h": 0.1988 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/space/components/sidebar/space-select.tsx",
+            "line": 117,
+            "component": "SpaceSelect",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/space/components/sidebar/space-select.tsx#L117"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The current space pressed: a search field over the other spaces"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second space"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Opening puts focus in the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back where it was", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T14:22:40.201Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "search",
+      "title": "Search",
+      "route": "/s/ops/p/harbour-handbook-Tr3K75XxMc",
+      "patterns": [
+        "search"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": ".ProseMirror h2",
+        "settleMs": 1000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T14:03:02.537Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [16, 14, 24],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [2, 3, 4, 5, 10, 12, 16],
+        "radius": [4],
+        "accentCount": 2,
+        "accents": [
+          "#bc2727",
+          "#1b72f2"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f6f7f9",
+          "text": "#000000",
+          "mutedText": "#212529",
+          "border": "#ced4da",
+          "accent": "#bc2727"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "search-spotlight",
+          "label": "Search",
+          "summary": "⌘K search across pages with filters and highlighted excerpts.",
+          "type": "command-menu",
+          "selector": "body",
+          "pad": 0,
+          "box": { "x": 0.2292, "y": 0.0889, "w": 0.5417, "h": 0.8222 },
+          "boxPhone": { "x": 0.05, "y": 0.0948, "w": 0.9, "h": 0.8104 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/search/components/search-spotlight.tsx",
+            "line": 24,
+            "component": "SearchSpotlight",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/search/components/search-spotlight.tsx#L24"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Typed \"check\": matching pages with the matched words in bold"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down three times"
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"checkzzz\": nothing matches",
+              "box": { "x": 0.2292, "y": 0.0889, "w": 0.5417, "h": 0.2153 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Opening puts focus in the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive tech", "pass": false, "note": "Focus stays in the input with no aria-activedescendant pointing at the highlighted row, and the row is not a selected option; the highlight is visual only" },
+              { "id": "enter-runs", "check": "Enter runs the highlighted row", "pass": false, "note": "Enter opened nothing" },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back where it was", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": false, "note": "The dialog has no aria-labelledby, aria-label or title, so it has no name" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T14:22:02.795Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "members",
+      "title": "Workspace members",
+      "route": "/settings/members",
+      "patterns": [
+        "table",
+        "settings"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "table tbody tr",
+        "settleMs": 1000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T14:03:09.068Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 11],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [10, 12, 16, 18],
+        "radius": [4],
+        "accentCount": 1,
+        "accents": [
+          "#0b60d8"
+        ],
+        "controlHeight": 31,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f6f7f9",
+          "text": "#000000",
+          "mutedText": "#495057",
+          "border": "#868e96",
+          "accent": "#0b60d8"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "members-table",
+          "label": "Members table",
+          "summary": "Workspace members with status, role picker and row actions.",
+          "type": "data-table",
+          "selector": "body",
+          "pad": 8,
+          "box": { "x": 0.2972, "y": 0.2453, "w": 0.6139, "h": 0.4235 },
+          "boxPhone": { "x": 0.0615, "y": 0.3797, "w": 0.9385, "h": 0.4516 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/workspace/components/members/components/workspace-members-table.tsx",
+            "line": 28,
+            "component": "WorkspaceMembersTable",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/workspace/components/members/components/workspace-members-table.tsx#L28"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Five made-up members with status and role"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third row"
+            }
+          ],
+          "a11y": {
+            "role": "table",
+            "keyboard": [
+              { "id": "rows-are-a-table", "check": "Rows and columns are exposed as a table", "pass": true },
+              { "id": "buttons-named", "check": "Every icon button has an accessible name", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus mark", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T14:12:11.730Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "space",
+      "title": "Space home",
+      "route": "/s/ops",
+      "patterns": [
+        "settings",
+        "docs"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "Not reviewed yet.",
+      "why": [],
+      "capture": {
+        "waitFor": "[role=tree]",
+        "settleMs": 1000,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T14:03:15.527Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 16, 12],
+        "fonts": [
+          "system-ui"
+        ],
+        "spacing": [2, 4, 10, 12, 16],
+        "radius": [4],
+        "accentCount": 1,
+        "accents": [
+          "#364fc7"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f6f7f9",
+          "text": "#000000",
+          "mutedText": "#4b5563",
+          "border": "#dee2e6",
+          "accent": "#364fc7"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "space-settings",
+          "label": "Space settings",
+          "summary": "A tabbed dialog for a space's members and details.",
+          "type": "dialog",
+          "selector": "body",
+          "pad": 0,
+          "box": { "x": 0.2917, "y": 0.1, "w": 0.4167, "h": 0.7689 },
+          "builtWith": null,
+          "notes": null,
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/client/src/features/space/components/settings-modal.tsx",
+            "line": 36,
+            "component": "SpaceSettingsModal",
+            "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/space/components/settings-modal.tsx#L36"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Space settings pressed"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The Settings tab chosen"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back where it was", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "landmark-no-duplicate-banner", "impact": "moderate", "nodes": 1, "help": "Document should not have more than one banner landmark" },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T14:20:14.852Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

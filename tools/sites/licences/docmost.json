@@ -1,0 +1,52 @@
+{
+  "site": "docmost",
+  "repo": "https://github.com/docmost/docmost",
+  "commit": "b1008701d2902a4189f411e274a337f600aee8fe",
+  "generatedAt": "2026-12-07T14:23:26.786Z",
+  "files": {
+    "apps/client/src/features/comment/components/comment-list-with-tabs.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/editor/components/bubble-menu/bubble-menu.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/editor/components/slash-menu/command-list.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/page/components/breadcrumbs/breadcrumb.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/page/components/header/page-header-menu.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/page/tree/components/doc-tree.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/page/tree/components/space-tree-node-menu.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/search/components/search-spotlight.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/space/components/settings-modal.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/space/components/sidebar/space-select.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "apps/client/src/features/workspace/components/members/components/workspace-members-table.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

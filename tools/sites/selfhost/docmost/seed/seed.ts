@@ -59,6 +59,7 @@ const SPACES: { name: string; slug: string; description: string; pages: Node[] }
       ]],
       ["🛠️", "Maintenance log", [["🪝", "Crane inspection"]]],
       ["📅", "Season calendar"],
+      ["📝", "Duty notes"],
       ["🧾", "Supplier notes"],
     ],
   },
@@ -110,7 +111,7 @@ async function main() {
         parentPageId,
         title,
         icon,
-        content: doc(title),
+        content: title === "Duty notes" ? "<p>Notes for the duty officer.</p>" : doc(title),
         format: "html",
       });
       handbook ||= page.id;

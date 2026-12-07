@@ -17,4 +17,6 @@ export async function login(page: Page): Promise<void> {
   await page.locator('input[type="password"]').fill(OWNER.password);
   await page.locator('button[type="submit"]').click();
   await page.waitForURL((url) => !url.pathname.startsWith("/login"), { timeout: 30_000 });
+  // Docmost starts light; "auto" makes the capture's colour scheme apply.
+  await page.evaluate(() => localStorage.setItem("mantine-color-scheme-value", "auto"));
 }

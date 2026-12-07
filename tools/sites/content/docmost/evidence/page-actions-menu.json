@@ -1,0 +1,356 @@
+{
+  "capturedAt": "2026-12-07T14:18:36.610Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/page/components/header/page-header-menu.tsx",
+      "line": 157,
+      "component": "PageActionMenu",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/components/header/page-header-menu.tsx#L157",
+      "text": "function PageActionMenu({ readOnly }: PageActionMenuProps) {"
+    },
+    "tagged": {
+      "path": "apps/client/src/features/page/components/header/page-header-menu.tsx",
+      "line": 126,
+      "component": "PageHeaderMenu",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/components/header/page-header-menu.tsx#L126",
+      "element": "ActionIcon",
+      "text": "<ActionIcon",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "editor.page-actions-menu.default.light.webp",
+      "box": {
+        "x": 0.7986,
+        "y": 0.1033,
+        "w": 0.1764,
+        "h": 0.6374
+      },
+      "rect": {
+        "x": 1162,
+        "y": 105,
+        "width": 230,
+        "height": 549.703125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.923,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "editor.page-actions-menu.default.dark.webp",
+      "box": {
+        "x": 0.7986,
+        "y": 0.1033,
+        "w": 0.1764,
+        "h": 0.6374
+      },
+      "rect": {
+        "x": 1162,
+        "y": 105,
+        "width": 230,
+        "height": 549.703125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2e2e2e",
+        "observed": "#2e2e2e",
+        "share": 0.91,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "editor.page-actions-menu.default.phone.webp",
+      "box": {
+        "x": 0.3128,
+        "y": 0.1102,
+        "w": 0.6513,
+        "h": 0.6797
+      },
+      "rect": {
+        "x": 134,
+        "y": 105,
+        "width": 230,
+        "height": 549.703125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.919,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "editor.page-actions-menu.hover.light.webp",
+      "box": {
+        "x": 0.7986,
+        "y": 0.1033,
+        "w": 0.1764,
+        "h": 0.6374
+      },
+      "rect": {
+        "x": 1162,
+        "y": 105,
+        "width": 230,
+        "height": 549.703125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.923,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "editor.page-actions-menu.hover.dark.webp",
+      "box": {
+        "x": 0.7986,
+        "y": 0.1033,
+        "w": 0.1764,
+        "h": 0.6374
+      },
+      "rect": {
+        "x": 1162,
+        "y": 105,
+        "width": 230,
+        "height": 549.703125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2e2e2e",
+        "observed": "#2e2e2e",
+        "share": 0.854,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "",
+        "inPart": true,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves the highlight back",
+      "pass": true
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed to assistive tech",
+      "pass": true,
+      "observed": {
+        "activeDescendant": null,
+        "highlightedId": null,
+        "highlightedRole": "menuitem",
+        "highlightedAriaSelected": null,
+        "focusOnHighlighted": true
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back where it was",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Page actions",
+        "inPart": false,
+        "isTrigger": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 1,
+        "targets": [
+          "#mantine-cer2zrmwv-dropdown"
+        ]
+      }
+    ],
+    "passes": 20,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T14:18:29.977Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24.8px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e9ecef"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.05) 0px 1px 3px 0px, rgba(0, 0, 0, 0.05) 0px 36px 28px -7px, rgba(0, 0, 0, 0.04) 0px 17px 17px -7px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "549.7px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "230px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#2e2e2e",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #424242",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "opacity",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T14:18:30.009Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0698,
+          "y": 0.0324,
+          "w": 0.8603,
+          "h": 0.937
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0698,
+          "y": 0.0324,
+          "w": 0.8603,
+          "h": 0.937
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/editor.page-actions-menu.keys.light.webm",
+      "frames": [
+        "recordings/editor.page-actions-menu.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 3999
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Page actions, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T14:18:36.610Z"
+  },
+  "refusedHosts": []
+}
