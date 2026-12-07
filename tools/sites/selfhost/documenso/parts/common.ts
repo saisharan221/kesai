@@ -258,7 +258,8 @@ export function menuChecks(o: {
         const rows = [...(m?.querySelectorAll(item) ?? [])];
         const h =
           rows.find((r) => r.contains(document.activeElement)) ??
-          rows.find((r) => r.hasAttribute("data-highlighted"));
+          rows.find((r) => r.hasAttribute("data-highlighted")) ??
+          rows.find((r) => r.getAttribute("data-selected") === "true" || r.getAttribute("aria-selected") === "true");
         return (h?.textContent ?? "").trim();
       },
       { menu: o.menu, item: o.item },
