@@ -47,6 +47,12 @@ export function useGooFill<T extends HTMLElement>({
     const el = ref.current;
     if (!el || reduceMotion()) return;
     const nodes = Array.from(el.querySelectorAll<HTMLSpanElement>("[data-goo-body]"));
+    const mass = el.querySelector<HTMLSpanElement>(".goo-mass");
+    // The filter is attached only while there's a fill to draw: an empty button costs nothing,
+    // even while the page around it animates.
+    const paint = (on: boolean) => {
+      if (mass) mass.style.filter = on ? `url(#${filterId})` : "";
+    };
     let bodies: Body[] = [];
     let h = 0;
     const maxDelay = Math.max(...ORDER.slice(0, pills)) * DELAY_MS;
@@ -111,6 +117,7 @@ export function useGooFill<T extends HTMLElement>({
       }
       el.toggleAttribute("data-full", level / pills > 0.6);
       raf = moving || filled ? requestAnimationFrame(step) : 0;
+      if (!raf) paint(false);
     };
 
     const want = (key: string, on: boolean) => {
@@ -120,6 +127,7 @@ export function useGooFill<T extends HTMLElement>({
       if (next === filled) return;
       filled = next;
       since = performance.now();
+      paint(true);
       if (!raf) {
         last = since;
         raf = requestAnimationFrame(step);
@@ -128,13 +136,21 @@ export function useGooFill<T extends HTMLElement>({
     control.current = { want };
 
     // The highlight sits above and follows the pointer, so the gloss slides across the surface.
+    let rect: DOMRect | null = null;
     const aim = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
+      rect ??= el.getBoundingClientRect();
+      const r = rect;
       light.current?.setAttribute("x", String(Math.round(e.clientX - r.left)));
       light.current?.setAttribute("y", String(Math.round(e.clientY - r.top - h)));
     };
-    const enter = () => want("hover", true);
-    const leave = () => want("hover", false);
+    const enter = () => {
+      rect = el.getBoundingClientRect();
+      want("hover", true);
+    };
+    const leave = () => {
+      rect = null;
+      want("hover", false);
+    };
     const focus = () => want("focus", el.matches(":focus-visible"));
     const blurred = () => want("focus", false);
 
@@ -155,7 +171,7 @@ export function useGooFill<T extends HTMLElement>({
       el.removeEventListener("focus", focus);
       el.removeEventListener("blur", blurred);
     };
-  }, [pills, bubbles]);
+  }, [pills, bubbles, filterId]);
 
   useEffect(() => {
     control.current?.want("hold", hold);
@@ -166,10 +182,11 @@ export function useGooFill<T extends HTMLElement>({
       <svg className="goo-defs" aria-hidden="true" focusable="false">
         <filter
           id={filterId}
-          x="-20%"
-          y="-60%"
-          width="140%"
-          height="220%"
+          // Just past the button (enough for the blur at its edges): everything beyond is clipped.
+          x="-8%"
+          y="-25%"
+          width="116%"
+          height="150%"
           colorInterpolationFilters="sRGB"
         >
           {/* Fuse: blur the bodies together, then cut the alpha back to a crisp edge. */}
@@ -196,12 +213,7 @@ export function useGooFill<T extends HTMLElement>({
           <feComposite in="goo" in2="gloss" operator="arithmetic" k1="0" k2="1" k3="0.85" k4="0" />
         </filter>
       </svg>
-      <span
-        className="goo-mass"
-        data-tone={tone}
-        style={{ filter: `url(#${filterId})` }}
-        aria-hidden="true"
-      >
+      <span className="goo-mass" data-tone={tone} aria-hidden="true">
         {Array.from({ length: pills + bubbles }, (_, i) => (
           <span key={i} data-goo-body="" className={i >= pills ? "goo-bubble" : "goo-pill"} />
         ))}
