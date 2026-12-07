@@ -1,0 +1,52 @@
+{
+  "site": "calcom",
+  "screen": "availability",
+  "part": "weekly-schedule",
+  "title": "Cal.com-style weekly hours editor",
+  "description": "A switch per weekday with its name; on days show start and end times picked from a 15-minute list, a button to add a range and one to copy the day's times to other days. Keyboard-driven time lists, named fields and buttons.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "time-fields-named",
+      "note": "Each time field is a combobox named with its day and end: \"Monday start time\", \"Monday end time\" (\", range 2\" for extra ranges)."
+    },
+    {
+      "check": "buttons-named",
+      "note": "The icon buttons carry their names: \"Add time range for Monday\", \"Copy Monday's times\", \"Remove time range\"."
+    },
+    {
+      "check": "button-name",
+      "note": "axe button-name (critical) passes: no icon-only button is left without a name."
+    },
+    {
+      "check": "label",
+      "note": "axe label (critical) passes: every time field and copy-menu checkbox has a label."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/weekly-schedule.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-popover@^1.1.6", "lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "calcom-weekly-schedule.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "weekly-schedule.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/weekly-schedule.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <WeeklySchedule /> keeps its own value (Mon-Fri 09:00-17:00). Pass value and onChange to own it; weekStart, timeFormat, step and labels to adjust it.",
+  "theme": "Cal.com's measured light and dark looks as scoped --kws-* variables on the card and its menus; dark follows .dark on <html>, or the system setting when <html> has neither class."
+}
