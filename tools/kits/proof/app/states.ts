@@ -379,6 +379,17 @@ export const STATES: Record<string, Record<string, Step[]>> = {
     ],
     filled: [{ type: INPUT, text: "avail" }],
   },
+  "docmost/slash-menu": {
+    selected: [
+      {
+        key: INPUT,
+        code: "ArrowDown",
+        until: withText('[data-kesai-item][aria-selected="true"]', "Heading 2"),
+      },
+    ],
+    hover: [{ point: withText("[data-kesai-item]", "Heading 2") }],
+    filled: [{ type: INPUT, text: "head" }],
+  },
   "calcom/event-type-menu": {
     hover: [{ click: q("[data-kesai-trigger]") }, { hover: TARGET("hover") }],
     focus: [{ click: q("[data-kesai-trigger]") }, { focus: TARGET("focus") }],

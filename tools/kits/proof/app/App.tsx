@@ -16,6 +16,7 @@ import CalcomNewEventTypeDemo from "./demos/calcom-new-event-type";
 import CalcomRejectDialogDemo from "./demos/calcom-reject-dialog";
 import CalcomShellSidebarDemo from "./demos/calcom-shell-sidebar";
 import CalcomWeeklyScheduleDemo from "./demos/calcom-weekly-schedule";
+import DocmostSlashMenuDemo from "./demos/docmost-slash-menu";
 import DocumensoCommandMenuDemo from "./demos/documenso-command-menu";
 import DocumensoDocumentsTableDemo from "./demos/documenso-documents-table";
 import DocumensoRecipientsEditorDemo from "./demos/documenso-recipients-editor";
@@ -89,6 +90,7 @@ const TITLES: Record<string, string> = {
   "calcom/weekly-schedule": "Cal.com weekly hours",
   "calcom/date-override": "Cal.com date override",
   "calcom/command-menu": "Cal.com command menu",
+  "docmost/slash-menu": "Docmost slash menu",
   "calcom/event-type-menu": "Cal.com event type menu",
   "calcom/bookings-tabs": "Cal.com bookings tabs",
   "calcom/reject-dialog": "Cal.com reject dialog",
@@ -143,6 +145,7 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "calcom/weekly-schedule": CalcomWeeklyScheduleDemo,
   "calcom/date-override": CalcomDateOverrideDemo,
   "calcom/command-menu": CalcomCommandMenuDemo,
+  "docmost/slash-menu": DocmostSlashMenuDemo,
   "calcom/event-type-menu": CalcomEventTypeMenuDemo,
   "calcom/bookings-tabs": CalcomBookingsTabsDemo,
   "calcom/reject-dialog": CalcomRejectDialogDemo,
