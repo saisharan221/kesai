@@ -3,7 +3,7 @@
   "name": "Documenso",
   "url": "https://documenso.com",
   "category": "productivity",
-  "summary": "Open-source document signing: a documents table with status filters, an envelope editor for recipients and fields, and a signing page with a signature pad.",
+  "summary": "Open-source e-signing: documents, an envelope editor and a signature pad.",
   "ossAlternativeTo": "DocuSign",
   "captureMethod": "self-hosted",
   "licence": "AGPL-3.0",
