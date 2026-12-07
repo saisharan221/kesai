@@ -16,7 +16,7 @@ export interface AuthenticatedPrincipal {
   userId: string;
   clientId?: string;
   scopes: string[];
-  tokenType: "jwt" | "oauth_token" | "agent_token";
+  tokenType: "jwt" | "oauth_token" | "agent_token" | "upload_token";
 }
 
 export interface AgentTokenRecord {
@@ -58,8 +58,14 @@ export function clearJwksCache() {
   agentTokenCache.clear();
 }
 
+const UPLOAD_BEARER_TOKEN_RE = /^kdu_[0-9a-f]{32}$/;
+
 export function isAgentBearerToken(token: string): boolean {
   return token.startsWith("ksm_") && token.length >= 20 && token.length <= 256;
+}
+
+export function isUploadBearerToken(token: string): boolean {
+  return UPLOAD_BEARER_TOKEN_RE.test(token);
 }
 
 async function sha256Hex(value: string): Promise<string> {
