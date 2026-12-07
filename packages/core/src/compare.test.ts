@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import {
+  contentOffset,
   FRAME_HEIGHT,
   factsLine,
   isOverlayEntry,
@@ -67,5 +68,28 @@ describe("standardStage", () => {
     );
     expect(isOverlayEntry({ autoOpen: true })).toBe(true);
     expect(isOverlayEntry({ componentType: "button" })).toBe(false);
+  });
+});
+
+describe("contentOffset", () => {
+  const content = { top: 37, height: 300 };
+
+  it("centres the measured component in the stage", () => {
+    // 500 stage, 300 content: 100 above and below, so the frame moves up 37 then down 100.
+    expect(contentOffset({ content }, "desktop", 500)).toBe(63);
+  });
+
+  it("pins tall content just below the top padding", () => {
+    expect(contentOffset({ content: { top: 37, height: 480 } }, "desktop", 500)).toBe(-5);
+  });
+
+  it("has no opinion without a measurement or on phone", () => {
+    expect(contentOffset({}, "desktop", 500)).toBeNull();
+    expect(contentOffset({ content }, "phone", 500)).toBeNull();
+  });
+
+  it("sizes the stage from measured content", () => {
+    const e = { height: { desktop: 900, phone: 900 }, content: { top: 0, height: 200 } };
+    expect(standardStage([e], "desktop")).toBe(264);
   });
 });

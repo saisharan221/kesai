@@ -317,6 +317,8 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
   const desktopHeight = p.autoOpen
     ? Math.max(p.heightDesktop ?? MIN_STAGE, 480)
     : (p.heightDesktop ?? MIN_STAGE);
+  // The box of the thumbnail the tile actually shows (open state when it auto-opens).
+  const box = p.autoOpen ? p.frame?.open : p.frame?.closed;
   return {
     id: p.id,
     lib: p.librarySlug,
@@ -350,6 +352,7 @@ export function toEntry(p: Preview, lib: Library | null): CompareEntry {
     },
     featured: lib?.featured ?? false,
     autoOpen: p.autoOpen,
+    ...(box ? { content: { top: box.y, height: box.h } } : {}),
     ...(p.tone ? { tone: p.tone } : {}),
     logo: previewAsset(lib?.logoUrl) || null,
   };

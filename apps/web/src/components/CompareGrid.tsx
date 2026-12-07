@@ -8,6 +8,7 @@ import {
   bundleSource,
   type CompareEntry,
   type CompareView,
+  contentOffset,
   FRAME_HEIGHT,
   factsLine,
   isOverlayEntry,
@@ -858,16 +859,26 @@ function Tile({
   // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
   const scaled = (px: number) => `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
   const own = Math.min(FRAME_HEIGHT, Math.max(48, e.height[view] ?? MIN_STAGE));
+  // Measured previews put the component itself in the middle of the shared stage, so every
+  // library's component lands in the same place. Computed from the shared stage (not this tile's
+  // grown one), so the component never moves while the reader uses it.
+  const offset = contentOffset(e, view, stageHeight);
   // Every tile shares the comparison's stage; it only grows past it once the reader opens something
   // taller (a calendar, a menu) inside this preview.
   const stageH = Math.min(
     FRAME_HEIGHT,
-    Math.max(stageHeight, touched && reported ? reported + 32 : 0),
+    Math.max(stageHeight, touched && reported ? Math.max(0, offset ?? 0) + reported + 32 : 0),
   );
-  // Overlays sit at the top with room below to open into; everything else is centred.
-  const anchorTop = isOverlayEntry(e);
-  // The subgrid row stretches every stage to the tallest in its row; the preview sits centred.
-  const topCss = anchorTop ? "0px" : `max(0px, calc(50% - ${scaled(own)} / 2 - ${scaled(16)}))`;
+  // Unmeasured: overlays sit at the top with room below to open into; everything else is centred
+  // on its reported height. The subgrid row stretches every stage to the tallest in its row.
+  const topCss =
+    offset !== null
+      ? offset >= 0
+        ? scaled(offset)
+        : `calc(-1 * ${scaled(-offset)})`
+      : isOverlayEntry(e)
+        ? "0px"
+        : `max(0px, calc(50% - ${scaled(own)} / 2 - ${scaled(16)}))`;
   const thumbWidthCss =
     view === "phone"
       ? `min(${logical}px, 100%)`

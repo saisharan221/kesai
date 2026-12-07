@@ -1,0 +1,1 @@
+ALTER TABLE "app"."previews" ADD COLUMN "frame" jsonb;

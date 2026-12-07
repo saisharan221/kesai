@@ -3,6 +3,7 @@ import type {
   LicenceClass,
   PreviewCredit,
   PreviewFacts,
+  PreviewFrame,
   PreviewTone,
   SubmissionKind,
   SubmissionStatus,
@@ -118,6 +119,8 @@ export const previews = appSchema.table(
     facts: jsonb("facts").$type<PreviewFacts>(),
     credit: jsonb("credit").$type<PreviewCredit>(),
     tone: jsonb("tone").$type<PreviewTone>(),
+    /** Content boxes of the desktop thumbnails, so tiles can centre the component itself. */
+    frame: jsonb("frame").$type<PreviewFrame>(),
     installCmd: text("install_cmd"),
     sourceFile: text("source_file"),
     autoOpen: boolean("auto_open").notNull().default(false),
