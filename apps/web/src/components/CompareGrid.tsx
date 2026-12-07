@@ -78,6 +78,9 @@ function originOf(url: string): string {
   }
 }
 
+/** How long the pointer rests on a tile before it loads live. */
+const HOVER_INTENT_MS = 140;
+
 const reducedMotion = () =>
   typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -170,26 +173,31 @@ export function CompareGrid({
     return () => window.removeEventListener("message", onMessage);
   }, [origin, view]);
 
-  // Tiles in the same row share a stage height (so fact rows align). Columns are measured.
-  const [cols, setCols] = useState(1);
+  // A preview frame that takes focus on its own (a demo calling focus() as it boots) would steal
+  // the keyboard from the page, so arrows and space stop scrolling. Focus a frame only gets from
+  // the reader (pointer over its tile, or Tab) stays; anything else is handed back to the page.
   useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const measure = () =>
-      setCols(
-        Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length),
-      );
-    const ro = new ResizeObserver(measure);
-    ro.observe(grid);
-    measure();
-    return () => ro.disconnect();
+    let lastTab = 0;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab") lastTab = performance.now();
+    };
+    const onBlur = () => {
+      setTimeout(() => {
+        const el = document.activeElement;
+        if (!(el instanceof HTMLIFrameElement) || !gridRef.current?.contains(el)) return;
+        const tile = el.closest<HTMLElement>("[data-entry]");
+        if (tile?.matches(":hover") || performance.now() - lastTab < 400) return;
+        holdScroll();
+        el.blur();
+      }, 0);
+    };
+    document.addEventListener("keydown", onKey, true);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      document.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("blur", onBlur);
+    };
   }, []);
-  const ownHeight = (e: CompareEntry) =>
-    Math.min(FRAME_HEIGHT, Math.max(48, heights[`${e.id}:${view}`] ?? e.height[view] ?? MIN_STAGE));
-  const rowHeight = (i: number) => {
-    const start = i - (i % cols);
-    return Math.max(MIN_STAGE, ...visible.slice(start, start + cols).map((x) => ownHeight(x) + 32));
-  };
 
   const post = useCallback(
     (type: FrameMessage) => {
@@ -362,9 +370,11 @@ export function CompareGrid({
       <ul
         ref={gridRef}
         aria-label={`${typeLabel} previews`}
+        // Each tile spans its own header, stage and fact rows on a shared subgrid, so tiles in a
+        // row line up in plain CSS: right from the server render, with no measuring after load.
         className={cn(
           "grid grid-cols-1",
-          stage ? "gap-4" : view === "desktop" ? "gap-x-6 gap-y-14" : "gap-x-5 gap-y-12",
+          stage ? "gap-x-4 gap-y-6" : view === "desktop" ? "gap-x-6 gap-y-14" : "gap-x-5 gap-y-12",
           view === "desktop"
             ? "lg:grid-cols-2"
             : stage
@@ -379,8 +389,7 @@ export function CompareGrid({
             index={i}
             view={view}
             mode={mode}
-            content={rowHeight(i)}
-            own={ownHeight(e)}
+            reported={heights[`${e.id}:${view}`]}
             origin={origin}
             themeParam={e.adapter === "registry" ? themeParam : null}
             themeOn={Boolean(theme)}
@@ -697,10 +706,8 @@ interface TileProps {
   index: number;
   view: CompareView;
   mode: PreviewMode;
-  /** Shared row stage height (logical px). */
-  content: number;
-  /** This tile's own content height (logical px), used to centre it inside the row's stage. */
-  own: number;
+  /** Height the live frame last reported (logical px). Used only once the reader interacts. */
+  reported?: number;
   origin: string;
   themeParam: string | null;
   themeOn: boolean;
@@ -714,8 +721,7 @@ function Tile({
   index,
   view,
   mode,
-  content,
-  own,
+  reported,
   origin,
   themeParam,
   themeOn,
@@ -738,6 +744,9 @@ function Tile({
   // Bumped by Retry: remounts the frame so it loads from scratch.
   const [attempt, setAttempt] = useState(0);
   const stalled = useStalled(live && !ready, attempt);
+  // The stage keeps its build-time size until the reader works the preview (clicks into it, tabs
+  // in, or opens it): a frame booting up must never resize tiles and move the page under them.
+  const [touched, setTouched] = useState(false);
 
   const src = previewSrc(e.path, { mode, theme: themeParam });
   const canGoLive = Boolean(src && origin);
@@ -763,26 +772,15 @@ function Tile({
   useEffect(() => () => releaseSlot(e.id), [e.id]);
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
-  // Live after 600ms in view (budget permitting), or right away on hover or focus.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        clearTimeout(timer);
-        if (entry?.isIntersecting && entry.intersectionRatio > 0.5) {
-          timer = setTimeout(() => goLive(), 600);
-        }
-      },
-      { threshold: [0, 0.5, 1] },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      clearTimeout(timer);
-    };
-  }, [goLive]);
+  // Live on hover intent or focus only. Tiles never swap on their own while the page scrolls:
+  // a pointer resting for a beat means interest, one passing over on the way down doesn't.
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  const onPointerEnter = () => {
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => goLive(), HOVER_INTENT_MS);
+  };
+  const onPointerLeave = () => clearTimeout(hoverTimer.current);
 
   // Stage width → scale.
   useEffect(() => {
@@ -805,6 +803,7 @@ function Tile({
     const r = ref.current.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
     if (!goLive(true)) return;
+    setTouched(true);
     if (readyRef.current) {
       frameRef.current?.contentWindow?.postMessage({ type: "cmp:open" }, origin);
       pendingOpen.current = false;
@@ -844,12 +843,18 @@ function Tile({
   const thumb = view === "phone" ? e.thumbs.phone : e.thumbs[mode];
   // Sized in CSS (container query units) so server HTML has the right geometry before hydration.
   const scaled = (px: number) => `min(${px}px, ${((px / logical) * 100).toFixed(3)}cqw)`;
-  const topCss = `max(0px, calc((${scaled(content)} - ${scaled(own)}) / 2 - ${scaled(16)}))`;
+  const base = e.height[view] ?? MIN_STAGE;
+  const own = Math.min(
+    FRAME_HEIGHT,
+    Math.max(48, touched && reported ? Math.max(base, reported) : base),
+  );
+  // The subgrid row stretches every stage to the tallest in its row; the preview sits centred.
+  const topCss = `max(0px, calc(50% - ${scaled(own)} / 2 - ${scaled(16)}))`;
   const thumbWidthCss =
     view === "phone"
       ? `min(${logical}px, 100%)`
       : `min(${THUMB_CAPTURE_WIDTH}px, ${((THUMB_CAPTURE_WIDTH / logical) * 100).toFixed(3)}%)`;
-  const base = factsLine(e)[0];
+  const headless = factsLine(e)[0];
   const openLicence = OPEN_LICENCE.test(e.licence);
 
   const copyCode = async () => {
@@ -880,11 +885,17 @@ function Tile({
       ref={ref}
       data-entry={e.id}
       aria-label={`${e.library}: ${e.title}`}
-      onPointerEnter={() => goLive()}
-      onFocus={() => goLive()}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onFocus={(event) => {
+        goLive();
+        // Focus inside the live frame means the reader is working the preview.
+        if (event.target instanceof HTMLIFrameElement) setTouched(true);
+      }}
       className={cn(
-        "group/tile flex min-w-0 flex-col [container-type:inline-size]",
-        compact ? "rounded-tile" : "rounded-card",
+        // No container-type here: its layout containment would switch the subgrid off.
+        "group/tile grid min-w-0 grid-rows-subgrid gap-y-0",
+        compact ? "row-span-2 rounded-tile" : "row-span-3 rounded-card",
       )}
     >
       <header
@@ -918,15 +929,20 @@ function Tile({
       <div
         ref={stageRef}
         className={cn(
-          "relative overflow-hidden bg-stage shadow-tile ring-1 ring-transparent transition-[height,box-shadow] duration-300 ease-out group-hover/tile:shadow-lift group-hover/tile:ring-line-strong group-focus-within/tile:ring-line-strong motion-reduce:transition-none",
+          "relative overflow-hidden bg-stage shadow-tile ring-1 ring-transparent transition-shadow duration-300 [container-type:inline-size] ease-out group-hover/tile:shadow-lift group-hover/tile:ring-line-strong group-focus-within/tile:ring-line-strong motion-reduce:transition-none",
           compact ? "rounded-tile" : "rounded-card",
         )}
         // Painted in the preview's own background so the thumbnail and frame blend into the stage.
         style={{
-          height: scaled(content),
           backgroundColor: e.tone?.[view === "phone" && !ready ? "light" : mode],
         }}
       >
+        {/* Sets the stage's own height in the stage's width units; the row may stretch it taller. */}
+        <div
+          aria-hidden="true"
+          className="transition-[height] duration-300 ease-out motion-reduce:transition-none"
+          style={{ height: scaled(Math.max(MIN_STAGE, own + 32)) }}
+        />
         {thumb ? (
           <img
             src={thumb}
@@ -969,7 +985,7 @@ function Tile({
               width: logical,
               height:
                 e.autoOpen && view === "desktop"
-                  ? Math.min(FRAME_HEIGHT, Math.max(content, 540))
+                  ? Math.min(FRAME_HEIGHT, Math.max(own + 32, 540))
                   : FRAME_HEIGHT,
               transform: `scale(${scale})`,
               left: width ? Math.max(0, (width - logical * scale) / 2) : 0,
@@ -985,7 +1001,10 @@ function Tile({
           <LiveCue
             live={live}
             ready={ready}
-            onActivate={() => goLive(true)}
+            onActivate={() => {
+              setTouched(true);
+              goLive(true);
+            }}
             stalled={stalled}
             onRetry={() => {
               setReady(false);
@@ -1002,75 +1021,78 @@ function Tile({
       </div>
 
       {!compact && (
-        <div className="flex items-start gap-3 px-1 pt-4">
-          <details className="group min-w-0 flex-1 text-meta">
-            <summary className="flex min-h-8 min-w-0 cursor-pointer list-none items-center gap-3 text-fg-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
-              <span className="flex min-w-0 flex-wrap items-center gap-1.5">
-                <span className={cn(factPill, "font-medium text-fg")} title="Headless base">
-                  {base}
-                </span>
-                <span
-                  className={cn(factPill, openLicence && "bg-accent-soft text-accent-ink")}
-                  title={`Licence: ${e.licence}`}
-                >
-                  {e.licence}
-                </span>
-                {e.sizeKB ? (
-                  <span className={cn(factPill, "font-mono tabular-nums")} title="Gzipped size">
-                    {e.sizeKB} KB
+        // Facts and install share the last subgrid row, so opening Details only grows this tile.
+        <div className="flex min-w-0 flex-col [container-type:inline-size]">
+          <div className="flex items-start gap-3 px-1 pt-4">
+            <details className="group min-w-0 flex-1 text-meta">
+              <summary className="flex min-h-8 min-w-0 cursor-pointer list-none items-center gap-3 text-fg-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
+                <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+                  <span className={cn(factPill, "font-medium text-fg")} title="Headless base">
+                    {headless}
                   </span>
-                ) : null}
+                  <span
+                    className={cn(factPill, openLicence && "bg-accent-soft text-accent-ink")}
+                    title={`Licence: ${e.licence}`}
+                  >
+                    {e.licence}
+                  </span>
+                  {e.sizeKB ? (
+                    <span className={cn(factPill, "font-mono tabular-nums")} title="Gzipped size">
+                      {e.sizeKB} KB
+                    </span>
+                  ) : null}
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-fg-subtle group-hover:text-fg-muted">
+                  <span className="@max-[18rem]:sr-only">Details</span>
+                  <Icon
+                    name="chevronDown"
+                    size={14}
+                    className="transition-transform duration-200 group-open:rotate-180"
+                  />
+                </span>
+              </summary>
+              <div className="mt-3 rounded-tile bg-surface p-4">
+                <EntryFacts entry={e} />
+                <button
+                  type="button"
+                  className={button("secondary", "sm", "mt-4")}
+                  onClick={copyCode}
+                  disabled={copying || !e.sourceFile}
+                  data-tip="Copies every file, with a credit header"
+                >
+                  <Icon name="code" size={14} />
+                  Copy code
+                </button>
+              </div>
+            </details>
+          </div>
+          {e.install && (
+            <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-2 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
+              <span
+                aria-hidden="true"
+                className="shrink-0 font-mono text-xs text-fg-subtle select-none"
+              >
+                $
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-fg-subtle group-hover:text-fg-muted">
-                <span className="@max-[18rem]:sr-only">Details</span>
-                <Icon
-                  name="chevronDown"
-                  size={14}
-                  className="transition-transform duration-200 group-open:rotate-180"
-                />
-              </span>
-            </summary>
-            <div className="mt-3 rounded-tile bg-surface p-4">
-              <EntryFacts entry={e} />
+              <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={e.install}>
+                {e.install}
+              </code>
               <button
                 type="button"
-                className={button("secondary", "sm", "mt-4")}
-                onClick={copyCode}
-                disabled={copying || !e.sourceFile}
-                data-tip="Copies every file, with a credit header"
+                onClick={copyInstall}
+                aria-label={
+                  copiedInstall ? "Install command copied" : `Copy install command: ${e.install}`
+                }
+                className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
               >
-                <Icon name="code" size={14} />
-                Copy code
+                <Icon
+                  name={copiedInstall ? "check" : "copy"}
+                  size={13}
+                  className={cn(copiedInstall && "text-accent-ink")}
+                />
               </button>
             </div>
-          </details>
-        </div>
-      )}
-      {!compact && e.install && (
-        <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-2 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
-          <span
-            aria-hidden="true"
-            className="shrink-0 font-mono text-xs text-fg-subtle select-none"
-          >
-            $
-          </span>
-          <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={e.install}>
-            {e.install}
-          </code>
-          <button
-            type="button"
-            onClick={copyInstall}
-            aria-label={
-              copiedInstall ? "Install command copied" : `Copy install command: ${e.install}`
-            }
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
-          >
-            <Icon
-              name={copiedInstall ? "check" : "copy"}
-              size={13}
-              className={cn(copiedInstall && "text-accent-ink")}
-            />
-          </button>
+          )}
         </div>
       )}
     </li>
