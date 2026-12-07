@@ -11,7 +11,9 @@ import { CHECKS } from "./suite.ts";
 import "./colourpicker.ts";
 import "./commandbar.ts";
 import "./datepicker.ts";
+import "./disclosure.ts";
 import "./nav.ts";
+import "./presets.ts";
 import "./toolbar.ts";
 
 export interface RecordedCheck {

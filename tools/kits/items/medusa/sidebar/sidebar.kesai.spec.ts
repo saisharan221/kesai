@@ -919,21 +919,21 @@ Object.assign(CHECKS, NAV_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "nav-named",
-    "check": "The sidebar is a navigation landmark, named when there are several"
+    id: "nav-named",
+    check: "The sidebar is a navigation landmark, named when there are several",
   },
   {
-    "id": "current-page-exposed",
-    "check": "The current page's link is marked aria-current"
+    id: "current-page-exposed",
+    check: "The current page's link is marked aria-current",
   },
   {
-    "id": "links-reachable",
-    "check": "Tab reaches every link"
+    id: "links-reachable",
+    check: "Tab reaches every link",
   },
   {
-    "id": "focus-visible",
-    "check": "Every Tab stop shows a focus indicator"
-  }
+    id: "focus-visible",
+    check: "Every Tab stop shows a focus indicator",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -947,7 +947,12 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Sidebar behaviour (kesai medusa/sidebar)", () => {

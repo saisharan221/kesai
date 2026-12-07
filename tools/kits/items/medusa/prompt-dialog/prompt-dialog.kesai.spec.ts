@@ -801,33 +801,33 @@ export async function runCheck(
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "open-moves-focus",
-    "check": "Opening moves focus into the dialog"
+    id: "open-moves-focus",
+    check: "Opening moves focus into the dialog",
   },
   {
-    "id": "dialog-named",
-    "check": "The dialog has an accessible name"
+    id: "dialog-named",
+    check: "The dialog has an accessible name",
   },
   {
-    "id": "focus-trapped",
-    "check": "Tab and Shift+Tab keep focus inside the dialog"
+    id: "focus-trapped",
+    check: "Tab and Shift+Tab keep focus inside the dialog",
   },
   {
-    "id": "tab-reaches-all",
-    "check": "Tab reaches Cancel and Delete"
+    id: "tab-reaches-all",
+    check: "Tab reaches Cancel and Delete",
   },
   {
-    "id": "escape-closes",
-    "check": "Escape closes the dialog"
+    id: "escape-closes",
+    check: "Escape closes the dialog",
   },
   {
-    "id": "escape-restores-focus",
-    "check": "After Escape, focus returns to the ⋯ button that opened the menu"
+    id: "escape-restores-focus",
+    check: "After Escape, focus returns to the ⋯ button that opened the menu",
   },
   {
-    "id": "focus-visible",
-    "check": "Cancel and Delete show a visible focus ring"
-  }
+    id: "focus-visible",
+    check: "Cancel and Delete show a visible focus ring",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -841,7 +841,12 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Delete prompt behaviour (kesai medusa/prompt-dialog)", () => {

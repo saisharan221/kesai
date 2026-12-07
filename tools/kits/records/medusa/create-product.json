@@ -17,7 +17,7 @@
   ],
   "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
   "wiring": "Open <CreateProductModal> from your Create button and save in onSubmit(formData, intent); pass the Organize and Variants steps as `organize` and `variants`.",
-  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
   "sourceFiles": [
     "packages/admin/dashboard/src/routes/products/product-create/product-create.tsx",
     "packages/admin/dashboard/src/routes/products/product-create/components/product-create-form/product-create-form.tsx",
@@ -63,5 +63,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:7d3e2a725f72ec9b159ab5e1d5e019b744825523009020afe30d17adf11f6eda"
+  "hash": "kh1:sha256:580b3f9376e792bf24ad4dd8445c814bd3333b952f09cf3c17c6736f9cd14b35"
 }

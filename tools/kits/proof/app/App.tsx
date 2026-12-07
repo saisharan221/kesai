@@ -10,6 +10,8 @@ import ExcalidrawToolbarDemo from "./demos/excalidraw-toolbar";
 import MedusaCommandBarDemo from "./demos/medusa-command-bar";
 import MedusaCreateProductDemo from "./demos/medusa-create-product";
 import MedusaFilterMenuDemo from "./demos/medusa-filter-menu";
+import MedusaOrderSummaryDemo from "./demos/medusa-order-summary";
+import MedusaOrderTimelineDemo from "./demos/medusa-order-timeline";
 import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
 import MedusaSearchDemo from "./demos/medusa-search";
 import MedusaSidebarDemo from "./demos/medusa-sidebar";
@@ -27,6 +29,8 @@ const TITLES: Record<string, string> = {
   "medusa/command-bar": "Medusa command bar",
   "medusa/create-product": "Medusa create product",
   "medusa/filter-menu": "Medusa filter menu",
+  "medusa/order-summary": "Medusa order summary",
+  "medusa/order-timeline": "Medusa order timeline",
   "medusa/prompt-dialog": "Medusa delete prompt",
   "medusa/search": "Medusa search",
   "medusa/sidebar": "Medusa sidebar",
@@ -42,6 +46,8 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "medusa/command-bar": MedusaCommandBarDemo,
   "medusa/create-product": MedusaCreateProductDemo,
   "medusa/filter-menu": MedusaFilterMenuDemo,
+  "medusa/order-summary": MedusaOrderSummaryDemo,
+  "medusa/order-timeline": MedusaOrderTimelineDemo,
   "medusa/prompt-dialog": MedusaPromptDialogDemo,
   "medusa/search": MedusaSearchDemo,
   "medusa/sidebar": MedusaSidebarDemo,

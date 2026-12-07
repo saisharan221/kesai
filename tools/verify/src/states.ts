@@ -14,8 +14,10 @@
  *
  *   default   as loaded
  *   selected  the key in the note pressed on the page ("2"), or on a phone the named tool tapped
- *   hover     pointer over the tool the note names ("Pointer over the Ellipse tool")
- *   focus     Tab from the page start until a tool has keyboard focus
+ *   hover     pointer over the tool the note names ("Pointer over the Ellipse tool"); with no
+ *             tool named, over the row the note names ("the first …"), else the first row
+ *   focus     Tab from the page start until a tool (a card: its fold toggle) has keyboard focus
+ *   open      a card's first collapsed toggle (aria-expanded="false") clicked
  */
 import type { Page } from "playwright";
 import type { OriginalState } from "./data.ts";
@@ -133,18 +135,39 @@ async function standingState(page: Page, a: Adapter, state: OriginalState): Prom
     }
     case "hover": {
       const name = toolOf(state.note);
-      const tool = name ? await itemNamed(page, a, name) : null;
-      if (!tool) return `no tool named "${name ?? "?"}" to point at`;
+      if (!name) {
+        // Not a toolbar: the row the note names ("the first relative time"), else the first.
+        const row = page
+          .locator(a.part)
+          .first()
+          .locator(a.item)
+          .nth(ordinalOf(state.note) ?? 0);
+        if (!(await row.count())) return "the part has nothing to hover";
+        await row.hover();
+        return null;
+      }
+      const tool = await itemNamed(page, a, name);
+      if (!tool) return `no tool named "${name}" to point at`;
       await tool.hover();
+      return null;
+    }
+    case "open": {
+      // A card with a fold (a breakdown, "Show more"): its first collapsed toggle, clicked.
+      const toggle = page.locator(a.part).first().locator(a.expand).first();
+      if (!(await toggle.count())) return "the part has no collapsible section (no expand toggle)";
+      await toggle.click();
+      await page.mouse.move(2, 2);
       return null;
     }
     case "focus": {
       await page.mouse.move(2, 2);
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");
+        // A tool, or (a card) its fold toggle: the first one Tab lands on.
         const on = await page.evaluate(
-          ({ p, item }) => !!document.activeElement?.closest(`${p} ${item}`),
-          { p: a.part, item: a.item },
+          ({ p, item, expand }) =>
+            !!document.activeElement?.closest(`${p} ${item}, ${p} ${expand}`),
+          { p: a.part, item: a.item, expand: a.expand },
         );
         if (on) return null;
       }

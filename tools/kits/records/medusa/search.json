@@ -21,7 +21,7 @@
   ],
   "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
   "wiring": "Keep `open` in state, call useSearchShortcut(setOpen) for ⌘K and render <SearchButton>. Pass groups and areas; feed `results` from onQueryChange(q, area); act in onSelect.",
-  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
   "sourceFiles": [
     "packages/admin/dashboard/src/components/search/search.tsx",
     "packages/admin/dashboard/src/providers/search-provider/search-provider.tsx",
@@ -53,5 +53,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:9176303804afa43de012136807ff7740f5092240d2201e721ef8a173da0f74d1"
+  "hash": "kh1:sha256:9bb7aae7530bdcee5d6efc19095b97d509bdd431f74433456655582e50fb8d16"
 }

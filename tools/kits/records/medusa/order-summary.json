@@ -1,0 +1,64 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/order-summary.json",
+  "registryPath": "r/medusa/order-summary.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/order-summary.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-order-summary.tsx",
+    "tests/order-summary.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "toggle-focusable",
+      "note": "A folded breakdown opens from a <button>, not a clickable <div>, so Tab reaches it."
+    },
+    {
+      "check": "toggle-with-keyboard",
+      "note": "Enter or Space on the breakdown's button opens it; the admin's toggle answers only to a click."
+    },
+    {
+      "check": "toggle-state-exposed",
+      "note": "The toggle carries aria-expanded and aria-controls, so its state is announced, not only shown by the arrow."
+    },
+    {
+      "check": "lines-structured",
+      "note": "The lines are a list, one item per line, with hidden labels on unit price, quantity and total."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <OrderSummary> with the order's lines and cost sections, amounts already formatted; give a cost row a breakdown to fold it; pass actions for the header's menu.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
+  "sourceFiles": [
+    "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx",
+    "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx",
+    "packages/design-system/ui/src/components/container/container.tsx",
+    "packages/design-system/ui/src/components/dropdown-menu/dropdown-menu.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "Container, DropdownMenu, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:f60c9f59a97ec8618f3f5cbd651b5b77457950214d4b84812c905d63a275b1b0"
+}

@@ -801,33 +801,33 @@ export async function runCheck(
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "open-moves-focus",
-    "check": "Opening moves focus into the modal"
+    id: "open-moves-focus",
+    check: "Opening moves focus into the modal",
   },
   {
-    "id": "dialog-named",
-    "check": "The modal has an accessible name"
+    id: "dialog-named",
+    check: "The modal has an accessible name",
   },
   {
-    "id": "focus-trapped",
-    "check": "Tab and Shift+Tab stay inside the modal"
+    id: "focus-trapped",
+    check: "Tab and Shift+Tab stay inside the modal",
   },
   {
-    "id": "shift-tab-wraps",
-    "check": "Shift+Tab from the first control wraps to the last"
+    id: "shift-tab-wraps",
+    check: "Shift+Tab from the first control wraps to the last",
   },
   {
-    "id": "escape-closes",
-    "check": "Escape closes the modal"
+    id: "escape-closes",
+    check: "Escape closes the modal",
   },
   {
-    "id": "escape-restores-focus",
-    "check": "After Escape, focus returns to the Create link"
+    id: "escape-restores-focus",
+    check: "After Escape, focus returns to the Create link",
   },
   {
-    "id": "focus-visible",
-    "check": "Every Tab stop shows a focus indicator"
-  }
+    id: "focus-visible",
+    check: "Every Tab stop shows a focus indicator",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -841,7 +841,12 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Create product steps behaviour (kesai medusa/create-product)", () => {

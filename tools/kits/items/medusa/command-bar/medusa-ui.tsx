@@ -28,8 +28,8 @@
 // `*-gradient` after-element utilities dropped (Medusa UI's Tailwind 4 preset no longer defines
 // them, so they render nothing in the admin either). The classes are Medusa UI's own; each kit's
 // registry entry adds the tokens they use (`--color-ui-*`, `--shadow-*`, the `txt-*`
-// utilities). Inter 400 and 500 come from @fontsource/inter, as the admin bundles those two
-// weights itself.
+// utilities). Inter 400 and 500 come from @fontsource/inter 4.5 (Inter 3.19), the version and the two
+// weights the admin bundles; Inter 4 sets about 3% narrower and wraps lines differently.
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import { Spinner } from "@medusajs/icons";

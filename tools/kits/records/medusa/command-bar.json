@@ -25,7 +25,7 @@
   ],
   "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
   "wiring": "Open <CommandBar> while rows are selected; inside its Bar put a Value with the count, a Seperator and one Command per action, each with its own key.",
-  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
   "sourceFiles": [
     "packages/design-system/ui/src/components/command-bar/command-bar.tsx",
     "packages/design-system/ui/src/utils/is-input-element.ts",
@@ -54,5 +54,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:3297ab852ccee15245e1eaa4766a0e526c4dd088028a1874a2fdbf2e5c908f66"
+  "hash": "kh1:sha256:4811bd077453154ab945e9f22b48876d67bca02fd6918121033facfaf0e17976"
 }

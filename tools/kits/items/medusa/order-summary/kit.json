@@ -1,0 +1,382 @@
+{
+  "site": "medusa",
+  "screen": "order",
+  "part": "order-summary",
+  "title": "Medusa order summary",
+  "description": "The Medusa admin's order Summary card: each line with its thumbnail, SKU, options, unit price, quantity and total, then the cost breakdown with shipping folded under its subtotal, discounts, and what was paid.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "toggle-focusable",
+      "note": "A folded breakdown opens from a <button>, not a clickable <div>, so Tab reaches it."
+    },
+    {
+      "check": "toggle-with-keyboard",
+      "note": "Enter or Space on the breakdown's button opens it; the admin's toggle answers only to a click."
+    },
+    {
+      "check": "toggle-state-exposed",
+      "note": "The toggle carries aria-expanded and aria-controls, so its state is announced, not only shown by the arrow."
+    },
+    {
+      "check": "lines-structured",
+      "note": "The lines are a list, one item per line, with hidden labels on unit price, quantity and total."
+    }
+  ],
+  "sourceFiles": [
+    "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx",
+    "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx",
+    "packages/design-system/ui/src/components/container/container.tsx",
+    "packages/design-system/ui/src/components/dropdown-menu/dropdown-menu.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "Container, DropdownMenu, Button, IconButton, Heading, Text, Kbd and Badge (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "dependencies": [
+    "@fontsource/inter@4.5.15",
+    "radix-ui@^1.8.1",
+    "@medusajs/icons@^2.23.2",
+    "class-variance-authority@^0.7.1",
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.3.1"
+  ],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "medusa-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "medusa-order-summary.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "order-summary.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/order-summary.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <OrderSummary> with the order's lines and cost sections, amounts already formatted; give a cost row a breakdown to fold it; pass actions for the header's menu.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
+  "cssVars": {
+    "theme": {
+      "color-ui-tag-neutral-border": "var(--medusa-tag-neutral-border)",
+      "color-ui-tag-neutral-icon": "var(--medusa-tag-neutral-icon)",
+      "color-ui-tag-neutral-text": "var(--medusa-tag-neutral-text)",
+      "color-ui-tag-neutral-bg": "var(--medusa-tag-neutral-bg)",
+      "color-ui-tag-red-text": "var(--medusa-tag-red-text)",
+      "color-ui-tag-red-bg": "var(--medusa-tag-red-bg)",
+      "color-ui-tag-red-border": "var(--medusa-tag-red-border)",
+      "color-ui-tag-red-icon": "var(--medusa-tag-red-icon)",
+      "color-ui-tag-blue-text": "var(--medusa-tag-blue-text)",
+      "color-ui-tag-blue-border": "var(--medusa-tag-blue-border)",
+      "color-ui-tag-blue-bg": "var(--medusa-tag-blue-bg)",
+      "color-ui-tag-blue-icon": "var(--medusa-tag-blue-icon)",
+      "color-ui-tag-orange-text": "var(--medusa-tag-orange-text)",
+      "color-ui-tag-orange-border": "var(--medusa-tag-orange-border)",
+      "color-ui-tag-orange-icon": "var(--medusa-tag-orange-icon)",
+      "color-ui-tag-orange-bg": "var(--medusa-tag-orange-bg)",
+      "color-ui-tag-green-icon": "var(--medusa-tag-green-icon)",
+      "color-ui-tag-green-border": "var(--medusa-tag-green-border)",
+      "color-ui-tag-green-text": "var(--medusa-tag-green-text)",
+      "color-ui-tag-green-bg": "var(--medusa-tag-green-bg)",
+      "color-ui-tag-purple-bg": "var(--medusa-tag-purple-bg)",
+      "color-ui-tag-purple-text": "var(--medusa-tag-purple-text)",
+      "color-ui-tag-purple-icon": "var(--medusa-tag-purple-icon)",
+      "color-ui-tag-purple-border": "var(--medusa-tag-purple-border)",
+      "color-ui-bg-base": "var(--medusa-bg-base)",
+      "color-ui-bg-component": "var(--medusa-bg-component)",
+      "color-ui-bg-component-hover": "var(--medusa-bg-component-hover)",
+      "color-ui-bg-disabled": "var(--medusa-bg-disabled)",
+      "color-ui-border-menu-bot": "var(--medusa-border-menu-bot)",
+      "color-ui-border-menu-top": "var(--medusa-border-menu-top)",
+      "color-ui-border-base": "var(--medusa-border-base)",
+      "color-ui-contrast-fg-primary": "var(--medusa-contrast-fg-primary)",
+      "color-ui-button-inverted-pressed": "var(--medusa-button-inverted-pressed)",
+      "color-ui-button-inverted-hover": "var(--medusa-button-inverted-hover)",
+      "color-ui-button-inverted": "var(--medusa-button-inverted)",
+      "color-ui-button-transparent": "var(--medusa-button-transparent)",
+      "color-ui-button-transparent-hover": "var(--medusa-button-transparent-hover)",
+      "color-ui-button-transparent-pressed": "var(--medusa-button-transparent-pressed)",
+      "color-ui-button-danger-pressed": "var(--medusa-button-danger-pressed)",
+      "color-ui-button-danger": "var(--medusa-button-danger)",
+      "color-ui-button-danger-hover": "var(--medusa-button-danger-hover)",
+      "color-ui-button-neutral": "var(--medusa-button-neutral)",
+      "color-ui-button-neutral-hover": "var(--medusa-button-neutral-hover)",
+      "color-ui-button-neutral-pressed": "var(--medusa-button-neutral-pressed)",
+      "color-ui-fg-on-color": "var(--medusa-fg-on-color)",
+      "color-ui-fg-subtle": "var(--medusa-fg-subtle)",
+      "color-ui-fg-base": "var(--medusa-fg-base)",
+      "color-ui-fg-disabled": "var(--medusa-fg-disabled)",
+      "color-ui-fg-muted": "var(--medusa-fg-muted)",
+      "shadow-buttons-danger-focus": "var(--medusa-buttons-danger-focus)",
+      "shadow-borders-focus": "var(--medusa-borders-focus)",
+      "shadow-buttons-danger": "var(--medusa-buttons-danger)",
+      "shadow-buttons-inverted-focus": "var(--medusa-buttons-inverted-focus)",
+      "shadow-buttons-neutral": "var(--medusa-buttons-neutral)",
+      "shadow-elevation-card-rest": "var(--medusa-elevation-card-rest)",
+      "shadow-buttons-neutral-focus": "var(--medusa-buttons-neutral-focus)",
+      "shadow-elevation-flyout": "var(--medusa-elevation-flyout)",
+      "shadow-buttons-inverted": "var(--medusa-buttons-inverted)"
+    },
+    "light": {
+      "medusa-tag-neutral-border": "rgba(228, 228, 231, 1)",
+      "medusa-tag-neutral-icon": "rgba(161, 161, 170, 1)",
+      "medusa-border-menu-bot": "rgba(255, 255, 255, 1)",
+      "medusa-border-menu-top": "rgba(228, 228, 231, 1)",
+      "medusa-contrast-fg-primary": "rgba(255, 255, 255, 0.88)",
+      "medusa-tag-neutral-text": "rgba(82, 82, 91, 1)",
+      "medusa-tag-red-text": "rgba(159, 18, 57, 1)",
+      "medusa-tag-blue-text": "rgba(30, 64, 175, 1)",
+      "medusa-button-inverted-pressed": "rgba(82, 82, 91, 1)",
+      "medusa-tag-red-bg": "rgba(255, 228, 230, 1)",
+      "medusa-button-transparent": "rgba(255, 255, 255, 0)",
+      "medusa-button-danger-pressed": "rgba(159, 18, 57, 1)",
+      "medusa-fg-on-color": "rgba(255, 255, 255, 1)",
+      "medusa-button-inverted-hover": "rgba(63, 63, 70, 1)",
+      "medusa-tag-orange-text": "rgba(154, 52, 18, 1)",
+      "medusa-tag-green-icon": "rgba(16, 185, 129, 1)",
+      "medusa-border-base": "rgba(228, 228, 231, 1)",
+      "medusa-bg-base": "rgba(255, 255, 255, 1)",
+      "medusa-tag-orange-border": "rgba(254, 215, 170, 1)",
+      "medusa-tag-red-border": "rgba(254, 205, 211, 1)",
+      "medusa-tag-green-border": "rgba(167, 243, 208, 1)",
+      "medusa-tag-green-text": "rgba(6, 95, 70, 1)",
+      "medusa-button-neutral": "rgba(255, 255, 255, 1)",
+      "medusa-tag-blue-border": "rgba(191, 219, 254, 1)",
+      "medusa-tag-orange-icon": "rgba(249, 115, 22, 1)",
+      "medusa-button-neutral-hover": "rgba(244, 244, 245, 1)",
+      "medusa-tag-purple-bg": "rgba(237, 233, 254, 1)",
+      "medusa-bg-component": "rgba(250, 250, 250, 1)",
+      "medusa-tag-purple-text": "rgba(91, 33, 182, 1)",
+      "medusa-button-inverted": "rgba(39, 39, 42, 1)",
+      "medusa-tag-red-icon": "rgba(244, 63, 94, 1)",
+      "medusa-button-transparent-hover": "rgba(244, 244, 245, 1)",
+      "medusa-button-neutral-pressed": "rgba(228, 228, 231, 1)",
+      "medusa-tag-purple-icon": "rgba(167, 139, 250, 1)",
+      "medusa-button-transparent-pressed": "rgba(228, 228, 231, 1)",
+      "medusa-tag-purple-border": "rgba(221, 214, 254, 1)",
+      "medusa-button-danger": "rgba(225, 29, 72, 1)",
+      "medusa-tag-blue-bg": "rgba(219, 234, 254, 1)",
+      "medusa-button-danger-hover": "rgba(190, 18, 60, 1)",
+      "medusa-bg-component-hover": "rgba(244, 244, 245, 1)",
+      "medusa-bg-disabled": "rgba(244, 244, 245, 1)",
+      "medusa-tag-blue-icon": "rgba(96, 165, 250, 1)",
+      "medusa-fg-subtle": "rgba(82, 82, 91, 1)",
+      "medusa-tag-green-bg": "rgba(209, 250, 229, 1)",
+      "medusa-tag-neutral-bg": "rgba(244, 244, 245, 1)",
+      "medusa-tag-orange-bg": "rgba(255, 237, 213, 1)",
+      "medusa-fg-base": "rgba(24, 24, 27, 1)",
+      "medusa-fg-disabled": "rgba(161, 161, 170, 1)",
+      "medusa-fg-muted": "rgba(113, 113, 122, 1)",
+      "medusa-buttons-danger-focus": "0px 0.75px 0px 0px rgba(255, 255, 255, 0.2) inset, 0px 1px 2px 0px rgba(190, 18, 60, 0.4), 0px 0px 0px 1px rgba(190, 18, 60, 1), 0px 0px 0px 2px rgba(255, 255, 255, 1), 0px 0px 0px 4px rgba(59, 130, 246, 0.6)",
+      "medusa-borders-focus": "0px 0px 0px 1px rgba(255, 255, 255, 1), 0px 0px 0px 3px rgba(59, 130, 246, 0.6)",
+      "medusa-buttons-danger": "0px 0.75px 0px 0px rgba(255, 255, 255, 0.2) inset, 0px 1px 2px 0px rgba(190, 18, 60, 0.4), 0px 0px 0px 1px rgba(190, 18, 60, 1)",
+      "medusa-buttons-inverted-focus": "0px 0.75px 0px 0px rgba(255, 255, 255, 0.2) inset, 0px 1px 2px 0px rgba(0, 0, 0, 0.4), 0px 0px 0px 1px rgba(24, 24, 27, 1), 0px 0px 0px 2px rgba(255, 255, 255, 1), 0px 0px 0px 4px rgba(59, 130, 246, 0.6)",
+      "medusa-buttons-neutral": "0px 1px 2px 0px rgba(0, 0, 0, 0.12), 0px 0px 0px 1px rgba(0, 0, 0, 0.08)",
+      "medusa-elevation-card-rest": "0px 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 1px 2px -1px rgba(0, 0, 0, 0.08), 0px 2px 4px 0px rgba(0, 0, 0, 0.04)",
+      "medusa-buttons-neutral-focus": "0px 1px 2px 0px rgba(0, 0, 0, 0.12), 0px 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 0px 0px 2px rgba(255, 255, 255, 1), 0px 0px 0px 4px rgba(59, 130, 246, 0.6)",
+      "medusa-elevation-flyout": "0px 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 4px 8px 0px rgba(0, 0, 0, 0.08), 0px 8px 16px 0px rgba(0, 0, 0, 0.08)",
+      "medusa-buttons-inverted": "0px 0.75px 0px 0px rgba(255, 255, 255, 0.2) inset, 0px 1px 2px 0px rgba(0, 0, 0, 0.4), 0px 0px 0px 1px rgba(24, 24, 27, 1)"
+    },
+    "dark": {
+      "medusa-button-danger-pressed": "rgba(225, 29, 72, 1)",
+      "medusa-bg-component-hover": "rgba(255, 255, 255, 0.1)",
+      "medusa-button-neutral": "rgba(255, 255, 255, 0.04)",
+      "medusa-tag-orange-border": "rgba(124, 45, 18, 1)",
+      "medusa-tag-blue-text": "rgba(147, 197, 253, 1)",
+      "medusa-tag-neutral-icon": "rgba(113, 113, 122, 1)",
+      "medusa-fg-on-color": "rgba(255, 255, 255, 1)",
+      "medusa-button-inverted-pressed": "rgba(161, 161, 170, 1)",
+      "medusa-fg-subtle": "rgba(161, 161, 170, 1)",
+      "medusa-button-inverted": "rgba(82, 82, 91, 1)",
+      "medusa-tag-orange-text": "rgba(253, 186, 116, 1)",
+      "medusa-fg-base": "rgba(244, 244, 245, 1)",
+      "medusa-fg-disabled": "rgba(82, 82, 91, 1)",
+      "medusa-button-danger": "rgba(159, 18, 57, 1)",
+      "medusa-tag-neutral-border": "rgba(255, 255, 255, 0.06)",
+      "medusa-tag-blue-border": "rgba(30, 58, 138, 1)",
+      "medusa-tag-neutral-text": "rgba(212, 212, 216, 1)",
+      "medusa-tag-purple-border": "rgba(91, 33, 182, 1)",
+      "medusa-tag-green-text": "rgba(52, 211, 153, 1)",
+      "medusa-button-inverted-hover": "rgba(113, 113, 122, 1)",
+      "medusa-tag-blue-icon": "rgba(96, 165, 250, 1)",
+      "medusa-tag-neutral-bg": "rgba(255, 255, 255, 0.08)",
+      "medusa-tag-green-border": "rgba(6, 78, 59, 1)",
+      "medusa-tag-red-icon": "rgba(251, 113, 133, 1)",
+      "medusa-tag-red-text": "rgba(253, 164, 175, 1)",
+      "medusa-tag-purple-icon": "rgba(167, 139, 250, 1)",
+      "medusa-tag-orange-icon": "rgba(251, 146, 60, 1)",
+      "medusa-tag-purple-bg": "rgba(46, 16, 101, 1)",
+      "medusa-tag-blue-bg": "rgba(23, 37, 84, 1)",
+      "medusa-tag-green-bg": "rgba(2, 44, 34, 1)",
+      "medusa-tag-purple-text": "rgba(196, 181, 253, 1)",
+      "medusa-tag-red-border": "rgba(136, 19, 55, 1)",
+      "medusa-tag-green-icon": "rgba(16, 185, 129, 1)",
+      "medusa-tag-red-bg": "rgba(76, 5, 25, 1)",
+      "medusa-tag-orange-bg": "rgba(67, 20, 7, 1)",
+      "medusa-button-danger-hover": "rgba(190, 18, 60, 1)",
+      "medusa-bg-component": "rgba(39, 39, 42, 1)",
+      "medusa-bg-disabled": "rgba(39, 39, 42, 1)",
+      "medusa-button-transparent": "rgba(255, 255, 255, 0)",
+      "medusa-border-menu-bot": "rgba(255, 255, 255, 0.08)",
+      "medusa-border-menu-top": "rgba(33, 33, 36, 1)",
+      "medusa-bg-base": "rgba(33, 33, 36, 1)",
+      "medusa-button-transparent-hover": "rgba(255, 255, 255, 0.08)",
+      "medusa-button-neutral-pressed": "rgba(255, 255, 255, 0.12)",
+      "medusa-border-base": "rgba(255, 255, 255, 0.08)",
+      "medusa-contrast-fg-primary": "rgba(255, 255, 255, 0.88)",
+      "medusa-button-neutral-hover": "rgba(255, 255, 255, 0.08)",
+      "medusa-button-transparent-pressed": "rgba(255, 255, 255, 0.12)",
+      "medusa-fg-muted": "rgba(113, 113, 122, 1)",
+      "medusa-borders-focus": "0px 0px 0px 1px rgba(24, 24, 27, 1), 0px 0px 0px 3px rgba(96, 165, 250, 0.8)",
+      "medusa-buttons-danger": "0px -1px 0px 0px rgba(255, 255, 255, 0.16), 0px 0px 0px 1px rgba(255, 255, 255, 0.12), 0px 0px 0px 1px rgba(159, 18, 57, 1), 0px 0px 1px 1.5px rgba(0, 0, 0, 0.24), 0px 2px 2px 0px rgba(0, 0, 0, 0.24)",
+      "medusa-buttons-danger-focus": "0px -1px 0px 0px rgba(255, 255, 255, 0.16), 0px 0px 0px 1px rgba(255, 255, 255, 0.12), 0px 0px 0px 1px rgba(159, 18, 57, 1), 0px 0px 0px 2px rgba(24, 24, 27, 1), 0px 0px 0px 4px rgba(96, 165, 250, 0.8)",
+      "medusa-buttons-inverted-focus": "0px -1px 0px 0px rgba(255, 255, 255, 0.12), 0px 0px 0px 1px rgba(255, 255, 255, 0.12), 0px 0px 0px 1px rgba(82, 82, 91, 1), 0px 0px 0px 2px rgba(24, 24, 27, 1), 0px 0px 0px 4px rgba(96, 165, 250, 0.8)",
+      "medusa-elevation-flyout": "0px -1px 0px 0px rgba(255, 255, 255, 0.04), 0px 0px 0px 1px rgba(255, 255, 255, 0.1), 0px 4px 8px 0px rgba(0, 0, 0, 0.32), 0px 8px 16px 0px rgba(0, 0, 0, 0.32)",
+      "medusa-buttons-inverted": "0px -1px 0px 0px rgba(255, 255, 255, 0.12), 0px 0px 0px 1px rgba(255, 255, 255, 0.1), 0px 0px 0px 1px rgba(82, 82, 91, 1), 0px 0px 1px 1.5px rgba(0, 0, 0, 0.24), 0px 2px 2px 0px rgba(0, 0, 0, 0.24)",
+      "medusa-elevation-card-rest": "0px -1px 0px 0px rgba(255, 255, 255, 0.06), 0px 0px 0px 1px rgba(255, 255, 255, 0.06), 0px 0px 0px 1px rgba(39, 39, 42, 1), 0px 1px 2px 0px rgba(0, 0, 0, 0.32), 0px 2px 4px 0px rgba(0, 0, 0, 0.32)",
+      "medusa-buttons-neutral": "0px -1px 0px 0px rgba(255, 255, 255, 0.06), 0px 0px 0px 1px rgba(255, 255, 255, 0.06), 0px 0px 0px 1px rgba(39, 39, 42, 1), 0px 0px 1px 1.5px rgba(0, 0, 0, 0.24), 0px 2px 2px 0px rgba(0, 0, 0, 0.24)",
+      "medusa-buttons-neutral-focus": "0px -1px 0px 0px rgba(255, 255, 255, 0.06), 0px 0px 0px 1px rgba(255, 255, 255, 0.06), 0px 0px 0px 1px rgba(39, 39, 42, 1), 0px 0px 0px 2px rgba(24, 24, 27, 1), 0px 0px 0px 4px rgba(96, 165, 250, 0.8)"
+    }
+  },
+  "css": {
+    ".medusa-ui, .medusa-ui *": {
+      "border-color": "var(--medusa-border-base)"
+    },
+    ".medusa-ui, .medusa-ui .font-sans": {
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif"
+    },
+    "@utility transition-fg": {
+      "transition-property": "color, background-color, border-color, box-shadow, opacity",
+      "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+      "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+    },
+    "@utility txt-compact-xsmall": {
+      "font-size": "0.75rem",
+      "line-height": "1.25rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-xsmall-plus": {
+      "font-size": "0.75rem",
+      "line-height": "1.25rem",
+      "font-weight": "500",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-small-plus": {
+      "font-size": "0.8125rem",
+      "line-height": "1.25rem",
+      "font-weight": "500",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-medium": {
+      "font-size": "0.875rem",
+      "line-height": "1.25rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-large-plus": {
+      "font-size": "1rem",
+      "line-height": "1.25rem",
+      "font-weight": "500",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-large": {
+      "font-size": "1rem",
+      "line-height": "1.25rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-medium-plus": {
+      "font-size": "0.875rem",
+      "line-height": "1.25rem",
+      "font-weight": "500",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-xlarge": {
+      "font-size": "1.125rem",
+      "line-height": "1.25rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-compact-small": {
+      "font-size": "0.8125rem",
+      "line-height": "1.25rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility h2-core": {
+      "font-size": "1rem",
+      "line-height": "1.5rem",
+      "font-weight": "500",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility h3-core": {
+      "font-size": "0.875rem",
+      "line-height": "1.25rem",
+      "font-weight": "500",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility h1-core": {
+      "font-size": "1.125rem",
+      "line-height": "1.75rem",
+      "font-weight": "500",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-small": {
+      "font-size": "0.8125rem",
+      "line-height": "1.3000000715255737rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-medium": {
+      "font-size": "0.875rem",
+      "line-height": "1.399999976158142rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-large": {
+      "font-size": "1rem",
+      "line-height": "1.600000023841858rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-xsmall": {
+      "font-size": "0.75rem",
+      "line-height": "1.2000000476837158rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    },
+    "@utility txt-xlarge": {
+      "font-size": "1.125rem",
+      "line-height": "1.8000000715255737rem",
+      "font-weight": "400",
+      "font-family": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    }
+  }
+}

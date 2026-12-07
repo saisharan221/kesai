@@ -1012,29 +1012,29 @@ Object.assign(CHECKS, COMMANDBAR_CHECKS);
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "select-shows-bar",
-    "check": "Selecting a row from the keyboard (Space) shows the bar"
+    id: "select-shows-bar",
+    check: "Selecting a row from the keyboard (Space) shows the bar",
   },
   {
-    "id": "count-announced",
-    "check": "The selection count is announced as it changes"
+    id: "count-announced",
+    check: "The selection count is announced as it changes",
   },
   {
-    "id": "shortcut-exposed",
-    "check": "Each command's key is exposed to assistive technology"
+    id: "shortcut-exposed",
+    check: "Each command's key is exposed to assistive technology",
   },
   {
-    "id": "shortcut-runs",
-    "check": "Pressing a command's key runs it"
+    id: "shortcut-runs",
+    check: "Pressing a command's key runs it",
   },
   {
-    "id": "commands-reachable",
-    "check": "Tab reaches the commands"
+    id: "commands-reachable",
+    check: "Tab reaches the commands",
   },
   {
-    "id": "command-focus-visible",
-    "check": "A focused command shows a focus indicator"
-  }
+    id: "command-focus-visible",
+    check: "A focused command shows a focus indicator",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1048,7 +1048,12 @@ const ORIGINAL_AXE: RecordedAxeRule[] = [];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Bulk action bar behaviour (kesai medusa/command-bar)", () => {

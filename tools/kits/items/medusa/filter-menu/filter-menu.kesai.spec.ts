@@ -801,33 +801,33 @@ export async function runCheck(
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "open-moves-focus",
-    "check": "Opening moves focus into the menu"
+    id: "open-moves-focus",
+    check: "Opening moves focus into the menu",
   },
   {
-    "id": "open-focuses-first",
-    "check": "Opening puts focus on the first field"
+    id: "open-focuses-first",
+    check: "Opening puts focus on the first field",
   },
   {
-    "id": "arrow-down-moves",
-    "check": "Arrow Down moves to the next field"
+    id: "arrow-down-moves",
+    check: "Arrow Down moves to the next field",
   },
   {
-    "id": "arrow-up-moves",
-    "check": "Arrow Up moves back"
+    id: "arrow-up-moves",
+    check: "Arrow Up moves back",
   },
   {
-    "id": "enter-runs",
-    "check": "Enter adds a filter for the focused field"
+    id: "enter-runs",
+    check: "Enter adds a filter for the focused field",
   },
   {
-    "id": "escape-closes",
-    "check": "Escape closes the menu"
+    id: "escape-closes",
+    check: "Escape closes the menu",
   },
   {
-    "id": "escape-restores-focus",
-    "check": "After Escape, focus returns to Add filter"
-  }
+    id: "escape-restores-focus",
+    check: "After Escape, focus returns to Add filter",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -839,22 +839,27 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "aria-required-parent",
-    "impact": "critical",
-    "nodes": 6,
-    "help": "Certain ARIA roles must be contained by particular parents"
+    id: "aria-required-parent",
+    impact: "critical",
+    nodes: 6,
+    help: "Certain ARIA roles must be contained by particular parents",
   },
   {
-    "id": "aria-dialog-name",
-    "impact": "serious",
-    "nodes": 1,
-    "help": "ARIA dialog and alertdialog nodes should have an accessible name"
-  }
+    id: "aria-dialog-name",
+    impact: "serious",
+    nodes: 1,
+    help: "ARIA dialog and alertdialog nodes should have an accessible name",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Add filter menu behaviour (kesai medusa/filter-menu)", () => {

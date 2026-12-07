@@ -12,7 +12,7 @@
   "fixes": [],
   "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
   "wiring": "Render <MedusaSidebar> in a full-height column with your store, user, items and currentPath; pass renderLink for your router's link and onSearch to open search.",
-  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
   "sourceFiles": [
     "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
     "packages/admin/dashboard/src/components/layout/nav-item/nav-item.tsx",
@@ -46,5 +46,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:5d57e38b3f633f2875e13c1e1d1d528dce374104a28cb5eaeaea49a82c6c63eb"
+  "hash": "kh1:sha256:114ddd53feea4251dbf7c9c28ba70d86f3e9f32b4cf5c4d11f9125935965545e"
 }

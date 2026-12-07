@@ -29,7 +29,7 @@
   ],
   "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
   "wiring": "Render <FilterMenu> in your table's toolbar with the fields not yet filtered on; add the chosen one in onSelect.",
-  "theme": "Medusa UI's own tokens, added to your stylesheet as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 400/500 from @fontsource/inter.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
   "sourceFiles": [
     "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
     "packages/design-system/ui/src/components/button/button.tsx",
@@ -57,5 +57,5 @@
       "note": "Colour, shadow and text-style tokens from its generated theme.css"
     }
   ],
-  "hash": "kh1:sha256:24e2e0250f64a97e7120b7bd5782acf19897f771323ee704973246d3326d7ded"
+  "hash": "kh1:sha256:ae5792f21f317de6352cb2e5df86e182421ab72429f024d461b6417ac69e0307"
 }

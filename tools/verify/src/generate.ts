@@ -18,7 +18,9 @@ import { COLOURPICKER_CHECKS } from "./colourpicker.ts";
 import { COMMANDBAR_CHECKS } from "./commandbar.ts";
 import { loadPart, type PartData, parseTarget, VERIFY_DIR } from "./data.ts";
 import { DATEPICKER_CHECKS } from "./datepicker.ts";
+import { DISCLOSURE_CHECKS } from "./disclosure.ts";
 import { NAV_CHECKS } from "./nav.ts";
+import { PRESETS_CHECKS } from "./presets.ts";
 import { TOOLBAR_CHECKS } from "./toolbar.ts";
 
 const SUITE = path.join(VERIFY_DIR, "src", "suite.ts");
@@ -29,6 +31,8 @@ const EXTRA_CHECKS = [
   { file: path.join(VERIFY_DIR, "src", "colourpicker.ts"), checks: COLOURPICKER_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "commandbar.ts"), checks: COMMANDBAR_CHECKS },
   { file: path.join(VERIFY_DIR, "src", "nav.ts"), checks: NAV_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "disclosure.ts"), checks: DISCLOSURE_CHECKS },
+  { file: path.join(VERIFY_DIR, "src", "presets.ts"), checks: PRESETS_CHECKS },
 ];
 export const GENERATED_DIR = path.join(VERIFY_DIR, "generated");
 

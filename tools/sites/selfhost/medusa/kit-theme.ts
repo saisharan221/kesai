@@ -11,7 +11,8 @@
  *   css             the `@utility` text styles the kit uses, and Medusa's border colour, scoped to
  *                   `.medusa-ui` (Medusa UI relies on a global `* { border-color }`)
  *
- * Only tokens the kit's files mention are written. Fonts are left to the host.
+ * Only tokens the kit's files mention are written. Inside `.medusa-ui`, `font-sans` is Inter, as
+ * in the admin (Medusa UI's Text sets `font-sans`, which would otherwise be the host's font).
  *
  * It also writes the kit's portable spec (`<part>.kesai.spec.ts`, when the kit ships one): the
  * spec @kesai/verify generates from the part's recorded checks, under the kit's licence header.
@@ -92,10 +93,15 @@ for (const part of process.argv.slice(2)) {
     );
   kit.cssVars = { theme: themeVars, light: pick(light), dark: pick(dark) };
 
+  const INTER =
+    "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif";
   const cssOut: Record<string, unknown> = {
     // Medusa UI draws its hairlines with a bare `border`, coloured by a global rule in its own
     // stylesheet; here that rule is scoped to the kit's roots (and their portals).
     ".medusa-ui, .medusa-ui *": { "border-color": "var(--medusa-border-base)" },
+    // Medusa UI's Text sets `font-sans`; in the admin that is Inter, so it is here too (a host's
+    // `@theme inline` bakes its own font into `.font-sans`, so the family is set, not the variable).
+    ".medusa-ui, .medusa-ui .font-sans": { "font-family": INTER },
   };
   for (const [name, props] of utilities) {
     if (mentions(src, name)) cssOut[`@utility ${name}`] = props;
