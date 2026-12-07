@@ -1,0 +1,30 @@
+{
+  "site": "documenso",
+  "screen": "editor",
+  "part": "recipients-editor",
+  "title": "Documenso-style recipients editor",
+  "description": "A document's recipients card: email, name and role per recipient, numbered signing groups you reorder by dragging or with the keyboard, a last Receives Copy group, Add Signer, Add Myself and a signing-order switch.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "card"
+  },
+  "credit": "Behaviour modelled on Documenso (AGPL-3.0); no Documenso code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/documenso/recipients-editor.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "documenso-recipients-editor.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "wiring": "Works unwired with fictional recipients. Pass recipients + onChange (or defaultRecipients), self for Add Myself, and onSuggest for the sparkle button.",
+  "theme": "Documenso's measured look as scoped --kre-* variables (light, and dark via .dark or the system); below 640px wide the header and rows wrap."
+}
