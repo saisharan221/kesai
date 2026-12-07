@@ -38,6 +38,8 @@ const dayIn = (month: number, day: RegExp) => () =>
 const INPUT = q("[data-kesai-input]");
 const TABLE = '[data-kesai-part="record-table"]';
 const DRAWER = '[data-kesai-part="navigation-drawer"]';
+const BOARD = '[data-kesai-part="kanban-board"]';
+const firstCard = () => document.querySelector(`${BOARD} [data-kesai-item]`);
 
 export const STATES: Record<string, Record<string, Step[]>> = {
   "twenty/command-menu": {
@@ -91,6 +93,32 @@ export const STATES: Record<string, Record<string, Step[]>> = {
         click: () =>
           document.querySelector(`${DRAWER} a[href="#workflows"]`) ??
           withText(`${DRAWER} [data-kesai-expand]`, "Automations")(),
+      },
+    ],
+  },
+  "twenty/kanban-board": {
+    // The pointer sat over the card's close date, which gets its grey pill too.
+    hover: [
+      {
+        hover: () =>
+          withText(`${BOARD} [data-kesai-item]`, "Quartzline")()?.querySelectorAll(".tkb-value")[2],
+      },
+    ],
+    focus: [{ focus: firstCard }],
+    // Run again, these click something inert instead of undoing themselves.
+    selected: [
+      {
+        click: () => {
+          const box = firstCard()?.querySelector('[role="checkbox"]');
+          return box?.getAttribute("aria-checked") === "true" ? firstCard() : box;
+        },
+      },
+    ],
+    open: [
+      {
+        click: () =>
+          document.querySelector(`${BOARD} [role="menu"]`) ??
+          document.querySelector(`${BOARD} [data-kesai-expand]`),
       },
     ],
   },
