@@ -1309,8 +1309,10 @@ export const CHECKS: CheckDef[] = [
       const declaredSharpRoundClash =
         declaredRadiiBands.has("sharp") && declaredRadiiBands.has("round");
       const hasSharpRoundMix = sharp >= 2 && round >= 2 && Math.min(sharp, round) >= 0.15 * total;
+      const declaredHasPill = validDeclaredRadii.some((d) => d >= 999);
       const matchedRoleRadiiN = validDeclaredRadii.length
-        ? sum(roleRadii.filter(([r]) => validDeclaredRadii.some((d) => Math.abs(d - r) <= 1)))
+        ? sum(roleRadii.filter(([r]) => validDeclaredRadii.some((d) => Math.abs(d - r) <= 1))) +
+          (declaredHasPill ? pills : 0)
         : 0;
       const matchesDeclaredRadiiScale =
         hasReasonAndFrom &&

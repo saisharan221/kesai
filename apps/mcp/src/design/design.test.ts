@@ -1671,4 +1671,36 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
     expect(checksDoc).toContain(">60% warns");
     expect(checksDoc).toContain("≤480px");
   });
+
+  test("shape-system counts rendered pills toward declared radii when a pill token (>=999px) is declared", () => {
+    const base = JSON.parse(audit("strong-radius-round", "desktop"));
+    // 6 pill buttons + 4 containers at 6px (and 36 total 6px surfaces => 85.7% timid without declared radii scale match)
+    const sample = {
+      ...base,
+      shape: {
+        ...base.shape,
+        pills: 6,
+        radius: [[6, 36]],
+        roles: {
+          ctl: [6, 6],
+          box: [4, 0],
+          controls: [],
+          containers: [[6, 4]],
+        },
+      },
+    };
+    const r = checkDesign({
+      audits: [JSON.stringify(sample)],
+      specs: {
+        shape: {
+          style: "round",
+          radii: [9999, 6],
+          from: "brand/system",
+          reason: "Brand kit pairs full-pill buttons with crisp 6px cards.",
+        },
+      },
+    });
+    expect(r.findings.find((f) => f.id === "shape-system")).toBeUndefined();
+    expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
+  });
 });
