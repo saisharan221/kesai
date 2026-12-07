@@ -16,7 +16,7 @@ STATE="$here/.state"; mkdir -p "$STATE"
 
 stop() {
   if [ -f "$STATE/docmost.pid" ] && kill -0 "$(cat "$STATE/docmost.pid")" 2>/dev/null; then
-    kill "$(cat "$STATE/docmost.pid")"; sleep 1
+    pid="$(cat "$STATE/docmost.pid")"; kill "$pid"; sleep 2; kill -9 "$pid" 2>/dev/null || true
   fi
   rm -f "$STATE/docmost.pid"
 }
