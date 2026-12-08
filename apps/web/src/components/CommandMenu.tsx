@@ -122,6 +122,15 @@ const QUICK_NAV: Hit[] = [
     keywords: "teardown real products grafana gitlab plausible built with",
   },
   {
+    id: "nav:sections",
+    group: "nav",
+    title: "Sections",
+    sub: "Landing-page sections, traced to source",
+    url: "/sections",
+    icon: "menu",
+    keywords: "landing page hero bento footer testimonials cta source extract",
+  },
+  {
     id: "nav:design",
     group: "nav",
     title: "Design workflow",

@@ -93,7 +93,12 @@ function patternSection(p: Pattern): string {
     `Watch for: ${avoid}.`,
     `States to render: ${g.states.join(", ")}.`,
     `References: \`find_references({ pattern: "${g.refs.pattern ?? p}", mode: "${g.refs.mode}"${g.refs.density ? `, density: "${g.refs.density}"` : ""} })\`. Components to compare: ${g.components.map((c) => `\`${c}\``).join(", ")}.`,
-  ].join("\n");
+    p === "landing"
+      ? "Sections: order by visitor question; `find_sections({ kind })` each, `get_section({ slug })` the pick."
+      : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 function modeSection(m: Mode): string {

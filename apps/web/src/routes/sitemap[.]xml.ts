@@ -12,6 +12,7 @@ const STATIC_PATHS = [
   "/components",
   "/libraries",
   "/sites",
+  "/sections",
   "/design",
   "/design/tells",
   "/about",

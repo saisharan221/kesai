@@ -272,11 +272,36 @@ function McpVisual() {
   );
 }
 
+/** A landing page as stacked sections, one picked out and traced to its source lines. */
+function SectionsVisual() {
+  return (
+    <div className="flex h-full flex-col gap-2">
+      <div className={cn(frame, "flex flex-1 flex-col gap-1.5 p-2.5")}>
+        <div className="flex flex-1 flex-col justify-center gap-1 rounded-mini bg-surface-2 px-2.5">
+          <span className="h-1.5 w-3/5 rounded-full bg-fg" />
+          <span className="h-1 w-2/5 rounded-full bg-fg-subtle" />
+        </div>
+        <div className="grid h-7 grid-cols-3 gap-1.5">
+          <span className="rounded-mini bg-surface" />
+          <span className="rounded-mini bg-surface" />
+          <span className="rounded-mini bg-surface" />
+        </div>
+        <div className="h-4 rounded-mini bg-surface" />
+      </div>
+      <div className={cn(frame, "flex items-center justify-between px-2.5 py-2")}>
+        <span className="text-xs font-medium text-fg">Hero</span>
+        <span className={cn(caption, "font-mono")}>hero.tsx 13 to 119</span>
+      </div>
+    </div>
+  );
+}
+
 const VISUALS: Partial<Record<NavItem["key"], () => ReactNode>> = {
   compare: CompareVisual,
   components: ComponentsVisual,
   libraries: LibrariesVisual,
   sites: SitesVisual,
+  sections: SectionsVisual,
   design: DesignVisual,
   tells: TellsVisual,
   mcp: McpVisual,

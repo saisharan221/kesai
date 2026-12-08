@@ -111,6 +111,7 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "",
     "## Available MCP Tools",
     "",
+    "- `start_build`: Call first for any UI request. Routes by target: `component`, `landing-page` or `app-screen`; without a target it returns the question to ask the user.",
     "- `compare_components`: Compare measured implementations of a component type (for example `dialog`, `date-picker`, `button`, `tabs`, `table`) with incremental and total gzipped KB, primitive, licence, install command, and static `imageLight` / `imageDark` preview URLs on `previews.kesai.dev` alongside live HTML `previewUrl`.",
     "- `search_components`: Natural-language and keyword search (filler stripping, UI synonyms, ranked OR fallback) across measured previews and indexed libraries, returning static `imageLight` / `imageDark` preview URLs on `previews.kesai.dev` alongside `previewUrl`, with optional `maxSizeKb` and `licenceClass` filters.",
     "- `get_component_source`: Fetch TSX/CSS source files for a measured component with required author/licence attribution (`format`: `bundled`, `files`, or `both`); auto-caps large multi-file bundles (default 24 KB) with a full file manifest (`file`, `files`, `summaryOnly`, `maxChars`) and surfaces React 19 `react-hooks` v7 static lint facts (`lintClean`, `lintNotes`).",
@@ -120,6 +121,8 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "- `get_site`: List real product UI teardowns on `/sites` (omit `slug`) or inspect one site's screens, outlined parts, evidence links, and closest installable components.",
     "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu), returning static `imageLight` / `imageDark` preview URLs alongside `previewUrl`.",
     "- `find_references`: Find curated real-product reference screens by pattern, mode, theme, and density with measured specs and matched components.",
+    "- `find_sections`: Find curated sections of real open-source homepages (hero, bento, features, showcase, testimonials, CTA, footer…) with images, why-it-works notes and extractability.",
+    "- `get_section`: Technique, measured specs, GitHub links to the exact source lines, what brand to strip, and a cleaned React extraction when one is ready.",
     "- `get_design_playbook`: Playbook v3.8 (`kesai-audit/8`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); automatically mints a scoped 2h `kdu_...` upload token for zero-401 audit uploads. Call before building or redesigning UI.",
     '- `check_design`: Score a rendered page (inline `kesai-audit/8` JSON or ephemeral `auditId`) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across rounds to track progress.',
     "- `send_feedback`: Report bottlenecks, missing capabilities, weak UI refactoring results, or tool friction directly to the Kesai team.",
@@ -353,6 +356,11 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
         "Fetch a saved Kesai shortlist by share code, including static imageLight/imageDark preview URLs alongside live HTML previewUrl.",
     },
     {
+      name: "start_build",
+      description:
+        "Call first for any UI request. Routes by target (component, landing-page, app-screen); without a target it returns the question to ask the user.",
+    },
+    {
       name: "get_site",
       description:
         "List real product UI teardowns on /sites (omit slug) or inspect one product's parts, evidence, and matched components.",
@@ -366,6 +374,16 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
       name: "find_references",
       description:
         "Find curated real-product reference screens by pattern, mode, theme and density, with measured specs and dark-mode companions.",
+    },
+    {
+      name: "find_sections",
+      description:
+        "Find curated sections of real open-source homepages by kind or text, each traced to its source at a pinned commit.",
+    },
+    {
+      name: "get_section",
+      description:
+        "Get one curated section's technique, specs, source lines, strip list, licence credit and cleaned React source.",
     },
     {
       name: "get_design_playbook",
@@ -383,6 +401,7 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     },
   ] as const;
   const toolSummaries: Record<string, string> = {
+    start_build: "Route a UI request: component, landing page or app screen (asks when unclear).",
     search_components:
       "Search UI components with natural language, size/licence filters, and static preview URLs.",
     compare_components:
@@ -396,6 +415,8 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     find_components_like:
       "Match a real product UI pattern to OSS components with static and live preview URLs.",
     find_references: "Get diverse real-product reference screens and measured specs by pattern.",
+    find_sections: "Find curated landing-page sections from real open-source homepages.",
+    get_section: "Get a section's technique, specs, source lines and cleaned React code.",
     get_design_playbook:
       "Get Playbook v3.8 specs, checks, and a scoped 2h upload token before building UI.",
     check_design:
@@ -862,7 +883,7 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
     `claude mcp add --transport http kesai ${site.mcpUrl}`,
     "```",
     "",
-    "Tools: `compare_components`, `search_components`, `get_component_source`, `list_libraries`, `get_library`, `get_shortlist`, `get_site`, `find_components_like`, `find_references`, `get_design_playbook`, `check_design`, `send_feedback`.",
+    "Tools: `start_build`, `compare_components`, `search_components`, `get_component_source`, `list_libraries`, `get_library`, `get_shortlist`, `get_site`, `find_components_like`, `find_references`, `find_sections`, `get_section`, `get_design_playbook`, `check_design`, `send_feedback`.",
     "",
     "## Agent Discovery",
     "",

@@ -22,6 +22,7 @@ export const Route = createFileRoute("/llms.txt")({
           `- [Components](${url("/components")}): every component type with live previews, grouped by kind`,
           `- [Libraries](${url("/libraries")}): directory of UI component libraries with licence, stars and framework`,
           `- [Sites](${url("/sites")}): real product UI (Grafana, GitLab, Plausible and more) taken apart; each part links to the closest installable components and what the product builds it with, with sources`,
+          `- [Sections](${url("/sections")}): landing-page sections (heroes, bento grids, code showcases, footers) from shipped open-source websites, each with how it is built, measured specs, links to the exact source lines at a pinned commit, and what to strip before reuse`,
           `- [Design workflow](${url("/design")}): the references-first design workflow agents get over MCP (\`get_design_playbook\` → \`find_references\` → real components → \`check_design\`), the tells it checks for, and a with/without benchmark`,
           `- [Tells of AI-generated UI](${url("/design/tells")}): all ${TELLS.length} tells (dot separators, accent stripes, icon tiles, eyebrows…), each with what it looks like, why it reads as generated, the fix, when it's fine, the \`check_design\` check that measures it, and a live example of the AI default and the fix`,
           `- [About](${url("/about")}): what ${site.SITE_NAME} is and who it is for`,
