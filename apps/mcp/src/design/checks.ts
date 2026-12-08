@@ -67,6 +67,7 @@ export interface AuditReport {
     echoes: number;
     paragraphs: number;
     longLines: number;
+    longLineExamples?: string[];
     hype: string[];
     fake: string[];
     emDash: number;
@@ -360,6 +361,8 @@ export interface CheckInput {
   references?: string[];
   states?: string[];
   screens?: string[];
+  /** Screen `url title` descriptors already audited in earlier calls of this session. */
+  auditedScreens?: string[];
   decisions?: string[];
   exceptions?: string[];
   verbose?: boolean;
@@ -786,11 +789,13 @@ export const CHECKS: CheckDef[] = [
         return {
           status: "warn",
           measured: `${p} explanatory paragraphs${long ? `, ${long} over-long lines` : ""}`,
+          evidence: strs(a.text?.longLineExamples),
         };
       if (long >= 1)
         return {
           status: "warn",
           measured: `${long} paragraphs wider than ~90 characters per line`,
+          evidence: strs(a.text?.longLineExamples),
         };
       return pass(`${p} paragraphs, measure ok`);
     },
@@ -1304,8 +1309,10 @@ export const CHECKS: CheckDef[] = [
       const declaredSharpRoundClash =
         declaredRadiiBands.has("sharp") && declaredRadiiBands.has("round");
       const hasSharpRoundMix = sharp >= 2 && round >= 2 && Math.min(sharp, round) >= 0.15 * total;
+      const declaredHasPill = validDeclaredRadii.some((d) => d >= 999);
       const matchedRoleRadiiN = validDeclaredRadii.length
-        ? sum(roleRadii.filter(([r]) => validDeclaredRadii.some((d) => Math.abs(d - r) <= 1)))
+        ? sum(roleRadii.filter(([r]) => validDeclaredRadii.some((d) => Math.abs(d - r) <= 1))) +
+          (declaredHasPill ? pills : 0)
         : 0;
       const matchesDeclaredRadiiScale =
         hasReasonAndFrom &&
@@ -1405,7 +1412,8 @@ export const CHECKS: CheckDef[] = [
   {
     id: "spacing-scale",
     title: "Spacing has a scale and a rhythm",
-    measures: "Distinct padding/margin/gap values; share not on a 4px grid.",
+    measures:
+      "Distinct padding/margin/gap values (>16 warns; ≤3 on long pages warns); share not on a 4px grid (>60% warns).",
     fix: "Use a 4px-based scale with 5–8 steps: tight inside groups, looser between groups, headings closer to their section.",
     run(a) {
       const d = a.spacing?.distinct;
@@ -1728,7 +1736,7 @@ export const CHECKS: CheckDef[] = [
     id: "targets",
     title: "Tap targets",
     measures:
-      "Interactive elements under 24×24px (fail) and under 44×44px on phone widths (warn); inline text links excluded.",
+      "Interactive elements under 24×24px (fail) and under 44×44px on phone widths ≤480px (warn; tablet 820px reports count only); inline text links excluded.",
     fix: "Min 24×24px everywhere (WCAG 2.2), 44×44px on touch; grow the hit area with padding, not the icon.",
     run(a, c) {
       const u = a.targets?.under24;
@@ -2694,7 +2702,10 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (absent.length) missing.push(`States not reported as checked: ${absent.join(", ")}.`);
   }
   if (input.screens?.length && parsed.length && !selfReported) {
-    const seen = parsed.map((p) => `${p.audit.url ?? ""} ${p.audit.title ?? ""}`.toLowerCase());
+    const seen = [
+      ...parsed.map((p) => `${p.audit.url ?? ""} ${p.audit.title ?? ""}`.toLowerCase()),
+      ...(input.auditedScreens ?? []).map((s) => s.toLowerCase()),
+    ];
     const unaudited = input.screens.filter((s) => !seen.some((x) => x.includes(s.toLowerCase())));
     if (unaudited.length)
       missing.push(`Changed screens without an audit: ${unaudited.join(", ")}.`);

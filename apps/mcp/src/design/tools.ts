@@ -19,6 +19,7 @@ import { AUDIT_PATH, AUDIT_SCRIPT, AUDIT_VERSION } from "./audit.ts";
 import {
   type CheckInput,
   checkDesign,
+  parseAudit,
   type ResolvedRef,
   renderCheckResult,
   type Specs,
@@ -34,6 +35,7 @@ import {
   mergeSessionState,
   SESSION_ID_RE,
   safeErrorTag,
+  stripUrlQueryAndFragment,
 } from "./state.ts";
 
 export const DESIGN_TOOL_NAMES = ["get_design_playbook", "check_design"] as const;
@@ -121,7 +123,7 @@ const dialsSchema = z
     density: z.enum(["dense", "balanced", "airy"]).optional(),
     expression: z.enum(["quiet", "balanced", "expressive"]).optional(),
     theme: z.enum(["light", "dark", "both"]).optional(),
-    shape: z.enum(["sharp", "soft", "round"]).optional(),
+    shape: z.enum(["sharp", "soft", "middle", "round"]).optional(),
   })
   .describe("Style dials you set from the brief.");
 
@@ -151,26 +153,26 @@ const characterSchema = z
 const shapeSchema = z
   .object({
     style: z
-      .enum(["sharp", "middle", "round"])
+      .enum(["sharp", "middle", "soft", "round"])
       .describe(
-        "The one shape style for every control and container: sharp (0–2px), middle (a crisp, visibly rounded middle), round (pill actions, soft ≥12px containers).",
+        "The one shape style for every control and container: sharp (0–2px), middle/soft (a crisp, visibly rounded middle), round (pill actions, soft ≥12px containers).",
       ),
     radii: z
-      .array(z.number().nonnegative().max(100))
+      .array(z.number().nonnegative().max(99999))
       .max(4)
       .optional()
       .describe(
-        "The radii the style uses (px, pills aside), largest first, e.g. outer and nested.",
+        "The radii the style uses (px, including pill values like 999/9999), largest first, e.g. outer and nested.",
       ),
     controlRadii: z
-      .array(z.number().nonnegative().max(100))
+      .array(z.number().nonnegative().max(99999))
       .max(4)
       .optional()
       .describe(
-        "Optional per-role radii (px) for controls (buttons, inputs, tabs), e.g. [10] paired with containerRadii: [16].",
+        "Optional per-role radii (px) for controls (buttons, inputs, tabs), e.g. [10] or [9999] for pills paired with containerRadii: [16].",
       ),
     containerRadii: z
-      .array(z.number().nonnegative().max(100))
+      .array(z.number().nonnegative().max(99999))
       .max(4)
       .optional()
       .describe(
@@ -207,7 +209,7 @@ const protectedBrandSchema = z
   .object({
     palette: z.array(z.string().min(1).max(40)).max(6).optional(),
     imagery: z.string().min(1).max(200).optional(),
-    radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
+    radius: z.array(z.number().nonnegative().max(99999)).max(4).optional(),
     surface: z.string().min(1).max(200).optional(),
     reason: z.string().min(1).max(300).optional(),
   })
@@ -223,7 +225,7 @@ const specsSchema = z
     protectedBrand: protectedBrandSchema.optional(),
     typeSizes: z.array(z.number().positive().max(200)).max(8).optional(),
     spacing: z.array(z.number().nonnegative().max(400)).max(8).optional(),
-    radius: z.array(z.number().nonnegative().max(100)).max(4).optional(),
+    radius: z.array(z.number().nonnegative().max(99999)).max(4).optional(),
     accentCount: z.number().int().min(0).max(6).optional(),
     fontFamilies: z.array(z.string().min(1).max(60)).max(3).optional(),
     fonts: z
@@ -309,6 +311,25 @@ async function tryMintUploadToken(
     console.error("[mcp] design upload token mint failed", safeErrorTag(err));
   }
   return null;
+}
+
+function normalizeStates(
+  raw: string[] | Record<string, string | boolean> | undefined,
+): string[] | undefined {
+  if (raw === undefined) return undefined;
+  if (Array.isArray(raw)) return raw;
+  const out: string[] = [];
+  for (const [k, v] of Object.entries(raw)) {
+    const key = k.trim();
+    if (!key || v === false) continue;
+    if (v === true) {
+      out.push(key.slice(0, 120));
+    } else {
+      const val = v.trim();
+      out.push((val ? `${key}: ${val}` : key).slice(0, 120));
+    }
+  }
+  return out;
 }
 
 function extractSessionPatch(
@@ -450,11 +471,15 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
             "find_references results you used, as `site/screen` (e.g. `grafana/dashboard`).",
           ),
         states: z
-          .array(z.string().min(1).max(120))
-          .max(8)
+          .union([
+            z.array(z.string().min(1).max(120)).max(24),
+            z
+              .record(z.string().min(1).max(40), z.union([z.string().max(100), z.boolean()]))
+              .refine((obj) => Object.keys(obj).length <= 24, "At most 24 states allowed."),
+          ])
           .optional()
           .describe(
-            "States you rendered and checked, e.g. `empty`, `loading`, `error`, `long`, or `yearly: n/a - no yearly billing` for inapplicable pattern states.",
+            'States you rendered and checked (up to 24), as an array (`["empty", "loading", "yearly: n/a - no yearly billing"]`) or an object map (`{ empty: true, yearly: "n/a - no yearly billing" }`).',
           ),
         screens: z
           .array(z.string().min(1).max(200))
@@ -506,8 +531,35 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       },
     },
     async (args) => {
-      const { sessionId: requestedSessionId, auditIds, ...restArgs } = args;
-      const input = restArgs as CheckInput & { specs?: Specs & { fonts?: string[] } };
+      const { sessionId: requestedSessionId, auditIds, states: rawStates, ...restArgs } = args;
+      const normalizedDials = restArgs.dials
+        ? {
+            ...restArgs.dials,
+            ...(restArgs.dials.shape === "middle" ? { shape: "soft" as const } : {}),
+          }
+        : undefined;
+      const normalizedSpecs = restArgs.specs
+        ? {
+            ...restArgs.specs,
+            ...(restArgs.specs.shape
+              ? {
+                  shape: {
+                    ...restArgs.specs.shape,
+                    style:
+                      restArgs.specs.shape.style === "soft"
+                        ? ("middle" as const)
+                        : restArgs.specs.shape.style,
+                  },
+                }
+              : {}),
+          }
+        : undefined;
+      const input = {
+        ...restArgs,
+        ...(normalizedDials ? { dials: normalizedDials } : {}),
+        ...(normalizedSpecs ? { specs: normalizedSpecs } : {}),
+        ...(rawStates !== undefined ? { states: normalizeStates(rawStates) } : {}),
+      } as CheckInput & { specs?: Specs & { fonts?: string[] } };
       if (input.specs?.fonts && !input.specs.fontFamilies) {
         const { fonts, ...rest } = input.specs;
         input.specs = { ...rest, fontFamilies: fonts };
@@ -527,11 +579,55 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       }
 
       const stateProvider = deps.designState;
-      const patch = extractSessionPatch(input);
-      const hasSessionPatch = Object.keys(patch).length > 0;
       const extraMissing: string[] = [];
 
-      // 1. Resolve & persist server-side design session state (if configured).
+      // 1. Resolve uploaded auditIds (if provided) and combine with any inline audits.
+      const resolvedAudits: string[] = [];
+      if (auditIds?.length) {
+        if (!stateProvider?.configured) {
+          extraMissing.push(
+            "`auditIds` requires server storage; pass inline `audits` JSON strings on this instance.",
+          );
+        } else {
+          try {
+            const loaded = await stateProvider.getAudits(auditIds, deps.principalId);
+            for (const id of auditIds) {
+              const raw = loaded.audits.get(id);
+              if (raw) resolvedAudits.push(raw);
+            }
+            if (loaded.missing.length) {
+              extraMissing.push(
+                `auditIds not found or expired: ${loaded.missing.join(", ")} (re-upload via POST /design/audits or pass inline audits).`,
+              );
+            }
+          } catch (err) {
+            console.error("[mcp] design audit fetch failed", safeErrorTag(err));
+            extraMissing.push(
+              "Could not load uploaded `auditIds`; retry or pass inline `audits` JSON strings.",
+            );
+          }
+        }
+      }
+
+      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
+      const currentAuditedScreens: string[] = [];
+      for (const raw of combinedAudits) {
+        const parsedAudit = parseAudit(raw).audit;
+        if (!parsedAudit) continue;
+        const cleanUrl =
+          typeof parsedAudit.url === "string" ? stripUrlQueryAndFragment(parsedAudit.url) : "";
+        const title = typeof parsedAudit.title === "string" ? parsedAudit.title.trim() : "";
+        const descriptor = `${cleanUrl} ${title}`.trim().slice(0, 240);
+        if (descriptor) currentAuditedScreens.push(descriptor);
+      }
+
+      const patch = extractSessionPatch(input);
+      if (currentAuditedScreens.length) {
+        patch.auditedScreens = [...new Set(currentAuditedScreens)];
+      }
+      const hasSessionPatch = Object.keys(patch).length > 0;
+
+      // 2. Resolve & persist server-side design session state (if configured).
       let effectiveState: DesignSessionState = patch;
       let activeSessionId: string | undefined;
       let sessionExpiresAt: string | undefined;
@@ -567,35 +663,6 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
         );
       }
 
-      // 2. Resolve uploaded auditIds (if provided) and combine with any inline audits.
-      const resolvedAudits: string[] = [];
-      if (auditIds?.length) {
-        if (!stateProvider?.configured) {
-          extraMissing.push(
-            "`auditIds` requires server storage; pass inline `audits` JSON strings on this instance.",
-          );
-        } else {
-          try {
-            const loaded = await stateProvider.getAudits(auditIds, deps.principalId);
-            for (const id of auditIds) {
-              const raw = loaded.audits.get(id);
-              if (raw) resolvedAudits.push(raw);
-            }
-            if (loaded.missing.length) {
-              extraMissing.push(
-                `auditIds not found or expired: ${loaded.missing.join(", ")} (re-upload via POST /design/audits or pass inline audits).`,
-              );
-            }
-          } catch (err) {
-            console.error("[mcp] design audit fetch failed", safeErrorTag(err));
-            extraMissing.push(
-              "Could not load uploaded `auditIds`; retry or pass inline `audits` JSON strings.",
-            );
-          }
-        }
-      }
-
-      const combinedAudits = [...resolvedAudits, ...(input.audits ?? [])];
       const mintedUpload =
         combinedAudits.length === 0
           ? await tryMintUploadToken(stateProvider, deps.principalId)

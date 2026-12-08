@@ -1628,4 +1628,79 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
     expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
     expect(r.notes?.join("\n")).toContain("Skipped reference spec-drift");
   });
+
+  test("audit.js prioritizes non-chrome fold buttons (up to 24), ignores masked bullet runs in sepDots, and checks.ts honors session auditedScreens", () => {
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
+    expect(AUDIT_SCRIPT).toContain("foldBtnLabels");
+    expect(AUDIT_SCRIPT).toContain("slice(0,24)");
+    expect(AUDIT_SCRIPT).toContain("{2,}");
+
+    const a = JSON.parse(audit("strong-table", "desktop"));
+    a.url = "https://app.test/billing/usage";
+    a.title = "Billing Usage";
+    const r = checkDesign({
+      audits: [JSON.stringify(a)],
+      screens: ["/billing/cards", "/billing/usage"],
+      auditedScreens: ["https://app.test/billing/cards Billing Cards"],
+    });
+    expect(r.missing.join(" ")).not.toContain("Changed screens without an audit");
+  });
+
+  test("text-economy surfaces long-line CSS selectors and section:checks states spacing/target thresholds", () => {
+    expect(AUDIT_SCRIPT).toContain("longLineExamples");
+    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+
+    const a = JSON.parse(audit("strong-landing", "desktop"));
+    a.text = {
+      ...a.text,
+      paragraphs: 2,
+      longLines: 1,
+      longLineExamples: ["main > section.intro > p [40,320 980×64] ~118ch"],
+    };
+    const r = checkDesign({ audits: [JSON.stringify(a)], mode: "website", verbose: true });
+    const te = r.findings.find((f) => f.id === "text-economy");
+    expect(te?.status).toBe("warn");
+    expect(te?.evidence?.[0]).toContain("main > section.intro > p");
+
+    const checksDoc = renderPlaybook({
+      section: "checks",
+      auditUrl: "https://mcp.test/design/audit.js",
+    });
+    expect(checksDoc).toContain(">16 warns");
+    expect(checksDoc).toContain(">60% warns");
+    expect(checksDoc).toContain("≤480px");
+  });
+
+  test("shape-system counts rendered pills toward declared radii when a pill token (>=999px) is declared", () => {
+    const base = JSON.parse(audit("strong-radius-round", "desktop"));
+    // 6 pill buttons + 4 containers at 6px (and 36 total 6px surfaces => 85.7% timid without declared radii scale match)
+    const sample = {
+      ...base,
+      shape: {
+        ...base.shape,
+        pills: 6,
+        radius: [[6, 36]],
+        roles: {
+          ctl: [6, 6],
+          box: [4, 0],
+          controls: [],
+          containers: [[6, 4]],
+        },
+      },
+    };
+    const r = checkDesign({
+      audits: [JSON.stringify(sample)],
+      specs: {
+        shape: {
+          style: "round",
+          radii: [9999, 6],
+          from: "brand/system",
+          reason: "Brand kit pairs full-pill buttons with crisp 6px cards.",
+        },
+      },
+    });
+    expect(r.findings.find((f) => f.id === "shape-system")).toBeUndefined();
+    expect(r.findings.find((f) => f.id === "spec-radius")).toBeUndefined();
+  });
 });

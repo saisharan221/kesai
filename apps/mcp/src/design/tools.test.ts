@@ -836,5 +836,133 @@ describe("design tools on MCP", () => {
     expect((waveB2.structuredContent.notes as string[] | undefined)?.join(" ") ?? "").not.toContain(
       "Direction checkpoint",
     );
+
+    // 7. check_design accepts `states` as an object map (e.g. { monthly: true, yearly: "n/a", phone: "checked", skipped: false })
+    const statesObjRes = await call("check_design", {
+      audits: [fixture("strong-landing.desktop")],
+      pattern: "pricing",
+      states: {
+        monthly: true,
+        yearly: "n/a - no yearly billing",
+        phone: "verified at 390px",
+        dark: false,
+      },
+    });
+    expect(statesObjRes.isError).toBeFalsy();
+    expect((statesObjRes.structuredContent.missing as string[]).join(" ")).not.toContain(
+      "States not reported",
+    );
+
+    // And an object map with `false` leaves that required state missing
+    const statesFalseRes = await call("check_design", {
+      audits: [fixture("strong-landing.desktop")],
+      pattern: "pricing",
+      states: {
+        monthly: true,
+        yearly: false,
+        phone: true,
+      },
+    });
+    expect(statesFalseRes.isError).toBeFalsy();
+    expect((statesFalseRes.structuredContent.missing as string[]).join(" ")).toContain(
+      "States not reported as checked: yearly.",
+    );
+
+    // 8. Multi-screen session accumulates auditedScreens across check_design calls
+    const screen1 = JSON.stringify({
+      ...JSON.parse(fixture("strong-table.desktop")),
+      url: "https://app.test/settings/profile",
+      title: "Profile Settings",
+    });
+    const screen2 = JSON.stringify({
+      ...JSON.parse(fixture("strong-table.desktop")),
+      url: "https://app.test/settings/billing",
+      title: "Billing Settings",
+    });
+    const multi1 = await call("check_design", {
+      audits: [screen1],
+      screens: ["/settings/profile", "/settings/billing"],
+    });
+    expect((multi1.structuredContent.missing as string[]).join(" ")).toContain(
+      "Changed screens without an audit: /settings/billing.",
+    );
+    const multi2 = await call("check_design", {
+      sessionId: multi1.structuredContent.sessionId as string,
+      audits: [screen2],
+    });
+    expect((multi2.structuredContent.missing as string[]).join(" ")).not.toContain(
+      "Changed screens without an audit",
+    );
+
+    // 9. Pill radii (e.g. 999 / 9999 from Tailwind rounded-full) are accepted in specs radius arrays
+    const pillRadiiRes = await call("check_design", {
+      audits: [fixture("strong-radius-round.desktop")],
+      specs: {
+        radius: [9999, 16, 12],
+        shape: {
+          style: "round",
+          radii: [9999, 16, 12],
+          controlRadii: [9999],
+          containerRadii: [16, 12],
+          from: "linear/home",
+          reason: "Pill actions paired with soft 12-16px cards across the app.",
+        },
+        protectedBrand: {
+          radius: [9999, 16],
+          reason: "Brand uses pill CTA buttons.",
+        },
+      },
+    });
+    expect(pillRadiiRes.isError).toBeFalsy();
+
+    // 10. dials.shape accepts "middle" (alias for "soft"), specs.shape.style accepts "soft" (alias for "middle"), and states accepts up to 24 entries
+    const aliasAndStatesRes = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "table",
+      dials: { density: "dense", expression: "quiet", theme: "light", shape: "middle" },
+      specs: {
+        shape: {
+          style: "soft",
+          from: "linear/issues",
+          reason: "Crisp 6-8px cards paired with dense data rows.",
+        },
+      },
+      states: {
+        empty: true,
+        "no-results": true,
+        loading: true,
+        error: true,
+        long: true,
+        selected: true,
+        hover: true,
+        focus: true,
+        phone: true,
+        tablet: true,
+        dark: "n/a - light only",
+        "reduced-motion": true,
+      },
+    });
+    expect(aliasAndStatesRes.isError).toBeFalsy();
+    expect((aliasAndStatesRes.structuredContent.missing as string[]).join(" ")).not.toContain(
+      "States not reported",
+    );
+
+    const statesArrRes = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "table",
+      states: [
+        "empty",
+        "no-results",
+        "loading",
+        "error",
+        "long",
+        "selected",
+        "hover",
+        "focus",
+        "phone",
+        "tablet",
+      ],
+    });
+    expect(statesArrRes.isError).toBeFalsy();
   });
 });
