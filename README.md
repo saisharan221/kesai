@@ -100,12 +100,35 @@
 
 ---
 
-## Connect Your AI Agent (Remote MCP)
+## Connect Your AI Agent (Remote MCP + Skill)
 
-Kesai runs a stateless **Streamable HTTP MCP server** at **`https://mcp.kesai.dev/mcp`** with free Clerk OAuth 2.1 sign-in (no API key to manage — see [`kesai.dev/auth.md`](https://kesai.dev/auth.md)).
+Kesai runs a stateless **Streamable HTTP MCP server** at **`https://mcp.kesai.dev/mcp`** with free Clerk OAuth 2.1 sign-in (no API key to manage — see [`kesai.dev/auth.md`](https://kesai.dev/auth.md)). It builds UI end to end with real components: brief → real references → committed specs → compare and install actual library components → every state → `check_design` audits the rendered page.
+
+<p>
+  <a href="https://cursor.com/install-mcp?name=kesai&config=eyJ1cmwiOiJodHRwczovL21jcC5rZXNhaS5kZXYvbWNwIn0%3D"><img alt="Add to Cursor" src="https://cursor.com/deeplink/mcp-install-dark.svg" height="32" /></a>
+  &nbsp;
+  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=kesai&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.kesai.dev%2Fmcp%22%7D"><img alt="Install in VS Code" src="https://img.shields.io/badge/VS_Code-Install_Kesai_MCP-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white" height="32" /></a>
+  &nbsp;
+  <a href="https://skills.sh/saisharan221/kesai"><img alt="skills.sh installs" src="https://skills.sh/b/saisharan221/kesai" height="32" /></a>
+</p>
+
+**Claude Code** — the MCP server on its own:
 
 ```bash
 claude mcp add --transport http kesai https://mcp.kesai.dev/mcp
+```
+
+…or as a plugin that bundles the MCP server and the Kesai design skill:
+
+```bash
+/plugin marketplace add saisharan221/kesai
+/plugin install kesai@kesai
+```
+
+**Any agent (Claude Code, Cursor, Codex, OpenCode and more)** — install the [Kesai skill](skills/kesai/SKILL.md) (the design loop plus all 30 tells of AI-generated UI, usable with or without the MCP):
+
+```bash
+npx skills add saisharan221/kesai
 ```
 
 <details>
@@ -144,6 +167,8 @@ codex mcp add kesai --url https://mcp.kesai.dev/mcp
   }
 }
 ```
+
+The server is described for registries in [`server.json`](server.json) (official MCP Registry) and at [`kesai.dev/.well-known/mcp/server-card.json`](https://kesai.dev/.well-known/mcp/server-card.json).
 
 </details>
 

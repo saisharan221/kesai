@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.saisharan221/kesai",
+  "title": "Kesai",
+  "description": "Build UI with real components: references, live library compare, install source, rendered-page audit",
+  "version": "0.1.0",
+  "websiteUrl": "https://kesai.dev",
+  "repository": {
+    "url": "https://github.com/saisharan221/kesai",
+    "source": "github",
+    "subfolder": "apps/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.kesai.dev/mcp"
+    }
+  ]
+}

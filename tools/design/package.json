@@ -11,11 +11,14 @@
     "mcp": "bun run src/mcp.ts",
     "publish-builds": "bun run src/publish-builds.ts",
     "judge-set": "bun run src/judge-set.ts",
-    "human-set": "bun run src/human-set.ts"
+    "human-set": "bun run src/human-set.ts",
+    "skill:build": "bun run src/skill-references.ts",
+    "skill:check": "bun run src/skill-references.ts --check"
   },
   "dependencies": {
     "playwright": "^1.56.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "@cc/core": "workspace:*"
   },
   "devDependencies": {
     "@cc/tsconfig": "workspace:*",
