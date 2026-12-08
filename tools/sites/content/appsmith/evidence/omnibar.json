@@ -1,0 +1,223 @@
+{
+  "capturedAt": "2026-12-08T02:09:49.836Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/components/editorComponents/GlobalSearch/index.tsx",
+      "line": 167,
+      "component": "GlobalSearch",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/index.tsx#L167",
+      "text": "function GlobalSearch() {"
+    },
+    "tagged": {
+      "path": "app/client/src/components/editorComponents/GlobalSearch/index.tsx",
+      "line": 552,
+      "component": "GlobalSearch",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/index.tsx#L552",
+      "element": "StyledContainer",
+      "text": "<StyledContainer category={category} query={query}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "omnibar.omnibar.default.light.webp",
+      "box": {
+        "x": 0.3181,
+        "y": 0.1644,
+        "w": 0.3639,
+        "h": 0.2644
+      },
+      "rect": {
+        "x": 470,
+        "y": 160,
+        "width": 500,
+        "height": 214
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.709,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "omnibar.omnibar.filled.light.webp",
+      "box": {
+        "x": 0.3181,
+        "y": 0.1644,
+        "w": 0.3639,
+        "h": 0.1844
+      },
+      "rect": {
+        "x": 470,
+        "y": 160,
+        "width": 500,
+        "height": 142
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.689,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening it moves focus into the part",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-8"
+        ]
+      }
+    ],
+    "passes": 15,
+    "incomplete": 1,
+    "checkedAt": "2026-12-08T02:09:08.988Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "16px 20px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "214px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "500px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation cggVOL",
+        "durationMs": 250,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-08T02:09:09.028Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0347,
+          "y": 0.0743,
+          "w": 0.9305,
+          "h": 0.8515
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/omnibar.omnibar.keys.light.webm",
+      "frames": [
+        "recordings/omnibar.omnibar.keys.01.light.webp",
+        "recordings/omnibar.omnibar.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 23432
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Appsmith logo"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T02:09:49.836Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

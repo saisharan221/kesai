@@ -6,6 +6,7 @@ import { ADMIN } from "./seed/seed.ts";
 export const origin = "http://localhost:3120";
 
 export async function login(page: Page): Promise<void> {
+  await page.goto(`${origin}/api/v1/health`);
   await page.context().request.post(`${origin}/api/v1/login`, {
     form: { username: ADMIN.email, password: ADMIN.password },
     headers: { "X-Requested-By": "Appsmith", Origin: origin },

@@ -113,6 +113,7 @@ async function main() {
     pluginSpecificParams: {},
   });
   await extras(ctx, admin.id, crud.page?.id ?? crud.id, datasource.id, ws.id);
+  await api(ctx, "POST", `/applications/publish/${admin.id}`);
 }
 
 /** Queries, two JS objects and two charts on the generated page. */

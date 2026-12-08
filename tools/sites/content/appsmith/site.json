@@ -1,0 +1,1244 @@
+{
+  "slug": "appsmith",
+  "name": "Appsmith",
+  "url": "https://www.appsmith.com",
+  "category": "developer-tools",
+  "summary": "Open-source builder for internal tools: drag widgets onto a canvas and bind them to queries and JavaScript.",
+  "ossAlternativeTo": "Retool",
+  "captureMethod": "self-hosted",
+  "licence": "Apache-2.0",
+  "repo": "https://github.com/appsmithorg/appsmith",
+  "version": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/appsmith/seed: a made-up bookbinding supplier, Quillmark Bindery, with three apps, 24 customers on example.com and 180 orders in a local Postgres.",
+    "fictional": true
+  },
+  "position": 190,
+  "logo": {
+    "source": "https://www.appsmith.com/apple-touch-icon.png"
+  },
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Radix UI and Appsmith Design System",
+      "tag": "confirmed",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/package.json",
+      "note": "Editor controls come from the in-repo ADS package, built on Radix; some older surfaces still use Blueprint."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "workspace",
+      "title": "Workspace home",
+      "route": "/applications",
+      "patterns": [
+        "gallery",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Each app is a tinted tile, so apps are told apart by colour before the name is read",
+        "Share and Create new sit on the workspace heading, scoping both to that workspace"
+      ],
+      "capture": {
+        "waitFor": "[data-testid=t--app-card-name]",
+        "settleMs": 3000,
+        "steps": [],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-08T01:59:16.136Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 16, 14, 24],
+        "fonts": [
+          "PTRootUI"
+        ],
+        "spacing": [4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [4],
+        "accentCount": 1,
+        "accents": [
+          "#e15615"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#d9e7ff",
+          "text": "#202939",
+          "mutedText": "#6a7585",
+          "border": "#cdd5df",
+          "accent": "#e15615"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "app-cards",
+          "label": "App cards",
+          "summary": "A workspace heading with its members and actions over a row of tinted app tiles.",
+          "type": "card",
+          "selector": ".t--workspace-section",
+          "pad": 0,
+          "box": { "x": 0.1778, "y": 0.0533, "w": 0.8222, "h": 0.3322 },
+          "boxPhone": { "x": 0, "y": 0.128, "w": 1, "h": 0.6949 },
+          "builtWith": null,
+          "notes": "The tile colour and icon are stored with the app; the edit time sits under the tile with the menu.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/src/components/common/Card.tsx",
+            "line": 377,
+            "component": "Card",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/common/Card.tsx#L377"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the Order desk tile"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 4, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-08T02:02:23.917Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue card pairs a tinted launcher tile with a footer line and per-tile menu."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "editor",
+      "title": "Editor, adding widgets",
+      "route": "/app/order-desk/customers-6b1762b4d1d2fcd4f3f1fa17/edit",
+      "patterns": [
+        "editor",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Widgets are drawn as small pictures of the result, grouped by job",
+        "The left pane switches between Queries, JS and UI with one segmented control"
+      ],
+      "capture": {
+        "waitFor": "input[placeholder='Search UI elements']",
+        "settleMs": 3000,
+        "steps": [],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-08T01:59:34.745Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "System Default",
+          "PTRootUI"
+        ],
+        "spacing": [4, 6, 8, 10],
+        "radius": [4, 6],
+        "accentCount": 2,
+        "accents": [
+          "#dd4b34",
+          "#553de9"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#231f20",
+          "mutedText": "#4c5664",
+          "border": "#e0dede",
+          "accent": "#dd4b34"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "widget-explorer",
+          "label": "Widget explorer",
+          "summary": "A searchable three-column grid of draggable widgets in collapsible groups.",
+          "type": "sidebar",
+          "selector": ".t--widget-sidebar",
+          "pad": 0,
+          "box": { "x": 0.0347, "y": 0.1344, "w": 0.1764, "h": 0.8244 },
+          "builtWith": null,
+          "notes": "Suggested widgets lead; each tile is a drag source.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx",
+            "line": 25,
+            "component": "UIEntitySidebar",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx#L25"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Searching \"table\" narrows the grid",
+              "box": { "x": 0.0347, "y": 0.1344, "w": 0.1764, "h": 0.1882 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "image-alt", "impact": "critical", "nodes": 51, "help": "Images must have alternative text" },
+                { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
+              ],
+              "checkedAt": "2026-12-08T02:03:52.986Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue sidebar is a grouped, searchable grid of draggable tiles."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "selection",
+      "title": "Editor, table selected",
+      "route": "/app/order-desk/customers-6b1762b4d1d2fcd4f3f1fa17/edit",
+      "patterns": [
+        "editor",
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "The selected widget is outlined with its name on the frame, matching the pane on the right",
+        "The property pane splits Content from Style and keeps a search over every control"
+      ],
+      "capture": {
+        "waitFor": "input[placeholder='Search UI elements']",
+        "settleMs": 3000,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "text=Marrow & Vale"
+          },
+          {
+            "do": "wait",
+            "ms": 2000
+          }
+        ],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-08T01:59:55.449Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "System Default",
+          "PTRootUI"
+        ],
+        "spacing": [4, 6, 8, 10],
+        "radius": [4, 6],
+        "accentCount": 2,
+        "accents": [
+          "#dd4b34",
+          "#553de9"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#231f20",
+          "mutedText": "#4c5664",
+          "border": "#cdd5df",
+          "accent": "#dd4b34"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "property-pane",
+          "label": "Property pane",
+          "summary": "Widget settings with search, Content and Style tabs and collapsible sections.",
+          "type": "form",
+          "selector": ".t--property-pane-sidebar",
+          "pad": 0,
+          "box": { "x": 0.8007, "y": 0.0444, "w": 0.1993, "h": 0.9144 },
+          "builtWith": null,
+          "notes": "Columns are reorderable rows with settings and visibility toggles.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx",
+            "line": 79,
+            "component": "PropertyPaneView",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx#L79"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Searching \"page\" keeps matching controls"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": false, "note": "120 Tabs from the page start never enter it: focus stops at the last control before it" },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 5,
+              "rules": [
+                { "id": "aria-allowed-attr", "impact": "critical", "nodes": 2, "help": "Elements must only use supported ARIA attributes" },
+                { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 1, "help": "ARIA attributes must conform to valid values" },
+                { "id": "button-name", "impact": "critical", "nodes": 22, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 2, "help": "Form elements must have labels" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-08T02:31:26.049Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue form is an inspector with searchable, collapsible sections and a column list."
+          }
+        },
+        {
+          "slug": "widget-tree",
+          "label": "Widget tree",
+          "summary": "The page's widgets as a nested list that follows the canvas selection.",
+          "type": "sidebar",
+          "selector": "[data-testid=t--ide-list]",
+          "pad": 0,
+          "box": { "x": 0.0347, "y": 0.1333, "w": 0.1764, "h": 0.3556 },
+          "builtWith": null,
+          "notes": "Containers and modals expand; the selected widget is filled.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/packages/design-system/ads/src/List/List.tsx",
+            "line": 84,
+            "component": "ListItem",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L84"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on update_form"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": false, "note": "120 Tabs from the page start never enter it: focus stops at the last control before it" },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 10, "help": "Certain ARIA roles must be contained by particular parents" },
+                { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 6, "help": "ARIA attributes must conform to valid values" },
+                { "id": "image-alt", "impact": "critical", "nodes": 10, "help": "Images must have alternative text" }
+              ],
+              "checkedAt": "2026-12-08T02:33:31.710Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue sidebar shows a nested widget outline with per-type icons."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "omnibar",
+      "title": "Omnibar",
+      "route": "/app/order-desk/customers-6b1762b4d1d2fcd4f3f1fa17/edit",
+      "patterns": [
+        "search",
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Two categories come first, so the same box both navigates and creates",
+        "Each category shows its shortcut on the right"
+      ],
+      "capture": {
+        "waitFor": "input[placeholder='Search UI elements']",
+        "settleMs": 3000,
+        "steps": [
+          {
+            "do": "press",
+            "key": "Meta+k"
+          },
+          {
+            "do": "wait",
+            "ms": 1200
+          }
+        ],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-08T02:00:15.313Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "System Default",
+          "PTRootUI"
+        ],
+        "spacing": [4, 6, 8, 10],
+        "radius": [4, 6],
+        "accentCount": 2,
+        "accents": [
+          "#dd4b34",
+          "#553de9"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#231f20",
+          "mutedText": "#4c5664",
+          "border": "#e0dede",
+          "accent": "#dd4b34"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "omnibar",
+          "label": "Omnibar",
+          "summary": "A command box that offers navigating the project or creating something new.",
+          "type": "command-menu",
+          "selector": "[data-testid=t--global-search-modal]",
+          "pad": 12,
+          "box": { "x": 0.3181, "y": 0.1644, "w": 0.3639, "h": 0.2644 },
+          "builtWith": null,
+          "notes": "Opens with the command or control key plus K.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/src/components/editorComponents/GlobalSearch/index.tsx",
+            "line": 167,
+            "component": "GlobalSearch",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/index.tsx#L167"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Typing \"table\" lists matching entities",
+              "box": { "x": 0.3181, "y": 0.1644, "w": 0.3639, "h": 0.1844 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into the part", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-08T02:09:08.988Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's command menus list commands directly; none starts from two described categories."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "queries",
+      "title": "Query editor",
+      "route": "/app/order-desk/customers-6b1762b4d1d2fcd4f3f1fa17/edit/queries/6b1762b4d1d2fcd4f3f1fa19",
+      "patterns": [
+        "editor",
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [
+        "The schema browser sits under the SQL, so column names are read while writing",
+        "Queries are grouped under the datasource they run against"
+      ],
+      "capture": {
+        "waitFor": "[role=tablist]:has-text('Linter')",
+        "settleMs": 3000,
+        "steps": [],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-08T02:00:33.893Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 13, 12],
+        "fonts": [
+          "PTRootUI",
+          "monospace"
+        ],
+        "spacing": [2, 4, 8, 10],
+        "radius": [4],
+        "accentCount": 2,
+        "accents": [
+          "#063289",
+          "#b56617"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#555555",
+          "mutedText": "#6a7585",
+          "border": "#cdd5df",
+          "accent": "#063289"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "query-list",
+          "label": "Query list",
+          "summary": "Queries grouped by datasource, with search and add above.",
+          "type": "sidebar",
+          "selector": "[data-testid=t--ide-list]",
+          "pad": 0,
+          "box": { "x": 0.0403, "y": 0.1333, "w": 0.1653, "h": 0.2378 },
+          "builtWith": null,
+          "notes": "The open query is filled; a row menu appears on hover.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/packages/design-system/ads/src/List/List.tsx",
+            "line": 84,
+            "component": "ListItem",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L84"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on UpdateQuery"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": false, "note": "120 Tabs from the page start never enter it: focus stops at the last control before it" },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 6, "help": "Certain ARIA roles must be contained by particular parents" }
+              ],
+              "checkedAt": "2026-12-08T02:35:34.875Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue sidebar groups saved queries under their datasource with a row menu."
+          }
+        },
+        {
+          "slug": "query-tabs",
+          "label": "Query bottom pane",
+          "summary": "Datasource, Response, Logs, Linter and State tabs, with a two-column schema browser.",
+          "type": "tabs",
+          "selector": ".t--action-bottom-pane-container",
+          "pad": 0,
+          "box": { "x": 0.2118, "y": 0.6089, "w": 0.7875, "h": 0.35 },
+          "builtWith": null,
+          "notes": "Picking a table lists its columns and types beside it.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/packages/design-system/ads/src/Tab/Tab.tsx",
+            "line": 33,
+            "component": "Tabs",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/Tab/Tab.tsx#L33"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Response"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": false, "note": "120 Tabs from the page start never enter it: focus stops at the last control before it" },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-08T02:12:32.778Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue tabs component carries a searchable table and column browser."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "new-query",
+      "title": "New query",
+      "route": "/app/order-desk/customers-6b1762b4d1d2fcd4f3f1fa17/edit/queries/6b1762b4d1d2fcd4f3f1fa19",
+      "patterns": [
+        "search",
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Existing datasources are listed above the generic API options",
+        "One search narrows both groups"
+      ],
+      "capture": {
+        "waitFor": "[role=tablist]:has-text('Linter')",
+        "settleMs": 3000,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "[data-testid=t--add-item]"
+          },
+          {
+            "do": "wait",
+            "ms": 1500
+          }
+        ],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-08T02:00:54.007Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "PTRootUI"
+        ],
+        "spacing": [2, 4, 8, 12],
+        "radius": [4],
+        "accentCount": 2,
+        "accents": [
+          "#e15615",
+          "#8bb0fa"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#202939",
+          "text": "#4c5664",
+          "mutedText": "#6a7585",
+          "border": "#cdd5df",
+          "accent": "#e15615"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "new-query",
+          "label": "Datasource picker",
+          "summary": "A searchable list of datasources and quick actions to start a query from.",
+          "type": "combobox",
+          "selector": "[data-testid=t--ide-add-pane] > div > div",
+          "pad": 12,
+          "box": { "x": 0.3972, "y": 0.0933, "w": 0.4167, "h": 0.05 },
+          "builtWith": null,
+          "notes": "Replaces the editor in a new tab until a source is chosen.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/packages/design-system/ads/src/List/List.tsx",
+            "line": 32,
+            "component": "List",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L32"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the Postgres datasource"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": false, "note": "120 Tabs from the page start never enter it: focus stops at the last control before it" },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 5, "help": "Certain ARIA roles must be contained by particular parents" }
+              ],
+              "checkedAt": "2026-12-08T02:14:36.470Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue comboboxes are popovers over a field, not an inline picker with grouped quick actions."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "invite",
+      "title": "Share",
+      "route": "/app/order-desk/customers-6b1762b4d1d2fcd4f3f1fa17/edit",
+      "patterns": [
+        "form",
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Email, role and Invite share one row, so inviting is a single line",
+        "Members and the public toggle live in the same dialog as the invite"
+      ],
+      "capture": {
+        "waitFor": "input[placeholder='Search UI elements']",
+        "settleMs": 3000,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button:has-text('Share')"
+          },
+          {
+            "do": "wait",
+            "ms": 1500
+          }
+        ],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-08T02:01:14.209Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "System Default",
+          "PTRootUI"
+        ],
+        "spacing": [4, 6, 8, 10],
+        "radius": [4, 6],
+        "accentCount": 2,
+        "accents": [
+          "#dd4b34",
+          "#553de9"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#231f20",
+          "mutedText": "#4c5664",
+          "border": "#e0dede",
+          "accent": "#dd4b34"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "invite-modal",
+          "label": "Invite users dialog",
+          "summary": "Invite by email and role, see members, copy the app URL or make the app public.",
+          "type": "dialog",
+          "selector": ".ads-v2-modal__content",
+          "pad": 12,
+          "box": { "x": 0.2694, "y": 0.2151, "w": 0.4611, "h": 0.4556 },
+          "builtWith": null,
+          "notes": "Two tabs: Invite and Embed.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/src/ce/pages/workspace/InviteUsersForm.tsx",
+            "line": 283,
+            "component": "InviteUsersForm",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/ce/pages/workspace/InviteUsersForm.tsx#L283"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Manage users"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into the part", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": false, "note": "Focus is on You need to enable JavaScript to run thi" }
+            ],
+            "axe": {
+              "violations": 4,
+              "rules": [
+                { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 1, "help": "ARIA attributes must conform to valid values" },
+                { "id": "label", "impact": "critical", "nodes": 1, "help": "Form elements must have labels" },
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-08T02:17:02.852Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue dialog combines an invite row, member list and public-access switch."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "viewer",
+      "title": "Deployed app",
+      "route": "/app/order-desk/page1-6b1762b4d1d2fcd4f3f1fa17",
+      "patterns": [
+        "table",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "The table and the form for its selected row sit side by side",
+        "Row actions are a fixed last column that stays while the others scroll"
+      ],
+      "capture": {
+        "waitFor": "text=Hollowfen Press",
+        "settleMs": 3000,
+        "steps": [],
+        "hide": [
+          ".ads-v2-tooltip"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-08T02:01:51.252Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14],
+        "fonts": [
+          "PTRootUI"
+        ],
+        "spacing": [6, 8, 10],
+        "radius": [6],
+        "accentCount": 2,
+        "accents": [
+          "#dd4b34",
+          "#553de9"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text": "#231f20",
+          "mutedText": "#4c5664",
+          "border": "#e0dede",
+          "accent": "#dd4b34"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "table-widget",
+          "label": "Table widget",
+          "summary": "Paged table with search, filters, download and a frozen action column.",
+          "type": "data-table",
+          "selector": ".t--widget-tablewidgetv2",
+          "pad": 0,
+          "box": { "x": 0.0111, "y": 0.1378, "w": 0.5904, "h": 0.8622 },
+          "boxPhone": { "x": 0.041, "y": 0.1469, "w": 0.5393, "h": 0.8531 },
+          "builtWith": null,
+          "notes": "The selected row drives the form beside it.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/src/widgets/TableWidgetV2/component/Table.tsx",
+            "line": 90,
+            "component": "Table",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/widgets/TableWidgetV2/component/Table.tsx#L90"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light"
+              ],
+              "note": "The third customer selected"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 5,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 2, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 155, "help": "Certain ARIA roles must be contained by particular parents" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 19, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 17, "help": "Interactive controls must not be nested" },
+                { "id": "landmark-unique", "impact": "moderate", "nodes": 1, "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination" }
+              ],
+              "checkedAt": "2026-12-08T02:27:01.267Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue table pairs its toolbar pager with a frozen action column in this layout."
+          }
+        },
+        {
+          "slug": "record-form",
+          "label": "Record form",
+          "summary": "A form generated from the selected row, titled with its id.",
+          "type": "form",
+          "selector": ".t--widget-jsonformwidget",
+          "pad": 0,
+          "box": { "x": 0.6085, "y": 0.06, "w": 0.3874, "h": 0.94 },
+          "boxPhone": { "x": 0.606, "y": 0.064, "w": 0.3786, "h": 0.936 },
+          "builtWith": null,
+          "notes": "Fields follow the row's columns.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "app/client/src/widgets/JSONFormWidget/component/index.tsx",
+            "line": 120,
+            "component": "JSONFormComponent",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/widgets/JSONFormWidget/component/index.tsx#L120"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "The name edited"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-08T02:29:17.655Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue form is generated from a table row with a fixed footer."
+          }
+        }
+      ]
+    }
+  ]
+}

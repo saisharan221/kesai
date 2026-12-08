@@ -1,0 +1,44 @@
+{
+  "site": "appsmith",
+  "repo": "https://github.com/appsmithorg/appsmith",
+  "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a",
+  "generatedAt": "2026-12-08T02:36:50.476Z",
+  "files": {
+    "app/client/packages/design-system/ads/src/List/List.tsx": {
+      "licence": "ISC",
+      "evidence": "package.json at app/client/packages/design-system/ads"
+    },
+    "app/client/packages/design-system/ads/src/Tab/Tab.tsx": {
+      "licence": "ISC",
+      "evidence": "package.json at app/client/packages/design-system/ads"
+    },
+    "app/client/src/ce/pages/workspace/InviteUsersForm.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/components/common/Card.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/components/editorComponents/GlobalSearch/index.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/JSONFormWidget/component/index.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/TableWidgetV2/component/Table.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

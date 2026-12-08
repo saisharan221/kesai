@@ -1,0 +1,253 @@
+{
+  "capturedAt": "2026-12-08T02:17:44.545Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/ce/pages/workspace/InviteUsersForm.tsx",
+      "line": 283,
+      "component": "InviteUsersForm",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/ce/pages/workspace/InviteUsersForm.tsx#L283",
+      "text": "function InviteUsersForm(props: any) {"
+    },
+    "tagged": {
+      "path": "app/client/src/ce/pages/workspace/InviteUsersForm.tsx",
+      "line": 459,
+      "component": "InviteUsersForm",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/ce/pages/workspace/InviteUsersForm.tsx#L459",
+      "element": "StyledForm",
+      "text": "<StyledForm onSubmit={captchaWrappedInviteUsersSubmitHandler}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "invite.invite-modal.default.light.webp",
+      "box": {
+        "x": 0.2694,
+        "y": 0.2151,
+        "w": 0.4611,
+        "h": 0.4556
+      },
+      "rect": {
+        "x": 400,
+        "y": 205.60000610351562,
+        "width": 640,
+        "height": 385.9999694824219
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.942,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "invite.invite-modal.hover.light.webp",
+      "box": {
+        "x": 0.2694,
+        "y": 0.2151,
+        "w": 0.4611,
+        "h": 0.4556
+      },
+      "rect": {
+        "x": 400,
+        "y": 205.60000610351562,
+        "width": 640,
+        "height": 385.9999694824219
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.942,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening it moves focus into the part",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": false,
+      "note": "Focus is on You need to enable JavaScript to run thi"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-75"
+        ]
+      },
+      {
+        "id": "aria-valid-attr-value",
+        "impact": "critical",
+        "help": "ARIA attributes must conform to valid values",
+        "nodes": 1,
+        "targets": [
+          "#rc_select_1"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".rc-select-selection-placeholder",
+          ".sc-idXgbr > .ads-v2-link__text.dEsJPz[color=\"inherit\"]"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 1,
+        "targets": [
+          "#rc_select_1"
+        ]
+      }
+    ],
+    "passes": 24,
+    "incomplete": 4,
+    "checkedAt": "2026-12-08T02:17:02.852Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "16px 20px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "386px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "640px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation cggVOL",
+        "durationMs": 250,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-08T02:17:02.893Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0276,
+          "y": 0.0447,
+          "w": 0.9449,
+          "h": 0.9118
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/invite.invite-modal.keys.light.webm",
+      "frames": [
+        "recordings/invite.invite-modal.keys.01.light.webp",
+        "recordings/invite.invite-modal.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 23618
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Appsmith logo"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T02:17:44.544Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io",
+    "www.google.com"
+  ]
+}
