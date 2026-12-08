@@ -159,21 +159,21 @@ const shapeSchema = z
       ),
     radii: z
       .array(z.number().nonnegative().max(99999))
-      .max(4)
+      .max(8)
       .optional()
       .describe(
         "The radii the style uses (px, including pill values like 999/9999), largest first, e.g. outer and nested.",
       ),
     controlRadii: z
       .array(z.number().nonnegative().max(99999))
-      .max(4)
+      .max(8)
       .optional()
       .describe(
         "Optional per-role radii (px) for controls (buttons, inputs, tabs), e.g. [10] or [9999] for pills paired with containerRadii: [16].",
       ),
     containerRadii: z
       .array(z.number().nonnegative().max(99999))
-      .max(4)
+      .max(8)
       .optional()
       .describe(
         "Optional per-role radii (px) for containers (cards, panels, dialogs), e.g. [16] paired with controlRadii: [10].",
@@ -209,7 +209,7 @@ const protectedBrandSchema = z
   .object({
     palette: z.array(z.string().min(1).max(40)).max(6).optional(),
     imagery: z.string().min(1).max(200).optional(),
-    radius: z.array(z.number().nonnegative().max(99999)).max(4).optional(),
+    radius: z.array(z.number().nonnegative().max(99999)).max(8).optional(),
     surface: z.string().min(1).max(200).optional(),
     reason: z.string().min(1).max(300).optional(),
   })
@@ -225,7 +225,7 @@ const specsSchema = z
     protectedBrand: protectedBrandSchema.optional(),
     typeSizes: z.array(z.number().positive().max(200)).max(16).optional(),
     spacing: z.array(z.number().nonnegative().max(400)).max(24).optional(),
-    radius: z.array(z.number().nonnegative().max(99999)).max(4).optional(),
+    radius: z.array(z.number().nonnegative().max(99999)).max(8).optional(),
     accentCount: z.number().int().min(0).max(6).optional(),
     fontFamilies: z.array(z.string().min(1).max(60)).max(3).optional(),
     fonts: z

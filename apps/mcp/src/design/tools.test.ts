@@ -964,5 +964,26 @@ describe("design tools on MCP", () => {
       ],
     });
     expect(statesArrRes.isError).toBeFalsy();
+
+    // 11. Radius arrays accept up to 8 tokens (matching typeSizes/spacing) across specs.radius, shape.*, and protectedBrand.radius
+    const sixRadiiRes = await call("check_design", {
+      audits: [fixture("strong-radius-round.desktop")],
+      specs: {
+        radius: [0, 4, 8, 12, 16, 24],
+        shape: {
+          style: "round",
+          radii: [0, 4, 8, 12, 16, 24],
+          controlRadii: [4, 8, 10, 12, 9999],
+          containerRadii: [8, 12, 16, 20, 24],
+          from: "brand/tokens",
+          reason: "Full 5-6 step radius scale covering nested cards, modals, and pill actions.",
+        },
+        protectedBrand: {
+          radius: [4, 8, 12, 16, 24],
+          reason: "Preserve multi-step radius token scale.",
+        },
+      },
+    });
+    expect(sixRadiiRes.isError).toBeFalsy();
   });
 });
