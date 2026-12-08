@@ -56,14 +56,18 @@ export async function resolveReferences(
   names: readonly string[],
   siteUrl: string,
   pattern?: string,
+  preloadedAll?: readonly ReferenceRecord[],
 ): Promise<{
   resolved: ResolvedRef[];
   unknown: string[];
   exactPatternCount?: number;
   totalRefCount?: number;
 }> {
-  if (!names.length || !provider?.configured) return { resolved: [], unknown: [] };
-  const all: ReferenceRecord[] = await provider.listReferences();
+  if (!names.length || (!preloadedAll && !provider?.configured)) {
+    return { resolved: [], unknown: [] };
+  }
+  const all: readonly ReferenceRecord[] =
+    preloadedAll ?? (provider?.configured ? await provider.listReferences() : []);
   const exactPatternCount = pattern
     ? all.filter((r) =>
         r.screen.patterns.includes(pattern as ReferenceRecord["screen"]["patterns"][number]),
@@ -581,6 +585,13 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       const stateProvider = deps.designState;
       const extraMissing: string[] = [];
 
+      // Overlap reference list preload with audit/session DB round-trips whenever references
+      // are passed now or could be carried forward from an existing session.
+      const refsPreload =
+        deps.sites?.configured && (input.references?.length || requestedSessionId)
+          ? deps.sites.listReferences().catch(() => null)
+          : null;
+
       // 1. Resolve uploaded auditIds (if provided) and combine with any inline audits.
       const resolvedAudits: string[] = [];
       if (auditIds?.length) {
@@ -627,46 +638,52 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       }
       const hasSessionPatch = Object.keys(patch).length > 0;
 
-      // 2. Resolve & persist server-side design session state (if configured).
+      // 2. Resolve & persist server-side design session state concurrently with upload token
+      // minting (when no audits were supplied) so independent DB writes overlap.
       let effectiveState: DesignSessionState = patch;
       let activeSessionId: string | undefined;
       let sessionExpiresAt: string | undefined;
       let sessionReset = false;
 
-      if (stateProvider?.configured && (requestedSessionId || hasSessionPatch)) {
-        try {
-          const saved = await stateProvider.upsertSession(
-            requestedSessionId,
-            patch,
-            deps.principalId,
+      const sessionWork = (async () => {
+        if (stateProvider?.configured && (requestedSessionId || hasSessionPatch)) {
+          try {
+            const saved = await stateProvider.upsertSession(
+              requestedSessionId,
+              patch,
+              deps.principalId,
+            );
+            effectiveState = saved.state;
+            activeSessionId = saved.sessionId;
+            sessionExpiresAt = saved.expiresAt;
+            sessionReset = Boolean(saved.sessionReset);
+            if (sessionReset && requestedSessionId) {
+              extraMissing.push(
+                `sessionId \`${requestedSessionId}\` was not found or expired; started fresh session \`${saved.sessionId}\` (resend pattern/specs/references/decisions).`,
+              );
+            }
+          } catch (err) {
+            console.error("[mcp] design session persistence failed", safeErrorTag(err));
+            if (requestedSessionId) {
+              extraMissing.push(
+                `Could not load sessionId \`${requestedSessionId}\`; pass pattern/specs/references inline.`,
+              );
+            }
+          }
+        } else if (requestedSessionId && !stateProvider?.configured) {
+          extraMissing.push(
+            `sessionId \`${requestedSessionId}\` requires server storage; pass pattern/specs/references inline on this instance.`,
           );
-          effectiveState = saved.state;
-          activeSessionId = saved.sessionId;
-          sessionExpiresAt = saved.expiresAt;
-          sessionReset = Boolean(saved.sessionReset);
-          if (sessionReset && requestedSessionId) {
-            extraMissing.push(
-              `sessionId \`${requestedSessionId}\` was not found or expired; started fresh session \`${saved.sessionId}\` (resend pattern/specs/references/decisions).`,
-            );
-          }
-        } catch (err) {
-          console.error("[mcp] design session persistence failed", safeErrorTag(err));
-          if (requestedSessionId) {
-            extraMissing.push(
-              `Could not load sessionId \`${requestedSessionId}\`; pass pattern/specs/references inline.`,
-            );
-          }
         }
-      } else if (requestedSessionId && !stateProvider?.configured) {
-        extraMissing.push(
-          `sessionId \`${requestedSessionId}\` requires server storage; pass pattern/specs/references inline on this instance.`,
-        );
-      }
+      })();
 
-      const mintedUpload =
+      const [, mintedUpload, preloadedRefs] = await Promise.all([
+        sessionWork,
         combinedAudits.length === 0
-          ? await tryMintUploadToken(stateProvider, deps.principalId)
-          : null;
+          ? tryMintUploadToken(stateProvider, deps.principalId)
+          : Promise.resolve(null),
+        refsPreload ?? Promise.resolve(null),
+      ]);
 
       const mergedInput: CheckInput = {
         ...mergeSessionState(null, effectiveState),
@@ -683,6 +700,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           mergedInput.references ?? [],
           siteUrl,
           mergedInput.pattern,
+          preloadedRefs ?? undefined,
         );
       } catch {
         // References are optional context: a database hiccup must not block the check.
