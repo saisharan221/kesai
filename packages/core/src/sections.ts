@@ -18,6 +18,7 @@ export const SECTION_KINDS = [
   "scroll-story",
   "testimonials",
   "stats",
+  "faq",
   "cta",
   "footer",
 ] as const;
@@ -33,6 +34,7 @@ export const SECTION_KIND_LABELS: Record<SectionKind, string> = {
   "scroll-story": "Scroll story",
   testimonials: "Testimonials",
   stats: "Stats",
+  faq: "FAQ",
   cta: "Call to action",
   footer: "Footer",
 };
@@ -65,6 +67,8 @@ export const SECTION_KIND_ALIASES: Readonly<Record<string, SectionKind>> = {
   "customer-stories": "testimonials",
   metrics: "stats",
   numbers: "stats",
+  questions: "faq",
+  "frequently-asked-questions": "faq",
   "call-to-action": "cta",
   banner: "cta",
 };

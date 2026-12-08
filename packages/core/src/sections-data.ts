@@ -3,6 +3,354 @@ import type { SectionRecord } from "./sections.ts";
 
 export const SECTIONS_DATA: readonly SectionRecord[] = [
   {
+    slug: "astryx-theme-reel-hero",
+    kind: "hero",
+    name: "Theme-reel hero: the whole fold re-skins through the product's own themes",
+    site: {
+      name: "Astryx",
+      repo: "meta/astryx",
+      url: "https://astryx.atmeta.com",
+      sha: "63b4f0f",
+      licence: "MIT",
+    },
+    technique:
+      "A `HeroReelProvider` holds one index into a list of the design system's themes and advances it every 4500ms (desktop only; paused on hover, focus and hidden tab, off under reduced motion). Four separately placed pieces read that index and each wrap themselves in `<Theme theme={active}>`: the wordmark (recoloured per theme), a full-bleed body fill, floating product cards built from real components, and pagination dots. Because the cards are real components inside a theme scope, changing the index changes their fonts, radii, colours and photos at once; the background fill cross-fades with `background-color 600ms ease` and three blurred radial-gradient blobs (220/200/260px circles under the card clusters, `filter: blur(60px)`, opacity 0.7) take per-theme `--aurora-*` colours. At 1024px and up the backdrop, cards and text are `position: sticky` layers inside full-height absolute rails, and the next section (rounded 32px top corners, opaque surface) scrolls up over them as a pin-and-cover. Fonts and card photos for upcoming slides are prefetched in `requestIdleCallback` so swaps do not flash.",
+    whyItWorks:
+      "A design system's main claim is that it can look like anything, and the hero demonstrates that by restyling itself with the shipped themes instead of showing a gallery. Using sticky rails rather than fixed layers keeps the pinned effect bounded to the document, so native overscroll and pull-to-refresh keep working.",
+    specs: {
+      layout:
+        "760px hero band. Centred text column (wordmark SVG, H1, two equal buttons in a 2-column grid max 420px, one meta line, dots pinned near the bottom). Cards sit in the left and right gutters of a 1200px stage at 0.85 scale; below 1024px they move into a 3-column collage under the text and the reel becomes swipe/dots only (45px swipe threshold).",
+      type: "Figtree in the default theme (the face changes with each theme). H1 uses the `display-1` token at weight normal with the second clause in semibold; body 14px/20px. Wordmark is an inline SVG coloured by `currentColor`.",
+      colour:
+        "All from the active theme's tokens: `--color-background-body` fill, `--aurora-left/center/right` blobs, a per-theme wordmark colour; dark themes switch the text to `--hero-on-dark`. The captured slide is a near-black body with lilac and sage glows.",
+      motion:
+        "Auto-advance 4500ms. Fill and nav strip: background-color 600ms ease. Glow: background-image 800ms ease. Wordmark colour: 300ms. Cards enter from translateY(14px) scale(0.82) opacity 0 to scale(0.85) over 600ms. Scroll: sticky layers are covered by the following section.",
+    },
+    files: [
+      {
+        path: "apps/docsite/src/app/(site)/HomePage.tsx",
+        lines: "33-150",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/HomePage.tsx#L33-L150",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/HomePage.tsx",
+        lines: "200-290",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/HomePage.tsx#L200-L290",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/HomePage.tsx",
+        lines: "360-390",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/HomePage.tsx#L360-L390",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx",
+        lines: "58-62",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx#L58-L62",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx",
+        lines: "143-245",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx#L143-L245",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx",
+        lines: "311-420",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx#L311-L420",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx",
+        lines: "528-683",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/hero/HeroThemeReel.tsx#L528-L683",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/hero/HeroFloatingCards.tsx",
+        lines: "1-609",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/hero/HeroFloatingCards.tsx#L1-L609",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/hero/heroThemeContent.ts",
+        lines: "1-477",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/hero/heroThemeContent.ts#L1-L477",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/hero/AstryxWordmark.tsx",
+        lines: "1-48",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/hero/AstryxWordmark.tsx#L1-L48",
+      },
+    ],
+    deps: [
+      "@stylexjs/stylex",
+      "@astryxdesign/core",
+      "@astryxdesign/theme-* packages (via the generated theme registry)",
+    ],
+    extractability: "hard",
+    extractabilityWhy:
+      "The mechanism is the design system itself: StyleX styles, the `Theme` scope component, a generated registry of built themes and the core Card/Button/Pagination components.",
+    strip: [
+      "Astryx wordmark SVG and name",
+      "Flower and product photos on the cards",
+      "Member names and avatars on the reward card",
+      "Theme fonts loaded from Google Fonts",
+      "Hero copy",
+    ],
+    image: "/sections/astryx-theme-reel-hero.webp",
+    card: "/sections/astryx-theme-reel-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 634,
+    extracted: null,
+  },
+  {
+    slug: "bits-ui-widget-hero",
+    kind: "hero",
+    name: "Hero with working widget cards cropped at the fold, plus three illustrated pillars",
+    site: {
+      name: "Bits UI",
+      repo: "huntabyte/bits-ui",
+      url: "https://bits-ui.com",
+      sha: "a7061b1",
+      licence: "MIT",
+    },
+    technique:
+      "The crop is the whole homepage. The hero's art is four small 'device' cards (sound control, air conditioner, follow list, timer) built from the library's own primitives - Toolbar, Tabs, Slider, Switch, Select, DropdownMenu, Avatar - so they respond to input; e.g. the fan icon's `animation-duration` is bound to the slider value (`(101 - fanSpeed) * 100ms`). They sit in a `1fr repeat(4, 259px) 1fr` grid, each pushed down with `translate-y` (a third of its height on desktop) inside a section capped at 900px with `overflow: hidden`, so the row is cut off by the section's bottom border. Guide lines around the cards are 1px elements with two layered gradients (a 10px on/off dash pattern plus a fade to transparent), and the outer grid cells hold large dashed shapes drawn as SVG data-URI backgrounds with a radial-gradient overlay to fade them out. Below, three cards (dotted, grey, dark) each frame a hand-drawn inline SVG illustration offset to bleed off the right edge.",
+    whyItWorks:
+      "A headless library has no look of its own, so the hero shows four differently styled widgets made from the same primitives; cropping them at the fold reads as a workbench rather than a product screenshot.",
+    specs: {
+      layout:
+        "header 3-column grid; centred hero copy at 7/12 width; widget grid `1fr repeat(4,259px) 1fr` with decorative cells either side; second section max 1036px with a 3-column card grid, 15px gap; plain footer row",
+      type: "Cal Sans display, h1 4.25rem/1.02, weight 600; body Inter 18px/1.44 medium at 60% foreground; pillar heading 32px/1.18 tracking 0.02em; card titles 17px semibold",
+      colour:
+        "white page; h1 filled via background-clip text with #272727 under a 10% white top gradient; cards: #171717-ish dark, light blue, pale yellow, white; pillar cards white with #DEDEDE 15px dot grid, #F8F8F8, and #2A2A2E; rose-500 accents",
+      motion:
+        "no entrance animation; fan icon spins linearly at a slider-controlled rate; timer status dot pings (1s); the rest is interaction state on the primitives",
+    },
+    files: [
+      {
+        path: "docs/src/routes/+page.svelte",
+        lines: "95-161",
+        url: "https://github.com/huntabyte/bits-ui/blob/a7061b1/docs/src/routes/+page.svelte#L95-L161",
+      },
+      {
+        path: "docs/src/routes/+page.svelte",
+        lines: "163-259",
+        url: "https://github.com/huntabyte/bits-ui/blob/a7061b1/docs/src/routes/+page.svelte#L163-L259",
+      },
+      {
+        path: "docs/src/routes/+page.svelte",
+        lines: "295-409",
+        url: "https://github.com/huntabyte/bits-ui/blob/a7061b1/docs/src/routes/+page.svelte#L295-L409",
+      },
+      {
+        path: "docs/src/lib/components/homepage/card-sound.svelte",
+        lines: "1-79",
+        url: "https://github.com/huntabyte/bits-ui/blob/a7061b1/docs/src/lib/components/homepage/card-sound.svelte#L1-L79",
+      },
+      {
+        path: "docs/src/lib/components/homepage/card-air.svelte",
+        lines: "1-114",
+        url: "https://github.com/huntabyte/bits-ui/blob/a7061b1/docs/src/lib/components/homepage/card-air.svelte#L1-L114",
+      },
+      {
+        path: "docs/src/lib/components/homepage/card-toggle.svelte",
+        lines: "1-183",
+        url: "https://github.com/huntabyte/bits-ui/blob/a7061b1/docs/src/lib/components/homepage/card-toggle.svelte#L1-L183",
+      },
+      {
+        path: "docs/src/lib/components/homepage/card-timer.svelte",
+        lines: "1-144",
+        url: "https://github.com/huntabyte/bits-ui/blob/a7061b1/docs/src/lib/components/homepage/card-timer.svelte#L1-L144",
+      },
+    ],
+    deps: ["bits-ui", "phosphor-svelte", "@sveltejs/kit"],
+    extractability: "hard",
+    extractabilityWhy:
+      "It is Svelte 5, the widgets depend on bits-ui primitives and theme tokens, and the three pillar illustrations are 400-680 line bespoke SVG files that are brand artwork.",
+    strip: [
+      "Bits UI logo and copy",
+      "pillar SVG illustrations",
+      "contributor names and avatars in the follow card",
+      "Cal Sans display font",
+      "announcement pill",
+    ],
+    image: "/sections/bits-ui-widget-hero.webp",
+    card: "/sections/bits-ui-widget-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1505,
+    extracted: null,
+  },
+  {
+    slug: "cloudlet-paint-hero",
+    kind: "hero",
+    name: "Paint hero: a WebGL colour field driven by the page's own colour picker",
+    site: {
+      name: "Cloudlet",
+      repo: "Meerzus/cloudlet",
+      url: "https://cloudlet.dev",
+      sha: "297e57d",
+      licence: "MIT",
+    },
+    technique:
+      "The hero's background is a WebGL2 fragment shader on a canvas fixed to the window. It samples one long greyscale 'material' image (form, light and grain, no colour) as brightness, and maps that brightness through a 256-entry colour ramp built from the visitor's chosen colour or palette, so the same texture can be any hue; the dark theme reads the ramp upside down. On the right, the kit's real components sit at equal weight: a colour picker panel and a palette row both write the page colour, and the new ramp spreads outward from the control that set it with a noisy edge (`uOrigin`, `uBleed`). A small stable-fluids simulation (128-cell grid, 20 Jacobi pressure iterations, curl 3) writes an offset field that the paint shader reads, so the picture swirls behind the cursor and settles in about 4.5s. A 'calm map' of the copy's line rectangles lifts brightness under the text for contrast. The paint fades into the next section along a ragged airbrush edge (`--paint-edge-bottom: clamp(7rem, 22svh, 13rem)`). The Toaster tile's Send button flies a ghost pill from the tile to the top of the page with the Web Animations API and hands off to the real toast at 72% of the flight.",
+    whyItWorks:
+      "The headline says the three components work together, and the page proves it: choosing a colour repaints the whole hero and the toaster reports it. Legibility is handled inside the shader instead of with an overlay, so the paint can stay saturated right up to the text.",
+    specs: {
+      layout:
+        "`min-height: 100svh`, pulled up 3.5rem under the header. Inner grid max-width 76rem: copy column (H1 max 11ch, lede max 30rem, component switcher + install command, two buttons) and a parts column with three labelled groups (Toaster, Color picker, Color palette), each max 20rem. A sentinel at 55% of the hero toggles the site's cloud layer once scrolled past.",
+      type: "Inter. H1 clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem)/600/-0.045em/0.96, measured 91.84px at 1440. Lede 1.0625rem (1.1875rem on wide)/1.5. Part labels 0.875rem/600. Install command in monospace.",
+      colour:
+        "Derived at runtime from the picked colour (captured: #9be7a8 green with olive shadows fading to sky blue). Before WebGL starts, a flat fallback: `oklch(from color-mix(in oklch, <colour> 35%, var(--background)) max(l, 0.64) c h)`. Status colours oklch(0.723 0.219 142.136) success, oklch(0.685 0.169 237.323) info, oklch(0.637 0.237 25.331) error.",
+      motion:
+        "Ramp change spreads from the control's rectangle; slow continuous flow and warp of the texture; cursor stirring via fluid simulation (mouse/trackpad only), sleeping after 4500ms. Toast flight on a critically damped spring (stiffness 170, damping 26) from scale 0.6 to 1, then a 160ms fade. Spinner 800ms linear. Under reduced motion, or without WebGL2, a still frame is drawn on the CPU at 0.5 scale.",
+    },
+    files: [
+      {
+        path: "apps/site/src/components/kit/kit-hero.tsx",
+        lines: "1-48",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/kit-hero.tsx#L1-L48",
+      },
+      {
+        path: "apps/site/src/components/kit/hero-parts.tsx",
+        lines: "1-189",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/hero-parts.tsx#L1-L189",
+      },
+      {
+        path: "apps/site/src/components/kit/kit.css",
+        lines: "9-205",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/kit.css#L9-L205",
+      },
+      {
+        path: "apps/site/src/components/kit/toast-flight.ts",
+        lines: "1-79",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/toast-flight.ts#L1-L79",
+      },
+      {
+        path: "apps/site/src/components/kit/sky-gate.tsx",
+        lines: "1-32",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/sky-gate.tsx#L1-L32",
+      },
+      {
+        path: "apps/site/src/components/picker/paint-section.tsx",
+        lines: "1-123",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/picker/paint-section.tsx#L1-L123",
+      },
+      {
+        path: "apps/site/src/components/picker/section-paint.ts",
+        lines: "1-471",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/picker/section-paint.ts#L1-L471",
+      },
+      {
+        path: "apps/site/src/components/picker/paint-shader.ts",
+        lines: "1-137",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/picker/paint-shader.ts#L1-L137",
+      },
+      {
+        path: "apps/site/src/components/picker/paint-fluid.ts",
+        lines: "1-523",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/picker/paint-fluid.ts#L1-L523",
+      },
+      {
+        path: "apps/site/src/components/picker/paint-renderer.ts",
+        lines: "1-548",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/picker/paint-renderer.ts#L1-L548",
+      },
+      {
+        path: "apps/site/src/components/picker/picker.css",
+        lines: "289-316",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/picker/picker.css#L289-L316",
+      },
+      {
+        path: "apps/site/src/lib/picker-ramp.ts",
+        lines: null,
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/lib/picker-ramp.ts",
+      },
+      {
+        path: "apps/site/src/lib/paint-calm.ts",
+        lines: "1-122",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/lib/paint-calm.ts#L1-L122",
+      },
+    ],
+    deps: [
+      "@cloudlet/toast",
+      "lucide-react",
+      "(fluid method follows Pavel Dobryakov's MIT WebGL-Fluid-Simulation, rewritten for WebGL 2)",
+    ],
+    extractability: "hard",
+    extractabilityWhy:
+      "The paint is roughly 2,300 lines across renderer, shader, fluid simulation, calm maps and a picker-colour provider, plus the material texture images and the kit's own picker, palette and toaster components.",
+    strip: [
+      "Cloudlet logo, name and '@cloudlet/*' install strings",
+      "Hero copy and toast messages",
+      "The material texture (public/picker/material-page-*.avif/webp) is the site's own artwork",
+      "Inter if a different face is wanted",
+    ],
+    image: "/sections/cloudlet-paint-hero.webp",
+    card: "/sections/cloudlet-paint-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
+    extracted: null,
+  },
+  {
+    slug: "ding-toast-playground",
+    kind: "hero",
+    name: "Single-screen product page where every control fires the real toast library",
+    site: {
+      name: "Ding",
+      repo: "YusufCeng1z/ding",
+      url: "https://ding.yusufcengiz.dev",
+      sha: "b4f7b0a",
+      licence: "MIT",
+    },
+    technique:
+      "The whole page is one 720px column built imperatively in plain TypeScript with a seven-line element helper (no framework at runtime; Astro only serves static HTML for crawlers, which the script replaces). A headline, install row and settings bar sit above five labelled rows of buttons, and every button calls the actual toast API, so the product appears on demand in the position, theme and sound the settings choose. Segmented controls use one indicator element positioned by --x and --w custom properties read from the pressed button's offsetLeft/offsetWidth, with a 'ready' class added two frames after mount so the first placement does not animate and a ResizeObserver to keep it aligned. The install command stacks all variants in one grid cell and cross-fades them so the pill never changes width. An inline SVG mascot split into groups has pupils that follow the pointer (clamped to 15 units, scaled down within 220px) and a click sequence replayed by removing and re-adding a class after a forced reflow.",
+    whyItWorks:
+      "For a toast library the honest demo is a page of triggers; putting all of them on one screen with the configuration above makes the page the documentation of what the library does.",
+    specs: {
+      layout:
+        "max-width 720px single column; hero text limited to calc(100% - 250px) beside a 230x199px absolutely positioned mascot at >=640px; settings in a grey rounded bar; groups as label column + wrapping button row",
+      type: "h1 system-ui clamp(28px, 5.5vw, 38px) / 700 / -0.03em / 1.1; body 15px/1.5; group labels 13px/600 muted; command in ui-monospace 13px",
+      colour:
+        "white page, near-black ink for primary buttons and toasts, hairline borders, one orange accent in the mascot",
+      motion:
+        "segmented indicator slides between options; fired buttons flash from ink back to white via a keyframe with only a from state; mascot idle loop 3.6s breathe and sway with a 6.5s blink, entrance 0.9s, click hop 0.8s and bell swing 1.2s; pupil tracking skipped under prefers-reduced-motion",
+    },
+    files: [
+      {
+        path: "apps/docs/src/pages/index.astro",
+        lines: "1-79",
+        url: "https://github.com/YusufCeng1z/ding/blob/b4f7b0a/apps/docs/src/pages/index.astro#L1-L79",
+      },
+      {
+        path: "apps/docs/src/site.ts",
+        lines: "108-293",
+        url: "https://github.com/YusufCeng1z/ding/blob/b4f7b0a/apps/docs/src/site.ts#L108-L293",
+      },
+      {
+        path: "apps/docs/src/site.ts",
+        lines: "10-106",
+        url: "https://github.com/YusufCeng1z/ding/blob/b4f7b0a/apps/docs/src/site.ts#L10-L106",
+      },
+      {
+        path: "apps/docs/src/site.css",
+        lines: "1-129",
+        url: "https://github.com/YusufCeng1z/ding/blob/b4f7b0a/apps/docs/src/site.css#L1-L129",
+      },
+      {
+        path: "apps/docs/src/mascot.ts",
+        lines: "1-10",
+        url: "https://github.com/YusufCeng1z/ding/blob/b4f7b0a/apps/docs/src/mascot.ts#L1-L10",
+      },
+    ],
+    deps: ["@yusufceng1z/ding (the toast library being demonstrated)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Small dependency-free DOM code and one CSS file, but the content is calls into this specific toast library.",
+    strip: ["Ding mascot illustration and wordmark", "npm and GitHub counts", "copy"],
+    image: "/sections/ding-toast-playground.webp",
+    card: "/sections/ding-toast-playground.card.webp",
+    imageWidth: 1200,
+    imageHeight: 835,
+    extracted: null,
+  },
+  {
     slug: "fancy-rotating-word-hero",
     kind: "hero",
     name: "Rotating-word hero with mouse-parallax demo cards",
@@ -77,6 +425,95 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/fancy-rotating-word-hero.card.webp",
     imageWidth: 1200,
     imageHeight: 750,
+    extracted: null,
+  },
+  {
+    slug: "flightcn-route-map-hero",
+    kind: "hero",
+    name: "Split hero with a live route-explorer map that prints its own JSX",
+    site: {
+      name: "flightcn",
+      repo: "ridemountainpig/flightcn",
+      url: "https://flightcn.yencheng.dev",
+      sha: "5428a36",
+      licence: "MIT",
+    },
+    technique:
+      "A two-column grid `lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]` puts copy, a product switcher and an install command on the left and a card on the right that is a working app: two 3-letter IATA inputs, swap, 'Fly route' and a stop button above a MapLibre map (CARTO Positron style). Submitting validates the codes against the bundled airport table, bumps a `revision` key that remounts `<FlightRoute>`, and a `RouteCamera` child calls `map.fitBounds` over every point of the great-circle arc (padding 70, maxZoom 5, duration 0) so polar routes stay in frame. An aircraft icon travels the arc over 8000ms with its bearing looked up a little ahead on the path. The dark strip at the bottom is a template string built from the same state, so it always shows the exact `<FlightRoute from to ... animate />` line that produces the map above, with a copy button. The map and its library are loaded with `next/dynamic` (`ssr:false`) behind a 510px pulsing placeholder.",
+    whyItWorks:
+      "The hero's pitch is 'starting with two airport codes', and the demo asks for exactly two airport codes and then shows the one line of code that drew the result. The code strip removes the gap between seeing the demo and knowing how to reproduce it.",
+    specs: {
+      layout:
+        "Grid, items centre, gap 40px (64px at lg), padding-block 80px at lg. Demo card: rounded-2xl, 1px border, shadow `0 12px 48px -20px #1d241c30`, stacked bars (header, form, 370px map, route footer, code strip). Left column: kicker, segmented product switcher, H1 max-w-xl, body max-w-md, CTA row, package-manager tabbed install box max-w-lg.",
+      type: "Geist. H1 44/60/76px by breakpoint, weight 500, tracking -0.06em, leading 1.02. Body 16px/28px. Kickers and card chrome in Geist Mono 10px/500, tracking 0.15em (or `tracking-widest`), uppercase, with an 18px 1px orange rule before the kicker.",
+      colour:
+        "Background #fafaf8; ink #1d241c (the theme's slate-950, a green-tinted near-black); muted text #667160; borders #dfe3db; accent burnt orange #c65d24, route line #b65320; code strip bg #1d241c with orange-200 #f0cda6 text.",
+      motion:
+        "Two `.hero-entry` columns fade in and rise 8px over 500ms cubic-bezier(0.23, 1, 0.32, 1), the second delayed 60ms. Switching product replays a 250ms `demo-swap`. Aircraft animates along the arc via requestAnimationFrame for 8000ms, disabled under prefers-reduced-motion (button also disabled). Buttons scale to 0.97 on :active over 160ms.",
+    },
+    files: [
+      {
+        path: "src/components/home/hero-section.tsx",
+        lines: "1-94",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/home/hero-section.tsx#L1-L94",
+      },
+      {
+        path: "src/components/home/hero-route-demo.tsx",
+        lines: "1-229",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/home/hero-route-demo.tsx#L1-L229",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "252-274",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/app/globals.css#L252-L274",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "323-331",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/app/globals.css#L323-L331",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "429-447",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/app/globals.css#L429-L447",
+      },
+      {
+        path: "src/registry/flight.tsx",
+        lines: "303-310",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/registry/flight.tsx#L303-L310",
+      },
+      {
+        path: "src/registry/flight.tsx",
+        lines: "1600-1760",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/registry/flight.tsx#L1600-L1760",
+      },
+      {
+        path: "src/components/home/install-command-copy.tsx",
+        lines: "1-78",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/home/install-command-copy.tsx#L1-L78",
+      },
+    ],
+    deps: [
+      "maplibre-gl",
+      "@turf/great-circle",
+      "@turf/bearing",
+      "framer-motion",
+      "lucide-react",
+      "next (next/dynamic)",
+    ],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The hero and demo files are about 320 lines, but the demo needs the registry's `flight.tsx` (2,100 lines), the `Map` wrapper, the airport table and a hosted basemap style.",
+    strip: [
+      "flightcn name, plane logo and '@flightcn/flight' install string",
+      "Hero copy",
+      "CARTO/OpenStreetMap basemap (keep attribution or replace the tile source)",
+      "Airport dataset if not needed",
+    ],
+    image: "/sections/flightcn-route-map-hero.webp",
+    card: "/sections/flightcn-route-map-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 644,
     extracted: null,
   },
   {
@@ -524,6 +961,83 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: "plank-floor-hero",
   },
   {
+    slug: "keyframery-live-board-hero",
+    kind: "hero",
+    name: "Hero with self-performing verb and a board of six live components",
+    site: {
+      name: "Keyframery",
+      repo: "keyframery/keyframery",
+      url: "https://keyframery.com",
+      sha: "b30fb4d",
+      licence: "MIT",
+    },
+    technique:
+      "Centred headline over a three-layer backdrop: a 760px navy linear-gradient, a public-domain horizon photo masked in from the top (mask-image linear-gradient transparent to #000 at 22%), and a fade to the page colour #050608. The second headline line swaps one verb every 2200ms (slide, grow, unfold, rise, roll, drop); each verb has its own CSS keyframe chosen by a data-w attribute, and the inline-block slot transitions its width (500ms cubic-bezier(0.22,1,0.36,1)) to widths measured from hidden copies after document.fonts.ready, so the line re-centres. The real h1 is sr-only plain text; the animated copy is aria-hidden. Below, a glass-framed 3x2 grid (gap-px over a white/7% background for hairlines) renders six real library components, each auto-played by a script that dispatches synthetic click/pointer/key events and zoom-fitted to its 360px cell via ResizeObserver; a segmented control in the frame's title bar changes the motion style for the whole page.",
+    whyItWorks:
+      "The headline demonstrates the product's vocabulary of motion instead of describing it, and the board lets the visitor operate real components before scrolling, so the hero doubles as the demo.",
+    specs: {
+      layout:
+        "max-w 1200px, centred column, pt 160px; board is a 28-36px radius frame with p-3 around a md:grid-cols-3 grid of 360px cells; logo row beneath",
+      type: "Display font (measured Inter) 76px / 600 / -0.035em / leading 1.06, second line at white/75; body Geist 18px white/80; facts row 13px/500",
+      colour:
+        "page #050608; sky #000510 -> #011636 -> #012245; cells #0a0b0f with radial rgb(70 110 220 / .16) top glow; primary button white -> #d9d6cf gradient with inset top highlight; glass button rgb(30 40 70 / .55) + backdrop-blur 12px",
+      motion:
+        "verb in: 620ms cubic-bezier(0.22,1,0.36,1), per-verb transform/blur start state; verb out: 380ms cubic-bezier(0.4,0,1,1); slot width 500ms; board rises 24px over 900ms; rotation pauses off screen (IntersectionObserver) and is disabled under prefers-reduced-motion",
+    },
+    files: [
+      {
+        path: "site/components/landing/sections.tsx",
+        lines: "37-97",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/site/components/landing/sections.tsx#L37-L97",
+      },
+      {
+        path: "site/components/landing/hero-title.tsx",
+        lines: "1-111",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/site/components/landing/hero-title.tsx#L1-L111",
+      },
+      {
+        path: "site/components/landing/scenes.tsx",
+        lines: "57-117",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/site/components/landing/scenes.tsx#L57-L117",
+      },
+      {
+        path: "site/components/demo.tsx",
+        lines: "20-103",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/site/components/demo.tsx#L20-L103",
+      },
+      {
+        path: "src/lib/autoplay.ts",
+        lines: "1-58",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/src/lib/autoplay.ts#L1-L58",
+      },
+      {
+        path: "app/globals.css",
+        lines: "409-540",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/app/globals.css#L409-L540",
+      },
+      {
+        path: "app/globals.css",
+        lines: "599-703",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/app/globals.css#L599-L703",
+      },
+    ],
+    deps: ["lucide-react", "next/image", "@ui-sdk/react (the demos)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The headline rotator and backdrop CSS lift out cleanly; the live board depends on the site's DemoFrame/autoplay system and the library's own component demos.",
+    strip: [
+      "Keyframery wordmark and copy",
+      "NASA horizon photo (public domain, but replace for a different brand)",
+      "'Works with' tool logos",
+      "demo content inside the six components",
+    ],
+    image: "/sections/keyframery-live-board-hero.webp",
+    card: "/sections/keyframery-live-board-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1403,
+    extracted: null,
+  },
+  {
     slug: "liquid-glass-slide-hero",
     kind: "hero",
     name: "Minimal hero with WebGL glass slide-to-confirm that turns the page",
@@ -757,6 +1271,89 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/opaline-glass-lens-hero.card.webp",
     imageWidth: 1200,
     imageHeight: 958,
+    extracted: null,
+  },
+  {
+    slug: "payload-components-pinout-hero",
+    kind: "hero",
+    name: "Datasheet hero: pinout wiring diagram and live component wall",
+    site: {
+      name: "Payload Components",
+      repo: "Ducksss/payload-components",
+      url: "https://www.payload-components.xyz",
+      sha: "fba1bcf",
+      licence: "MIT",
+    },
+    technique:
+      "The hero illustration is a server-rendered SVG drawn like an IC datasheet: the block's five real fields enter as pins on the left and five traces run from the output pins to pads labelled with the files an install writes. Each trace is three stacked paths with `pathLength={100}` (a thin base, a thick wire with `stroke-dasharray: 100 100` animated from offset 100 to 0, and a short bright dash that runs ahead of it), staggered by a `--pin` index (240ms + 170ms each); pads then pop with a scale-1.35 overshoot and labels darken. Hover uses `.pinout:has(.pinout-net:hover) .pinout-net:not(:hover) { opacity: .25 }` to isolate one connection with no JavaScript. Below it, three rows of real catalogue components drift past: each is laid out at a fixed 1280px width and shrunk with `transform: scale(0.3)` (0.2578 and 0.1805 at smaller breakpoints, chosen so 1280 maps to integer card widths) inside fixed-height frames; rows hold their children twice and a Motion value advanced in `useAnimationFrame` moves the track between 0 and -50%, paused when off screen, on hover, or under reduced motion.",
+    whyItWorks:
+      "The product's claim is that install wires a block into specific files, and the drawing shows exactly those fields and files; the wall then proves the catalogue exists by rendering it instead of screenshotting it.",
+    specs: {
+      layout:
+        "36px document strip (label left, part/rev/licence right) over a two-column grid `minmax(0,36rem) / 1fr` with headline, lede, install field and three text links left and the 788x486 SVG right; full-bleed wall beneath, rotated -2deg and scaled 1.04, masked on left/right/bottom edges",
+      type: "Archivo at weight 800 and font-stretch 68%, clamp(3.25rem, 14.6vw, 5.5rem), line-height 0.92, tracking -0.02em; lede 18px relaxed; strip labels mono 11px uppercase tracking 0.08em; wall captions mono 9px",
+      colour:
+        "white page, near-black text, deep green brand used for the copy button, traces and pads (values are CSS tokens: --trace, --wire, --success, --brand); dot pattern at 28px pitch faded by a radial mask",
+      motion:
+        "copy rises 16px without any opacity change (kept at full opacity so it counts for LCP), delays 0/60/110/150ms; traces draw 560ms cubic-bezier(0.55,0,0.3,1) staggered 170ms; pad pop 300ms cubic-bezier(0.3,1.5,0.5,1); wall rows enter 700ms with 110ms stagger, then drift at about 1% of track per second (~48px/s) in alternating directions; a one-shot green sweep crosses the wall's left quarter over 1.5s",
+    },
+    files: [
+      {
+        path: "src/components/site/sections/HeroSection.tsx",
+        lines: "33-138",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/components/site/sections/HeroSection.tsx#L33-L138",
+      },
+      {
+        path: "src/components/site/graphics/DatasheetPinout.tsx",
+        lines: "22-140",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/components/site/graphics/DatasheetPinout.tsx#L22-L140",
+      },
+      {
+        path: "src/components/site/graphics/ComponentWall.tsx",
+        lines: "56-209",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/components/site/graphics/ComponentWall.tsx#L56-L209",
+      },
+      {
+        path: "src/components/site/graphics/WallBand.tsx",
+        lines: "33-78",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/components/site/graphics/WallBand.tsx#L33-L78",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "286-330",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/app/globals.css#L286-L330",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "405-460",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/app/globals.css#L405-L460",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "790-870",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/app/globals.css#L790-L870",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "1110-1163",
+        url: "https://github.com/Ducksss/payload-components/blob/fba1bcf/src/app/globals.css#L1110-L1163",
+      },
+    ],
+    deps: ["motion", "next-intl", "lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The pinout SVG and its CSS lift out cleanly (data comes from one small lib/datasheet object), while the wall needs 18 demo components from the site's registry and the scoped preview tokens.",
+    strip: [
+      "Payload Components name, logo and part numbers",
+      "field and file labels in the diagram",
+      "catalogue demo components and their placeholder copy",
+      "install command",
+      "Archivo if not licensed for your use (it is an open font, but it is the brand face here)",
+    ],
+    image: "/sections/payload-components-pinout-hero.webp",
+    card: "/sections/payload-components-pinout-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1257,
     extracted: null,
   },
   {
@@ -1036,6 +1633,139 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "turborepo-speed-gauge-hero",
+    kind: "hero",
+    name: "Split hero with a spring-driven SVG speed gauge",
+    site: {
+      name: "Turborepo",
+      repo: "vercel/turborepo",
+      url: "https://turborepo.dev",
+      sha: "3af5e97",
+      licence: "MIT",
+    },
+    technique:
+      'A 12-column grid: copy in 7 columns (H1, one paragraph, a tabbed command prompt switching `npm i turbo` and `npx skills add vercel/turborepo`), a 500px inline SVG gauge in 5. The gauge is a 220-degree arc (`viewBox 0 0 480 340`, radius 206) drawn as one path with `pathLength="100"`, so progress is simply `stroke-dasharray="{p} {100-p}"`. Seven segments are cut out by a luminance mask of black radial lines rather than drawn separately; a blue-to-red linear gradient in user space colours the stroke, a blurred copy underneath gives a glow, a radial alpha mask fades an inner sector fill toward the centre, and a vertical gradient mask fades both arc ends. A hand-written spring (`acceleration = displacement * 520 - velocity * 22`, stepped in requestAnimationFrame with dt capped at 1/30s) moves the value from a resting 80.952 to 98 on hover (tap toggles under 768px), and the needle group rotates by `progress * 2.2` degrees with a blurred offset copy as its shadow.',
+    whyItWorks:
+      "The product's promise is speed, and a gauge that jumps and overshoots when touched says that with one object instead of a diagram. Everything else in the hero is deliberately plain so the gauge is the only thing that moves.",
+    specs: {
+      layout:
+        "`grid-cols-12`, items centre, `lg:py-40`, inside a 1448px page container with 16/24px gutters. Copy col-span-7 with right padding 64px and H1 max-width 700px; gauge col-span-5, max-width 500px, aspect 24/17. On mobile the gauge is ordered first with min-height 224px.",
+      type: "Geist Sans. H1 `text-heading-64`: 64px, weight 450, tracking -3.84px, leading 64px (48 and 40px at smaller breakpoints). Body 18px/28px in gray-900. Command in Geist Mono inside a pill.",
+      colour:
+        "Background the Geist page background (#fafafa in the capture); gauge gradient #0196FF to #FF1E56; unfilled arc `--ds-gray-alpha-300`; needle and hub from gray-700/800/1000 gradients with a white 16% highlight; ticks multiply-blended in light mode.",
+      motion:
+        "Hover in: spring to 98; hover out: spring back to 80.952 (stiffness 520, damping 22, visibly underdamped). Arc fill, inner sector and needle all follow the same value. Jumps straight to target under prefers-reduced-motion. No entrance animation.",
+    },
+    files: [
+      {
+        path: "apps/docs/app/[lang]/(home)/page.tsx",
+        lines: "141-182",
+        url: "https://github.com/vercel/turborepo/blob/3af5e97/apps/docs/app/[lang]/(home)/page.tsx#L141-L182",
+      },
+      {
+        path: "apps/docs/app/[lang]/(home)/graphics/remote-cache-gauge.tsx",
+        lines: "1-408",
+        url: "https://github.com/vercel/turborepo/blob/3af5e97/apps/docs/app/[lang]/(home)/graphics/remote-cache-gauge.tsx#L1-L408",
+      },
+    ],
+    deps: ["@vercel/geistdocs (CommandPrompt components, Geist type and colour tokens)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The gauge is one dependency-free client file that only needs the `--ds-gray-*` variables defined, but the command prompt and the `text-heading-*` utilities come from Vercel's Geist docs package.",
+    strip: [
+      "Turborepo copy and install commands",
+      "Geist design tokens and the `@vercel/geistdocs` command prompt (replace with your own)",
+      "The blue-to-red gradient is closely tied to the Turborepo brand",
+    ],
+    image: "/sections/turborepo-speed-gauge-hero.webp",
+    card: "/sections/turborepo-speed-gauge-hero.card.webp",
+    imageWidth: 1200,
+    imageHeight: 562,
+    extracted: null,
+  },
+  {
+    slug: "astryx-live-preview-bento",
+    kind: "bento",
+    name: "Three-column feature bento with build-frozen live previews",
+    site: {
+      name: "Astryx",
+      repo: "meta/astryx",
+      url: "https://astryx.atmeta.com",
+      sha: "63b4f0f",
+      licence: "MIT",
+    },
+    technique:
+      "A 3-column CSS grid (min-height 720px) of flex columns: the heading plus a themes card, two stacked cards, and one tall templates card; on mobile each column wrapper becomes `display: contents` so the cards fall into a single stack without reordering markup. Cards hold real UI instead of images. The components card renders live badges, a checkbox, a switch, buttons and a search field. The themes card shows a storefront template that was rendered to static HTML at build time and injected with `dangerouslySetInnerHTML` (the client bundle receives an empty map so the markup is not shipped twice). The templates card lays seven lazy iframes of statically built template pages in staggered rows that bleed past the card (rows at 150% and 225% width with negative margins); each iframe is laid out at 1100px wide and shrunk with `transform: scale(tan(atan2(100cqw, 1100px)))`, which turns a container-query length into a unitless ratio in pure CSS.",
+    whyItWorks:
+      "Previews are the actual templates and components, so they stay correct when the system changes and follow light/dark mode, yet cost almost nothing at runtime because they are frozen at build. Placing the section heading inside the first grid column makes the bento read as one block rather than a title above a grid.",
+    specs: {
+      layout:
+        "Grid `minmax(0,1fr)` x3, gap `--spacing-8` (20px `--spacing-5` on mobile), max-width from the shared content token. Cards are transparent-variant with padding `--spacing-10`; media is pushed to the bottom with `margin-top: auto`. Template tiles use aspect-ratio 16/11.5, a 1px border and a medium shadow; a container query at 400px switches the staggered rows to an even 3-column grid.",
+      type: "Figtree. Section heading `display-2`, measured 35px/600 with 44px leading, three lines broken by `<br>`. Card titles are level-2 headings; body 14px/20px; 'Explore' link without underline.",
+      colour:
+        "Card background `--astryx-marketing-feature-card-bg: light-dark(#e6f0ff, #1a2333)` on the white surface; primary ink near-black; the frozen store preview keeps its own Butter theme (blue accent, yellow, cream swatches).",
+      motion:
+        "none. The crop shows the template tiles blank because the iframes are `loading=lazy` and had not loaded at capture time.",
+    },
+    files: [
+      {
+        path: "apps/docsite/src/app/(site)/_landing/FeaturesShowcase.tsx",
+        lines: "17-653",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/FeaturesShowcase.tsx#L17-L653",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/TemplatesPreview.tsx",
+        lines: "1-203",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/TemplatesPreview.tsx#L1-L203",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/FrozenPreview.tsx",
+        lines: "1-81",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/FrozenPreview.tsx#L1-L81",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/ThemesPreview.tsx",
+        lines: "1-202",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/ThemesPreview.tsx#L1-L202",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/ComponentsPreview.tsx",
+        lines: "1-95",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/ComponentsPreview.tsx#L1-L95",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/_landing/CliPreview.tsx",
+        lines: "1-69",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/_landing/CliPreview.tsx#L1-L69",
+      },
+      {
+        path: "apps/docsite/src/app/(site)/page.tsx",
+        lines: "1-35",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/(site)/page.tsx#L1-L35",
+      },
+      {
+        path: "apps/docsite/src/app/globals.css",
+        lines: "42-51",
+        url: "https://github.com/meta/astryx/blob/63b4f0f/apps/docsite/src/app/globals.css#L42-L51",
+      },
+    ],
+    deps: ["@stylexjs/stylex", "@astryxdesign/core"],
+    extractability: "hard",
+    extractabilityWhy:
+      "Layout is written in StyleX against the design system's Card, Layout and Text primitives, and two of the four previews depend on a build script that renders templates to static HTML.",
+    strip: [
+      "Astryx product copy and component count",
+      "Butter theme storefront content and food photos",
+      "Template preview pages",
+      "Script-style 'Aa' glyph component",
+    ],
+    image: "/sections/astryx-live-preview-bento.webp",
+    card: "/sections/astryx-live-preview-bento.card.webp",
+    imageWidth: 1200,
+    imageHeight: 637,
+    extracted: null,
+  },
+  {
     slug: "ericwu-glass-bento",
     kind: "bento",
     name: "Draggable glass bento with cursor spotlight and spring FLIP re-pack",
@@ -1125,6 +1855,77 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "glassyui-lens-bento",
+    kind: "bento",
+    name: "Feature bento with a draggable refracting lens and live preference tiles",
+    site: {
+      name: "Glassy UI",
+      repo: "alexburlis/glassyui",
+      url: "https://glassyui.com",
+      sha: "afe6760",
+      licence: "MIT",
+    },
+    technique:
+      "A 6-column CSS grid (gap 20px, max 1200px) holds five tiles: a lens tile spanning columns 1-4 and two rows, two stacked tiles in columns 5-6, and a 3/3 split below. The lens tile renders its scene twice: `GlassLens` (168px, zoom 1.75) shows a magnified copy whose rim is bent by a generated SVG filter (`feImage` displacement map into `feDisplacementMap`, with per-channel offsets for colour fringing), draggable by pointer and movable with arrow keys (10px steps, 50px large). The other tiles are wired to real state: two switches call `setPreferences({reduceTransparency, reduceMotion})` and change the whole page, and the keyboard tile listens for keydown inside itself and lights the matching `<kbd>` keycap via `data-pressed` while a Radix segmented control takes the actual focus. The file list tile is fed from the server with the files the dock component installs.",
+    whyItWorks:
+      "Each tile proves its own sentence with a control rather than an icon: the lens refracts, the switches turn the glass solid, the keycaps respond to the keys named in the copy. The largest tile goes to the one effect that needs room to be dragged.",
+    specs: {
+      layout:
+        "`grid-template-columns: repeat(6, minmax(0,1fr))`, gap 20px, max-width 1200px. Tiles: padding 32px, radius 28px, flex column gap 12px. Lens tile has padding 0 with copy inset 32px and a flex:1 stage of min-height 340px. Collapses to fewer columns at the breakpoints at globals.css:1750 and 1769.",
+      type: "Section H2 as in the page (system display, 56px/600); tile h3 28px/600/1.14/0.007em; tile body in --site-text-2, max 460px; lens caption 'Look closer.' clamp(3rem, 6vw, 5rem)/800/-0.04em white; keycaps 17px/500; file list monospace.",
+      colour:
+        "Tiles #fff on page #faf9f7 (dark: #2c2c2e on #1c1c1e); body #66666a; lens stage = wallpaper under a 24px grid of rgb(255 255 255 / 0.14) 1px lines; keycaps linear-gradient(#fff, #f2f2f4) with 1px rgb(0 0 0 / 0.08) ring (dark: #2c2c2e to #1c1c1e); pressed key ring 2px #005ec6; green dot badges.",
+      motion:
+        "Tiles rise 28px on a `view()` scroll timeline (`site-lift`, entry 0% to 80%, cubic-bezier(0.32, 0.72, 0, 1)), gated on `@supports (animation-timeline: view())` and reduced motion. Keycap press: translate 0 1px + ring, 120ms ease. Lens follows the pointer directly.",
+    },
+    files: [
+      {
+        path: "src/app/page.tsx",
+        lines: "176-188",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/app/page.tsx#L176-L188",
+      },
+      {
+        path: "src/components/site/feature-bento.tsx",
+        lines: "1-150",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/site/feature-bento.tsx#L1-L150",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "1525-1800",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/app/globals.css#L1525-L1800",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "5466-5483",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/app/globals.css#L5466-L5483",
+      },
+      {
+        path: "src/components/liquid/lens.tsx",
+        lines: "1-220",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/liquid/lens.tsx#L1-L220",
+      },
+      {
+        path: "src/components/liquid/internal/use-refraction-filter.tsx",
+        lines: "560-830",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/liquid/internal/use-refraction-filter.tsx#L560-L830",
+      },
+    ],
+    deps: ["@radix-ui/react-switch", "@radix-ui/react-tabs", "clsx"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The grid, keycap and switch tiles are plain CSS and a few lines of state, but the lens depends on the library's SVG refraction-filter hook and the switches on its preferences provider.",
+    strip: [
+      "Wallpaper artwork behind the lens",
+      "Product copy and the Glassy UI file list",
+      "Browser-name badges if the claim does not apply",
+    ],
+    image: "/sections/glassyui-lens-bento.webp",
+    card: "/sections/glassyui-lens-bento.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1106,
+    extracted: null,
+  },
+  {
     slug: "hextaui-live-demo-bento",
     kind: "bento",
     name: "Bento of live component demos in nested-radius tiles, followed by two-column prose",
@@ -1192,6 +1993,98 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/hextaui-live-demo-bento.card.webp",
     imageWidth: 1200,
     imageHeight: 1408,
+    extracted: null,
+  },
+  {
+    slug: "react-spectrum-adaptivity-bento",
+    kind: "bento",
+    name: "Adaptivity bento: six live demos of the same app under different conditions",
+    site: {
+      name: "React Spectrum",
+      repo: "adobe/react-spectrum",
+      url: "https://react-spectrum.adobe.com",
+      sha: "9e1fb0a",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "Six translucent cards on a 6-column grid (spans 4+2, 3+3, 2+4 at xl) each embed a working copy of the same sample app wrapped in a different environment. Dark mode stacks a dark-scheme copy under a light-scheme copy whose wrapper has overflow: clip and a percentage width; a draggable role=separator handle (react-aria useMove, arrow keys move 20px) sets that width, and the clipped copy is sized 100cqw x 100cqh so it does not reflow as it is cropped. Internationalisation wraps the app in a Provider with locale ar-AE so it mirrors. Reduce motion portals real toasts into the card and toggles a forced reduced-motion flag. High contrast sets system-colour stand-ins as --hcm-* custom properties on a subtree. Font size binds a Slider to a --rem custom property on the demo container so all rem-based sizes scale.",
+    whyItWorks:
+      "Each claim (dark mode, RTL, reduced motion, high contrast, font scaling) is shown by changing one input on the same real app, so the visitor verifies it instead of reading it.",
+    specs: {
+      layout:
+        "section padding-y 64px, max-width 1600px; grid repeat(6, 1fr) gap 16px; cards padding 32px, radius xl, header row of 3D icon + title + description, demo below at 300-350px tall",
+      type: "h2 Adobe Clean Spectrum VF 45px / 800 / leading 52px white; section body 22px/33px white; card title heading token, description body-lg",
+      colour:
+        "page background: bg.svg over linear-gradient(0deg, #7154fa, #eb1000); cards layer-2 at 80% opacity with elevated shadow; divider handle pink-700",
+      motion:
+        "drag-driven only (width follows the pointer with no easing); toasts animate with the library's own motion unless the switch forces reduced motion",
+    },
+    files: [
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Home.tsx",
+        lines: "55-71",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Home.tsx#L55-L71",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Home.tsx",
+        lines: "244-315",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Home.tsx#L244-L315",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Home.tsx",
+        lines: "628-679",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Home.tsx#L628-L679",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/DarkMode.tsx",
+        lines: "1-149",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/DarkMode.tsx#L1-L149",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/ReduceMotion.tsx",
+        lines: "1-66",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/ReduceMotion.tsx#L1-L66",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/HCM.tsx",
+        lines: "1-61",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/HCM.tsx#L1-L61",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Rems.tsx",
+        lines: "1-48",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Rems.tsx#L1-L48",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Mobile.tsx",
+        lines: "1-360",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Mobile.tsx#L1-L360",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/ExampleApp.tsx",
+        lines: "1-482",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/ExampleApp.tsx#L1-L482",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/ExampleApp2.tsx",
+        lines: "1-731",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/ExampleApp2.tsx#L1-L731",
+      },
+    ],
+    deps: ["@react-spectrum/s2 (components and the build-time style macro)", "react-aria"],
+    extractability: "hard",
+    extractabilityWhy:
+      "Everything is styled with the Spectrum 2 style macro and built from S2 components; the ideas port (clipped twin for before/after, scoped --rem, locale provider) but the code does not.",
+    strip: [
+      "Adobe logo and Adobe Clean typeface (proprietary)",
+      "Spectrum 3D illustrations",
+      "avatar photo",
+      "copy",
+    ],
+    image: "/sections/react-spectrum-adaptivity-bento.webp",
+    card: "/sections/react-spectrum-adaptivity-bento.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1648,
     extracted: null,
   },
   {
@@ -1443,6 +2336,148 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "tween-ui-miniature-bento",
+    kind: "bento",
+    name: "Component bento with looping CSS miniatures",
+    site: {
+      name: "Tween UI",
+      repo: "StaticMania/tween-ui",
+      url: "https://tween-ui.staticmania.com",
+      sha: "74be54d",
+      licence: "MIT",
+    },
+    technique:
+      "Eight catalogue cards sit on a 12-column grid with hand-assigned spans (6/3/3, 4/8, 3/3/6). Instead of mounting the real components, each card's 208px stage shows a purpose-built miniature made of a few divs driven by a looping CSS keyframe: e.g. the button's lime pill animates `left` and `width` through expand-and-park states (3.2s), the logo orbit is a dashed ring spinning 9s linear with children running the same keyframe in reverse to stay upright. All miniatures share the library's easing token (cubic-bezier(0.32, 0.72, 0, 1)) and are declared as Tailwind `--animate-preview-*` theme values, with `motion-reduce:animate-none`. Titles and descriptions come from the registry so the grid cannot drift from the docs.",
+    whyItWorks:
+      "Abstract loops show what each component does without loading GSAP-driven components eight times on the landing page, and uneven spans stop the catalogue reading as a uniform tile wall.",
+    specs: {
+      layout:
+        "container; header row with title left and button right; grid gap 20px; each card = 208px stage with bottom border + text block with a 32px round arrow chip",
+      type: "Outfit; h2 56px/1.02, 500, -0.035em; card title 16px 500; description 14px relaxed",
+      colour:
+        "stage bg muted/30 with masked 16px dot grid; miniatures in teal #045f64, lime #c6f56f and soft teal #9fd4d6",
+      motion:
+        "per-card infinite CSS loops between 3.2s and 9s (pill, label, tabs, roll, flip, spin, pop, caption, open, morph, fan); section reveal is a GSAP stagger on scroll; card hover lifts 2px over 500ms",
+    },
+    files: [
+      {
+        path: "apps/docs/components/landing/showcase.tsx",
+        lines: "9-94",
+        url: "https://github.com/StaticMania/tween-ui/blob/74be54d/apps/docs/components/landing/showcase.tsx#L9-L94",
+      },
+      {
+        path: "apps/docs/components/landing/showcase-previews.tsx",
+        lines: "1-33",
+        url: "https://github.com/StaticMania/tween-ui/blob/74be54d/apps/docs/components/landing/showcase-previews.tsx#L1-L33",
+      },
+      {
+        path: "apps/docs/components/landing/previews/icon-trail-preview.tsx",
+        lines: "1-14",
+        url: "https://github.com/StaticMania/tween-ui/blob/74be54d/apps/docs/components/landing/previews/icon-trail-preview.tsx#L1-L14",
+      },
+      {
+        path: "apps/docs/components/landing/previews/logo-orbit-preview.tsx",
+        lines: "1-27",
+        url: "https://github.com/StaticMania/tween-ui/blob/74be54d/apps/docs/components/landing/previews/logo-orbit-preview.tsx#L1-L27",
+      },
+      {
+        path: "apps/docs/app/globals.css",
+        lines: "14-60",
+        url: "https://github.com/StaticMania/tween-ui/blob/74be54d/apps/docs/app/globals.css#L14-L60",
+      },
+    ],
+    deps: ["gsap", "@gsap/react", "lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Card shell and keyframes are portable, but entries are looked up in the site's registry and each miniature is specific to one Tween UI component.",
+    strip: [
+      "component names and descriptions",
+      "brand teal/lime palette",
+      "eyebrow pill",
+      "IconTrailButton",
+    ],
+    image: "/sections/tween-ui-miniature-bento.webp",
+    card: "/sections/tween-ui-miniature-bento.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1352,
+    extracted: null,
+  },
+  {
+    slug: "flightcn-example-explorer",
+    kind: "features",
+    name: "Example explorer: map preview, grouped selector and matching code panel",
+    site: {
+      name: "flightcn",
+      repo: "ridemountainpig/flightcn",
+      url: "https://flightcn.yencheng.dev",
+      sha: "5428a36",
+      licence: "MIT",
+    },
+    technique:
+      "One bordered tray (rounded-2xl, p-3, bg slate-100/60) contains a grid `xl:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]` with three cells: a 608px-tall MapLibre preview, a scrollable selector of 13 examples grouped under Routes/Tracking/Networks/Trails, and a full-width details card with a Shiki-highlighted snippet. A single `selectedExampleId` state drives all three: `renderExample(id, animated)` is a switch that returns the actual registry components (routes, tracker, network, range rings, altitude-coloured trail, flow of 30 aircraft), while the config row supplies map centre, zoom, projection (globe for one example) and the code string. Animated examples get a play/stop button over the map; a `useResponsiveZoom` hook adjusts zoom by window width. Selector buttons use `aria-pressed` and an orange-50 fill with a dot that turns orange-600.",
+    whyItWorks:
+      "Thirteen capabilities are shown in the space of one, and the code under the map is always the code for what is on screen, so browsing doubles as documentation. Grouping the list by task rather than by component name lets a visitor find their own use case.",
+    specs: {
+      layout:
+        "Section header (kicker, H2, one line) then tray. Grid gap 16px; map cell h-72/h-96/h-120/h-152 by breakpoint; selector 19rem wide and the same 608px height with internal scroll at xl; details card spans both columns. On narrow screens order is map, selector, details.",
+      type: "Geist. H2 clamp(28px, 3vw, 42px)/500/-0.045em/1.15. Selector label 14px/500 with 12px sublabel; group headings 10px/600 uppercase tracking-widest; details title 18-20px/600; code 11-12px mono.",
+      colour:
+        "Background #fafaf8; tray border #dfe3db; cards white at 92% with `border-black/8`; map placeholder #ececeb; active item bg #fcf4eb, border #f0cda6, dot #c65d24; code block bg #1d241c.",
+      motion:
+        "Selector items transition colours only. Map content animates per example (aircraft along arcs 5000-12000ms, flow particles), all switched off by prefers-reduced-motion or the stop button. No section entrance animation.",
+    },
+    files: [
+      {
+        path: "src/components/home/showcase-section.tsx",
+        lines: "137-542",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/home/showcase-section.tsx#L137-L542",
+      },
+      {
+        path: "src/components/home/home-config.ts",
+        lines: "1-549",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/home/home-config.ts#L1-L549",
+      },
+      {
+        path: "src/components/ui/shiki-code-block.tsx",
+        lines: null,
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/ui/shiki-code-block.tsx",
+      },
+      {
+        path: "src/lib/map-responsive-zoom.ts",
+        lines: "31-45",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/lib/map-responsive-zoom.ts#L31-L45",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "252-274",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/app/globals.css#L252-L274",
+      },
+    ],
+    deps: [
+      "maplibre-gl",
+      "shiki",
+      "framer-motion",
+      "lucide-react",
+      "@turf/great-circle",
+      "@turf/bearing",
+      "d3-geo",
+    ],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The three-pane shell is generic and about 250 lines, but every example renders components from the 2,100-line flight registry and the satellite registry.",
+    strip: [
+      "Flight and satellite example content and copy",
+      "ISS/asteroid SVG icons in public/showcase",
+      "CARTO basemap styles",
+      "Airline codes and flight numbers in the examples",
+    ],
+    image: "/sections/flightcn-example-explorer.webp",
+    card: "/sections/flightcn-example-explorer.card.webp",
+    imageWidth: 1200,
+    imageHeight: 997,
+    extracted: null,
+  },
+  {
     slug: "honestui-retheme-grid",
     kind: "features",
     name: "Live retheme panel over a grid of real components",
@@ -1558,6 +2593,68 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     imageWidth: 1200,
     imageHeight: 792,
     extracted: "agent-loop-pipeline",
+  },
+  {
+    slug: "keyframery-motion-picker",
+    kind: "features",
+    name: "Motion style picker that retimes the whole page",
+    site: {
+      name: "Keyframery",
+      repo: "keyframery/keyframery",
+      url: "https://keyframery.com",
+      sha: "b30fb4d",
+      licence: "MIT",
+    },
+    technique:
+      "Two-column panel: copy, a five-option radiogroup (first option spans both columns via sm:first:col-span-2) and a copyable code line on the left; two live component demos on the right. Choosing an option writes data-motion on <html> (persisted in localStorage). Every duration in the library is written calc(Nms * var(--kf-speed, 1)) and every easing reads --ease-spring / --ease-pop, which the five [data-motion] selectors redefine: speed 0.6 to 1.35 and spring curves expressed as CSS linear() point lists, with --kf-flourish switching overshoot effects off for the default. The picker cards themselves use the same tokens, so they respond in the style just chosen.",
+    whyItWorks:
+      "The control is the claim: one attribute changes how every component on the page moves, and the visitor proves it by pressing a card and then using the demos beside it.",
+    specs: {
+      layout:
+        "panel max-w 1400px, radius 36px, py 112px; inner grid lg:grid-cols-[1.05fr_1fr] gap 64px; picker grid sm:grid-cols-2 gap 12px; demos stacked at 290px each",
+      type: "h2 display 52px / 600 / -0.035em / leading 1.05; body 17px; card title 15px/600, pace label mono 11px white/45",
+      colour:
+        "panel #0e0f13 glass; selected card white/7% with ring #8098ff/60 and #8098ff dot; idle white/2% ring white/10; one blurred (80px) three-colour radial orb at 35% opacity bottom-left; demo wells #0a0b0f",
+      motion:
+        "card press scale 0.98 over calc(200ms * --kf-speed) with --ease-pop; all demo motion driven by the selected style's tokens; transitions removed under prefers-reduced-motion",
+    },
+    files: [
+      {
+        path: "site/components/landing/sections.tsx",
+        lines: "228-262",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/site/components/landing/sections.tsx#L228-L262",
+      },
+      {
+        path: "site/components/landing/scenes.tsx",
+        lines: "160-205",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/site/components/landing/scenes.tsx#L160-L205",
+      },
+      {
+        path: "src/index.css",
+        lines: "98-143",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/src/index.css#L98-L143",
+      },
+      {
+        path: "src/components/primitives/preferences.tsx",
+        lines: "1-61",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/src/components/primitives/preferences.tsx#L1-L61",
+      },
+      {
+        path: "site/components/demo.tsx",
+        lines: "20-103",
+        url: "https://github.com/keyframery/keyframery/blob/b30fb4d/site/components/demo.tsx#L20-L103",
+      },
+    ],
+    deps: ["@ui-sdk/react (preference store and demos)"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The token scheme (speed multiplier + swappable linear() easings on a root attribute) is portable CSS, but the picker is wired to the library's preference store and the demos are library components.",
+    strip: ["copy", "the slider and switch demo content"],
+    image: "/sections/keyframery-motion-picker.webp",
+    card: "/sections/keyframery-motion-picker.card.webp",
+    imageWidth: 1200,
+    imageHeight: 775,
+    extracted: null,
   },
   {
     slug: "payload-feature-accordion",
@@ -1831,6 +2928,62 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "klar-closeup-carousel",
+    kind: "showcase",
+    name: "Close-up carousel cropped from single 2x captures",
+    site: {
+      name: "Klar",
+      repo: "klar-run/klar",
+      url: "https://klar.run",
+      sha: "dff08d8",
+      licence: "MIT",
+    },
+    technique:
+      "Each card shows a rectangle `[x, y, w, h]` (fractions of the source image) of one 2x chart screenshot. `PlateCrop` sets the box aspect ratio to `(w * imageRatio) / h` and positions the full image absolutely with `width: 100/w %`, `left: -x/w * 100%`, `top: -y/h * 100%`, so one captured file serves any crop with no extra assets and no layout shift (the box is pre-filled with the plate's surface colour). The rail is a native `overflow-x-auto` flex row with `snap-x snap-mandatory`; cards are `width: min(86vw, calc(var(--h) * aspect))` with a fixed 420px height, so widths vary by crop. Rail padding and `scroll-padding-inline` are `max(24px, calc((100vw - 1320px)/2 + 24px))`, which lines the first card up with the page container while later cards bleed to the viewport edge; the arrow buttons call `scrollBy` by one card width + 24px.",
+    whyItWorks:
+      "Zooming into label placement and hairlines is the proof for 'hand-built SVG', and fixed-height variable-width cards let each crop keep its natural shape instead of being forced into a uniform tile.",
+    specs: {
+      layout:
+        "full-bleed dark band (py 144px); header is a 1.1fr/1fr grid with title left and paragraph bottom-right; arrows right-aligned above the rail; 24px gaps; closing row with border-top, title and button",
+      type: "eyebrow ui-monospace 12.5px; h2 Schibsted Grotesk 76px/0.98, 600, -0.045em; card title 22px 600 -0.03em; note Inter 14.5px at white/50",
+      colour:
+        "background #0d0e10; cards ring-1 white/10, radius 18px; plate surfaces #ffffff / #16171a; 8px accent dot per collection",
+      motion: "native smooth scroll-snap; card image lifts -4px over 500ms on hover; no autoplay",
+    },
+    files: [
+      {
+        path: "src/pages/landing/CloseUps.tsx",
+        lines: "10-116",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/CloseUps.tsx#L10-L116",
+      },
+      {
+        path: "src/pages/landing/plates.tsx",
+        lines: "52-80",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/plates.tsx#L52-L80",
+      },
+      {
+        path: "src/pages/landing/shared.tsx",
+        lines: "244-279",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/shared.tsx#L244-L279",
+      },
+    ],
+    deps: ["lucide-react", "react-router"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The crop maths and rail are a few lines, but the images and their ratios come from the site's captured-plate catalogue (ratio(), plate(), useCatalog).",
+    strip: [
+      "chart screenshots",
+      "chart names and notes",
+      "collection labels and accents",
+      "CTA copy",
+    ],
+    image: "/sections/klar-closeup-carousel.webp",
+    card: "/sections/klar-closeup-carousel.card.webp",
+    imageWidth: 1200,
+    imageHeight: 1077,
+    extracted: null,
+  },
+  {
     slug: "nuxt-showcase-carousel",
     kind: "showcase",
     name: "Centred-slide looping showcase carousel framed by vertical rule lines",
@@ -1965,6 +3118,179 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "republic-ui-timeline-scrubber",
+    kind: "showcase",
+    name: "Timeline scrubber: ruler-driven image wipe with odometer readout",
+    site: {
+      name: "Republic UI",
+      repo: "rm-sjent/republic-ui",
+      url: "https://www.republicmarketing.co.uk/ui",
+      sha: "0ce86e9",
+      licence: "MIT",
+    },
+    technique:
+      'A single card with a wide image (aspect 16/7 on desktop, 4/5 on mobile) and a ruler below it that is the control: a `role="slider"` track with 45 tick marks (every fourth taller), twelve month labels and a 3px black handle bound to a motion value. Pointer down captures the pointer, moves the handle 1:1 and switches to the nearest stop as it is crossed; on release the handle animates to the stop (0.7s). Arrow, Home and End keys step between stops. Each change mounts a new `motion.img` keyed by src that wipes in with `clip-path: inset()` from the side matching travel direction while scaling 1.06 to 1, over a retained copy of the previous image so there is never a blank frame; all images are preloaded with `<link rel=preload>`. The title swaps with a masked vertical slide, and the value is an odometer: each digit is a column of 0-9 translated by `-digit * lineHeight`, with the minus sign animating its width from 0 to 0.6em.',
+    whyItWorks:
+      "The ruler makes the ordering of the content (months) the navigation itself, so position on the control always means something. Direction-aware wipes and rolling digits make each step read as movement along a scale rather than a slide change.",
+    specs: {
+      layout:
+        "Card: white, 1px border black/8%, radius 12px, padding 16/24px. Image radius 10px with a top-and-bottom black gradient overlay; label top-left, title bottom-left, value and caption bottom-right (insets 20-28px). Ruler: 48px tall track with 28px top padding; labels at `left: month/11 * 100%`; months without a stop are dimmer and hidden on mobile.",
+      type: "Geist. Title clamp(26px, 3vw, 44px)/400/-0.03em/1.05, white. Value 44px (32px mobile), tabular-nums, line-height 1.1. Label 15px at 85% white; caption 13px; month labels 13px.",
+      colour:
+        "Card #fff; ticks black at 35% and 15%; active month black, other stops black/55%, non-stops black/25%; handle #000; image overlay `from-black/45 via-transparent to-black/20`.",
+      motion:
+        "Image wipe 0.9s cubic-bezier(0.42, 0, 0, 1) with scale 1.06 to 1. Title in 0.7s (same ease, 0.15s delay) from y 105%, out 0.3s to -105%. Digits 1s cubic-bezier(0.16, 1, 0.3, 1); minus sign 0.6s. Handle snap 0.7s. Month label colour 500ms. The component does not check prefers-reduced-motion.",
+    },
+    files: [
+      {
+        path: "registry/republic/timeline-scrubber.tsx",
+        lines: "1-263",
+        url: "https://github.com/rm-sjent/republic-ui/blob/0ce86e9/registry/republic/timeline-scrubber.tsx#L1-L263",
+      },
+      {
+        path: "src/App.tsx",
+        lines: "100-110",
+        url: "https://github.com/rm-sjent/republic-ui/blob/0ce86e9/src/App.tsx#L100-L110",
+      },
+      {
+        path: "src/demos/data.ts",
+        lines: null,
+        url: "https://github.com/rm-sjent/republic-ui/blob/0ce86e9/src/demos/data.ts",
+      },
+    ],
+    deps: ["motion", "clsx", "tailwind-merge"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One self-contained 263-line file with typed props (`stops`, `heading`) and no project imports.",
+    strip: [
+      "The lake photographs in the demo data",
+      "Demo titles and temperature values",
+      "Geist font if not licensed for the target project (it is OFL)",
+    ],
+    image: "/sections/republic-ui-timeline-scrubber.webp",
+    card: "/sections/republic-ui-timeline-scrubber.card.webp",
+    imageWidth: 1200,
+    imageHeight: 643,
+    extracted: null,
+  },
+  {
+    slug: "snapcn-step-carousel",
+    kind: "showcase",
+    name: "Scroll-snap step carousel with HTML-drawn product stills",
+    site: {
+      name: "snapcn",
+      repo: "shadcn-labs/snapcn",
+      url: "https://snapcn.dev",
+      sha: "050a8fa",
+      licence: "MIT",
+    },
+    technique:
+      "Five `<li>` cards in a `<ul>` that is a native horizontal scroller: `snap-x snap-mandatory`, gap 8px, hidden scrollbar, card widths 85% on mobile, `calc((100% - 0.5rem)/2)` at sm and `calc((100% - 1rem)/3)` at lg. The only JavaScript is two arrow buttons that call `scrollBy({ left: dir * (card.offsetWidth + 8), behavior: 'smooth' })`; the cards themselves are server-rendered children. Each card has a 320px picture area over a title and two lines of copy, and every picture is built from divs and one inline SVG rather than an image: a prompt box with the install command, a props panel with a slider and swatches, a two-row timeline with percentage-positioned clips and a playhead, and a spring curve path with damping/stiffness labels.",
+    whyItWorks:
+      "Drawing the stills in markup keeps them sharp, theme-aware and a few hundred bytes each, and they show the actual objects a user will touch (command, props, timeline, spring). Native scroll-snap gives touch, trackpad and keyboard scrolling for free, so the buttons are only a convenience.",
+    specs: {
+      layout:
+        "Full-width `.section` container (px 16/24, up to min(3.5vw, 4rem) at xl). Heading and lead left-aligned, arrows right-aligned above the row with 16px gap below. Cards: flat `bg-muted`, radius 5px, picture area h-72/h-80 centred with px-32, text block px-32 pt-24 pb-32. Inner panels use explicit radii of 16-18px, a 1px border at 60% and `shadow-[0_1px_2px_rgba(0,0,0,0.04)]`.",
+      type: "Geist. H2 clamp(2rem, 3.6vw, 2.75rem)/400/-0.03em/1.1. Card title 1.75rem/500/-0.02em. Body at 70% opacity of current colour, max 34ch, relaxed leading. Mono 13px inside the panels.",
+      colour:
+        "Page #faf9f6; cards #f2f0eb; ink #141414; primary #1d6bff; orange accent #E4823F; swatches #E4823F, #2F6FE0, #292327. Dark theme: #0a0a0b page, #1b1b1f cards.",
+      motion:
+        "Header and row use `FadeUp`: one IntersectionObserver (threshold 0.2) flips a class, transitioning opacity, a 24px translate and an 8px blur over 200ms ease-out, the row delayed 80ms. Carousel movement is native smooth scrolling. Reduced motion shows content in place.",
+    },
+    files: [
+      {
+        path: "app/(home)/components/sections/what-you-get.tsx",
+        lines: "1-227",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/(home)/components/sections/what-you-get.tsx#L1-L227",
+      },
+      {
+        path: "app/(home)/components/sections/card-carousel.tsx",
+        lines: "1-50",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/(home)/components/sections/card-carousel.tsx#L1-L50",
+      },
+      {
+        path: "app/(home)/components/sections/agents-visual.tsx",
+        lines: "1-21",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/(home)/components/sections/agents-visual.tsx#L1-L21",
+      },
+      {
+        path: "app/(home)/components/fade-up.tsx",
+        lines: "1-58",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/(home)/components/fade-up.tsx#L1-L58",
+      },
+      {
+        path: "app/globals.css",
+        lines: "330-332",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/globals.css#L330-L332",
+      },
+    ],
+    deps: ["lucide-react"],
+    extractability: "clean",
+    extractabilityWhy:
+      "Three small files with Tailwind classes and theme tokens; the fifth card's `AgentsVisual` and the `GALLERY_COUNT` constant are the only outside references.",
+    strip: [
+      "snapcn and Remotion product copy",
+      "'@snapcn' registry name and install command",
+      "Agent/tool logos in the fifth card's visual",
+    ],
+    image: "/sections/snapcn-step-carousel.webp",
+    card: "/sections/snapcn-step-carousel.card.webp",
+    imageWidth: 1200,
+    imageHeight: 674,
+    extracted: null,
+  },
+  {
+    slug: "cligentic-agent-terminal",
+    kind: "code",
+    name: "Two-stream agent loop terminal",
+    site: {
+      name: "Cligentic",
+      repo: "Railly/cligentic",
+      url: "https://cligentic.railly.dev",
+      sha: "ae44399",
+      licence: "MIT",
+    },
+    technique:
+      "A ~220-line dependency-free terminal component takes `steps` of `{ command, output: [{ text, type }] }` and replays them once an IntersectionObserver reports 30% visibility: an async loop types each command character by character (35ms), then appends output lines every 80ms and pauses 900ms before the next step, with a `cancelled` flag and timeout cleared on unmount. Output lines are typed `output`, `muted`, `accent` or `empty`, which is how stdout JSON renders grey and stderr next-step hints render in the accent colour. The body is capped at 320px and pinned to the bottom by setting `scrollTop = scrollHeight` after every line, so long transcripts scroll like a real terminal. A static code card below shows the consuming loop.",
+    whyItWorks:
+      "The product's convention is 'data on stdout, guidance on stderr', and colouring the two streams differently in a replayed session teaches it faster than the paragraph above does.",
+    specs: {
+      layout:
+        "section with kicker, title and description left-aligned; terminal and code card centred at max-w-3xl, 32px apart; terminal has a title bar with three neutral dots and a centred label",
+      type: "title Inter 48px/1.05, 700, tracking -0.02em; kicker mono 10-11px uppercase in accent; terminal mono 13px relaxed; code card mono 12px",
+      colour:
+        "background #000000; panels #0a0a0a; borders #1a1a1a; accent #ff6b1a for prompts, cursor and stderr lines; stdout #8a8a8a; labels #4a4a4a",
+      motion:
+        "typing 35ms/char, 80ms/line, 900ms between steps, plays once per mount; block cursor blink 1.2s step-end (visible 70% of the cycle); auto-scroll to bottom on each line",
+    },
+    files: [
+      {
+        path: "site/app/sections/agent-demo.tsx",
+        lines: "4-83",
+        url: "https://github.com/Railly/cligentic/blob/ae44399/site/app/sections/agent-demo.tsx#L4-L83",
+      },
+      {
+        path: "site/app/components/terminal-demo.tsx",
+        lines: "5-223",
+        url: "https://github.com/Railly/cligentic/blob/ae44399/site/app/components/terminal-demo.tsx#L5-L223",
+      },
+    ],
+    deps: [],
+    extractability: "clean",
+    extractabilityWhy:
+      "One self-contained client component driven by a plain data array, plus six colour variables.",
+    strip: [
+      "demo commands, tickers and JSON payloads",
+      "section copy",
+      "orange accent if off-brand",
+    ],
+    image: "/sections/cligentic-agent-terminal.webp",
+    card: "/sections/cligentic-agent-terminal.card.webp",
+    imageWidth: 1200,
+    imageHeight: 913,
+    extracted: null,
+  },
+  {
     slug: "honestui-live-source-demo",
     kind: "code",
     name: "Live component with toggled edits wired to its source file",
@@ -2029,6 +3355,62 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/honestui-live-source-demo.card.webp",
     imageWidth: 1200,
     imageHeight: 1257,
+    extracted: null,
+  },
+  {
+    slug: "klar-code-live-output",
+    kind: "code",
+    name: "Code beside live output, tabbed by component",
+    site: {
+      name: "Klar",
+      repo: "klar-run/klar",
+      url: "https://klar.run",
+      sha: "dff08d8",
+      licence: "MIT",
+    },
+    technique:
+      "A `role=\"tablist\"` row of five pills selects an example; the panel below is a two-column grid (`0.85fr / 1.25fr`) with a dark code pane on the left and the actual rendered chart on the right. The code string is highlighted by a 20-line regex tokenizer (comments, JSX tags, `import`/`from`, prop names before `=`, strings, numbers) that returns coloured spans, so no syntax-highlighting package ships. Each example's view is its own `React.lazy` chunk, mounted only when the section is within 700px of the viewport and keyed by example id so switching tabs remounts it with a fade; the right pane's theme (light or dark) and accent are set per example through the theme scope.",
+    whyItWorks:
+      "The snippet is short enough to read in full and the thing next to it is literally what that snippet renders, so the claim 'one component with typed props' is checked by the reader on the spot.",
+    specs: {
+      layout:
+        "1320px container; header grid; pill tabs (40px high, 8px gap); panel radius 22px with ring-1 black/10; code pane vertically centred with a footer row (collection dot + link); preview pane fixed 430px high",
+      type: "h2 Schibsted Grotesk 76px/0.98, 600, -0.045em; tabs and code in ui-monospace 13px, code leading 1.75",
+      colour:
+        "code pane #0d0e10 with white/80 text; tokens: tags #7aa2ff, keywords and props #c792ea, strings #a5e07a, numbers #ffb86b, comments white/32; active tab #121316 on white text, inactive black/5",
+      motion:
+        "tab change remounts the preview with the site's `anim-fade` class; chart draw-in animations belong to the chart components; arrow icon nudges 2px on link hover",
+    },
+    files: [
+      {
+        path: "src/pages/landing/Kit.tsx",
+        lines: "10-110",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/Kit.tsx#L10-L110",
+      },
+      {
+        path: "src/pages/landing/Kit.tsx",
+        lines: "112-200",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/Kit.tsx#L112-L200",
+      },
+      {
+        path: "src/pages/landing/live/KitCandlestick.tsx",
+        lines: "1-6",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/live/KitCandlestick.tsx#L1-L6",
+      },
+    ],
+    deps: ["lucide-react", "react-router"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "Tabs, grid and the regex highlighter copy straight across; the lazy views are thin wrappers around Klar's chart components and need your own.",
+    strip: [
+      "Klar chart components and sample data",
+      "component names in tabs and snippets",
+      "copy",
+    ],
+    image: "/sections/klar-code-live-output.webp",
+    card: "/sections/klar-code-live-output.card.webp",
+    imageWidth: 1200,
+    imageHeight: 782,
     extracted: null,
   },
   {
@@ -2110,6 +3492,232 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "react-spectrum-style-bento",
+    kind: "code",
+    name: "Style-system bento: tokens shown as live controls beside the code they generate",
+    site: {
+      name: "React Spectrum",
+      repo: "adobe/react-spectrum",
+      url: "https://react-spectrum.adobe.com",
+      sha: "9e1fb0a",
+      licence: "Apache-2.0",
+    },
+    technique:
+      "Same 6-column card grid as the section above, with six cells. Colours renders 14 Spectrum colour scales as a swatch matrix. Typography is a mock comment thread whose elements are annotated with arrows pointing to the style({font: ...}) call that produced them. Object styles has four toggle-button groups (background, radius, shadow, border width) that restyle a sample box and rewrite the code snippet printed inside it. States and variants pairs a picker and checkbox with a real button and a hand-tokenised code block; hover and press on the button are tracked (onHoverChange / onPressChange) so the matching branch of the code can be emphasised. Responsive design reuses the drag handle from the dark-mode cell to resize the sample app under a ruler whose ticks are positioned in rem at the system's breakpoints (480, 640, 768, 1024, 1280px).",
+    whyItWorks:
+      "Token names, the code that uses them and the rendered result sit in the same card and change together, which teaches the API faster than a static snippet.",
+    specs: {
+      layout:
+        "grid repeat(6, 1fr) gap 16px; spans 2+2+2, 3+3, 6 at xl; responsive cell 500px tall with a 32px ruler above",
+      type: "h2 Adobe Clean Spectrum VF 45px / 800 white; body 22px with bold key phrases; code in the code-sm token",
+      colour:
+        "continues the purple end of the page gradient (#7154fa); cards layer-2/80; ruler cinnamon-300 fill with cinnamon-700 ticks; handle pink-700",
+      motion:
+        "interaction-driven only: drag to resize, toggles restyle the box; button uses the system default transition",
+    },
+    files: [
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Home.tsx",
+        lines: "368-490",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Home.tsx#L368-L490",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Home.tsx",
+        lines: "681-715",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Home.tsx#L681-L715",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Colors.tsx",
+        lines: "1-62",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Colors.tsx#L1-L62",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Typography.tsx",
+        lines: "1-166",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Typography.tsx#L1-L166",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/ObjectStyles.tsx",
+        lines: "1-194",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/ObjectStyles.tsx#L1-L194",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/States.tsx",
+        lines: "1-243",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/States.tsx#L1-L243",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/Responsive.tsx",
+        lines: "1-126",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/Responsive.tsx#L1-L126",
+      },
+      {
+        path: "packages/dev/s2-docs/pages/s2/home/DarkMode.tsx",
+        lines: "55-149",
+        url: "https://github.com/adobe/react-spectrum/blob/9e1fb0a/packages/dev/s2-docs/pages/s2/home/DarkMode.tsx#L55-L149",
+      },
+    ],
+    deps: ["@react-spectrum/s2", "react-aria", "react-aria-components"],
+    extractability: "hard",
+    extractabilityWhy:
+      "Built entirely on the S2 style macro and S2 components, and the demos illustrate that same macro, so only the layout ideas transfer.",
+    strip: [
+      "Adobe logo and Adobe Clean typeface",
+      "Spectrum 3D illustrations",
+      "avatar photos (loaded from untitledui.com) and sample photography",
+      "copy",
+    ],
+    image: "/sections/react-spectrum-style-bento.webp",
+    card: "/sections/react-spectrum-style-bento.card.webp",
+    imageWidth: 1200,
+    imageHeight: 2019,
+    extracted: null,
+  },
+  {
+    slug: "biome-formatter-benchmark",
+    kind: "demo",
+    name: "Formatter input/output panes with real-time benchmark bars",
+    site: {
+      name: "Biome",
+      repo: "biomejs/website",
+      url: "https://biomejs.dev",
+      sha: "98373f5",
+      licence: "MIT",
+    },
+    technique:
+      "Written directly in the homepage MDX: a three-column CSS grid (`repeat(3, 22.4rem)`, 1px gaps over a grey background to draw the dividers) with unformatted code, formatted output, and a performance column. The two code panes are Markdown files imported as components, so Starlight's code renderer highlights them at build time. The performance column is a React island hydrated with `client:visible`: each bar gets a `duration` in seconds (Biome 0.4, Prettier 10) and a `setInterval` every 100ms grows its width toward `duration / maxDuration * 100%` in proportion to elapsed wall-clock time, so the Biome bar finishes in under half a second while the Prettier bar takes a full ten seconds to fill.",
+    whyItWorks:
+      "The visitor waits through the slower tool's ten seconds, which makes '~25x' felt rather than read; hydrating on visibility means the race starts when it scrolls into view.",
+    specs: {
+      layout:
+        "centred h2 and two paragraphs, then a fit-content 3-column grid with rounded top corners (1rem); each column has a 2.5rem header row (CODE / OUTPUT / PERFORMANCE); collapses to a single column below 960px",
+      type: "Geist via Starlight theme; desktop h2 3.7rem centred; column headers bold; '~25x' figure 2.5rem; body 16px/28px",
+      colour:
+        "Starlight grey scale tokens (--sl-color-gray-5/6/7) for borders and pane headers; bars MediumSeaGreen (Biome) and IndianRed (Prettier) on a grey track",
+      motion:
+        "bar widths step every 100ms for 0.4s and 10s respectively, once, on first visibility; no easing",
+    },
+    files: [
+      {
+        path: "src/content/docs/en/index.mdx",
+        lines: "65-119",
+        url: "https://github.com/biomejs/website/blob/98373f5/src/content/docs/en/index.mdx#L65-L119",
+      },
+      {
+        path: "src/playground/components/Progress.tsx",
+        lines: "1-93",
+        url: "https://github.com/biomejs/website/blob/98373f5/src/playground/components/Progress.tsx#L1-L93",
+      },
+      {
+        path: "src/styles/_performance.css",
+        lines: "3-151",
+        url: "https://github.com/biomejs/website/blob/98373f5/src/styles/_performance.css#L3-L151",
+      },
+      {
+        path: "src/styles/_progress.css",
+        lines: "8-65",
+        url: "https://github.com/biomejs/website/blob/98373f5/src/styles/_progress.css#L8-L65",
+      },
+    ],
+    deps: ["@astrojs/starlight", "@astrojs/react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The bar component is standalone React, but the panes and layout are loose MDX plus global CSS tied to Starlight's tokens and code renderer.",
+    strip: ["Biome and Prettier names and benchmark figures", "sample code", "links"],
+    image: "/sections/biome-formatter-benchmark.webp",
+    card: "/sections/biome-formatter-benchmark.card.webp",
+    imageWidth: 1200,
+    imageHeight: 699,
+    extracted: null,
+  },
+  {
+    slug: "cloudlet-phone-compare",
+    kind: "demo",
+    name: "Side-by-side phone comparison driven by one row of buttons",
+    site: {
+      name: "Cloudlet",
+      repo: "Meerzus/cloudlet",
+      url: "https://cloudlet.dev",
+      sha: "297e57d",
+      licence: "MIT",
+    },
+    technique:
+      "Two identical CSS phone shells stand side by side under four buttons (Send one, Send three, Update, Take back). The left phone renders a deliberately plain toast stack in React; the right phone is an `<iframe>` of the site's own `/toaster/frame` route (402x874), so the real component's fixed-position host measures a true phone viewport. Each button plays a scripted step (for example three `show` events at 0, 260 and 520ms) through one `playStep` call that applies every event to both targets on the same clock: directly to the plain stack, and via an origin-checked `postMessage` protocol to the iframe. The iframe loads when the section comes within 10% of the viewport; presses made before it reports `ready` are queued. The first step plays by itself once 60% of the phones are visible. Phones are laid out at their native 433.66x905.34px and fitted with a `--kt-scale` custom property computed from a ResizeObserver (at most 72% of window height, cap 760px); wheel events inside the iframe are forwarded so page scrolling is not trapped.",
+    whyItWorks:
+      "Feeding both phones the same events at the same instant isolates the one variable the product is selling, the motion, and lets the visitor run the test themselves. A deliberately generic baseline is a fairer and clearer argument than a claim in copy.",
+    specs: {
+      layout:
+        "Grid max 72rem; at 64rem and up `minmax(0, 0.8fr) minmax(0, 1.2fr)` with areas intro/compare and outro/compare, column gap clamp(2.5rem, 5vw, 5rem). Compare column: centred button row (gap 0.5rem), then two figures with caption above each phone, 24px apart. Below 40rem the phones stack and each shows only its lower part with a top fade mask.",
+      type: "Inter. Eyebrow 14px/600; H2 clamp(2rem, 1.3rem + 2.6vw, 3.25rem)/600/-0.04em/1.05, second sentence kept on its own line with `display: inline-block`; lede 1.0625rem/1.55; captions 0.875rem/600 with a 0.8125rem note.",
+      colour:
+        "Sits on the site's sky (blue, about #2a85d0 in the capture); controls are pale blue pills; phone screens show a grey skeleton UI; phone shadow `0 40px 70px -24px rgb(10 30 70 / 0.38)`; plain toast icons oklch(0.62 0.17 145) and oklch(0.58 0.16 252).",
+      motion:
+        "Plain stack: toasts fade in and out (`kt-plain-out` 300ms ease), spinner 900ms linear. Right phone: the real Toaster's own motion inside the iframe. Iframe fades in over 320ms on load. Reduced-motion state is forwarded to the iframe by message.",
+    },
+    files: [
+      {
+        path: "apps/site/src/components/kit/toaster-scene.tsx",
+        lines: "1-38",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/toaster-scene.tsx#L1-L38",
+      },
+      {
+        path: "apps/site/src/components/kit/toaster-compare.tsx",
+        lines: "1-325",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/toaster-compare.tsx#L1-L325",
+      },
+      {
+        path: "apps/site/src/components/kit/plain-stack.tsx",
+        lines: "1-132",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/plain-stack.tsx#L1-L132",
+      },
+      {
+        path: "apps/site/src/lib/compare-scene.ts",
+        lines: "1-140",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/lib/compare-scene.ts#L1-L140",
+      },
+      {
+        path: "apps/site/src/lib/frame-protocol.ts",
+        lines: null,
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/lib/frame-protocol.ts",
+      },
+      {
+        path: "apps/site/src/components/kit/kit.css",
+        lines: "352-386",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/kit.css#L352-L386",
+      },
+      {
+        path: "apps/site/src/components/kit/kit.css",
+        lines: "543-650",
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/kit/kit.css#L543-L650",
+      },
+      {
+        path: "apps/site/src/components/hero/device-shell.tsx",
+        lines: null,
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/hero/device-shell.tsx",
+      },
+      {
+        path: "apps/site/src/components/frame/frame-skeleton.tsx",
+        lines: null,
+        url: "https://github.com/Meerzus/cloudlet/blob/297e57d/apps/site/src/components/frame/frame-skeleton.tsx",
+      },
+    ],
+    deps: ["@cloudlet/toast", "lucide-react", "lenis (optional, for forwarded wheel smoothing)"],
+    extractability: "hard",
+    extractabilityWhy:
+      "It needs a second route to host inside the iframe, the message protocol, the CSS device shell and skeleton screen, and the toast package being compared.",
+    strip: [
+      "Cloudlet Toaster copy and toast messages",
+      "'@cloudlet/toaster' install command",
+      "Sky background and cloud artwork",
+      "Device shell styling if it resembles a specific phone too closely",
+    ],
+    image: "/sections/cloudlet-phone-compare.webp",
+    card: "/sections/cloudlet-phone-compare.card.webp",
+    imageWidth: 1200,
+    imageHeight: 805,
+    extracted: null,
+  },
+  {
     slug: "ethereum-wallet-simulator",
     kind: "demo",
     name: "Step-through wallet simulator in a phone frame",
@@ -2174,6 +3782,201 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/ethereum-wallet-simulator.card.webp",
     imageWidth: 1200,
     imageHeight: 886,
+    extracted: null,
+  },
+  {
+    slug: "flightcn-airport-globe",
+    kind: "demo",
+    name: "Airport search: scored result grid synced to a globe",
+    site: {
+      name: "flightcn",
+      repo: "ridemountainpig/flightcn",
+      url: "https://flightcn.yencheng.dev",
+      sha: "5428a36",
+      licence: "MIT",
+    },
+    technique:
+      "A fixed-height section (`xl:h-168`, flex column) with the heading and a search field on one row and, below, a grid `xl:grid-cols-[minmax(0,1.1fr)_minmax(19rem,0.9fr)]`: a scrollable two-column result grid with fixed 7.5rem rows, and a MapLibre map in globe projection. The input value goes through `useDeferredValue`; `searchAirports` scores each airport against a prebuilt lowercase index (exact code 120, code prefix 90, city prefix 70, name prefix 65, country prefix 55, then substring matches 40/35/30) and sorts. The selected result (or the first) recentres the map at zoom 2.8 and is drawn as a 16px orange marker with its label; the other results are 12px grey dots. An empty query shows a featured set; no matches shows a dashed empty state with an icon.",
+    whyItWorks:
+      "It lets the visitor confirm the dataset covers their own airport in a few keystrokes, which is the real adoption question for a flight library. The globe gives every result a place without adding another list column.",
+    specs: {
+      layout:
+        "Header row: copy block max-w-xl with an outline button, search field max-w-xl aligned to the bottom right. Body grid gap 16px; list panel p-3 with internal scroll; cards rounded-lg px-4 py-3; map panel fills the row height.",
+      type: "Geist. H2 clamp(28px, 3vw, 42px)/500/-0.045em. Card code 18px/600, name 14px/500 clamped to two lines, city 12px; country chip 11px/500, truncated at 7rem.",
+      colour:
+        "Background #fafaf8; cards white with `border-black/8`; active card bg #fcf4eb border #f0cda6 text orange-900; chips slate-200 on slate-700; focus ring #c65d24; map placeholder #ececeb; active marker #c65d24 with a 2px white border.",
+      motion:
+        "Card colour transitions only; the map viewport is controlled, so it moves to the selected airport when state changes. No entrance animation.",
+    },
+    files: [
+      {
+        path: "src/components/home/airport-search-section.tsx",
+        lines: "1-181",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/home/airport-search-section.tsx#L1-L181",
+      },
+      {
+        path: "src/lib/flight-airports-search.ts",
+        lines: "1-73",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/lib/flight-airports-search.ts#L1-L73",
+      },
+      {
+        path: "src/lib/map-responsive-zoom.ts",
+        lines: "31-45",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/lib/map-responsive-zoom.ts#L31-L45",
+      },
+      {
+        path: "src/components/home/home-config.ts",
+        lines: "1-40",
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/components/home/home-config.ts#L1-L40",
+      },
+      {
+        path: "src/registry/flight-airports.ts",
+        lines: null,
+        url: "https://github.com/ridemountainpig/flightcn/blob/5428a36/src/registry/flight-airports.ts",
+      },
+    ],
+    deps: ["maplibre-gl", "lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The section and search function are about 250 lines, but they need the `Map` wrapper, the `FlightAirport` marker from the registry and the airport dataset (the extended JSON is over 1MB and was not in the shallow clone).",
+    strip: ["Airport dataset if unrelated", "Section copy", "CARTO basemap style"],
+    image: "/sections/flightcn-airport-globe.webp",
+    card: "/sections/flightcn-airport-globe.card.webp",
+    imageWidth: 1200,
+    imageHeight: 560,
+    extracted: null,
+  },
+  {
+    slug: "glassyui-liquid-lab",
+    kind: "demo",
+    name: "Liquid lab: draggable merging glass drops with an optics inspector",
+    site: {
+      name: "Glassy UI",
+      repo: "alexburlis/glassyui",
+      url: "https://glassyui.com",
+      sha: "afe6760",
+      licence: "MIT",
+    },
+    technique:
+      "A `GlassScene` wrapper paints a wallpaper SVG as its background and overlays one WebGL2 canvas; every registered child (three `GlassDrop` circles of 176/128/84px and the inspector `GlassPanel`) becomes a rounded box in a single signed distance field (max 24 panes), folded with a quadratic smooth minimum so drops closer than the `merge` distance (40px here) fuse into one body. The fragment shader treats each pixel as a thick slab with a bevelled rim and refracts the backdrop through it with Snell's law, split by wavelength for dispersion, plus Fresnel reflection and a fixed top-left light. Drops are positioned purely in CSS from `--lab-x/--lab-y/--lab-d` custom properties (clamped to the stage) and dragged with pointer capture; six Radix sliders write ior/thickness/bevel/dispersion/frost/merge into React state that is pushed to the renderer as uniforms. Without WebGL2, or under reduced transparency, the same elements keep a CSS frosted-glass fallback (`data-lg-scene-renderer` = css|webgl|off).",
+    whyItWorks:
+      "The section is the product's claim made testable: the visitor pulls the drops apart and changes the refractive index themselves, so the physics is demonstrated rather than described. Keeping the controls inside a pane of the same glass means the inspector is also part of the demo.",
+    specs: {
+      layout:
+        "Centred header (max 980px, 48px below) over a 1200px frame; frame is a 2-column grid `minmax(0,1fr) 300px`, gap 20px, padding 20px, height clamp(560px, 50cqi, 640px), radius clamp(18px, 2.6cqi, 30px). Container query `lab` under 720px stacks to a 380px stage over the inspector and scales drops by 0.68.",
+      type: "H2 system display stack (-apple-system), clamp(2.25rem, 5vw, 3.5rem) / 600 / -0.005em / 1.07; lead clamp(1.1875rem, 1.5vw, 1.3125rem) / 400 / 0.011em; inspector labels 13px/600, values 500 tabular-nums.",
+      colour:
+        "Page #faf9f7 (dark #1c1c1e), text #222224, lead #66666a; scene backdrop is a vermilion ribbon wallpaper SVG; slider fill is the system blue link colour #005ec6 family.",
+      motion:
+        "Drops travel to Scatter/Gather positions with `top`/`left` transitions of 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transition is removed while dragging and under reduced motion. The WebGL field re-renders as pane rects change. Header rises 28px on a view() scroll timeline (`site-lift`, entry 0% to 80%) where supported.",
+    },
+    files: [
+      {
+        path: "src/app/page.tsx",
+        lines: "161-173",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/app/page.tsx#L161-L173",
+      },
+      {
+        path: "src/components/site/liquid-lab.tsx",
+        lines: "1-257",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/site/liquid-lab.tsx#L1-L257",
+      },
+      {
+        path: "src/app/globals.css",
+        lines: "1237-1362",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/app/globals.css#L1237-L1362",
+      },
+      {
+        path: "src/components/liquid/scene.tsx",
+        lines: "38-188",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/liquid/scene.tsx#L38-L188",
+      },
+      {
+        path: "src/components/liquid/internal/scene-renderer.ts",
+        lines: "1-71",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/liquid/internal/scene-renderer.ts#L1-L71",
+      },
+      {
+        path: "src/components/liquid/internal/scene-renderer.ts",
+        lines: "180-540",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/liquid/internal/scene-renderer.ts#L180-L540",
+      },
+      {
+        path: "src/components/liquid/internal/scene-context.ts",
+        lines: "1-57",
+        url: "https://github.com/alexburlis/glassyui/blob/afe6760/src/components/liquid/internal/scene-context.ts#L1-L57",
+      },
+    ],
+    deps: ["@radix-ui/react-slider", "clsx"],
+    extractability: "hard",
+    extractabilityWhy:
+      "The layout and drag code are about 400 lines, but the effect is the library's own 2,200-line WebGL2 scene renderer plus its spring and CSS fallback layers, which have to come along intact.",
+    strip: [
+      "Vermilion ribbon wallpaper SVGs (brand artwork)",
+      "'The liquid lab.' copy",
+      "Glassy UI component names and --lg-* token names if rebranding",
+    ],
+    image: "/sections/glassyui-liquid-lab.webp",
+    card: "/sections/glassyui-liquid-lab.card.webp",
+    imageWidth: 1200,
+    imageHeight: 761,
+    extracted: null,
+  },
+  {
+    slug: "klar-theme-wipe",
+    kind: "demo",
+    name: "Live light/dark wipe with accent and locale controls",
+    site: {
+      name: "Klar",
+      repo: "klar-run/klar",
+      url: "https://klar.run",
+      sha: "dff08d8",
+      licence: "MIT",
+    },
+    technique:
+      'The same memoised dashboard (line chart, gauge, dot matrix) is rendered twice: a dark copy in normal flow and a light copy absolutely stacked on top with `clip-path: inset(0 <100-pos>% 0 0)`. `pos` is React state updated from pointer events on a `role="slider"` button that uses `setPointerCapture` and maps `clientX` against the frame\'s bounding rect; arrow keys step it by 4. Each copy is wrapped in a theme scope div that sets a `.dark` class and a `--accent` custom property, so the swatch row recolours both by changing one variable, and the locale pills pass a locale id and currency into `Intl.NumberFormat`/`DateTimeFormat`. The board is `React.lazy`-loaded only once an IntersectionObserver with a 900px root margin fires, with a two-tone skeleton holding the height and an error boundary fallback.',
+    whyItWorks:
+      "Because both halves are real components, hover, tooltips and focus work on either side of the divider, which demonstrates theming, accent and i18n as props rather than describing them.",
+    specs: {
+      layout:
+        "1320px container; header grid 1.1fr/1fr; control row with 12 round swatches left and a 5-option segmented locale control right; frame min-height 503px, radius 24px; inside, grid 1.75fr/1fr with one large card and two stacked cards",
+      type: "h2 Schibsted Grotesk 76px/0.98, 600, -0.045em; control labels and pills ui-monospace 12.5px; gauge value 30px 600 tabular-nums",
+      colour:
+        "page #f1f1f2; frame #111113 (dark side) and #ebebee (light side); divider 2px white with soft shadow; handle 48px white circle; active swatch gets a double ring `0 0 0 2px #f1f1f2, 0 0 0 4px <accent>`; active locale pill #121316",
+      motion:
+        "divider follows the pointer directly (no easing); handle scales 1.05 on hover, 0.95 on press; 'Light'/'Dark' labels fade out when the divider is within 14% of their edge; chart entrance animations (grow-x, fade) come from the chart components",
+    },
+    files: [
+      {
+        path: "src/pages/landing/Live.tsx",
+        lines: "9-160",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/Live.tsx#L9-L160",
+      },
+      {
+        path: "src/pages/landing/live/Board.tsx",
+        lines: "1-77",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/live/Board.tsx#L1-L77",
+      },
+      {
+        path: "src/components/ThemeScope.tsx",
+        lines: "13-41",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/components/ThemeScope.tsx#L13-L41",
+      },
+      {
+        path: "src/pages/landing/shared.tsx",
+        lines: "348-370",
+        url: "https://github.com/klar-run/klar/blob/dff08d8/src/pages/landing/shared.tsx#L348-L370",
+      },
+    ],
+    deps: ["lucide-react"],
+    extractability: "moderate",
+    extractabilityWhy:
+      "The wipe, slider and lazy-load shell are generic, but the content is Klar's own chart components and token system, so you supply your own themed subtree.",
+    strip: ["Klar chart components and demo data", "dashboard accent names", "copy"],
+    image: "/sections/klar-theme-wipe.webp",
+    card: "/sections/klar-theme-wipe.card.webp",
+    imageWidth: 1200,
+    imageHeight: 820,
     extracted: null,
   },
   {
@@ -2289,6 +4092,62 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: null,
   },
   {
+    slug: "republic-ui-testimonial-reel",
+    kind: "testimonials",
+    name: "Testimonial reel with rolling stat, portrait push and timed thumbnail tabs",
+    site: {
+      name: "Republic UI",
+      repo: "rm-sjent/republic-ui",
+      url: "https://www.republicmarketing.co.uk/ui",
+      sha: "0ce86e9",
+      licence: "MIT",
+    },
+    technique:
+      'One card that cycles testimonials every 7000ms and coordinates five transitions from a single index. The quote re-enters word by word (each word an inline-block span, 18ms stagger, rising 14px out of a 6px blur). The portrait is a 4/5 frame where the incoming photo slides up from 100% while the outgoing one drifts to -30% underneath. The name and role slide through a 46px mask. The stat is an odometer of digit columns translated by `-digit * lineHeight`. The thumbnails are a `role="tablist"`: inactive ones are greyscale at 45% opacity, and the active one has a 2px bar beneath it that fills with `scaleX` over the full interval, doubling as the autoplay progress indicator. Autoplay runs only while the card is 30% in view, pauses on mouse hover and is disabled under reduced motion. Layout breakpoints come from the component\'s own measured width through a ResizeObserver (wide at 720px, padding steps at 560 and 1000px), so it adapts to its container rather than the window.',
+    whyItWorks:
+      "One testimonial at a time with a large quote and a single metric gives each customer weight, and the timed bars show how many there are and how long until the next. Sizing from its own width makes the block safe to drop into any column.",
+    specs: {
+      layout:
+        "Card: white, 1px border black/8%, radius 12px, padding 24/36/48px by width. Wide: grid `minmax(0,1fr) <portrait>px` where the portrait is clamp(220, 32% of width, 340)px, gap 36/56px; left column is quote on top and stat + tabs at the bottom (space-between). Narrow: 64px portrait and name in a row, then quote, then stat and tabs. Quote reserves min-height for 5-6 lines so the card does not jump.",
+      type: "Geist. Quote size computed 20-32px (3.6% of the text column), weight 400, tracking -0.02em, leading 1.28. Stat 56px (44px narrow), tabular-nums, tracking -0.04em. Name 17px/22px; role and stat label 15px at black/55%.",
+      colour:
+        "Card #fff; text #000; secondary black/55%; portrait placeholder #ececea; tab track black/10% with a #000 fill.",
+      motion:
+        "Autoplay 7000ms with a linear progress bar of the same duration. Words: 0.6s cubic-bezier(0.42, 0, 0, 1), stagger 0.018s; quote exit 0.3s. Portrait 0.9s same ease. Name/role in 0.6s after 0.2s delay, out 0.3s. Digits 1.1s cubic-bezier(0.16, 1, 0.3, 1). Thumbnail opacity/greyscale 500ms.",
+    },
+    files: [
+      {
+        path: "registry/republic/testimonial-reel.tsx",
+        lines: "1-260",
+        url: "https://github.com/rm-sjent/republic-ui/blob/0ce86e9/registry/republic/testimonial-reel.tsx#L1-L260",
+      },
+      {
+        path: "src/App.tsx",
+        lines: "110-114",
+        url: "https://github.com/rm-sjent/republic-ui/blob/0ce86e9/src/App.tsx#L110-L114",
+      },
+      {
+        path: "src/demos/data.ts",
+        lines: "20-41",
+        url: "https://github.com/rm-sjent/republic-ui/blob/0ce86e9/src/demos/data.ts#L20-L41",
+      },
+    ],
+    deps: ["motion", "clsx", "tailwind-merge"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One self-contained 260-line file taking an `items` array; no project imports.",
+    strip: [
+      "Portrait photos of people in public/img",
+      "Names, roles, company names and quotes in the demo data",
+      "Statistics, which are demo values",
+    ],
+    image: "/sections/republic-ui-testimonial-reel.webp",
+    card: "/sections/republic-ui-testimonial-reel.card.webp",
+    imageWidth: 1200,
+    imageHeight: 588,
+    extracted: null,
+  },
+  {
     slug: "supabase-story-columns",
     kind: "testimonials",
     name: "Customer stories accordion of colour columns",
@@ -2383,6 +4242,53 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     extracted: "tweet-wall",
   },
   {
+    slug: "uselayouts-testimonial-strip",
+    kind: "testimonials",
+    name: "Testimonial strip on a native scroller with auto-drift, drag and step buttons",
+    site: {
+      name: "uselayouts",
+      repo: "iurvish/uselayouts",
+      url: "https://uselayouts.com",
+      sha: "b33d88b",
+      licence: "MIT",
+    },
+    technique:
+      "The row is a real overflow-x: auto container with hidden scrollbars holding the testimonial list rendered twice. A requestAnimationFrame loop adds (halfWidth / 40000ms) * dt to scrollLeft each frame, and a wrap function subtracts or adds half the scroll width whenever scrollLeft crosses the midpoint or zero, with a one-frame guard flag so the correction does not retrigger the scroll listener. Because it is native scroll, touch swipe and trackpad work unchanged; mouse drag is added with pointer capture (scrollLeft = start - deltaX), the arrow buttons call scrollBy one card width plus the 24px gap with smooth behaviour and set the drift direction, and hover or drag pauses the drift. Cards carry an SVG corner shine, a 120px mono quote mark filled with a gradient via background-clip: text, and a dashed rule drawn with repeating-linear-gradient.",
+    whyItWorks:
+      "Driving scrollLeft instead of a CSS transform marquee means the strip keeps every native scrolling behaviour and can still be nudged, dragged and reversed.",
+    specs: {
+      layout:
+        "section padding 96px 120px; header row with h2 left and two 45px round buttons right; scroller max-w 1200px; cards about 550px wide desktop (420px sm, 300px mobile), min-height 340px, gap 24px",
+      type: "h2 Geist 48px / 400 / -0.04em / leading 1.15 #071A31; quote 16px/1.5 white; name 16px, role 14px #BABABB",
+      colour:
+        "section #F5F3EE with a dot grid: radial-gradient(circle, #EDEAE3 3.5px, transparent 3.5px) at 28px; cards #1B1C1D; quote mark gradient #313335 -> #252628; buttons #F9F8F6 with inset white ring",
+      motion:
+        "continuous drift, one full loop per 40s, linear; button nudge uses native smooth scroll then resumes after 420ms; drift disabled under prefers-reduced-motion",
+    },
+    files: [
+      {
+        path: "components/landing/landing-page.tsx",
+        lines: "105-109",
+        url: "https://github.com/iurvish/uselayouts/blob/b33d88b/components/landing/landing-page.tsx#L105-L109",
+      },
+      {
+        path: "components/landing/landing-page.tsx",
+        lines: "824-1090",
+        url: "https://github.com/iurvish/uselayouts/blob/b33d88b/components/landing/landing-page.tsx#L824-L1090",
+      },
+    ],
+    deps: ["next/image"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One function component with refs and inline handlers; only needs the testimonial array and one decorative SVG.",
+    strip: ["testimonial quotes, names and avatar photos", "/landing/testimonial-shine.svg"],
+    image: "/sections/uselayouts-testimonial-strip.webp",
+    card: "/sections/uselayouts-testimonial-strip.card.webp",
+    imageWidth: 1200,
+    imageHeight: 609,
+    extracted: null,
+  },
+  {
     slug: "supabase-open-source-band",
     kind: "stats",
     name: "Open-source band with pixel-font star count in a contribution graph",
@@ -2423,6 +4329,63 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     imageWidth: 1200,
     imageHeight: 311,
     extracted: "open-source-band",
+  },
+  {
+    slug: "snapcn-chat-faq",
+    kind: "faq",
+    name: "FAQ as a chat thread with typing indicator",
+    site: {
+      name: "snapcn",
+      repo: "shadcn-labs/snapcn",
+      url: "https://snapcn.dev",
+      sha: "050a8fa",
+      licence: "MIT",
+    },
+    technique:
+      "A 5-column grid: heading and one sentence in a sticky left block (`md:sticky md:top-24`, 2 columns), questions in the right 3 columns as right-aligned dark bubbles. Clicking a question opens a left-aligned reply bubble beneath it. All height changes are `grid-template-rows: 0fr <-> 1fr` transitions on a grid wrapper with an `overflow-hidden` child, so the bubbles below move with real layout and nothing is measured in JavaScript. Inside the reply, two such rows swap: a three-dot typing indicator shows for 400ms (a timer sets `answered`), then collapses while the answer row expands and its text fades in. Answers are always in the DOM (only collapsed), and the same `FAQ_ITEMS` array is serialised into FAQPage JSON-LD, so the structured data matches the visible text. Motion is used only for the tap scale and the reply's spring.",
+    whyItWorks:
+      "The chat framing gives nine questions a visual rhythm from their ragged right edge and makes the open answer clearly belong to its question, where a stack of identical accordion rows reads as a wall. Keeping answers in server HTML preserves the SEO purpose of an FAQ.",
+    specs: {
+      layout:
+        "`grid gap-10 md:grid-cols-5 md:gap-16`; left block col-span-2 and sticky; right col-span-3 as a flex column with 12px gap. Bubbles max-width 85%, padding 10px 16px, radius 18px with one 6px corner (bottom-right for questions, bottom-left for answers).",
+      type: "Geist. H2 clamp(2.25rem, 4.6vw, 3.5rem)/400/-0.03em/1.06. Intro 16px/26px at 70% opacity, max-w-sm. Bubbles 14px, questions weight 500, answers relaxed leading.",
+      colour:
+        "Page #faf9f6; question bubbles #141414 with #faf9f6 text; answer bubbles #f2f0eb with #141414 text; typing dots muted-foreground at 50%.",
+      motion:
+        "Open: grid rows 0.4s cubic-bezier(0.22, 1, 0.36, 1); close 0.25s cubic-bezier(0.16, 1, 0.3, 1). Reply y 4px to 0 on a spring (stiffness 380, damping 26), opacity 0.25s. Typing dots: `faqChatDot` 1.2s ease-in-out infinite, staggered 0/0.15/0.3s, each rising 3px. Dots-to-answer swap 0.3s; answer text opacity 0.2s after an 80ms delay. Tap: scale 0.98 on a spring (500/30). Section enters with the 200ms FadeUp.",
+    },
+    files: [
+      {
+        path: "app/(home)/components/sections/faq.tsx",
+        lines: "26-94",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/(home)/components/sections/faq.tsx#L26-L94",
+      },
+      {
+        path: "app/(home)/components/sections/faq-chat.tsx",
+        lines: "1-137",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/(home)/components/sections/faq-chat.tsx#L1-L137",
+      },
+      {
+        path: "app/(home)/components/fade-up.tsx",
+        lines: "1-58",
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/app/(home)/components/fade-up.tsx#L1-L58",
+      },
+      {
+        path: "lib/structured-data.tsx",
+        lines: null,
+        url: "https://github.com/shadcn-labs/snapcn/blob/050a8fa/lib/structured-data.tsx",
+      },
+    ],
+    deps: ["motion"],
+    extractability: "clean",
+    extractabilityWhy:
+      "One 137-line client component plus a data array; it uses only theme colour tokens and the `motion` package.",
+    strip: ["snapcn question and answer copy", "'Before you install' heading"],
+    image: "/sections/snapcn-chat-faq.webp",
+    card: "/sections/snapcn-chat-faq.card.webp",
+    imageWidth: 1200,
+    imageHeight: 481,
+    extracted: null,
   },
   {
     slug: "hextaui-cta-card",
