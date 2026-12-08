@@ -213,7 +213,7 @@ const ENTRIES: Entry[] = [
     part: "omnibar",
     selector: OMNI,
     ready: WIDGETS,
-    source: [`${SRC}/components/editorComponents/GlobalSearch/index.tsx`, "GlobalSearch", /^function GlobalSearch\b/],
+    source: [`${SRC}/components/editorComponents/GlobalSearch/SearchModal.tsx`, "DocsSearchModal", /^function DocsSearchModal\b/],
     open: openOmni,
     interactive: filled(`${OMNI} input`, "table", 'Typing "table" lists matching entities'),
     keyboard: overlay(OMNI, openOmni, "body"),

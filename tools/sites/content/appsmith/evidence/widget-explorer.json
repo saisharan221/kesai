@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T02:04:30.624Z",
+  "capturedAt": "2026-12-08T03:07:43.210Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
@@ -94,11 +94,11 @@
         "help": "Images must have alternative text",
         "nodes": 51,
         "targets": [
-          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-tablewidgetv2.sc-jTjUTQ[data-guided-tour-id=\"widget-card-tablewidgetv2\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img[data-kesai-component=\"WidgetCardComponent\"]",
-          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-inputwidgetv2.sc-jTjUTQ[data-guided-tour-id=\"widget-card-inputwidgetv2\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img[data-kesai-component=\"WidgetCardComponent\"]",
-          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-textwidget.sc-jTjUTQ[data-guided-tour-id=\"widget-card-textwidget\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img[data-kesai-component=\"WidgetCardComponent\"]",
-          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-selectwidget.sc-jTjUTQ[data-guided-tour-id=\"widget-card-selectwidget\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img[data-kesai-component=\"WidgetCardComponent\"]",
-          "#widget-card-draggable-currencyinputwidget > .sc-jRwbcX.eMlere[height=\"76\"] > img[data-kesai-component=\"WidgetCardComponent\"]"
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-tablewidgetv2.sc-jTjUTQ[data-guided-tour-id=\"widget-card-tablewidgetv2\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-inputwidgetv2.sc-jTjUTQ[data-guided-tour-id=\"widget-card-inputwidgetv2\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-textwidget.sc-jTjUTQ[data-guided-tour-id=\"widget-card-textwidget\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-selectwidget.sc-jTjUTQ[data-guided-tour-id=\"widget-card-selectwidget\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          "#widget-card-draggable-currencyinputwidget > .sc-jRwbcX.eMlere[height=\"76\"] > img"
         ]
       },
       {
@@ -113,7 +113,7 @@
     ],
     "passes": 13,
     "incomplete": 0,
-    "checkedAt": "2026-12-08T02:03:52.986Z"
+    "checkedAt": "2026-12-08T03:07:05.594Z"
   },
   "measured": {
     "values": [
@@ -149,7 +149,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T02:03:53.026Z",
+    "checkedAt": "2026-12-08T03:07:05.629Z",
     "elements": [
       {
         "element": "root",
@@ -182,7 +182,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 21161
+      "durationMs": 21134
     }
   ],
   "screenReader": {
@@ -202,7 +202,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T02:04:30.624Z"
+    "checkedAt": "2026-12-08T03:07:43.210Z"
   },
   "refusedHosts": [
     "pkg.betterbugs.io"

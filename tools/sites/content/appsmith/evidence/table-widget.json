@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T02:27:39.090Z",
+  "capturedAt": "2026-12-08T03:22:25.065Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
@@ -144,9 +144,9 @@
         "targets": [
           ".t--table-filter-toggle-btn > .action-title[data-kesai-component=\"ActionItem\"]",
           ".t--table-download-btn > .action-title[data-kesai-component=\"ActionItem\"]",
-          "div[data-rowindex=\"0\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .gbjZWM.sc-jdwRPp > .sc-gowCNL.IWFB > .sc-cAfnWV.jDbQUh.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-gtxETt.eZmzjV > .bp3-button-text",
-          "div[data-rowindex=\"1\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .gbjZWM.sc-jdwRPp > .sc-gowCNL.IWFB > .sc-cAfnWV.jDbQUh.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-gtxETt.eZmzjV > .bp3-button-text",
-          "div[data-rowindex=\"2\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .gbjZWM.sc-jdwRPp > .sc-gowCNL.IWFB > .sc-cAfnWV.jDbQUh.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-gtxETt.eZmzjV > .bp3-button-text"
+          "div[data-rowindex=\"0\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .cnFHXM.sc-beLmPa > .sc-bSdWI.flISQQ > .sc-bdZMFl.iBbFjR.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-iSnWHG.eVGlvD > .bp3-button-text",
+          "div[data-rowindex=\"1\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .cnFHXM.sc-beLmPa > .sc-bSdWI.flISQQ > .sc-bdZMFl.iBbFjR.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-iSnWHG.eVGlvD > .bp3-button-text",
+          "div[data-rowindex=\"2\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .cnFHXM.sc-beLmPa > .sc-bSdWI.flISQQ > .sc-bdZMFl.iBbFjR.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-iSnWHG.eVGlvD > .bp3-button-text"
         ]
       },
       {
@@ -174,7 +174,7 @@
     ],
     "passes": 22,
     "incomplete": 0,
-    "checkedAt": "2026-12-08T02:27:01.267Z"
+    "checkedAt": "2026-12-08T03:21:47.306Z"
   },
   "measured": {
     "values": [
@@ -223,7 +223,7 @@
         "trigger": "state change"
       }
     ],
-    "checkedAt": "2026-12-08T02:27:01.287Z",
+    "checkedAt": "2026-12-08T03:21:47.323Z",
     "elements": [
       {
         "element": "root",
@@ -256,7 +256,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 21373
+      "durationMs": 21311
     }
   ],
   "screenReader": {
@@ -276,7 +276,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T02:27:39.089Z"
+    "checkedAt": "2026-12-08T03:22:25.065Z"
   },
   "refusedHosts": [
     "pkg.betterbugs.io"

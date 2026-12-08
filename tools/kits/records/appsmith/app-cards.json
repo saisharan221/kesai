@@ -1,0 +1,44 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/appsmith/app-cards.json",
+  "registryPath": "r/appsmith/app-cards.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/app-cards.json",
+  "files": [
+    "components/appsmith-ui.tsx",
+    "components/appsmith-app-cards.tsx",
+    "tests/appsmith-app-cards.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Every button has a name."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Muted text, placeholders and the orange are darker."
+    }
+  ],
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your apps; each tile and button calls a handler.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "sourceFiles": [
+    "app/client/src/components/common/Card.tsx",
+    "app/client/src/ce/pages/Applications/index.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "hash": "kh1:sha256:3aa319d87e5c2e64069ac3754c90fee52feb10d6ad13c6608745396a1345fe2d"
+}

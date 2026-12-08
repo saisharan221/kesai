@@ -1,0 +1,55 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/appsmith/invite-modal.json",
+  "registryPath": "r/appsmith/invite-modal.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/invite-modal.json",
+  "files": [
+    "components/appsmith-ui.tsx",
+    "components/appsmith-invite-modal.tsx",
+    "tests/appsmith-invite-modal.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "escape-restores-focus",
+      "note": "Escape returns focus to the trigger."
+    },
+    {
+      "check": "aria-valid-attr-value",
+      "note": "ARIA references point at elements that exist."
+    },
+    {
+      "check": "label",
+      "note": "Every field has a name."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "The dialog is named by its title."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Muted text, placeholders and the orange are darker."
+    }
+  ],
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass members and roles; onInvite and onCopy do the work.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "sourceFiles": [
+    "app/client/src/ce/pages/workspace/InviteUsersForm.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "hash": "kh1:sha256:0334f1b1891b4362dcf14c584daf473ddf35ffab610096962f1edd6f1a3e9d19"
+}

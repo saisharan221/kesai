@@ -1,24 +1,24 @@
 {
-  "capturedAt": "2026-12-08T02:09:49.836Z",
+  "capturedAt": "2026-12-08T03:27:11.410Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
   },
   "source": {
     "chosen": {
-      "path": "app/client/src/components/editorComponents/GlobalSearch/index.tsx",
-      "line": 167,
-      "component": "GlobalSearch",
-      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/index.tsx#L167",
-      "text": "function GlobalSearch() {"
+      "path": "app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx",
+      "line": 40,
+      "component": "DocsSearchModal",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx#L40",
+      "text": "function DocsSearchModal({"
     },
     "tagged": {
-      "path": "app/client/src/components/editorComponents/GlobalSearch/index.tsx",
-      "line": 552,
-      "component": "GlobalSearch",
-      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/index.tsx#L552",
-      "element": "StyledContainer",
-      "text": "<StyledContainer category={category} query={query}>",
+      "path": "app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx",
+      "line": 59,
+      "component": "DocsSearchModal",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx#L59",
+      "element": "ModalBody",
+      "text": "<ModalBody className={`${className}`}>{children}</ModalBody>",
       "verified": true
     }
   },
@@ -105,7 +105,7 @@
     ],
     "passes": 15,
     "incomplete": 1,
-    "checkedAt": "2026-12-08T02:09:08.988Z"
+    "checkedAt": "2026-12-08T03:26:30.307Z"
   },
   "measured": {
     "values": [
@@ -164,7 +164,7 @@
         "trigger": "mount"
       }
     ],
-    "checkedAt": "2026-12-08T02:09:09.028Z",
+    "checkedAt": "2026-12-08T03:26:30.346Z",
     "elements": [
       {
         "element": "root",
@@ -197,7 +197,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 23432
+      "durationMs": 23661
     }
   ],
   "screenReader": {
@@ -215,7 +215,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T02:09:49.836Z"
+    "checkedAt": "2026-12-08T03:27:11.410Z"
   },
   "refusedHosts": [
     "pkg.betterbugs.io"

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T02:17:44.545Z",
+  "capturedAt": "2026-12-08T03:20:07.857Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
@@ -134,7 +134,7 @@
     ],
     "passes": 24,
     "incomplete": 4,
-    "checkedAt": "2026-12-08T02:17:02.852Z"
+    "checkedAt": "2026-12-08T03:19:26.174Z"
   },
   "measured": {
     "values": [
@@ -193,7 +193,7 @@
         "trigger": "mount"
       }
     ],
-    "checkedAt": "2026-12-08T02:17:02.893Z",
+    "checkedAt": "2026-12-08T03:19:26.208Z",
     "elements": [
       {
         "element": "root",
@@ -226,7 +226,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 23618
+      "durationMs": 23612
     }
   ],
   "screenReader": {
@@ -244,7 +244,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T02:17:44.544Z"
+    "checkedAt": "2026-12-08T03:20:07.857Z"
   },
   "refusedHosts": [
     "pkg.betterbugs.io",

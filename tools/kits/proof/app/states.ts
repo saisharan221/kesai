@@ -67,6 +67,13 @@ const openField = (label: string) => () =>
 const firstCard = () => document.querySelector(`${BOARD} [data-kesai-item]`);
 
 export const STATES: Record<string, Record<string, Step[]>> = {
+  "appsmith/app-cards": { hover: [{ hover: TARGET("hover") }] },
+  "appsmith/widget-tree": { hover: [{ hover: TARGET("hover") }] },
+  "appsmith/query-list": { hover: [{ hover: TARGET("hover") }] },
+  "appsmith/new-query": { hover: [{ hover: TARGET("hover") }] },
+  "appsmith/invite-modal": { hover: [{ hover: TARGET("hover") }] },
+  "appsmith/query-tabs": { hover: [{ hover: TARGET("hover") }] },
+  "appsmith/omnibar": { filled: [{ type: INPUT, text: "table" }] },
   "triggerdev/more-filters": { hover: [{ hover: TARGET("hover") }] },
   "triggerdev/environment-switcher": { hover: [{ hover: TARGET("hover") }] },
   "triggerdev/project-switcher": { hover: [{ hover: TARGET("hover") }] },

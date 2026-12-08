@@ -1,0 +1,70 @@
+{
+  "site": "appsmith",
+  "screen": "omnibar",
+  "part": "omnibar",
+  "title": "Appsmith omnibar",
+  "description": "A command box that starts from two categories and filters entities as you type.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The dialog is named by its title."
+    }
+  ],
+  "sourceFiles": [
+    "app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx",
+    "app/client/src/components/editorComponents/GlobalSearch/SearchBox.tsx",
+    "app/client/src/components/editorComponents/GlobalSearch/index.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "dependencies": [
+    "radix-ui@^1.4.3",
+    "react-icons@^5.5.0"
+  ],
+  "devDependencies": [
+    "@playwright/test",
+    "@axe-core/playwright"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "appsmith-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "appsmith-omnibar.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "appsmith-omnibar.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/appsmith-omnibar.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass categories and entities; onRun gets the chosen row. Opens with Ctrl/Cmd+K.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "css": {
+    ".appsmith-ui": {
+      "font-family": "\"PTRootUI\", \"PT Root UI\", -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif",
+      "color": "#4c5664",
+      "letter-spacing": "-0.1px",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

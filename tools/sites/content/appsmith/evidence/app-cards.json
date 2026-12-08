@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T02:53:52.099Z",
+  "capturedAt": "2026-12-08T03:05:43.367Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
@@ -43,7 +43,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#ffffff",
-        "share": 0.775,
+        "share": 0.776,
         "distance": 0
       }
     },
@@ -91,7 +91,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#ffffff",
-        "share": 0.781,
+        "share": 0.78,
         "distance": 0
       }
     }
@@ -136,7 +136,7 @@
     ],
     "passes": 8,
     "incomplete": 1,
-    "checkedAt": "2026-12-08T02:53:45.498Z"
+    "checkedAt": "2026-12-08T03:05:36.774Z"
   },
   "measured": {
     "values": [
@@ -177,7 +177,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T02:53:45.510Z",
+    "checkedAt": "2026-12-08T03:05:36.787Z",
     "elements": [
       {
         "element": "root",
@@ -210,7 +210,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 4438
+      "durationMs": 4468
     }
   ],
   "screenReader": {
@@ -230,7 +230,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T02:53:52.099Z"
+    "checkedAt": "2026-12-08T03:05:43.367Z"
   },
   "refusedHosts": [
     "pkg.betterbugs.io"

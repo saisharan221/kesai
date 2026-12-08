@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T02:32:05.286Z",
+  "capturedAt": "2026-12-08T03:09:49.639Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
@@ -115,11 +115,11 @@
         "help": "Buttons must have discernible text",
         "nodes": 22,
         "targets": [
-          ".space-x-1.items-center[data-kesai-component=\"PropertyPaneTitle\"] > .eSWWaB.sc-eDvSVe[kind=\"tertiary\"]:nth-child(1)",
+          "button[data-kesai-component=\"InspectStateToolbarButton\"]",
           "button[data-testid=\"t--copy-widget\"]",
           "button[data-testid=\"t--delete-widget\"]",
           ".eDBuqT",
-          "div[data-rbd-draggable-id=\"id\"] > div[data-kesai-component=\"DraggableList\"] > .sc-ceyiOL.eoxNlD > .sc-iqEWSB.igfpDe[data-kesai-el=\"StyledActionContainer\"] > .t--edit-column-btn.eSWWaB[kind=\"tertiary\"]"
+          "div[data-rbd-draggable-id=\"id\"] > div[data-kesai-component=\"DraggableList\"] > .sc-ceyiOL.eoxNlD > .sc-iqEWSB.igfpDe[data-kesai-el=\"StyledActionContainer\"] > .t--edit-column-btn.eSWWaB[data-kesai-component=\"DraggableListCard\"]"
         ]
       },
       {
@@ -144,7 +144,7 @@
     ],
     "passes": 22,
     "incomplete": 0,
-    "checkedAt": "2026-12-08T02:31:26.049Z"
+    "checkedAt": "2026-12-08T03:09:10.503Z"
   },
   "measured": {
     "values": [
@@ -189,7 +189,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T02:31:26.088Z",
+    "checkedAt": "2026-12-08T03:09:10.541Z",
     "elements": [
       {
         "element": "root",
@@ -222,7 +222,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 21124
+      "durationMs": 21072
     }
   ],
   "screenReader": {
@@ -240,7 +240,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T02:32:05.286Z"
+    "checkedAt": "2026-12-08T03:09:49.639Z"
   },
   "refusedHosts": [
     "pkg.betterbugs.io"

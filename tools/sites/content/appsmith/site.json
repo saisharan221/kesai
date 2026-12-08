@@ -151,7 +151,7 @@
                 { "id": "button-name", "impact": "critical", "nodes": 4, "help": "Buttons must have discernible text" },
                 { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
               ],
-              "checkedAt": "2026-12-08T02:53:45.498Z"
+              "checkedAt": "2026-12-08T03:05:36.774Z"
             }
           },
           "noMatch": {
@@ -277,7 +277,7 @@
                 { "id": "image-alt", "impact": "critical", "nodes": 51, "help": "Images must have alternative text" },
                 { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
               ],
-              "checkedAt": "2026-12-08T02:03:52.986Z"
+              "checkedAt": "2026-12-08T03:07:05.594Z"
             }
           },
           "noMatch": {
@@ -414,7 +414,7 @@
                 { "id": "label", "impact": "critical", "nodes": 2, "help": "Form elements must have labels" },
                 { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
               ],
-              "checkedAt": "2026-12-08T02:31:26.049Z"
+              "checkedAt": "2026-12-08T03:09:10.503Z"
             }
           },
           "noMatch": {
@@ -468,7 +468,7 @@
                 { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 6, "help": "ARIA attributes must conform to valid values" },
                 { "id": "image-alt", "impact": "critical", "nodes": 10, "help": "Images must have alternative text" }
               ],
-              "checkedAt": "2026-12-08T02:41:46.563Z"
+              "checkedAt": "2026-12-08T03:11:16.061Z"
             }
           },
           "noMatch": {
@@ -569,10 +569,10 @@
           "status": "draft",
           "matches": [],
           "source": {
-            "path": "app/client/src/components/editorComponents/GlobalSearch/index.tsx",
-            "line": 167,
-            "component": "GlobalSearch",
-            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/index.tsx#L167"
+            "path": "app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx",
+            "line": 40,
+            "component": "DocsSearchModal",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx#L40"
           },
           "states": [
             {
@@ -603,7 +603,7 @@
               "rules": [
                 { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
               ],
-              "checkedAt": "2026-12-08T02:09:08.988Z"
+              "checkedAt": "2026-12-08T03:26:30.307Z"
             }
           },
           "noMatch": {
@@ -727,7 +727,7 @@
               "rules": [
                 { "id": "aria-required-parent", "impact": "critical", "nodes": 6, "help": "Certain ARIA roles must be contained by particular parents" }
               ],
-              "checkedAt": "2026-12-08T02:55:13.522Z"
+              "checkedAt": "2026-12-08T03:15:04.026Z"
             }
           },
           "noMatch": {
@@ -779,7 +779,7 @@
               "rules": [
                 { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
               ],
-              "checkedAt": "2026-12-08T02:57:12.508Z"
+              "checkedAt": "2026-12-08T03:17:03.684Z"
             }
           },
           "noMatch": {
@@ -1006,7 +1006,7 @@
           "type": "dialog",
           "selector": ".ads-v2-modal__content",
           "pad": 12,
-          "box": { "x": 0.2917, "y": 0.2366, "w": 0.4167, "h": 0.4127 },
+          "box": { "x": 0.2694, "y": 0.2151, "w": 0.4611, "h": 0.4556 },
           "builtWith": null,
           "notes": "Two tabs: Invite and Embed.",
           "status": "draft",
@@ -1048,7 +1048,7 @@
                 { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
                 { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
               ],
-              "checkedAt": "2026-12-08T02:17:02.852Z"
+              "checkedAt": "2026-12-08T03:19:26.174Z"
             }
           },
           "noMatch": {
@@ -1180,7 +1180,7 @@
                 { "id": "nested-interactive", "impact": "serious", "nodes": 17, "help": "Interactive controls must not be nested" },
                 { "id": "landmark-unique", "impact": "moderate", "nodes": 1, "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination" }
               ],
-              "checkedAt": "2026-12-08T02:27:01.267Z"
+              "checkedAt": "2026-12-08T03:21:47.306Z"
             }
           },
           "noMatch": {
@@ -1231,7 +1231,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-08T02:29:17.655Z"
+              "checkedAt": "2026-12-08T03:24:03.654Z"
             }
           },
           "noMatch": {
