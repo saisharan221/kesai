@@ -692,7 +692,25 @@
           "builtWith": null,
           "notes": "Card section; the header holds the title, icon buttons for filter and sort, a search field, a ⋯ menu and Create; 48px rows, then Prev and Next.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "niko-table/orders-table",
+              "score": 0.813,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A titled table with search, sortable columns and paging"
+                ],
+                "missing": [
+                  "A Create button in the header",
+                  "Option values shown as chips"
+                ],
+                "differs": [
+                  "Filters are four labelled buttons, and it adds summary figures, selection and expandable rows"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/design-system/ui/src/blocks/data-table/data-table.tsx",
             "line": 58,
@@ -825,6 +843,9 @@
               ],
               "checkedAt": "2026-12-07T03:24:28.422Z"
             }
+          },
+          "noMatch": {
+            "reason": "The live data-table previews show records to read, sort and filter: none we could open is a spreadsheet of price cells where arrows move and Enter edits."
           }
         }
       ]
@@ -1302,7 +1323,23 @@
           "builtWith": null,
           "notes": "Full-width dashed 1px border, 8px radius, sunken surface; centred icon and 13px label, subtle hint below.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "uploadcn/product-media-upload",
+              "score": 0.865,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A titled dashed zone that takes images by click or drag"
+                ],
+                "missing": [],
+                "differs": [
+                  "Icon, label and hint are stacked, where Medusa puts the icon beside the label",
+                  "Adds an image count and a note that the first image is the cover"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
             "line": 28,

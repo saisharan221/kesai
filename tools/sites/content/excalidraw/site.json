@@ -113,28 +113,7 @@
           "controlHeight": "dom"
         }
       },
-      "parts": [
-        {
-          "slug": "main-menu",
-          "label": "Main menu",
-          "type": "dropdown-menu",
-          "selector": ".dropdown-menu-container, .dropdown-menu",
-          "pad": 4,
-          "box": { "x": 0.0083, "y": 0.0622, "w": 0.1825, "h": 0.6922 },
-          "builtWith": {
-            "name": "Excalidraw DropdownMenu",
-            "tag": "confirmed",
-            "url": "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/dropdownMenu/DropdownMenu.tsx",
-            "note": null
-          },
-          "notes": "Dense menu with icons, shortcut hints, separators and inline theme and colour controls at the bottom.",
-          "status": "draft",
-          "review": {
-            "note": "No live previews of this type on Kesai yet; approve once matches exist."
-          },
-          "matches": []
-        }
-      ]
+      "parts": []
     },
     {
       "slug": "help",
@@ -415,26 +394,6 @@
         }
       },
       "parts": [
-        {
-          "slug": "library-sidebar",
-          "label": "Library sidebar",
-          "type": "sidebar",
-          "selector": ".sidebar",
-          "pad": 0,
-          "box": { "x": 0.7958, "y": 0, "w": 0.2042, "h": 1 },
-          "builtWith": {
-            "name": "Excalidraw Sidebar",
-            "tag": "confirmed",
-            "url": "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/Sidebar/Sidebar.tsx",
-            "note": null
-          },
-          "notes": "Docked right panel with icon tabs on top, an empty state and a primary button.",
-          "status": "draft",
-          "review": {
-            "note": "No live previews of this type on Kesai yet; approve once matches exist."
-          },
-          "matches": []
-        },
         {
           "slug": "zoom",
           "label": "Zoom and undo controls",

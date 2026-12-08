@@ -87,7 +87,7 @@
         "fonts": [
           "Inter Variable"
         ],
-        "spacing": [2, 4, 6, 8, 12, 22],
+        "spacing": [2, 4, 6, 8, 12],
         "radius": [6, 8],
         "accentCount": 5,
         "accents": [
@@ -134,7 +134,24 @@
           },
           "notes": "Pill trigger opens a 204px popover: search field over 32px option rows with the state's group icon; a check marks the current state.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "diceui/combobox-demo",
+              "score": 0.603,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filters a list, and picking an option closes it"
+                ],
+                "missing": [
+                  "A state-group icon on each row"
+                ],
+                "differs": [
+                  "A labelled form field, where Plane opens the list from a small pill"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/blocks/src/property-select/state-select.tsx",
             "line": 59,
@@ -203,7 +220,24 @@
           },
           "notes": "No search field: five 32px rows (Urgent, High, Medium, Low, None) with coloured bar icons and a check on the current level.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "mui/select",
+              "score": 0.596,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A trigger opens a short fixed list with no search; one pick closes it"
+                ],
+                "missing": [
+                  "A signal-bar icon for each level"
+                ],
+                "differs": [
+                  "An outlined form field with a floating label, not a small pill"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/blocks/src/property-select/priority-select.tsx",
             "line": 44,
@@ -264,7 +298,25 @@
           },
           "notes": "Search field over 32px rows with a 20px initial avatar and the display name; picking toggles a check and keeps the list open.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "heroui/combobox",
+              "score": 0.541,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filters a list of options"
+                ],
+                "missing": [
+                  "Picking several, with a checkbox on each row",
+                  "Member avatars"
+                ],
+                "differs": [
+                  "A labelled form field, where Plane opens the list from a pill"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/blocks/src/property-select/member-select.tsx",
             "line": 164,
@@ -333,7 +385,25 @@
           },
           "notes": "Search field over 32px rows with an 8px colour dot and the label name; several can be checked.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "diceui/combobox-demo",
+              "score": 0.536,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filters a list of options"
+                ],
+                "missing": [
+                  "Picking several, with a checkbox on each row",
+                  "A colour dot on each label"
+                ],
+                "differs": [
+                  "A labelled form field, where Plane opens the list from a pill"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "packages/blocks/src/property-select/label-select/label-select.tsx",
             "line": 71,
@@ -442,6 +512,9 @@
               "violations": 0,
               "checkedAt": "2026-12-07T05:16:31.172Z"
             }
+          },
+          "noMatch": {
+            "reason": "The dropdown previews are lists of commands: none puts property chips to show or hide, Group by and Order by rows with submenus, and two switches in one panel."
           }
         },
         {
@@ -460,7 +533,25 @@
           },
           "notes": "Search field over 32px rows, one per filterable property (State, Assignees, Priority, Label, Cycle, dates…).",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "heroui/combobox",
+              "score": 0.591,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field over a list of choices that narrows as you type"
+                ],
+                "missing": [
+                  "An icon beside each field name",
+                  "Picking a field adds it as a filter"
+                ],
+                "differs": [
+                  "A form field holding a value, not a Filters button"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/components/rich-filters/add-filters/dropdown.tsx",
             "line": 44,
@@ -528,7 +619,24 @@
           },
           "notes": "Menu of 32px rows with a 16px icon and label; destructive Delete in red at the foot.",
           "status": "draft",
-          "matches": [],
+          "matches": [
+            {
+              "id": "hextaui/dropdown-menu-demo",
+              "score": 0.567,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A menu of icon and label rows with separators, the destructive action last in red"
+                ],
+                "missing": [
+                  "A disabled row that says why beneath it"
+                ],
+                "differs": [
+                  "Opens from a text button, not a ⋯ on a row, and shows keyboard shortcuts"
+                ]
+              }
+            }
+          ],
           "source": {
             "path": "apps/web/components/issues/issue-layouts/list/block.tsx",
             "line": 56,
@@ -568,24 +676,6 @@
               "checkedAt": "2026-12-07T08:10:28.462Z"
             }
           }
-        },
-        {
-          "slug": "project-sidebar",
-          "label": "Project sidebar",
-          "summary": "App sidebar: workspace links, then projects with their nested views.",
-          "type": "sidebar",
-          "selector": "aside[data-kesai-src=\"apps/web/components/sidebar/resizable-sidebar.tsx:228\"]",
-          "pad": 0,
-          "box": { "x": 0.0063, "y": 0.0456, "w": 0.1729, "h": 0.9444 },
-          "builtWith": {
-            "name": "Plane sidebar components",
-            "tag": "confirmed",
-            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/workspace/sidebar/projects-list-item.tsx",
-            "note": "Projects are collapsible items whose children are the project's views."
-          },
-          "notes": "250px column: a New work item button, 32px nav rows with 16px icons, uppercase-free section headings with chevrons, the open project indented with its views.",
-          "status": "draft",
-          "matches": []
         }
       ]
     },
@@ -733,6 +823,9 @@
               ],
               "checkedAt": "2026-12-07T05:07:32.351Z"
             }
+          },
+          "noMatch": {
+            "reason": "The drawer previews are carts, share sheets and demo sheets: none shows a record in a side panel with its title, editable property pills, description and properties."
           }
         }
       ]
@@ -927,7 +1020,7 @@
         "fonts": [
           "Inter Variable"
         ],
-        "spacing": [2, 4, 6, 8, 16, 22],
+        "spacing": [2, 4, 6, 8, 16],
         "radius": [6, 8, 4],
         "accentCount": 5,
         "accents": [
@@ -956,26 +1049,7 @@
           "controlHeight": "dom"
         }
       },
-      "parts": [
-        {
-          "slug": "spreadsheet",
-          "label": "Spreadsheet view",
-          "summary": "Table layout: a row per work item, a column per property, inline selects.",
-          "type": "data-table",
-          "selector": "[data-kesai-src=\"apps/web/components/issues/issue-layouts/spreadsheet/spreadsheet-view.tsx:82\"]",
-          "pad": 0,
-          "box": { "x": 0.1799, "y": 0.0989, "w": 0.8139, "h": 0.8911 },
-          "builtWith": {
-            "name": "Plane spreadsheet (HTML table)",
-            "tag": "confirmed",
-            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/spreadsheet/spreadsheet-view.tsx",
-            "note": "A plain <table> with sticky first column and header; each cell renders the property's select."
-          },
-          "notes": "44px rows with hairline borders; a sticky title column, then State, Priority, Assignees, Labels… each header with an icon and a sort menu.",
-          "status": "draft",
-          "matches": []
-        }
-      ]
+      "parts": []
     }
   ]
 }
