@@ -6,8 +6,10 @@
 //      and a structured result (library, primitive, measured gzip KB, licence), with Copy prompt.
 // Motion is CSS only (landing.css `mcp-*`), and switches off under prefers-reduced-motion.
 import { badge, button, chip, cn, Icon } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { mcpClients, SETUP_CLIENTS } from "../../lib/mcp-clients.ts";
+import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import { useReveal } from "../../lib/reveal.ts";
 import { site } from "../../lib/site.ts";
 import { ClientMark } from "./ClientMark.tsx";
@@ -15,7 +17,10 @@ import { tabKeys, useCopied } from "./mcp-ui.ts";
 import { SplitText } from "./primitives.tsx";
 import type { ExplorerGroup, ExplorerPick } from "./types.ts";
 
-const clients = mcpClients(site.MCP_URL);
+const clients = mcpClients(site.MCP_URL, {
+  siteUrl: site.SITE_URL,
+  githubRepo: site.GITHUB_REPO,
+});
 
 /** Seconds each example stays on while they play on their own (the answer plays out in ~1.6s). */
 const EXAMPLE_STEP = 7;
@@ -234,7 +239,8 @@ const EXAMPLES: Example[] = [
 
 export function ForAi({ groups = [] }: { groups?: readonly ExplorerGroup[] }) {
   const ref = useReveal<HTMLElement>();
-  const [client, setClient] = useState<SetupClient>("cursor");
+  const posthog = usePostHog();
+  const [client, setClient] = useState<SetupClient>("prompt");
   // Stable across renders, so the example timer isn't reset by unrelated state changes.
   const examples = useMemo(() => {
     const visual = visualExamples(groups);
@@ -362,7 +368,17 @@ export function ForAi({ groups = [] }: { groups?: readonly ExplorerGroup[] }) {
                 <button
                   type="button"
                   className={button(active.install ? "secondary" : "primary", "sm", "gap-1.5")}
-                  onClick={() => copy(`client:${client}`, active.code, active.toast)}
+                  onClick={() => {
+                    copy(`client:${client}`, active.code, active.toast);
+                    if (POSTHOG_ENABLED) {
+                      posthog?.capture(
+                        client === "prompt" ? "agent_prompt_copied" : "mcp_setup_copied",
+                        client === "prompt"
+                          ? { surface: "mcp_setup_onboarding" }
+                          : { surface: "mcp_setup", client },
+                      );
+                    }
+                  }}
                   aria-label={`Copy ${active.name} setup`}
                 >
                   <Icon name={copied === `client:${client}` ? "check" : "copy"} size={13} />
@@ -374,7 +390,10 @@ export function ForAi({ groups = [] }: { groups?: readonly ExplorerGroup[] }) {
             </div>
             <pre
               key={client}
-              className="mcp-swap overflow-x-auto bg-stage px-4 py-4 font-mono text-xs leading-relaxed text-fg"
+              className={cn(
+                "mcp-swap overflow-x-auto bg-stage px-4 py-4 font-mono text-xs leading-relaxed text-fg",
+                (active.lang === "prompt" || active.lang === "markdown") && "whitespace-pre-wrap",
+              )}
             >
               <code>
                 {active.lang === "shell" && <span className="text-fg-subtle select-none">$ </span>}
@@ -396,7 +415,7 @@ export function ForAi({ groups = [] }: { groups?: readonly ExplorerGroup[] }) {
               <a
                 key={l.href}
                 href={l.href}
-                className="group inline-flex items-center gap-1 text-fg-muted transition-colors hover:text-fg"
+                className="group inline-flex min-h-6 items-center gap-1 text-fg-muted transition-colors hover:text-fg"
               >
                 {l.label}
                 <Icon

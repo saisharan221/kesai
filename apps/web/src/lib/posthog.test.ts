@@ -1,5 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { type PostHogConsentClient, syncPostHogConsent } from "./posthog.ts";
+import {
+  POSTHOG_CAMPAIGN_PARAMS,
+  POSTHOG_OPTIONS,
+  type PostHogConsentClient,
+  parseCookielessMode,
+  syncPostHogConsent,
+} from "./posthog.ts";
 
 function fakeClient(initialOptedIn = false) {
   let optedIn = initialOptedIn;
@@ -41,5 +47,21 @@ describe("syncPostHogConsent", () => {
     const { client, calls } = fakeClient(true);
     syncPostHogConsent(client, false);
     expect(calls).toEqual(["reset", "opt_out"]);
+  });
+});
+
+describe("attribution and cookieless options", () => {
+  it("records ?ref= share links as a campaign param and keeps consent defaults", () => {
+    expect(POSTHOG_CAMPAIGN_PARAMS).toContain("ref");
+    expect(POSTHOG_OPTIONS.custom_campaign_params).toEqual(POSTHOG_CAMPAIGN_PARAMS);
+    expect(POSTHOG_OPTIONS.opt_out_capturing_by_default).toBe(true);
+    expect(POSTHOG_OPTIONS.opt_out_persistence_by_default).toBe(true);
+  });
+
+  it("only enables cookieless mode for the explicit on_reject value", () => {
+    expect(parseCookielessMode(undefined)).toBeUndefined();
+    expect(parseCookielessMode("")).toBeUndefined();
+    expect(parseCookielessMode("always")).toBeUndefined();
+    expect(parseCookielessMode(" on_reject ")).toBe("on_reject");
   });
 });

@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { withOnboardingFallback } from "../../lib/agent-prompts.ts";
 import { PREVIEW_SANDBOX } from "../../lib/preview-sandbox.ts";
 import { canonicalUrl } from "../../lib/seo.ts";
 import { site as siteConfig } from "../../lib/site.ts";
@@ -181,7 +182,7 @@ export function partPrompt({
   site: TeardownSite | null;
   part: PartView;
 }): string {
-  return teardownPrompt(
+  const prompt = teardownPrompt(
     buildPartPrompt({
       site: siteName,
       siteUrl,
@@ -201,6 +202,11 @@ export function partPrompt({
     site,
     siteName,
   );
+  return withOnboardingFallback(prompt, {
+    siteUrl: siteConfig.SITE_URL,
+    mcpUrl: siteConfig.MCP_URL,
+    githubRepo: siteConfig.GITHUB_REPO,
+  });
 }
 
 // ---------------------------------------------------------------------------------------------

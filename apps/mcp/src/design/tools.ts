@@ -744,7 +744,7 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       }
       if (mintedUpload) {
         extraLines.push(
-          `Upload audits with: \`curl -fsSL ${runnerUrl} | node - http://localhost:5173 --theme both --upload --token ${mintedUpload.token}\` (scoped upload token, valid 2h until ${mintedUpload.expiresAt}).`,
+          `Upload audits with: \`curl -fsSL ${runnerUrl} | node - http://localhost:5173 --theme both --upload --token ${mintedUpload.token}\` (scoped upload token, valid 8h until ${mintedUpload.expiresAt}).`,
         );
       }
       const text = extraLines.length ? `${baseText}\n\n${extraLines.join("\n\n")}` : baseText;

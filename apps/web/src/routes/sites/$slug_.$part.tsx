@@ -3,6 +3,7 @@
 // The product's page (/sites/<slug>) is the grid of its components; the breadcrumb leads back.
 import { humanizeSlug } from "@cc/core";
 import { Icon } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
 import { Breadcrumbs, crumbLink } from "../../components/CompareGrid.tsx";
@@ -18,6 +19,7 @@ import { PartFacts } from "../../components/sites/PartFacts.tsx";
 import { PartHero } from "../../components/sites/PartHero.tsx";
 import { initialState, StateStage } from "../../components/sites/StateStage.tsx";
 import { CheckIt, KitRows } from "../../components/sites/Steps.tsx";
+import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import { breadcrumbJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSitePage } from "../../lib/sites.functions.ts";
@@ -104,6 +106,7 @@ function PartPage() {
   const { site: s } = page;
   const t = part.teardown;
   const review = reviewLine(part);
+  const posthog = usePostHog();
   const screenParts = page.parts.filter((p) => p.screen === screen.slug);
 
   // One selected state, shared by States and the kit comparison in Details.
@@ -137,18 +140,23 @@ function PartPage() {
           part={part}
           siteName={s.name}
           site={s.teardown}
-          onCopyPrompt={() =>
-            copyText(
-              partPrompt({
-                siteSlug: s.slug,
-                siteName: s.name,
-                siteUrl: s.url,
-                site: s.teardown,
-                part,
-              }),
-              "Prompt copied",
-            )
-          }
+          onCopyPrompt={async () => {
+            const prompt = partPrompt({
+              siteSlug: s.slug,
+              siteName: s.name,
+              siteUrl: s.url,
+              site: s.teardown,
+              part,
+            });
+            if (!(await copyText(prompt, "Prompt copied"))) return;
+            if (POSTHOG_ENABLED) {
+              posthog?.capture("agent_prompt_copied", {
+                surface: "site_inspector",
+                site: s.slug,
+                part: part.key,
+              });
+            }
+          }}
         />
         <details className="group/details mt-4 border-t border-line pt-2">
           <summary className="-mx-3 flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-item px-3 text-ui font-medium text-fg transition-colors hover:bg-surface [&::-webkit-details-marker]:hidden">

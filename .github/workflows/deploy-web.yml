@@ -56,6 +56,7 @@ jobs:
           VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
           VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN }}
           VITE_PUBLIC_POSTHOG_HOST: ${{ vars.VITE_PUBLIC_POSTHOG_HOST }}
+          VITE_PUBLIC_POSTHOG_COOKIELESS: ${{ vars.VITE_PUBLIC_POSTHOG_COOKIELESS }}
           # Optional headless CMS (Webflow CMS Data API v2 or WordPress.com CMS_ORIGIN).
           CMS_ORIGIN: ${{ vars.CMS_ORIGIN }}
           WEBFLOW_COLLECTION_ID: ${{ vars.WEBFLOW_COLLECTION_ID }}

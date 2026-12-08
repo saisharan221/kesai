@@ -42,6 +42,7 @@ jobs:
         run: bunx playwright install-deps chromium
       - run: bun run lint
       - run: bun run db:check
+      - run: bun --filter @cc/design-tool skill:check
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build

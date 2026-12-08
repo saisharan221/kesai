@@ -1,0 +1,20 @@
+{
+  "name": "kesai",
+  "version": "0.1.0",
+  "description": "Build UI with real references and real open-source components, then audit the rendered page for AI-slop tells. Bundles the Kesai skill and the remote MCP server at https://mcp.kesai.dev/mcp.",
+  "author": {
+    "name": "Kesai",
+    "url": "https://kesai.dev"
+  },
+  "homepage": "https://kesai.dev",
+  "repository": "https://github.com/saisharan221/kesai",
+  "license": "MIT",
+  "keywords": ["ui", "design", "components", "shadcn", "react", "mcp", "ai-slop"],
+  "skills": "./skills/",
+  "mcpServers": {
+    "kesai": {
+      "type": "http",
+      "url": "https://mcp.kesai.dev/mcp"
+    }
+  }
+}

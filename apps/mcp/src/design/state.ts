@@ -26,7 +26,7 @@ import { connectionString, type Env } from "../env.ts";
 import type { Dials, Specs } from "./checks.ts";
 
 export const DESIGN_STATE_TTL_MS = 24 * 60 * 60 * 1000;
-export const UPLOAD_TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
+export const UPLOAD_TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
 export const MIN_AUDIT_LENGTH = 2;
 export const MAX_AUDIT_LENGTH = 40_000;
 export const MAX_AUDITS_PER_UPLOAD = 6;

@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_CLERK_PUBLISHABLE_KEY?: string;
   readonly VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?: string;
   readonly VITE_PUBLIC_POSTHOG_HOST?: string;
+  /** `on_reject` enables cookieless counting of visitors without analytics consent. Off when unset. */
+  readonly VITE_PUBLIC_POSTHOG_COOKIELESS?: string;
   readonly SITE_NAME?: string;
   readonly SITE_URL?: string;
   readonly SITE_TAGLINE?: string;
