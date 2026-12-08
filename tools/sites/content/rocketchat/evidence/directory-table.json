@@ -1,0 +1,303 @@
+{
+  "capturedAt": "2026-12-08T00:04:33.676Z",
+  "instance": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/meteor/client/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx",
+      "line": 24,
+      "component": "ChannelsTable",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx#L24",
+      "text": "const ChannelsTable = () => {"
+    },
+    "tagged": {
+      "path": "packages/ui-client/src/components/GenericTable/GenericTable.tsx",
+      "line": 19,
+      "component": "GenericTable",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/GenericTable/GenericTable.tsx#L19",
+      "element": "Table",
+      "text": "<Table fixed={fixed} sticky {...props}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "directory.directory-table.default.light.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.2644,
+        "w": 0.7722,
+        "h": 0.5333
+      },
+      "rect": {
+        "x": 304,
+        "y": 238,
+        "width": 1112,
+        "height": 480
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.947,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "directory.directory-table.default.dark.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.2644,
+        "w": 0.7722,
+        "h": 0.5333
+      },
+      "rect": {
+        "x": 304,
+        "y": 238,
+        "width": 1112,
+        "height": 480
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f2329",
+        "observed": "#1f2329",
+        "share": 0.874,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "directory.directory-table.default.phone.webp",
+      "box": {
+        "x": 0.0615,
+        "y": 0.282,
+        "w": 0.8769,
+        "h": 0.5687
+      },
+      "rect": {
+        "x": 24,
+        "y": 238,
+        "width": 342,
+        "height": 480
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.867,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "directory.directory-table.hover.light.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.2644,
+        "w": 0.7722,
+        "h": 0.5333
+      },
+      "rect": {
+        "x": 304,
+        "y": 238,
+        "width": 1112,
+        "height": 480
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.947,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "directory.directory-table.hover.dark.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.2644,
+        "w": 0.7722,
+        "h": 0.5333
+      },
+      "rect": {
+        "x": 304,
+        "y": 238,
+        "width": 1112,
+        "height": 480
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f2329",
+        "observed": "#1f2329",
+        "share": 0.767,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus ring",
+      "pass": false,
+      "note": "8 of 8 Tab stops show neither an outline nor a box-shadow (tr \"booking-siteThe new booking pages5December 7th, 2026\", tr \"dispatchSailings, delays and crew swaps7December 7th, 2026D\", tr \"generalde",
+      "observed": [
+        {
+          "name": "tr \"booking-siteThe new booking pages5December 7th, 2026\"",
+          "visible": false
+        },
+        {
+          "name": "tr \"dispatchSailings, delays and crew swaps7December 7th, 2026D\"",
+          "visible": false
+        },
+        {
+          "name": "tr \"generaldefault6December 7th, 2026\"",
+          "visible": false
+        },
+        {
+          "name": "tr \"harbour-opsBerths, tides and dock maintenance7December 7th,\"",
+          "visible": false
+        },
+        {
+          "name": "tr \"lost-and-foundGloves, mostly5December 7th, 2026\"",
+          "visible": false
+        },
+        {
+          "name": "tr \"safety-drillsMonthly drill rota and notes7December 7th, 202\"",
+          "visible": false
+        },
+        {
+          "name": "tr \"season-budgetFares and fuel for next season3December 7th, 2\"",
+          "visible": false
+        },
+        {
+          "name": "tr \"timetable-reviewSpring timetable drafts5December 7th, 2026\"",
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 16,
+    "incomplete": 1,
+    "checkedAt": "2026-12-08T00:03:25.469Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#2f343d"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "480px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1112px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c1c7d0",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T00:03:55.495Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/directory.directory-table.tab-through.light.webm",
+      "frames": [
+        "recordings/directory.directory-table.tab-through.01.light.webp",
+        "recordings/directory.directory-table.tab-through.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5551
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, booking-site The new booking pages 5 December 7th, 2026"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, dispatch Sailings, delays and crew swaps 7 December 7th, 2026 December 7th, 2026"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T00:04:33.676Z"
+  },
+  "refusedHosts": []
+}

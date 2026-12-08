@@ -1,0 +1,374 @@
+{
+  "capturedAt": "2026-12-07T23:45:51.488Z",
+  "instance": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/meteor/client/components/message/variants/RoomMessage.tsx",
+      "line": 65,
+      "component": "RoomMessage",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/components/message/variants/RoomMessage.tsx#L65",
+      "text": "const RoomMessage = ({"
+    },
+    "tagged": {
+      "path": "apps/meteor/client/components/message/variants/RoomMessage.tsx",
+      "line": 105,
+      "component": "RoomMessage",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/components/message/variants/RoomMessage.tsx#L105",
+      "element": "Message",
+      "text": "<Message",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "room.thread-message.default.light.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.2978,
+        "w": 0.8056,
+        "h": 0.1222
+      },
+      "rect": {
+        "x": 280,
+        "y": 268,
+        "width": 1160,
+        "height": 110
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.936,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "room.thread-message.default.dark.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.2978,
+        "w": 0.8056,
+        "h": 0.1222
+      },
+      "rect": {
+        "x": 280,
+        "y": 268,
+        "width": 1160,
+        "height": 110
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f2329",
+        "observed": "#1f2329",
+        "share": 0.929,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "room.thread-message.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1659,
+        "w": 1,
+        "h": 0.1635
+      },
+      "rect": {
+        "x": 0,
+        "y": 140,
+        "width": 390,
+        "height": 138
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.857,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "room.thread-message.hover.light.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.2978,
+        "w": 0.8056,
+        "h": 0.1222
+      },
+      "rect": {
+        "x": 280,
+        "y": 268,
+        "width": 1160,
+        "height": 110
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f2f3f5",
+        "observed": "#f2f3f5",
+        "share": 0.929,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "room.thread-message.hover.dark.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.2978,
+        "w": 0.8056,
+        "h": 0.1222
+      },
+      "rect": {
+        "x": 280,
+        "y": 268,
+        "width": 1160,
+        "height": 110
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1a1e23",
+        "observed": "#1a1e23",
+        "share": 0.919,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus ring",
+      "pass": false,
+      "note": "Tab never landed on a control inside the part",
+      "observed": []
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 17,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T23:45:43.029Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "4px 24px"
+      },
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "2px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#2f343d"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "110px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1160px"
+      },
+      {
+        "element": "control",
+        "property": "padding",
+        "value": "4px 6px"
+      },
+      {
+        "element": "control",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "control",
+        "property": "fontSize",
+        "value": "12px"
+      },
+      {
+        "element": "control",
+        "property": "fontWeight",
+        "value": "700"
+      },
+      {
+        "element": "control",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#1f2329"
+      },
+      {
+        "element": "control",
+        "property": "background",
+        "value": "#e4e7ea"
+      },
+      {
+        "element": "control",
+        "property": "border",
+        "value": "1px solid #e4e7ea"
+      },
+      {
+        "element": "control",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "control",
+        "property": "width",
+        "value": "84.9px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c1c7d0",
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#e4e7ea",
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "property": "background",
+        "value": "#353b45",
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "property": "border",
+        "value": "1px solid #353b45",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T23:45:43.052Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.0586,
+          "y": 0.6727,
+          "w": 0.0732,
+          "h": 0.2545
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.0586,
+          "y": 0.6727,
+          "w": 0.0732,
+          "h": 0.2545
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/room.thread-message.tab-through.light.webm",
+      "frames": [
+        "recordings/room.thread-message.tab-through.01.light.webp",
+        "recordings/room.thread-message.tab-through.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5734
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "message, Mateo Silva @mateo.silva 11:20 PM Today's fog route, for the bridge., level 1, position 1, set size 1",
+          "button, Yusuf Demir @yusuf.demir"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Reacted with :wrench:"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T23:45:51.488Z"
+  },
+  "refusedHosts": []
+}

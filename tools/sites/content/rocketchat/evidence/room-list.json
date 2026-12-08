@@ -1,0 +1,340 @@
+{
+  "capturedAt": "2026-12-07T23:43:34.288Z",
+  "instance": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/meteor/client/sidebar/Sidebar.tsx",
+      "line": 13,
+      "component": "Sidebar",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/sidebar/Sidebar.tsx#L13",
+      "text": "const Sidebar = () => {"
+    },
+    "tagged": {
+      "path": "apps/meteor/client/sidebar/Sidebar.tsx",
+      "line": 23,
+      "component": "Sidebar",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/sidebar/Sidebar.tsx#L23",
+      "element": "FuselageSidebar",
+      "text": "<FuselageSidebar",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "room.room-list.default.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.1944,
+        "h": 0.95
+      },
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "width": 280,
+        "height": 855
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#2f343d",
+        "share": 0.895,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "room.room-list.default.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.1944,
+        "h": 0.95
+      },
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "width": 280,
+        "height": 855
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#2f343d",
+        "share": 0.895,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "room.room-list.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 0.7179,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "width": 280,
+        "height": 799
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#2f343d",
+        "share": 0.879,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "room.room-list.hover.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.1944,
+        "h": 0.95
+      },
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "width": 280,
+        "height": 855
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#2f343d",
+        "share": 0.844,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "room.room-list.hover.dark.webp",
+      "box": {
+        "x": 0,
+        "y": 0.05,
+        "w": 0.1944,
+        "h": 0.95
+      },
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "width": 280,
+        "height": 855
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#2f343d",
+        "share": 0.845,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus ring",
+      "pass": false,
+      "note": "1 of 3 Tab stops show neither an outline nor a box-shadow (div \"Channels\")",
+      "observed": [
+        {
+          "name": "div \"Channels\"",
+          "visible": false
+        },
+        {
+          "name": "a \"\"",
+          "visible": true
+        },
+        {
+          "name": "a \"Powered by Rocket.ChatCommunity\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 26,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T23:43:25.689Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c1c7d0"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#2f343d"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "855px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "280px"
+      },
+      {
+        "element": "control",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "control",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "control",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#c1c7d0"
+      },
+      {
+        "element": "control",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "control",
+        "property": "width",
+        "value": "200px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "all",
+        "durationMs": 180,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T23:43:25.717Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.2429,
+          "y": 0.0441,
+          "w": 0.7143,
+          "h": 0.0234
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.2429,
+          "y": 0.0441,
+          "w": 0.7143,
+          "h": 0.0234
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/room.room-list.tab-through.light.webm",
+      "frames": [
+        "recordings/room.room-list.tab-through.01.light.webp",
+        "recordings/room.room-list.tab-through.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5812
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Channels, 1 control, expanded"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Home"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T23:43:34.288Z"
+  },
+  "refusedHosts": []
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/rocketchat/directory-table.json",
+  "registryPath": "r/rocketchat/directory-table.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/directory-table.json",
+  "files": [
+    "components/rocketchat-directory-table.tsx",
+    "tests/rocketchat-directory-table.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "focus-visible",
+      "note": "Focused rows show an inset ring; Rocket.Chat's rows take focus with no visible change."
+    }
+  ],
+  "credit": "From Rocket.Chat 9.1.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <DirectoryTable rooms onOpen />.",
+  "theme": "Fuselage's colours as --rc-* variables on the component (light, and .dark), so your styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Rocket.Chat.",
+  "sourceFiles": [
+    "apps/meteor/client/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx",
+    "packages/ui-client/src/components/GenericTable/GenericTable.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@rocket.chat/fuselage",
+      "version": "2.0.0",
+      "licence": "MIT",
+      "note": "Component structure, sizes and colour tokens. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    },
+    {
+      "package": "@rocket.chat/icons",
+      "version": "0.53.0",
+      "licence": "MIT",
+      "note": "Icon paths. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    }
+  ],
+  "hash": "kh1:sha256:0a035dd4708f9396bdb42204d859d07bf44af5aa2d3642d388f50ef203cc382d"
+}

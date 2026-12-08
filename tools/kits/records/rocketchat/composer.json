@@ -1,0 +1,33 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/rocketchat/composer.json",
+  "registryPath": "r/rocketchat/composer.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/composer.json",
+  "files": [
+    "components/rocketchat-composer.tsx",
+    "tests/rocketchat-composer.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "From Rocket.Chat 9.1.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <MessageComposer channel onSend onAction />. Formatting marks wrap the selection; the other tools call onAction.",
+  "theme": "Fuselage's colours as --rc-* variables on the component (light, and .dark), so your styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Rocket.Chat.",
+  "sourceFiles": [
+    "packages/ui-composer/src/MessageComposer/MessageComposer.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@rocket.chat/fuselage",
+      "version": "2.0.0",
+      "licence": "MIT",
+      "note": "Component structure, sizes and colour tokens. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    },
+    {
+      "package": "@rocket.chat/icons",
+      "version": "0.53.0",
+      "licence": "MIT",
+      "note": "Icon paths. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    }
+  ],
+  "hash": "kh1:sha256:2ff281e1d177250a37e5f2921d31761c53f15ec249193fa10f6213ce7d2823ad"
+}

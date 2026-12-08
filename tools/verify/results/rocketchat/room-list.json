@@ -1,0 +1,410 @@
+{
+  "behaviour": {
+    "passed": 1,
+    "total": 1,
+    "checks": [
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.92,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.93
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.89
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 280,
+            "h": 855
+          },
+          "original": {
+            "w": 280,
+            "h": 855
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 280,
+            "h": 855
+          },
+          "original": {
+            "w": 280,
+            "h": 855
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 280,
+            "h": 799
+          },
+          "original": {
+            "w": 280,
+            "h": 799
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 280,
+            "h": 855
+          },
+          "original": {
+            "w": 280,
+            "h": 855
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 280,
+            "h": 855
+          },
+          "original": {
+            "w": 280,
+            "h": 855
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-08T01:30:59.583Z",
+  "kitHash": "kh1:sha256:e0f6219d724805e62ebe7bd18f5f8958fc23de06fca5a0dde4c46e1fda925730",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/room-list/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/room-list/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/rocketchat/room-list/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/room-list/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/room-list/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 0,
+      "total": 1,
+      "checks": [
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "1 of 3 Tab stops show neither an outline nor a box-shadow (div \"Channels\")",
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-08T01:30:59.597Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4131/demo/?part=rocketchat/room-list",
+      "checkedAt": "2026-12-08T01:30:59.583Z",
+      "kitHash": "kh1:sha256:e0f6219d724805e62ebe7bd18f5f8958fc23de06fca5a0dde4c46e1fda925730",
+      "behaviour": {
+        "passed": 1,
+        "total": 1,
+        "checks": [
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Channels\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Ddispatch\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for dispatch\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Sseason-budget\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for season-budget\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Llost-and-found\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for lost-and-found\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Ssafety-drills\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for safety-drills\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Bbooking-site\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for booking-site\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Ttimetable-review\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for timetable-review\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Hharbour-ops\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for harbour-ops\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Direct messages\"",
+                "visible": true
+              },
+              {
+                "name": "a \"YYusuf Demir\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for Yusuf Demir\"",
+                "visible": true
+              },
+              {
+                "name": "a \"IIngrid Solheim\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for Ingrid Solheim\"",
+                "visible": true
+              },
+              {
+                "name": "a \"MMateo Silva\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Options for Mateo Silva\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 92,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.964,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 855
+              },
+              "original": {
+                "w": 280,
+                "h": 855
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 94,
+            "structure": 0.964,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 855
+              },
+              "original": {
+                "w": 280,
+                "h": 855
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 93,
+            "structure": 0.959,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 799
+              },
+              "original": {
+                "w": 280,
+                "h": 799
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.951,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 855
+              },
+              "original": {
+                "w": 280,
+                "h": 855
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.936,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 280,
+                "h": 855
+              },
+              "original": {
+                "w": 280,
+                "h": 855
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/rocketchat/site.json",
+      "checkedAt": "2026-12-08T01:30:59.597Z",
+      "behaviour": {
+        "passed": 0,
+        "total": 1,
+        "checks": [
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "1 of 3 Tab stops show neither an outline nor a box-shadow (div \"Channels\")",
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Channels, 1 control, expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Home"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T23:43:34.288Z"
+      }
+    }
+  ]
+}
