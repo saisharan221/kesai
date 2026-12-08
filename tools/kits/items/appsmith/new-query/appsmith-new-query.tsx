@@ -15,18 +15,12 @@
 // or implied. See the License for the specific language governing permissions and limitations.
 //
 // Source: app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx
-// Changed: made standalone with Remix and Simple Icons glyphs in place of the vendor logos; rows are buttons in labelled lists with a focus ring.
-import { RiAddLine } from "react-icons/ri";
-import { SiPostgresql } from "react-icons/si";
+// Changed: made standalone with neutral Remix and hand-drawn glyphs in place of the vendor logos; rows are buttons in labelled lists with a focus ring.
+import { RiAddLine, RiDatabase2Line } from "react-icons/ri";
 import { cn, RING } from "@/components/appsmith-ui";
 
 const ICONS = {
-  database: (
-    <span aria-hidden="true" className="relative size-4">
-      <span className="absolute inset-x-px inset-y-0 rounded-[40%] bg-[#336791]" />
-      <SiPostgresql className="relative size-4 text-white" />
-    </span>
-  ),
+  database: <RiDatabase2Line aria-hidden className="size-4 text-[#4c5664]" />,
   add: <RiAddLine aria-hidden className="size-4" />,
   rest: (
     <svg aria-hidden="true" viewBox="0 0 16 16" fill="#3a87ad" className="size-4">
