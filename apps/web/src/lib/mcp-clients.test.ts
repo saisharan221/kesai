@@ -41,10 +41,16 @@ describe("mcp clients", () => {
     expect(JSON.parse(clients.cursor.code)).toEqual({ mcpServers: { kesai: { url: URL } } });
   });
 
-  it("keeps the hero client-agnostic: the endpoint leads, several clients follow", () => {
-    expect(HERO_CLIENTS[0]).toBe("url");
-    expect(HERO_CLIENTS.length).toBeGreaterThanOrEqual(5);
+  it("keeps the hero client-agnostic: the onboarding prompt leads, clients and endpoint follow", () => {
+    expect(HERO_CLIENTS[0]).toBe("prompt");
+    expect(SETUP_CLIENTS[0]).toBe("prompt");
+    expect(HERO_CLIENTS).toContain("url");
+    expect(HERO_CLIENTS.length).toBeGreaterThanOrEqual(6);
     expect(new Set(SETUP_CLIENTS).size).toBe(SETUP_CLIENTS.length);
+    expect(clients.prompt.code).toContain("/llms.txt");
+    expect(clients.prompt.code).toContain(URL);
+    expect(clients.prompt.code).toContain("npx skills add");
+    expect(clients.prompt.code).toContain("list_libraries");
     expect(clients.cursor.install?.href).toBe(cursorInstallUrl(URL));
     expect(clients.vscode.install?.href).toBe(vscodeInstallUrl(URL));
   });

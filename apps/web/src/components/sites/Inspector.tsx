@@ -5,8 +5,11 @@
 import { acquire, type CompareEntry, releaseSlot, THUMB_CAPTURE_WIDTH } from "@cc/core";
 import { BUILT_WITH_LABELS, type BuiltWithClaim, buildPartPrompt } from "@cc/core/sites";
 import { button, cn, Icon, iconButton } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { withOnboardingFallback } from "../../lib/agent-prompts.ts";
+import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import { PREVIEW_SANDBOX } from "../../lib/preview-sandbox.ts";
 import { canonicalUrl } from "../../lib/seo.ts";
 import { site as siteConfig } from "../../lib/site.ts";
@@ -237,22 +240,30 @@ export interface InspectorProps {
  */
 export function Inspector({ siteSlug, siteName, siteUrl, part }: InspectorProps) {
   const [best, ...rest] = part.matches;
+  const posthog = usePostHog();
   const prompt = () =>
-    buildPartPrompt({
-      site: siteName,
-      siteUrl,
-      label: part.label,
-      componentType: part.type,
-      notes: part.notes,
-      builtWith: part.builtWith,
-      matches: part.matches.map((m) => ({
-        library: m.library,
-        title: m.title,
-        install: m.install || null,
-        licence: m.licence,
-      })),
-      kesaiUrl: canonicalUrl(siteConfig.SITE_URL, sitePath(siteSlug, part.key)),
-    });
+    withOnboardingFallback(
+      buildPartPrompt({
+        site: siteName,
+        siteUrl,
+        label: part.label,
+        componentType: part.type,
+        notes: part.notes,
+        builtWith: part.builtWith,
+        matches: part.matches.map((m) => ({
+          library: m.library,
+          title: m.title,
+          install: m.install || null,
+          licence: m.licence,
+        })),
+        kesaiUrl: canonicalUrl(siteConfig.SITE_URL, sitePath(siteSlug, part.key)),
+      }),
+      {
+        siteUrl: siteConfig.SITE_URL,
+        mcpUrl: siteConfig.MCP_URL,
+        githubRepo: siteConfig.GITHUB_REPO,
+      },
+    );
 
   return (
     <section aria-labelledby="part-title" className="flex min-w-0 flex-col gap-6">
@@ -277,7 +288,16 @@ export function Inspector({ siteSlug, siteName, siteUrl, part }: InspectorProps)
           type="button"
           className={button("accent", "md")}
           title="Copy a prompt for Claude or Cursor: this part, the closest component with its install command, and the visible style"
-          onClick={() => copyText(prompt(), "Prompt copied")}
+          onClick={() => {
+            copyText(prompt(), "Prompt copied");
+            if (POSTHOG_ENABLED) {
+              posthog?.capture("agent_prompt_copied", {
+                surface: "site_inspector",
+                site: siteSlug,
+                part: part.key,
+              });
+            }
+          }}
         >
           <Icon name="sparkle" size={15} />
           Build it like this

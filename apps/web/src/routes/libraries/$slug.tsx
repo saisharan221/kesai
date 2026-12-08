@@ -1,6 +1,8 @@
 import { compactNumber, domainOf, humanizeSlug, typeLabel } from "@cc/core";
 import { Badge, button, card, chip, Icon } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import {
   Breadcrumbs,
   crumbLink,
@@ -9,8 +11,10 @@ import {
   useProgressive,
 } from "../../components/CompareGrid.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
+import { libraryAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchLibraryDetail } from "../../lib/catalog.functions.ts";
 import type { LibraryDetail } from "../../lib/catalog.server.ts";
+import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import {
   breadcrumbJsonLd,
   canonicalUrl,
@@ -19,6 +23,7 @@ import {
   seo,
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
+import { copyText } from "../../lib/store.ts";
 
 export const Route = createFileRoute("/libraries/$slug")({
   loader: async ({ params }) => {
@@ -107,6 +112,28 @@ function LibraryDetailPage() {
 
 function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
   const { library: l, previews, items, compareTypes } = detail;
+  const posthog = usePostHog();
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(promptTimer.current), []);
+
+  const copyPrompt = () => {
+    const prompt = libraryAgentPrompt(l.slug, l.name, {
+      siteUrl: site.SITE_URL,
+      mcpUrl: site.MCP_URL,
+      githubRepo: site.GITHUB_REPO,
+    });
+    copyText(prompt, `Agent prompt copied for ${l.name}`);
+    setCopiedPrompt(true);
+    clearTimeout(promptTimer.current);
+    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
+    if (POSTHOG_ENABLED) {
+      posthog?.capture("agent_prompt_copied", {
+        surface: "library_page",
+        lib: l.slug,
+      });
+    }
+  };
   // Large libraries render in steps so the first paint stays light.
   const previewPages = useProgressive(l.slug);
   const itemPages = useProgressive(l.slug);
@@ -147,6 +174,15 @@ function LibraryDetailView({ detail }: { detail: LibraryDetail }) {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={copyPrompt}
+            className={button("primary", "md")}
+            data-tip="Paste into Claude Code, Cursor or any coding agent"
+          >
+            <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
+            {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+          </button>
           {l.homepage && (
             <a
               href={l.homepage}

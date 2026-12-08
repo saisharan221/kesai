@@ -20,8 +20,11 @@ import {
   VIEW_WIDTH,
 } from "@cc/core";
 import { button, chip, chipCount, cn, Icon, toggle } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { Children, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { componentAgentPrompt } from "../lib/agent-prompts.ts";
+import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { PREVIEW_SANDBOX } from "../lib/preview-sandbox.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
@@ -744,6 +747,7 @@ function Tile({
   typeLabel,
   compact = false,
 }: TileProps) {
+  const posthog = usePostHog();
   const ref = useRef<HTMLLIElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -752,7 +756,9 @@ function Tile({
   const [width, setWidth] = useState(0);
   const [copying, setCopying] = useState(false);
   const [copiedInstall, setCopiedInstall] = useState(false);
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pendingOpen = useRef(false);
   const readyRef = useRef(false);
   readyRef.current = ready;
@@ -785,7 +791,13 @@ function Tile({
   );
 
   useEffect(() => () => releaseSlot(e.id), [e.id]);
-  useEffect(() => () => clearTimeout(copiedTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(copiedTimer.current);
+      clearTimeout(promptTimer.current);
+    },
+    [],
+  );
 
   // Live on hover intent or focus only. Tiles never swap on their own while the page scrolls:
   // a pointer resting for a beat means interest, one passing over on the way down doesn't.
@@ -907,6 +919,25 @@ function Tile({
     setCopiedInstall(true);
     clearTimeout(copiedTimer.current);
     copiedTimer.current = setTimeout(() => setCopiedInstall(false), 1600);
+  };
+
+  const copyPrompt = async () => {
+    const prompt = componentAgentPrompt(e, {
+      siteUrl: site.SITE_URL,
+      mcpUrl: site.MCP_URL,
+      githubRepo: site.GITHUB_REPO,
+    });
+    if (!(await copyText(prompt, "Agent prompt copied"))) return;
+    if (POSTHOG_ENABLED) {
+      posthog?.capture("agent_prompt_copied", {
+        surface: "component_card",
+        lib: e.lib,
+        item: e.item,
+      });
+    }
+    setCopiedPrompt(true);
+    clearTimeout(promptTimer.current);
+    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1600);
   };
 
   return (
@@ -1085,21 +1116,32 @@ function Tile({
               </summary>
               <div className="mt-3 rounded-tile bg-surface p-4">
                 <EntryFacts entry={e} />
-                <button
-                  type="button"
-                  className={button("secondary", "sm", "mt-4")}
-                  onClick={copyCode}
-                  disabled={copying || !e.sourceFile}
-                  data-tip="Copies every file, with a credit header"
-                >
-                  <Icon name="code" size={14} />
-                  Copy code
-                </button>
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    className={button("secondary", "sm")}
+                    onClick={copyCode}
+                    disabled={copying || !e.sourceFile}
+                    data-tip="Copies every file, with a credit header"
+                  >
+                    <Icon name="code" size={14} />
+                    Copy code
+                  </button>
+                  <button
+                    type="button"
+                    className={button("secondary", "sm")}
+                    onClick={copyPrompt}
+                    data-tip="Paste into Claude Code, Cursor or any coding agent"
+                  >
+                    <Icon name={copiedPrompt ? "check" : "sparkle"} size={14} />
+                    {copiedPrompt ? "Copied" : "Copy prompt"}
+                  </button>
+                </div>
               </div>
             </details>
           </div>
-          {e.install && (
-            <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-2 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
+          {e.install ? (
+            <div className="mx-1 mt-2.5 flex min-h-9 min-w-0 items-center gap-1.5 rounded-item border border-line/70 bg-surface py-1 pr-1 pl-3">
               <span
                 aria-hidden="true"
                 className="shrink-0 font-mono text-xs text-fg-subtle select-none"
@@ -1109,6 +1151,24 @@ function Tile({
               <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={e.install}>
                 {e.install}
               </code>
+              <button
+                type="button"
+                onClick={copyPrompt}
+                aria-label={
+                  copiedPrompt
+                    ? "Agent prompt copied"
+                    : `Copy agent prompt for ${e.library} ${e.title}`
+                }
+                title="Copy prompt for your coding agent"
+                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-2xs font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
+              >
+                <Icon
+                  name={copiedPrompt ? "check" : "sparkle"}
+                  size={12}
+                  className={cn(copiedPrompt && "text-accent-ink")}
+                />
+                <span>{copiedPrompt ? "Copied" : "Prompt"}</span>
+              </button>
               <button
                 type="button"
                 onClick={copyInstall}
@@ -1122,6 +1182,18 @@ function Tile({
                   size={13}
                   className={cn(copiedInstall && "text-accent-ink")}
                 />
+              </button>
+            </div>
+          ) : (
+            <div className="mx-1 mt-2.5 flex items-center">
+              <button
+                type="button"
+                onClick={copyPrompt}
+                className={button("secondary", "sm", "w-full")}
+                data-tip="Paste into Claude Code, Cursor or any coding agent"
+              >
+                <Icon name={copiedPrompt ? "check" : "sparkle"} size={13} />
+                {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
               </button>
             </div>
           )}
