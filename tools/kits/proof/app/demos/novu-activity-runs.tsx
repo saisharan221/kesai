@@ -124,7 +124,7 @@ export default function Demo() {
   const [selected, setSelected] = useState<string>();
   return (
     <div className="novu-ui fixed inset-0 overflow-auto bg-white">
-      <div className="absolute top-[149px] left-[10px] h-[587px] w-[181px] md:left-[285px] md:h-[730px] md:w-[569px] max-md:top-[257px]">
+      <div className="absolute top-[149px] left-[10px] h-[587px] w-[181px] md:left-[285px] md:h-[730px] md:w-[569px] max-md:top-[257px] max-md:in-data-kesai-embed:w-[calc(100%-20px)]">
         <ActivityRuns runs={RUNS} selected={selected} onSelect={(r) => setSelected(r.id)} />
       </div>
     </div>

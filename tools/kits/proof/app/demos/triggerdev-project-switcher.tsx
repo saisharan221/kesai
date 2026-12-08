@@ -13,16 +13,19 @@ export default function TriggerdevProjectSwitcherDemo() {
   }, []);
   return (
     <div className="fixed inset-0 bg-[#15171a] pt-24 pl-[33px] md:pt-[67px] md:pl-[10px]">
-      <ProjectSwitcher
-        open={open}
-        onOpenChange={setOpen}
-        projects={[
-          { id: "harbor", name: "harbor-billing" },
-          { id: "lumen", name: "lumen-api" },
-        ]}
-        value={value}
-        onChange={setValue}
-      />
+      {/* Framed on the page: the trigger is menu-width, not the demo's whole width. */}
+      <div className="in-data-kesai-embed:w-56">
+        <ProjectSwitcher
+          open={open}
+          onOpenChange={setOpen}
+          projects={[
+            { id: "harbor", name: "harbor-billing" },
+            { id: "lumen", name: "lumen-api" },
+          ]}
+          value={value}
+          onChange={setValue}
+        />
+      </div>
     </div>
   );
 }

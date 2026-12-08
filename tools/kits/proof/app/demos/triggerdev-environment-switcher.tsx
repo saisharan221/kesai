@@ -13,7 +13,10 @@ export default function TriggerdevEnvironmentSwitcherDemo() {
   }, []);
   return (
     <div className="fixed inset-0 bg-[#15171a] pt-24 pl-[33px] md:pt-[103px] md:pl-[10px]">
-      <EnvironmentSwitcher open={open} onOpenChange={setOpen} value={value} onChange={setValue} />
+      {/* Framed on the page: the trigger is menu-width, not the demo's whole width. */}
+      <div className="in-data-kesai-embed:w-56">
+        <EnvironmentSwitcher open={open} onOpenChange={setOpen} value={value} onChange={setValue} />
+      </div>
     </div>
   );
 }

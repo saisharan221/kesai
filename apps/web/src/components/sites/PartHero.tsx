@@ -1,7 +1,7 @@
 // The part page's hero: the component itself, then where it lives in the product.
 //
-// "Component" is the kit running in a frame sized to the part (its box on the captured screen),
-// in the page's theme, so people can click and type into it. The screenshot shows first and stays
+// "Component" is the kit running in a frame sized to the part (where the demo says it drew it, else
+// its box on the captured screen), in the page's theme, so people can click and type into it. The screenshot shows first and stays
 // when there is no kit, when the kit host can't be reached, or when the demo there never says it
 // has this part (a stale build). "In <product>" is the whole captured screen with the part outlined.
 import { chip, cn, Icon } from "@cc/ui";
@@ -12,43 +12,65 @@ import { CropStage } from "./Crop.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
 import { kitDemoUrl, useKitDemo } from "./useKitDemo.ts";
 
-/** Room kept around the part inside the live frame, in real px (none: neighbours would show). */
-const PAD = 0;
+/** Room kept around the demo's reported part inside the live frame, in real px. */
+const PAD = 12;
+/** Around a dialog: enough of its backdrop that it reads as a dialog, not a thick border. */
+const MODAL_PAD = 32;
 /** Tallest the live frame gets; a taller part shows its top and fades out at the bottom. */
 const MAX_H = 720;
+/** A part only this much over that is scaled down to show whole instead. */
+const FIT_OVER = 1.15;
 /** Below this frame width the kit runs at the frame's own width (its phone layout). */
 const NARROW = 640;
-/** Phone layout: the frame's height at most (and when the capture has no phone box). */
+/** Phone layout with no reported rect: the frame's height at most. */
 const PHONE_H = 560;
+/** Phone layout: the demo's viewport height, so dialogs and sheets have room to open. */
+const PHONE_VIEWPORT_H = 900;
+/** Widest the phone viewport grows (then scales down) for a part wider than the frame. */
+const PHONE_VIEWPORT_MAX_W = 1280;
 /** How long to wait for the demo to say it has this part before keeping the screenshot. */
 const READY_MS = 8000;
 
 type View = "component" | "product";
 
-/** True once the demo inside the frame posts that it rendered `part` (see the kit proof app). */
-function useKitReady(src: string | null, part: string | null): boolean {
-  const [ready, setReady] = useState(false);
+/** The part's box inside the demo's own viewport, in px. */
+export type KitRect = { x: number; y: number; w: number; h: number; modal?: boolean };
+
+function kitRect(r: unknown): KitRect | null {
+  const v = r as Partial<KitRect> | null | undefined;
+  const ok = v && [v.x, v.y, v.w, v.h].every((n) => Number.isFinite(n));
+  return ok && (v.w as number) > 0 && (v.h as number) > 0 ? (v as KitRect) : null;
+}
+
+/**
+ * Ready once the demo inside the frame posts that it rendered `part` (see the kit proof app), with
+ * the part's rect when the demo sends one, kept current as it settles.
+ */
+function useKitReady(src: string | null, part: string | null) {
+  const [state, setState] = useState<{ src: string; rect: KitRect | null } | null>(null);
   useEffect(() => {
-    setReady(false);
+    setState(null);
     if (!src || !part) return;
     const origin = new URL(src).origin;
+    let heard = false;
     const onMessage = (e: MessageEvent) => {
-      const d = e.data as { source?: string; part?: string; ready?: boolean } | null;
+      const d = e.data as { source?: string; part?: string; ready?: boolean; rect?: unknown } | null;
       if (e.origin === origin && d?.source === "kesai-kit" && d.part === part && d.ready) {
-        setReady(true);
+        heard = true;
+        setState({ src, rect: kitRect(d.rect) });
       }
     };
     window.addEventListener("message", onMessage);
-    const timer = window.setTimeout(
-      () => window.removeEventListener("message", onMessage),
-      READY_MS,
-    );
+    const timer = window.setTimeout(() => {
+      if (!heard) window.removeEventListener("message", onMessage);
+    }, READY_MS);
     return () => {
       window.removeEventListener("message", onMessage);
       window.clearTimeout(timer);
     };
   }, [src, part]);
-  return ready;
+  const current = state && state.src === src ? state : null;
+  return { ready: current !== null, rect: current?.rect ?? null };
 }
 
 /** The element's content width, kept current (0 until measured, so SSR renders the still). */
@@ -71,32 +93,58 @@ function demoPart(src: string | null): string | null {
 }
 
 /**
- * Where the frame looks: on a wide frame, the kit runs at the captured screen's size and the
- * frame shows the part's box from it (scaled down only to fit), so it lays out exactly as it did
- * when it was checked against the original. On a narrow one, the kit runs at the frame's width.
+ * Where the frame looks. The demo runs at the captured screen's size on a wide frame and at the
+ * frame's own width on a narrow one (`minWidth` widens that for a part that doesn't fit). With the
+ * demo's `rect`, the frame shows that; without it, the part's captured box (wide) or the demo's top
+ * (narrow). Either way it only scales down to fit.
  */
 export function liveLayout(
   part: Pick<PartView, "box" | "boxPhone">,
   screen: Pick<ScreenView, "width" | "height" | "phoneHeight">,
   available: number,
+  rect: KitRect | null = null,
+  minWidth = 0,
 ) {
-  if (available < NARROW) {
+  const narrow = available < NARROW;
+  const viewport = narrow
+    ? { w: Math.max(available, minWidth), h: PHONE_VIEWPORT_H }
+    : { w: screen.width, h: screen.height };
+  let area: { x0: number; y0: number; x1: number; y1: number };
+  if (rect) {
+    const pad = rect.modal ? MODAL_PAD : PAD;
+    // Padding never pushes a part that fits past the tallest frame.
+    const padY = Math.max(0, Math.min(pad, (MAX_H - rect.h) / 2));
+    area = {
+      x0: Math.max(0, rect.x - pad),
+      y0: Math.max(0, rect.y - padY),
+      x1: Math.min(viewport.w, rect.x + rect.w + pad),
+      y1: Math.min(viewport.h, rect.y + rect.h + padY),
+    };
+  } else if (narrow) {
     const phoneH = part.boxPhone && screen.phoneHeight ? part.boxPhone.h * screen.phoneHeight : 0;
     const height = phoneH ? Math.round(Math.min(Math.max(phoneH, 240), PHONE_H)) : PHONE_H;
-    return { narrow: true as const, width: available, height, scale: 1, x: 0, y: 0 };
+    area = { x0: 0, y0: 0, x1: viewport.w, y1: height };
+  } else {
+    area = {
+      x0: part.box.x * screen.width,
+      y0: part.box.y * screen.height,
+      x1: Math.min(screen.width, (part.box.x + part.box.w) * screen.width),
+      y1: Math.min(screen.height, (part.box.y + part.box.h) * screen.height),
+    };
   }
-  const x0 = Math.max(0, part.box.x * screen.width - PAD);
-  const y0 = Math.max(0, part.box.y * screen.height - PAD);
-  const x1 = Math.min(screen.width, (part.box.x + part.box.w) * screen.width + PAD);
-  const y1 = Math.min(screen.height, (part.box.y + part.box.h) * screen.height + PAD);
-  const scale = Math.min(1, available / (x1 - x0));
+  let scale = Math.min(1, available / (area.x1 - area.x0));
+  const over = ((area.y1 - area.y0) * scale) / MAX_H;
+  if (rect && over > 1 && over <= FIT_OVER) scale /= over;
+  const height = Math.round((area.y1 - area.y0) * scale);
   return {
-    narrow: false as const,
-    width: Math.round((x1 - x0) * scale),
-    height: Math.round((y1 - y0) * scale),
+    viewport,
+    width: Math.round((area.x1 - area.x0) * scale),
+    height: Math.min(height, MAX_H),
+    // The part goes on below what the frame shows.
+    clipped: height > MAX_H || (rect !== null && rect.y + rect.h > viewport.h),
     scale,
-    x: x0,
-    y: y0,
+    x: area.x0,
+    y: area.y0,
   };
 }
 
@@ -114,10 +162,24 @@ function LiveKit({
   const theme = useDocumentTheme();
   const src = kitDemoUrl(kit, { theme });
   const framed = src ? `${src}&embed` : null;
-  const ready = useKitReady(framed, demoPart(src));
+  const { ready, rect } = useKitReady(framed, demoPart(src));
   const [ref, available] = useWidth<HTMLDivElement>();
-  const box = available ? liveLayout(part, screen, available) : null;
-  const clipped = box ? box.height > MAX_H : false;
+  const [grown, setGrown] = useState<{ src: string | null; width: number }>({ src: null, width: 0 });
+  const minWidth = grown.src === framed ? grown.width : 0;
+  const box = available ? liveLayout(part, screen, available, rect, minWidth) : null;
+  // Phone: a part wider than the frame gets a viewport that holds it, scaled down to fit.
+  const overflow =
+    box && rect && available < NARROW && rect.x + rect.w > box.viewport.w + 1
+      ? Math.min(
+          PHONE_VIEWPORT_MAX_W,
+          Math.ceil(rect.x + rect.w + Math.min(Math.max(rect.x, 0), 16)),
+        )
+      : 0;
+  useEffect(() => {
+    if (overflow > minWidth) setGrown({ src: framed, width: overflow });
+  }, [overflow, minWidth, framed]);
+  // An older demo that sends no rect keeps the phone layout it had: a viewport the frame's height.
+  const plain = box && ready && !rect && available < NARROW;
   const still = part.crop ? (
     <CropStage
       crop={part.crop}
@@ -133,15 +195,16 @@ function LiveKit({
       {framed && box && (
         <div
           className={cn(
-            "mx-auto overflow-hidden rounded-tile border border-line transition-opacity duration-200",
+            // clip, not hidden: focus inside the demo must not scroll this box.
+            "mx-auto overflow-clip rounded-tile border border-line transition-opacity duration-200",
             ready
               ? "relative opacity-100"
               : "pointer-events-none absolute inset-x-0 top-0 opacity-0",
           )}
           style={{
             width: box.width,
-            height: Math.min(box.height, MAX_H),
-            ...(clipped ? { maskImage: "linear-gradient(to bottom, #000 85%, transparent)" } : {}),
+            height: box.height,
+            ...(box.clipped ? { maskImage: "linear-gradient(to bottom, #000 85%, transparent)" } : {}),
           }}
         >
           <iframe
@@ -152,16 +215,12 @@ function LiveKit({
             tabIndex={ready ? undefined : -1}
             aria-hidden={ready ? undefined : true}
             className="absolute top-0 left-0 block border-0"
-            style={
-              box.narrow
-                ? { width: box.width, height: box.height }
-                : {
-                    width: screen.width,
-                    height: screen.height,
-                    transformOrigin: "0 0",
-                    transform: `scale(${box.scale}) translate(${-box.x}px, ${-box.y}px)`,
-                  }
-            }
+            style={{
+              width: box.viewport.w,
+              height: plain ? box.height : box.viewport.h,
+              transformOrigin: "0 0",
+              transform: `scale(${box.scale}) translate(${-box.x}px, ${-box.y}px)`,
+            }}
           />
         </div>
       )}
