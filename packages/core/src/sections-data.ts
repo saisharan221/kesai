@@ -521,7 +521,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/interior-plank-floor-hero.card.webp",
     imageWidth: 1200,
     imageHeight: 788,
-    extracted: null,
+    extracted: "plank-floor-hero",
   },
   {
     slug: "liquid-glass-slide-hero",
@@ -1557,7 +1557,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/hyper-elements-agent-loop.card.webp",
     imageWidth: 1200,
     imageHeight: 792,
-    extracted: null,
+    extracted: "agent-loop-pipeline",
   },
   {
     slug: "payload-feature-accordion",
@@ -1757,7 +1757,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/react-email-tool-window-tabs.card.webp",
     imageWidth: 1200,
     imageHeight: 664,
-    extracted: null,
+    extracted: "tool-window-tabs",
   },
   {
     slug: "honestui-example-carousel",
@@ -1891,7 +1891,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/nuxt-showcase-carousel.card.webp",
     imageWidth: 1200,
     imageHeight: 808,
-    extracted: null,
+    extracted: "showcase-carousel",
   },
   {
     slug: "opaline-live-demo-gallery",
@@ -2380,7 +2380,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/supabase-tweet-wall.card.webp",
     imageWidth: 1200,
     imageHeight: 758,
-    extracted: null,
+    extracted: "tweet-wall",
   },
   {
     slug: "supabase-open-source-band",
@@ -2422,7 +2422,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/supabase-open-source-band.card.webp",
     imageWidth: 1200,
     imageHeight: 311,
-    extracted: null,
+    extracted: "open-source-band",
   },
   {
     slug: "hextaui-cta-card",
@@ -2488,7 +2488,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/hextaui-cta-card.card.webp",
     imageWidth: 1200,
     imageHeight: 374,
-    extracted: null,
+    extracted: "cta-card",
   },
   {
     slug: "honestui-cta-footer",
@@ -2545,7 +2545,7 @@ export const SECTIONS_DATA: readonly SectionRecord[] = [
     card: "/sections/honestui-cta-footer.card.webp",
     imageWidth: 1200,
     imageHeight: 1139,
-    extracted: null,
+    extracted: "rotating-name-cta-footer",
   },
   {
     slug: "payload-lit-wordmark-footer",
