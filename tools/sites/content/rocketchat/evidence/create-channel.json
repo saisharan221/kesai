@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T00:05:45.085Z",
+  "capturedAt": "2026-12-08T00:34:15.932Z",
   "instance": {
     "tag": "9.1.0",
     "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "create-channel.create-channel.default.light.webp",
       "box": {
-        "x": 0.2778,
-        "y": 0.1217,
-        "w": 0.4444,
-        "h": 0.7567
+        "x": 0.2889,
+        "y": 0.1394,
+        "w": 0.4222,
+        "h": 0.7211
       },
       "rect": {
         "x": 416,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "create-channel.create-channel.default.dark.webp",
       "box": {
-        "x": 0.2778,
-        "y": 0.1217,
-        "w": 0.4444,
-        "h": 0.7567
+        "x": 0.2889,
+        "y": 0.1394,
+        "w": 0.4222,
+        "h": 0.7211
       },
       "rect": {
         "x": 416,
@@ -77,9 +77,9 @@
       "file": "create-channel.create-channel.default.phone.webp",
       "box": {
         "x": 0,
-        "y": 0.0966,
+        "y": 0.1155,
         "w": 1,
-        "h": 0.8069
+        "h": 0.769
       },
       "rect": {
         "x": 0,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "create-channel.create-channel.filled.light.webp",
       "box": {
-        "x": 0.2778,
-        "y": 0.1217,
-        "w": 0.4444,
-        "h": 0.7567
+        "x": 0.2889,
+        "y": 0.1394,
+        "w": 0.4222,
+        "h": 0.7211
       },
       "rect": {
         "x": 416,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "create-channel.create-channel.filled.dark.webp",
       "box": {
-        "x": 0.2778,
-        "y": 0.1217,
-        "w": 0.4444,
-        "h": 0.7567
+        "x": 0.2889,
+        "y": 0.1394,
+        "w": 0.4222,
+        "h": 0.7211
       },
       "rect": {
         "x": 416,
@@ -148,10 +148,10 @@
       "variant": "light",
       "file": "create-channel.create-channel.open.light.webp",
       "box": {
-        "x": 0.2778,
-        "y": 0,
-        "w": 0.4444,
-        "h": 1
+        "x": 0.2889,
+        "y": 0.0178,
+        "w": 0.4222,
+        "h": 0.9644
       },
       "rect": {
         "x": 416,
@@ -172,10 +172,10 @@
       "variant": "dark",
       "file": "create-channel.create-channel.open.dark.webp",
       "box": {
-        "x": 0.2778,
-        "y": 0,
-        "w": 0.4444,
-        "h": 1
+        "x": 0.2889,
+        "y": 0.0178,
+        "w": 0.4222,
+        "h": 0.9644
       },
       "rect": {
         "x": 416,
@@ -202,7 +202,7 @@
       "observed": {
         "role": "dialog",
         "name": "Create channel",
-        "labelledby": "_r_2k_-title"
+        "labelledby": "_r_2i_-title"
       }
     },
     {
@@ -256,7 +256,7 @@
     "violations": [],
     "passes": 25,
     "incomplete": 3,
-    "checkedAt": "2026-12-08T00:05:32.154Z"
+    "checkedAt": "2026-12-08T00:34:03.091Z"
   },
   "measured": {
     "values": [
@@ -382,45 +382,45 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T00:05:32.182Z",
+    "checkedAt": "2026-12-08T00:34:03.121Z",
     "elements": [
       {
         "element": "root",
         "rect": {
-          "x": 0.0347,
-          "y": 0.0329,
-          "w": 0.9306,
-          "h": 0.9343
+          "x": 0,
+          "y": 0.0003,
+          "w": 1,
+          "h": 0.9997
         },
         "variant": "light"
       },
       {
         "element": "control",
         "rect": {
-          "x": 0.8842,
-          "y": 0.0689,
-          "w": 0.0429,
-          "h": 0.0403
+          "x": 0.9128,
+          "y": 0.0388,
+          "w": 0.0461,
+          "h": 0.0432
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0347,
-          "y": 0.0329,
-          "w": 0.9306,
-          "h": 0.9343
+          "x": 0,
+          "y": 0.0003,
+          "w": 1,
+          "h": 0.9997
         },
         "variant": "dark"
       },
       {
         "element": "control",
         "rect": {
-          "x": 0.8842,
-          "y": 0.0689,
-          "w": 0.0429,
-          "h": 0.0403
+          "x": 0.9128,
+          "y": 0.0388,
+          "w": 0.0461,
+          "h": 0.0432
         },
         "variant": "dark"
       }
@@ -450,7 +450,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 9059
+      "durationMs": 8979
     }
   ],
   "screenReader": {
@@ -480,7 +480,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T00:05:45.085Z"
+    "checkedAt": "2026-12-08T00:34:15.932Z"
   },
   "refusedHosts": []
 }

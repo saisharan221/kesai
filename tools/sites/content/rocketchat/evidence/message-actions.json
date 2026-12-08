@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T23:48:03.309Z",
+  "capturedAt": "2026-12-08T00:32:00.202Z",
   "instance": {
     "tag": "9.1.0",
     "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "message-actions.message-actions.default.light.webp",
       "box": {
-        "x": 0.8296,
-        "y": 0.3067,
-        "w": 0.1648,
-        "h": 0.4389
+        "x": 0.8407,
+        "y": 0.3244,
+        "w": 0.1426,
+        "h": 0.4033
       },
       "rect": {
         "x": 1210.625,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "message-actions.message-actions.default.dark.webp",
       "box": {
-        "x": 0.8296,
-        "y": 0.3067,
-        "w": 0.1648,
-        "h": 0.4389
+        "x": 0.8407,
+        "y": 0.3244,
+        "w": 0.1426,
+        "h": 0.4033
       },
       "rect": {
         "x": 1210.625,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "message-actions.message-actions.default.phone.webp",
       "box": {
-        "x": 0,
-        "y": 0.4171,
-        "w": 1,
-        "h": 0.5818
+        "x": 0.0026,
+        "y": 0.436,
+        "w": 0.9949,
+        "h": 0.5438
       },
       "rect": {
         "x": 1,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "message-actions.message-actions.hover.light.webp",
       "box": {
-        "x": 0.8296,
-        "y": 0.3067,
-        "w": 0.1648,
-        "h": 0.4389
+        "x": 0.8407,
+        "y": 0.3244,
+        "w": 0.1426,
+        "h": 0.4033
       },
       "rect": {
         "x": 1210.625,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "message-actions.message-actions.hover.dark.webp",
       "box": {
-        "x": 0.8296,
-        "y": 0.3067,
-        "w": 0.1648,
-        "h": 0.4389
+        "x": 0.8407,
+        "y": 0.3244,
+        "w": 0.1426,
+        "h": 0.4033
       },
       "rect": {
         "x": 1210.625,
@@ -178,7 +178,7 @@
       "pass": true,
       "observed": {
         "activeDescendant": null,
-        "highlightedId": "react-aria1136009893-_r_1u_",
+        "highlightedId": "react-aria3200410543-_r_20_",
         "highlightedRole": "menuitem",
         "highlightedAriaSelected": null,
         "focusOnHighlighted": true
@@ -209,17 +209,17 @@
         "help": "ARIA role should be appropriate for the element",
         "nodes": 12,
         "targets": [
-          "#react-aria1231826444-_r_1o_",
-          "#react-aria1231826444-_r_1u_",
-          "#react-aria1231826444-_r_25_",
-          "#react-aria1231826444-_r_2b_",
-          "#react-aria1231826444-_r_2h_"
+          "#react-aria8985837348-_r_1o_",
+          "#react-aria8985837348-_r_1u_",
+          "#react-aria8985837348-_r_25_",
+          "#react-aria8985837348-_r_2b_",
+          "#react-aria8985837348-_r_2h_"
         ]
       }
     ],
     "passes": 17,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T23:46:48.662Z"
+    "checkedAt": "2026-12-08T00:30:45.474Z"
   },
   "measured": {
     "values": [
@@ -261,25 +261,25 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-07T23:47:18.689Z",
+    "checkedAt": "2026-12-08T00:31:15.504Z",
     "elements": [
       {
         "element": "root",
         "rect": {
-          "x": 0.0903,
-          "y": 0.0555,
-          "w": 0.8178,
-          "h": 0.8883
+          "x": 0,
+          "y": 0,
+          "w": 0.9982,
+          "h": 1
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0903,
-          "y": 0.0555,
-          "w": 0.8178,
-          "h": 0.8883
+          "x": 0,
+          "y": 0,
+          "w": 0.9982,
+          "h": 1
         },
         "variant": "dark"
       }
@@ -309,7 +309,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 10412
+      "durationMs": 10452
     }
   ],
   "screenReader": {
@@ -333,7 +333,7 @@
         "spoken": []
       }
     ],
-    "checkedAt": "2026-12-07T23:48:03.309Z"
+    "checkedAt": "2026-12-08T00:32:00.202Z"
   },
   "refusedHosts": []
 }

@@ -49,7 +49,19 @@ async function seed() {
     ["Organization_Name", "Harbourline"],
     ["Accounts_AllowAnonymousRead", false],
     ["UI_Use_Real_Name", true],
-    ["Hide_System_Messages", ["uj", "ul", "au", "ru", "subscription-role-added", "message_pinned", "room_changed_topic", "room_changed_description"]],
+    [
+      "Hide_System_Messages",
+      [
+        "uj",
+        "ul",
+        "au",
+        "ru",
+        "subscription-role-added",
+        "message_pinned",
+        "room_changed_topic",
+        "room_changed_description",
+      ],
+    ],
     ["Layout_Home_Title", "Harbourline"],
   ] as const) {
     await call(`settings/${id}`, admin, { value });
@@ -68,7 +80,10 @@ async function seed() {
     as[username.split(".")[0]!] = await login(username);
     await call("users.setStatus", as[username.split(".")[0]!]!, { status, message });
   }
-  await call("users.setStatus", admin, { status: "online", message: "Planning the spring timetable" });
+  await call("users.setStatus", admin, {
+    status: "online",
+    message: "Planning the spring timetable",
+  });
 
   const everyone = PEOPLE.map(([u]) => u);
   const channel = async (name: string, topic: string, members: readonly string[]) => {
@@ -87,28 +102,51 @@ async function seed() {
     name: "season-budget",
     members: ["ingrid.solheim", "clara.voss"],
   });
-  await call("groups.setTopic", admin, { roomId: group._id, topic: "Fares and fuel for next season" });
+  await call("groups.setTopic", admin, {
+    roomId: group._id,
+    topic: "Fares and fuel for next season",
+  });
 
   const say = async (who: string, roomId: string, text: string, tmid?: string) =>
     (await call("chat.postMessage", as[who]!, { roomId, text, tmid })).message._id as string;
   const react = (who: string, messageId: string, emoji: string) =>
     call("chat.react", as[who]!, { messageId, emoji, shouldReact: true });
 
-  const tide = await say("mateo", dispatch, "Morning. The 06:40 to Kelpie Point left on time with 38 aboard.");
+  const tide = await say(
+    "mateo",
+    dispatch,
+    "Morning. The 06:40 to Kelpie Point left on time with 38 aboard.",
+  );
   await react("admin", tide, "sunrise");
   await react("yusuf", tide, "sunrise");
-  const rules = await say("admin", dispatch, "*Fog rule for this week:* under 400 m visibility we hold at the berth and post the new time here first.");
+  const rules = await say(
+    "admin",
+    dispatch,
+    "*Fog rule for this week:* under 400 m visibility we hold at the berth and post the new time here first.",
+  );
   await call("chat.pinMessage", admin, { messageId: rules });
   await react("mateo", rules, "+1");
   await react("tomas", rules, "+1");
   await react("hana", rules, "eyes");
-  const delay = await say("yusuf", dispatch, "Ramp motor on berth 2 is slow again. Moving the 09:15 to berth 3, about 10 minutes late.");
+  const delay = await say(
+    "yusuf",
+    dispatch,
+    "Ramp motor on berth 2 is slow again. Moving the 09:15 to berth 3, about 10 minutes late.",
+  );
   await say("tomas", dispatch, "I can tell foot passengers at the gate.", delay);
   await say("yusuf", dispatch, "Thanks. Vehicles are already queued on the right side.", delay);
   await say("admin", dispatch, "Please log it for Friday's maintenance round.", delay);
   await react("tomas", delay, "wrench");
-  await say("hana", dispatch, "Crew swap for Saturday:\n- Clara takes the early run\n- I take the 17:30 and the last boat");
-  await say("ingrid", dispatch, "Draft of the spring timetable is in #timetable-review. Comments by Thursday, please.");
+  await say(
+    "hana",
+    dispatch,
+    "Crew swap for Saturday:\n- Clara takes the early run\n- I take the 17:30 and the last boat",
+  );
+  await say(
+    "ingrid",
+    dispatch,
+    "Draft of the spring timetable is in #timetable-review. Comments by Thursday, please.",
+  );
 
   const png = await sharp(
     Buffer.from(
@@ -119,8 +157,16 @@ async function seed() {
     .toBuffer();
   const form = new FormData();
   form.set("file", new Blob([new Uint8Array(png)], { type: "image/png" }), "fog-route.png");
-  const up = (await (await fetch(`${BASE}/rooms.media/${dispatch}`, { method: "POST", headers: as.mateo, body: form })).json()) as any;
-  await call(`rooms.mediaConfirm/${dispatch}/${up.file._id}`, as.mateo!, { msg: "Today's fog route, for the bridge." });
+  const up = (await (
+    await fetch(`${BASE}/rooms.media/${dispatch}`, {
+      method: "POST",
+      headers: as.mateo,
+      body: form,
+    })
+  ).json()) as any;
+  await call(`rooms.mediaConfirm/${dispatch}/${up.file._id}`, as.mateo!, {
+    msg: "Today's fog route, for the bridge.",
+  });
 
   for (const peer of ["mateo.silva", "ingrid.solheim", "yusuf.demir"]) {
     const { room } = await call("im.create", admin, { username: peer });

@@ -14,7 +14,8 @@ import { type PartSpec, runPart } from "../../../src/partrun.ts";
 import { CHECKOUT, LOCK } from "../lock.ts";
 
 const ROOM = "/channel/dispatch";
-const MSG = '[role="listitem"]:has([data-kesai-src^="apps/meteor/client/components/message/content/ThreadMetrics"])';
+const MSG =
+  '[role="listitem"]:has([data-kesai-src^="apps/meteor/client/components/message/content/ThreadMetrics"])';
 const MORE = '[aria-label="Message actions"] button[aria-label="More"]';
 const MENU = '[role="menu"]';
 const COMPOSER = 'footer[aria-label="Room composer"] [role="group"]';
@@ -75,7 +76,9 @@ const DEFS: Def[] = [
     selector: SIDEBAR,
     openPhone: (p) => click(p, 'nav[aria-label="header"] button'),
     note: "The sidebar with #dispatch open and three unread direct messages",
-    states: [["hover", (p) => p.locator(`${SIDEBAR} a`).nth(2).hover(), "Pointer over the third room"]],
+    states: [
+      ["hover", (p) => p.locator(`${SIDEBAR} a`).nth(2).hover(), "Pointer over the third room"],
+    ],
     checks: ["focus-visible"],
     adapter: { part: SIDEBAR, trigger: "no-trigger", item: "a, [role=button]" },
     source: [`${M}/sidebar/Sidebar.tsx`, /const Sidebar = /, "Sidebar"],
@@ -85,9 +88,19 @@ const DEFS: Def[] = [
     part: "room-header",
     selector: 'header:has([aria-label="Primary room actions"])',
     note: "The header of #dispatch",
-    states: [["hover", (p) => p.locator('[aria-label="Primary room actions"] button').nth(2).hover(), "Pointer over the third action"]],
+    states: [
+      [
+        "hover",
+        (p) => p.locator('[aria-label="Primary room actions"] button').nth(2).hover(),
+        "Pointer over the third action",
+      ],
+    ],
     checks: ["tools-named", "one-tab-stop", "focus-visible"],
-    adapter: { part: 'header:has([aria-label="Primary room actions"])', trigger: "no-trigger", item: '[aria-label="Primary room actions"] button' },
+    adapter: {
+      part: 'header:has([aria-label="Primary room actions"])',
+      trigger: "no-trigger",
+      item: '[aria-label="Primary room actions"] button',
+    },
     source: [`${M}/views/room/Header/RoomHeader.tsx`, /const RoomHeader = /, "RoomHeader"],
     tagged: 'header:has([aria-label="Primary room actions"])',
   },
@@ -97,54 +110,107 @@ const DEFS: Def[] = [
     selector: COMPOSER,
     note: "Empty composer in #dispatch",
     states: [
-      ["filled", (p) => p.locator(`${COMPOSER} textarea`).fill("Gate is open, boarding from berth 3."), '"Gate is open, boarding from berth 3." typed: Send turns on'],
+      [
+        "filled",
+        (p) => p.locator(`${COMPOSER} textarea`).fill("Gate is open, boarding from berth 3."),
+        '"Gate is open, boarding from berth 3." typed: Send turns on',
+      ],
       ["hover", (p) => p.locator(`${COMPOSER} button[title="Bold"]`).hover(), "Pointer over Bold"],
     ],
     checks: ["tools-named", "group-named", "one-tab-stop", "focus-visible"],
     adapter: { part: COMPOSER, trigger: "no-trigger", item: "[role=toolbar] button" },
-    source: ["packages/ui-composer/src/MessageComposer/MessageComposer.tsx", /const MessageComposer\b|function MessageComposer\b/, "MessageComposer"],
+    source: [
+      "packages/ui-composer/src/MessageComposer/MessageComposer.tsx",
+      /const MessageComposer\b|function MessageComposer\b/,
+      "MessageComposer",
+    ],
   },
   {
     screen: "room",
     part: "thread-message",
     selector: MSG,
     note: "A message with one reaction and a three-reply thread",
-    states: [["hover", (p) => p.locator(MSG).hover(), "Pointer over the message: its action toolbar appears"]],
+    states: [
+      [
+        "hover",
+        (p) => p.locator(MSG).hover(),
+        "Pointer over the message: its action toolbar appears",
+      ],
+    ],
     checks: ["focus-visible"],
     adapter: { part: MSG, trigger: "no-trigger", item: "button, [role=button]" },
-    source: [`${M}/components/message/variants/RoomMessage.tsx`, /const RoomMessage = /, "RoomMessage"],
+    source: [
+      `${M}/components/message/variants/RoomMessage.tsx`,
+      /const RoomMessage = /,
+      "RoomMessage",
+    ],
   },
   {
     screen: "message-actions",
     part: "message-actions",
     selector: MENU,
-    pad: 16,
+    pad: 0,
     open: async (p) => {
       await p.locator(MSG).hover();
       await click(p, MORE);
     },
-    note: "The More menu of a message, opened with a click",
-    states: [["hover", (p) => p.locator(`${MENU} [role="menuitem"]`).nth(3).hover(), "Pointer over the fourth action"]],
-    checks: ["open-focuses-first", "arrow-down-moves", "arrow-up-moves", "highlight-announced", "escape-closes", "escape-restores-focus"],
-    adapter: { part: MENU, trigger: MORE, item: '[role="menuitem"]', highlighted: '[role="menuitem"]:focus' },
+    note: "Trigger pressed: the More menu of a message, opened with a click",
+    states: [
+      [
+        "hover",
+        (p) => p.locator(`${MENU} [role="menuitem"]`).nth(3).hover(),
+        "Pointer over the fourth action",
+      ],
+    ],
+    checks: [
+      "open-focuses-first",
+      "arrow-down-moves",
+      "arrow-up-moves",
+      "highlight-announced",
+      "escape-closes",
+      "escape-restores-focus",
+    ],
+    adapter: {
+      part: MENU,
+      trigger: MORE,
+      item: '[role="menuitem"]',
+      highlighted: '[role="menuitem"]:focus',
+    },
     prepare: (p) => p.locator(MSG).hover(),
-    source: [`${M}/components/message/toolbar/MessageToolbarActionMenu.tsx`, /const MessageToolbarActionMenu = /, "MessageToolbarActionMenu"],
+    source: [
+      `${M}/components/message/toolbar/MessageToolbarActionMenu.tsx`,
+      /const MessageToolbarActionMenu = /,
+      "MessageToolbarActionMenu",
+    ],
     tagged: MENU,
   },
   {
     screen: "emoji-picker",
     part: "emoji-picker",
     selector: EMOJI,
-    pad: 16,
+    pad: 0,
     open: (p) => click(p, `${COMPOSER} button[title="Emoji"]`),
     note: "Opened from the composer: search focused, Smileys & People below",
     states: [
-      ["filled", (p) => p.locator(`${EMOJI} input`).fill("boat"), '"boat" typed: matching emoji only'],
+      [
+        "filled",
+        (p) => p.locator(`${EMOJI} input`).fill("boat"),
+        '"boat" typed: matching emoji only',
+      ],
       ["hover", (p) => p.locator(`${EMOJI} button`).nth(24).hover(), "Pointer over an emoji"],
     ],
     checks: ["open-focuses-input", "escape-closes", "escape-restores-focus", "focus-visible"],
-    adapter: { part: EMOJI, trigger: `${COMPOSER} button[title="Emoji"]`, input: `${EMOJI} input`, item: "button" },
-    source: ["packages/ui-emoji-picker/src/components/EmojiPicker.tsx", /const EmojiPicker\b|function EmojiPicker\b/, "EmojiPicker"],
+    adapter: {
+      part: EMOJI,
+      trigger: `${COMPOSER} button[title="Emoji"]`,
+      input: `${EMOJI} input`,
+      item: "button",
+    },
+    source: [
+      "packages/ui-emoji-picker/src/components/EmojiPicker.tsx",
+      /const EmojiPicker\b|function EmojiPicker\b/,
+      "EmojiPicker",
+    ],
   },
   {
     screen: "user-info",
@@ -153,10 +219,20 @@ const DEFS: Def[] = [
     ready: 'button:has-text("Direct message")',
     selector: PANEL,
     note: "Mateo Silva's profile beside #dispatch",
-    states: [["hover", (p) => p.locator('button:has-text("Direct message")').hover(), "Pointer over Direct message"]],
+    states: [
+      [
+        "hover",
+        (p) => p.locator('button:has-text("Direct message")').hover(),
+        "Pointer over Direct message",
+      ],
+    ],
     checks: ["focus-visible"],
     adapter: { part: PANEL, trigger: "no-trigger", item: "button" },
-    source: ["packages/ui-client/src/components/UserInfo/UserInfo.tsx", /const UserInfo\b|function UserInfo\b/, "UserInfo"],
+    source: [
+      "packages/ui-client/src/components/UserInfo/UserInfo.tsx",
+      /const UserInfo\b|function UserInfo\b/,
+      "UserInfo",
+    ],
   },
   {
     screen: "directory",
@@ -165,33 +241,50 @@ const DEFS: Def[] = [
     ready: "table tbody tr",
     selector: "table",
     note: "Channels, sorted by name",
-    states: [["hover", (p) => p.locator("table tbody tr").nth(1).hover(), "Pointer over the second row"]],
+    states: [
+      ["hover", (p) => p.locator("table tbody tr").nth(1).hover(), "Pointer over the second row"],
+    ],
     checks: ["focus-visible"],
     adapter: { part: "table", trigger: "no-trigger", item: "th, tbody tr" },
-    source: [`${M}/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx`, /const ChannelsTable = |function ChannelsTable/, "ChannelsTable"],
+    source: [
+      `${M}/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx`,
+      /const ChannelsTable = |function ChannelsTable/,
+      "ChannelsTable",
+    ],
     tagged: "table",
   },
   {
     screen: "create-channel",
     part: "create-channel",
     selector: "dialog .rcx-modal__inner",
-    pad: 16,
+    pad: 0,
     open: async (p) => {
       await click(p, 'button[aria-label="Create new"]');
       await click(p, '[role="menuitem"]:has-text("Channel")');
     },
     note: "Opened from Create new: name focused, Private on",
     states: [
-      ["filled", (p) => p.locator('dialog input[type="text"]').first().fill("night-crossings"), '"night-crossings" typed in Name'],
+      [
+        "filled",
+        (p) => p.locator('dialog input[type="text"]').first().fill("night-crossings"),
+        '"night-crossings" typed in Name',
+      ],
       ["open", (p) => click(p, "dialog >> text=Advanced settings"), "Advanced settings unfolded"],
     ],
     checks: ["dialog-named", "focus-trapped", "escape-closes", "focus-visible"],
     adapter: { part: "dialog", trigger: "[data-kz-trigger]", item: "button" },
     prepare: async (p) => {
       await click(p, 'button[aria-label="Create new"]');
-      await p.locator('[role="menuitem"]:has-text("Channel")').first().evaluate((el) => el.setAttribute("data-kz-trigger", ""));
+      await p
+        .locator('[role="menuitem"]:has-text("Channel")')
+        .first()
+        .evaluate((el) => el.setAttribute("data-kz-trigger", ""));
     },
-    source: [`${M}/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx`, /const CreateChannelModal = /, "CreateChannelModal"],
+    source: [
+      `${M}/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx`,
+      /const CreateChannelModal = /,
+      "CreateChannelModal",
+    ],
     tagged: "dialog",
   },
   {
@@ -204,7 +297,11 @@ const DEFS: Def[] = [
     },
     note: "The top bar's search field, focused",
     states: [
-      ["filled", (p) => p.locator('[role="search"] input').fill("ti"), '"ti" typed: one room listed below'],
+      [
+        "filled",
+        (p) => p.locator('[role="search"] input').fill("ti"),
+        '"ti" typed: one room listed below',
+      ],
     ],
     checks: ["focus-visible"],
     adapter: { part: '[role="search"]', trigger: "no-trigger", item: "input" },
@@ -215,13 +312,28 @@ const DEFS: Def[] = [
     screen: "status-menu",
     part: "status-menu",
     selector: MENU,
-    pad: 16,
+    pad: 0,
     open: (p) => click(p, 'button[aria-label="User menu"]'),
-    note: "The user menu, the current status checked",
+    note: "Trigger pressed: the user menu, the current status checked",
     states: [["hover", (p) => p.locator(`${MENU} >> text=away`).hover(), "Pointer over away"]],
-    checks: ["arrow-down-moves", "arrow-up-moves", "highlight-announced", "escape-closes", "escape-restores-focus"],
-    adapter: { part: MENU, trigger: 'button[aria-label="User menu"]', item: '[role^="menuitem"]', highlighted: '[role^="menuitem"]:focus' },
-    source: [`${M}/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx`, /const UserMenu = /, "UserMenu"],
+    checks: [
+      "arrow-down-moves",
+      "arrow-up-moves",
+      "highlight-announced",
+      "escape-closes",
+      "escape-restores-focus",
+    ],
+    adapter: {
+      part: MENU,
+      trigger: 'button[aria-label="User menu"]',
+      item: '[role^="menuitem"]',
+      highlighted: '[role^="menuitem"]:focus',
+    },
+    source: [
+      `${M}/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx`,
+      /const UserMenu = /,
+      "UserMenu",
+    ],
     tagged: MENU,
   },
 ];
@@ -246,7 +358,12 @@ function spec(d: Def): PartSpec {
     selector: () => d.selector,
     states: [
       { state: "default", variants: [...dark, "phone"], note: d.note },
-      ...d.states.map(([state, drive, note]) => ({ state, variants: [...dark], note, drive: async (p: Page) => void (await drive(p)) })),
+      ...d.states.map(([state, drive, note]) => ({
+        state,
+        variants: [...dark],
+        note,
+        drive: async (p: Page) => void (await drive(p)),
+      })),
     ],
     keyboard: d.checks.map((id) => ({
       id,
@@ -269,7 +386,11 @@ function spec(d: Def): PartSpec {
     },
     anatomy: [
       { element: "root", selector: d.selector, ...(overlay ? { trigger: "open" } : {}) },
-      { element: "control", selector: `:is(${d.selector}) :is(button, input, textarea, a)`, trigger: "hover" },
+      {
+        element: "control",
+        selector: `:is(${d.selector}) :is(button, input, textarea, a)`,
+        trigger: "hover",
+      },
     ],
     flow: {
       name: overlay ? "open-tab-escape" : "tab-through",
@@ -282,7 +403,15 @@ function spec(d: Def): PartSpec {
             { key: "Escape", note: "Close", settleMs: 500 },
           ]
         : [
-            { key: "Tab", note: "First stop", run: async (p) => p.locator(`:is(${d.selector}) :is(button, input, textarea, a, [tabindex="0"])`).first().focus() },
+            {
+              key: "Tab",
+              note: "First stop",
+              run: async (p) =>
+                p
+                  .locator(`:is(${d.selector}) :is(button, input, textarea, a, [tabindex="0"])`)
+                  .first()
+                  .focus(),
+            },
             { key: "Tab", note: "Next control" },
           ],
     },

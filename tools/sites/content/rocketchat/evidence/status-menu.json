@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T00:06:39.943Z",
+  "capturedAt": "2026-12-08T00:35:10.744Z",
   "instance": {
     "tag": "9.1.0",
     "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "status-menu.status-menu.default.light.webp",
       "box": {
-        "x": 0.8049,
-        "y": 0.0411,
-        "w": 0.1944,
-        "h": 0.5289
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
       },
       "rect": {
         "x": 1175,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "status-menu.status-menu.default.dark.webp",
       "box": {
-        "x": 0.8049,
-        "y": 0.0411,
-        "w": 0.1944,
-        "h": 0.5289
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
       },
       "rect": {
         "x": 1175,
@@ -76,10 +76,10 @@
       "variant": "phone",
       "file": "status-menu.status-menu.default.phone.webp",
       "box": {
-        "x": 0,
-        "y": 0.3306,
-        "w": 1,
-        "h": 0.6682
+        "x": 0.0026,
+        "y": 0.3495,
+        "w": 0.9949,
+        "h": 0.6303
       },
       "rect": {
         "x": 1,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "status-menu.status-menu.hover.light.webp",
       "box": {
-        "x": 0.8049,
-        "y": 0.0411,
-        "w": 0.1944,
-        "h": 0.5289
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
       },
       "rect": {
         "x": 1175,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "status-menu.status-menu.hover.dark.webp",
       "box": {
-        "x": 0.8049,
-        "y": 0.0411,
-        "w": 0.1944,
-        "h": 0.5289
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
       },
       "rect": {
         "x": 1175,
@@ -170,7 +170,7 @@
       "pass": true,
       "observed": {
         "activeDescendant": null,
-        "highlightedId": "react-aria796295239-_r_1u_",
+        "highlightedId": "react-aria2328129870-_r_1s_",
         "highlightedRole": "menuitemcheckbox",
         "highlightedAriaSelected": null,
         "focusOnHighlighted": true
@@ -201,11 +201,11 @@
         "help": "ARIA role should be appropriate for the element",
         "nodes": 11,
         "targets": [
-          "#react-aria3660428297-_r_1n_",
-          "#react-aria3660428297-_r_1s_",
-          "#react-aria3660428297-_r_22_",
-          "#react-aria3660428297-_r_27_",
-          "#react-aria3660428297-_r_2c_"
+          "#react-aria9255155726-_r_1n_",
+          "#react-aria9255155726-_r_1s_",
+          "#react-aria9255155726-_r_22_",
+          "#react-aria9255155726-_r_27_",
+          "#react-aria9255155726-_r_2c_"
         ]
       },
       {
@@ -214,7 +214,7 @@
         "help": "Certain ARIA roles must contain particular children",
         "nodes": 1,
         "targets": [
-          "#react-aria3660428297-_r_a_"
+          "#react-aria9255155726-_r_a_"
         ]
       },
       {
@@ -223,11 +223,11 @@
         "help": "Form elements must have labels",
         "nodes": 5,
         "targets": [
-          "#react-aria3660428297-_r_1n_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
-          "#react-aria3660428297-_r_22_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
-          "#react-aria3660428297-_r_27_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
-          "#react-aria3660428297-_r_2c_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
-          "#react-aria3660428297-_r_2h_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]"
+          "#react-aria9255155726-_r_1n_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_22_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_27_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_2c_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_2h_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]"
         ]
       },
       {
@@ -236,17 +236,17 @@
         "help": "Interactive controls must not be nested",
         "nodes": 5,
         "targets": [
-          "#react-aria3660428297-_r_1n_",
-          "#react-aria3660428297-_r_22_",
-          "#react-aria3660428297-_r_27_",
-          "#react-aria3660428297-_r_2c_",
-          "#react-aria3660428297-_r_2h_"
+          "#react-aria9255155726-_r_1n_",
+          "#react-aria9255155726-_r_22_",
+          "#react-aria9255155726-_r_27_",
+          "#react-aria9255155726-_r_2c_",
+          "#react-aria9255155726-_r_2h_"
         ]
       }
     ],
     "passes": 17,
     "incomplete": 2,
-    "checkedAt": "2026-12-08T00:06:28.404Z"
+    "checkedAt": "2026-12-08T00:34:59.198Z"
   },
   "measured": {
     "values": [
@@ -329,45 +329,45 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T00:06:28.431Z",
+    "checkedAt": "2026-12-08T00:34:59.224Z",
     "elements": [
       {
         "element": "root",
         "rect": {
-          "x": 0.0777,
-          "y": 0.047,
-          "w": 0.8631,
-          "h": 0.9074
+          "x": 0,
+          "y": 0,
+          "w": 0.9987,
+          "h": 0.9992
         },
         "variant": "light"
       },
       {
         "element": "control",
         "rect": {
-          "x": 0.826,
-          "y": 0.2187,
-          "w": 0.0035,
-          "h": 0.002
+          "x": 0.8656,
+          "y": 0.1884,
+          "w": 0.004,
+          "h": 0.0023
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0777,
-          "y": 0.047,
-          "w": 0.8631,
-          "h": 0.9074
+          "x": 0,
+          "y": 0,
+          "w": 0.9987,
+          "h": 0.9992
         },
         "variant": "dark"
       },
       {
         "element": "control",
         "rect": {
-          "x": 0.826,
-          "y": 0.2187,
-          "w": 0.0035,
-          "h": 0.002
+          "x": 0.8656,
+          "y": 0.1884,
+          "w": 0.004,
+          "h": 0.0023
         },
         "variant": "dark"
       }
@@ -397,7 +397,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8213
+      "durationMs": 8219
     }
   ],
   "screenReader": {
@@ -424,7 +424,7 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T00:06:39.943Z"
+    "checkedAt": "2026-12-08T00:35:10.743Z"
   },
   "refusedHosts": []
 }

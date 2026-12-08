@@ -1,0 +1,50 @@
+{
+  "site": "rocketchat",
+  "screen": "directory",
+  "part": "directory-table",
+  "title": "Rocket.Chat directory table",
+  "description": "Rocket.Chat's channel directory table: avatar with name over topic, sortable headers and rows that open.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Rocket.Chat 9.1.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "focus-visible",
+      "note": "Focused rows show an inset ring; Rocket.Chat's rows take focus with no visible change."
+    }
+  ],
+  "sourceFiles": [
+    "apps/meteor/client/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx",
+    "packages/ui-client/src/components/GenericTable/GenericTable.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@rocket.chat/fuselage",
+      "version": "2.0.0",
+      "licence": "MIT",
+      "note": "Component structure, sizes and colour tokens. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    },
+    {
+      "package": "@rocket.chat/icons",
+      "version": "0.53.0",
+      "licence": "MIT",
+      "note": "Icon paths. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    }
+  ],
+  "dependencies": ["@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "rocketchat-directory-table.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "rocketchat-directory-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/rocketchat-directory-table.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <DirectoryTable rooms onOpen />.",
+  "theme": "Fuselage's colours as --rc-* variables on the component (light, and .dark), so your styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Rocket.Chat."
+}

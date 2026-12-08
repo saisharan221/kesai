@@ -17,6 +17,9 @@
     "fictional": true
   },
   "position": 210,
+  "logo": {
+    "source": "https://raw.githubusercontent.com/RocketChat/Rocket.Chat/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/public/images/logo/icon.svg"
+  },
   "hero": "room/composer",
   "archived": false,
   "builtWith": [
@@ -429,9 +432,9 @@
           "summary": "The overflow menu of a message: reply, pin, star, copy, edit and delete in groups.",
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]",
-          "pad": 16,
-          "box": { "x": 0.8296, "y": 0.3067, "w": 0.1648, "h": 0.4389 },
-          "boxPhone": { "x": 0, "y": 0.4171, "w": 1, "h": 0.5818 },
+          "pad": 0,
+          "box": { "x": 0.8407, "y": 0.3244, "w": 0.1426, "h": 0.4033 },
+          "boxPhone": { "x": 0.0026, "y": 0.436, "w": 0.9949, "h": 0.5438 },
           "builtWith": {
             "name": "GenericMenu",
             "tag": "confirmed",
@@ -455,7 +458,7 @@
                 "dark",
                 "phone"
               ],
-              "note": "The More menu of a message, opened with a click"
+              "note": "Trigger pressed: the More menu of a message, opened with a click"
             },
             {
               "state": "hover",
@@ -463,7 +466,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Pointer over the fourth action"
+              "note": "Trigger pressed: pointer over the fourth action"
             }
           ],
           "a11y": {
@@ -481,7 +484,7 @@
               "rules": [
                 { "id": "aria-allowed-role", "impact": "minor", "nodes": 12, "help": "ARIA role should be appropriate for the element" }
               ],
-              "checkedAt": "2026-12-07T23:46:48.662Z"
+              "checkedAt": "2026-12-08T00:30:45.474Z"
             }
           },
           "noMatch": {
@@ -573,9 +576,9 @@
           "summary": "Category tabs, search, a scrolling grid by group and a preview row.",
           "type": "popover",
           "selector": ".rcx-tile--elevation-2",
-          "pad": 16,
-          "box": { "x": 0.2, "y": 0.3156, "w": 0.2597, "h": 0.5711 },
-          "boxPhone": { "x": 0, "y": 0.4005, "w": 1, "h": 0.5995 },
+          "pad": 0,
+          "box": { "x": 0.2111, "y": 0.3333, "w": 0.2375, "h": 0.5356 },
+          "boxPhone": { "x": 0, "y": 0.4194, "w": 1, "h": 0.5806 },
           "builtWith": {
             "name": "EmojiPicker",
             "tag": "confirmed",
@@ -631,7 +634,7 @@
               "rules": [
                 { "id": "heading-order", "impact": "moderate", "nodes": 1, "help": "Heading levels should only increase by one" }
               ],
-              "checkedAt": "2026-12-07T23:48:55.734Z"
+              "checkedAt": "2026-12-08T00:32:52.832Z"
             }
           },
           "noMatch": {
@@ -988,9 +991,9 @@
           "summary": "Name, topic, members and a private switch, with advanced settings folded away.",
           "type": "dialog",
           "selector": "dialog",
-          "pad": 16,
-          "box": { "x": 0.2778, "y": 0.1217, "w": 0.4444, "h": 0.7567 },
-          "boxPhone": { "x": 0, "y": 0.0966, "w": 1, "h": 0.8069 },
+          "pad": 0,
+          "box": { "x": 0.2889, "y": 0.1394, "w": 0.4222, "h": 0.7211 },
+          "boxPhone": { "x": 0, "y": 0.1155, "w": 1, "h": 0.769 },
           "builtWith": {
             "name": "CreateChannelModal",
             "tag": "confirmed",
@@ -1031,7 +1034,7 @@
                 "dark"
               ],
               "note": "Advanced settings unfolded",
-              "box": { "x": 0.2778, "y": 0, "w": 0.4444, "h": 1 }
+              "box": { "x": 0.2889, "y": 0.0178, "w": 0.4222, "h": 0.9644 }
             }
           ],
           "a11y": {
@@ -1044,7 +1047,7 @@
             ],
             "axe": {
               "violations": 0,
-              "checkedAt": "2026-12-08T00:05:32.154Z"
+              "checkedAt": "2026-12-08T00:34:03.091Z"
             }
           },
           "noMatch": {
@@ -1272,9 +1275,9 @@
           "summary": "Presence choices as radios above the account links.",
           "type": "dropdown-menu",
           "selector": "[role=\"menu\"]",
-          "pad": 16,
-          "box": { "x": 0.8049, "y": 0.0411, "w": 0.1944, "h": 0.5289 },
-          "boxPhone": { "x": 0, "y": 0.3306, "w": 1, "h": 0.6682 },
+          "pad": 0,
+          "box": { "x": 0.816, "y": 0.0589, "w": 0.1722, "h": 0.4933 },
+          "boxPhone": { "x": 0.0026, "y": 0.3495, "w": 0.9949, "h": 0.6303 },
           "builtWith": {
             "name": "UserMenu",
             "tag": "confirmed",
@@ -1298,7 +1301,7 @@
                 "dark",
                 "phone"
               ],
-              "note": "The user menu, the current status checked"
+              "note": "Trigger pressed: the user menu, the current status checked"
             },
             {
               "state": "hover",
@@ -1306,7 +1309,7 @@
                 "light",
                 "dark"
               ],
-              "note": "Pointer over away"
+              "note": "Trigger pressed: pointer over away"
             }
           ],
           "a11y": {
@@ -1326,7 +1329,7 @@
                 { "id": "nested-interactive", "impact": "serious", "nodes": 5, "help": "Interactive controls must not be nested" },
                 { "id": "aria-allowed-role", "impact": "minor", "nodes": 11, "help": "ARIA role should be appropriate for the element" }
               ],
-              "checkedAt": "2026-12-08T00:06:28.404Z"
+              "checkedAt": "2026-12-08T00:34:59.198Z"
             }
           },
           "noMatch": {

@@ -1,0 +1,39 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/rocketchat/room-list.json",
+  "registryPath": "r/rocketchat/room-list.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/room-list.json",
+  "files": [
+    "components/rocketchat-room-list.tsx",
+    "tests/rocketchat-room-list.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "focus-visible",
+      "note": "Every Tab stop shows a ring; Rocket.Chat's group header takes focus with none."
+    }
+  ],
+  "credit": "From Rocket.Chat 9.1.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <RoomList groups activeId onOpen /> in a full-height column.",
+  "theme": "Fuselage's colours as --rc-* variables on the component (light, and .dark), so your styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Rocket.Chat.",
+  "sourceFiles": [
+    "apps/meteor/client/sidebar/Sidebar.tsx",
+    "apps/meteor/client/sidebar/RoomList/RoomList.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@rocket.chat/fuselage",
+      "version": "2.0.0",
+      "licence": "MIT",
+      "note": "Component structure, sizes and colour tokens. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    },
+    {
+      "package": "@rocket.chat/icons",
+      "version": "0.53.0",
+      "licence": "MIT",
+      "note": "Icon paths. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    }
+  ],
+  "hash": "kh1:sha256:e0f6219d724805e62ebe7bd18f5f8958fc23de06fca5a0dde4c46e1fda925730"
+}

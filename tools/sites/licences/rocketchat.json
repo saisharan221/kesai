@@ -2,7 +2,7 @@
   "site": "rocketchat",
   "repo": "https://github.com/RocketChat/Rocket.Chat",
   "commit": "e206626ed35f1f72b23fc00418ae5054187b3340",
-  "generatedAt": "2026-12-08T00:07:33.609Z",
+  "generatedAt": "2026-12-08T00:14:42.455Z",
   "files": {
     "apps/meteor/client/components/message/toolbar/MessageToolbarActionMenu.tsx": {
       "licence": "MIT",
@@ -24,6 +24,10 @@
       "licence": "MIT",
       "evidence": "package.json at apps/meteor"
     },
+    "apps/meteor/client/sidebar/RoomList/RoomList.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
     "apps/meteor/client/sidebar/Sidebar.tsx": {
       "licence": "MIT",
       "evidence": "package.json at apps/meteor"
@@ -35,6 +39,18 @@
     "apps/meteor/client/views/room/Header/RoomHeader.tsx": {
       "licence": "MIT",
       "evidence": "package.json at apps/meteor"
+    },
+    "packages/ui-client/src/components/Contextualbar/ContextualbarDialog.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "packages/ui-client/src/components/GenericMenu/GenericMenu.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "packages/ui-client/src/components/GenericTable/GenericTable.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
     },
     "packages/ui-client/src/components/UserInfo/UserInfo.tsx": {
       "licence": "MIT",

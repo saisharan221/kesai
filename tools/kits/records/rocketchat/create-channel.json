@@ -1,0 +1,38 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/rocketchat/create-channel.json",
+  "registryPath": "r/rocketchat/create-channel.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/rocketchat/create-channel.json",
+  "files": [
+    "components/rocketchat-create-channel.tsx",
+    "tests/rocketchat-create-channel.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "focus-visible",
+      "note": "The member picker and the switch show a ring on Tab; Rocket.Chat's show none."
+    }
+  ],
+  "credit": "From Rocket.Chat 9.1.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <CreateChannelDialog onCreate={(channel) => …} />.",
+  "theme": "Fuselage's colours as --rc-* variables on the component (light, and .dark), so your styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Rocket.Chat.",
+  "sourceFiles": [
+    "apps/meteor/client/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@rocket.chat/fuselage",
+      "version": "2.0.0",
+      "licence": "MIT",
+      "note": "Component structure, sizes and colour tokens. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    },
+    {
+      "package": "@rocket.chat/icons",
+      "version": "0.53.0",
+      "licence": "MIT",
+      "note": "Icon paths. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    }
+  ],
+  "hash": "kh1:sha256:9558bb6172cc4f5a5d3e86cd40f075a1d395f4980e17f8abd4604eb28db2709f"
+}

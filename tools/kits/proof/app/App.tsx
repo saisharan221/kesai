@@ -59,6 +59,12 @@ import MedusaPromptDialogDemo from "./demos/medusa-prompt-dialog";
 import MedusaSearchDemo from "./demos/medusa-search";
 import MedusaSidebarDemo from "./demos/medusa-sidebar";
 import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
+import RocketchatComposerDemo from "./demos/rocketchat-composer";
+import RocketchatCreateChannelDemo from "./demos/rocketchat-create-channel";
+import RocketchatDirectoryTableDemo from "./demos/rocketchat-directory-table";
+import RocketchatMessageActionsDemo from "./demos/rocketchat-message-actions";
+import RocketchatRoomListDemo from "./demos/rocketchat-room-list";
+import RocketchatStatusMenuDemo from "./demos/rocketchat-status-menu";
 import TriggerdevEnvVarsTableDemo from "./demos/triggerdev-env-vars-table";
 import TriggerdevEnvironmentSwitcherDemo from "./demos/triggerdev-environment-switcher";
 import TriggerdevMoreFiltersDemo from "./demos/triggerdev-more-filters";
@@ -85,6 +91,12 @@ import UmamiWorldMapDemo from "./demos/umami-world-map";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
+  "rocketchat/composer": "Rocket.Chat composer",
+  "rocketchat/create-channel": "Rocket.Chat create channel",
+  "rocketchat/directory-table": "Rocket.Chat directory table",
+  "rocketchat/message-actions": "Rocket.Chat message actions",
+  "rocketchat/room-list": "Rocket.Chat room list",
+  "rocketchat/status-menu": "Rocket.Chat status menu",
   "langfuse/column-menu": "Langfuse column menu",
   "langfuse/command-menu": "Langfuse command menu",
   "langfuse/date-range": "Langfuse time range picker",
@@ -166,6 +178,12 @@ const TITLES: Record<string, string> = {
 };
 
 const DEMOS: Record<string, () => JSX.Element> = {
+  "rocketchat/composer": RocketchatComposerDemo,
+  "rocketchat/create-channel": RocketchatCreateChannelDemo,
+  "rocketchat/directory-table": RocketchatDirectoryTableDemo,
+  "rocketchat/message-actions": RocketchatMessageActionsDemo,
+  "rocketchat/room-list": RocketchatRoomListDemo,
+  "rocketchat/status-menu": RocketchatStatusMenuDemo,
   "langfuse/column-menu": LangfuseColumnMenuDemo,
   "langfuse/command-menu": LangfuseCommandMenuDemo,
   "langfuse/date-range": LangfuseDateRangeDemo,

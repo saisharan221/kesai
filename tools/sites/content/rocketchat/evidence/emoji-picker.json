@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-07T23:49:07.210Z",
+  "capturedAt": "2026-12-08T00:33:04.429Z",
   "instance": {
     "tag": "9.1.0",
     "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
@@ -28,10 +28,10 @@
       "variant": "light",
       "file": "emoji-picker.emoji-picker.default.light.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.3156,
-        "w": 0.2597,
-        "h": 0.5711
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
       },
       "rect": {
         "x": 304,
@@ -52,10 +52,10 @@
       "variant": "dark",
       "file": "emoji-picker.emoji-picker.default.dark.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.3156,
-        "w": 0.2597,
-        "h": 0.5711
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
       },
       "rect": {
         "x": 304,
@@ -77,9 +77,9 @@
       "file": "emoji-picker.emoji-picker.default.phone.webp",
       "box": {
         "x": 0,
-        "y": 0.4005,
+        "y": 0.4194,
         "w": 1,
-        "h": 0.5995
+        "h": 0.5806
       },
       "rect": {
         "x": 0,
@@ -100,10 +100,10 @@
       "variant": "light",
       "file": "emoji-picker.emoji-picker.filled.light.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.3156,
-        "w": 0.2597,
-        "h": 0.5711
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
       },
       "rect": {
         "x": 304,
@@ -124,10 +124,10 @@
       "variant": "dark",
       "file": "emoji-picker.emoji-picker.filled.dark.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.3156,
-        "w": 0.2597,
-        "h": 0.5711
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
       },
       "rect": {
         "x": 304,
@@ -148,10 +148,10 @@
       "variant": "light",
       "file": "emoji-picker.emoji-picker.hover.light.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.3156,
-        "w": 0.2597,
-        "h": 0.5711
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
       },
       "rect": {
         "x": 304,
@@ -172,10 +172,10 @@
       "variant": "dark",
       "file": "emoji-picker.emoji-picker.hover.dark.webp",
       "box": {
-        "x": 0.2,
-        "y": 0.3156,
-        "w": 0.2597,
-        "h": 0.5711
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
       },
       "rect": {
         "x": 304,
@@ -509,7 +509,7 @@
     ],
     "passes": 24,
     "incomplete": 1,
-    "checkedAt": "2026-12-07T23:48:55.734Z"
+    "checkedAt": "2026-12-08T00:32:52.832Z"
   },
   "measured": {
     "values": [
@@ -642,45 +642,45 @@
         "trigger": "hover"
       }
     ],
-    "checkedAt": "2026-12-07T23:48:55.759Z",
+    "checkedAt": "2026-12-08T00:32:52.859Z",
     "elements": [
       {
         "element": "root",
         "rect": {
-          "x": 0.0585,
-          "y": 0.043,
-          "w": 0.883,
-          "h": 0.914
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
         },
         "variant": "light"
       },
       {
         "element": "control",
         "rect": {
-          "x": 0.1334,
-          "y": 0.0866,
-          "w": 0.6609,
-          "h": 0.0379
+          "x": 0.0848,
+          "y": 0.0477,
+          "w": 0.7485,
+          "h": 0.0415
         },
         "variant": "light"
       },
       {
         "element": "root",
         "rect": {
-          "x": 0.0585,
-          "y": 0.043,
-          "w": 0.883,
-          "h": 0.914
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
         },
         "variant": "dark"
       },
       {
         "element": "control",
         "rect": {
-          "x": 0.1334,
-          "y": 0.0866,
-          "w": 0.6609,
-          "h": 0.0379
+          "x": 0.0848,
+          "y": 0.0477,
+          "w": 0.7485,
+          "h": 0.0415
         },
         "variant": "dark"
       }
@@ -710,7 +710,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 8215
+      "durationMs": 8307
     }
   ],
   "screenReader": {
@@ -736,7 +736,7 @@
         "spoken": []
       }
     ],
-    "checkedAt": "2026-12-07T23:49:07.210Z"
+    "checkedAt": "2026-12-08T00:33:04.428Z"
   },
   "refusedHosts": []
 }
