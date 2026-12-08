@@ -573,6 +573,69 @@ describe("natural-language search & type alias discovery", () => {
     expect(suggestion.content[0]?.text).toContain("text-effect");
     expect(suggestion.content[0]?.text).toContain("kesai://types");
   });
+
+  test("compare_components resolves table, command, and navigation-menu aliases to canonical types", async () => {
+    const shadcn = makeLib("shadcn", "shadcn/ui", true);
+    const catalog = createMemoryCatalog({
+      libraries: [shadcn],
+      components: [
+        makeComp("shadcn/table", shadcn, {
+          componentType: "data-table",
+          title: "Table",
+          description: "Responsive data table.",
+        }),
+        makeComp("shadcn/command", shadcn, {
+          componentType: "command-menu",
+          title: "Command",
+          description: "Command palette menu.",
+        }),
+        makeComp("shadcn/navigation-menu", shadcn, {
+          componentType: "navbar",
+          title: "Navigation Menu",
+          description: "Top navigation header bar.",
+        }),
+      ],
+    });
+    const app = createApp({ catalog: () => catalog });
+    let id = 1;
+    const call = async (type: string) => {
+      const res = await app.request(
+        "/mcp",
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: "application/json, text/event-stream",
+          },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: id++,
+            method: "tools/call",
+            params: { name: "compare_components", arguments: { type } },
+          }),
+        },
+        TEST_ENV,
+      );
+      expect(res.status).toBe(200);
+      // biome-ignore lint/suspicious/noExplicitAny: structured tool output.
+      return ((await res.json()) as any).result;
+    };
+
+    const tableRes = await call("table");
+    expect(tableRes.isError).toBeUndefined();
+    expect(tableRes.structuredContent.type).toBe("data-table");
+    expect(tableRes.structuredContent.resolvedFrom).toBe("table");
+
+    const commandRes = await call("command");
+    expect(commandRes.isError).toBeUndefined();
+    expect(commandRes.structuredContent.type).toBe("command-menu");
+    expect(commandRes.structuredContent.resolvedFrom).toBe("command");
+
+    const navMenuRes = await call("navigation-menu");
+    expect(navMenuRes.isError).toBeUndefined();
+    expect(navMenuRes.structuredContent.type).toBe("navbar");
+    expect(navMenuRes.structuredContent.resolvedFrom).toBe("navigation-menu");
+  });
 });
 
 describe("static preview images on component tools", () => {
