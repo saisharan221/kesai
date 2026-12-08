@@ -88,8 +88,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T03:46:48.981Z",
-  "kitHash": "kh1:sha256:d53233222f3cf050017ed7053f265f5b1fa4153baab86ce12770dbe938a42d43",
+  "checkedAt": "2026-12-08T04:04:47.193Z",
+  "kitHash": "kh1:sha256:176b600082df7f317d22a43007dd53eaf783b0689b7a418ebea4aeaac631eb1b",
   "renders": [
     {
       "state": "default",
@@ -138,15 +138,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T03:46:52.250Z"
+    "checkedAt": "2026-12-08T04:04:50.473Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4121/demo/?part=appsmith/app-cards&closed",
-      "checkedAt": "2026-12-08T03:46:48.981Z",
-      "kitHash": "kh1:sha256:d53233222f3cf050017ed7053f265f5b1fa4153baab86ce12770dbe938a42d43",
+      "url": "http://localhost:3421/demo/?part=appsmith/app-cards",
+      "checkedAt": "2026-12-08T04:04:47.193Z",
+      "kitHash": "kh1:sha256:176b600082df7f317d22a43007dd53eaf783b0689b7a418ebea4aeaac631eb1b",
       "behaviour": {
         "passed": 4,
         "total": 4,
@@ -349,14 +349,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-08T03:46:52.235Z"
+        "checkedAt": "2026-12-08T04:04:50.454Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/appsmith/site.json",
-      "checkedAt": "2026-12-08T03:46:52.250Z",
+      "checkedAt": "2026-12-08T04:04:50.473Z",
       "behaviour": {
         "passed": 2,
         "total": 4,

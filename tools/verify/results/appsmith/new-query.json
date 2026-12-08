@@ -21,17 +21,17 @@
     ]
   },
   "visual": {
-    "score": 0.96,
+    "score": 0.94,
     "perState": [
       {
         "state": "default",
         "variant": "light",
-        "score": 0.96
+        "score": 0.93
       },
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.96
+        "score": 0.94
       }
     ],
     "size": {
@@ -66,8 +66,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T03:47:09.318Z",
-  "kitHash": "kh1:sha256:44cedfcd2542941afbd2485f8cdece53b2de06b7c7857743d16a5ed177b795ea",
+  "checkedAt": "2026-12-08T04:05:18.286Z",
+  "kitHash": "kh1:sha256:24bac4683005a1c4d582a161d60c5f480aed304c4846ff63814f09c3aeabd152",
   "renders": [
     {
       "state": "default",
@@ -107,15 +107,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T03:47:12.573Z"
+    "checkedAt": "2026-12-08T04:05:21.553Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
-      "url": "http://localhost:4121/demo/?part=appsmith/new-query&closed",
-      "checkedAt": "2026-12-08T03:47:09.318Z",
-      "kitHash": "kh1:sha256:44cedfcd2542941afbd2485f8cdece53b2de06b7c7857743d16a5ed177b795ea",
+      "url": "http://localhost:3421/demo/?part=appsmith/new-query",
+      "checkedAt": "2026-12-08T04:05:18.286Z",
+      "kitHash": "kh1:sha256:24bac4683005a1c4d582a161d60c5f480aed304c4846ff63814f09c3aeabd152",
       "behaviour": {
         "passed": 3,
         "total": 3,
@@ -170,13 +170,13 @@
         ]
       },
       "visual": {
-        "score": 96,
+        "score": 94,
         "perState": [
           {
             "state": "default",
             "variant": "light",
-            "score": 96,
-            "structure": 0.973,
+            "score": 93,
+            "structure": 0.954,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -195,8 +195,8 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 96,
-            "structure": 0.975,
+            "score": 94,
+            "structure": 0.961,
             "colour": 0.997,
             "reached": true,
             "size": 1,
@@ -231,14 +231,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-08T03:47:12.557Z"
+        "checkedAt": "2026-12-08T04:05:21.536Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/appsmith/site.json",
-      "checkedAt": "2026-12-08T03:47:12.573Z",
+      "checkedAt": "2026-12-08T04:05:21.553Z",
       "behaviour": {
         "passed": 0,
         "total": 3,
