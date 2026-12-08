@@ -2,6 +2,7 @@
 // From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns
 //
 // Demo for the Appsmith widget tree kit, on made-up data.
+import "./appsmith-font";
 import { type WidgetNode, WidgetTree } from "@/components/appsmith-widget-tree";
 
 const NODES: WidgetNode[] = [

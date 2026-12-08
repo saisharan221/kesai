@@ -2,6 +2,7 @@
 // From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns
 //
 // Demo for the Appsmith query result pane kit, on made-up data.
+import "./appsmith-font";
 import { QueryTabs } from "@/components/appsmith-query-tabs";
 
 const COLUMNS = ["id", "name", "contact", "email", "region", "plan", "status", "joined"];

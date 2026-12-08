@@ -2,6 +2,7 @@
 // From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns
 //
 // Demo for the Appsmith omnibar kit, on made-up data.
+import "./appsmith-font";
 import { useEffect, useState } from "react";
 import { Omnibar } from "@/components/appsmith-omnibar";
 

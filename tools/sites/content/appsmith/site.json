@@ -587,7 +587,7 @@
               "variants": [
                 "light"
               ],
-              "note": "Typing \"table\" lists matching entities",
+              "note": "\"table\" typed: matching entities are listed",
               "box": { "x": 0.3181, "y": 0.1644, "w": 0.3639, "h": 0.1844 }
             }
           ],

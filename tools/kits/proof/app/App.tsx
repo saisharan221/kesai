@@ -6,7 +6,6 @@
 import { type JSX, useEffect, useState } from "react";
 import AppsmithAppCardsDemo from "./demos/appsmith-app-cards";
 import AppsmithWidgetTreeDemo from "./demos/appsmith-widget-tree";
-import AppsmithQueryListDemo from "./demos/appsmith-query-list";
 import AppsmithNewQueryListDemo from "./demos/appsmith-new-query";
 import AppsmithOmnibarDemo from "./demos/appsmith-omnibar";
 import AppsmithInviteModalDemo from "./demos/appsmith-invite-modal";
@@ -101,7 +100,6 @@ import { applyState } from "./states";
 const TITLES: Record<string, string> = {
   "appsmith/app-cards": "Appsmith app cards",
   "appsmith/widget-tree": "Appsmith widget tree",
-  "appsmith/query-list": "Appsmith query list",
   "appsmith/new-query": "Appsmith datasource picker",
   "appsmith/omnibar": "Appsmith omnibar",
   "appsmith/invite-modal": "Appsmith invite dialog",
@@ -209,7 +207,6 @@ const DEMOS: Record<string, () => JSX.Element> = {
   "langfuse/sidebar": LangfuseSidebarDemo,
   "appsmith/app-cards": AppsmithAppCardsDemo,
   "appsmith/widget-tree": AppsmithWidgetTreeDemo,
-  "appsmith/query-list": AppsmithQueryListDemo,
   "appsmith/new-query": AppsmithNewQueryListDemo,
   "appsmith/omnibar": AppsmithOmnibarDemo,
   "appsmith/invite-modal": AppsmithInviteModalDemo,

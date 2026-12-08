@@ -2,6 +2,7 @@
 // From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns
 //
 // Demo for the Appsmith app cards kit, on made-up data.
+import "./appsmith-font";
 import { AppCards } from "@/components/appsmith-app-cards";
 
 const APPS = [

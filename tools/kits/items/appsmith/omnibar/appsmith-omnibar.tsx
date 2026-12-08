@@ -21,6 +21,8 @@ import { type ReactNode, useEffect, useId, useState } from "react";
 import { RiCloseLine, RiExternalLinkLine, RiSearchLine, RiTableLine } from "react-icons/ri";
 import { cn, RING } from "@/components/appsmith-ui";
 
+const AS_CHILD = { asChild: true } as const;
+
 export interface OmniCategory {
   title: string;
   description: string;
@@ -98,7 +100,7 @@ export function Omnibar({ categories, entities, open, onOpenChange, onRun, trigg
 
   return (
     <Dialog.Root open={shown} onOpenChange={setShown}>
-      {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
+      {trigger && <Dialog.Trigger {...AS_CHILD}>{trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/45" />
         <Dialog.Content

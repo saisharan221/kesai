@@ -215,7 +215,7 @@ const ENTRIES: Entry[] = [
     ready: WIDGETS,
     source: [`${SRC}/components/editorComponents/GlobalSearch/SearchModal.tsx`, "DocsSearchModal", /^function DocsSearchModal\b/],
     open: openOmni,
-    interactive: filled(`${OMNI} input`, "table", 'Typing "table" lists matching entities'),
+    interactive: filled(`${OMNI} input`, "table", '"table" typed: matching entities are listed'),
     keyboard: overlay(OMNI, openOmni, "body"),
     tagged: `${OMNI} [data-kesai-src]`,
     pad: 12,

@@ -1,0 +1,409 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.86
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.91
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1184,
+            "h": 299
+          },
+          "original": {
+            "w": 1184,
+            "h": 299
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 586
+          },
+          "original": {
+            "w": 390,
+            "h": 586
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1184,
+            "h": 299
+          },
+          "original": {
+            "w": 1184,
+            "h": 299
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-08T03:43:12.594Z",
+  "kitHash": "kh1:sha256:b0f419197d5e5c57adb3f83ff087e4dae2720d75f5f5927b90f6fb20499fc98a",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/appsmith/app-cards/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/appsmith/app-cards/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/appsmith/app-cards/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 4,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-08T03:43:15.878Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4121/demo/?part=appsmith/app-cards&closed",
+      "checkedAt": "2026-12-08T03:43:12.594Z",
+      "kitHash": "kh1:sha256:b0f419197d5e5c57adb3f83ff087e4dae2720d75f5f5927b90f6fb20499fc98a",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 18,
+              "reached": 18
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Share\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Create new\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Workspace options\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Order desk\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Edit\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Launch\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Favorite Order desk\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Order desk options\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Stock intake\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Edit\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Launch\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Favorite Stock intake\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Stock intake options\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Wholesale accounts\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Edit\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Launch\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Favorite Wholesale accounts\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Wholesale accounts options\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 92,
+            "structure": 0.954,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1184,
+                "h": 299
+              },
+              "original": {
+                "w": 1184,
+                "h": 299
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 86,
+            "structure": 0.906,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.999,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 586
+              },
+              "original": {
+                "w": 390,
+                "h": 586
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 91,
+            "structure": 0.948,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1184,
+                "h": 299
+              },
+              "original": {
+                "w": 1184,
+                "h": 299
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Share"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Create new"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-08T03:43:15.861Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/appsmith/site.json",
+      "checkedAt": "2026-12-08T03:43:15.878Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Logo"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Search, placeholder Search"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-08T03:05:43.367Z"
+      }
+    }
+  ]
+}

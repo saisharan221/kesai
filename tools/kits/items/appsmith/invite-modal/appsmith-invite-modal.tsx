@@ -21,6 +21,8 @@ import { type ReactNode, useState } from "react";
 import { RiArrowDownSLine, RiArrowRightSLine, RiCloseLine, RiLinkM, RiQuestionLine, RiUserLine } from "react-icons/ri";
 import { cn, RING } from "@/components/appsmith-ui";
 
+const AS_CHILD = { asChild: true } as const;
+
 export interface Member {
   initials: string;
   name: string;
@@ -45,12 +47,16 @@ export function InviteModal({ workspace, members, roles, open, onOpenChange, onI
   const [role, setRole] = useState("");
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
+      {trigger && <Dialog.Trigger {...AS_CHILD}>{trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/45" />
         <Dialog.Content
           data-kesai-part="invite-modal"
           aria-describedby={undefined}
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            (e.currentTarget as HTMLElement).querySelector<HTMLInputElement>("input[type=email]")?.focus();
+          }}
           className="appsmith-ui fixed top-[206px] left-1/2 w-[640px] max-w-[calc(100vw-24px)] -translate-x-1/2 rounded bg-white px-5 pb-4 text-sm max-md:top-8 md:h-[386px]"
         >
           <div className="flex h-[66px] items-center">
@@ -90,7 +96,7 @@ export function InviteModal({ workspace, members, roles, open, onOpenChange, onI
                   </select>
                   <RiArrowDownSLine aria-hidden className="pointer-events-none absolute top-2.5 right-2 size-4" />
                 </span>
-                <button type="submit" className={cn("h-9 w-20 cursor-pointer rounded bg-[#c4480f] font-semibold text-white", RING)}>
+                <button type="submit" disabled={!emails || !role} className={cn("h-9 w-20 cursor-pointer rounded bg-[#e15615] font-semibold text-white enabled:bg-[#c4480f] disabled:cursor-default disabled:opacity-60", RING)}>
                   Invite
                 </button>
               </form>
