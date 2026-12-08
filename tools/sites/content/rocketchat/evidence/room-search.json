@@ -1,0 +1,351 @@
+{
+  "capturedAt": "2026-12-07T23:54:47.640Z",
+  "instance": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx",
+      "line": 17,
+      "component": "NavBarSearch",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx#L17",
+      "text": "const NavBarSearch = () => {"
+    },
+    "tagged": {
+      "path": "apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx",
+      "line": 78,
+      "component": "NavBarSearch",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx#L78",
+      "element": "Box",
+      "text": "<Box width='100%' maxWidth='x622' role='search' aria-label={t('Search_rooms')} marginInline={8} position='relative'>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "search.room-search.default.light.webp",
+      "box": {
+        "x": 0.2965,
+        "y": 0.0089,
+        "w": 0.4319,
+        "h": 0.0311
+      },
+      "rect": {
+        "x": 427,
+        "y": 8,
+        "width": 622,
+        "height": 28
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#262931",
+        "share": 0.964,
+        "distance": 19
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "search.room-search.default.dark.webp",
+      "box": {
+        "x": 0.2965,
+        "y": 0.0089,
+        "w": 0.4319,
+        "h": 0.0311
+      },
+      "rect": {
+        "x": 427,
+        "y": 8,
+        "width": 622,
+        "height": 28
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#262931",
+        "share": 0.826,
+        "distance": 19
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "search.room-search.default.phone.webp",
+      "box": {
+        "x": 0.0615,
+        "y": 0.0095,
+        "w": 0.8769,
+        "h": 0.0332
+      },
+      "rect": {
+        "x": 24,
+        "y": 8,
+        "width": 342,
+        "height": 28
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#262931",
+        "share": 0.968,
+        "distance": 19
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "search.room-search.filled.light.webp",
+      "box": {
+        "x": 0.2965,
+        "y": 0.0089,
+        "w": 0.4319,
+        "h": 0.0311
+      },
+      "rect": {
+        "x": 427,
+        "y": 8,
+        "width": 622,
+        "height": 28
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#262931",
+        "share": 0.996,
+        "distance": 19
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "search.room-search.filled.dark.webp",
+      "box": {
+        "x": 0.2965,
+        "y": 0.0089,
+        "w": 0.4319,
+        "h": 0.0311
+      },
+      "rect": {
+        "x": 427,
+        "y": 8,
+        "width": 622,
+        "height": 28
+      },
+      "background": {
+        "pass": true,
+        "measured": "#2f343d",
+        "observed": "#262931",
+        "share": 0.857,
+        "distance": 19
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus ring",
+      "pass": false,
+      "note": "1 of 1 Tab stops show neither an outline nor a box-shadow (input \"Search rooms (⌘+K)\")",
+      "observed": [
+        {
+          "name": "input \"Search rooms (⌘+K)\"",
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": 1,
+        "targets": [
+          ".rcx-tile--flush > .rcx-css-1pd039f.rcx-css-1cb6i7s[data-kesai-component=\"BaseScrollbars\"] > div:nth-child(1)"
+        ]
+      }
+    ],
+    "passes": 23,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T23:54:37.496Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#444444"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "622px"
+      },
+      {
+        "element": "control",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx",
+          "line": 96
+        }
+      },
+      {
+        "element": "control",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "control",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#f2f3f5"
+      },
+      {
+        "element": "control",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "control",
+        "property": "width",
+        "value": "576px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "control",
+        "property": "all",
+        "durationMs": 180,
+        "easing": "ease",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T23:54:37.525Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0005,
+          "y": 0,
+          "w": 0.9995,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.015,
+          "y": 0.2143,
+          "w": 0.926,
+          "h": 0.5714
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0005,
+          "y": 0,
+          "w": 0.9995,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.015,
+          "y": 0.2143,
+          "w": 0.926,
+          "h": 0.5714
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/search.room-search.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/search.room-search.open-tab-escape.01.light.webp",
+        "recordings/search.room-search.open-tab-escape.02.light.webp",
+        "recordings/search.room-search.open-tab-escape.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open it"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6840
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "combobox, has popup listbox, expanded, autocomplete in list, 1 control, key shortcuts Control+K Meta+K Control+P Meta+P",
+          "polite: 15 results found"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Back in history"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T23:54:47.640Z"
+  },
+  "refusedHosts": []
+}
