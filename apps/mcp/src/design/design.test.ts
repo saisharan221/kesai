@@ -1267,7 +1267,7 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(allPatterns).toContain("## Pattern: dashboard");
     expect(allPatterns).toContain("## Pattern: pricing");
 
-    // With uploadToken, auditSection includes --upload --token and 2h scoped note.
+    // With uploadToken, auditSection includes --upload --token and 8h scoped note.
     const withTok = renderPlaybook({
       pattern: "landing",
       auditUrl: "https://mcp.test/design/audit.js",
@@ -1277,7 +1277,7 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
     expect(withTok).toContain(
       "curl -fsSL https://mcp.test/design/run.mjs | node - http://localhost:5173 --theme both --upload --token kdu_0123456789abcdef0123456789abcdef",
     );
-    expect(withTok).toContain("Scoped upload token (valid 2h for POST /design/audits only");
+    expect(withTok).toContain("Scoped upload token (valid 8h for POST /design/audits only");
   });
 
   test("audit counts multiple accented spans per heading and reports unknown reduced-motion on marquees", () => {
