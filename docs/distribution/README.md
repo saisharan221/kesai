@@ -51,15 +51,15 @@ Generated UI looks the same everywhere because agents design from memory. Kesai 
 
 ## Assets
 
-Real screenshots of kesai.dev, dark theme, 1440×900 at 2×, taken 2026-12-08 (`screenshots/`):
+Real screenshots of kesai.dev, dark theme, 1440×900 at 2×, WebP, taken 2026-12-08 (`screenshots/`):
 
 | File                            | Use                                                                     |
 | ------------------------------- | ----------------------------------------------------------------------- |
-| `home.png`                      | Product Hunt gallery #1, directory hero                                 |
-| `compare-date-picker.png`       | Shows the live side-by-side compare                                     |
-| `compare-button.png`            | Second compare example                                                  |
-| `design-tells.png`              | "AI slop" lists: AI default vs fix                                      |
-| `design-workflow.png`           | MCP / agent directories                                                 |
+| `home.webp`                     | Product Hunt gallery #1, directory hero                                 |
+| `compare-date-picker.webp`      | Shows the live side-by-side compare                                     |
+| `compare-button.webp`           | Second compare example                                                  |
+| `design-tells.webp`             | "AI slop" lists: AI default vs fix                                      |
+| `design-workflow.webp`          | MCP / agent directories                                                 |
 | `../../.claude-plugin/icon.png` | 512×512 icon (the favicon mark) for directories that need a square logo |
 
 There are also `docs/assets/hero-*.webp` and `compare-*.webp` (light and dark) for the README. Don't make AI-template marketing visuals. For video, use a plain screen recording of `/compare/date-picker` (toggle phone/dark), then `/design/tells`.
