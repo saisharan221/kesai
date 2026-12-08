@@ -123,7 +123,7 @@ const dialsSchema = z
     density: z.enum(["dense", "balanced", "airy"]).optional(),
     expression: z.enum(["quiet", "balanced", "expressive"]).optional(),
     theme: z.enum(["light", "dark", "both"]).optional(),
-    shape: z.enum(["sharp", "soft", "round"]).optional(),
+    shape: z.enum(["sharp", "soft", "middle", "round"]).optional(),
   })
   .describe("Style dials you set from the brief.");
 
@@ -153,9 +153,9 @@ const characterSchema = z
 const shapeSchema = z
   .object({
     style: z
-      .enum(["sharp", "middle", "round"])
+      .enum(["sharp", "middle", "soft", "round"])
       .describe(
-        "The one shape style for every control and container: sharp (0–2px), middle (a crisp, visibly rounded middle), round (pill actions, soft ≥12px containers).",
+        "The one shape style for every control and container: sharp (0–2px), middle/soft (a crisp, visibly rounded middle), round (pill actions, soft ≥12px containers).",
       ),
     radii: z
       .array(z.number().nonnegative().max(99999))
@@ -472,14 +472,14 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           ),
         states: z
           .union([
-            z.array(z.string().min(1).max(120)).max(8),
+            z.array(z.string().min(1).max(120)).max(24),
             z
               .record(z.string().min(1).max(40), z.union([z.string().max(100), z.boolean()]))
-              .refine((obj) => Object.keys(obj).length <= 8, "At most 8 states allowed."),
+              .refine((obj) => Object.keys(obj).length <= 24, "At most 24 states allowed."),
           ])
           .optional()
           .describe(
-            'States you rendered and checked, as an array (`["empty", "loading", "yearly: n/a - no yearly billing"]`) or an object map (`{ empty: true, yearly: "n/a - no yearly billing" }`).',
+            'States you rendered and checked (up to 24), as an array (`["empty", "loading", "yearly: n/a - no yearly billing"]`) or an object map (`{ empty: true, yearly: "n/a - no yearly billing" }`).',
           ),
         screens: z
           .array(z.string().min(1).max(200))
@@ -532,8 +532,32 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
     },
     async (args) => {
       const { sessionId: requestedSessionId, auditIds, states: rawStates, ...restArgs } = args;
+      const normalizedDials = restArgs.dials
+        ? {
+            ...restArgs.dials,
+            ...(restArgs.dials.shape === "middle" ? { shape: "soft" as const } : {}),
+          }
+        : undefined;
+      const normalizedSpecs = restArgs.specs
+        ? {
+            ...restArgs.specs,
+            ...(restArgs.specs.shape
+              ? {
+                  shape: {
+                    ...restArgs.specs.shape,
+                    style:
+                      restArgs.specs.shape.style === "soft"
+                        ? ("middle" as const)
+                        : restArgs.specs.shape.style,
+                  },
+                }
+              : {}),
+          }
+        : undefined;
       const input = {
         ...restArgs,
+        ...(normalizedDials ? { dials: normalizedDials } : {}),
+        ...(normalizedSpecs ? { specs: normalizedSpecs } : {}),
         ...(rawStates !== undefined ? { states: normalizeStates(rawStates) } : {}),
       } as CheckInput & { specs?: Specs & { fonts?: string[] } };
       if (input.specs?.fonts && !input.specs.fontFamilies) {

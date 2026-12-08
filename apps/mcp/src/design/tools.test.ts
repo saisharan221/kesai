@@ -914,5 +914,55 @@ describe("design tools on MCP", () => {
       },
     });
     expect(pillRadiiRes.isError).toBeFalsy();
+
+    // 10. dials.shape accepts "middle" (alias for "soft"), specs.shape.style accepts "soft" (alias for "middle"), and states accepts up to 24 entries
+    const aliasAndStatesRes = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "table",
+      dials: { density: "dense", expression: "quiet", theme: "light", shape: "middle" },
+      specs: {
+        shape: {
+          style: "soft",
+          from: "linear/issues",
+          reason: "Crisp 6-8px cards paired with dense data rows.",
+        },
+      },
+      states: {
+        empty: true,
+        "no-results": true,
+        loading: true,
+        error: true,
+        long: true,
+        selected: true,
+        hover: true,
+        focus: true,
+        phone: true,
+        tablet: true,
+        dark: "n/a - light only",
+        "reduced-motion": true,
+      },
+    });
+    expect(aliasAndStatesRes.isError).toBeFalsy();
+    expect((aliasAndStatesRes.structuredContent.missing as string[]).join(" ")).not.toContain(
+      "States not reported",
+    );
+
+    const statesArrRes = await call("check_design", {
+      audits: [fixture("strong-table.desktop")],
+      pattern: "table",
+      states: [
+        "empty",
+        "no-results",
+        "loading",
+        "error",
+        "long",
+        "selected",
+        "hover",
+        "focus",
+        "phone",
+        "tablet",
+      ],
+    });
+    expect(statesArrRes.isError).toBeFalsy();
   });
 });
