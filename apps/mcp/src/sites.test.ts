@@ -177,12 +177,29 @@ describe("get_site", () => {
     );
   });
 
-  test("hides archived sites and errors on unknown ones", async () => {
+  test("hides archived sites and errors on unknown ones with available slugs inline", async () => {
     const call = setup();
     const gone = await call("get_site", { slug: "gone" });
     expect(gone.isError).toBe(true);
+    expect(gone.content[0]?.text).toContain("Available sites: `grafana`");
+    expect(gone.content[0]?.text).not.toContain("Available sites: `gone`");
+
+    const unknown = await call("get_site", { slug: "sana" });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.content[0]?.text).toContain("No site `sana` on Kesai.");
+    expect(unknown.content[0]?.text).toContain("Available sites: `grafana`");
+
     const bad = await call("get_site", { slug: "Not A Slug" });
     expect(bad.isError).toBe(true);
+  });
+
+  test("handles empty published site catalog when slug is unknown", async () => {
+    const call = setup(() => createMemorySites({ sites: [], screens: [], parts: [] }));
+    const res = await call("get_site", { slug: "sana" });
+    expect(res.isError).toBe(true);
+    expect(res.content[0]?.text).toContain("No site `sana` on Kesai.");
+    expect(res.content[0]?.text).toContain("No site teardowns are published yet.");
+    expect(res.content[0]?.text).not.toContain("Available sites:");
   });
 });
 
@@ -214,10 +231,11 @@ describe("find_components_like", () => {
   test("explains what is missing instead of guessing", async () => {
     const call = setup();
     expect((await call("find_components_like", {})).isError).toBe(true);
-    const unknown = await call("find_components_like", {
-      site: "grafana",
-      part: "nope",
-    });
+    const unknownSite = await call("find_components_like", { site: "sana" });
+    expect(unknownSite.isError).toBe(true);
+    expect(unknownSite.content[0]?.text).toContain("Available sites: `grafana`");
+    expect(unknownSite.content[0]?.text).not.toContain("`gone`");
+    const unknown = await call("find_components_like", { site: "grafana", part: "nope" });
     expect(unknown.isError).toBe(true);
     expect(unknown.content[0]?.text).toContain("dashboard/settings");
     const none = await call("find_components_like", { type: "kanban" });

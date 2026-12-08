@@ -139,7 +139,7 @@ function auditSection(
     "```",
     ...(uploadToken
       ? [
-          "Scoped upload token (valid 2h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN).",
+          `Scoped upload token (valid 2h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN and cross-origin from audited browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
         ]
       : []),
     `Or fetch ${url} in Playwright (POST \`{ audits }\` to \`${upload}\` or pass \`audits\` inline):`,
@@ -153,7 +153,7 @@ function auditSection(
     "  audits.push(await page.evaluate(script));",
     "}",
     "```",
-    "Call `check_design({ auditIds, console: consoleErrors.slice(0, 10), pattern, mode, dials, specs, references, states, decisions })`. Next round, pass only `{ sessionId, auditIds }` to carry specs, references and exceptions forward.",
+    "Call `check_design({ auditIds, console: consoleErrors.slice(0, 10), pattern, mode, dials, specs, references, states, decisions })`. Later rounds: pass `{ sessionId, auditIds }`.",
   ];
   if (inline) lines.push("", "Inline copy:", "```js", AUDIT_SCRIPT, "```");
   return lines.join("\n");
@@ -199,9 +199,10 @@ export function renderPlaybook(args: PlaybookArgs): string {
   if (section === "calibration")
     return [
       head,
+      aggressivenessBlock(args.aggressiveness ?? "bold"),
       "## Calibration cases (judge, including what NOT to change)",
       ...CALIBRATION.map((c) => `- **${c.id}**: ${c.case}\n  Expected: ${c.expect}`),
-    ].join("\n");
+    ].join("\n\n");
 
   const full = section === "full";
   const direction = args.direction?.replace(/\s+/g, " ").trim().slice(0, 120);
@@ -275,8 +276,10 @@ const directionBlock = (d: string) =>
     `"${d}". Commit to it cohesively across shape, type, density and colour: it sets the dials and \`specs.shape\` (with \`from\`: the direction). References still supply mechanisms, and every anti-slop rule still applies.`,
   ].join("\n");
 
-const tellShort = (t: Tell) =>
-  `- \`${t.id}\` ${t.name}: ${t.instead}${t.unless ? ` (OK when: ${t.unless})` : ""}`;
+const tellShort = (t: Tell) => {
+  const checks = t.checks.filter((c) => c !== t.id);
+  return `- \`${t.id}\`${checks.length ? ` (${checks.join(",")})` : ""} ${t.name}: ${t.instead}${t.unless ? ` (OK when: ${t.unless})` : ""}`;
+};
 
 function modesBoth(): string {
   return [

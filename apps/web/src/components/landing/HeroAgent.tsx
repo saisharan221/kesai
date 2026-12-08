@@ -7,6 +7,7 @@ import { useId, useState } from "react";
 import { HERO_CLIENTS, mcpClients } from "../../lib/mcp-clients.ts";
 import { site } from "../../lib/site.ts";
 import { ClientMark } from "./ClientMark.tsx";
+import { useGooFill } from "./GooFill.tsx";
 import { tabKeys, useCopied } from "./mcp-ui.ts";
 
 type HeroClient = (typeof HERO_CLIENTS)[number];
@@ -119,15 +120,11 @@ export function HeroAgent({
                 {client.lang === "shell" && <span className="text-fg-subtle select-none">$ </span>}
                 {client.code}
               </code>
-              <button
-                type="button"
-                onClick={() => copy(active, client.code, client.toast)}
-                className={button("primary", "sm", "gap-1.5")}
-                aria-label={`Copy ${client.name} ${client.lang === "url" ? "URL" : "command"}`}
-              >
-                <Icon name={copied === active ? "check" : "copy"} size={13} />
-                <span aria-live="polite">{copied === active ? "Copied" : "Copy"}</span>
-              </button>
+              <CopyButton
+                copied={copied === active}
+                onCopy={() => copy(active, client.code, client.toast)}
+                label={`Copy ${client.name} ${client.lang === "url" ? "URL" : "command"}`}
+              />
             </>
           )}
         </div>
@@ -146,5 +143,34 @@ export function HeroAgent({
         </a>
       )}
     </div>
+  );
+}
+
+/** Copy, with the landing's cobalt fill: on hover, and held full while it says "Copied". */
+function CopyButton({
+  copied,
+  onCopy,
+  label,
+}: {
+  copied: boolean;
+  onCopy: () => void;
+  label: string;
+}) {
+  const { ref, layer } = useGooFill<HTMLButtonElement>({ pills: 4, bubbles: 2, hold: copied });
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onCopy}
+      className={button("primary", "sm", "goo-fill gap-1.5")}
+      data-tone="cobalt"
+      aria-label={label}
+    >
+      {layer}
+      <span className="goo-label gap-1.5">
+        <Icon name={copied ? "check" : "copy"} size={13} />
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      </span>
+    </button>
   );
 }

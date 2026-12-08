@@ -1152,3 +1152,38 @@ describe("Scoped upload tokens (kdu_...)", () => {
     expect(unconfiguredBody.error.message).toContain("only valid for POST /design/audits");
   });
 });
+
+describe("Inline suggestions on unknown component and library lookups", () => {
+  test("get_component_source suggests closest component IDs and notes unknown libraries", async () => {
+    const app = createApp({ catalog: () => fixtureCatalog() });
+    const call = async (name: string, args: Record<string, unknown>) => {
+      const res = await app.request(
+        "/mcp",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: ACCEPT },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: { name, arguments: args },
+          }),
+        },
+        TEST_ENV,
+      );
+      expect(res.status).toBe(200);
+      return ((await res.json()) as { result: { isError?: boolean; content: { text: string }[] } })
+        .result;
+    };
+
+    const miss = await call("get_component_source", { id: "motiq/custom-dialog" });
+    expect(miss.isError).toBe(true);
+    expect(miss.content[0]?.text).toContain("Library `motiq` is not on Kesai");
+    expect(miss.content[0]?.text).toContain("dialog");
+
+    const libMiss = await call("get_library", { slug: "motiq" });
+    expect(libMiss.isError).toBe(true);
+    expect(libMiss.content[0]?.text).toContain("Available libraries:");
+    expect(libMiss.content[0]?.text).toContain("`shadcn`");
+  });
+});

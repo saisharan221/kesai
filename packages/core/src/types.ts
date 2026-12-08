@@ -33,6 +33,20 @@ export interface PreviewTone {
   dark: string;
 }
 
+/** Where the component sits in a desktop thumbnail, in capture CSS px (1024px viewport). */
+export interface ContentBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Content boxes of the closed and (for overlays) open desktop thumbnails. */
+export interface PreviewFrame {
+  closed?: ContentBox;
+  open?: ContentBox;
+}
+
 export const ADAPTER_LABELS: Record<Adapter, string> = {
   registry: "shadcn registry",
   npm: "npm package",

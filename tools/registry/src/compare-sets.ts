@@ -2,14 +2,16 @@
  * Pure compare-set selection (no DB). For every component type with previews from at least
  * `MIN_LIBRARIES` libraries, pick one entry per library (its most canonical demo), up to
  * `MAX_ENTRIES`, reserving slots so npm/HTML/source entries are not crowded out by registries.
- * Order: featured first, then ranking score, then name. No editorial ranking.
+ * Chosen by featured, ranking score, name; shown in that order with novelty-styled libraries last.
  */
-import { isCompareExcluded } from "@cc/core";
+import { isCompareExcluded, isStylizedLibrary } from "@cc/core";
 import type { Adapter } from "@cc/core/types";
 import { TYPE_LABELS, TYPES } from "./lib/taxonomy.ts";
 
 export const MIN_LIBRARIES = 4;
-export const MAX_ENTRIES = 16;
+// The page shows the first rows and loads the rest on request, so the cap only guards against
+// runaway sets; every library with a preview should be comparable.
+export const MAX_ENTRIES = 64;
 export const RESERVED_PER_ADAPTER = 3;
 const RESERVED_ADAPTERS: readonly Adapter[] = ["npm", "html", "source"];
 
@@ -58,6 +60,10 @@ const byRank = (a: Entry, b: Entry) =>
   b.lib.rankingScore - a.lib.rankingScore ||
   a.lib.name.localeCompare(b.lib.name);
 
+/** Display order: the same rank, with novelty-styled libraries moved after the rest. */
+const byDisplay = (a: Entry, b: Entry) =>
+  Number(isStylizedLibrary(a.lib.slug)) - Number(isStylizedLibrary(b.lib.slug)) || byRank(a, b);
+
 export function buildCompareSets(
   previews: readonly PreviewCandidate[],
   libraries: ReadonlyMap<string, LibraryRank>,
@@ -105,7 +111,8 @@ export function buildCompareSets(
       }
     }
     for (const e of perLib) if (chosen.size < maxEntries) chosen.add(e);
-    const entries = perLib.filter((e) => chosen.has(e));
+    // Who gets in is decided by rank alone; novelty styles only move down, never out.
+    const entries = perLib.filter((e) => chosen.has(e)).sort(byDisplay);
 
     sets.push({
       type,

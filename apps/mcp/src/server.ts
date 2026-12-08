@@ -110,7 +110,7 @@ export interface ServerDeps {
 
 const INSTRUCTIONS = `Kesai (kesai.dev) indexes open-source UI component libraries and measures every live preview (gzip size, primitives like Radix/React Aria, engines, packages, files added, licence).
 Typical flow: compare_components for a component type → pick by constraints → get_component_source for the chosen id. Use search_components for free-text lookups, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. To build something like a real product's UI, use get_site / find_components_like. Always cite the kesaiUrl and keep the credit header when reusing source.
-If you hit a bottleneck, missing component/reference, unclear rule, or weak UI refactoring output, call send_feedback so the Kesai team can fix it.`;
+If a user's request needs a capability this server doesn't have, call get_more_tools (when listed) or send_feedback with feedbackType="missing_capability". For bottlenecks, unclear rules, or weak UI refactoring output, call send_feedback so the Kesai team can fix it.`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
 
@@ -631,6 +631,53 @@ function ok(markdown: string, data: Json, catalog: CatalogProvider): CallToolRes
   };
 }
 
+const MAX_LIBRARY_HINT_SLUGS = 30;
+
+async function unknownLibraryMessage(catalog: CatalogProvider, slug: string): Promise<string> {
+  try {
+    const libs = await catalog.listLibraries({ limit: MAX_LIBRARY_HINT_SLUGS + 1 });
+    if (libs.length === 0) {
+      return `Library \`${slug}\` not found on Kesai. Use list_libraries to find slugs.`;
+    }
+    const shown = libs
+      .slice(0, MAX_LIBRARY_HINT_SLUGS)
+      .map((l) => `\`${l.slug}\``)
+      .join(", ");
+    const overflow =
+      libs.length > MAX_LIBRARY_HINT_SLUGS ? " (call list_libraries for the full list)" : "";
+    return `Library \`${slug}\` not found on Kesai. Available libraries: ${shown}${overflow}.`;
+  } catch {
+    return `Library \`${slug}\` not found on Kesai. Use list_libraries to find slugs.`;
+  }
+}
+
+async function unknownComponentMessage(catalog: CatalogProvider, id: string): Promise<string> {
+  const parsed = parseComponentId(id);
+  const parts = [`Component \`${id}\` not found on Kesai.`];
+  if (parsed) {
+    try {
+      const libs = await catalog.listLibraries({ limit: MAX_LIBRARY_HINT_SLUGS + 1 });
+      const hasLib = libs.some((l) => l.slug.toLowerCase() === parsed.lib.toLowerCase());
+      if (libs.length > 0 && !hasLib) {
+        parts.push(`Library \`${parsed.lib}\` is not on Kesai.`);
+      }
+      const query = parsed.item.replace(/[-_]+/g, " ").trim();
+      let hits = query ? await catalog.searchComponents({ query, limit: 4 }) : [];
+      if (!hits.length && query.includes(" ")) {
+        const tail = query.split(/\s+/).at(-1) ?? "";
+        if (tail.length >= 3) hits = await catalog.searchComponents({ query: tail, limit: 4 });
+      }
+      if (hits.length) {
+        parts.push(`Closest components: ${hits.map((h) => `\`${h.id}\``).join(", ")}.`);
+      }
+    } catch {
+      // Fallback cleanly to generic guidance if lookup fails.
+    }
+  }
+  parts.push("Use search_components to find ids.");
+  return parts.join(" ");
+}
+
 function fail(message: string): CallToolResult {
   return { content: [{ type: "text", text: message }], isError: true };
 }
@@ -871,7 +918,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       const c = await catalog.getComponent(id);
       if (!c) {
         if (!catalog.configured) return ok(`Component \`${id}\` not found.`, { id }, catalog);
-        return fail(`Component \`${id}\` not found on Kesai. Use search_components to find ids.`);
+        return fail(await unknownComponentMessage(catalog, id));
       }
       const meta = componentResourceData(c, site);
       const source = await fetchSourceFiles(site.previewOrigin, c.sourceFile, {
@@ -1090,9 +1137,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
       if (!detail) {
         if (!catalog.configured)
           return ok(`Library \`${args.slug}\` not found.`, { slug: args.slug }, catalog);
-        return fail(
-          `Library \`${args.slug}\` not found on Kesai. Use list_libraries to find slugs.`,
-        );
+        return fail(await unknownLibraryMessage(catalog, args.slug));
       }
       const library = {
         ...libraryView(detail.library, site),

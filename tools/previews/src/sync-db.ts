@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getServerEnv } from "@cc/config";
-import type { PreviewTone } from "@cc/core/types";
+import type { ContentBox, PreviewFrame, PreviewTone } from "@cc/core/types";
 import {
   and,
   eq,
@@ -58,6 +58,7 @@ const UPDATE_COLUMNS = [
   "facts",
   "credit",
   "tone",
+  "frame",
   "installCmd",
   "sourceFile",
   "autoOpen",
@@ -74,11 +75,35 @@ export function readManifest(file = MANIFEST_PATH): PreviewManifest {
 
 const SAFE_SLUG = /^[a-z0-9][a-z0-9-]*$/;
 
-/** Read `tones.json` / `open.json` sidecars for every library in the manifest. */
+/** Sidecars come from the untrusted build job: keep only well-formed boxes inside the capture. */
+function safeBox(v: unknown): ContentBox | undefined {
+  if (!v || typeof v !== "object") return undefined;
+  const { x, y, w, h } = v as Record<string, unknown>;
+  const ok = (n: unknown, max: number): n is number =>
+    typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= max;
+  return ok(x, 1024) && ok(y, 4000) && ok(w, 1024) && ok(h, 4000) && w > 0 && h > 0
+    ? { x, y, w, h }
+    : undefined;
+}
+
+export function safeFrames(raw: unknown): Record<string, PreviewFrame> {
+  const out: Record<string, PreviewFrame> = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [name, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!v || typeof v !== "object") continue;
+    const closed = safeBox((v as PreviewFrame).closed);
+    const open = safeBox((v as PreviewFrame).open);
+    if (closed || open) out[name] = { ...(closed ? { closed } : {}), ...(open ? { open } : {}) };
+  }
+  return out;
+}
+
+/** Read `tones.json` / `open.json` / `frames.json` sidecars for every library in the manifest. */
 export function readSidecars(manifest: PreviewManifest, distDir = DIST_DIR): ManifestSidecars {
   const tones: NonNullable<ManifestSidecars["tones"]> = {};
   const open: NonNullable<ManifestSidecars["open"]> = {};
-  if (!fs.existsSync(distDir)) return { tones, open };
+  const frames: NonNullable<ManifestSidecars["frames"]> = {};
+  if (!fs.existsSync(distDir)) return { tones, open, frames };
   const rootReal = fs.realpathSync(distDir);
   const rootPrefix = rootReal.endsWith(path.sep) ? rootReal : `${rootReal}${path.sep}`;
   const readContained = <T>(file: string): T | undefined => {
@@ -95,10 +120,12 @@ export function readSidecars(manifest: PreviewManifest, distDir = DIST_DIR): Man
     const o = readContained<Record<string, { height: number } | null>>(
       path.join(distDir, slug, "open.json"),
     );
+    const f = safeFrames(readContained<unknown>(path.join(distDir, slug, "frames.json")));
     if (t) tones[slug] = t;
     if (o) open[slug] = o;
+    if (Object.keys(f).length) frames[slug] = f;
   }
-  return { tones, open };
+  return { tones, open, frames };
 }
 
 /** Slugs whose build completed cleanly (`status === "ok"`), safe to reconcile stale items for. */

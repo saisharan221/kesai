@@ -1,10 +1,13 @@
 // Drag the line: the same component from two libraries, both live, stacked in one frame. The line
 // clips the top preview, and clipping also limits where clicks land, so each side stays usable.
 // The first time the frame is seen, the line sweeps once to show what it does. Frames load only from
-// the preview origin, and only height messages from those frames (origin + source checked) are read.
+// the preview origin, and only ready messages from those frames (origin + source checked) are read.
+// Geometry comes from build-time heights only, so nothing resizes or jumps once the frames boot, and
+// both sides share one top edge so the two components line up across the line. Each side shows its
+// screenshot in the same place until its live preview has rendered, so the frame is never empty.
 import { button, chip, cn, Icon } from "@cc/ui";
 import { Link } from "@tanstack/react-router";
-import { animate } from "motion";
+import { animate, inView } from "motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PREVIEW_SANDBOX } from "../../lib/preview-sandbox.ts";
 import { EASE_IN_OUT, onceInView, reduceMotion, useReveal } from "../../lib/reveal.ts";
@@ -18,8 +21,9 @@ export interface SwipeCompareProps {
 type Side = "left" | "right";
 type Stopper = { stop: () => void } | null;
 
-const sideHeight = (s: SwipeSide, reported?: number) =>
-  Math.max(120, Math.min(900, reported ?? s.height ?? 0));
+const sideHeight = (s: SwipeSide) => Math.max(120, Math.min(900, s.height ?? 0));
+/** A frame that loaded but never said it's ready is shown anyway after this long. */
+const READY_FALLBACK_MS = 1500;
 
 export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
   const pairs = useMemo(
@@ -40,7 +44,7 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
   const [index, setIndex] = useState(0);
   const [armed, setArmed] = useState(false);
   const [loaded, setLoaded] = useState<Record<Side, boolean>>({ left: false, right: false });
-  const [reported, setReported] = useState<Partial<Record<string, number>>>({});
+  const fallback = useRef<Partial<Record<Side, ReturnType<typeof setTimeout>>>>({});
 
   const pair = pairs[Math.min(index, pairs.length - 1)];
 
@@ -57,14 +61,29 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
     intro.current = null;
   };
 
-  // Previews load only once the frame is near; the intro sweep then shows what the line does.
+  // The live previews start loading a screen ahead, so they've usually rendered by the time the
+  // frame is seen and the placeholder screenshot never shows.
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const stop = inView(
+      el,
+      () => {
+        setArmed(true);
+        stop();
+      },
+      { margin: "100% 0px 100% 0px" },
+    );
+    return stop;
+  }, []);
+
+  // The intro sweep shows what the line does once the frame is actually in view.
   useEffect(() => {
     const el = frameRef.current;
     if (!el) return;
     return onceInView(
       el,
       () => {
-        setArmed(true);
         if (reduceMotion()) return;
         intro.current = animate(50, [50, 74, 28, 50], {
           duration: 2.6,
@@ -81,36 +100,36 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
     () => () => {
       intro.current?.stop();
       cancelAnimationFrame(dragRaf.current);
+      for (const t of Object.values(fallback.current)) clearTimeout(t);
     },
     [],
   );
 
-  // Live previews report their content height; trust only our two frames on the preview origin.
+  const reveal = useCallback((side: Side) => {
+    clearTimeout(fallback.current[side]);
+    setLoaded((l) => (l[side] ? l : { ...l, [side]: true }));
+  }, []);
+
+  // A side fades in once its preview says it has rendered (fonts loaded, component mounted), not on
+  // the bare iframe load, which fires before the component paints. Only our two frames count.
   useEffect(() => {
     const origin = previewOrigin();
     const onMessage = (event: MessageEvent) => {
       if (!origin || event.origin !== origin) return;
-      const data = event.data as { type?: unknown; height?: unknown } | null;
-      if (data?.type !== "cmp:height") return;
-      const height = Number(data.height);
-      if (!Number.isFinite(height) || height <= 0) return;
+      if ((event.data as { type?: unknown } | null)?.type !== "cmp:ready") return;
       for (const side of ["left", "right"] as const) {
-        const f = iframes.current[side];
-        if (f && event.source === f.contentWindow && pair) {
-          const key = pair[side].id;
-          setReported((r) => (r[key] === height ? r : { ...r, [key]: height }));
-        }
+        if (event.source === iframes.current[side]?.contentWindow) reveal(side);
       }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [pair]);
+  }, [reveal]);
 
   if (!pair) return null;
 
-  const leftH = sideHeight(pair.left, reported[pair.left.id]);
-  const rightH = sideHeight(pair.right, reported[pair.right.id]);
-  const frameH = Math.max(leftH, rightH) + 96;
+  // One shared content height: both sides start at the same top edge, so they line up at the line.
+  const contentH = Math.max(sideHeight(pair.left), sideHeight(pair.right));
+  const frameH = contentH + 96;
 
   const posAt = (clientX: number) => {
     const r = dragRect.current;
@@ -129,6 +148,7 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
   const choose = (i: number) => {
     if (i === index) return;
     stopIntro();
+    for (const t of Object.values(fallback.current)) clearTimeout(t);
     setLoaded({ left: false, right: false });
     setIndex(i);
     if (reduceMotion()) setPos(50);
@@ -141,13 +161,28 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
       });
   };
 
-  const sideFrame = (side: Side, own: number) => {
+  const sideFrame = (side: Side) => {
     const s = pair[side];
+    const thumb = safeImage(s.thumb);
     return (
       <div
         className={cn("swipe-side", side === "left" ? "swipe-a" : "swipe-b")}
-        style={{ background: s.tone }}
+        style={{ background: s.tone, "--own": `${contentH}px` } as React.CSSProperties}
       >
+        {/* The screenshot holds the place (same geometry) until the live preview has rendered. */}
+        {thumb ? (
+          <img
+            key={`${side}:${thumb}`}
+            src={thumb}
+            alt=""
+            width={1280}
+            height={800}
+            decoding="async"
+            draggable={false}
+            className="swipe-thumb"
+            data-hidden={loaded[side] ? "" : undefined}
+          />
+        ) : null}
         {armed ? (
           <iframe
             key={`${side}:${s.src}`}
@@ -157,11 +192,12 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
             title={`${s.library} ${pair.label.toLowerCase()}, live`}
             src={s.src}
             sandbox={PREVIEW_SANDBOX}
-            loading="lazy"
             referrerPolicy="no-referrer"
-            style={{ "--own": `${own}px` } as React.CSSProperties}
             data-loaded={loaded[side] ? "" : undefined}
-            onLoad={() => setLoaded((l) => ({ ...l, [side]: true }))}
+            onLoad={() => {
+              clearTimeout(fallback.current[side]);
+              fallback.current[side] = setTimeout(() => reveal(side), READY_FALLBACK_MS);
+            }}
           />
         ) : null}
       </div>
@@ -213,9 +249,16 @@ export function SwipeCompare({ pairs: rawPairs }: SwipeCompareProps) {
         style={{ "--pos": "50%", "--h": `${frameH}px` } as React.CSSProperties}
         data-reveal="lead"
       >
+        {/* Once this pair is live, warm the other pairs' pages so switching tabs is quick. */}
+        {loaded.left && loaded.right
+          ? pairs
+              .filter((p) => p !== pair)
+              .flatMap((p) => [p.left.src, p.right.src])
+              .map((src) => <link key={src} rel="prefetch" href={src} />)
+          : null}
         {/* Right sits underneath; left is on top, clipped at the line. */}
-        {sideFrame("right", rightH)}
-        {sideFrame("left", leftH)}
+        {sideFrame("right")}
+        {sideFrame("left")}
         {(["left", "right"] as const).map((side) => {
           const s = pair[side];
           const logo = safeImage(s.logo);

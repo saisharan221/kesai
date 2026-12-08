@@ -68,8 +68,11 @@ export interface DesignSessionState {
   references?: string[];
   states?: string[];
   screens?: string[];
+  /** Sanitized `url title` descriptors seen across audited rounds in this session. */
+  auditedScreens?: string[];
   decisions?: string[];
   exceptions?: string[];
+  approvedBy?: "user" | "none";
 }
 
 export interface StoredAuditMeta {
@@ -332,11 +335,21 @@ export function mergeSessionState(
   const screens = patch.screens !== undefined ? patch.screens : base?.screens;
   if (screens !== undefined) out.screens = [...screens];
 
+  if (base?.auditedScreens?.length || patch.auditedScreens?.length) {
+    const mergedScreens = [
+      ...new Set([...(base?.auditedScreens ?? []), ...(patch.auditedScreens ?? [])]),
+    ].slice(-24);
+    if (mergedScreens.length) out.auditedScreens = mergedScreens;
+  }
+
   const decisions = patch.decisions !== undefined ? patch.decisions : base?.decisions;
   if (decisions !== undefined) out.decisions = [...decisions];
 
   const exceptions = mergeExceptions(base?.exceptions, patch.exceptions);
   if (exceptions !== undefined) out.exceptions = exceptions;
+
+  const approvedBy = patch.approvedBy !== undefined ? patch.approvedBy : base?.approvedBy;
+  if (approvedBy !== undefined) out.approvedBy = approvedBy;
 
   return out;
 }

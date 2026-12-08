@@ -1,5 +1,11 @@
 /** The `dist/manifest.json` written by `build.mjs` and its mapping to `app.previews` rows. */
-import { ADAPTERS, type Adapter, type PreviewFacts, type PreviewTone } from "@cc/core/types";
+import {
+  ADAPTERS,
+  type Adapter,
+  type PreviewFacts,
+  type PreviewFrame,
+  type PreviewTone,
+} from "@cc/core/types";
 import type { NewPreview } from "@cc/db";
 
 export interface ManifestItem {
@@ -38,9 +44,10 @@ export interface PreviewManifest {
   totals?: { passed: number; failed: number; libraries: number };
 }
 
-/** `dist/<lib>/tones.json` and `dist/<lib>/open.json`, keyed by library slug then item name. */
+/** `dist/<lib>/{tones,open,frames}.json`, keyed by library slug then item name. */
 export interface ManifestSidecars {
   tones?: Record<string, Record<string, PreviewTone>>;
+  frames?: Record<string, Record<string, PreviewFrame>>;
   open?: Record<string, Record<string, { height: number } | null>>;
 }
 
@@ -126,6 +133,7 @@ export function manifestToPreviews(
         facts: item.facts ?? null,
         credit: lib.credit ?? null,
         tone: sidecars.tones?.[slug]?.[name] ?? null,
+        frame: sidecars.frames?.[slug]?.[name] ?? null,
         installCmd: sanitizeInstallCmd(item.install),
         sourceFile: safePreviewPath(item.sourceFile, slug),
         autoOpen: Boolean(sidecars.open?.[slug]?.[name]),

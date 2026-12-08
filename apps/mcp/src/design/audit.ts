@@ -7,10 +7,14 @@
 // template literals, no `${`. Bump AUDIT_VERSION whenever the output shape changes; checks.ts
 // reads the same shape (AuditReport).
 
-export const AUDIT_VERSION = "kesai-audit/13";
+export const AUDIT_VERSION = "kesai-audit/14";
 
 const SOURCE = String.raw`(() => {
-  const VERSION = "kesai-audit/13";
+  const VERSION = "kesai-audit/14";
+  for (const an of (document.getAnimations ? document.getAnimations() : [])) {
+    const it = an.effect && an.effect.getComputedTiming && an.effect.getComputedTiming().iterations;
+    if (it !== Infinity) { try { an.finish(); } catch {} }
+  }
   const W = innerWidth, H = innerHeight;
   const root = document.documentElement;
   const scopeSel = typeof globalThis.__kesaiAuditRoot === "string" && globalThis.__kesaiAuditRoot.trim() ? globalThis.__kesaiAuditRoot.trim() : null;
@@ -24,7 +28,7 @@ const SOURCE = String.raw`(() => {
   const st = (el) => { let s = styles.get(el); if (!s) { s = getComputedStyle(el); styles.set(el, s); } return s; };
   const px = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
   const r1 = (n) => Math.round(n * 10) / 10;
-  const per = (a, b) => r1((a / Math.max(b, 1)) * 1000);
+  const per = (a, b) => Math.min(1000, Math.max(0, r1((a / Math.max(b, 1)) * 1000)));
   const bump = (m, k, by) => m.set(k, (m.get(k) || 0) + (by === undefined ? 1 : by));
   const top = (m, n) => Array.from(m.entries()).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, c]) => [k, Math.round(c)]);
   const clip = (t, n) => (t || "").trim().replace(/\s+/g, " ").slice(0, n);
@@ -35,6 +39,22 @@ const SOURCE = String.raw`(() => {
     return el.tagName.toLowerCase() + (el.id ? "#" + el.id : cls) + (t ? " " + JSON.stringify(t) : "");
   };
   const ex = (arr, el) => { if (arr.length < MAX_EX) arr.push(typeof el === "string" ? el : desc(el)); };
+  const esc = (v) => (window.CSS && CSS.escape ? CSS.escape(v) : v);
+  const sel = (el) => {
+    const parts = [];
+    for (let n = el; n && n.nodeType === 1 && n !== document.body && n !== root && parts.length < 4; n = n.parentElement) {
+      let p = n.tagName.toLowerCase();
+      if (n.id) { parts.unshift(p + "#" + esc(n.id).slice(0, 32)); break; }
+      const c = typeof n.className === "string" && n.className.trim() ? n.className.trim().split(/\s+/)[0] : "";
+      if (c) p += "." + esc(c).slice(0, 28);
+      else if (n.parentElement) { const same = Array.from(n.parentElement.children).filter((k) => k.tagName === n.tagName); if (same.length > 1) p += ":nth-of-type(" + (same.indexOf(n) + 1) + ")"; }
+      parts.unshift(p);
+    }
+    return parts.join(" > ") || el.tagName.toLowerCase();
+  };
+  const box = (r) => "[" + Math.round(r.left + scrollX) + "," + Math.round(r.top + scrollY) + " " + Math.round(r.width) + "×" + Math.round(r.height) + "]";
+  const at = (el) => sel(el) + " " + box(el.getBoundingClientRect());
+  const ex2 = (arr, s) => { if (arr.length < 3) arr.push(s.slice(0, 220)); };
 
   // Colour: normalise any CSS colour syntax (oklch, color-mix, hsl...) through a 1px canvas.
   const cv = document.createElement("canvas"); cv.width = cv.height = 1;
@@ -84,6 +104,17 @@ const SOURCE = String.raw`(() => {
       if (s.backgroundImage && s.backgroundImage !== "none" && n !== el) return null;
       const c = rgba(s.backgroundColor);
       if (c) { layers.push(c); if (c.a >= 0.99) break; }
+      const nr = rects.get(n);
+      for (const pe of ["::before", "::after"]) {
+        const ps = getComputedStyle(n, pe);
+        if (ps.content === "none" || ps.content === "normal") continue;
+        if (ps.position !== "absolute" && ps.position !== "fixed") continue;
+        if (nr && px(ps.width) > 0 && px(ps.width) < 0.5 * nr.width) continue;
+        if (ps.backgroundImage && ps.backgroundImage !== "none") return null;
+        const pc = rgba(ps.backgroundColor);
+        if (pc && pc.a >= 0.35) { layers.push(pc); if (pc.a >= 0.99) break; }
+      }
+      if (layers.length && layers[layers.length - 1].a >= 0.99) break;
     }
     let bg = { r: 255, g: 255, b: 255, a: 1 };
     for (let i = layers.length - 1; i >= 0; i--) bg = over(layers[i], bg);
@@ -94,15 +125,17 @@ const SOURCE = String.raw`(() => {
   // Visible elements -----------------------------------------------------------------------------
   const skipTag = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|META|LINK|BR|WBR|IMG|VIDEO|CANVAS|IFRAME|PICTURE|SOURCE|OPTION)$/;
   const QUOTED = "code,pre,samp,kbd,q";
-  const visible = [], rects = new Map();
-  let revealHidden = 0;
+  const visible = [], rects = new Map(), largestCands = [];
+  let revealHidden = 0, shadowRoots = 0, textElsTotal = 0;
   // Reproduction surfaces (a demo or proof that clones an original to be scored against it) copy
   // the original's density and type on purpose: they're left out of every check, and reported.
   const REPRO = "[data-kesai-reproduction]";
   const reproRoots = Array.from(document.querySelectorAll(REPRO)).filter((el) => !el.parentElement?.closest(REPRO) && el.getBoundingClientRect().width >= 1);
   let reproChars = 0;
   const mine = (sel) => Array.from((scopeEl || document).querySelectorAll(sel)).filter((el) => !reproRoots.length || !el.closest(REPRO));
+  const directText = (el) => { let t = ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.nodeValue; return t.replace(/\s+/g, " ").trim(); };
   for (const el of all.slice(0, MAX)) {
+    if (el.shadowRoot) shadowRoots++;
     if (skipTag.test(el.tagName) || el instanceof SVGElement) continue;
     if (el.closest("[data-kesai-ignore]")) continue;
     const r = el.getBoundingClientRect();
@@ -114,6 +147,11 @@ const SOURCE = String.raw`(() => {
     if (el.closest("details:not([open]) > :not(summary)")) continue;
     const s = st(el);
     if (s.visibility === "hidden") continue;
+    const dt = directText(el);
+    if (dt && !el.closest("[aria-hidden=true],[hidden],dialog:not([open])")) {
+      textElsTotal++;
+      largestCands.push([r1(px(s.fontSize)), clip(dt, 60)]);
+    }
     if (px(s.opacity) < 0.05) { if (r.width >= 100 && r.height >= 30 && clip(el.textContent, 40).length > 10 && !el.closest("[aria-hidden=true],[hidden],dialog:not([open])")) revealHidden++; continue; }
     visible.push(el); rects.set(el, r);
   }
@@ -137,7 +175,6 @@ const SOURCE = String.raw`(() => {
     for (const f of inside) f.removeAttribute(PSEUDO_OFF);
     return w;
   };
-  const directText = (el) => { let t = ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.nodeValue; return t.replace(/\s+/g, " ").trim(); };
   const isHeading = (el) => el && (/^H[1-3]$/.test(el.tagName) || (rects.has(el) && px(st(el).fontSize) >= 24 && px(st(el).fontWeight) >= 500));
   const inTabs = (el) => !!el.closest("[role=tab],[role=tablist],[aria-selected=true],[aria-current],progress,meter,[role=progressbar],[role=slider],nav");
   const words = (t) => (t || "").toLowerCase().match(/[a-z0-9]+/g) || [];
@@ -166,7 +203,7 @@ const SOURCE = String.raw`(() => {
   let textChars = 0, smallChars = 0, upperChars = 0, monoChars = 0, headChars = 0, serifHead = 0, tightBody = 0;
   let centered = 0, flush = 0, tightLeading = 0, greyOnTint = 0, italicDisplay = 0, titleCase = 0, titleCands = 0, slogans = 0, arrowLinks = 0;
   let checked = 0, fails = 0, longLines = 0, sepDots = 0, bareDeltas = 0, emoji = 0, eyebrows = 0, indices = 0, paragraphs = 0;
-  const worst = [], smallEx = [], eyebrowEx = [], deltaEx = [], emojiEx = [];
+  const worst = [], smallEx = [], eyebrowEx = [], deltaEx = [], emojiEx = [], longLineEx = [];
   const emojiRe = /\p{Extended_Pictographic}/u;
   const deltaRe = /^[↑↓▲▼↗↘⬆⬇]\s?[+−-]?\d|^[+−-]\d+(?:[.,]\d+)?\s?%$/;
   for (const el of visible) {
@@ -190,7 +227,7 @@ const SOURCE = String.raw`(() => {
       if (kicker) { eyebrows++; ex(eyebrowEx, el); }
     }
     if (/^0\d(\s|$|\s*[\/.—–-])/.test(t) && n <= 40) indices++;
-    if (!el.closest(QUOTED)) sepDots += Math.max(0, (t.match(/[·•∙]/g) || []).length - (/^[·•∙]/.test(t) ? 1 : 0));
+    if (!el.closest(QUOTED)) { const u = t.replace(/[·•∙]{2,}/g, ""); sepDots += Math.max(0, (u.match(/[·•∙]/g) || []).length - (/^[·•∙]/.test(u) ? 1 : 0)); }
     if (deltaRe.test(t) && f && !rgba(s.backgroundColor) && !(el.parentElement && rgba(st(el.parentElement).backgroundColor) && rects.get(el.parentElement).height <= 32)) { bareDeltas++; ex(deltaEx, el); }
     if (emojiRe.test(t) && el.closest("h1,h2,h3,h4,h5,h6,button,a,label,th,summary,legend,nav,[role=button],[role=tab]")) { emoji++; ex(emojiEx, el); }
     if (el.tagName === "P" && words(t).length >= 20) paragraphs++;
@@ -205,7 +242,10 @@ const SOURCE = String.raw`(() => {
     }
     if (isHeading(el) && /^[A-Z][\w' ]{2,24}\.\s+[A-Z][\w' ]{2,24}\.?$/.test(t)) slogans++;
     if (el.closest("a,button") && /(→|›|»|->)\s*$/.test(t)) arrowLinks++;
-    if ((el.tagName === "P" || el.tagName === "LI") && !/flex|grid/.test(s.display) && n >= 120 && rects.get(el).width / (px(s.fontSize) * 0.5) > 90) longLines++;
+    if ((el.tagName === "P" || el.tagName === "LI") && !/flex|grid/.test(s.display) && n >= 120) {
+      const ch = rects.get(el).width / (px(s.fontSize) * 0.5);
+      if (ch > 90) { longLines++; ex2(longLineEx, at(el) + " ~" + Math.round(ch) + "ch"); }
+    }
     if (fg && !el.closest("[disabled],[aria-disabled=true]")) {
       const bg = effBg(el);
       if (bg) {
@@ -225,25 +265,58 @@ const SOURCE = String.raw`(() => {
   // Heading blocks: subtitle stacks and echoes ---------------------------------------------------
   let subStacks = 0, echoes = 0, twoTone = 0, accentWord = 0, explainers = 0; const subEx = [], explEx = [];
   for (const h of visible.filter((el) => /^H[1-3]$/.test(el.tagName))) {
-    const hw = new Set(words(h.innerText).filter((w) => w.length > 3));
-    let subs = 0;
-    for (let sib = h.nextElementSibling; sib && !/^H[1-6]$/.test(sib.tagName) && subs < 4; sib = sib.nextElementSibling) {
-      if (!rects.has(sib) || sib.matches("button,a[href],input,table,ul,ol,img,svg,canvas,figure") || sib.querySelector("button,a[href],input,table,ul,ol,img,svg,canvas")) break;
-      const tw = words(sib.innerText);
-      if (!tw.length || tw.length > 60) break;
-      if (!subs && h.tagName !== "H1" && tw.length >= 5 && tw.length <= 30 && Array.from(sib.children).every((c) => st(c).display.startsWith("inline"))) { explainers++; ex(explEx, h); }
-      subs++;
-      if (hw.size >= 2 && tw.filter((w) => hw.has(w)).length / hw.size >= 0.6) { echoes++; ex(subEx, h); }
+    if (!h.closest("tr,[role=row],li,[role=listitem]")) {
+      const hw = new Set(words(h.innerText).filter((w) => w.length > 3));
+      let subs = 0;
+      for (let sib = h.nextElementSibling; sib && !/^H[1-6]$/.test(sib.tagName) && subs < 4; sib = sib.nextElementSibling) {
+        if (!rects.has(sib) || sib.matches("button,a[href],input,table,ul,ol,img,svg,canvas,figure") || sib.querySelector("button,a[href],input,table,ul,ol,img,svg,canvas")) break;
+        const tw = words(sib.innerText);
+        if (!tw.length || tw.length > 60) break;
+        if (!subs && h.tagName !== "H1" && tw.length >= 5 && tw.length <= 30 && Array.from(sib.children).every((c) => st(c).display.startsWith("inline"))) { explainers++; ex(explEx, h); }
+        subs++;
+        if (hw.size >= 2 && tw.filter((w) => hw.has(w)).length / hw.size >= 0.6) { echoes++; ex(subEx, h); }
+      }
+      if (subs >= 2) { subStacks++; ex(subEx, h); }
     }
-    if (subs >= 2) { subStacks++; ex(subEx, h); }
     const spans = Array.from(h.querySelectorAll("span,em,strong,mark")).filter((c) => rects.has(c) && directText(c));
     if (spans.length && spans.some((c) => st(c).color !== st(h).color) && !spans.some((c) => family(rgba(st(c).color)))) twoTone++;
     const accSpans = spans.filter((c) => !rgba(st(c).backgroundColor) && ((family(rgba(st(c).color)) && st(c).color !== st(h).color) || (st(c).fontStyle === "italic" && st(h).fontStyle !== "italic") || /gradient/.test(st(c).backgroundImage)));
     accentWord += accSpans.length;
   }
 
+  // CSSOM scan: declared :focus-visible/:focus rules & fluid clamp()/vw spacing rules ------------
+  const fvSels = [], fluidSp = [];
+  const SP_KEYS = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginBottom", "rowGap", "columnGap"];
+  const SP_CSS = { paddingTop: /padding(?:-top|-block)?/, paddingRight: /padding(?:-right|-inline)?/, paddingBottom: /padding(?:-bottom|-block)?/, paddingLeft: /padding(?:-left|-inline)?/, marginTop: /margin(?:-top|-block)?/, marginBottom: /margin(?:-bottom|-block)?/, rowGap: /(?:row-)?gap/, columnGap: /(?:column-)?gap/ };
+  const FLUID_RE = /clamp\(|min\(|max\(|\d(?:\.\d+)?(?:vw|vh|vi|vb|vmin|vmax|cqi|cqw)/i;
+  const scanStyleRules = (rules) => {
+    if (!rules) return;
+    for (const u of Array.from(rules)) {
+      if (u.selectorText && u.style) {
+        const stxt = u.cssText || "";
+        if (/:focus(?:-visible)?\b/.test(u.selectorText) && !/outline\s*:\s*(?:none|0)\b/.test(u.style.outline || "") && ((u.style.outline && u.style.outline !== "none") || (u.style.outlineStyle && u.style.outlineStyle !== "none") || (u.style.boxShadow && u.style.boxShadow !== "none") || u.style.borderColor || u.style.backgroundColor || u.style.textDecoration)) {
+          for (const part of u.selectorText.split(",")) {
+            if (!/:focus(?:-visible)?\b/.test(part)) continue;
+            const base = part.replace(/:focus(?:-visible)?\b/g, "").trim();
+            if (base && fvSels.length < 120) fvSels.push(base);
+          }
+        }
+        if (FLUID_RE.test(stxt)) {
+          const decl = stxt.slice(stxt.indexOf("{"));
+          for (const k of SP_KEYS) {
+            if (new RegExp(SP_CSS[k].source + "\\s*:[^;]*(?:" + FLUID_RE.source + ")", "i").test(decl) && fluidSp.length < 160) fluidSp.push([u.selectorText, k]);
+          }
+        }
+      }
+      if (u.cssRules && u.cssRules.length) scanStyleRules(u.cssRules);
+    }
+  };
+  try { for (const sh of Array.from(document.styleSheets || [])) { try { scanStyleRules(sh.cssRules); } catch {} } } catch {}
+  const isFluidSp = (el, k) => fluidSp.some(([s, fk]) => fk === k && (() => { try { return el.matches(s); } catch { return false; } })());
+
   // Surfaces: colour, gradients, effects, radius, spacing, frames, marks -------------------------
-  const radii = new Map(), spacing = new Map(), shadowSet = new Set(), gradFams = new Set();
+  const radii = new Map(), radEx = new Map(), spacing = new Map(), shadowSet = new Set(), gradFams = new Set();
+  const glowEx = [], spOffEx = [];
   let surfaces = 0, pills = 0, shadows = 0, glows = 0, glass = 0, textGlow = 0, blobs = 0, patternBg = 0, gradN = 0, gradArea = 0, gradText = 0, gradPurple = false;
   let borderShadow = 0, hardShadows = 0, loops = 0;
   let infinite = 0, entrance = 0, slowT = 0, statusDots = 0, bareDots = 0, stripes = 0, hairlines = 0, iconTiles = 0, steppers = 0, badges = 0, rowBadges = 0, hypePills = 0, bulletIcons = 0;
@@ -271,11 +344,13 @@ const SOURCE = String.raw`(() => {
     if (surface && r.width >= 24 && r.height >= 16) {
       surfaces++;
       const pill = rad >= Math.min(r.width, r.height) / 2 - 1;
-      if (pill) pills++; else bump(radii, Math.round(rad));
-      // Role (full-width bars are structure, not shapes)
-      const ctl = el.matches("a,button,input,select,textarea,[role=button],[role=tab]") && r.height <= 56 && r.width <= 420;
-      const role = r.width >= 0.9 * W ? "" : ctl ? "control" : r.width >= 120 && r.height >= 48 ? "container" : "";
-      shapeEls.set(el, [Math.round(rad), pill, role]);
+      const rInt = Math.round(rad);
+      if (pill) pills++; else { bump(radii, rInt); if (rInt > 0) { const arr = radEx.get(rInt) || []; if (arr.length < 2) { arr.push(at(el)); radEx.set(rInt, arr); } } }
+      // Role (full-width bars are structure; buttons/links/table cells are never containers)
+      const isCtl = el.matches("a,button,input,select,textarea,[role=button],[role=tab]");
+      const ctl = isCtl && r.height <= 96 && r.width <= 420;
+      const role = r.width >= 0.9 * W ? "" : ctl ? "control" : (!isCtl && !/^(TH|TD)$/.test(el.tagName) && r.width >= 120 && r.height >= 48) ? "container" : "";
+      shapeEls.set(el, [rInt, pill, role]);
     }
     const dataEl = el.matches("table,[role=table],[role=grid],ul,ol,[role=list]");
     if ((allSides || ring || (s.boxShadow !== "none" && bg)) && r.width >= 160 && r.height >= (dataEl ? 36 : 64) && !/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el.tagName)) frames.add(el);
@@ -325,7 +400,7 @@ const SOURCE = String.raw`(() => {
       for (const part of s.boxShadow.split(/,(?![^(]*\))/)) {
         const c = rgba((part.match(colorRe) || [])[0]);
         const nums = (part.replace(colorRe, "").match(/-?\d+(?:\.\d+)?px/g) || []).map(px);
-        if (c && family(c) && c.a >= 0.2 && (nums[2] || 0) >= 8) { glows++; break; }
+        if (c && family(c) && c.a >= 0.2 && (nums[2] || 0) >= 8) { glows++; ex2(glowEx, at(el)); break; }
       }
     }
     if (/blur\((\d+)/.test(s.filter) && px(s.filter.split("blur(")[1]) >= 16 && area >= 10000 && (bgF || /gradient/.test(s.backgroundImage))) blobs++;
@@ -341,8 +416,12 @@ const SOURCE = String.raw`(() => {
       else entrance++;
     }
     if (/^(A|BUTTON)$/.test(el.tagName) && Math.max(0, ...s.transitionDuration.split(",").map((d) => px(d) * (d.indexOf("ms") >= 0 ? 1 : 1000))) > 400) slowT++;
-    for (const k of ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginBottom", "rowGap", "columnGap"]) {
-      const v = Math.round(px(s[k])); if (v > 0 && v < 200) bump(spacing, v);
+    for (const k of SP_KEYS) {
+      const v = Math.round(px(s[k]));
+      if (v > 0 && v < 200 && !isFluidSp(el, k)) {
+        bump(spacing, v);
+        if (v > 2 && v % 4 !== 0) ex2(spOffEx, at(el) + " " + k + "=" + v + "px");
+      }
     }
   }
 
@@ -503,9 +582,11 @@ const SOURCE = String.raw`(() => {
   ].filter(Boolean).length;
 
   // First viewport: does the main job show up before decoration? ---------------------------------
+  const isChrome = (el) => !!el.closest("nav,header,footer,aside,[role=navigation],[role=banner],[role=complementary]");
   const foldBtns = btns.filter(inFold);
   // Anchor-to-action: a first-viewport "#section" link and the buttons in the section it jumps to.
   const anchors = visible.filter((a) => a.matches("a[href^='#']") && inFold(a) && a.getAttribute("href").length > 1).slice(0, 6).map((a) => { const tg = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); return [clip(a.innerText, 40), tg ? Array.from(tg.querySelectorAll("button,a,[role=button]")).slice(0, 6).map((b) => clip(b.innerText || b.getAttribute("aria-label"), 40)).join(" | ") : ""]; });
+  const foldBtnLabels = Array.from(new Set([...foldBtns.filter((b) => !isChrome(b)), ...foldBtns.filter(isChrome)].map(label).filter(Boolean))).slice(0, 24);
   const filled = foldBtns.filter((b) => { const c = rgba(st(b).backgroundColor); return c && c.a > 0.5 && !!(family(c) || lum(c) < 0.06 || lum(c) > 0.9); });
   let summaryH = 0, gradFold = 0;
   for (const g of grids) if (g.fold && g.kind !== "card") { const r = rects.get(g.el); summaryH = Math.max(summaryH, Math.min(r.bottom + scrollY, H) - Math.max(r.top + scrollY, 0)); }
@@ -524,15 +605,21 @@ const SOURCE = String.raw`(() => {
 
   // Focus visibility (last: it moves focus) ------------------------------------------------------
   const snap = (el) => { const s = getComputedStyle(el); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderTopColor, s.backgroundColor, s.textDecorationLine].join("|"); };
+  const hasCssFocus = (el) => fvSels.some((q) => { try { return el.matches(q); } catch { return false; } });
   const prev = document.activeElement, sx = scrollX, sy = scrollY;
-  let tested = 0, noRing = 0, fv = false; const focusEx = [];
+  let tested = 0, noRing = 0, unv = 0, fv = false; const focusEx = [], unvEx = [];
   for (const el of interactive.slice(0, 40)) {
     const parent = el.parentElement, b0 = snap(el), p0 = parent ? snap(parent) : "";
-    el.focus({ preventScroll: true });
+    try { el.focus({ preventScroll: true, focusVisible: true }); } catch { el.focus({ preventScroll: true }); }
     if (document.activeElement !== el) continue;
     tested++;
-    if (el.matches(":focus-visible")) fv = true;
-    if (snap(el) === b0 && (!parent || snap(parent) === p0)) { noRing++; ex(focusEx, el); }
+    const matchedFv = el.matches(":focus-visible");
+    if (matchedFv) fv = true;
+    if (snap(el) === b0 && (!parent || snap(parent) === p0)) {
+      if (hasCssFocus(el)) { fv = true; }
+      else if (!matchedFv) { unv++; ex2(unvEx, at(el)); }
+      else { noRing++; ex(focusEx, el); }
+    }
     el.blur();
   }
   if (prev && prev.focus) prev.focus({ preventScroll: true });
@@ -540,22 +627,6 @@ const SOURCE = String.raw`(() => {
 
   // Overlap, occlusion and clipping ---------------------------------------------------------------
   // Evidence uses short CSS paths and page-coordinate rects [x,y w×h] so the agent can find the node.
-  const esc = (v) => (window.CSS && CSS.escape ? CSS.escape(v) : v);
-  const sel = (el) => {
-    const parts = [];
-    for (let n = el; n && n.nodeType === 1 && n !== document.body && n !== root && parts.length < 4; n = n.parentElement) {
-      let p = n.tagName.toLowerCase();
-      if (n.id) { parts.unshift(p + "#" + esc(n.id).slice(0, 32)); break; }
-      const c = typeof n.className === "string" && n.className.trim() ? n.className.trim().split(/\s+/)[0] : "";
-      if (c) p += "." + esc(c).slice(0, 28);
-      else if (n.parentElement) { const same = Array.from(n.parentElement.children).filter((k) => k.tagName === n.tagName); if (same.length > 1) p += ":nth-of-type(" + (same.indexOf(n) + 1) + ")"; }
-      parts.unshift(p);
-    }
-    return parts.join(" > ") || el.tagName.toLowerCase();
-  };
-  const box = (r) => "[" + Math.round(r.left + scrollX) + "," + Math.round(r.top + scrollY) + " " + Math.round(r.width) + "×" + Math.round(r.height) + "]";
-  const at = (el) => sel(el) + " " + box(el.getBoundingClientRect());
-  const ex2 = (arr, s) => { if (arr.length < 3) arr.push(s.slice(0, 220)); };
   const LAYER = "dialog[open],[role=dialog],[role=alertdialog],[aria-modal=true],[role=menu],[role=menubar] [aria-expanded=true]+*,[role=listbox],[role=tooltip],[popover],[data-state=open],[data-open],[data-headlessui-state~=open],[class*=dropdown],[class*=popover],[class*=tooltip],[class*=toast],[class*=menu-panel]";
   const layerSet = new Set();
   for (const t of mine("[aria-expanded=true]")) {
@@ -924,15 +995,16 @@ const SOURCE = String.raw`(() => {
     prices.push([Math.round(r.left), Math.round(r.top + scrollY), r1(size), clip(ctx || t, 16)]);
   }
 
-  // The largest type on the page and what it says, for checking a committed hero figure.
-  const largest = visible.filter((el) => directText(el) && shown(el)).map((el) => [r1(px(st(el).fontSize)), clip(directText(el), 60)]).sort((a, b) => b[0] - a[0]).slice(0, 5);
+  // The largest type on the page and what it says (includes scroll-animated text regardless of opacity).
+  const largest = largestCands.sort((a, b) => b[0] - a[0]).slice(0, 5);
 
   // 7) Page overflow source, images, failed requests.
+  const offScr = (el, r) => !!el.closest("[aria-hidden=true],[inert]") || r.right <= 0 || r.left < -1000 || (r.width <= 2 && r.height <= 2);
   const overXEx = [];
   if (root.scrollWidth > W + 1) {
     for (const el of visible) {
       const r = rects.get(el);
-      if (r.right <= W + 1 || pinned(el)) continue;
+      if (r.right <= W + 1 || pinned(el) || offScr(el, r)) continue;
       const p = el.parentElement, pr = p && rects.get(p);
       if (pr && pr.right > W + 1 && p !== document.body) continue;
       let inScroller = false; for (let n = p; n && n !== document.body; n = n.parentElement) if (/auto|scroll|hidden|clip/.test(st(n).overflowX)) inScroller = true;
@@ -948,14 +1020,14 @@ const SOURCE = String.raw`(() => {
     }
   }
   const overTextEx = [];
-  for (const el of visible) { const s = st(el); if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) ex2(overTextEx, at(el) + " content " + ownScrollW(el) + "px in " + el.clientWidth + "px"); }
+  let overflowText = 0;
   const tail = (u) => (u || "").split(/[?#]/)[0].split("/").slice(-2).join("/").slice(-60);
   const brokenEx = [], distortEx = [], cropEx = [];
-  let distorted = 0, cropped = 0;
+  let brokenImages = 0, distorted = 0, cropped = 0;
   for (const im of mine("img")) {
     const r = im.getBoundingClientRect();
     if (r.width < 1 || st(im).visibility === "hidden") continue;
-    if (im.complete && im.naturalWidth === 0) { ex2(brokenEx, sel(im) + " " + box(r) + " src " + tail(im.currentSrc || im.src)); continue; }
+    if (im.complete && im.naturalWidth === 0) { brokenImages++; ex2(brokenEx, sel(im) + " " + box(r) + " src " + tail(im.currentSrc || im.src)); continue; }
     if (!im.complete || !im.naturalWidth || r.width < 24 || r.height < 24 || /\.svg(\?|$)/i.test(im.currentSrc || im.src)) continue;
     const s = st(im);
     const cw = r.width - px(s.paddingLeft) - px(s.paddingRight) - px(s.borderLeftWidth) - px(s.borderRightWidth);
@@ -987,9 +1059,10 @@ const SOURCE = String.raw`(() => {
   }
   // Headings: level skips, rhythm, stragglers; polish details -------------------------------------
   let skipped = 0, rhythm = 0, stragglers = 0, prevLevel = 0;
+  const headEx = [];
   for (const h of visible.filter((el) => /^H[1-6]$/.test(el.tagName))) {
     const lvl = Number(h.tagName[1]);
-    if (prevLevel && lvl > prevLevel + 1) skipped++;
+    if (prevLevel && lvl > prevLevel + 1) { skipped++; ex2(headEx, at(h) + " skipped H" + prevLevel + "→H" + lvl); }
     prevLevel = lvl;
     if (lvl <= 3) {
       const prevEl = h.previousElementSibling, nextEl = h.nextElementSibling, hr = rects.get(h);
@@ -998,25 +1071,32 @@ const SOURCE = String.raw`(() => {
         if (above >= 0 && below > 0 && above < below) rhythm++;
       }
       const tn = Array.from(h.childNodes).filter((n) => n.nodeType === 3 && n.nodeValue.trim()).pop();
-      if (tn) { const rg = document.createRange(); rg.selectNodeContents(tn); const lines = Array.from(rg.getClientRects()); const last = lines[lines.length - 1]; if (lines.length >= 2 && last && last.width < 0.18 * hr.width && !/\s/.test(tn.nodeValue.trim().slice(-Math.ceil(tn.nodeValue.trim().length * 0.25)).trim())) stragglers++; }
+      if (tn) { const rg = document.createRange(); rg.selectNodeContents(tn); const lines = Array.from(rg.getClientRects()); const last = lines[lines.length - 1]; if (lines.length >= 2 && last && last.width < 0.18 * hr.width && !/\s/.test(tn.nodeValue.trim().slice(-Math.ceil(tn.nodeValue.trim().length * 0.25)).trim())) { stragglers++; ex2(headEx, at(h) + " straggler"); } }
     }
   }
-  let crushed = 0; const crushedEx = [];
-  let justified = 0, cramped = 0, bounce = 0, wideTrack = 0, overflowText = 0, halos = 0, blobShapes = 0, flushCards = 0;
+  let crushed = 0; const crushedEx = [], crampedEx = [];
+  let justified = 0, cramped = 0, bounce = 0, wideTrack = 0, halos = 0, blobShapes = 0, flushCards = 0;
   for (const el of visible) {
     const s = st(el), r = rects.get(el);
     if (s.textAlign === "justify" && directText(el).length > 40) justified++;
-    if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth < 56 && (s.textOverflow === "ellipsis" || s.overflow !== "visible") && clip(el.textContent, 40).length >= 4) { crushed++; ex(crushedEx, el); }
+    if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth < 56 && (s.textOverflow === "ellipsis" || s.overflow !== "visible") && clip(el.textContent, 40).length >= 4 && !offScr(el, r)) { crushed++; ex(crushedEx, el); }
     // icon buttons with a count badge aren't cramped text
-    if (/^(BUTTON|A)$/.test(el.tagName) && rgba(s.backgroundColor) && (px(s.paddingLeft) < 8 || r.height < 26) && clip(el.innerText, 2) && !(el.querySelector("svg,img") && /^\d{1,3}\+?$/.test(clip(el.innerText, 8)))) cramped++;
+    if (/^(BUTTON|A)$/.test(el.tagName) && rgba(s.backgroundColor) && (px(s.paddingLeft) < 8 || r.height < 26) && clip(el.innerText, 2) && !(el.querySelector("svg,img") && /^\d{1,3}\+?$/.test(clip(el.innerText, 8)))) { cramped++; ex2(crampedEx, at(el) + " pad=" + Math.round(px(s.paddingLeft)) + "px h=" + Math.round(r.height) + "px"); }
     if (/cubic-bezier\([^)]*,\s*(1\.[1-9]|[2-9])/.test(s.transitionTimingFunction + s.animationTimingFunction)) bounce++;
     if (s.textTransform !== "uppercase" && px(s.letterSpacing) > 0.1 * px(s.fontSize) && directText(el).length > 12) wideTrack++;
-    if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) overflowText++;
+    if (directText(el) && s.overflow === "visible" && el.clientWidth > 0 && ownScrollW(el) > el.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !offScr(el, r)) {
+      let textFits = false;
+      if (el.querySelector("svg")) {
+        let maxW = 0;
+        for (const tn of el.childNodes) if (tn.nodeType === 3 && tn.nodeValue.trim()) { const rg = document.createRange(); rg.selectNodeContents(tn); maxW = Math.max(maxW, rg.getBoundingClientRect().width); }
+        if (maxW <= el.clientWidth + 2) textFits = true;
+      }
+      if (!textFits) { overflowText++; ex2(overTextEx, at(el) + " content " + ownScrollW(el) + "px in " + el.clientWidth + "px"); }
+    }
     if (/radial-gradient/.test(s.backgroundImage) && r.width * r.height >= 40000 && (s.backgroundImage.match(colorRe) || []).some((m) => family(rgba(m)))) halos++;
     if (/path\(|polygon\(.{40,}/.test(s.clipPath) || /%.*%.*\/.*%/.test(s.borderRadius)) blobShapes++;
     if (frames.has(el) && (r.left < 2 || r.right > W - 2) && r.width < W - 4 && !inMarquee(el)) flushCards++;
   }
-  const brokenImages = mine("img").filter((im) => im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 0).length;
 
   // Readability (v8): line length, label columns, repeated text, contradicted empty states, media fill, crammed side panels.
   let measOver = 0, measMax = 0, nMeas = 0, gapRows = 0, gapWide = 0, gapMax = 0, emptyLies = 0, bands = 0, blurFill = 0, crammed = 0;
@@ -1302,18 +1382,18 @@ const SOURCE = String.raw`(() => {
   pseudoOff.remove();
   const cleanUrl = ((location.origin && location.origin !== "null" ? location.origin : "") + (location.pathname || "")).slice(0, 160);
   return JSON.stringify({
-    v: VERSION, url: cleanUrl, title: document.title.slice(0, 80),
+    v: VERSION, shareUnit:"permille", url: cleanUrl, title: document.title.slice(0, 80),
     vp: { w: W, h: H }, page: { h: pageH }, theme: lum(bodyBg) < 0.18 ? "dark" : "light",
     elements: all.length, truncated: all.length > MAX, textChars,
     type: { sizes: top(sizes, 16), weights: top(weights, 6), families: top(fams, 5), bodyPx: (top(sizes, 1)[0] || [null])[0], h1Px: h1 && rects.has(h1) ? r1(px(st(h1).fontSize)) : null,
       small: per(smallChars, textChars), smallExamples: smallEx, upper: per(upperChars, textChars), mono: per(monoChars, textChars), serifHeadings: per(serifHead, headChars), italicDisplay, tightBody, tightLeading, twoTone, accentWord, h1Share, titleCase: per(titleCase, titleCands), largest },
-    text: { centered: per(centered, textChars), flush, slogans, arrowLinks, heroPill: pillText, eyebrows, eyebrowExamples: eyebrowEx, indices, subStacks, subExamples: subEx, echoes, explainers, explainerExamples: explEx, paragraphs, longLines, ...copy },
+    text: { centered: per(centered, textChars), flush, slogans, arrowLinks, heroPill: pillText, eyebrows, eyebrowExamples: eyebrowEx, indices, subStacks, subExamples: subEx, echoes, explainers, explainerExamples: explEx, paragraphs, longLines, longLineExamples: longLineEx, ...copy },
     color: { families: famRows.slice(0, 10) },
     gradients: { n: gradN, area: per(gradArea, pageArea), text: gradText, purple: gradPurple, families: Array.from(gradFams) },
-    effects: { borderShadow, hardShadows, loops, shadows, distinctShadows: shadowSet.size, glows, glass, textGlow, blobs, patternBg, infinite, entrance, revealHidden, slowTransitions: slowT },
+    effects: { borderShadow, hardShadows, loops, shadows, distinctShadows: shadowSet.size, glows, glowExamples: glowEx, glass, textGlow, blobs, patternBg, infinite, entrance, revealHidden, slowTransitions: slowT },
     shape: { surfaces, pills, radius: radiusTop, topRadiusShare: surfaces ? per(radiusTop.length ? radiusTop[0][1] : 0, surfaces - pills) : 0,
-      roles: { controls: top(roleR.control, 5), containers: top(roleR.container, 5), ctl: roleN.control, box: roleN.container }, offCorner, cornerEx },
-    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp), off: Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).sort((a, b) => b[1] - a[1]).slice(0, 5), total: sumSp, all: top(spacing, 40) },
+      roles: { controls: top(roleR.control, 5), containers: top(roleR.container, 5), ctl: roleN.control, box: roleN.container }, offCorner, cornerEx, radiusExamples: Object.fromEntries(Array.from(radEx.entries()).slice(0, 10)) },
+    spacing: { values: top(spacing, 14), distinct: spacing.size, off4: per(Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).reduce((a, [, c]) => a + c, 0), sumSp), off: Array.from(spacing.entries()).filter(([v]) => v > 2 && v % 4 !== 0).sort((a, b) => b[1] - a[1]).slice(0, 5), total: sumSp, all: top(spacing, 40), off4Examples: spOffEx },
     frames: { n: frames.size, nested, nestedData, examples: nestedEx, cardedShare: per(cardedArea, Math.max(mr.width * Math.max(mr.height, H), 1)), fieldCards },
     marks: { sepDots, statusDots, bareDots, dotExamples: dotEx, stripes, stripeExamples: stripeEx, hairlines, iconTiles, tileExamples: tileEx, bulletIcons, steppers, bareDeltas, deltaExamples: deltaEx, emoji, emojiExamples: emojiEx, sparkles },
     badges: { n: badges, hues: badgeFams.size, inRows: rowBadges, hype: hypePills, examples: badgeEx },
@@ -1322,8 +1402,8 @@ const SOURCE = String.raw`(() => {
     tables: { numeric, tabular, mixedCols },
     contrast: { checked, fails, greyOnTint, worst: worst.slice(0, 4), apca: { low: apcaLow, share: per(apcaChars, textChars), examples: apcaEx } },
     targets: { n: interactive.length, under24, under44, examples: targetEx, examples44: target44Ex },
-    focus: { tested, none: noRing, fv, examples: focusEx },
-    fold: { buttons: foldBtns.slice(0, 8).map(label).filter(Boolean), anchors, filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
+    focus: { tested, none: noRing, fv, unverified: unv, examples: focusEx, unverifiedExamples: unvEx },
+    fold: { buttons: foldBtnLabels, anchors, filled: filled.length, headings: firstFold.filter((el) => /^H[1-3]$/.test(el.tagName)).slice(0, 4).map((el) => clip(el.innerText, 60)), firstControlY, summaryCardsH: Math.round(summaryH), gradientShare: per(gradFold, W * H) },
     style: { warmNeutralBg: warmNeutral, bigImages, lucide: svgs.filter((g) => /lucide/.test(cls(g))).length, svgIcons: svgs.length, landingTemplate: landing, dashboardTemplate: dashboard },
     visuals: { canvases, canvasArea: per(cPx, W * H), videos, largeSvgs, mediumImages, mediaCount: bigImages + canvases + videos + largeSvgs, marqueeTracks: marqueeSet.size, reducedMotionSafe: rmSafe, totalSections, mediaSections },
     layout: { overflowX: root.scrollWidth > W + 1, overflowXBy: Math.max(0, root.scrollWidth - W), overflowXExamples: overXEx, overflowText, overflowTextExamples: overTextEx, flushCards, brokenImages, brokenImageExamples: brokenEx, distorted, distortedExamples: distortEx, cropped, croppedExamples: cropEx, crushed, crushedExamples: crushedEx },
@@ -1333,22 +1413,100 @@ const SOURCE = String.raw`(() => {
     truncation: { n: truncated, identity: truncatedIdentity, examples: truncEx },
     prices,
     resources: { failed: failedRes.length, examples: resEx },
-    headings: { skipped, rhythm, stragglers },
-    polish: { justified, cramped, bounce, wideTrack, halos, blobShapes },
+    headings: { skipped, rhythm, stragglers, examples: headEx },
+    polish: { justified, cramped, crampedExamples: crampedEx, bounce, wideTrack, halos, blobShapes },
     read: { measure: { over: measOver, max: measMax, examples: measEx }, labelGap: { rows: gapRows, wide: gapWide, max: gapMax, examples: gapEx }, repeats: { n: repeated.length, examples: repEx },
       emptyClaims: { n: emptyLies, examples: emptyEx }, media: { bands, blur: blurFill, examples: mediaEx }, panels: { crammed, examples: panelEx },
       disclosure: { n: discN, vague: discVague, examples: discEx }, commands: { n: cmdN, wraps: cmdWrap, noCopy: cmdNoCopy, examples: cmdEx } },
     gate: { flatHeads: { n: flatN, same: sameN, h2: h2N, body: gBody, examples: flatEx }, sub13: { chars: sub13, examples: sub13Ex }, cutCopy: { n: cutCopyN, examples: cutCopyEx }, cutCaptions: { n: cutCapN, examples: cutCapEx }, pairs: { n: pairN, examples: pairEx }, surfaces: { n: surfN, examples: surfEx }, jumps: gJumps, filled: gPrimary.length, farControls: { n: farN, examples: farEx }, labelCols: { lists: colLists, xs: colXs }, twice: { n: twiceN, examples: twiceEx }, primary44: { n: primary44, examples: primary44Ex }, claims: { empty: claimEmpty, counts: claimCounts, items: claimItems } },
     quality: { ghostBorders, ghostFields, ghostExamples: ghostEx, rhythm: { gaps, near: gapNear, examples: qGapEx }, thumbs, thumbExamples: thumbEx, align: { near: nearAlign, examples: alignEx }, headings: { widows, orphans: orphanHeads, examples: headBreakEx }, focusDom: { positiveTabindex: posTab, reordered, examples: reorderEx } },
     scope: { reproduction: { regions: reproRoots.length, names: reproRoots.slice(0, 4).map((el) => clip(el.getAttribute("data-kesai-reproduction") || el.getAttribute("aria-label") || el.id || el.tagName.toLowerCase(), 40)), share: per(reproChars, reproChars + textChars) } },
+    coverage: { textElements: textElsTotal, contrastChecked: checked },
+    shadowRoots,
   });
 })()`;
 
-/** The audit as served: indentation stripped (~20% smaller), still readable. */
-export const AUDIT_SCRIPT = SOURCE.split("\n")
-  .map((l) => l.trim())
-  .filter((l) => l && !l.startsWith("//"))
-  .join("\n");
+/** Compact JS whitespace outside string and regex literals while preserving operator readability. */
+function compactJs(code: string): string {
+  let out = "";
+  let i = 0;
+  let prev = "";
+  while (i < code.length) {
+    const ch = code[i] ?? "";
+    // String literals ("..." or '...')
+    if (ch === '"' || ch === "'") {
+      const q = ch;
+      out += ch;
+      i++;
+      while (i < code.length) {
+        const c = code[i] ?? "";
+        out += c;
+        i++;
+        if (c === "\\" && i < code.length) {
+          out += code[i] ?? "";
+          i++;
+        } else if (c === q) break;
+      }
+      prev = q;
+      continue;
+    }
+    // Regex literals (/.../) when preceded by an expression-starting token
+    if (
+      ch === "/" &&
+      code[i + 1] !== "/" &&
+      code[i + 1] !== "*" &&
+      /[(=,:[!&|?;{+\-~*%^<>]|\breturn$/.test(prev)
+    ) {
+      out += ch;
+      i++;
+      let inClass = false;
+      while (i < code.length) {
+        const c = code[i] ?? "";
+        out += c;
+        i++;
+        if (c === "\\" && i < code.length) {
+          out += code[i] ?? "";
+          i++;
+        } else if (c === "[") inClass = true;
+        else if (c === "]") inClass = false;
+        else if (c === "/" && !inClass) break;
+      }
+      prev = "/";
+      continue;
+    }
+    // Drop redundant spaces around punctuation/operators outside strings & regexes
+    // (preserving `+=` and `if (` spacing for readability/assertions).
+    if (ch === " ") {
+      const next = code[i + 1] ?? "";
+      const prev2 = out.slice(-2);
+      const next2 = code.slice(i + 1, i + 3);
+      const preserve =
+        prev2 === "+=" ||
+        next2 === "+=" ||
+        (next === "(" && /\bif$/.test(out)) ||
+        (prev === ")" && next !== ")" && next !== ";" && next !== "," && next !== "}");
+      if (
+        !preserve &&
+        (/[,;:{([?=&|<>!]/.test(prev) || /[,;:})\]]/.test(next) || /[=&|<>?]/.test(next))
+      ) {
+        i++;
+        continue;
+      }
+    }
+    out += ch;
+    if (ch !== " " && ch !== "\n" && ch !== "\t") prev = ch;
+    i++;
+  }
+  return out;
+}
+
+/** The audit as served: indentation and excess punctuation whitespace stripped, still readable. */
+export const AUDIT_SCRIPT = compactJs(
+  SOURCE.split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("//"))
+    .join("\n"),
+);
 
 /** Public URL path of the script on the MCP origin (see app.ts). */
 export const AUDIT_PATH = "/design/audit.js";
