@@ -8,6 +8,7 @@
     "./types": "./src/types.ts",
     "./sites": "./src/sites.ts",
     "./kit-hash": "./src/kit-hash.ts",
+    "./kit-frame": "./src/kit-frame.ts",
     "./design-playbook": "./src/design-playbook.ts"
   },
   "scripts": {

@@ -38,6 +38,7 @@ import { sitePath } from "./sites.ts";
 import {
   deepOf,
   gradesOf,
+  kitPreviewOf,
   kitRendersOf,
   type PartKit,
   shownGrade,
@@ -345,6 +346,7 @@ function teardownOf(
   return {
     source: part.source,
     kit: part.kit ?? null,
+    preview: kitPreviewOf(part.kit, (key) => asset(key)),
     verification: part.verification ?? null,
     kitRenders: part.kit ? kitRendersOf(part.verification?.renders ?? [], states, asset) : [],
     states,

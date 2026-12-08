@@ -109,6 +109,24 @@ export interface GradedMatch {
   diff: MatchDiff;
 }
 
+/** The kit's poster, with image URLs in place of stored keys. */
+export type KitPreviewView = NonNullable<PartKit["preview"]>;
+
+/** Null unless every picture resolves: a half-poster would leave a blank box. */
+export function kitPreviewOf(
+  kit: PartKit | null | undefined,
+  asset: (key: string) => string,
+): KitPreviewView | null {
+  if (!kit?.preview) return null;
+  const urls = (f: KitPreviewView["desktop"]) => ({
+    ...f,
+    light: asset(f.light),
+    dark: asset(f.dark),
+  });
+  const view = { desktop: urls(kit.preview.desktop), phone: urls(kit.preview.phone) };
+  return Object.values(view).every((f) => f.light && f.dark) ? view : null;
+}
+
 /** The kit rendered in one state, set beside the original's capture in "Check it". */
 export interface KitRender extends StateImage {
   state: PartState;
@@ -154,6 +172,8 @@ export function kitRendersOf(
 export interface TeardownPart {
   source: PartSource;
   kit: PartKit | null;
+  /** The running kit's poster, when one was captured. */
+  preview?: KitPreviewView | null;
   verification: PartVerification | null;
   /** The kit in each state, for "Check it" (the verification's renders). */
   kitRenders: KitRender[];

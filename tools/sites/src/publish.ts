@@ -331,6 +331,13 @@ async function main() {
       rows.parts.flatMap((p) => (p.deep?.recordings ?? []).flatMap((r) => [r.file, ...r.frames])),
     )
     .concat(rows.parts.flatMap((p) => (p.verification?.renders ?? []).map((r) => r.key)))
+    .concat(
+      rows.parts.flatMap((p) =>
+        p.status === "hidden"
+          ? []
+          : Object.values(p.kit?.preview ?? {}).flatMap((f) => [f.light, f.dark]),
+      ),
+    )
     .concat(rows.sites.map((site) => site.logo?.key))
     .filter((k): k is string => Boolean(k) && !files.some((f) => f.key === k));
   if (missing.length)
