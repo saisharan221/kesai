@@ -11,7 +11,6 @@ import { type PartSpec, runPart } from "../../../src/partrun.ts";
 import { CHECKOUT, LOCK } from "../lock.ts";
 
 const SRC = "app/client/src";
-const PKG = "app/client/packages/design-system";
 
 const pause = (page: Page, ms = 600) => page.waitForTimeout(ms);
 const focusIn = (page: Page, sel: string) =>
@@ -169,7 +168,11 @@ const ENTRIES: Entry[] = [
     part: "app-cards",
     selector: ".t--workspace-section",
     ready: "[data-testid=t--app-card-name]",
-    source: [`${SRC}/components/common/Card.tsx`, "Card", /^(export default )?(const|function) Card\b/],
+    source: [
+      `${SRC}/components/common/Card.tsx`,
+      "Card",
+      /^(export default )?(const|function) Card\b/,
+    ],
     interactive: hover(".t--application-card >> nth=0", "Pointer on the Order desk tile"),
     keyboard: standing(".t--workspace-section"),
     tagged: ".t--application-card[data-kesai-src]",
@@ -179,7 +182,11 @@ const ENTRIES: Entry[] = [
     part: "widget-explorer",
     selector: ".t--widget-sidebar",
     ready: WIDGETS,
-    source: [`${SRC}/pages/Editor/widgetSidebar/UIEntitySidebar.tsx`, "UIEntitySidebar", /^function UIEntitySidebar\b/],
+    source: [
+      `${SRC}/pages/Editor/widgetSidebar/UIEntitySidebar.tsx`,
+      "UIEntitySidebar",
+      /^function UIEntitySidebar\b/,
+    ],
     interactive: filled(WIDGETS, "table", 'Searching "table" narrows the grid'),
     keyboard: standing(".t--widget-sidebar"),
     phone: false,
@@ -189,10 +196,19 @@ const ENTRIES: Entry[] = [
     part: "property-pane",
     selector: PROPS,
     ready: WIDGETS,
-    source: [`${SRC}/pages/Editor/PropertyPane/PropertyPaneView.tsx`, "PropertyPaneView", /^function PropertyPaneView\b/],
-    tagged: ".t--property-pane-view[data-kesai-src], .t--property-pane-sidebar .t--property-pane-view",
+    source: [
+      `${SRC}/pages/Editor/PropertyPane/PropertyPaneView.tsx`,
+      "PropertyPaneView",
+      /^function PropertyPaneView\b/,
+    ],
+    tagged:
+      ".t--property-pane-view[data-kesai-src], .t--property-pane-sidebar .t--property-pane-view",
     open: click("text=Marrow & Vale"),
-    interactive: filled(`${PROPS} input[placeholder^='Search for controls']`, "page", 'Searching "page" keeps matching controls'),
+    interactive: filled(
+      `${PROPS} input[placeholder^='Search for controls']`,
+      "page",
+      'Searching "page" keeps matching controls',
+    ),
     keyboard: standing(PROPS),
     phone: false,
   },
@@ -213,7 +229,11 @@ const ENTRIES: Entry[] = [
     part: "omnibar",
     selector: OMNI,
     ready: WIDGETS,
-    source: [`${SRC}/components/editorComponents/GlobalSearch/SearchModal.tsx`, "DocsSearchModal", /^function DocsSearchModal\b/],
+    source: [
+      `${SRC}/components/editorComponents/GlobalSearch/SearchModal.tsx`,
+      "DocsSearchModal",
+      /^function DocsSearchModal\b/,
+    ],
     open: openOmni,
     interactive: filled(`${OMNI} input`, "table", '"table" typed: matching entities are listed'),
     keyboard: overlay(OMNI, openOmni, "body"),
@@ -226,7 +246,11 @@ const ENTRIES: Entry[] = [
     part: "query-list",
     selector: TREE,
     ready: TABS,
-    source: [`${SRC}/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx`, "ListQuery", /ListQuery\b/],
+    source: [
+      `${SRC}/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx`,
+      "ListQuery",
+      /ListQuery\b/,
+    ],
     interactive: hover("[data-testid=t--entity-item-UpdateQuery]", "Pointer on UpdateQuery"),
     keyboard: standing(TREE),
     phone: false,
@@ -237,8 +261,15 @@ const ENTRIES: Entry[] = [
     part: "query-tabs",
     selector: ".t--action-bottom-pane-container",
     ready: TABS,
-    source: [`${SRC}/components/editorComponents/EntityBottomTabs.tsx`, "EntityBottomTabs", /EntityBottomTabs\b/],
-    interactive: hover(".t--action-bottom-pane-container [role=tab]:has-text('Response')", "Pointer on Response"),
+    source: [
+      `${SRC}/components/editorComponents/EntityBottomTabs.tsx`,
+      "EntityBottomTabs",
+      /EntityBottomTabs\b/,
+    ],
+    interactive: hover(
+      ".t--action-bottom-pane-container [role=tab]:has-text('Response')",
+      "Pointer on Response",
+    ),
     keyboard: standing(".t--action-bottom-pane-container"),
     phone: false,
     tagged: "[data-kesai-src*='EntityBottomTabs.tsx']",
@@ -261,7 +292,11 @@ const ENTRIES: Entry[] = [
     part: "invite-modal",
     selector: MODAL,
     ready: WIDGETS,
-    source: [`${SRC}/ce/pages/workspace/InviteUsersForm.tsx`, "InviteUsersForm", /^function InviteUsersForm\b/],
+    source: [
+      `${SRC}/ce/pages/workspace/InviteUsersForm.tsx`,
+      "InviteUsersForm",
+      /^function InviteUsersForm\b/,
+    ],
     open: click(SHARE),
     interactive: hover(`${MODAL} >> text=Manage users`, "Pointer on Manage users"),
     keyboard: overlay(MODAL, (page) => pressOn(page, SHARE), SHARE),
@@ -274,7 +309,11 @@ const ENTRIES: Entry[] = [
     part: "table-widget",
     selector: TABLE,
     ready: "text=Hollowfen Press",
-    source: [`${SRC}/widgets/TableWidgetV2/component/Table.tsx`, "Table", /^(export )?(function|const) Table\b/],
+    source: [
+      `${SRC}/widgets/TableWidgetV2/component/Table.tsx`,
+      "Table",
+      /^(export )?(function|const) Table\b/,
+    ],
     interactive: {
       state: "selected",
       note: "The third customer selected",
@@ -288,7 +327,11 @@ const ENTRIES: Entry[] = [
     part: "record-form",
     selector: FORM,
     ready: "text=Hollowfen Press",
-    source: [`${SRC}/widgets/JSONFormWidget/component/index.tsx`, "JSONFormComponent", /JSONFormComponent\b/],
+    source: [
+      `${SRC}/widgets/JSONFormWidget/component/index.tsx`,
+      "JSONFormComponent",
+      /JSONFormComponent\b/,
+    ],
     interactive: filled(`${FORM} input >> nth=0`, "Hollowfen & Sons", "The name edited"),
     keyboard: standing(FORM),
   },

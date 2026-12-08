@@ -1,0 +1,47 @@
+{
+  "site": "rocketchat",
+  "screen": "create-channel",
+  "part": "create-channel",
+  "title": "Rocket.Chat create channel dialog",
+  "description": "Rocket.Chat's Create channel dialog: name, topic, members, a private switch and folding advanced settings.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Rocket.Chat 9.1.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "focus-visible",
+      "note": "The member picker and the switch show a ring on Tab; Rocket.Chat's show none."
+    }
+  ],
+  "sourceFiles": ["apps/meteor/client/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx"],
+  "thirdParty": [
+    {
+      "package": "@rocket.chat/fuselage",
+      "version": "2.0.0",
+      "licence": "MIT",
+      "note": "Component structure, sizes and colour tokens. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    },
+    {
+      "package": "@rocket.chat/icons",
+      "version": "0.53.0",
+      "licence": "MIT",
+      "note": "Icon paths. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    }
+  ],
+  "dependencies": ["@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "rocketchat-create-channel.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "rocketchat-create-channel.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/rocketchat-create-channel.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <CreateChannelDialog onCreate={(channel) => \u2026} />.",
+  "theme": "Fuselage's colours as --rc-* variables on the component (light, and .dark), so your styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Rocket.Chat."
+}

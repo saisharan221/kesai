@@ -86,8 +86,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T03:44:00.225Z",
-  "kitHash": "kh1:sha256:a506a0524ff7bdbfd9ccc66b11e6948edb2796bd11c54ac9510d5512b21b24ad",
+  "checkedAt": "2026-12-08T03:47:36.454Z",
+  "kitHash": "kh1:sha256:67158b6f83bffb78749f5213368fc60619ae1321c586c680a8b447746a256e43",
   "renders": [
     {
       "state": "default",
@@ -149,15 +149,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T03:44:02.720Z"
+    "checkedAt": "2026-12-08T03:47:38.926Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4121/demo/?part=appsmith/invite-modal&closed",
-      "checkedAt": "2026-12-08T03:44:00.225Z",
-      "kitHash": "kh1:sha256:a506a0524ff7bdbfd9ccc66b11e6948edb2796bd11c54ac9510d5512b21b24ad",
+      "checkedAt": "2026-12-08T03:47:36.454Z",
+      "kitHash": "kh1:sha256:67158b6f83bffb78749f5213368fc60619ae1321c586c680a8b447746a256e43",
       "behaviour": {
         "passed": 7,
         "total": 7,
@@ -300,14 +300,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-08T03:44:02.696Z"
+        "checkedAt": "2026-12-08T03:47:38.909Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/appsmith/site.json",
-      "checkedAt": "2026-12-08T03:44:02.720Z",
+      "checkedAt": "2026-12-08T03:47:38.926Z",
       "behaviour": {
         "passed": 2,
         "total": 7,

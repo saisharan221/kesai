@@ -20,4 +20,5 @@
 export const cn = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 /** The ring every control shows on keyboard focus. */
-export const RING = "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4c5664]";
+export const RING =
+  "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4c5664]";

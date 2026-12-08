@@ -29,9 +29,7 @@
       "note": "Muted text, placeholders and the orange are darker."
     }
   ],
-  "sourceFiles": [
-    "app/client/src/ce/pages/workspace/InviteUsersForm.tsx"
-  ],
+  "sourceFiles": ["app/client/src/ce/pages/workspace/InviteUsersForm.tsx"],
   "thirdParty": [
     {
       "package": "@appsmith/ads",
@@ -46,14 +44,8 @@
       "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
     }
   ],
-  "dependencies": [
-    "radix-ui@^1.4.3",
-    "react-icons@^5.5.0"
-  ],
-  "devDependencies": [
-    "@playwright/test",
-    "@axe-core/playwright"
-  ],
+  "dependencies": ["radix-ui@^1.4.3", "react-icons@^5.5.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {

@@ -1,0 +1,430 @@
+{
+  "capturedAt": "2026-12-08T00:35:10.744Z",
+  "instance": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/meteor/client/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx",
+      "line": 13,
+      "component": "UserMenu",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx#L13",
+      "text": "const UserMenu = function UserMenu({ user, ...props }: UserMenuProps) {"
+    },
+    "tagged": {
+      "path": "packages/ui-client/src/components/GenericMenu/GenericMenu.tsx",
+      "line": 63,
+      "component": "GenericMenu",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/GenericMenu/GenericMenu.tsx#L63",
+      "element": "Menu",
+      "text": "<Menu",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "status-menu.status-menu.default.light.webp",
+      "box": {
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 1175,
+        "y": 53,
+        "width": 248,
+        "height": 444
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.925,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "status-menu.status-menu.default.dark.webp",
+      "box": {
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 1175,
+        "y": 53,
+        "width": 248,
+        "height": 444
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262931",
+        "observed": "#262931",
+        "share": 0.915,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "status-menu.status-menu.default.phone.webp",
+      "box": {
+        "x": 0.0026,
+        "y": 0.3495,
+        "w": 0.9949,
+        "h": 0.6303
+      },
+      "rect": {
+        "x": 1,
+        "y": 295,
+        "width": 388,
+        "height": 532
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.964,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "status-menu.status-menu.hover.light.webp",
+      "box": {
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 1175,
+        "y": 53,
+        "width": 248,
+        "height": 444
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.924,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "status-menu.status-menu.hover.dark.webp",
+      "box": {
+        "x": 0.816,
+        "y": 0.0589,
+        "w": 0.1722,
+        "h": 0.4933
+      },
+      "rect": {
+        "x": 1175,
+        "y": 53,
+        "width": 248,
+        "height": 444
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262931",
+        "observed": "#262931",
+        "share": 0.858,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves to the next row",
+      "pass": true,
+      "observed": {
+        "from": "Planning the spring timetable",
+        "to": ""
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves back",
+      "pass": true,
+      "observed": {
+        "now": "Planning the spring timetable"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is announced",
+      "pass": true,
+      "observed": {
+        "activeDescendant": null,
+        "highlightedId": "react-aria2328129870-_r_1s_",
+        "highlightedRole": "menuitemcheckbox",
+        "highlightedAriaSelected": null,
+        "focusOnHighlighted": true
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back where it opened from",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "User menu",
+        "inPart": false,
+        "isTrigger": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": 11,
+        "targets": [
+          "#react-aria9255155726-_r_1n_",
+          "#react-aria9255155726-_r_1s_",
+          "#react-aria9255155726-_r_22_",
+          "#react-aria9255155726-_r_27_",
+          "#react-aria9255155726-_r_2c_"
+        ]
+      },
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 1,
+        "targets": [
+          "#react-aria9255155726-_r_a_"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 5,
+        "targets": [
+          "#react-aria9255155726-_r_1n_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_22_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_27_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_2c_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]",
+          "#react-aria9255155726-_r_2h_ > .rcx-option__input.rcx-item__actions[data-kesai-el=\"MenuItemInput\"] > .rcx-radio-button > .rcx-radio-button__input[data-kesai-el=\"RadioButton\"][readonly=\"\"]"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 5,
+        "targets": [
+          "#react-aria9255155726-_r_1n_",
+          "#react-aria9255155726-_r_22_",
+          "#react-aria9255155726-_r_27_",
+          "#react-aria9255155726-_r_2c_",
+          "#react-aria9255155726-_r_2h_"
+        ]
+      }
+    ],
+    "passes": 17,
+    "incomplete": 2,
+    "checkedAt": "2026-12-08T00:34:59.198Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#2f343d"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "444px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "248px"
+      },
+      {
+        "element": "control",
+        "property": "radius",
+        "value": "50%"
+      },
+      {
+        "element": "control",
+        "property": "fontSize",
+        "value": "13.3333px"
+      },
+      {
+        "element": "control",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "control",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "control",
+        "property": "height",
+        "value": "1px"
+      },
+      {
+        "element": "control",
+        "property": "width",
+        "value": "1px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c1c7d0",
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#ffffff",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T00:34:59.224Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9987,
+          "h": 0.9992
+        },
+        "variant": "light"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.8656,
+          "y": 0.1884,
+          "w": 0.004,
+          "h": 0.0023
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9987,
+          "h": 0.9992
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.8656,
+          "y": 0.1884,
+          "w": 0.004,
+          "h": 0.0023
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/status-menu.status-menu.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/status-menu.status-menu.open-tab-escape.01.light.webp",
+        "recordings/status-menu.status-menu.open-tab-escape.02.light.webp",
+        "recordings/status-menu.status-menu.open-tab-escape.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open it"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8219
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "menu, User menu, orientated vertically"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "radio, Planning the spring timetable, checked",
+          "radio, online, not checked"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "textbox, Message #dispatch, autocomplete in list, placeholder Message #dispatch"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T00:35:10.743Z"
+  },
+  "refusedHosts": []
+}

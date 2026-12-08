@@ -1,0 +1,392 @@
+{
+  "capturedAt": "2026-12-07T23:44:13.339Z",
+  "instance": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/meteor/client/views/room/Header/RoomHeader.tsx",
+      "line": 35,
+      "component": "RoomHeader",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/views/room/Header/RoomHeader.tsx#L35",
+      "text": "const RoomHeader = ({ room, slots = {} }: RoomHeaderProps) => {"
+    },
+    "tagged": {
+      "path": "packages/ui-client/src/components/Header/Header.tsx",
+      "line": 9,
+      "component": "Header",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/Header/Header.tsx#L9",
+      "element": "Box",
+      "text": "<Box",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "room.room-header.default.light.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.05,
+        "w": 0.8056,
+        "h": 0.0478
+      },
+      "rect": {
+        "x": 280,
+        "y": 45,
+        "width": 1160,
+        "height": 43
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.956,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "room.room-header.default.dark.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.05,
+        "w": 0.8056,
+        "h": 0.0478
+      },
+      "rect": {
+        "x": 280,
+        "y": 45,
+        "width": 1160,
+        "height": 43
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f2329",
+        "observed": "#1f2329",
+        "share": 0.951,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "room.room-header.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0533,
+        "w": 1,
+        "h": 0.0509
+      },
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "width": 390,
+        "height": 43
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.883,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "room.room-header.hover.light.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.05,
+        "w": 0.8056,
+        "h": 0.0478
+      },
+      "rect": {
+        "x": 280,
+        "y": 45,
+        "width": 1160,
+        "height": 43
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.942,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "room.room-header.hover.dark.webp",
+      "box": {
+        "x": 0.1944,
+        "y": 0.05,
+        "w": 0.8056,
+        "h": 0.0478
+      },
+      "rect": {
+        "x": 280,
+        "y": 45,
+        "width": 1160,
+        "height": 43
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f2329",
+        "observed": "#1f2329",
+        "share": 0.936,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tools-named",
+      "check": "Every action has an accessible name",
+      "pass": true,
+      "observed": [
+        "❲",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Options"
+      ]
+    },
+    {
+      "id": "one-tab-stop",
+      "check": "The actions are one Tab stop",
+      "pass": true,
+      "observed": {
+        "from": "❲",
+        "to": "div \"Mateo Silva @mateo.silvaModerator11:20 PMToday's fog route, \""
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus ring",
+      "pass": true,
+      "observed": [
+        {
+          "name": "button \"\"",
+          "visible": true
+        },
+        {
+          "name": "div \"dispatch\"",
+          "visible": true
+        },
+        {
+          "name": "button \"❲\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 18,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T23:44:04.880Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#2f343d",
+        "source": {
+          "path": "packages/ui-client/src/components/Header/Header.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "43px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1160px"
+      },
+      {
+        "element": "control",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "control",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "apps/meteor/client/views/room/Header/icons/Favorite.tsx",
+          "line": 34
+        }
+      },
+      {
+        "element": "control",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "control",
+        "property": "lineHeight",
+        "value": "0px"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#1f2329",
+        "source": {
+          "path": "apps/meteor/client/views/room/Header/icons/Favorite.tsx",
+          "line": 35
+        }
+      },
+      {
+        "element": "control",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "control",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "control",
+        "property": "width",
+        "value": "28px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c1c7d0",
+        "variant": "dark",
+        "source": {
+          "path": "packages/ui-client/src/components/Header/Header.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#e4e7ea",
+        "variant": "dark",
+        "source": {
+          "path": "apps/meteor/client/views/room/Header/icons/Favorite.tsx",
+          "line": 35
+        }
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T23:44:04.904Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9846
+        },
+        "variant": "light"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.0172,
+          "y": 0.1769,
+          "w": 0.0241,
+          "h": 0.6462
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.9846
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.0172,
+          "y": 0.1769,
+          "w": 0.0241,
+          "h": 0.6462
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/room.room-header.tab-through.light.webm",
+      "frames": [
+        "recordings/room.room-header.tab-through.01.light.webp",
+        "recordings/room.room-header.tab-through.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5725
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Favorite dispatch"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, dispatch"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T23:44:13.339Z"
+  },
+  "refusedHosts": []
+}

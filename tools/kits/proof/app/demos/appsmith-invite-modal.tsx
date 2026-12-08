@@ -22,7 +22,11 @@ export default function Demo() {
         open={open}
         onOpenChange={setOpen}
         trigger={
-          <button type="button" data-kesai-trigger className="rounded border border-[#cdd5df] px-3 py-1.5 text-sm">
+          <button
+            type="button"
+            data-kesai-trigger
+            className="rounded border border-[#cdd5df] px-3 py-1.5 text-sm"
+          >
             Share
           </button>
         }

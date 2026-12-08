@@ -5,11 +5,11 @@
 // kit reproducing another product's look, so the design check leaves its styles alone.
 import { type JSX, useEffect, useState } from "react";
 import AppsmithAppCardsDemo from "./demos/appsmith-app-cards";
-import AppsmithWidgetTreeDemo from "./demos/appsmith-widget-tree";
+import AppsmithInviteModalDemo from "./demos/appsmith-invite-modal";
 import AppsmithNewQueryListDemo from "./demos/appsmith-new-query";
 import AppsmithOmnibarDemo from "./demos/appsmith-omnibar";
-import AppsmithInviteModalDemo from "./demos/appsmith-invite-modal";
 import AppsmithQueryTabsDemo from "./demos/appsmith-query-tabs";
+import AppsmithWidgetTreeDemo from "./demos/appsmith-widget-tree";
 import CalcomBookerDemo from "./demos/calcom-booker";
 import CalcomBookingsTabsDemo from "./demos/calcom-bookings-tabs";
 import CalcomCommandMenuDemo from "./demos/calcom-command-menu";
@@ -72,6 +72,12 @@ import NovuSidebarDemo from "./demos/novu-sidebar";
 import NovuSubscribersTableDemo from "./demos/novu-subscribers-table";
 import NovuWorkflowsTableDemo from "./demos/novu-workflows-table";
 import PlaneKanbanBoardDemo from "./demos/plane-kanban-board";
+import RocketchatComposerDemo from "./demos/rocketchat-composer";
+import RocketchatCreateChannelDemo from "./demos/rocketchat-create-channel";
+import RocketchatDirectoryTableDemo from "./demos/rocketchat-directory-table";
+import RocketchatMessageActionsDemo from "./demos/rocketchat-message-actions";
+import RocketchatRoomListDemo from "./demos/rocketchat-room-list";
+import RocketchatStatusMenuDemo from "./demos/rocketchat-status-menu";
 import TriggerdevEnvVarsTableDemo from "./demos/triggerdev-env-vars-table";
 import TriggerdevEnvironmentSwitcherDemo from "./demos/triggerdev-environment-switcher";
 import TriggerdevMoreFiltersDemo from "./demos/triggerdev-more-filters";
@@ -104,6 +110,12 @@ const TITLES: Record<string, string> = {
   "appsmith/omnibar": "Appsmith omnibar",
   "appsmith/invite-modal": "Appsmith invite dialog",
   "appsmith/query-tabs": "Appsmith query result pane",
+  "rocketchat/composer": "Rocket.Chat composer",
+  "rocketchat/create-channel": "Rocket.Chat create channel",
+  "rocketchat/directory-table": "Rocket.Chat directory table",
+  "rocketchat/message-actions": "Rocket.Chat message actions",
+  "rocketchat/room-list": "Rocket.Chat room list",
+  "rocketchat/status-menu": "Rocket.Chat status menu",
   "novu/workflows-table": "Novu workflows table",
   "novu/subscribers-table": "Novu subscribers table",
   "novu/environment-switcher": "Novu environment switcher",
@@ -192,6 +204,12 @@ const TITLES: Record<string, string> = {
 };
 
 const DEMOS: Record<string, () => JSX.Element> = {
+  "rocketchat/composer": RocketchatComposerDemo,
+  "rocketchat/create-channel": RocketchatCreateChannelDemo,
+  "rocketchat/directory-table": RocketchatDirectoryTableDemo,
+  "rocketchat/message-actions": RocketchatMessageActionsDemo,
+  "rocketchat/room-list": RocketchatRoomListDemo,
+  "rocketchat/status-menu": RocketchatStatusMenuDemo,
   "novu/workflows-table": NovuWorkflowsTableDemo,
   "novu/subscribers-table": NovuSubscribersTableDemo,
   "novu/environment-switcher": NovuEnvironmentSwitcherDemo,

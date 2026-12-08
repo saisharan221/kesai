@@ -1,0 +1,513 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "dialog-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-trapped",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.91,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.88
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.96
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.88
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.74
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 608,
+            "h": 649
+          },
+          "original": {
+            "w": 608,
+            "h": 649
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 608,
+            "h": 649
+          },
+          "original": {
+            "w": 608,
+            "h": 649
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 390,
+            "h": 649
+          },
+          "original": {
+            "w": 390,
+            "h": 649
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 608,
+            "h": 649
+          },
+          "original": {
+            "w": 608,
+            "h": 649
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 608,
+            "h": 649
+          },
+          "original": {
+            "w": 608,
+            "h": 649
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 608,
+            "h": 868
+          },
+          "original": {
+            "w": 608,
+            "h": 868
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 608,
+            "h": 868
+          },
+          "original": {
+            "w": 608,
+            "h": 868
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-08T01:29:54.989Z",
+  "kitHash": "kh1:sha256:9558bb6172cc4f5a5d3e86cd40f075a1d395f4980e17f8abd4604eb28db2709f",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/create-channel/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/create-channel/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/rocketchat/create-channel/kit-default-phone.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/create-channel/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/create-channel/kit-filled-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/create-channel/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/create-channel/kit-open-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 4,
+      "checks": [
+        {
+          "id": "dialog-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-trapped",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "2 of 7 Tab stops gain no outline or box-shadow when focused (input \"Add people\", input \"\")",
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-08T01:29:55.001Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4131/demo/?part=rocketchat/create-channel",
+      "checkedAt": "2026-12-08T01:29:54.989Z",
+      "kitHash": "kh1:sha256:9558bb6172cc4f5a5d3e86cd40f075a1d395f4980e17f8abd4604eb28db2709f",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "observed": {
+              "role": "dialog",
+              "name": "Create channel",
+              "labelledby": "_r_0_"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Add people\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Advanced settings\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Cancel\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Create\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Close\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 91,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.992,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 608,
+                "h": 649
+              },
+              "original": {
+                "w": 608,
+                "h": 649
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 88,
+            "structure": 0.921,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 608,
+                "h": 649
+              },
+              "original": {
+                "w": 608,
+                "h": 649
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 390,
+                "h": 649
+              },
+              "original": {
+                "w": 390,
+                "h": 649
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.991,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 608,
+                "h": 649
+              },
+              "original": {
+                "w": 608,
+                "h": 649
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 88,
+            "structure": 0.92,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 608,
+                "h": 649
+              },
+              "original": {
+                "w": 608,
+                "h": 649
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.957,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 608,
+                "h": 868
+              },
+              "original": {
+                "w": 608,
+                "h": 868
+              }
+            },
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 74,
+            "structure": 0.826,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 608,
+                "h": 868
+              },
+              "original": {
+                "w": 608,
+                "h": 868
+              }
+            },
+            "render": "kit-open-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/rocketchat/site.json",
+      "checkedAt": "2026-12-08T01:29:55.001Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 4,
+        "checks": [
+          {
+            "id": "dialog-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-trapped",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "2 of 7 Tab stops gain no outline or box-shadow when focused (input \"Add people\", input \"\")",
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "open-tab-escape",
+        "steps": [
+          {
+            "key": "Enter",
+            "spoken": [
+              "menu, Create new, orientated vertically",
+              "menuitem, Channel, position 3, set size 4",
+              "textbox, Message #dispatch, autocomplete in list, placeholder Message #dispatch",
+              "dialog, Create channel, modal",
+              "textbox, Name, No spaces or special characters, not invalid, required"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Topic, Displayed next to name, not invalid"
+            ]
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "textbox, Message #dispatch, autocomplete in list, placeholder Message #dispatch"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-08T00:34:15.932Z"
+      }
+    }
+  ]
+}

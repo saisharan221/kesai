@@ -26,7 +26,8 @@ export async function api(
     headers: HEADERS,
   });
   const body = (await res.json().catch(() => ({}))) as Json;
-  if (!res.ok()) throw new Error(`${method} ${url} ${res.status()} ${JSON.stringify(body).slice(0, 400)}`);
+  if (!res.ok())
+    throw new Error(`${method} ${url} ${res.status()} ${JSON.stringify(body).slice(0, 400)}`);
   return body.data;
 }
 
@@ -67,26 +68,28 @@ async function main() {
   const plugins = await api(ctx, "GET", `/plugins?workspaceId=${ws.id}`);
   const pg = plugins.find((p: Json) => p.packageName === "postgres-plugin");
   const existing = await api(ctx, "GET", `/datasources?workspaceId=${ws.id}`);
-  const datasource = existing.find((d: Json) => d.name === "bindery_db") ?? await api(ctx, "POST", "/datasources", {
-    name: "bindery_db",
-    pluginId: pg.id,
-    workspaceId: ws.id,
-    datasourceStorages: {
-      [env]: {
-        environmentId: env,
-        datasourceConfiguration: {
-          connection: { mode: "READ_WRITE", ssl: { authType: "DISABLE" } },
-          endpoints: [{ host: "host.docker.internal", port: "5439" }],
-          authentication: {
-            authenticationType: "dbAuth",
-            databaseName: "appsmith_data",
-            username: "postgres",
-            password: "postgres",
+  const datasource =
+    existing.find((d: Json) => d.name === "bindery_db") ??
+    (await api(ctx, "POST", "/datasources", {
+      name: "bindery_db",
+      pluginId: pg.id,
+      workspaceId: ws.id,
+      datasourceStorages: {
+        [env]: {
+          environmentId: env,
+          datasourceConfiguration: {
+            connection: { mode: "READ_WRITE", ssl: { authType: "DISABLE" } },
+            endpoints: [{ host: "host.docker.internal", port: "5439" }],
+            authentication: {
+              authenticationType: "dbAuth",
+              databaseName: "appsmith_data",
+              username: "postgres",
+              password: "postgres",
+            },
           },
         },
       },
-    },
-  });
+    }));
 
   const have: Json[] = await api(ctx, "GET", `/applications/home?workspaceId=${ws.id}`);
   const app = async (name: string, color: string, icon: string) =>

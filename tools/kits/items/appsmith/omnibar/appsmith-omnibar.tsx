@@ -43,7 +43,14 @@ export interface OmnibarProps {
   trigger?: ReactNode;
 }
 
-export function Omnibar({ categories, entities, open, onOpenChange, onRun, trigger }: OmnibarProps) {
+export function Omnibar({
+  categories,
+  entities,
+  open,
+  onOpenChange,
+  onRun,
+  trigger,
+}: OmnibarProps) {
   const [inner, setInner] = useState(false);
   const shown = open ?? inner;
   const setShown = (v: boolean) => {
@@ -73,7 +80,9 @@ export function Omnibar({ categories, entities, open, onOpenChange, onRun, trigg
         body: (
           <>
             <span>
-              <span className="block font-medium text-[#202939] text-base leading-[19px]">{c.title}</span>
+              <span className="block font-medium text-[#202939] text-base leading-[19px]">
+                {c.title}
+              </span>
               <span className="block text-xs leading-[19px]">{c.description}</span>
             </span>
             <span className="ml-auto text-xs">{c.shortcut}</span>
@@ -135,7 +144,15 @@ export function Omnibar({ categories, entities, open, onOpenChange, onRun, trigg
                 className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#6a7585]"
               />
               {query && (
-                <button type="button" aria-label="Clear search" onClick={() => setQuery("")} className={cn("flex size-6 cursor-pointer items-center justify-center rounded", RING)}>
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setQuery("")}
+                  className={cn(
+                    "flex size-6 cursor-pointer items-center justify-center rounded",
+                    RING,
+                  )}
+                >
                   <RiCloseLine aria-hidden className="size-4" />
                 </button>
               )}
@@ -153,7 +170,10 @@ export function Omnibar({ categories, entities, open, onOpenChange, onRun, trigg
                 onMouseMove={() => setAt(i)}
                 onClick={() => run(row.key)}
                 onKeyDown={() => {}}
-                className={cn("flex cursor-pointer items-center rounded px-2.5 aria-selected:bg-[#e3e8ef]", row.tall ? "h-[58px]" : "h-11")}
+                className={cn(
+                  "flex cursor-pointer items-center rounded px-2.5 aria-selected:bg-[#e3e8ef]",
+                  row.tall ? "h-[58px]" : "h-11",
+                )}
               >
                 {row.body}
               </div>

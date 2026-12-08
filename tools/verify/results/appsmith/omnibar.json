@@ -71,8 +71,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T03:43:43.250Z",
-  "kitHash": "kh1:sha256:b96b6674644b9394186e83b1e5ed29788aaf8f1c6239c51412251637d6d7629b",
+  "checkedAt": "2026-12-08T03:47:19.475Z",
+  "kitHash": "kh1:sha256:ebca5b11dbfbfc74aabf665edbb740d29a3ffaa8ac767fdd31d79d6b4428085c",
   "renders": [
     {
       "state": "default",
@@ -115,15 +115,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T03:43:45.710Z"
+    "checkedAt": "2026-12-08T03:47:21.943Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4121/demo/?part=appsmith/omnibar&closed",
-      "checkedAt": "2026-12-08T03:43:43.250Z",
-      "kitHash": "kh1:sha256:b96b6674644b9394186e83b1e5ed29788aaf8f1c6239c51412251637d6d7629b",
+      "checkedAt": "2026-12-08T03:47:19.475Z",
+      "kitHash": "kh1:sha256:ebca5b11dbfbfc74aabf665edbb740d29a3ffaa8ac767fdd31d79d6b4428085c",
       "behaviour": {
         "passed": 4,
         "total": 4,
@@ -231,14 +231,14 @@
             "spoken": []
           }
         ],
-        "checkedAt": "2026-12-08T03:43:45.693Z"
+        "checkedAt": "2026-12-08T03:47:21.925Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/appsmith/site.json",
-      "checkedAt": "2026-12-08T03:43:45.710Z",
+      "checkedAt": "2026-12-08T03:47:21.943Z",
       "behaviour": {
         "passed": 3,
         "total": 4,

@@ -1,0 +1,492 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "tools-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "group-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "one-tab-stop",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.91
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.88
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.91
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.88
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.86
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1112,
+            "h": 90
+          },
+          "original": {
+            "w": 1112,
+            "h": 90
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1112,
+            "h": 90
+          },
+          "original": {
+            "w": 1112,
+            "h": 90
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 342,
+            "h": 90
+          },
+          "original": {
+            "w": 342,
+            "h": 90
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 1112,
+            "h": 90
+          },
+          "original": {
+            "w": 1112,
+            "h": 90
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 1112,
+            "h": 90
+          },
+          "original": {
+            "w": 1112,
+            "h": 90
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1112,
+            "h": 90
+          },
+          "original": {
+            "w": 1112,
+            "h": 90
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 1112,
+            "h": 90
+          },
+          "original": {
+            "w": 1112,
+            "h": 90
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-08T01:32:27.989Z",
+  "kitHash": "kh1:sha256:2ff281e1d177250a37e5f2921d31761c53f15ec249193fa10f6213ce7d2823ad",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/composer/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/composer/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/rocketchat/composer/kit-default-phone.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/composer/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/composer/kit-filled-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/rocketchat/composer/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/rocketchat/composer/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        {
+          "id": "tools-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "group-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "one-tab-stop",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-08T01:32:28.002Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4131/demo/?part=rocketchat/composer",
+      "checkedAt": "2026-12-08T01:32:27.989Z",
+      "kitHash": "kh1:sha256:2ff281e1d177250a37e5f2921d31761c53f15ec249193fa10f6213ce7d2823ad",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tools-named",
+            "pass": true,
+            "observed": [
+              "Emoji",
+              "Bold",
+              "Italic",
+              "Strikethrough",
+              "Inline code",
+              "Multi-line code",
+              "Bulleted list",
+              "Numbered list",
+              "Link",
+              "KaTeX",
+              "Audio message",
+              "Video message",
+              "Upload file",
+              "More actions"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-named",
+            "pass": true,
+            "observed": {
+              "tools": 14,
+              "role": "toolbar",
+              "name": "Composer primary actions",
+              "inside": 14
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "one-tab-stop",
+            "pass": true,
+            "observed": {
+              "from": "Emoji",
+              "to": "body \"\""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Emoji\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.978,
+            "colour": 0.983,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1112,
+                "h": 90
+              },
+              "original": {
+                "w": 1112,
+                "h": 90
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.969,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1112,
+                "h": 90
+              },
+              "original": {
+                "w": 1112,
+                "h": 90
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 91,
+            "structure": 0.946,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 342,
+                "h": 90
+              },
+              "original": {
+                "w": 342,
+                "h": 90
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 88,
+            "structure": 0.939,
+            "colour": 0.984,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1112,
+                "h": 90
+              },
+              "original": {
+                "w": 1112,
+                "h": 90
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 91,
+            "structure": 0.955,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1112,
+                "h": 90
+              },
+              "original": {
+                "w": 1112,
+                "h": 90
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 88,
+            "structure": 0.942,
+            "colour": 0.98,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1112,
+                "h": 90
+              },
+              "original": {
+                "w": 1112,
+                "h": 90
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 86,
+            "structure": 0.925,
+            "colour": 0.985,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1112,
+                "h": 90
+              },
+              "original": {
+                "w": 1112,
+                "h": 90
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/rocketchat/site.json",
+      "checkedAt": "2026-12-08T01:32:28.002Z",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tools-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-named",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "one-tab-stop",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-through",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Emoji"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-08T00:03:03.274Z"
+      }
+    }
+  ]
+}

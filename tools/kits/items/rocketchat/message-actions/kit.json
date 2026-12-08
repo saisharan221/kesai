@@ -1,0 +1,45 @@
+{
+  "site": "rocketchat",
+  "screen": "message-actions",
+  "part": "message-actions",
+  "title": "Rocket.Chat message actions menu",
+  "description": "The overflow menu of a Rocket.Chat message: grouped reply, pin, star, copy, edit and delete actions; a bottom sheet on phones.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Rocket.Chat 9.1.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [],
+  "sourceFiles": [
+    "apps/meteor/client/components/message/toolbar/MessageToolbarActionMenu.tsx",
+    "packages/ui-client/src/components/GenericMenu/GenericMenu.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@rocket.chat/fuselage",
+      "version": "2.0.0",
+      "licence": "MIT",
+      "note": "Component structure, sizes and colour tokens. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    },
+    {
+      "package": "@rocket.chat/icons",
+      "version": "0.53.0",
+      "licence": "MIT",
+      "note": "Icon paths. Copyright (c) 2015-2022 Rocket.Chat Technologies Corp."
+    }
+  ],
+  "dependencies": ["@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "rocketchat-message-actions.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "rocketchat-message-actions.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/rocketchat-message-actions.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <MessageActions onAction={(id) => \u2026} />; pass groups to change the actions.",
+  "theme": "Fuselage's colours as --rc-* variables on the component (light, and .dark), so your styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Rocket.Chat."
+}

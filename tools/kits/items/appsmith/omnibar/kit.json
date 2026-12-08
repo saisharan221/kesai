@@ -32,14 +32,8 @@
       "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
     }
   ],
-  "dependencies": [
-    "radix-ui@^1.4.3",
-    "react-icons@^5.5.0"
-  ],
-  "devDependencies": [
-    "@playwright/test",
-    "@axe-core/playwright"
-  ],
+  "dependencies": ["radix-ui@^1.4.3", "react-icons@^5.5.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
   "registryDependencies": [],
   "files": [
     {

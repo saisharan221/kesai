@@ -33,9 +33,16 @@ export function QueryTabs({ query, columns, rows, panels = {} }: QueryTabsProps)
   const [tab, setTab] = useState("Response");
   const id = useId();
   return (
-    <div data-kesai-part="query-tabs" className="appsmith-ui h-[315px] w-full overflow-hidden bg-white pt-[3px] text-sm md:w-[1134px]">
+    <div
+      data-kesai-part="query-tabs"
+      className="appsmith-ui h-[315px] w-full overflow-hidden bg-white pt-[3px] text-sm md:w-[1134px]"
+    >
       <div className="flex h-10 items-center border-[#cdd5df] border-b">
-        <div role="tablist" aria-label="Query output" className="flex h-full min-w-0 gap-3 overflow-x-auto px-1">
+        <div
+          role="tablist"
+          aria-label="Query output"
+          className="flex h-full min-w-0 gap-3 overflow-x-auto px-1"
+        >
           {NAMES.map((name, i) => (
             <button
               key={name}
@@ -52,52 +59,80 @@ export function QueryTabs({ query, columns, rows, panels = {} }: QueryTabsProps)
                 if (!step) return;
                 const next = NAMES[(i + step + NAMES.length) % NAMES.length] ?? name;
                 setTab(next);
-                (e.currentTarget.parentElement?.children[NAMES.indexOf(next)] as HTMLElement | undefined)?.focus();
+                (
+                  e.currentTarget.parentElement?.children[NAMES.indexOf(next)] as
+                    | HTMLElement
+                    | undefined
+                )?.focus();
               }}
-              className={cn("h-full cursor-pointer border-transparent border-b-2 px-1 text-[#6a7585] aria-selected:border-[#c4480f] aria-selected:text-[#4c5664]", RING)}
+              className={cn(
+                "h-full cursor-pointer border-transparent border-b-2 px-1 text-[#6a7585] aria-selected:border-[#c4480f] aria-selected:text-[#4c5664]",
+                RING,
+              )}
             >
               {name}
             </button>
           ))}
         </div>
-        <button type="button" aria-label="Collapse pane" className={cn("mr-2 ml-auto flex size-6 shrink-0 cursor-pointer items-center justify-center rounded", RING)}>
+        <button
+          type="button"
+          aria-label="Collapse pane"
+          className={cn(
+            "mr-2 ml-auto flex size-6 shrink-0 cursor-pointer items-center justify-center rounded",
+            RING,
+          )}
+        >
           <RiArrowDownSLine aria-hidden className="size-4" />
         </button>
       </div>
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${tab}`}>
         {tab === "Response" ? (
-        <>
-        <div className="flex h-10 items-center border-[#cdd5df] border-b pr-2 pl-3">
-          <p className="mr-auto font-mono text-[13px]">
-            <b>{query}.run():</b> {rows.length} records
-          </p>
-          <button type="button" className={cn("flex h-6 cursor-pointer items-center gap-1 rounded border border-[#cdd5df] px-2 font-medium text-xs max-md:hidden", RING)}>
-            <RiBracesLine aria-hidden className="size-4" />
-            Display on UI
-          </button>
-        </div>
-        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll area must be reachable */}
-        <div tabIndex={0} role="region" aria-label="Result rows" className={cn("h-[232px] overflow-auto", RING)}>
-          <table className="w-[1360px] table-fixed text-left">
-            <thead>
-              <tr className="h-[39px] border-[#f0f0f0] border-b bg-[#f8fafc]">
-                {columns.map((c) => (
-                  <th key={c} scope="col" className="px-5 font-normal">{c}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row[0]} className="h-[35px] border-[#f0f0f0] border-b">
-                  {row.map((cell, i) => (
-                    <td key={columns[i]} className="truncate px-5">{cell}</td>
+          <>
+            <div className="flex h-10 items-center border-[#cdd5df] border-b pr-2 pl-3">
+              <p className="mr-auto font-mono text-[13px]">
+                <b>{query}.run():</b> {rows.length} records
+              </p>
+              <button
+                type="button"
+                className={cn(
+                  "flex h-6 cursor-pointer items-center gap-1 rounded border border-[#cdd5df] px-2 font-medium text-xs max-md:hidden",
+                  RING,
+                )}
+              >
+                <RiBracesLine aria-hidden className="size-4" />
+                Display on UI
+              </button>
+            </div>
+            <section
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll area must be reachable
+              tabIndex={0}
+              aria-label="Result rows"
+              className={cn("h-[232px] overflow-auto", RING)}
+            >
+              <table className="w-[1360px] table-fixed text-left">
+                <thead>
+                  <tr className="h-[39px] border-[#f0f0f0] border-b bg-[#f8fafc]">
+                    {columns.map((c) => (
+                      <th key={c} scope="col" className="px-5 font-normal">
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr key={row[0]} className="h-[35px] border-[#f0f0f0] border-b">
+                      {row.map((cell, i) => (
+                        <td key={columns[i]} className="truncate px-5">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        </>
+                </tbody>
+              </table>
+            </section>
+          </>
         ) : (
           <div className="p-4">{panels[tab] ?? <p>Nothing to show.</p>}</div>
         )}

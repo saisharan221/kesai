@@ -7,7 +7,11 @@ import { useEffect, useState } from "react";
 import { Omnibar } from "@/components/appsmith-omnibar";
 
 const CATEGORIES = [
-  { title: "Navigate", description: "Navigate to any page, widget or file across this project.", shortcut: "⌘ P" },
+  {
+    title: "Navigate",
+    description: "Navigate to any page, widget or file across this project.",
+    shortcut: "⌘ P",
+  },
   { title: "Create new", description: "Create a new query, API or JS Object", shortcut: "⌘ ⇪ +" },
 ];
 const ENTITIES = [
@@ -29,7 +33,11 @@ export default function Demo() {
         open={open}
         onOpenChange={setOpen}
         trigger={
-          <button type="button" data-kesai-trigger className="rounded border border-[#cdd5df] px-3 py-1.5 text-sm">
+          <button
+            type="button"
+            data-kesai-trigger
+            className="rounded border border-[#cdd5df] px-3 py-1.5 text-sm"
+          >
             Search
           </button>
         }

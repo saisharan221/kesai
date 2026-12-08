@@ -6,9 +6,20 @@ import "./appsmith-font";
 import { AppCards } from "@/components/appsmith-app-cards";
 
 const APPS = [
-  { id: "order", name: "Order desk", color: "#d9e7ff", edited: "Mara edited 1 min ago", icon: true },
+  {
+    id: "order",
+    name: "Order desk",
+    color: "#d9e7ff",
+    edited: "Mara edited 1 min ago",
+    icon: true,
+  },
   { id: "stock", name: "Stock intake", color: "#e8f7e1", edited: "Mara edited 10 mins ago" },
-  { id: "wholesale", name: "Wholesale accounts", color: "#ffefdb", edited: "Mara edited 10 mins ago" },
+  {
+    id: "wholesale",
+    name: "Wholesale accounts",
+    color: "#ffefdb",
+    edited: "Mara edited 10 mins ago",
+  },
 ];
 
 export default function Demo() {

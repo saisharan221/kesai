@@ -914,17 +914,17 @@ export async function runCheck(
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "open-moves-focus",
-    "check": "Opening it moves focus into the part"
+    id: "open-moves-focus",
+    check: "Opening it moves focus into the part",
   },
   {
-    "id": "escape-closes",
-    "check": "Escape closes it"
+    id: "escape-closes",
+    check: "Escape closes it",
   },
   {
-    "id": "escape-restores-focus",
-    "check": "After Escape, focus is back on the trigger"
-  }
+    id: "escape-restores-focus",
+    check: "After Escape, focus is back on the trigger",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -936,34 +936,39 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "aria-valid-attr-value",
-    "impact": "critical",
-    "nodes": 1,
-    "help": "ARIA attributes must conform to valid values"
+    id: "aria-valid-attr-value",
+    impact: "critical",
+    nodes: 1,
+    help: "ARIA attributes must conform to valid values",
   },
   {
-    "id": "label",
-    "impact": "critical",
-    "nodes": 1,
-    "help": "Form elements must have labels"
+    id: "label",
+    impact: "critical",
+    nodes: 1,
+    help: "Form elements must have labels",
   },
   {
-    "id": "aria-dialog-name",
-    "impact": "serious",
-    "nodes": 1,
-    "help": "ARIA dialog and alertdialog nodes should have an accessible name"
+    id: "aria-dialog-name",
+    impact: "serious",
+    nodes: 1,
+    help: "ARIA dialog and alertdialog nodes should have an accessible name",
   },
   {
-    "id": "color-contrast",
-    "impact": "serious",
-    "nodes": 2,
-    "help": "Elements must meet minimum color contrast ratio thresholds"
-  }
+    id: "color-contrast",
+    impact: "serious",
+    nodes: 2,
+    help: "Elements must meet minimum color contrast ratio thresholds",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Invite users dialog behaviour (kesai appsmith/invite-modal)", () => {

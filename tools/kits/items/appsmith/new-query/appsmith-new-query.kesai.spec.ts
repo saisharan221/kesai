@@ -1335,13 +1335,13 @@ CHECKS["focus-visible"] = async (page, a) =>
 /** The original's checks, by stable id. The sentence is what was tried on the original. */
 const PART_CHECKS: { id: string; check: string }[] = [
   {
-    "id": "tab-reaches-all",
-    "check": "Tab reaches the controls in the part"
+    id: "tab-reaches-all",
+    check: "Tab reaches the controls in the part",
   },
   {
-    "id": "focus-visible",
-    "check": "The first control Tab reaches shows a focus indicator"
-  }
+    id: "focus-visible",
+    check: "The first control Tab reaches shows a focus indicator",
+  },
 ];
 
 const URL_UNDER_TEST = process.env.KESAI_URL ?? "http://localhost:5173/";
@@ -1353,16 +1353,21 @@ const ADAPTER: Adapter = {
 /** The axe rules the original violated when it was captured. */
 const ORIGINAL_AXE: RecordedAxeRule[] = [
   {
-    "id": "aria-required-parent",
-    "impact": "critical",
-    "nodes": 5,
-    "help": "Certain ARIA roles must be contained by particular parents"
-  }
+    id: "aria-required-parent",
+    impact: "critical",
+    nodes: 5,
+    help: "Certain ARIA roles must be contained by particular parents",
+  },
 ];
 
 const runAxe: AxeRunner = async (page, include) => {
   const r = await new AxeBuilder({ page }).include(include).analyze();
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact ?? null, help: v.help, nodes: v.nodes.length }));
+  return r.violations.map((v) => ({
+    id: v.id,
+    impact: v.impact ?? null,
+    help: v.help,
+    nodes: v.nodes.length,
+  }));
 };
 
 test.describe("Datasource picker behaviour (kesai appsmith/new-query)", () => {

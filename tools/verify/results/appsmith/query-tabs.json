@@ -66,8 +66,8 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T03:44:09.896Z",
-  "kitHash": "kh1:sha256:989380ff025b69c9bc29be3513973db7e957062f34f1083c5eb180abbf04e0fc",
+  "checkedAt": "2026-12-08T03:47:46.097Z",
+  "kitHash": "kh1:sha256:4a2d1d4743b9d5e409b0ed06c9bad7d9708d6523448fcdf4f6f1ac36ad6fd578",
   "renders": [
     {
       "state": "default",
@@ -107,15 +107,15 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T03:44:13.191Z"
+    "checkedAt": "2026-12-08T03:47:49.373Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4121/demo/?part=appsmith/query-tabs&closed",
-      "checkedAt": "2026-12-08T03:44:09.896Z",
-      "kitHash": "kh1:sha256:989380ff025b69c9bc29be3513973db7e957062f34f1083c5eb180abbf04e0fc",
+      "checkedAt": "2026-12-08T03:47:46.097Z",
+      "kitHash": "kh1:sha256:4a2d1d4743b9d5e409b0ed06c9bad7d9708d6523448fcdf4f6f1ac36ad6fd578",
       "behaviour": {
         "passed": 3,
         "total": 3,
@@ -146,7 +146,7 @@
                 "visible": true
               },
               {
-                "name": "div \"Result rows\"",
+                "name": "section \"Result rows\"",
                 "visible": true
               }
             ],
@@ -229,14 +229,14 @@
             ]
           }
         ],
-        "checkedAt": "2026-12-08T03:44:13.165Z"
+        "checkedAt": "2026-12-08T03:47:49.354Z"
       }
     },
     {
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/appsmith/site.json",
-      "checkedAt": "2026-12-08T03:44:13.191Z",
+      "checkedAt": "2026-12-08T03:47:49.373Z",
       "behaviour": {
         "passed": 0,
         "total": 3,
