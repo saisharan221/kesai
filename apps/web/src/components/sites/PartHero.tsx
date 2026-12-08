@@ -54,7 +54,12 @@ function useKitReady(src: string | null, part: string | null) {
     const origin = new URL(src).origin;
     let heard = false;
     const onMessage = (e: MessageEvent) => {
-      const d = e.data as { source?: string; part?: string; ready?: boolean; rect?: unknown } | null;
+      const d = e.data as {
+        source?: string;
+        part?: string;
+        ready?: boolean;
+        rect?: unknown;
+      } | null;
       if (e.origin === origin && d?.source === "kesai-kit" && d.part === part && d.ready) {
         heard = true;
         setState({ src, rect: kitRect(d.rect) });
@@ -164,7 +169,10 @@ function LiveKit({
   const framed = src ? `${src}&embed` : null;
   const { ready, rect } = useKitReady(framed, demoPart(src));
   const [ref, available] = useWidth<HTMLDivElement>();
-  const [grown, setGrown] = useState<{ src: string | null; width: number }>({ src: null, width: 0 });
+  const [grown, setGrown] = useState<{ src: string | null; width: number }>({
+    src: null,
+    width: 0,
+  });
   const minWidth = grown.src === framed ? grown.width : 0;
   const box = available ? liveLayout(part, screen, available, rect, minWidth) : null;
   // Phone: a part wider than the frame gets a viewport that holds it, scaled down to fit.
@@ -204,7 +212,9 @@ function LiveKit({
           style={{
             width: box.width,
             height: box.height,
-            ...(box.clipped ? { maskImage: "linear-gradient(to bottom, #000 85%, transparent)" } : {}),
+            ...(box.clipped
+              ? { maskImage: "linear-gradient(to bottom, #000 85%, transparent)" }
+              : {}),
           }}
         >
           <iframe
