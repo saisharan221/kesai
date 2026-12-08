@@ -19,6 +19,7 @@ if "kesai-source-tags" not in s:
           options: {
             repoRoot: require("path").resolve(__dirname, "../../.."),
             include: ["app/client/src", "app/client/packages"],
+            forwarding: ["@appsmith/ads"],
           },
         },
 '''

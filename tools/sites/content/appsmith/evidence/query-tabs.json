@@ -1,24 +1,24 @@
 {
-  "capturedAt": "2026-12-08T02:13:10.223Z",
+  "capturedAt": "2026-12-08T02:46:25.934Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
   },
   "source": {
     "chosen": {
-      "path": "app/client/packages/design-system/ads/src/Tab/Tab.tsx",
-      "line": 33,
-      "component": "Tabs",
-      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/Tab/Tab.tsx#L33",
-      "text": "function Tabs(props: TabsProps) {"
+      "path": "app/client/src/components/editorComponents/EntityBottomTabs.tsx",
+      "line": 57,
+      "component": "EntityBottomTabs",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/EntityBottomTabs.tsx#L57",
+      "text": "function EntityBottomTabs("
     },
     "tagged": {
-      "path": "app/client/packages/design-system/ads/src/Tab/Tab.tsx",
-      "line": 37,
-      "component": "Tabs",
-      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/Tab/Tab.tsx#L37",
-      "element": "StyledTabs",
-      "text": "<StyledTabs",
+      "path": "app/client/src/components/editorComponents/EntityBottomTabs.tsx",
+      "line": 75,
+      "component": "EntityBottomTabs",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/EntityBottomTabs.tsx#L75",
+      "element": "Tabs",
+      "text": "<Tabs",
       "verified": true
     }
   },
@@ -102,7 +102,7 @@
     ],
     "passes": 19,
     "incomplete": 1,
-    "checkedAt": "2026-12-08T02:12:32.778Z"
+    "checkedAt": "2026-12-08T02:45:48.576Z"
   },
   "measured": {
     "values": [
@@ -148,7 +148,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T02:12:32.818Z",
+    "checkedAt": "2026-12-08T02:45:48.608Z",
     "elements": [
       {
         "element": "root",
@@ -181,7 +181,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 20944
+      "durationMs": 20910
     }
   ],
   "screenReader": {
@@ -197,7 +197,7 @@
         "spoken": []
       }
     ],
-    "checkedAt": "2026-12-08T02:13:10.223Z"
+    "checkedAt": "2026-12-08T02:46:25.934Z"
   },
   "refusedHosts": [
     "assets.appsmith.com",

@@ -434,10 +434,10 @@
           "status": "draft",
           "matches": [],
           "source": {
-            "path": "app/client/packages/design-system/ads/src/List/List.tsx",
-            "line": 84,
-            "component": "ListItem",
-            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L84"
+            "path": "app/client/src/pages/AppIDE/components/UIList/UIList.tsx",
+            "line": 16,
+            "component": "ListWidgets",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/UIList/UIList.tsx#L16"
           },
           "states": [
             {
@@ -468,7 +468,7 @@
                 { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 6, "help": "ARIA attributes must conform to valid values" },
                 { "id": "image-alt", "impact": "critical", "nodes": 10, "help": "Images must have alternative text" }
               ],
-              "checkedAt": "2026-12-08T02:33:31.710Z"
+              "checkedAt": "2026-12-08T02:41:46.563Z"
             }
           },
           "noMatch": {
@@ -537,7 +537,7 @@
         ],
         "controlHeight": 30,
         "palette": {
-          "background": "#ffffff",
+          "background": "#878888",
           "surface": "#f8fafc",
           "text": "#231f20",
           "mutedText": "#4c5664",
@@ -551,7 +551,7 @@
           "radius": "dom",
           "accentCount": "dom",
           "accents": "dom",
-          "palette": "dom",
+          "palette": "manual",
           "controlHeight": "dom"
         }
       },
@@ -695,10 +695,10 @@
           "status": "draft",
           "matches": [],
           "source": {
-            "path": "app/client/packages/design-system/ads/src/List/List.tsx",
-            "line": 84,
-            "component": "ListItem",
-            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L84"
+            "path": "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx",
+            "line": 22,
+            "component": "ListQuery",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx#L22"
           },
           "states": [
             {
@@ -727,7 +727,7 @@
               "rules": [
                 { "id": "aria-required-parent", "impact": "critical", "nodes": 6, "help": "Certain ARIA roles must be contained by particular parents" }
               ],
-              "checkedAt": "2026-12-08T02:35:34.875Z"
+              "checkedAt": "2026-12-08T02:43:49.708Z"
             }
           },
           "noMatch": {
@@ -747,10 +747,10 @@
           "status": "draft",
           "matches": [],
           "source": {
-            "path": "app/client/packages/design-system/ads/src/Tab/Tab.tsx",
-            "line": 33,
-            "component": "Tabs",
-            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/Tab/Tab.tsx#L33"
+            "path": "app/client/src/components/editorComponents/EntityBottomTabs.tsx",
+            "line": 57,
+            "component": "EntityBottomTabs",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/EntityBottomTabs.tsx#L57"
           },
           "states": [
             {
@@ -779,7 +779,7 @@
               "rules": [
                 { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
               ],
-              "checkedAt": "2026-12-08T02:12:32.778Z"
+              "checkedAt": "2026-12-08T02:45:48.576Z"
             }
           },
           "noMatch": {
@@ -879,10 +879,10 @@
           "status": "draft",
           "matches": [],
           "source": {
-            "path": "app/client/packages/design-system/ads/src/List/List.tsx",
-            "line": 32,
-            "component": "List",
-            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L32"
+            "path": "app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx",
+            "line": 21,
+            "component": "AddQuery",
+            "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx#L21"
           },
           "states": [
             {
@@ -911,7 +911,7 @@
               "rules": [
                 { "id": "aria-required-parent", "impact": "critical", "nodes": 5, "help": "Certain ARIA roles must be contained by particular parents" }
               ],
-              "checkedAt": "2026-12-08T02:14:36.470Z"
+              "checkedAt": "2026-12-08T02:47:52.178Z"
             }
           },
           "noMatch": {
@@ -980,7 +980,7 @@
         ],
         "controlHeight": 30,
         "palette": {
-          "background": "#ffffff",
+          "background": "#878888",
           "surface": "#f8fafc",
           "text": "#231f20",
           "mutedText": "#4c5664",
@@ -994,7 +994,7 @@
           "radius": "dom",
           "accentCount": "dom",
           "accents": "dom",
-          "palette": "dom",
+          "palette": "manual",
           "controlHeight": "dom"
         }
       },

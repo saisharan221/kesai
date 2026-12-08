@@ -1,24 +1,24 @@
 {
-  "capturedAt": "2026-12-08T02:36:12.713Z",
+  "capturedAt": "2026-12-08T02:44:26.969Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
   },
   "source": {
     "chosen": {
-      "path": "app/client/packages/design-system/ads/src/List/List.tsx",
-      "line": 84,
-      "component": "ListItem",
-      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L84",
-      "text": "function ListItem(props: ListItemProps) {"
+      "path": "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx",
+      "line": 22,
+      "component": "ListQuery",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx#L22",
+      "text": "export const ListQuery = () => {"
     },
     "tagged": {
-      "path": "app/client/packages/design-system/ads/src/List/List.tsx",
-      "line": 124,
-      "component": "ListItem",
-      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/packages/design-system/ads/src/List/List.tsx#L124",
-      "element": "StyledListItem",
-      "text": "<StyledListItem",
+      "path": "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx",
+      "line": 40,
+      "component": "ListQuery",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx#L40",
+      "element": "Flex",
+      "text": "<Flex",
       "verified": true
     }
   },
@@ -106,14 +106,18 @@
     ],
     "passes": 13,
     "incomplete": 0,
-    "checkedAt": "2026-12-08T02:35:34.875Z"
+    "checkedAt": "2026-12-08T02:43:49.708Z"
   },
   "measured": {
     "values": [
       {
         "element": "root",
         "property": "gap",
-        "value": "8px"
+        "value": "8px",
+        "source": {
+          "path": "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx",
+          "line": 60
+        }
       },
       {
         "element": "root",
@@ -147,7 +151,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T02:35:34.926Z",
+    "checkedAt": "2026-12-08T02:43:49.749Z",
     "elements": [
       {
         "element": "root",
@@ -180,7 +184,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 21342
+      "durationMs": 20816
     }
   ],
   "screenReader": {
@@ -196,7 +200,7 @@
         "spoken": []
       }
     ],
-    "checkedAt": "2026-12-08T02:36:12.713Z"
+    "checkedAt": "2026-12-08T02:44:26.969Z"
   },
   "refusedHosts": [
     "assets.appsmith.com",
