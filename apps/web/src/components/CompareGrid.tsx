@@ -1116,27 +1116,16 @@ function Tile({
               </summary>
               <div className="mt-3 rounded-tile bg-surface p-4">
                 <EntryFacts entry={e} />
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    className={button("secondary", "sm")}
-                    onClick={copyCode}
-                    disabled={copying || !e.sourceFile}
-                    data-tip="Copies every file, with a credit header"
-                  >
-                    <Icon name="code" size={14} />
-                    Copy code
-                  </button>
-                  <button
-                    type="button"
-                    className={button("secondary", "sm")}
-                    onClick={copyPrompt}
-                    data-tip="Paste into Claude Code, Cursor or any coding agent"
-                  >
-                    <Icon name={copiedPrompt ? "check" : "sparkle"} size={14} />
-                    {copiedPrompt ? "Copied" : "Copy prompt"}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className={button("secondary", "sm", "mt-4")}
+                  onClick={copyCode}
+                  disabled={copying || !e.sourceFile}
+                  data-tip="Copies every file, with a credit header"
+                >
+                  <Icon name="code" size={14} />
+                  Copy code
+                </button>
               </div>
             </details>
           </div>

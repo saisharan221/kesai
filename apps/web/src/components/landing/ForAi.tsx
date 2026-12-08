@@ -383,11 +383,7 @@ export function ForAi({ groups = [] }: { groups?: readonly ExplorerGroup[] }) {
                 >
                   <Icon name={copied === `client:${client}` ? "check" : "copy"} size={13} />
                   <span aria-live="polite">
-                    {copied === `client:${client}`
-                      ? "Copied"
-                      : active.lang === "prompt"
-                        ? "Copy prompt"
-                        : "Copy"}
+                    {copied === `client:${client}` ? "Copied" : "Copy"}
                   </span>
                 </button>
               </div>
@@ -419,7 +415,7 @@ export function ForAi({ groups = [] }: { groups?: readonly ExplorerGroup[] }) {
               <a
                 key={l.href}
                 href={l.href}
-                className="group inline-flex items-center gap-1 text-fg-muted transition-colors hover:text-fg"
+                className="group inline-flex min-h-6 items-center gap-1 text-fg-muted transition-colors hover:text-fg"
               >
                 {l.label}
                 <Icon
