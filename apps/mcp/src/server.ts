@@ -43,11 +43,13 @@ import {
   registerFeedbackTools,
 } from "./feedback.ts";
 import { REFERENCE_RESOURCE_URIS, REFERENCE_TOOL_NAMES, registerReferences } from "./references.ts";
+import { registerSectionTools, START_INSTRUCTIONS } from "./sections.ts";
 import { emptySites, registerSiteTools, SITE_TOOL_NAMES, type SitesProvider } from "./sites.ts";
 
 export const SERVER_VERSION = "0.1.0";
 
 export const TOOL_NAMES = [
+  "start_build",
   "search_components",
   "compare_components",
   "get_component_source",
@@ -56,6 +58,8 @@ export const TOOL_NAMES = [
   "get_shortlist",
   ...SITE_TOOL_NAMES,
   ...REFERENCE_TOOL_NAMES,
+  "find_sections",
+  "get_section",
   ...DESIGN_TOOL_NAMES,
   ...FEEDBACK_TOOL_NAMES,
 ] as const;
@@ -96,7 +100,7 @@ export interface ServerDeps {
 }
 
 const INSTRUCTIONS = `Kesai (kesai.dev) indexes open-source UI component libraries and measures every live preview (gzip size, primitives like Radix/React Aria, engines, packages, files added, licence).
-Typical flow: compare_components for a component type → pick by constraints → get_component_source for the chosen id. Use search_components for free-text lookups, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. To build something like a real product's UI, use get_site / find_components_like. Always cite the kesaiUrl and keep the credit header when reusing source.
+Typical flow: compare_components for a component type → pick by constraints → get_component_source for the chosen id. Use search_components for free-text lookups, list_libraries/get_library to explore libraries, get_shortlist for a public shortlist slug. To build something like a real product's UI, use get_site / find_components_like. For landing pages, find_sections returns curated sections of real open-source homepages and get_section the build details and source. Always cite the kesaiUrl and keep the credit header when reusing source.
 If a user's request needs a capability this server doesn't have, call get_more_tools (when listed) or send_feedback with feedbackType="missing_capability". For bottlenecks, unclear rules, or weak UI refactoring output, call send_feedback so the Kesai team can fix it.`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true } as const;
@@ -712,12 +716,15 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     {
       // One line for all UI work: the playbook routes agents to find_references, so
       // REFERENCE_INSTRUCTIONS would repeat it.
-      instructions: `${INSTRUCTIONS}\n${DESIGN_INSTRUCTIONS}`,
+      instructions: `${START_INSTRUCTIONS}\n${INSTRUCTIONS}\n${DESIGN_INSTRUCTIONS}`,
       // Workers forbid `eval`/`new Function`, so never fall back to AJV code generation.
       jsonSchemaValidator: new CfWorkerJsonSchemaValidator(),
       maxToolInputElements: 256,
     },
   );
+
+  // 0. start_build, find_sections, get_section (sections.ts) ---------------------------------
+  registerSectionTools(server, { site });
 
   // 1. search_components ----------------------------------------------------------------------
   server.registerTool(

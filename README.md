@@ -176,6 +176,7 @@ The server is described for registries in [`server.json`](server.json) (official
 
 | Tool                                | Purpose                                                                                                                                             |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start_build`                       | Front door for UI work: routes a component, landing page or app screen to the right tools, and asks which when the request is unclear              |
 | `compare_components`                | Compare measured implementations of a component type (`dialog`, `date-picker`, `chart`, etc.) by gzip KB, primitive, licence, and install command   |
 | `search_components`                 | Full-text search across measured previews and indexed libraries with `maxSizeKb` and `licenceClass` filters                                         |
 | `get_component_source`              | Fetch full TSX/CSS source files with required upstream author and licence attribution headers (`bundled`, `files`, or `both`)                       |
@@ -183,6 +184,7 @@ The server is described for registries in [`server.json`](server.json) (official
 | `get_shortlist`                     | Load a shared Kesai shortlist by share code                                                                                                         |
 | `get_site` / `find_components_like` | Inspect real product UI teardowns on `/sites` and find installable open-source matches (e.g. Grafana's time range picker)                           |
 | `find_references`                   | Pull diverse real shipped screens for a screen pattern with images, part crops, why-it-works notes, and measured specs                              |
+| `find_sections` / `get_section`     | Curated sections of real open-source homepages (hero, bento, features, testimonials…) traced to exact source lines, with cleaned React extractions |
 | `get_design_playbook`               | Anti-slop UI workflow: brief → real references → committed specs → real components → states → audit                                                 |
 | `check_design`                      | Score a rendered page (via dependency-free `https://mcp.kesai.dev/design/audit.js`) across ~50 slop, accessibility, contrast, and spec-drift checks |
 
