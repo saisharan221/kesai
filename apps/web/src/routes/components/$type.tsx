@@ -1,12 +1,16 @@
 import { typeLabel } from "@cc/core";
 import { button, buttonRow, chip, chipCount, Icon } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Breadcrumbs, crumbLink, ShowMore, useProgressive } from "../../components/CompareGrid.tsx";
 import { PreviewCard } from "../../components/PreviewCard.tsx";
+import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComponentTypePage } from "../../lib/catalog.functions.ts";
+import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import { breadcrumbJsonLd, encodePathSegment, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
+import { copyText } from "../../lib/store.ts";
 
 const TYPE_PATTERN = /^[a-z0-9-]{1,80}$/;
 
@@ -54,9 +58,31 @@ export const Route = createFileRoute("/components/$type")({
 function ComponentTypePage() {
   const { type } = Route.useParams();
   const { page } = Route.useLoaderData();
+  const posthog = usePostHog();
   const [adapter, setAdapter] = useState<string>("all");
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(promptTimer.current), []);
   const pages = useProgressive(`${type}|${adapter}`);
   const label = page?.label ?? typeLabel(type);
+
+  const copyPrompt = () => {
+    const prompt = compareAgentPrompt(type, label, {
+      siteUrl: site.SITE_URL,
+      mcpUrl: site.MCP_URL,
+      githubRepo: site.GITHUB_REPO,
+    });
+    copyText(prompt, `Agent prompt copied for ${label}`);
+    setCopiedPrompt(true);
+    clearTimeout(promptTimer.current);
+    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
+    if (POSTHOG_ENABLED) {
+      posthog?.capture("agent_prompt_copied", {
+        surface: "components_type_page",
+        component_type: type,
+      });
+    }
+  };
 
   if (!page) {
     return (
@@ -122,8 +148,8 @@ function ComponentTypePage() {
               </span>
             </p>
           </div>
-          {page.compareCount > 0 && (
-            <div className={buttonRow}>
+          <div className={buttonRow}>
+            {page.compareCount > 0 && (
               <Link
                 to="/compare/$type"
                 params={{ type: page.type }}
@@ -133,8 +159,17 @@ function ComponentTypePage() {
                 <Icon name="expand" size={16} />
                 Compare {page.compareCount}
               </Link>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              onClick={copyPrompt}
+              className={button("secondary", "lg", "lg:h-10 lg:px-[1.125rem] lg:text-sm")}
+              data-tip="Paste into Claude Code, Cursor or any coding agent"
+            >
+              <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
+              {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+            </button>
+          </div>
         </div>
         {page.adapters.length > 1 && (
           <fieldset className="m-0 mt-8 flex flex-wrap gap-2 border-0 p-0">

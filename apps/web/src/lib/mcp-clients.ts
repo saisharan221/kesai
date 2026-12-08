@@ -3,7 +3,10 @@
 // the other. Every client reaches the same Streamable HTTP endpoint; OAuth 2.1 (Clerk, with Dynamic
 // Client Registration) opens in the browser on first use, so no snippet ever carries an API key.
 
+import { agentOnboardingPrompt } from "./agent-prompts.ts";
+
 export type McpClientId =
+  | "prompt"
   | "url"
   | "cursor"
   | "claude-code"
@@ -25,8 +28,8 @@ export interface McpClient {
   where: string;
   /** What gets copied. */
   code: string;
-  /** Shell snippets get a `$` prompt; the rest render as files. */
-  lang: "shell" | "json" | "markdown" | "url";
+  /** Shell snippets get a `$` prompt; prompts wrap cleanly; the rest render as code/URLs. */
+  lang: "prompt" | "shell" | "json" | "markdown" | "url";
   /** One calm sentence on what happens next. */
   hint: string;
   /** A one-click install link (custom URL scheme), when the client has one. */
@@ -58,8 +61,24 @@ export function vscodeInstallUrl(mcpUrl: string, name = "kesai"): string {
 const json = (value: unknown): string => JSON.stringify(value, null, 2);
 
 /** Every supported client, keyed by id, for one endpoint. */
-export function mcpClients(mcpUrl: string): Record<McpClientId, McpClient> {
+export function mcpClients(
+  mcpUrl: string,
+  options?: { siteUrl?: string; githubRepo?: string },
+): Record<McpClientId, McpClient> {
+  const siteUrl = options?.siteUrl ?? "https://kesai.dev";
+  const githubRepo = options?.githubRepo ?? "saisharan221/kesai";
   return {
+    prompt: {
+      id: "prompt",
+      name: "Prompt",
+      short: "Prompt",
+      kind: "Paste to agent",
+      where: "Paste into any coding agent",
+      code: agentOnboardingPrompt({ siteUrl, mcpUrl, githubRepo }),
+      lang: "prompt",
+      hint: "Paste into Claude Code, Cursor, Codex, or any agent — it reads llms.txt, connects Kesai MCP, and installs the skill.",
+      toast: "Agent setup prompt copied",
+    },
     url: {
       id: "url",
       name: "Endpoint URL",
@@ -160,17 +179,19 @@ export function mcpClients(mcpUrl: string): Record<McpClientId, McpClient> {
   };
 }
 
-/** The hero's compact switcher: the endpoint first, so no single client reads as the default. */
+/** The hero's compact switcher: universal onboarding prompt first, then direct client configs. */
 export const HERO_CLIENTS = [
-  "url",
-  "cursor",
+  "prompt",
   "claude-code",
+  "cursor",
   "codex",
   "vscode",
+  "url",
 ] as const satisfies readonly McpClientId[];
 
-/** The setup section's grid: every client at equal weight, the endpoint last. */
+/** The setup section's grid: universal onboarding prompt first, then every client at equal weight. */
 export const SETUP_CLIENTS = [
+  "prompt",
   "cursor",
   "claude-code",
   "claude-desktop",

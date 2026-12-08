@@ -2,14 +2,19 @@ import { bundleSource, type CompareEntry, type SourceFile } from "@cc/core";
 import { button, cn, Icon, iconButton, menuItem } from "@cc/ui";
 import { usePostHog } from "@posthog/react";
 import { useEffect, useRef, useState } from "react";
+import { componentAgentPrompt } from "../lib/agent-prompts.ts";
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
 import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { creditOf, loadSourceFiles } from "./CompareGrid.tsx";
 
-/** The prompt that hands this component to a coding agent through the Kesai MCP server. */
+/** The self-onboarding prompt that hands this component to a coding agent through Kesai MCP. */
 export function mcpPrompt(e: Pick<CompareEntry, "lib" | "item" | "library" | "title">): string {
-  return `Use Kesai MCP get_component_source("${e.lib}/${e.item}") to inspect and install ${e.library}'s ${e.title} with attribution.`;
+  return componentAgentPrompt(e, {
+    siteUrl: site.SITE_URL,
+    mcpUrl: site.MCP_URL,
+    githubRepo: site.GITHUB_REPO,
+  });
 }
 
 /**
@@ -190,13 +195,16 @@ export function ComponentActions({ entry: e }: { entry: CompareEntry }) {
         type="button"
         className={button("secondary", "md", "w-full")}
         onClick={() => {
-          copyText(mcpPrompt(e), "MCP prompt copied");
-          if (POSTHOG_ENABLED) posthog?.capture("component_mcp_prompt_copied", eventProps);
+          copyText(mcpPrompt(e), "Agent prompt copied");
+          if (POSTHOG_ENABLED) {
+            posthog?.capture("component_mcp_prompt_copied", eventProps);
+            posthog?.capture("agent_prompt_copied", { surface: "component_page", ...eventProps });
+          }
         }}
-        data-tip="Paste into Claude Code, Cursor or any agent with the Kesai MCP server"
+        data-tip="Paste into Claude Code, Cursor or any coding agent — self-onboards Kesai MCP"
       >
         <Icon name="sparkle" size={15} />
-        Copy MCP prompt
+        Copy agent prompt
       </button>
     </div>
   );
