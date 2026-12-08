@@ -415,6 +415,7 @@ describe("createMemoryDesignState", () => {
     expect(isUploadToken(minted.token)).toBe(true);
     expect(isUploadToken("kdu_short")).toBe(false);
     expect(isUploadToken("ksm_0123456789abcdef0123456789abcdef")).toBe(false);
+    expect(UPLOAD_TOKEN_TTL_MS).toBe(8 * 60 * 60 * 1000);
     expect(minted.expiresAt).toBe(new Date(clock + UPLOAD_TOKEN_TTL_MS).toISOString());
 
     const verified = await store.verifyUploadToken(minted.token);

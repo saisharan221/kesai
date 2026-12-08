@@ -139,7 +139,7 @@ function auditSection(
     "```",
     ...(uploadToken
       ? [
-          `Scoped upload token (valid 2h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN and cross-origin from audited browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
+          `Scoped upload token (valid 8h for POST /design/audits only — works inside OAuth MCP clients without KESAI_TOKEN and cross-origin from audited browser tabs via \`Authorization: Bearer ${uploadToken}\`).`,
         ]
       : []),
     `Or fetch ${url} in Playwright (POST \`{ audits }\` to \`${upload}\` or pass \`audits\` inline):`,

@@ -39,7 +39,7 @@ export function DesignHero({ checkCount }: { checkCount: number }) {
         >
           Design from real products, not the model's defaults
         </h1>
-        <div>
+        <div className="min-w-0">
           <p className="max-w-lg text-lg leading-relaxed text-fg-muted lg:pt-3">
             An MCP for Claude Code, Cursor and Codex: real product references, matching components
             and {checkCount} checks on the rendered page. Free.

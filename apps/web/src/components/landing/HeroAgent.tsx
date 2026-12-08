@@ -3,8 +3,10 @@
 // one-click install) on the right, Copy at the end. The full setup for every client lives in #mcp.
 // Also the install bar on /design, with its own lead and link.
 import { button, cn, Icon } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import { useId, useState } from "react";
 import { HERO_CLIENTS, mcpClients } from "../../lib/mcp-clients.ts";
+import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import { site } from "../../lib/site.ts";
 import { ClientMark } from "./ClientMark.tsx";
 import { useGooFill } from "./GooFill.tsx";
@@ -12,7 +14,11 @@ import { tabKeys, useCopied } from "./mcp-ui.ts";
 
 type HeroClient = (typeof HERO_CLIENTS)[number];
 
-const clients = mcpClients(site.MCP_URL);
+const clients = mcpClients(site.MCP_URL, {
+  siteUrl: site.SITE_URL,
+  githubRepo: site.GITHUB_REPO,
+});
+const siteHost = site.SITE_URL.replace(/^https?:\/\//, "").replace(/\/+$/, "");
 
 export interface HeroAgentProps {
   /** The bold lead above the bar. */
@@ -37,9 +43,11 @@ export function HeroAgent({
   className = "mt-9",
 }: HeroAgentProps = {}) {
   const uid = useId();
-  const [active, setActive] = useState<HeroClient>("claude-code");
+  const posthog = usePostHog();
+  const [active, setActive] = useState<HeroClient>("prompt");
   const { copied, copy, reset } = useCopied();
   const client = clients[active];
+  const isPrompt = active === "prompt";
   const select = (id: HeroClient) => {
     setActive(id);
     reset();
@@ -47,7 +55,7 @@ export function HeroAgent({
 
   return (
     <div
-      className={cn("w-full max-w-full sm:w-[42rem]", className)}
+      className={cn("w-full max-w-full sm:w-[44rem]", className)}
       data-reveal={reveal ? "" : undefined}
       data-reveal-delay={reveal ? "0.72" : undefined}
     >
@@ -64,11 +72,12 @@ export function HeroAgent({
         <div
           role="tablist"
           aria-label="Add Kesai to"
-          className="flex shrink-0 items-center gap-0.5"
+          className="flex shrink-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]"
           onKeyDown={(e) => tabKeys(e, HERO_CLIENTS, active, select)}
         >
           {HERO_CLIENTS.map((id) => {
             const selected = id === active;
+            const label = id === "prompt" ? "Agent setup prompt" : clients[id].name;
             return (
               <button
                 key={id}
@@ -78,15 +87,15 @@ export function HeroAgent({
                 data-tab={id}
                 aria-selected={selected}
                 aria-controls={`${uid}-panel`}
-                aria-label={clients[id].name}
-                title={clients[id].name}
+                aria-label={label}
+                title={label}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(id)}
                 className={cn(
-                  "grid size-10 place-items-center rounded-item transition-[background-color,box-shadow] duration-200",
+                  "grid size-10 shrink-0 place-items-center rounded-item transition-[background-color,box-shadow,color] duration-200",
                   selected
-                    ? "bg-surface-3 shadow-[inset_0_0_0_1px_var(--line-strong)]"
-                    : "hover:bg-surface-2",
+                    ? "bg-surface-3 text-fg shadow-[inset_0_0_0_1px_var(--line-strong)]"
+                    : "text-fg-muted hover:bg-surface-2 hover:text-fg",
                 )}
               >
                 <ClientMark id={id} size={22} className="rounded-[6px]" />
@@ -114,16 +123,34 @@ export function HeroAgent({
             <>
               <code
                 key={active}
-                className="mcp-swap min-w-0 flex-1 truncate font-mono text-xs text-fg"
+                className={cn(
+                  "mcp-swap min-w-0 flex-1 truncate text-xs text-fg",
+                  isPrompt ? "font-sans" : "font-mono",
+                )}
                 title={client.code}
               >
                 {client.lang === "shell" && <span className="text-fg-subtle select-none">$ </span>}
-                {client.code}
+                {isPrompt ? `Read ${siteHost}/llms.txt and set up Kesai MCP` : client.code}
               </code>
               <CopyButton
                 copied={copied === active}
-                onCopy={() => copy(active, client.code, client.toast)}
-                label={`Copy ${client.name} ${client.lang === "url" ? "URL" : "command"}`}
+                onCopy={() => {
+                  copy(active, client.code, client.toast);
+                  if (POSTHOG_ENABLED) {
+                    posthog?.capture(
+                      isPrompt ? "agent_prompt_copied" : "mcp_setup_copied",
+                      isPrompt
+                        ? { surface: "hero_onboarding" }
+                        : { surface: "hero", client: active },
+                    );
+                  }
+                }}
+                text={isPrompt ? "Copy prompt" : "Copy"}
+                label={
+                  isPrompt
+                    ? "Copy agent onboarding prompt"
+                    : `Copy ${client.name} ${client.lang === "url" ? "URL" : "command"}`
+                }
               />
             </>
           )}
@@ -132,7 +159,7 @@ export function HeroAgent({
       {more && (
         <a
           href={more.href}
-          className="group mt-2.5 inline-flex items-center gap-1 text-meta text-fg-subtle transition-colors hover:text-fg"
+          className="group mt-2 inline-flex min-h-6 items-center gap-1 text-meta text-fg-subtle transition-colors hover:text-fg"
         >
           {more.label}
           <Icon
@@ -150,10 +177,12 @@ export function HeroAgent({
 function CopyButton({
   copied,
   onCopy,
+  text = "Copy",
   label,
 }: {
   copied: boolean;
   onCopy: () => void;
+  text?: string;
   label: string;
 }) {
   const { ref, layer } = useGooFill<HTMLButtonElement>({ pills: 4, bubbles: 2, hold: copied });
@@ -162,14 +191,14 @@ function CopyButton({
       ref={ref}
       type="button"
       onClick={onCopy}
-      className={button("primary", "sm", "goo-fill gap-1.5")}
+      className={button("primary", "sm", "goo-fill relative shrink-0 gap-1.5 overflow-hidden")}
       data-tone="cobalt"
       aria-label={label}
     >
       {layer}
-      <span className="goo-label gap-1.5">
+      <span className="goo-label relative z-10 inline-flex items-center gap-1.5">
         <Icon name={copied ? "check" : "copy"} size={13} />
-        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        <span aria-live="polite">{copied ? "Copied" : text}</span>
       </span>
     </button>
   );

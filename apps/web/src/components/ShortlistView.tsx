@@ -8,6 +8,7 @@ import { Show, SignInButton } from "@clerk/tanstack-react-start";
 import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { shortlistAgentPrompt } from "../lib/agent-prompts.ts";
 import { fetchPreviewsByIds } from "../lib/catalog.functions.ts";
 import { MAX_SHORTLIST } from "../lib/limits.ts";
 import { POSTHOG_ENABLED } from "../lib/posthog.ts";
@@ -18,6 +19,7 @@ import {
   saveShortlist,
 } from "../lib/shortlists.functions.ts";
 import type { SavedShortlist } from "../lib/shortlists.server.ts";
+import { site } from "../lib/site.ts";
 import { copyText, shortlist, toast } from "../lib/store.ts";
 import { CompareGrid } from "./CompareGrid.tsx";
 import { switchTrack } from "./ThemePopover.tsx";
@@ -172,6 +174,30 @@ export function ShortlistView({ items, clerkEnabled, onItemsChange }: ShortlistV
             >
               <Icon name="terminal" size={15} />
               Copy installs
+            </button>
+            <button
+              type="button"
+              className={button("secondary", "md")}
+              onClick={() => {
+                copyText(
+                  shortlistAgentPrompt(entries, {
+                    siteUrl: site.SITE_URL,
+                    mcpUrl: site.MCP_URL,
+                    githubRepo: site.GITHUB_REPO,
+                  }),
+                  "Agent prompt copied",
+                );
+                if (POSTHOG_ENABLED) {
+                  posthog?.capture("agent_prompt_copied", {
+                    surface: "shortlist",
+                    component_count: entries.length,
+                  });
+                }
+              }}
+              data-tip="Paste into Claude Code, Cursor or any coding agent"
+            >
+              <Icon name="sparkle" size={15} />
+              Copy agent prompt
             </button>
             <button
               type="button"

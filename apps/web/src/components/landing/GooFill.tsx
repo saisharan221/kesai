@@ -179,7 +179,13 @@ export function useGooFill<T extends HTMLElement>({
 
   const layer = (
     <>
-      <svg className="goo-defs" aria-hidden="true" focusable="false">
+      <svg
+        className="goo-defs pointer-events-none absolute size-0 overflow-hidden"
+        width={0}
+        height={0}
+        aria-hidden="true"
+        focusable="false"
+      >
         <filter
           id={filterId}
           // Just past the button (enough for the blur at its edges): everything beyond is clipped.
@@ -213,7 +219,11 @@ export function useGooFill<T extends HTMLElement>({
           <feComposite in="goo" in2="gloss" operator="arithmetic" k1="0" k2="1" k3="0.85" k4="0" />
         </filter>
       </svg>
-      <span className="goo-mass" data-tone={tone} aria-hidden="true">
+      <span
+        className="goo-mass pointer-events-none absolute inset-0 overflow-hidden"
+        data-tone={tone}
+        aria-hidden="true"
+      >
         {Array.from({ length: pills + bubbles }, (_, i) => (
           <span key={i} data-goo-body="" className={i >= pills ? "goo-bubble" : "goo-pill"} />
         ))}

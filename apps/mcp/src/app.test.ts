@@ -1130,6 +1130,10 @@ describe("Scoped upload tokens (kdu_...)", () => {
       (e) => e.event === "mcp_auth_failed" && e.properties?.token_kind === "upload_token",
     );
     expect(uploadAuthFailures.length).toBeGreaterThanOrEqual(1);
+    expect(uploadAuthFailures[0]?.properties).toMatchObject({
+      path: DESIGN_AUDITS_PATH,
+      detail: "invalid_or_expired",
+    });
     expect(JSON.stringify(edgeEvents)).not.toContain(minted.token);
     expect(JSON.stringify(edgeEvents)).not.toContain(anonToken.token);
 

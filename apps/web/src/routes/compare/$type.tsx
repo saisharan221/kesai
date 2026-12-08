@@ -8,13 +8,14 @@ import {
   typeLabel,
 } from "@cc/core";
 import { avatar, button, chip, chipCount, cn, Icon } from "@cc/ui";
+import { usePostHog } from "@posthog/react";
 import {
   createFileRoute,
   Link,
   type SearchSchemaInput,
   stripSearchParams,
 } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Breadcrumbs,
   CompareGrid,
@@ -22,7 +23,9 @@ import {
   crumbLink,
 } from "../../components/CompareGrid.tsx";
 import { SeenIn } from "../../components/sites/SeenIn.tsx";
+import { compareAgentPrompt } from "../../lib/agent-prompts.ts";
 import { fetchComparePage } from "../../lib/catalog.functions.ts";
+import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import {
   breadcrumbJsonLd,
   canonicalUrl,
@@ -32,6 +35,7 @@ import {
 } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSeenIn } from "../../lib/sites.functions.ts";
+import { copyText } from "../../lib/store.ts";
 
 // Keep canonical URLs clean: default-valued params are omitted from the URL.
 const SEARCH_DEFAULTS = compareSearchSchema.parse({});
@@ -202,9 +206,32 @@ function CompareType() {
   const { page, dbConfigured, seenIn } = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  const posthog = usePostHog();
   const label = page?.label ?? typeLabel(type);
   const entries = page?.entries ?? [];
   const libCount = page?.libraryCount ?? 0;
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const promptTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(promptTimer.current), []);
+
+  const copyPrompt = () => {
+    const prompt = compareAgentPrompt(type, label, {
+      siteUrl: site.SITE_URL,
+      mcpUrl: site.MCP_URL,
+      githubRepo: site.GITHUB_REPO,
+    });
+    copyText(prompt, `Agent prompt copied for ${label}`);
+    setCopiedPrompt(true);
+    clearTimeout(promptTimer.current);
+    promptTimer.current = setTimeout(() => setCopiedPrompt(false), 1800);
+    if (POSTHOG_ENABLED) {
+      posthog?.capture("agent_prompt_copied", {
+        surface: "compare_page",
+        component_type: type,
+        library_count: libCount,
+      });
+    }
+  };
 
   const state = useMemo<CompareState>(
     () => ({
@@ -255,9 +282,22 @@ function CompareType() {
           ]}
           current={label}
         />
-        <h1 className="text-4xl leading-none font-medium tracking-[-0.035em] sm:text-5xl lg:text-4xl">
-          {label}
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-4xl leading-none font-medium tracking-[-0.035em] sm:text-5xl lg:text-4xl">
+            {label}
+          </h1>
+          {entries.length > 0 && (
+            <button
+              type="button"
+              onClick={copyPrompt}
+              className={button("secondary", "md")}
+              data-tip="Paste into Claude Code, Cursor or any coding agent"
+            >
+              <Icon name={copiedPrompt ? "check" : "sparkle"} size={15} />
+              {copiedPrompt ? "Prompt copied" : "Copy agent prompt"}
+            </button>
+          )}
+        </div>
         {libCount > 0 && (
           <dl className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-meta">
             <div className="flex items-center gap-2.5">

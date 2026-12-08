@@ -15,7 +15,8 @@
       "!**/routeTree.gen.ts",
       "!**/drizzle",
       "!apps/web/public/media/design/builds",
-      "!tools/kits/records"
+      "!tools/kits/records",
+      "!skills/**/SKILL.md"
     ]
   },
   "formatter": {

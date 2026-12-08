@@ -1,0 +1,22 @@
+{
+  "name": "kesai",
+  "owner": {
+    "name": "Kesai",
+    "url": "https://kesai.dev"
+  },
+  "metadata": {
+    "description": "Kesai for Claude Code: build UI with real references and real open-source components, then audit the rendered page."
+  },
+  "plugins": [
+    {
+      "name": "kesai",
+      "source": "./",
+      "description": "The Kesai design skill plus the Kesai remote MCP server: real product references, live comparisons of 600+ open-source UI libraries, component source with credit, and check_design, which audits the rendered page for AI-slop tells.",
+      "homepage": "https://kesai.dev",
+      "repository": "https://github.com/saisharan221/kesai",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["ui", "design", "components", "shadcn", "react", "mcp", "ai-slop"]
+    }
+  ]
+}
