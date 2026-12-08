@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { liveLayout } from "./PartHero.tsx";
+import { liveLayout, posterView } from "./PartHero.tsx";
 
 const part = { box: { x: 0.5, y: 0.5, w: 0.25, h: 0.25 }, boxPhone: null };
 const screen = { width: 1440, height: 900, phoneHeight: null };
@@ -27,5 +27,31 @@ describe("liveLayout", () => {
     expect(l.viewport).toEqual({ w: 424, h: 900 });
     expect(l.y).toBe(588);
     expect(l.width).toBe(356);
+  });
+});
+
+describe("posterView", () => {
+  const rect = { x: 100, y: 200, w: 300, h: 150 };
+  const frame = {
+    vw: 1440,
+    vh: 900,
+    x: 88,
+    y: 188,
+    w: 324,
+    h: 174,
+    width: 324,
+    clipped: false,
+    light: "l",
+    dark: "d",
+  };
+
+  test("keeps the poster's area when the live rect agrees", () => {
+    const v = posterView(frame, { ...rect, x: 102 }, "desktop", { w: 162, h: 87 });
+    expect(v).toEqual({ drift: false, scale: 0.5, x: 88, y: 188 });
+  });
+
+  test("fits a part drawn elsewhere inside the same box", () => {
+    const v = posterView(frame, { ...rect, x: 600 }, "desktop", { w: 324, h: 174 });
+    expect(v).toMatchObject({ drift: true, scale: 1, x: 588 });
   });
 });

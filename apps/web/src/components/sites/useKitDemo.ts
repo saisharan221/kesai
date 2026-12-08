@@ -29,6 +29,15 @@ export function kitDemoUrl(
   return demo.toString().replace(/%2F/g, "/");
 }
 
+/** Whether this page may frame that demo at all (known without asking the host). */
+export function canFrame(url: string): boolean {
+  const target = new URL(url);
+  // A demo on someone's own machine means nothing to a visitor on the public site.
+  if (LOCAL.test(target.hostname) && !LOCAL.test(window.location.hostname)) return false;
+  // An https page can't frame an http demo.
+  return !(window.location.protocol === "https:" && target.protocol === "http:");
+}
+
 /** Whether the kit's demo can be shown here: checked once per kit, in the browser. */
 export function useKitDemo(
   kit: Pick<PartKit, "registryUrl" | "registryPath"> | null | undefined,
@@ -37,12 +46,7 @@ export function useKitDemo(
   const url = kit ? kitDemoUrl(kit) : null;
   useEffect(() => {
     setOk(false);
-    if (!url) return;
-    const target = new URL(url);
-    // A demo on someone's own machine means nothing to a visitor on the public site.
-    if (LOCAL.test(target.hostname) && !LOCAL.test(window.location.hostname)) return;
-    // An https page can't frame an http demo.
-    if (window.location.protocol === "https:" && target.protocol === "http:") return;
+    if (!url || !canFrame(url)) return;
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 4000);
     fetch(url, { mode: "no-cors", signal: ctrl.signal })

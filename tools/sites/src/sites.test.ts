@@ -3,6 +3,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
+import { RECORDS_DIR } from "../../kits/src/build.ts";
+import { loadKits } from "../../kits/src/manifest.ts";
+import { POSTERS_DIR, posterSource } from "../../kits/src/poster.ts";
 import {
   buildSite,
   cropRect,
@@ -257,6 +260,25 @@ describe("committed content", () => {
         problems.push(`${slug}/recordings totals ${kb(recTotal)}; a site may have 4 MB`);
 
       expect(problems).toEqual([]);
+    });
+  }
+});
+
+// Every kit has a poster of its current files and demo, and posters stay small.
+describe("kit posters", () => {
+  for (const { manifest } of loadKits()) {
+    const { site, part } = manifest;
+    it(`${site}/${part} has a fresh poster within budget`, () => {
+      const dir = path.join(POSTERS_DIR, site, part);
+      const poster = JSON.parse(fs.readFileSync(path.join(dir, "poster.json"), "utf8"));
+      const record = JSON.parse(
+        fs.readFileSync(path.join(RECORDS_DIR, site, `${part}.json`), "utf8"),
+      );
+      // Stale? Rebuild the proof app and run `bun run proof:posters` in tools/kits.
+      expect(poster.source).toBe(posterSource(site, part, record.hash));
+      for (const name of ["desktop-light", "desktop-dark", "phone-light", "phone-dark"]) {
+        expect(fs.statSync(path.join(dir, `${name}.webp`)).size).toBeLessThan(150 * 1024);
+      }
     });
   }
 });

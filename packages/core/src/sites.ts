@@ -1129,6 +1129,29 @@ const repoRelative = z
   .max(300)
   .refine((p) => !p.startsWith("/") && !p.split("/").includes(".."), "Use a relative path");
 
+/** One layout of a kit's poster: where the preview looks in the demo, and its two pictures. */
+const kitPosterSchema = z
+  .object({
+    vw: z.number().int().min(1).max(4000),
+    vh: z.number().int().min(1).max(4000),
+    x: z.number().int().min(0),
+    y: z.number().int().min(0),
+    w: z.number().int().min(1),
+    h: z.number().int().min(1),
+    width: z.number().int().min(1),
+    clipped: z.boolean(),
+    /** Repo-relative file in records, stored image key once built. */
+    light: repoRelative,
+    dark: repoRelative,
+  })
+  .strict();
+
+/** Screenshots of the running kit, shown until the live demo is ready (tools/kits/posters). */
+export const kitPreviewSchema = z
+  .object({ desktop: kitPosterSchema, phone: kitPosterSchema })
+  .strict();
+export type KitPreview = z.infer<typeof kitPreviewSchema>;
+
 /**
  * The installable version of a part (a shadcn registry item). An `extracted` kit is the
  * product's own code, so the product's licence must allow it and the kit keeps that licence.
@@ -1216,6 +1239,8 @@ export const partKitSchema = z
       .string()
       .regex(/^kh1:sha256:[0-9a-f]{64}$/)
       .optional(),
+    /** Added by build-sites from the kit's captured posters; never authored. */
+    preview: kitPreviewSchema.optional(),
   })
   .strict()
   .superRefine((k, ctx) => {

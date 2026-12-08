@@ -1,0 +1,23 @@
+{
+  "source": "78dc7b8dbb381271",
+  "desktop": {
+    "vw": 1440,
+    "vh": 900,
+    "x": 378,
+    "y": 67,
+    "w": 684,
+    "h": 624,
+    "width": 684,
+    "clipped": false
+  },
+  "phone": {
+    "vw": 350,
+    "vh": 900,
+    "x": 0,
+    "y": 61,
+    "w": 350,
+    "h": 624,
+    "width": 350,
+    "clipped": false
+  }
+}

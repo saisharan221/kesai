@@ -1,40 +1,45 @@
 // The part page's hero: the component itself, then where it lives in the product.
 //
-// "Component" is the kit running in a frame sized to the part (where the demo says it drew it, else
-// its box on the captured screen), in the page's theme, so people can click and type into it. The screenshot shows first and stays
-// when there is no kit, when the kit host can't be reached, or when the demo there never says it
-// has this part (a stale build). "In <product>" is the whole captured screen with the part outlined.
+// "Component" is the kit running in a frame sized to the part, in the page's theme, so people can
+// click and type into it. Its box is the final size from the first paint and holds a screenshot of
+// the kit itself, which stays if the kit host can't be reached or its demo never says it has this
+// part (a stale build). Kits without a captured poster show the product's screenshot first instead.
+// "In <product>" is the whole captured screen with the part lit.
+import {
+  KIT_FIT_OVER,
+  KIT_MAX_H,
+  KIT_MODAL_PAD,
+  KIT_NARROW,
+  KIT_PAD,
+  KIT_PHONE_VIEWPORT_H,
+  KIT_PHONE_VIEWPORT_MAX_W,
+  type KitMode,
+  type KitRect,
+  kitFrame,
+} from "@cc/core/kit-frame";
 import { chip, cn, Icon } from "@cc/ui";
-import { type KeyboardEvent, type RefObject, useEffect, useId, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  type RefObject,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import { preconnect } from "react-dom";
 import type { PartView, ScreenView } from "../../lib/sites.server.ts";
-import type { PartKit } from "../../lib/teardown.ts";
+import type { KitPreviewView, PartKit } from "../../lib/teardown.ts";
 import { CropStage } from "./Crop.tsx";
 import { useDocumentTheme } from "./useDocumentTheme.ts";
-import { kitDemoUrl, useKitDemo } from "./useKitDemo.ts";
+import { canFrame, kitDemoUrl, useKitDemo } from "./useKitDemo.ts";
 
-/** Room kept around the demo's reported part inside the live frame, in real px. */
-const PAD = 12;
-/** Around a dialog: enough of its backdrop that it reads as a dialog, not a thick border. */
-const MODAL_PAD = 32;
-/** Tallest the live frame gets; a taller part shows its top and fades out at the bottom. */
-const MAX_H = 720;
-/** A part only this much over that is scaled down to show whole instead. */
-const FIT_OVER = 1.15;
-/** Below this frame width the kit runs at the frame's own width (its phone layout). */
-const NARROW = 640;
 /** Phone layout with no reported rect: the frame's height at most. */
 const PHONE_H = 560;
-/** Phone layout: the demo's viewport height, so dialogs and sheets have room to open. */
-const PHONE_VIEWPORT_H = 900;
-/** Widest the phone viewport grows (then scales down) for a part wider than the frame. */
-const PHONE_VIEWPORT_MAX_W = 1280;
 /** How long to wait for the demo to say it has this part before keeping the screenshot. */
 const READY_MS = 8000;
 
 type View = "component" | "product";
-
-/** The part's box inside the demo's own viewport, in px. */
-export type KitRect = { x: number; y: number; w: number; h: number; modal?: boolean };
 
 function kitRect(r: unknown): KitRect | null {
   const v = r as Partial<KitRect> | null | undefined;
@@ -110,15 +115,15 @@ export function liveLayout(
   rect: KitRect | null = null,
   minWidth = 0,
 ) {
-  const narrow = available < NARROW;
+  const narrow = available < KIT_NARROW;
   const viewport = narrow
-    ? { w: Math.max(available, minWidth), h: PHONE_VIEWPORT_H }
+    ? { w: Math.max(available, minWidth), h: KIT_PHONE_VIEWPORT_H }
     : { w: screen.width, h: screen.height };
   let area: { x0: number; y0: number; x1: number; y1: number };
   if (rect) {
-    const pad = rect.modal ? MODAL_PAD : PAD;
+    const pad = rect.modal ? KIT_MODAL_PAD : KIT_PAD;
     // Padding never pushes a part that fits past the tallest frame.
-    const padY = Math.max(0, Math.min(pad, (MAX_H - rect.h) / 2));
+    const padY = Math.max(0, Math.min(pad, (KIT_MAX_H - rect.h) / 2));
     area = {
       x0: Math.max(0, rect.x - pad),
       y0: Math.max(0, rect.y - padY),
@@ -138,21 +143,156 @@ export function liveLayout(
     };
   }
   let scale = Math.min(1, available / (area.x1 - area.x0));
-  const over = ((area.y1 - area.y0) * scale) / MAX_H;
-  if (rect && over > 1 && over <= FIT_OVER) scale /= over;
+  const over = ((area.y1 - area.y0) * scale) / KIT_MAX_H;
+  if (rect && over > 1 && over <= KIT_FIT_OVER) scale /= over;
   const height = Math.round((area.y1 - area.y0) * scale);
   return {
     viewport,
     width: Math.round((area.x1 - area.x0) * scale),
-    height: Math.min(height, MAX_H),
+    height: Math.min(height, KIT_MAX_H),
     // The part goes on below what the frame shows.
-    clipped: height > MAX_H || (rect !== null && rect.y + rect.h > viewport.h),
+    clipped: height > KIT_MAX_H || (rect !== null && rect.y + rect.h > viewport.h),
     scale,
     x: area.x0,
     y: area.y0,
   };
 }
 
+/** How far (demo px) the live rect may sit from the poster's before the frame follows it. */
+const DRIFT = 4;
+
+/**
+ * Where the live frame sits in the reserved box: the poster's own area, or, when the running demo
+ * draws the part somewhere else (a stale poster), that rect fitted inside the same box.
+ */
+export function posterView(
+  frame: KitPreviewView["desktop"],
+  rect: KitRect | null,
+  mode: KitMode,
+  box: { w: number; h: number },
+) {
+  const live = rect ? kitFrame(rect, frame, mode) : null;
+  const drift =
+    live !== null &&
+    (["x", "y", "w", "h"] as const).some((k) => Math.abs(live[k] - frame[k]) > DRIFT);
+  const area = drift && live ? live : frame;
+  const scale = drift ? Math.min(box.w / area.w, box.h / area.h) : box.w / area.w;
+  return {
+    drift,
+    scale,
+    x: area.x - (drift ? (box.w / scale - area.w) / 2 : 0),
+    y: area.y - (drift ? (box.h / scale - area.h) / 2 : 0),
+  };
+}
+
+/** The element's border-box size, kept current (0×0 until measured). */
+function useSize<T extends HTMLElement>(): [RefObject<T | null>, { w: number; h: number }] {
+  const ref = useRef<T>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      const r = el.getBoundingClientRect();
+      setSize({ w: r.width, h: r.height });
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, size];
+}
+
+/**
+ * The kit with a poster: a box of the final size from the first paint (CSS only, so server-rendered
+ * too), the kit's own screenshot in it, and the running demo faded in exactly over it once ready.
+ */
+function PosterKit({
+  kit,
+  preview,
+  label,
+}: {
+  kit: PartKit;
+  preview: KitPreviewView;
+  label: string;
+}) {
+  const theme = useDocumentTheme();
+  const [client, setClient] = useState(false);
+  useEffect(() => setClient(true), []);
+  const [ref, available] = useWidth<HTMLDivElement>();
+  const [boxRef, box] = useSize<HTMLDivElement>();
+  const mode: KitMode = available < KIT_NARROW ? "phone" : "desktop";
+  const frame = preview[mode];
+  const src = client && available && box.w ? kitDemoUrl(kit, { theme }) : null;
+  // The hash keys "ready" to this layout: the other one is a new frame, not ready yet.
+  const framed = src && canFrame(src) ? `${src}&embed#${mode}` : null;
+  const { ready, rect } = useKitReady(framed, demoPart(src));
+  const view = posterView(frame, rect, mode, box);
+  const { desktop, phone } = preview;
+  const vars = {
+    "--pw": `${phone.width}px`,
+    "--pa": `${phone.w} / ${phone.h}`,
+    "--pl": `url("${phone.light}")`,
+    "--pd": `url("${phone.dark}")`,
+    "--dw": `${desktop.width}px`,
+    "--da": `${desktop.w} / ${desktop.h}`,
+    "--dl": `url("${desktop.light}")`,
+    "--dd": `url("${desktop.dark}")`,
+  } as CSSProperties;
+  const fade = (clipped: boolean) =>
+    clipped ? "linear-gradient(to bottom, #000 85%, transparent)" : undefined;
+  return (
+    <div ref={ref} className="@container w-full" style={vars}>
+      <div
+        ref={boxRef}
+        data-kit-box
+        data-kit-ready={ready || undefined}
+        data-kit-drift={view.drift || undefined}
+        // clip, not hidden: focus inside the demo must not scroll this box.
+        className={cn(
+          "relative mx-auto aspect-(--pa) w-[min(100%,var(--pw))] overflow-clip rounded-tile @min-[640px]:aspect-(--da) @min-[640px]:w-[min(100%,var(--dw))]",
+          "after:pointer-events-none after:absolute after:inset-0 after:rounded-tile after:border after:border-line",
+        )}
+        style={{ maskImage: fade(client ? frame.clipped : desktop.clipped && phone.clipped) }}
+      >
+        {/* Backgrounds, so only the picture for this layout and theme is downloaded. */}
+        <div
+          role="img"
+          aria-label={`${label}, preview`}
+          aria-hidden={ready || undefined}
+          className={cn(
+            "pointer-events-none absolute inset-0 bg-(image:--pl) bg-size-[100%_100%] dark:bg-(image:--pd) @min-[640px]:bg-(image:--dl) @min-[640px]:dark:bg-(image:--dd)",
+            // Gone only after the kit has faded in, so nothing dips in between.
+            ready && "opacity-0 transition-opacity delay-150 duration-0 motion-reduce:delay-0",
+          )}
+        />
+        {framed && (
+          <iframe
+            key={framed}
+            src={framed}
+            title={`${label}, live`}
+            sandbox="allow-scripts allow-same-origin allow-forms"
+            tabIndex={ready ? undefined : -1}
+            aria-hidden={ready ? undefined : true}
+            className={cn(
+              "absolute top-0 left-0 block max-w-none border-0",
+              ready
+                ? "opacity-100 transition-opacity duration-150 motion-reduce:transition-none"
+                : "pointer-events-none opacity-0",
+            )}
+            style={{
+              width: frame.vw,
+              height: frame.vh,
+              transformOrigin: "0 0",
+              transform: `scale(${view.scale}) translate(${-view.x}px, ${-view.y}px)`,
+            }}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** A kit with no captured poster: the product's screenshot until the demo says where it drew it. */
 function LiveKit({
   kit,
   part,
@@ -177,9 +317,9 @@ function LiveKit({
   const box = available ? liveLayout(part, screen, available, rect, minWidth) : null;
   // Phone: a part wider than the frame gets a viewport that holds it, scaled down to fit.
   const overflow =
-    box && rect && available < NARROW && rect.x + rect.w > box.viewport.w + 1
+    box && rect && available < KIT_NARROW && rect.x + rect.w > box.viewport.w + 1
       ? Math.min(
-          PHONE_VIEWPORT_MAX_W,
+          KIT_PHONE_VIEWPORT_MAX_W,
           Math.ceil(rect.x + rect.w + Math.min(Math.max(rect.x, 0), 16)),
         )
       : 0;
@@ -187,7 +327,7 @@ function LiveKit({
     if (overflow > minWidth) setGrown({ src: framed, width: overflow });
   }, [overflow, minWidth, framed]);
   // An older demo that sends no rect keeps the phone layout it had: a viewport the frame's height.
-  const plain = box && ready && !rect && available < NARROW;
+  const plain = box && ready && !rect && available < KIT_NARROW;
   const still = part.crop ? (
     <CropStage
       crop={part.crop}
@@ -238,7 +378,7 @@ function LiveKit({
   );
 }
 
-/** The whole captured screen, the part outlined and everything around it dimmed. */
+/** The whole captured screen, the part lit by a soft blue glow and the rest gently dimmed. */
 function InProduct({
   part,
   screen,
@@ -252,7 +392,7 @@ function InProduct({
   const img = (src: string, cls: string) => (
     <img
       src={src}
-      alt={`${siteName}, ${screen.title}, with the ${part.label.toLowerCase()} outlined`}
+      alt={`${siteName}, ${screen.title}, with the ${part.label.toLowerCase()} highlighted`}
       width={screen.width}
       height={screen.height}
       decoding="async"
@@ -260,7 +400,7 @@ function InProduct({
     />
   );
   return (
-    <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-tile shadow-tile">
+    <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-tile shadow-tile [container-type:inline-size]">
       {screen.imageDark ? (
         <>
           {img(screen.imageLight, "dark:hidden")}
@@ -271,7 +411,8 @@ function InProduct({
       )}
       <span
         aria-hidden
-        className="pointer-events-none absolute rounded-item ring-2 ring-accent shadow-[0_0_0_200vmax_rgb(0_0_0/0.32)]"
+        data-part-glow
+        className="part-glow pointer-events-none absolute"
         style={{
           left: `${b.x * 100}%`,
           top: `${b.y * 100}%`,
@@ -294,6 +435,9 @@ export function PartHero({
 }) {
   const kit = part.teardown?.kit ?? null;
   const reachable = useKitDemo(kit);
+  const preview = part.teardown?.preview ?? null;
+  const origin = kit ? kitDemoUrl(kit) : null;
+  if (origin) preconnect(new URL(origin).origin);
   const [view, setView] = useState<View>("component");
   useEffect(() => setView("component"), [part.key]);
   const id = useId();
@@ -337,12 +481,16 @@ export function PartHero({
             </button>
           ))}
         </div>
-        {demo && view === "component" && (
+        {kit && view === "component" && (
+          // Always in the layout, so the row never grows when the probe answers.
           <a
-            href={demo}
+            href={demo ?? undefined}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-meta font-medium text-fg-muted transition-colors hover:text-fg pointer-coarse:min-h-11"
+            className={cn(
+              "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-meta font-medium text-fg-muted transition-colors hover:text-fg pointer-coarse:min-h-11",
+              !demo && "invisible",
+            )}
             data-tip="Open the running kit in a new tab"
           >
             Open
@@ -362,6 +510,13 @@ export function PartHero({
       >
         {view === "product" ? (
           <InProduct part={part} screen={screen} siteName={siteName} />
+        ) : kit && preview ? (
+          <PosterKit
+            key={part.key}
+            kit={kit}
+            preview={preview}
+            label={`${siteName} ${part.label}`}
+          />
         ) : kit && reachable ? (
           <LiveKit key={part.key} kit={kit} part={part} screen={screen} siteName={siteName} />
         ) : part.crop ? (

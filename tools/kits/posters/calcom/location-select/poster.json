@@ -1,0 +1,23 @@
+{
+  "source": "e320dab001fb7654",
+  "desktop": {
+    "vw": 1440,
+    "vh": 900,
+    "x": 541,
+    "y": 133,
+    "w": 822,
+    "h": 308,
+    "width": 822,
+    "clipped": false
+  },
+  "phone": {
+    "vw": 350,
+    "vh": 900,
+    "x": 21,
+    "y": 133,
+    "w": 276,
+    "h": 308,
+    "width": 276,
+    "clipped": false
+  }
+}

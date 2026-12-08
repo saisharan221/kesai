@@ -76,6 +76,11 @@ pages read the result instead of re-deriving it.
 
 ### Teardowns: kits, verification, licences, legacy
 
+- **Kit posters** live at `tools/kits/posters/<site>/<part>/`: screenshots of the running kit
+  (desktop and phone, light and dark) plus the frame the part page reserves for it. build-sites
+  attaches them as `kit.preview`. After changing a kit or its demo: `build-proof.sh`, serve the
+  demo, `bun run proof:posters` (in `tools/kits`), then `proof/check-seamless.ts` against a dev
+  server to confirm nothing jumps.
 - **Kit records** (D) live at `tools/kits/records/<site>/<part>.json` (`partKitSchema`) and
   **verification results** (E) at `tools/verify/results/<site>/<part>.json` (the kit run, an
   optional `original` run in the same shape, and raw `runs`, which are dropped). `check`, `audit`

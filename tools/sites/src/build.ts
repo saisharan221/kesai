@@ -210,6 +210,40 @@ export function verificationAssets(
   };
 }
 
+/** The part's kit with its posters stored under content-hashed keys. */
+export function kitAssets(
+  site: Site,
+  screen: Screen,
+  part: Part,
+  files: Files,
+  repoRoot = REPO_ROOT,
+): Part["kit"] | null {
+  const kit = part.kit;
+  if (!kit?.preview) return kit ?? null;
+  const store = (file: string, name: string) => {
+    const data = fs.readFileSync(path.join(repoRoot, file));
+    const key = `sites/${site.slug}/${screen.slug}-${part.slug}-poster-${name}-${shortHash(data)}.webp`;
+    files.put(key, data);
+    return key;
+  };
+  const { desktop, phone } = kit.preview;
+  return {
+    ...kit,
+    preview: {
+      desktop: {
+        ...desktop,
+        light: store(desktop.light, "desktop-light"),
+        dark: store(desktop.dark, "desktop-dark"),
+      },
+      phone: {
+        ...phone,
+        light: store(phone.light, "phone-light"),
+        dark: store(phone.dark, "phone-dark"),
+      },
+    },
+  };
+}
+
 /** A WebP's pixel size from its header (VP8, VP8L or VP8X), or null when it is not one. */
 export function webpSize(b: Buffer): { width: number; height: number } | null {
   if (
@@ -510,7 +544,7 @@ export async function buildSite(
         a11y: part.a11y ?? null,
         // "No match" is said only after a reviewer signed it off, never by default.
         noMatch: part.noMatch && part.review?.by && part.review.at ? part.noMatch : null,
-        kit: part.kit ?? null,
+        kit: part.status === "hidden" ? (part.kit ?? null) : kitAssets(site, screen, part, files),
         verification:
           part.status === "hidden" ? null : verificationAssets(site, screen, part, files),
         summary: part.summary ?? null,

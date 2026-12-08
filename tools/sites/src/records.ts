@@ -12,10 +12,12 @@ import { kitHashFromDir } from "@cc/core/kit-hash";
 import {
   evidenceOf,
   type KitRender,
+  kitPreviewSchema,
   kitRenderSchema,
   partKitSchema,
   verificationFileSchema,
 } from "@cc/core/sites";
+import { POSTERS_DIR, type PosterFile, posterSource } from "../../kits/src/poster.ts";
 import { loadSites, type Site } from "./content.ts";
 import { CONTENT_DIR, REPO_ROOT } from "./paths.ts";
 
@@ -26,6 +28,8 @@ export const KIT_ITEMS_DIR = path.join(REPO_ROOT, "tools/kits/items");
 
 export interface RecordDirs {
   kits?: string;
+  /** Kit posters (`<posters>/<site>/<part>/`), attached as `kit.preview`. */
+  posters?: string;
   verify?: string;
   /** Kit item sources (`<items>/<site>/<part>/`), hashed into `kit.hash`. */
   items?: string;
@@ -67,6 +71,28 @@ function pendingResult(value: unknown): boolean {
     !("against" in value) &&
     Array.isArray((value as { runs?: unknown }).runs)
   );
+}
+
+/**
+ * The kit's captured posters (tools/kits/proof/posters.ts) as `preview`, file paths relative to
+ * the repo. A poster of an older version of the kit or its demo is left out: the page then loads
+ * the kit without one rather than showing the wrong picture.
+ */
+function posterOf(dir: string, site: string, part: string, kitHash: string | undefined) {
+  const folder = path.join(dir, site, part);
+  const file = path.join(folder, "poster.json");
+  if (!fs.existsSync(file)) return null;
+  const poster = JSON.parse(fs.readFileSync(file, "utf8")) as PosterFile;
+  if (poster.source !== posterSource(site, part, kitHash)) {
+    console.warn(`[records] poster ${site}/${part} is stale: run \`bun run proof:posters\``);
+    return null;
+  }
+  const withFiles = (mode: "desktop" | "phone") => ({
+    ...poster[mode],
+    light: path.relative(REPO_ROOT, path.join(folder, `${mode}-light.webp`)),
+    dark: path.relative(REPO_ROOT, path.join(folder, `${mode}-dark.webp`)),
+  });
+  return kitPreviewSchema.parse({ desktop: withFiles("desktop"), phone: withFiles("phone") });
 }
 
 const RENDER_FILE = /^kit-([a-z]+)-([a-z]+)\.webp$/;
@@ -189,6 +215,13 @@ export function attachRecords(site: Site, dirs: RecordDirs = {}): Site {
             );
           }
           if (hash) next.kit = { ...next.kit, hash };
+          const preview = posterOf(
+            dirs.posters ?? POSTERS_DIR,
+            site.slug,
+            part.slug,
+            next.kit.hash,
+          );
+          if (preview) next.kit = { ...next.kit, preview };
         }
         return next;
       }),
