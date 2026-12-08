@@ -76,6 +76,26 @@ export function connectionString(env: Env | undefined): string | null {
   return env?.HYPERDRIVE?.connectionString || env?.DATABASE_URL?.trim() || null;
 }
 
+/**
+ * Stable, credential-free namespace for isolate-level read caches.
+ * Cloudflare Hyperdrive rotates host/credentials per request in `connectionString`, so keying
+ * caches by the raw connection string causes a 0% hit rate in production.
+ */
+export function dbCacheScope(env: Env | undefined): string {
+  if (env?.HYPERDRIVE?.connectionString) {
+    const hd = env.HYPERDRIVE as { readonly id?: string; readonly connectionString: string };
+    return hd.id ? `hyperdrive:${hd.id}` : "hyperdrive";
+  }
+  const url = env?.DATABASE_URL?.trim();
+  if (!url) return "none";
+  try {
+    const parsed = new URL(url);
+    return `db:${parsed.host}${parsed.pathname}`;
+  } catch {
+    return "db:custom";
+  }
+}
+
 /** Returns normalized Clerk OAuth configuration when `CLERK_ISSUER` is configured, else null. */
 export function clerkAuthConfig(env: Env | undefined): ClerkAuthConfig | null {
   const rawIssuer = env?.CLERK_ISSUER?.trim();
