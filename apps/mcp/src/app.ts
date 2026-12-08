@@ -209,36 +209,76 @@ export function createApp(options: AppOptions = {}) {
 
   // Per MCP Streamable HTTP transport spec: validate `Origin` before CORS preflight or routing,
   // returning HTTP 403 for any present, disallowed browser origin while allowing native clients
-  // that omit `Origin`. Applied to both `/mcp` and `/design/audits`.
-  for (const protectedPath of [MCP_PATH, DESIGN_AUDITS_PATH] as const) {
-    app.use(protectedPath, async (c, next) => {
-      const origin = c.req.header("origin");
-      if (origin !== undefined && !isAllowedOrigin(origin, c.env, c.req.url)) {
-        const body =
-          protectedPath === MCP_PATH
-            ? jsonRpcError(-32000, "Forbidden: Origin not allowed.")
-            : { error: "Forbidden: Origin not allowed." };
-        return c.json(body, 403, { Vary: "Origin" });
-      }
-      return next();
-    });
-    app.use(
-      protectedPath,
-      cors({
-        origin: (origin, c) => (origin && isAllowedOrigin(origin, c.env, c.req.url) ? origin : ""),
-        allowMethods: ["POST", "OPTIONS"],
-        allowHeaders: [
-          "Authorization",
-          "Content-Type",
-          "Accept",
-          "Mcp-Session-Id",
-          "Mcp-Protocol-Version",
-        ],
-        exposeHeaders: ["Mcp-Session-Id", "WWW-Authenticate"],
-        maxAge: 86400,
-      }),
-    );
-  }
+  // that omit `Origin`.
+  app.use(MCP_PATH, async (c, next) => {
+    const origin = c.req.header("origin");
+    if (origin !== undefined && !isAllowedOrigin(origin, c.env, c.req.url)) {
+      return c.json(jsonRpcError(-32000, "Forbidden: Origin not allowed."), 403, {
+        Vary: "Origin",
+      });
+    }
+    return next();
+  });
+  app.use(
+    MCP_PATH,
+    cors({
+      origin: (origin, c) => (origin && isAllowedOrigin(origin, c.env, c.req.url) ? origin : ""),
+      allowMethods: ["POST", "OPTIONS"],
+      allowHeaders: [
+        "Authorization",
+        "Content-Type",
+        "Accept",
+        "Mcp-Session-Id",
+        "Mcp-Protocol-Version",
+      ],
+      exposeHeaders: ["Mcp-Session-Id", "WWW-Authenticate"],
+      maxAge: 86400,
+    }),
+  );
+
+  // `/design/audits`: allow cross-origin browser uploads when authenticated with a scoped,
+  // short-lived `kdu_` upload token (and its CORS preflight), while still rejecting unauthenticated
+  // or non-`kdu_` cross-origin browser requests with 403.
+  const isAllowedAuditCors = (
+    origin: string | undefined,
+    method: string,
+    authHeader: string | undefined,
+    env: Env,
+    reqUrl: string,
+  ): boolean => {
+    if (origin === undefined || isAllowedOrigin(origin, env, reqUrl)) return true;
+    if (method === "OPTIONS") return true;
+    const token = extractBearerToken(authHeader);
+    return Boolean(token && isUploadBearerToken(token));
+  };
+  app.use(DESIGN_AUDITS_PATH, async (c, next) => {
+    if (
+      !isAllowedAuditCors(
+        c.req.header("origin"),
+        c.req.method,
+        c.req.header("authorization"),
+        c.env,
+        c.req.url,
+      )
+    ) {
+      return c.json({ error: "Forbidden: Origin not allowed." }, 403, { Vary: "Origin" });
+    }
+    return next();
+  });
+  app.use(
+    DESIGN_AUDITS_PATH,
+    cors({
+      origin: (origin, c) =>
+        origin &&
+        isAllowedAuditCors(origin, c.req.method, c.req.header("authorization"), c.env, c.req.url)
+          ? origin
+          : "",
+      allowMethods: ["POST", "OPTIONS"],
+      allowHeaders: ["Authorization", "Content-Type", "Accept"],
+      exposeHeaders: ["WWW-Authenticate"],
+      maxAge: 86400,
+    }),
+  );
 
   app.get("/", (c) => {
     const site = siteConfig(c.env);

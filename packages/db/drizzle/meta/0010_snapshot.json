@@ -1,5 +1,5 @@
 {
-  "id": "c8546877-c70b-4b4a-b6c2-7f5dbe3fc573",
+  "id": "1839a09d-bef6-4627-b968-885144559514",
   "prevId": "38a71af7-4830-4c85-a19a-ced21321abb8",
   "version": "7",
   "dialect": "postgresql",
@@ -1130,6 +1130,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "frame": {
+          "name": "frame",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "install_cmd": {
           "name": "install_cmd",
           "type": "text",
@@ -1549,74 +1555,6 @@
           "notNull": true,
           "default": "'draft'"
         },
-        "source": {
-          "name": "source",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "states": {
-          "name": "states",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
-        },
-        "a11y": {
-          "name": "a11y",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "no_match": {
-          "name": "no_match",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "review": {
-          "name": "review",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "gate": {
-          "name": "gate",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "deep": {
-          "name": "deep",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "summary": {
-          "name": "summary",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "kit": {
-          "name": "kit",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "verification": {
-          "name": "verification",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "legacy": {
-          "name": "legacy",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": true
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp with time zone",
@@ -1652,27 +1590,6 @@
           "columns": [
             {
               "expression": "component_type",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "site_parts_legacy_idx": {
-          "name": "site_parts_legacy_idx",
-          "columns": [
-            {
-              "expression": "legacy",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1826,12 +1743,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "route": {
-          "name": "route",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "patterns": {
           "name": "patterns",
           "type": "jsonb",
@@ -1977,49 +1888,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'public'"
-        },
-        "licence": {
-          "name": "licence",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "repo": {
-          "name": "repo",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version": {
-          "name": "version",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "seed": {
-          "name": "seed",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "gate": {
-          "name": "gate",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "design_md": {
-          "name": "design_md",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "legacy": {
-          "name": "legacy",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": true
         },
         "built_with": {
           "name": "built_with",

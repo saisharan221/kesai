@@ -54,5 +54,6 @@ describe("hosted design runner script", () => {
     expect(body).toContain("/design/audits");
     expect(body).toContain("__kesaiAuditRoot");
     expect(body).toContain("__kesaiAuditMaxExamples");
+    expect(body).toContain("document.fonts");
   });
 });

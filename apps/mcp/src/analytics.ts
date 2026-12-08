@@ -3,9 +3,10 @@
  *
  * Uses PostHog's official `instrument(server, posthog, ...)` SDK so all canonical `$mcp_*` events
  * (`$mcp_initialize`, `$mcp_tools_list`, `$mcp_tool_call`, `$mcp_resource_read`, `$mcp_prompt_get`,
- * `$mcp_feedback`, `$mcp_unknown_tool`, and `$exception` error tracking) flow directly into
- * PostHog's native MCP Analytics dashboards with intent capture (`$mcp_intent`), model capture
- * (`$mcp_llm_model`), stateless session correlation, and agent feedback (`send_feedback`).
+ * `$mcp_feedback`, `$mcp_missing_capability`, `$mcp_unknown_tool`, and `$exception` error tracking)
+ * flow directly into PostHog's native MCP Analytics dashboards with intent capture (`$mcp_intent`),
+ * model capture (`$mcp_llm_model`), missing-capability capture (`get_more_tools`), stateless
+ * session correlation, and agent feedback (`send_feedback`).
  *
  * Flushed inside Cloudflare Workers `executionCtx.waitUntil(...)` so instrumentation adds zero
  * response latency and degrades silently when PostHog is unconfigured or unreachable.
@@ -209,9 +210,9 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
 /**
  * Instrument a Kesai `McpServer` with the full `@posthog/mcp` SDK:
  * - `$mcp_initialize`, `$mcp_tools_list`, `$mcp_tool_call`, `$mcp_resources_list`,
- *   `$mcp_resource_read`, `$mcp_prompt_get`, `$mcp_unknown_tool`, `$exception`
+ *   `$mcp_resource_read`, `$mcp_prompt_get`, `$mcp_missing_capability`, `$mcp_unknown_tool`, `$exception`
  * - Agent intent (`$mcp_intent`), model capture (`$mcp_llm_model`), stateless session correlation,
- *   and the `send_feedback` virtual tool (`$mcp_feedback`)
+ *   missing-capability capture (`get_more_tools`), and first-class agent feedback (`send_feedback`)
  * - Authenticated user identity from Clerk OAuth / Auth.md agent tokens
  */
 export function instrumentMcpServer(
@@ -224,6 +225,9 @@ export function instrumentMcpServer(
 
   return instrument(server, posthog, {
     ...(trimmedBuild ? { serverBuild: trimmedBuild } : {}),
+    // Inject PostHog's `get_more_tools` virtual tool so agents can directly report missing
+    // server capabilities as native `$mcp_missing_capability` events.
+    reportMissing: true,
     // Kesai registers its own first-class `send_feedback` tool (persisted in Postgres + forwarded
     // via `captureFeedbackEvent`), so disable @posthog/mcp's duplicate virtual tool injection.
     collectFeedback: false,
@@ -295,6 +299,40 @@ export async function captureFeedbackEvent(
     properties,
     options: { process_person_profile: Boolean(principal) },
   });
+
+  // Also forward `missing_capability` feedback as a canonical `$mcp_missing_capability` event so
+  // both `get_more_tools` and `send_feedback(feedbackType="missing_capability")` populate
+  // PostHog's MCP Missing Capabilities view.
+  if (entry.feedbackType === "missing_capability") {
+    const missingProps = redactUploadTokens({
+      [PostHogMCPAnalyticsProperty.Source]: POSTHOG_MCP_ANALYTICS_SOURCE,
+      [PostHogMCPAnalyticsProperty.ResourceName]: "send_feedback",
+      [PostHogMCPAnalyticsProperty.Intent]: entry.summary,
+      [PostHogMCPAnalyticsProperty.IntentSource]: "context_parameter",
+      ...(entry.details ? { [PostHogMCPAnalyticsProperty.FeedbackDetails]: entry.details } : {}),
+      ...(entry.toolName ? { [PostHogMCPAnalyticsProperty.FeedbackTool]: entry.toolName } : {}),
+      ...(entry.frictionPoints.length
+        ? { [PostHogMCPAnalyticsProperty.FeedbackFrictionPoints]: entry.frictionPoints }
+        : {}),
+      ...(entry.suggestedImprovement
+        ? {
+            [PostHogMCPAnalyticsProperty.FeedbackSuggestedImprovement]: entry.suggestedImprovement,
+          }
+        : {}),
+      ...(build ? { [PostHogMCPAnalyticsProperty.ServerBuild]: build } : {}),
+      service: "kesai-mcp",
+      server_version: SERVER_VERSION,
+      ...(country ? { country } : {}),
+      ...(userAgent ? { user_agent: userAgent } : {}),
+    }) as Record<string, unknown>;
+
+    posthog.capture({
+      distinctId,
+      event: PostHogMCPAnalyticsEvent.MissingCapability,
+      properties: missingProps,
+      options: { process_person_profile: Boolean(principal) },
+    });
+  }
 }
 
 /** Flush every buffered `@posthog/mcp` event and cleanly shut down the per-request client. */

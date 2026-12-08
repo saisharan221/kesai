@@ -16,7 +16,7 @@ import {
   safePreviewPath,
   sanitizeInstallCmd,
 } from "./manifest.ts";
-import { completeLibrarySlugs, readSidecars } from "./sync-db.ts";
+import { completeLibrarySlugs, readSidecars, safeFrames } from "./sync-db.ts";
 import { collectUploads } from "./upload-r2.ts";
 
 const manifest: PreviewManifest = {
@@ -81,6 +81,7 @@ describe("manifestToPreviews", () => {
   const rows = manifestToPreviews(manifest, {
     tones: { magicui: { "date-picker-demo": { light: "#ffffff", dark: "#0a0a0a" } } },
     open: { magicui: { "date-picker-demo": { height: 640 }, "bare-ui": null } },
+    frames: { magicui: { "date-picker-demo": { open: { x: 352, y: 37, w: 320, h: 395 } } } },
   });
 
   it("maps every manifest field to NewPreview", () => {
@@ -107,6 +108,7 @@ describe("manifestToPreviews", () => {
       facts: { primitives: ["Radix UI"], engines: [], packages: [], versions: {}, filesAdded: 2 },
       credit: manifest.libraries.magicui?.credit,
       tone: { light: "#ffffff", dark: "#0a0a0a" },
+      frame: { open: { x: 352, y: 37, w: 320, h: 395 } },
       installCmd: "npx shadcn@latest add @magicui/date-picker-demo",
       sourceFile: "magicui/src/date-picker-demo.json",
       autoOpen: true,
@@ -122,6 +124,7 @@ describe("manifestToPreviews", () => {
     expect(bare?.thumbLight).toBeNull();
     expect(bare?.cardLight).toBeNull();
     expect(bare?.tone).toBeNull();
+    expect(bare?.frame).toBeNull();
     expect(bare?.autoOpen).toBe(false);
   });
 
@@ -245,7 +248,7 @@ describe("R2 asset headers", () => {
           },
         },
       };
-      expect(readSidecars(badManifest, dir)).toEqual({ tones: {}, open: {} });
+      expect(readSidecars(badManifest, dir)).toEqual({ tones: {}, open: {}, frames: {} });
       expect(completeLibrarySlugs(badManifest)).toEqual([]);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
@@ -341,5 +344,19 @@ describe("refusing a broken manifest", () => {
     expect(refuseManifest(m, 87, 3000, true)).toBeNull();
     expect(refuseManifest(m, 2000, 3000)).toBeNull();
     expect(refuseManifest(m, 87, 0)).toBeNull();
+  });
+});
+
+describe("safeFrames", () => {
+  it("keeps well-formed content boxes and drops the rest", () => {
+    expect(
+      safeFrames({
+        ok: { closed: { x: 1, y: 2, w: 3, h: 4 }, open: { x: 0, y: 0, w: 2000, h: 4 } },
+        junk: { closed: { x: "1", y: 2, w: 3, h: 4 } },
+        empty: { closed: { x: 0, y: 0, w: 0, h: 4 } },
+        nope: null,
+      }),
+    ).toEqual({ ok: { closed: { x: 1, y: 2, w: 3, h: 4 } } });
+    expect(safeFrames("nope")).toEqual({});
   });
 });

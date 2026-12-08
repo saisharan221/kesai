@@ -48,6 +48,9 @@ export interface AuditReport {
     titleCase: number;
     /** The five largest text sizes on the page with their text (audit v3). */
     largest: [number, string][];
+    /** Self-reported counts when no DOM audit was run. */
+    reportedDistinctSizes?: number;
+    reportedSmallestPx?: number;
   };
   text: {
     centered: number;
@@ -66,12 +69,16 @@ export interface AuditReport {
     echoes: number;
     paragraphs: number;
     longLines: number;
+    longLineExamples?: string[];
     hype: string[];
     fake: string[];
     emDash: number;
     words: number;
   };
-  color: { families: { f: string; uses: number; area: number; text: number }[] };
+  color: {
+    families: { f: string; uses: number; area: number; text: number }[];
+    reportedAccentCount?: number;
+  };
   gradients: { n: number; area: number; text: number; purple: boolean; families: string[] };
   effects: {
     borderShadow: number;
@@ -80,6 +87,7 @@ export interface AuditReport {
     shadows: number;
     distinctShadows: number;
     glows: number;
+    glowExamples?: string[];
     glass: number;
     textGlow: number;
     blobs: number;
@@ -99,6 +107,8 @@ export interface AuditReport {
     /** Children in a parent's tight corner whose radius isn't concentric. */
     offCorner?: number;
     cornerEx?: string[];
+    /** CSS-path examples keyed by rounded px radius. */
+    radiusExamples?: Record<string, string[]>;
   };
   /** `off`: the most-used values off the 4px grid, [px, uses]; `total`: all uses (audit/10). */
   spacing: {
@@ -109,6 +119,7 @@ export interface AuditReport {
     total?: number;
     /** Every distinct value with its uses (audit/12). */
     all?: Pair[];
+    off4Examples?: string[];
   };
   frames: {
     n: number;
@@ -156,7 +167,14 @@ export interface AuditReport {
     examples: string[];
     examples44?: string[];
   };
-  focus: { tested: number; none: number; fv: boolean; examples: string[] };
+  focus: {
+    tested: number;
+    none: number;
+    fv: boolean;
+    examples: string[];
+    unverified?: number;
+    unverifiedExamples?: string[];
+  };
   fold: {
     buttons: string[];
     /** First-viewport `#section` links: [label, buttons in the section it jumps to] (audit v8). */
@@ -166,6 +184,8 @@ export interface AuditReport {
     firstControlY: number;
     summaryCardsH: number;
     gradientShare: number;
+    /** Self-reported primary action visibility when no DOM audit was run. */
+    primaryActionVisible?: boolean;
   };
   style: {
     warmNeutralBg: boolean;
@@ -240,7 +260,7 @@ export interface AuditReport {
   /** Ellipsis / line-clamp that cuts text with no title, tooltip or link to it (audit v3). */
   truncation: { n: number; identity: number; examples: string[] };
   resources: { failed: number; examples: string[] };
-  headings: { skipped: number; rhythm: number; stragglers: number };
+  headings: { skipped: number; rhythm: number; stragglers: number; examples?: string[] };
   /** Readability (audit v8): measure, label columns, repeats, empty-state truth, media, panels. */
   read: {
     measure: { over: number; max: number; examples: string[] };
@@ -255,6 +275,7 @@ export interface AuditReport {
   polish: {
     justified: number;
     cramped: number;
+    crampedExamples?: string[];
     bounce: number;
     wideTrack: number;
     halos: number;
@@ -320,6 +341,8 @@ export interface AuditReport {
     /** What the page says about its own data, for the cross-page pass. */
     claims: { empty: string[]; counts: [number, string][]; items: number };
   };
+  coverage?: { textElements: number; contrastChecked: number };
+  shadowRoots?: number;
 }
 
 type DeepPartial<T> = T extends (infer U)[]
@@ -390,10 +413,20 @@ export interface CompositionDecision {
   from?: string;
 }
 
+/** Brand tokens preserved across bold/overhaul redesigns so real identity is not stripped. */
+export interface ProtectedBrand {
+  palette?: string[];
+  imagery?: string;
+  radius?: number[];
+  surface?: string;
+  reason?: string;
+}
+
 export interface Specs {
   character?: CharacterSpec;
   shape?: ShapeSpec;
   composition?: CompositionDecision[];
+  protectedBrand?: ProtectedBrand;
   typeSizes?: number[];
   spacing?: number[];
   radius?: number[];
@@ -427,9 +460,13 @@ export interface CheckInput {
   references?: string[];
   states?: string[];
   screens?: string[];
+  /** Screen `url title` descriptors already audited in earlier calls of this session. */
+  auditedScreens?: string[];
   decisions?: string[];
   exceptions?: string[];
   verbose?: boolean;
+  /** Whether a human approved the visual direction before coding (`user` | `none`). */
+  approvedBy?: "user" | "none";
   /** Console output the agent captured while rendering (errors, warnings, page errors). */
   console?: ConsoleEntry[];
   /**
@@ -446,6 +483,8 @@ export interface CheckInput {
   resolvedRefs?: ResolvedRef[];
   /** `references` entries that matched no find_references result. */
   unknownRefs?: string[];
+  /** Exact catalog match count for `pattern` when sparse (<3), skipping reference spec-drift. */
+  sparsePatternRefs?: number;
 }
 
 /** A find_references result named by the agent, with its measured specs. */
@@ -521,6 +560,7 @@ export interface CheckResult {
   missing: string[];
   next: string[];
   aggressivenessGuidance?: string;
+  notes?: string[];
   selfCheck?: string[];
 }
 
@@ -714,49 +754,68 @@ export const CHECKS: CheckDef[] = [
     lookFor:
       "where the reference puts its primary action and how much of the first screen serves the job",
     run(a, c) {
+      const wants = (
+        c.primaryAction
+          ? Array.isArray(c.primaryAction)
+            ? c.primaryAction
+            : [c.primaryAction]
+          : []
+      )
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const expected = wants.map((w) => `"${w}"`).join(" / ");
+      if (a.fold?.primaryActionVisible !== undefined) {
+        if (a.fold.primaryActionVisible) {
+          return pass(
+            expected
+              ? `${expected} visible above the fold`
+              : "primary action visible above the fold",
+          );
+        }
+        return {
+          status: "fail",
+          measured: expected
+            ? `${expected} not visible above the fold`
+            : "primary action not visible above the fold",
+        };
+      }
       const labels = a.fold?.buttons;
       if (!labels) return null;
-      if (c.primaryAction) {
-        const wants = (Array.isArray(c.primaryAction) ? c.primaryAction : [c.primaryAction])
-          .map((s) => s.trim())
-          .filter(Boolean);
-        if (wants.length) {
-          const matched = wants.find((w) => {
-            const lower = w.toLowerCase();
-            return labels.some((l) => (l ?? "").toLowerCase().includes(lower));
-          });
-          if (matched) return pass(`"${matched}" visible above the fold`);
-          const expected = wants.map((w) => `"${w}"`).join(" / ");
-          // Anchor-to-action: a step-ordered page may put a jump link at the top instead.
-          let anchor: readonly string[] | undefined;
-          let target = wants[0] ?? "";
-          for (const w of wants) {
-            const lower = w.toLowerCase();
-            anchor = (a.fold?.anchors ?? []).find(
-              (x) =>
-                (x?.[0] ?? "").toLowerCase().includes(lower) ||
-                (x?.[1] ?? "").toLowerCase().includes(lower),
-            );
-            if (anchor) {
-              target = w;
-              break;
-            }
+      if (wants.length) {
+        const matched = wants.find((w) => {
+          const lower = w.toLowerCase();
+          return labels.some((l) => (l ?? "").toLowerCase().includes(lower));
+        });
+        if (matched) return pass(`"${matched}" visible above the fold`);
+        // Anchor-to-action: a step-ordered page may put a jump link at the top instead.
+        let anchor: readonly string[] | undefined;
+        let target = wants[0] ?? "";
+        for (const w of wants) {
+          const lower = w.toLowerCase();
+          anchor = (a.fold?.anchors ?? []).find(
+            (x) =>
+              (x?.[0] ?? "").toLowerCase().includes(lower) ||
+              (x?.[1] ?? "").toLowerCase().includes(lower),
+          );
+          if (anchor) {
+            target = w;
+            break;
           }
-          // An anchor is a shortcut, not the action: it counts only when its target is on the next screen.
-          const far = anchor && farJump(a, anchor[0] ?? "");
-          return anchor && !far
-            ? pass(`"${anchor[0]}" in the first viewport jumps to "${target}"`)
-            : anchor
-              ? {
-                  status: "fail",
-                  measured: `"${anchor[0]}" only jumps ${far}px down to "${target}"; the action itself isn't in the first viewport`,
-                  fix: "Put the action itself (the command, the install, the button) in the first viewport; a link to it further down is not the primary action.",
-                }
-              : {
-                  status: "fail",
-                  measured: `${expected} not among first-viewport buttons [${list(labels as string[], 6)}]`,
-                };
         }
+        // An anchor is a shortcut, not the action: it counts only when its target is on the next screen.
+        const far = anchor && farJump(a, anchor[0] ?? "");
+        return anchor && !far
+          ? pass(`"${anchor[0]}" in the first viewport jumps to "${target}"`)
+          : anchor
+            ? {
+                status: "fail",
+                measured: `"${anchor[0]}" only jumps ${far}px down to "${target}"; the action itself isn't in the first viewport`,
+                fix: "Put the action itself (the command, the install, the button) in the first viewport; a link to it further down is not the primary action.",
+              }
+            : {
+                status: "fail",
+                measured: `${expected} not among first-viewport buttons [${list(labels as string[], 6)}]`,
+              };
       }
       // Every filled CTA in the first viewport only scrolls to content a screen or more below.
       const jumps = a.gate?.jumps ?? [];
@@ -815,6 +874,9 @@ export const CHECKS: CheckDef[] = [
     run(a, c) {
       const g = a.fold?.gradientShare;
       if (!isNum(g)) return null;
+      const pb = c.specs?.protectedBrand;
+      if (c.mode === "website" && (pb?.surface || pb?.palette?.length))
+        return pass(`${fmt(g / 10)}% gradient in first viewport (protected brand surface)`);
       const limit = c.mode === "website" ? 600 : 150;
       return g > limit
         ? {
@@ -903,11 +965,13 @@ export const CHECKS: CheckDef[] = [
         return {
           status: "warn",
           measured: `${p} explanatory paragraphs${long ? `, ${long} over-long lines` : ""}`,
+          evidence: strs(a.text?.longLineExamples),
         };
       if (long >= 1)
         return {
           status: "warn",
           measured: `${long} paragraphs wider than ~90 characters per line`,
+          evidence: strs(a.text?.longLineExamples),
         };
       return pass(`${p} paragraphs, measure ok`);
     },
@@ -1262,13 +1326,19 @@ export const CHECKS: CheckDef[] = [
       if (!isNum(g)) return null;
       const tg = a.effects?.textGlow ?? 0;
       const b = (a.effects?.blobs ?? 0) + (a.polish?.halos ?? 0);
+      const ev = strs(a.effects?.glowExamples);
       if (g + tg >= 1 && (c.mode === "platform" || g + tg >= 3))
         return {
           status: "fail",
           measured: `${g} glowing boxes, ${tg} glowing text, ${b} halos/blobs`,
+          evidence: ev,
         };
       if (g + tg + b >= 1)
-        return { status: "warn", measured: `${g} glows, ${b} radial halos/blurred blobs` };
+        return {
+          status: "warn",
+          measured: `${g} glows, ${b} radial halos/blurred blobs`,
+          evidence: ev,
+        };
       return pass("no glow");
     },
   },
@@ -1415,8 +1485,10 @@ export const CHECKS: CheckDef[] = [
       const declaredSharpRoundClash =
         declaredRadiiBands.has("sharp") && declaredRadiiBands.has("round");
       const hasSharpRoundMix = sharp >= 2 && round >= 2 && Math.min(sharp, round) >= 0.15 * total;
+      const declaredHasPill = validDeclaredRadii.some((d) => d >= 999);
       const matchedRoleRadiiN = validDeclaredRadii.length
-        ? sum(roleRadii.filter(([r]) => validDeclaredRadii.some((d) => Math.abs(d - r) <= 1)))
+        ? sum(roleRadii.filter(([r]) => validDeclaredRadii.some((d) => Math.abs(d - r) <= 1))) +
+          (declaredHasPill ? pills : 0)
         : 0;
       const matchesDeclaredRadiiScale =
         hasReasonAndFrom &&
@@ -1517,7 +1589,7 @@ export const CHECKS: CheckDef[] = [
     id: "spacing-scale",
     title: "Spacing has a scale and a rhythm",
     measures:
-      "Distinct padding/margin/gap values (borders, sizes and sub-pixel values aren't spacing); share off a 4px grid, values on your declared `specs.spacing` exempt; the top 5 offenders.",
+      "Distinct padding/margin/gap values (>16 warns; ≤3 on long pages warns; borders, sizes and sub-pixel values aren't spacing); share off a 4px grid (>60% warns), values on your declared `specs.spacing` exempt; the top 5 offenders.",
     fix: "Use a 4px-based scale with 5–8 steps: tight inside groups, looser between groups, headings closer to their section.",
     run(a, c) {
       const d = a.spacing?.distinct;
@@ -1556,6 +1628,7 @@ export const CHECKS: CheckDef[] = [
         return {
           status: "warn",
           measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid${offText}`,
+          evidence: strs(a.spacing?.off4Examples),
         };
       if (d > 16) {
         // Too many steps, on grid or not: name the ones to merge (used least, next to a neighbour).
@@ -1565,6 +1638,7 @@ export const CHECKS: CheckDef[] = [
           status: "warn",
           measured: `${d} distinct steps (${steps.join("/")}px), more than a 5–8 step scale${rare.length ? `; used ≤2×: ${rare.sort((x, y) => x - y).join("/")}px` : ""}${offText}`,
           fix: "Merge to 5–8 steps: fold the rarely used values into their nearest neighbour, or declare your scale in specs.spacing.",
+          evidence: strs(a.spacing?.off4Examples),
         };
       }
       if (d <= 3 && (a.textChars ?? 0) > 400)
@@ -1657,6 +1731,9 @@ export const CHECKS: CheckDef[] = [
     run(a, c) {
       const serif = a.type?.serifHeadings;
       if (!isNum(serif)) return null;
+      const pb = c.specs?.protectedBrand;
+      if (pb?.palette?.length || pb?.surface || pb?.imagery)
+        return pass("brand palette/surface protected in specs.protectedBrand");
       const chosen = (c.specs?.fontFamilies ?? []).some(
         (f) =>
           /serif|garamond|fraunces|playfair|instrument|newsreader|tiempos/i.test(f) &&
@@ -1708,13 +1785,20 @@ export const CHECKS: CheckDef[] = [
     fix: "4–6 sizes with named roles (≥1.125× apart), 2–3 weights, 1–2 families.",
     lookFor: "the reference's measured type sizes (specs.typeSizes)",
     run(a, c) {
-      const sizes = usedSizes(a);
-      if (!sizes.length) return null;
       const limit = (c.mode === "website" ? 8 : 6) + (c.dials.density === "dense" ? 1 : 0);
       // A declared token scale (specs.typeSizes) is a decision: steps on it are never "near
       // duplicates" (e.g. 14 / 15 / 16 as text-sm, text-ui, body). Only off-scale sizes count.
       const declared = c.specs?.typeSizes ?? [];
       const onScale = (x: number) => declared.some((d) => Math.abs(d - x) <= 0.5);
+      const sizes = usedSizes(a);
+      if (!sizes.length) {
+        const reported = a.type?.reportedDistinctSizes;
+        if (!isNum(reported)) return null;
+        const m = `${reported} distinct font size${reported === 1 ? "" : "s"}`;
+        if (reported > limit + 2) return { status: "fail", measured: m };
+        if (reported > limit) return { status: "warn", measured: m };
+        return pass(m);
+      }
       const close = sizes.filter(
         (s, i) =>
           i > 0 &&
@@ -1753,7 +1837,15 @@ export const CHECKS: CheckDef[] = [
     fix: "Body 14–15px; nothing under the floor (13px house rule), including kbd hints, chip counts and table metadata; reflow instead of shrinking.",
     run(a, c) {
       const small = a.type?.small;
-      if (!isNum(small)) return null;
+      if (!isNum(small)) {
+        const reportedMin = a.type?.reportedSmallestPx;
+        if (!isNum(reportedMin)) return null;
+        if (reportedMin < 11)
+          return { status: "fail", measured: `smallest text ${fmt(reportedMin, "px")} (<11px)` };
+        if (reportedMin < 12)
+          return { status: "warn", measured: `smallest text ${fmt(reportedMin, "px")} (<12px)` };
+        return pass(`smallest text ${fmt(reportedMin, "px")}`);
+      }
       const sizes = usedSizes(a);
       const min = sizes[0];
       const body = a.type?.bodyPx;
@@ -1803,11 +1895,20 @@ export const CHECKS: CheckDef[] = [
     fix: "One accent for primary action, selection and focus (2–3 on expressive websites); status colours only for status.",
     lookFor: "how many accents the reference uses and where",
     run(a, c) {
-      if (!a.color?.families) return null;
-      const { brand, status } = accentFamilies(a);
-      const limit =
+      const baseLimit =
         c.specs?.accentCount ??
         (c.dials.expression === "expressive" ? 3 : c.dials.expression === "quiet" ? 1 : 2);
+      const protectedCount = c.specs?.protectedBrand?.palette?.length ?? 0;
+      const limit = Math.max(baseLimit, protectedCount);
+      if (!a.color?.families) {
+        const reported = a.color?.reportedAccentCount;
+        if (!isNum(reported)) return null;
+        const m = `${reported} accent color${reported === 1 ? "" : "s"}`;
+        if (reported > limit + 1) return { status: "fail", measured: m };
+        if (reported > limit) return { status: "warn", measured: m };
+        return pass(m);
+      }
+      const { brand, status } = accentFamilies(a);
       const m = `${brand.length} accents (${brand.join(", ") || "none"})${status.length ? ` + status ${status.join("/")}` : ""}`;
       if (brand.length > limit + 1) return { status: "fail", measured: m };
       if (brand.length > limit) return { status: "warn", measured: m };
@@ -1856,24 +1957,33 @@ export const CHECKS: CheckDef[] = [
         .slice(0, 2)
         .map((x) => `"${x?.t}" ${x?.r}:1`)
         .join(", ");
+      const checked = a.contrast?.checked ?? 0;
+      const covTotal = a.coverage?.textElements;
+      const covSuffix =
+        isNum(covTotal) && covTotal > 0 ? ` (${checked}/${covTotal} text elements measured)` : "";
       if (f >= 1)
         return {
           status: "fail",
-          measured: `${f} of ${a.contrast?.checked} text nodes below contrast (${w})`,
+          measured: `${f} of ${checked} text nodes below contrast (${w})${covSuffix}`,
         };
       if ((a.contrast?.greyOnTint ?? 0) >= 3)
         return {
           status: "warn",
-          measured: `${a.contrast?.greyOnTint} grey text on tinted backgrounds`,
+          measured: `${a.contrast?.greyOnTint} grey text on tinted backgrounds${covSuffix}`,
         };
-      return pass(`${a.contrast?.checked} text nodes pass`);
+      if (isNum(covTotal) && covTotal >= 10 && checked / covTotal < 0.5)
+        return {
+          status: "warn",
+          measured: `only ${checked}/${covTotal} text elements measured (scroll or settle animations before auditing)`,
+        };
+      return pass(`${checked} text nodes pass${covSuffix}`);
     },
   },
   {
     id: "targets",
     title: "Tap targets",
     measures:
-      "Interactive elements under 24×24px whose 24px circle hits another target (fail, WCAG 2.2 spacing exception applies), and controls (buttons, inputs, tabs) under 44×44px on phone widths (warn); inline text links and chips follow the 24px rule only.",
+      "Interactive elements under 24×24px whose 24px circle hits another target (fail, WCAG 2.2 spacing exception applies), and controls (buttons, inputs, tabs) under 44×44px: at touch widths ≤768px, more than 5 or a small filled action fails; 3+ on phone widths ≤480px warns; inline text links and chips follow the 24px rule only.",
     fix: "Min 24×24px everywhere (WCAG 2.2), 44×44px on touch; grow the hit area with padding, not the icon.",
     run(a, c) {
       const u = a.targets?.under24;
@@ -1917,12 +2027,20 @@ export const CHECKS: CheckDef[] = [
       const t = a.focus?.tested;
       if (!isNum(t) || t === 0) return null;
       const n = a.focus?.none ?? 0;
-      return n >= 1
-        ? {
-            status: "fail",
-            measured: `${n} of ${t} controls show no focus change (${list(a.focus?.examples as string[], 2)})`,
-          }
-        : pass(`${t} controls show focus`);
+      if (n >= 1)
+        return {
+          status: "fail",
+          measured: `${n} of ${t} controls show no focus change (${list(a.focus?.examples as string[], 2)})`,
+          evidence: strs(a.focus?.examples),
+        };
+      const unv = a.focus?.unverified ?? 0;
+      if (unv >= 1)
+        return {
+          status: "warn",
+          measured: `${unv} of ${t} controls could not verify :focus-visible programmatically (tab through to confirm)`,
+          evidence: strs(a.focus?.unverifiedExamples),
+        };
+      return pass(`${t} controls show focus`);
     },
   },
   // Visual quality (audit/12 + the screenshot probe) ------------------------------------------
@@ -2728,7 +2846,9 @@ export const CHECKS: CheckDef[] = [
         (h.rhythm ?? 0) >= 2 ? `${h.rhythm} headings closer to the section above` : "",
         (h.stragglers ?? 0) >= 1 ? `${h.stragglers} one-word last lines` : "",
       ].filter(Boolean);
-      return issues.length ? { status: "warn", measured: issues.join("; ") } : pass("headings ok");
+      return issues.length
+        ? { status: "warn", measured: issues.join("; "), evidence: strs(h.examples) }
+        : pass("headings ok");
     },
   },
   {
@@ -2753,7 +2873,11 @@ export const CHECKS: CheckDef[] = [
       const n = a.polish?.cramped;
       if (!isNum(n)) return null;
       return n >= 1
-        ? { status: "warn", measured: `${n} cramped filled button${n === 1 ? "" : "s"}` }
+        ? {
+            status: "warn",
+            measured: `${n} cramped filled button${n === 1 ? "" : "s"}`,
+            evidence: strs(a.polish?.crampedExamples),
+          }
         : pass("button padding ok");
     },
   },
@@ -2968,8 +3092,9 @@ export const CHECKS: CheckDef[] = [
     fix: "Map each off-spec size to its role's spec value, or update the spec with a reason.",
     run(a, c) {
       const spec = c.specs?.typeSizes;
-      if (!spec?.length || !a.type?.sizes) return null;
-      const total = Math.max(1, a.textChars ?? 0);
+      if (!spec?.length || !a.type?.sizes?.length) return null;
+      const sizeSum = (a.type.sizes as Pair[]).reduce((acc, [, n]) => acc + (isNum(n) ? n : 0), 0);
+      const total = Math.max(1, a.textChars ?? 0, sizeSum);
       let phoneScale: number | null = null;
       if (c.phone && isNum(a.type.bodyPx)) {
         const specBody = pickSpecBody(spec, c.mode);
@@ -2985,7 +3110,7 @@ export const CHECKS: CheckDef[] = [
             (phoneScale !== null && Math.abs(x * phoneScale - rendered) <= 1),
         );
       const off = (a.type.sizes as Pair[]).filter(([s, n]) => n / total >= 0.01 && !matches(s));
-      const share = off.reduce((acc, [, n]) => acc + n, 0) / total;
+      const share = Math.min(1, off.reduce((acc, [, n]) => acc + n, 0) / total);
       const m = `${off.length} off-spec sizes (${off.map(([s]) => s).join("/")}px) = ${Math.round(share * 100)}% of text; spec ${spec.join("/")}px`;
       if (share > 0.15) return { status: "fail", measured: m };
       if (off.length) return { status: "warn", measured: m };
@@ -2999,6 +3124,18 @@ export const CHECKS: CheckDef[] = [
       "Rendered non-zero, non-pill radii not within ±1px of specs.radius (or per-role against specs.shape.controlRadii / containerRadii).",
     fix: "Use the spec radii (by role); remove one-off values.",
     run(a, c) {
+      const radEvidence = (offPairs: Pair[]) => {
+        const map = a.shape?.radiusExamples;
+        if (!map) return undefined;
+        const out: string[] = [];
+        for (const [r] of offPairs) {
+          const hits = map[String(r)];
+          if (Array.isArray(hits)) {
+            for (const h of hits) if (typeof h === "string" && out.length < 3) out.push(h);
+          }
+        }
+        return out.length ? out : undefined;
+      };
       const sh = c.specs?.shape;
       const ctlSpec = sh?.controlRadii?.length ? sh.controlRadii : undefined;
       const boxSpec = sh?.containerRadii?.length ? sh.containerRadii : undefined;
@@ -3036,17 +3173,21 @@ export const CHECKS: CheckDef[] = [
         return {
           status: offDistinct >= 2 || ctlMajorityOff || boxMajorityOff ? "fail" : "warn",
           measured: parts.join("; "),
+          evidence: radEvidence([...ctl.off, ...box.off]),
         };
       }
       const spec = c.specs?.radius;
-      if (!spec?.length || !a.shape?.radius) return null;
+      const protectedRadii = c.specs?.protectedBrand?.radius ?? [];
+      const allowedSpec = spec?.length ? [...new Set([...spec, ...protectedRadii])] : undefined;
+      if (!allowedSpec?.length || !a.shape?.radius) return null;
       const off = (a.shape.radius as Pair[]).filter(
-        ([r, n]) => r > 0 && n >= 2 && !spec.some((x) => Math.abs(x - r) <= 1),
+        ([r, n]) => r > 0 && n >= 2 && !allowedSpec.some((x) => Math.abs(x - r) <= 1),
       );
       return off.length
         ? {
             status: off.length >= 2 ? "fail" : "warn",
-            measured: `off-spec radii ${off.map(([r]) => r).join("/")}px; spec ${spec.join("/")}px`,
+            measured: `off-spec radii ${off.map(([r]) => r).join("/")}px; spec ${allowedSpec.join("/")}px`,
+            evidence: radEvidence(off),
           }
         : pass("radii on spec");
     },
@@ -3147,27 +3288,16 @@ export function auditFromSelfReport(s: SelfReport): Audit {
   if (isNum(s.contrastFails)) a.contrast = { fails: s.contrastFails, checked: 0 };
   if (isNum(s.overlaps)) a.overlap = { text: s.overlaps, boxes: 0, seams: 0, sampled: 0 };
   if (isNum(s.clippedText)) a.clip = { text: s.clippedText, scrollNoCue: 0 };
-  if (isNum(s.accentColors))
-    a.color = {
-      families: Array.from({ length: s.accentColors }, (_, i) => ({
-        f: `accent-${i + 1}`,
-        uses: 5,
-        area: 10,
-        text: 0,
-      })),
-    };
+  if (isNum(s.accentColors)) a.color = { reportedAccentCount: s.accentColors };
   if (isNum(s.distinctFontSizes) || isNum(s.smallestTextPx)) {
-    const n = s.distinctFontSizes ?? 0;
-    const min = s.smallestTextPx ?? 14;
-    a.textChars = 1000;
     a.type = {
-      sizes: Array.from({ length: Math.max(n, 1) }, (_, i) => [min + i * 2, 100] as Pair),
-      small: min < 12 ? 200 : 0,
+      ...(isNum(s.distinctFontSizes) ? { reportedDistinctSizes: s.distinctFontSizes } : {}),
+      ...(isNum(s.smallestTextPx) ? { reportedSmallestPx: s.smallestTextPx } : {}),
     };
   }
   if (s.primaryActionVisible !== undefined)
     a.fold = {
-      buttons: [],
+      primaryActionVisible: s.primaryActionVisible,
       filled: s.primaryActionVisible ? 1 : 0,
       firstControlY: s.primaryActionVisible ? 100 : 9999,
     };
@@ -3241,9 +3371,11 @@ export function checkDesign(input: CheckInput): CheckResult {
   // Spec drift: the agent's committed specs, or the first named reference's measured ones.
   // A character decision alone isn't a committed spec: the reference still sets the comparison.
   // So is a shape style alone, but its radii replace the reference's in the radius comparison.
-  const { character, shape, composition, ...values } = input.specs ?? {};
+  const { character, shape, composition, protectedBrand, ...values } = input.specs ?? {};
   const committed = Object.values(values).some((v) => v !== undefined);
-  const specSource = committed ? null : (resolved.find((r) => r.specs) ?? null);
+  const sparseRefSkip =
+    !committed && input.sparsePatternRefs !== undefined && input.sparsePatternRefs < 3;
+  const specSource = committed || sparseRefSkip ? null : (resolved.find((r) => r.specs) ?? null);
   const base = committed ? values : (specSource?.specs ?? undefined);
   const derivedShapeRadius = shape?.radii?.length
     ? shape.radii
@@ -3254,13 +3386,14 @@ export function checkDesign(input: CheckInput): CheckResult {
   const specFromRef = (id: string) =>
     id.startsWith("spec-") && specSource !== null && (id !== "spec-radius" || radiusFromRef);
   const specs =
-    base || character || shape || composition
+    base || character || shape || composition || protectedBrand
       ? {
           ...base,
           ...(derivedShapeRadius && !values.radius ? { radius: derivedShapeRadius } : {}),
           ...(character ? { character } : {}),
           ...(shape ? { shape } : {}),
           ...(composition ? { composition } : {}),
+          ...(protectedBrand ? { protectedBrand } : {}),
         }
       : undefined;
   const findings: Finding[] = [];
@@ -3319,11 +3452,12 @@ export function checkDesign(input: CheckInput): CheckResult {
     }
     // Committed specs are a contract (fail); a reference's measured specs are a comparison (warn).
     if (specFromRef(def.id) && worst.status === "fail") worst.status = "warn";
+    const measured = selfReported ? `${worst.measured} (reported, not measured)` : worst.measured;
     const finding: Finding = {
       id: def.id,
       status: worst.status,
       title: def.title,
-      measured: worst.measured,
+      measured,
       fix: worst.fix ?? def.fix,
     };
     if (worst.where.length && parsed.length > 1) finding.where = worst.where;
@@ -3395,18 +3529,35 @@ export function checkDesign(input: CheckInput): CheckResult {
     const have = new Set(
       (input.states ?? []).map((s) => s.split(":", 1)[0]?.trim().toLowerCase() ?? ""),
     );
-    // If every rendered audit is already dark or light (or dials.theme fixes it), satisfy that state.
+    // Derive required states from what the site actually ships (e.g. light-only sites don't need dark;
+    // static pages with zero animations/marquees don't need reduced-motion).
     if (
       dials.theme === "dark" ||
+      dials.theme === "light" ||
       (parsed.length > 0 && parsed.every((p) => p.audit.theme === "dark"))
     ) {
       have.add("dark");
+    }
+    if (
+      parsed.length > 0 &&
+      !selfReported &&
+      parsed.every(
+        (p) =>
+          (p.audit.effects?.infinite ?? 0) === 0 &&
+          (p.audit.effects?.entrance ?? 0) === 0 &&
+          (p.audit.visuals?.marqueeTracks ?? 0) === 0,
+      )
+    ) {
+      have.add("reduced-motion");
     }
     const absent = want.filter((s) => !have.has(s));
     if (absent.length) missing.push(`States not reported as checked: ${absent.join(", ")}.`);
   }
   if (input.screens?.length && parsed.length && !selfReported) {
-    const seen = parsed.map((p) => `${p.audit.url ?? ""} ${p.audit.title ?? ""}`.toLowerCase());
+    const seen = [
+      ...parsed.map((p) => `${p.audit.url ?? ""} ${p.audit.title ?? ""}`.toLowerCase()),
+      ...(input.auditedScreens ?? []).map((s) => s.toLowerCase()),
+    ];
     const unaudited = input.screens.filter((s) => !seen.some((x) => x.includes(s.toLowerCase())));
     if (unaudited.length)
       missing.push(`Changed screens without an audit: ${unaudited.join(", ")}.`);
@@ -3468,6 +3619,41 @@ export function checkDesign(input: CheckInput): CheckResult {
         : `Action required (\`${input.aggressiveness ?? "bold"}\`): ${warn} warning${warn === 1 ? "" : "s"} remain. Do NOT stop on \`0 fail, ${warn} warn\` — warnings flag the exact slop tells (card rows, uniform radii, explainers, default kits, missing character) that make refactors look too subtle. Fix them (or pass explicit reasoned exceptions) and verify Before vs After is unmistakable at 50% zoom.`
       : undefined;
 
+  const maxShadowRoots = Math.max(0, ...parsed.map((p) => p.audit.shadowRoots ?? 0));
+  const notes: string[] = [];
+  if (maxShadowRoots > 0) {
+    notes.push(
+      `Skipped ${maxShadowRoots} shadow DOM root${maxShadowRoots === 1 ? "" : "s"} (light DOM audited only).`,
+    );
+  }
+  if (sparseRefSkip) {
+    notes.push(
+      `Skipped reference spec-drift checks: only ${input.sparsePatternRefs} exact "${input.pattern ?? "pattern"}" reference${input.sparsePatternRefs === 1 ? "" : "s"} exist (<3). Commit your own specs to check drift.`,
+    );
+  }
+  const effectiveAggressiveness = input.aggressiveness ?? "bold";
+  if (effectiveAggressiveness !== "subtle" && parsed.length > 0 && input.approvedBy !== "user") {
+    notes.push(
+      'Direction checkpoint: no user sign-off recorded (approvedBy: "user"). On bold/overhaul redesigns of an existing UI, show the user 2–3 named contrasting directions before shipping.',
+    );
+  }
+  if (
+    mode === "website" &&
+    effectiveAggressiveness === "overhaul" &&
+    parsed.length > 0 &&
+    !selfReported
+  ) {
+    const widest = parsed.reduce((best, cur) =>
+      (cur.audit.vp?.w ?? 0) > (best.audit.vp?.w ?? 0) ? cur : best,
+    ).audit;
+    const mediaCount = widest.visuals?.mediaCount ?? widest.style?.bigImages ?? 0;
+    if (mediaCount === 0 && widest.theme === "light" && !widest.style?.warmNeutralBg) {
+      notes.push(
+        "Brand-preservation warning: this overhaul has no hero imagery or visual focal point on a stark light ground and risks reading like a monochrome wireframe — verify side-by-side Before/After with the user.",
+      );
+    }
+  }
+
   return {
     playbook: PLAYBOOK_VERSION,
     audit: AUDIT_VERSION,
@@ -3501,6 +3687,7 @@ export function checkDesign(input: CheckInput): CheckResult {
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
+    ...(notes.length ? { notes } : {}),
     ...(aggressivenessGuidance ? { aggressivenessGuidance } : {}),
     ...(verdict === "pass" ? { selfCheck: SELF_CHECK } : {}),
   };
@@ -3624,8 +3811,8 @@ export function renderCheckResult(r: CheckResult): string {
   const icon: Record<Status, string> = { fail: "✗", warn: "!", pass: "✓" };
   const head =
     r.verdict === "incomplete"
-      ? `**INCOMPLETE** — no failures (${r.summary.warn} warn, ${r.summary.pass} pass) but missing: ${r.missing.map((m) => m.split(/[:(.]/)[0]?.trim()).join(", ")} (${r.confidence}; playbook ${r.playbook})`
-      : `**${r.verdict.toUpperCase()}** — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
+      ? `**INCOMPLETE** (hygiene check, not visual appeal) — no failures (${r.summary.warn} warn, ${r.summary.pass} pass) but missing: ${r.missing.map((m) => m.split(/[:(.]/)[0]?.trim()).join(", ")} (${r.confidence}; playbook ${r.playbook})`
+      : `**${r.verdict.toUpperCase()}** (hygiene check, not visual appeal) — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
   if (r.scope) lines.push(`Scope: ${r.scope}`);
   if (r.textFloor?.from === "project")
@@ -3641,7 +3828,7 @@ export function renderCheckResult(r: CheckResult): string {
     );
   for (const f of r.findings) {
     lines.push(
-      `${icon[f.status]} **${f.id}** — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,
+      `${icon[f.status]} **${f.title}** (\`${f.id}\`) — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,
     );
     if (f.status !== "pass") {
       for (const e of f.evidence ?? []) lines.push(`  - ${e}`);
@@ -3652,6 +3839,7 @@ export function renderCheckResult(r: CheckResult): string {
   }
   if (r.missing.length) lines.push("", "Missing:", ...r.missing.map((m) => `- ${m}`));
   if (r.suggested?.length) lines.push("", "Suggested:", ...r.suggested.map((m) => `- ${m}`));
+  if (r.notes?.length) lines.push("", "Notes:", ...r.notes.map((n) => `- ${n}`));
   if (r.aggressivenessGuidance) lines.push("", r.aggressivenessGuidance);
   if (r.selfCheck?.length) {
     lines.push("", "Self-check on your screenshots:", ...r.selfCheck.map((q) => `- ${q}`));

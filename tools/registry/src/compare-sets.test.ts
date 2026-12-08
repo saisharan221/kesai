@@ -87,7 +87,7 @@ describe("buildCompareSets", () => {
       previews.push(preview(slug, "card-demo", "card", adapter));
       libs.set(...rank(slug, 0));
     }
-    const [set] = buildCompareSets(previews, libs);
+    const [set] = buildCompareSets(previews, libs, { maxEntries: 16 });
     expect(set?.entryIds).toHaveLength(16);
     expect(set?.available).toBe(23);
     expect(set?.entryIds).toEqual(
@@ -134,6 +134,27 @@ describe("buildCompareSets", () => {
       "evilcharts/area-chart",
       "panelo/pie-chart",
       "shadcn/chart-demo",
+    ]);
+  });
+});
+
+describe("novelty-styled libraries", () => {
+  test("sort after general-purpose ones, even when featured", () => {
+    const libs = new Map<string, LibraryRank>([
+      ["8bitcn", { slug: "8bitcn", name: "8bitcn", featured: true, rankingScore: 99 }],
+      ["a", { slug: "a", name: "A", featured: false, rankingScore: 1 }],
+      ["b", { slug: "b", name: "B", featured: false, rankingScore: 2 }],
+      ["c", { slug: "c", name: "C", featured: false, rankingScore: 3 }],
+    ]);
+    const [set] = buildCompareSets(
+      ["8bitcn", "a", "b", "c"].map((lib) => preview(lib, "button-demo", "button")),
+      libs,
+    );
+    expect(set?.entryIds).toEqual([
+      "c/button-demo",
+      "b/button-demo",
+      "a/button-demo",
+      "8bitcn/button-demo",
     ]);
   });
 });

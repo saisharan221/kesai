@@ -615,4 +615,11 @@ describe("dark-mode reference fallback", () => {
     expect(pricingRefs.every((r) => r.companionRole === undefined)).toBe(true);
     expect(pricing.structuredContent.note).not.toContain("No dark-mode pricing");
   });
+
+  test("warns loudly and reports exactCount when fewer than 3 exact matches exist for a pattern", async () => {
+    const { call } = setup(() => darkFallbackFixture());
+    const landing = await call({ pattern: "landing", mode: "website" });
+    expect(landing.structuredContent.exactCount).toBe(1);
+    expect(landing.structuredContent.note).toContain("<3");
+  });
 });
