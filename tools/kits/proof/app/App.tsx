@@ -101,6 +101,7 @@ import UmamiPageviewsChartDemo from "./demos/umami-pageviews-chart";
 import UmamiWebsiteSettingsDemo from "./demos/umami-website-settings";
 import UmamiWebsiteSwitcherDemo from "./demos/umami-website-switcher";
 import UmamiWorldMapDemo from "./demos/umami-world-map";
+import { reportFrame } from "./frame";
 import { applyState } from "./states";
 
 const TITLES: Record<string, string> = {
@@ -331,13 +332,17 @@ export default function App() {
     const root = document.documentElement;
     root.setAttribute("data-kesai-reproduction", part);
     if (params.has("embed")) root.setAttribute("data-kesai-embed", "");
+    let live = true;
+    let stop: (() => void) | undefined;
     void applyState(part, state).finally(() => {
-      // Tell the framing page this part is really here: a stale or wrong demo build never says
-      // so, and the page keeps its screenshot.
-      if (params.has("embed") && window.parent !== window) {
-        window.parent.postMessage({ source: "kesai-kit", part, ready: true }, "*");
-      }
+      // Tell the framing page this part is really here, and where: a stale or wrong demo build
+      // never says so, and the page keeps its screenshot.
+      if (live && params.has("embed") && window.parent !== window) stop = reportFrame(part);
     });
+    return () => {
+      live = false;
+      stop?.();
+    };
   }, [known, part, params]);
   if (Demo && known)
     return (

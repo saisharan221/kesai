@@ -652,6 +652,12 @@ async function run(step: Step) {
 
 /** Run `state` for `part`; resolves to false when the part has no such state. */
 const OPENS_FRAMED: Record<string, Step> = {
+  "calcom/date-override": { click: q("[data-kesai-trigger]") },
+  "calcom/embed-dialog": { click: q("[data-kesai-trigger]") },
+  "calcom/event-type-menu": { click: q("[data-kesai-trigger]") },
+  "calcom/location-select": { click: q("[data-kesai-trigger]") },
+  "calcom/new-event-type": { click: q("[data-kesai-trigger]") },
+  "calcom/reject-dialog": { click: q("[data-kesai-trigger]") },
   "formbricks/add-question": { click: q("[data-kesai-trigger]") },
   "formbricks/response-filter": { click: q("[data-kesai-trigger]") },
   "formbricks/share-modal": { click: q("[data-kesai-trigger]") },
@@ -665,7 +671,7 @@ const OPENS_FRAMED: Record<string, Step> = {
 let openedFramed = false;
 
 export async function applyState(part: string, state: string | null): Promise<boolean> {
-  // A framed Formbricks demo opens its menu or dialog, so the page shows the part, not a button.
+  // A framed demo whose part is a menu or dialog opens it, so the page shows the part, not a button.
   const framedOpen = new URLSearchParams(location.search).has("embed") && part in OPENS_FRAMED;
   if (!state || state === "default") {
     // Once only: the effect can run twice, and a second press would close it again.

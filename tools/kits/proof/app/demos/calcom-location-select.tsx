@@ -17,7 +17,7 @@ export default function CalcomLocationSelectDemo() {
       />
       <section
         aria-labelledby="location-heading"
-        className="absolute top-[521px] right-2 left-2 h-[271px] md:h-[252px] rounded-xl border border-[#e5e7eb] bg-white px-6 pt-5 md:top-[568px] md:right-8 md:left-[528px] dark:border-[#262626] dark:bg-[#0f0f0f]"
+        className="absolute top-[521px] right-2 left-2 h-[271px] md:h-[252px] rounded-xl border border-[#e5e7eb] bg-white px-6 pt-5 md:top-[568px] md:right-8 md:left-[528px] in-data-kesai-embed:top-24 md:in-data-kesai-embed:top-24 dark:border-[#262626] dark:bg-[#0f0f0f]"
       >
         <h2
           id="location-heading"
