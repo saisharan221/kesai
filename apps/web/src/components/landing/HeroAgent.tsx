@@ -77,7 +77,7 @@ export function HeroAgent({
         >
           {HERO_CLIENTS.map((id) => {
             const selected = id === active;
-            const promptTab = id === "prompt";
+            const label = id === "prompt" ? "Agent setup prompt" : clients[id].name;
             return (
               <button
                 key={id}
@@ -87,26 +87,18 @@ export function HeroAgent({
                 data-tab={id}
                 aria-selected={selected}
                 aria-controls={`${uid}-panel`}
-                aria-label={promptTab ? "Copy onboarding prompt for any agent" : clients[id].name}
-                title={promptTab ? "Paste into any coding agent" : clients[id].name}
+                aria-label={label}
+                title={label}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(id)}
                 className={cn(
-                  "rounded-item transition-[background-color,box-shadow,color] duration-200",
-                  promptTab
-                    ? "inline-flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-meta font-medium"
-                    : "grid size-10 shrink-0 place-items-center",
+                  "grid size-10 shrink-0 place-items-center rounded-item transition-[background-color,box-shadow,color] duration-200",
                   selected
                     ? "bg-surface-3 text-fg shadow-[inset_0_0_0_1px_var(--line-strong)]"
                     : "text-fg-muted hover:bg-surface-2 hover:text-fg",
                 )}
               >
-                <ClientMark
-                  id={id}
-                  size={promptTab ? 16 : 22}
-                  className={promptTab ? undefined : "rounded-[6px]"}
-                />
-                {promptTab && <span>Prompt</span>}
+                <ClientMark id={id} size={22} className="rounded-[6px]" />
               </button>
             );
           })}
@@ -133,14 +125,12 @@ export function HeroAgent({
                 key={active}
                 className={cn(
                   "mcp-swap min-w-0 flex-1 truncate text-xs text-fg",
-                  isPrompt ? "font-sans text-fg-muted" : "font-mono",
+                  isPrompt ? "font-sans" : "font-mono",
                 )}
                 title={client.code}
               >
                 {client.lang === "shell" && <span className="text-fg-subtle select-none">$ </span>}
-                {isPrompt
-                  ? `Read ${siteHost}/llms.txt and set up Kesai MCP + skill for this project…`
-                  : client.code}
+                {isPrompt ? `Read ${siteHost}/llms.txt and set up Kesai MCP` : client.code}
               </code>
               <CopyButton
                 copied={copied === active}
@@ -169,7 +159,7 @@ export function HeroAgent({
       {more && (
         <a
           href={more.href}
-          className="group mt-2.5 inline-flex items-center gap-1 text-meta text-fg-subtle transition-colors hover:text-fg"
+          className="group mt-2 inline-flex min-h-6 items-center gap-1 text-meta text-fg-subtle transition-colors hover:text-fg"
         >
           {more.label}
           <Icon
@@ -201,12 +191,12 @@ function CopyButton({
       ref={ref}
       type="button"
       onClick={onCopy}
-      className={button("primary", "sm", "goo-fill shrink-0 gap-1.5")}
+      className={button("primary", "sm", "goo-fill relative shrink-0 gap-1.5 overflow-hidden")}
       data-tone="cobalt"
       aria-label={label}
     >
       {layer}
-      <span className="goo-label gap-1.5">
+      <span className="goo-label relative z-10 inline-flex items-center gap-1.5">
         <Icon name={copied ? "check" : "copy"} size={13} />
         <span aria-live="polite">{copied ? "Copied" : text}</span>
       </span>
