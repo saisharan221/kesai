@@ -467,16 +467,26 @@ describe("Full @posthog/mcp integration", () => {
 
   test("identifies authenticated agent tokens and captures edge auth failures without leaking tokens", async () => {
     const recorder = createCaptureRecorder();
+    const validDigest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode("ksm_valid_secret_token_value"),
+    );
+    const validHash = Array.from(new Uint8Array(validDigest), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
     const app = createApp({
       catalog: () => fixtureCatalog(),
       analyticsFetch: recorder.analyticsFetch,
-      agentTokenLookup: () => async () => ({
-        registrationId: "reg_01xyz",
-        claimedByClerkUserId: null,
-        scopes: ["mcp:read"],
-        revoked: false,
-        expiresAt: new Date(Date.now() + 60_000),
-      }),
+      agentTokenLookup: () => async (tokenHash) =>
+        tokenHash === validHash
+          ? {
+              registrationId: "reg_01xyz",
+              claimedByClerkUserId: null,
+              scopes: ["mcp:read"],
+              revoked: false,
+              expiresAt: new Date(Date.now() + 60_000),
+            }
+          : null,
     });
     const env: Env = {
       ...TEST_ENV,
@@ -484,7 +494,7 @@ describe("Full @posthog/mcp integration", () => {
       POSTHOG_API_KEY: "phc_auth_key",
     };
 
-    // Missing token -> 401 + mcp_auth_failed
+    // Missing token on /mcp -> 401 + mcp_auth_challenge (normal RFC 9728 OAuth 2.1 discovery probe)
     {
       const { ctx, flush } = createExecCtx();
       const res = await app.fetch(
@@ -493,6 +503,27 @@ describe("Full @posthog/mcp integration", () => {
           headers: {
             "content-type": "application/json",
             accept: ACCEPT,
+            "cf-connecting-ip": "198.51.100.5",
+          },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+        }),
+        env,
+        ctx,
+      );
+      await flush();
+      expect(res.status).toBe(401);
+    }
+
+    // Invalid ksm_ agent token -> 401 + mcp_auth_failed (real failure with path & coarse detail)
+    {
+      const { ctx, flush } = createExecCtx();
+      const res = await app.fetch(
+        new Request("https://mcp.kesai.dev/mcp", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: ACCEPT,
+            authorization: "Bearer ksm_invalid_secret_token_value",
             "cf-connecting-ip": "198.51.100.5",
           },
           body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
@@ -529,11 +560,21 @@ describe("Full @posthog/mcp integration", () => {
       expect(res.status).toBe(200);
     }
 
-    const authFailEvt = recorder.events.find((e) => e.event === "mcp_auth_failed");
-    expect(authFailEvt?.properties).toMatchObject({
+    const authChallengeEvt = recorder.events.find((e) => e.event === "mcp_auth_challenge");
+    expect(authChallengeEvt?.properties).toMatchObject({
       http_status: 401,
       reason: "missing_token",
       token_kind: "none",
+      path: "/mcp",
+    });
+
+    const authFailEvt = recorder.events.find((e) => e.event === "mcp_auth_failed");
+    expect(authFailEvt?.properties).toMatchObject({
+      http_status: 401,
+      reason: "invalid_token",
+      detail: "invalid_or_revoked",
+      token_kind: "agent_token",
+      path: "/mcp",
     });
 
     const toolEvt = recorder.events.find((e) => e.event === PostHogMCPAnalyticsEvent.ToolCall);
@@ -544,6 +585,7 @@ describe("Full @posthog/mcp integration", () => {
       client_id: "reg_01xyz",
     });
     expect(JSON.stringify(recorder.events)).not.toContain("ksm_valid_secret_token_value");
+    expect(JSON.stringify(recorder.events)).not.toContain("ksm_invalid_secret_token_value");
     expect(JSON.stringify(recorder.events)).not.toContain("198.51.100.5");
   });
 

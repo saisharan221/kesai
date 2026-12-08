@@ -149,6 +149,22 @@ function isProductionHttps(requestUrl: string): boolean {
   }
 }
 
+function classifyAuthFailureDetail(description: string): string {
+  const d = description.toLowerCase();
+  if (d.includes("only valid for post /design/audits")) return "wrong_endpoint";
+  if (d.includes("invalid or expired")) return "invalid_or_expired";
+  if (d.includes("expired")) return "expired";
+  if (d.includes("revoked")) return "invalid_or_revoked";
+  if (d.includes("inactive")) return "inactive";
+  if (d.includes("issuer mismatch")) return "issuer_mismatch";
+  if (d.includes("audience mismatch")) return "audience_mismatch";
+  if (d.includes("signature")) return "invalid_signature";
+  if (d.includes("signing key")) return "signing_key_error";
+  if (d.includes("unreachable") || d.includes("unavailable")) return "verifier_unavailable";
+  if (d.includes("malformed") || d.includes("unsupported")) return "malformed";
+  return "invalid";
+}
+
 function readRequestMeta(header: (name: string) => string | undefined): RequestMeta {
   return {
     ip: header("cf-connecting-ip"),
@@ -436,20 +452,27 @@ export function createApp(options: AppOptions = {}) {
       }
       if (!auth) return next();
       const ph = posthogConfig(c.env);
+      const authPath = isRpc ? MCP_PATH : DESIGN_AUDITS_PATH;
       if (!token) {
         if (ph) {
           const meta = readRequestMeta((name) => c.req.header(name));
+          // Unauthenticated POST /mcp is the standard RFC 9728 OAuth 2.1 discovery challenge
+          // sent by clients before sign-in; emit `mcp_auth_challenge` so `mcp_auth_failed`
+          // tracks only real auth failures.
+          const eventName = isRpc ? "mcp_auth_challenge" : "mcp_auth_failed";
           scheduleBackground(
             c,
             anonymousDistinctId(meta.ip).then((distinctId) =>
               captureEdgeEvent(
                 ph,
-                "mcp_auth_failed",
+                eventName,
                 distinctId,
                 {
                   http_status: 401,
                   reason: "missing_token",
+                  ...(isRpc ? {} : { detail: "missing_token" }),
                   token_kind: "none",
+                  path: authPath,
                   country: meta.country,
                   user_agent: meta.userAgent?.slice(0, 120),
                 },
@@ -543,7 +566,9 @@ export function createApp(options: AppOptions = {}) {
                 {
                   http_status: 401,
                   reason: verified.error,
+                  detail: classifyAuthFailureDetail(verified.description),
                   token_kind: tokenKind,
+                  path: authPath,
                   country: meta.country,
                   user_agent: meta.userAgent?.slice(0, 120),
                 },
