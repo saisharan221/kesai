@@ -10,7 +10,7 @@ export default function RocketchatMessageActionsDemo() {
   const theme = params.has("host") ? "host" : "rocketchat";
   return (
     <div className="fixed inset-0 bg-white dark:bg-[#1f2329]">
-      <div className="absolute top-6 left-1/2 ml-[74px]">
+      <div className="absolute top-6 left-1/2 ml-[74px] min-[1440px]:top-[248px] min-[1440px]:ml-[669px]">
         <MessageActions theme={theme} defaultOpen={!params.has("closed")} />
       </div>
     </div>

@@ -55,7 +55,7 @@ export default function RocketchatRoomListDemo() {
   const [active, setActive] = useState("dispatch");
   return (
     <div className="fixed inset-0 bg-white dark:bg-[#1f2329]">
-      <div className="h-[calc(100dvh-45px)] max-h-[855px]">
+      <div className="h-[calc(100dvh-45px)] max-h-[855px] min-[1440px]:mt-[45px]">
         <RoomList
           theme={theme}
           groups={GROUPS}

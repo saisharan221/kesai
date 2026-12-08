@@ -42,7 +42,7 @@ export default function RocketchatDirectoryTableDemo() {
   const theme = params.has("host") ? "host" : "rocketchat";
   return (
     <div className="fixed inset-0 bg-white dark:bg-[#1f2329]">
-      <div className="mx-6 mt-6 max-w-[1112px] sm:mx-auto">
+      <div className="mx-6 mt-6 max-w-[1112px] sm:max-[1439px]:mx-auto min-[1440px]:mt-[238px] min-[1440px]:mr-0 min-[1440px]:ml-[304px]">
         <DirectoryTable theme={theme} rooms={ROOMS} />
       </div>
     </div>

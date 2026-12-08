@@ -16,12 +16,12 @@
       {
         "state": "default",
         "variant": "light",
-        "score": 0.93
+        "score": 0.94
       },
       {
         "state": "default",
         "variant": "dark",
-        "score": 0.93
+        "score": 0.94
       },
       {
         "state": "default",
@@ -31,7 +31,7 @@
       {
         "state": "hover",
         "variant": "light",
-        "score": 0.91
+        "score": 0.92
       },
       {
         "state": "hover",
@@ -107,7 +107,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T00:59:53.712Z",
+  "checkedAt": "2026-12-08T01:30:59.583Z",
   "kitHash": "kh1:sha256:e0f6219d724805e62ebe7bd18f5f8958fc23de06fca5a0dde4c46e1fda925730",
   "renders": [
     {
@@ -151,14 +151,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T00:59:53.729Z"
+    "checkedAt": "2026-12-08T01:30:59.597Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4131/demo/?part=rocketchat/room-list",
-      "checkedAt": "2026-12-08T00:59:53.712Z",
+      "checkedAt": "2026-12-08T01:30:59.583Z",
       "kitHash": "kh1:sha256:e0f6219d724805e62ebe7bd18f5f8958fc23de06fca5a0dde4c46e1fda925730",
       "behaviour": {
         "passed": 1,
@@ -267,8 +267,8 @@
           {
             "state": "default",
             "variant": "light",
-            "score": 93,
-            "structure": 0.959,
+            "score": 94,
+            "structure": 0.964,
             "colour": 0.996,
             "reached": true,
             "size": 1,
@@ -287,9 +287,9 @@
           {
             "state": "default",
             "variant": "dark",
-            "score": 93,
-            "structure": 0.959,
-            "colour": 0.995,
+            "score": 94,
+            "structure": 0.964,
+            "colour": 0.996,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -327,9 +327,9 @@
           {
             "state": "hover",
             "variant": "light",
-            "score": 91,
-            "structure": 0.945,
-            "colour": 0.994,
+            "score": 92,
+            "structure": 0.951,
+            "colour": 0.995,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -348,8 +348,8 @@
             "state": "hover",
             "variant": "dark",
             "score": 89,
-            "structure": 0.931,
-            "colour": 0.993,
+            "structure": 0.936,
+            "colour": 0.994,
             "reached": true,
             "size": 1,
             "sizes": {
@@ -373,7 +373,7 @@
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/rocketchat/site.json",
-      "checkedAt": "2026-12-08T00:59:53.729Z",
+      "checkedAt": "2026-12-08T01:30:59.597Z",
       "behaviour": {
         "passed": 0,
         "total": 1,

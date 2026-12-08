@@ -156,7 +156,7 @@
   },
   "against": "kit",
   "origin": "live",
-  "checkedAt": "2026-12-08T00:58:49.241Z",
+  "checkedAt": "2026-12-08T01:29:54.989Z",
   "kitHash": "kh1:sha256:9558bb6172cc4f5a5d3e86cd40f075a1d395f4980e17f8abd4604eb28db2709f",
   "renders": [
     {
@@ -225,14 +225,14 @@
     },
     "against": "original",
     "origin": "recorded",
-    "checkedAt": "2026-12-08T00:58:49.254Z"
+    "checkedAt": "2026-12-08T01:29:55.001Z"
   },
   "runs": [
     {
       "against": "kit",
       "origin": "live",
       "url": "http://localhost:4131/demo/?part=rocketchat/create-channel",
-      "checkedAt": "2026-12-08T00:58:49.241Z",
+      "checkedAt": "2026-12-08T01:29:54.989Z",
       "kitHash": "kh1:sha256:9558bb6172cc4f5a5d3e86cd40f075a1d395f4980e17f8abd4604eb28db2709f",
       "behaviour": {
         "passed": 4,
@@ -451,7 +451,7 @@
       "against": "original",
       "origin": "recorded",
       "url": "recorded in tools/sites/content/rocketchat/site.json",
-      "checkedAt": "2026-12-08T00:58:49.254Z",
+      "checkedAt": "2026-12-08T01:29:55.001Z",
       "behaviour": {
         "passed": 3,
         "total": 4,

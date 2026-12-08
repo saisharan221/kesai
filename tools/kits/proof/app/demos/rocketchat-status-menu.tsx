@@ -10,7 +10,7 @@ export default function RocketchatStatusMenuDemo() {
   const theme = params.has("host") ? "host" : "rocketchat";
   return (
     <div className="fixed inset-0 bg-white dark:bg-[#1f2329]">
-      <div className="absolute top-3 left-1/2 ml-[96px]">
+      <div className="absolute top-3 left-1/2 ml-[96px] min-[1440px]:top-[9px] min-[1440px]:ml-[676px]">
         <StatusMenu
           theme={theme}
           name="Priya Raman"

@@ -10,7 +10,7 @@ export default function RocketchatComposerDemo() {
   const theme = params.has("host") ? "host" : "rocketchat";
   return (
     <div className="fixed inset-0 flex items-end bg-white dark:bg-[#1f2329]">
-      <div className="mx-6 mb-5 w-full max-w-[1112px] sm:mx-auto">
+      <div className="mx-6 mb-5 w-full max-w-[1112px] sm:max-[1439px]:mx-auto min-[1440px]:mr-0 min-[1440px]:ml-[304px]">
         <MessageComposer theme={theme} channel="dispatch" autoFocus={window.innerWidth > 640} />
       </div>
     </div>
