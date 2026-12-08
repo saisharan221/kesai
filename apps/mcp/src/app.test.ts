@@ -1155,6 +1155,88 @@ describe("Scoped upload tokens (kdu_...)", () => {
     const unconfiguredBody = await unconfiguredMcpRes.json();
     expect(unconfiguredBody.error.message).toContain("only valid for POST /design/audits");
   });
+
+  test("short-circuits ds_/aud_ IDs and malformed kdu_ tokens before calling Clerk with actionable messages", async () => {
+    let clerkCalls = 0;
+    const edgeEvents: Array<{ event: string; properties?: Record<string, unknown> }> = [];
+    const app = createApp({
+      catalog: () => fixtureCatalog(),
+      designState: () => createMemoryDesignState(),
+      authFetch: (async () => {
+        clerkCalls += 1;
+        return new Response(JSON.stringify({ active: false }), { status: 200 });
+      }) as unknown as typeof fetch,
+      analyticsFetch: (async (_url: RequestInfo | URL, init?: RequestInit) => {
+        if (typeof init?.body === "string") {
+          const payload = JSON.parse(init.body) as {
+            batch?: { event: string; properties?: Record<string, unknown> }[];
+            event?: string;
+            properties?: Record<string, unknown>;
+          };
+          if (Array.isArray(payload.batch)) edgeEvents.push(...payload.batch);
+          else if (payload.event)
+            edgeEvents.push({ event: payload.event, properties: payload.properties });
+        }
+        return new Response(JSON.stringify({ status: 1 }), { status: 200 });
+      }) as unknown as typeof fetch,
+    });
+    const authedEnv: Env = {
+      ...TEST_ENV,
+      CLERK_ISSUER: "https://clerk.kesai.dev",
+      POSTHOG_API_KEY: "phc_test_key",
+    };
+
+    const cases = [
+      {
+        token: "ds_0123456789abcdef0123456789abcdef",
+        expectMsg: "design session ID (ds_...)",
+        expectDetail: "wrong_token_type",
+        expectKind: "design_session_id",
+      },
+      {
+        token: "aud_0123456789abcdef0123456789abcdef",
+        expectMsg: "audit ID (aud_...)",
+        expectDetail: "wrong_token_type",
+        expectKind: "audit_id",
+      },
+      {
+        token: "kdu_truncated",
+        expectMsg: "Malformed upload token",
+        expectDetail: "malformed",
+        expectKind: "upload_token",
+      },
+    ];
+
+    for (const tc of cases) {
+      const res = await app.request(
+        DESIGN_AUDITS_PATH,
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            authorization: `Bearer ${tc.token}`,
+          },
+          body: JSON.stringify({ audits: [JSON.stringify({ v: "kesai-audit/1" })] }),
+        },
+        authedEnv,
+      );
+      expect(res.status).toBe(401);
+      const body = (await res.json()) as { error: string };
+      expect(body.error).toContain(tc.expectMsg);
+    }
+
+    expect(clerkCalls).toBe(0);
+    await new Promise((r) => setTimeout(r, 20));
+    for (const tc of cases) {
+      const evt = edgeEvents.find(
+        (e) =>
+          e.event === "mcp_auth_failed" &&
+          e.properties?.token_kind === tc.expectKind &&
+          e.properties?.detail === tc.expectDetail,
+      );
+      expect(evt).toBeDefined();
+    }
+  });
 });
 
 describe("Inline suggestions on unknown component and library lookups", () => {

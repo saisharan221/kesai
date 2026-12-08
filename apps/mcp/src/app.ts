@@ -152,6 +152,7 @@ function isProductionHttps(requestUrl: string): boolean {
 function classifyAuthFailureDetail(description: string): string {
   const d = description.toLowerCase();
   if (d.includes("only valid for post /design/audits")) return "wrong_endpoint";
+  if (d.includes("design session id") || d.includes("audit id")) return "wrong_token_type";
   if (d.includes("invalid or expired")) return "invalid_or_expired";
   if (d.includes("expired")) return "expired";
   if (d.includes("revoked")) return "invalid_or_revoked";
@@ -488,15 +489,40 @@ export function createApp(options: AppOptions = {}) {
         });
       }
       const site = siteConfig(c.env);
-      const tokenKind = isUploadBearerToken(token)
-        ? "upload_token"
-        : isAgentBearerToken(token)
-          ? "agent_token"
-          : token.split(".").length === 3
-            ? "jwt"
-            : "opaque";
+      const tokenKind = token.startsWith("ds_")
+        ? "design_session_id"
+        : token.startsWith("aud_")
+          ? "audit_id"
+          : token.startsWith("kdu_")
+            ? "upload_token"
+            : isAgentBearerToken(token)
+              ? "agent_token"
+              : token.split(".").length === 3
+                ? "jwt"
+                : "opaque";
       let verified: AuthVerificationResult;
-      if (isUploadBearerToken(token)) {
+      if (token.startsWith("ds_")) {
+        verified = {
+          ok: false,
+          error: "invalid_token",
+          description:
+            "That looks like a design session ID (ds_...), not an auth token. Pass the kdu_ upload token from get_design_playbook (or a ksm_ / OAuth token).",
+        };
+      } else if (token.startsWith("aud_")) {
+        verified = {
+          ok: false,
+          error: "invalid_token",
+          description:
+            "That looks like an audit ID (aud_...), not an auth token. Pass the kdu_ upload token from get_design_playbook (or a ksm_ / OAuth token).",
+        };
+      } else if (token.startsWith("kdu_") && !isUploadBearerToken(token)) {
+        verified = {
+          ok: false,
+          error: "invalid_token",
+          description:
+            "Malformed upload token (expected kdu_ followed by 32 hex chars). Call get_design_playbook to mint a fresh upload token.",
+        };
+      } else if (isUploadBearerToken(token)) {
         if (isRpc) {
           verified = {
             ok: false,
