@@ -1,0 +1,418 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "label",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.92,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.83
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      }
+    ],
+    "size": {
+      "score": 0.998,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 800,
+            "h": 649
+          },
+          "original": {
+            "w": 800,
+            "h": 648
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 374,
+            "h": 729
+          },
+          "original": {
+            "w": 374,
+            "h": 728
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 800,
+            "h": 649
+          },
+          "original": {
+            "w": 800,
+            "h": 648
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T23:16:57.341Z",
+  "kitHash": "kh1:sha256:3b05fb861690ad415ccb204f80c973f39f000c5e73250c914846343b5a3bcad2",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/novu/api-keys/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/novu/api-keys/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/novu/api-keys/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 5,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "label",
+          "pass": false,
+          "note": "axe label (critical): Form elements must have labels",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T23:17:00.604Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=novu/api-keys",
+      "checkedAt": "2026-12-07T23:16:57.341Z",
+      "kitHash": "kh1:sha256:3b05fb861690ad415ccb204f80c973f39f000c5e73250c914846343b5a3bcad2",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 13,
+              "reached": 13
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "a \"Read the docs about <Inbox />\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy Application Identifier\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Read the docs about Secret Keys\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Reveal Secret Key\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy Secret Key\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Rotate secret key\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Read the docs about API URLs\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy API Hostname\"",
+                "visible": true
+              },
+              {
+                "name": "input \"\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Copy WebSocket Hostname\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "label",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 92,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.999,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 800,
+                "h": 649
+              },
+              "original": {
+                "w": 800,
+                "h": 648
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 83,
+            "structure": 0.889,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 374,
+                "h": 729
+              },
+              "original": {
+                "w": 374,
+                "h": 728
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.999,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 800,
+                "h": 649
+              },
+              "original": {
+                "w": 800,
+                "h": 648
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.998
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Read the docs about <Inbox />"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "textbox, Application Identifier, xqUnTJCa58Yu, read only"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T23:17:00.577Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/novu/site.json",
+      "checkedAt": "2026-12-07T23:17:00.604Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "label",
+            "pass": false,
+            "note": "axe label (critical): Form elements must have labels",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded, no autocomplete"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notifications, 1 control, expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T22:41:23.694Z"
+      }
+    }
+  ]
+}

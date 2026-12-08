@@ -1,0 +1,446 @@
+{
+  "behaviour": {
+    "passed": 5,
+    "total": 5,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "empty-table-header",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.9,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.83
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.94
+      }
+    ],
+    "size": {
+      "score": 0.998,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1149,
+            "h": 512
+          },
+          "original": {
+            "w": 1149,
+            "h": 511
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 374,
+            "h": 564
+          },
+          "original": {
+            "w": 374,
+            "h": 563
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1149,
+            "h": 512
+          },
+          "original": {
+            "w": 1149,
+            "h": 511
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T23:18:00.001Z",
+  "kitHash": "kh1:sha256:c5c8a131941252644a1edb702cb31a707e28705babe0c22e812f98c40f2e1602",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/novu/workflows-table/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/novu/workflows-table/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/novu/workflows-table/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 5,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        },
+        {
+          "id": "empty-table-header",
+          "pass": false,
+          "note": "axe empty-table-header (minor): Table header text should not be empty",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T23:18:03.457Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=novu/workflows-table",
+      "checkedAt": "2026-12-07T23:18:00.001Z",
+      "kitHash": "kh1:sha256:c5c8a131941252644a1edb702cb31a707e28705babe0c22e812f98c40f2e1602",
+      "behaviour": {
+        "passed": 5,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 20,
+              "reached": 20
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Workflows\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Last triggered\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Last updated\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Shipment delayed\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Shipment delayed\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Invoice ready\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Invoice ready\"",
+                "visible": true
+              },
+              {
+                "name": "button \"New driver comment\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for New driver comment\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Weekly route summary\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Weekly route summary\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Dock appointment reminder\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Dock appointment reminder\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Welcome new carrier\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Welcome new carrier\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Proof of delivery signed\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Proof of delivery signed\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Password reset\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Password reset\"",
+                "visible": true
+              },
+              {
+                "name": "button \"10/ page\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.phone",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 90,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.962,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 1149,
+                "h": 512
+              },
+              "original": {
+                "w": 1149,
+                "h": 511
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 83,
+            "structure": 0.894,
+            "colour": 0.993,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 374,
+                "h": 564
+              },
+              "original": {
+                "w": 374,
+                "h": 563
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.962,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.998,
+            "sizes": {
+              "kit": {
+                "w": 1149,
+                "h": 512
+              },
+              "original": {
+                "w": 1149,
+                "h": 511
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.998
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Workflows"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Last triggered"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T23:18:03.427Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/novu/site.json",
+      "checkedAt": "2026-12-07T23:18:03.457Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 5,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": false,
+            "note": "axe empty-table-header (minor): Table header text should not be empty",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "combobox, has popup listbox, not expanded, no autocomplete"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Notifications, 1 control, expanded"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T22:38:37.455Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "capturedAt": "2026-12-07T22:41:00.444Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/subscribers/subscriber-list.tsx",
+      "line": 135,
+      "component": "SubscriberList",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/subscribers/subscriber-list.tsx#L135",
+      "text": "export const SubscriberList = (props: SubscriberListProps) => {"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/primitives/table.tsx",
+      "line": 43,
+      "component": "Table",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/primitives/table.tsx#L43",
+      "element": "table",
+      "text": "<table",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "subscribers.subscribers-table.default.light.webp",
+      "box": {
+        "x": 0.1965,
+        "y": 0.1156,
+        "w": 0.7979,
+        "h": 0.73
+      },
+      "rect": {
+        "x": 283,
+        "y": 104,
+        "width": 1149,
+        "height": 657
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.953,
+        "distance": 1
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "subscribers.subscribers-table.default.phone.webp",
+      "box": {
+        "x": 0.0205,
+        "y": 0.1232,
+        "w": 0.959,
+        "h": 0.7974
+      },
+      "rect": {
+        "x": 8,
+        "y": 104,
+        "width": 374,
+        "height": 673
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.942,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "subscribers.subscribers-table.hover.light.webp",
+      "box": {
+        "x": 0.1965,
+        "y": 0.1156,
+        "w": 0.7979,
+        "h": 0.73
+      },
+      "rect": {
+        "x": 283,
+        "y": 104,
+        "width": 1149,
+        "height": 657
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.953,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 11,
+        "targets": [
+          "#radix-_r_1u_",
+          "#radix-_r_29_",
+          "#radix-_r_2k_",
+          "#radix-_r_2v_",
+          "#radix-_r_3a_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".pl-0 > .text-label-xs.text-text-soft[data-kesai-component=\"TablePaginationFooter\"]",
+          ".ml-1.text-label-xs[data-kesai-component=\"TablePaginationFooter\"]"
+        ]
+      },
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "help": "Table header text should not be empty",
+        "nodes": 1,
+        "targets": [
+          "th:nth-child(6)"
+        ]
+      }
+    ],
+    "passes": 21,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T22:40:51.879Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "apps/dashboard/src/components/primitives/table.tsx",
+          "line": 39
+        }
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid rgba(105, 120, 150, 0.2)"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(10, 13, 20, 0.03) 0px 1px 2px 0px",
+        "source": {
+          "path": "apps/dashboard/src/components/primitives/table.tsx",
+          "line": 39
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "657px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1149px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T22:40:51.963Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.9997,
+          "h": 0.9995
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/subscribers.subscribers-table.keys.light.webm",
+      "frames": [
+        "recordings/subscribers.subscribers-table.keys.01.light.webp",
+        "recordings/subscribers.subscribers-table.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5733
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded, no autocomplete"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Notifications, 1 control, expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T22:41:00.444Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

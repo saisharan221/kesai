@@ -1,0 +1,67 @@
+{
+  "site": "novu",
+  "screen": "workflows",
+  "part": "sidebar",
+  "title": "Novu sidebar",
+  "description": "Organization, environment button and collapsible navigation groups.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "The environment button is named by its environment."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Group labels are darker."
+    }
+  ],
+  "sourceFiles": [
+    "apps/dashboard/src/components/side-navigation/side-navigation.tsx",
+    "apps/dashboard/src/components/side-navigation/navigation-group.tsx",
+    "apps/dashboard/src/components/side-navigation/navigation-link.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Most icons are imported from react-icons/ri; novu-ui.tsx also copies four SVG icons from Novu's dashboard, some of which carry Remix Icon names"
+    }
+  ],
+  "dependencies": ["react-icons@^5.5.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "novu-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-sidebar.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-sidebar.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/novu-sidebar.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your organization, environment and current path; route in onNavigate.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "css": {
+    ".novu-ui": {
+      "font-family": "Inter, system-ui, sans-serif",
+      "color": "#0e121b",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

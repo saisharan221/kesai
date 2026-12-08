@@ -1,0 +1,45 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/novu/sidebar.json",
+  "registryPath": "r/novu/sidebar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/sidebar.json",
+  "files": [
+    "components/novu-ui.tsx",
+    "components/novu-sidebar.tsx",
+    "tests/novu-sidebar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "The environment button is named by its environment."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Group labels are darker."
+    }
+  ],
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your organization, environment and current path; route in onNavigate.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "sourceFiles": [
+    "apps/dashboard/src/components/side-navigation/side-navigation.tsx",
+    "apps/dashboard/src/components/side-navigation/navigation-group.tsx",
+    "apps/dashboard/src/components/side-navigation/navigation-link.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Most icons are imported from react-icons/ri; novu-ui.tsx also copies four SVG icons from Novu's dashboard, some of which carry Remix Icon names"
+    }
+  ],
+  "hash": "kh1:sha256:2c6b43ddf99231c916bf5b70bdf5e5b9a2b60d24c19a1671b03571d2e2fb5c7b"
+}
