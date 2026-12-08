@@ -1,0 +1,248 @@
+{
+  "capturedAt": "2026-12-08T03:09:49.639Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx",
+      "line": 79,
+      "component": "PropertyPaneView",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx#L79",
+      "text": "function PropertyPaneView("
+    },
+    "tagged": {
+      "path": "app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx",
+      "line": 313,
+      "component": "PropertyPaneView",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx#L313",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "selection.property-pane.default.light.webp",
+      "box": {
+        "x": 0.8007,
+        "y": 0.0444,
+        "w": 0.1993,
+        "h": 0.9144
+      },
+      "rect": {
+        "x": 1153,
+        "y": 40,
+        "width": 289,
+        "height": 823
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.917,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "selection.property-pane.filled.light.webp",
+      "box": {
+        "x": 0.8007,
+        "y": 0.0444,
+        "w": 0.1993,
+        "h": 0.9144
+      },
+      "rect": {
+        "x": 1153,
+        "y": 40,
+        "width": 289,
+        "height": 823
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.957,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": false,
+      "note": "120 Tabs from the page start never enter it: focus stops at the last control before it"
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-allowed-attr",
+        "impact": "critical",
+        "help": "Elements must only use supported ARIA attributes",
+        "nodes": 2,
+        "targets": [
+          "#radix-92",
+          "#radix-93"
+        ]
+      },
+      {
+        "id": "aria-valid-attr-value",
+        "impact": "critical",
+        "help": "ARIA attributes must conform to valid values",
+        "nodes": 1,
+        "targets": [
+          "#rc_select_1"
+        ]
+      },
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 22,
+        "targets": [
+          "button[data-kesai-component=\"InspectStateToolbarButton\"]",
+          "button[data-testid=\"t--copy-widget\"]",
+          "button[data-testid=\"t--delete-widget\"]",
+          ".eDBuqT",
+          "div[data-rbd-draggable-id=\"id\"] > div[data-kesai-component=\"DraggableList\"] > .sc-ceyiOL.eoxNlD > .sc-iqEWSB.igfpDe[data-kesai-el=\"StyledActionContainer\"] > .t--edit-column-btn.eSWWaB[data-kesai-component=\"DraggableListCard\"]"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".cm-property"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 2,
+        "targets": [
+          ".bFDsnK > .CodeEditorTarget[data-testid=\"code-editor-target\"][data-kesai-component=\"CodeEditor\"] > .CodeMirror.cm-s-duotone-light.CodeMirror-wrap > div:nth-child(1) > textarea",
+          "#rc_select_1"
+        ]
+      }
+    ],
+    "passes": 22,
+    "incomplete": 0,
+    "checkedAt": "2026-12-08T03:09:10.503Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "app/client/src/components/editorComponents/PropertyPaneSidebar.tsx",
+          "line": 91
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "823px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "289px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T03:09:10.541Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/selection.property-pane.keys.light.webm",
+      "frames": [
+        "recordings/selection.property-pane.keys.01.light.webp",
+        "recordings/selection.property-pane.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21072
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Appsmith logo"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T03:09:49.639Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

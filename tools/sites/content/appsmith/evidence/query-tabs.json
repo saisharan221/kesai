@@ -1,0 +1,205 @@
+{
+  "capturedAt": "2026-12-08T03:17:41.079Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/components/editorComponents/EntityBottomTabs.tsx",
+      "line": 57,
+      "component": "EntityBottomTabs",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/EntityBottomTabs.tsx#L57",
+      "text": "function EntityBottomTabs("
+    },
+    "tagged": {
+      "path": "app/client/src/components/editorComponents/EntityBottomTabs.tsx",
+      "line": 75,
+      "component": "EntityBottomTabs",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/editorComponents/EntityBottomTabs.tsx#L75",
+      "element": "Tabs",
+      "text": "<Tabs",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "queries.query-tabs.default.light.webp",
+      "box": {
+        "x": 0.2118,
+        "y": 0.6089,
+        "w": 0.7875,
+        "h": 0.35
+      },
+      "rect": {
+        "x": 305,
+        "y": 548,
+        "width": 1134,
+        "height": 315
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.965,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "queries.query-tabs.hover.light.webp",
+      "box": {
+        "x": 0.2118,
+        "y": 0.6089,
+        "w": 0.7875,
+        "h": 0.35
+      },
+      "rect": {
+        "x": 305,
+        "y": 548,
+        "width": 1134,
+        "height": 315
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.965,
+        "distance": 1
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": false,
+      "note": "120 Tabs from the page start never enter it: focus stops at the last control before it"
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".sc-lbtWl"
+        ]
+      }
+    ],
+    "passes": 19,
+    "incomplete": 1,
+    "checkedAt": "2026-12-08T03:17:03.684Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #cdd5df"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "315px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1134px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T03:17:03.725Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.9997,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/queries.query-tabs.keys.light.webm",
+      "frames": [
+        "recordings/queries.query-tabs.keys.01.light.webp",
+        "recordings/queries.query-tabs.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 20917
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-08T03:17:41.079Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

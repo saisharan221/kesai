@@ -1,0 +1,76 @@
+{
+  "site": "appsmith",
+  "screen": "invite",
+  "part": "invite-modal",
+  "title": "Appsmith invite dialog",
+  "description": "Invite by email and role, see members, copy the URL or make the app public.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "escape-restores-focus",
+      "note": "Escape returns focus to the trigger."
+    },
+    {
+      "check": "aria-valid-attr-value",
+      "note": "ARIA references point at elements that exist."
+    },
+    {
+      "check": "label",
+      "note": "Every field has a name."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "The dialog is named by its title."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Muted text, placeholders and the orange are darker."
+    }
+  ],
+  "sourceFiles": ["app/client/src/ce/pages/workspace/InviteUsersForm.tsx"],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "dependencies": ["radix-ui@^1.4.3", "react-icons@^5.5.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "appsmith-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "appsmith-invite-modal.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "appsmith-invite-modal.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/appsmith-invite-modal.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass members and roles; onInvite and onCopy do the work.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "css": {
+    ".appsmith-ui": {
+      "font-family": "\"PTRootUI\", \"PT Root UI\", -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif",
+      "color": "#4c5664",
+      "letter-spacing": "-0.1px",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

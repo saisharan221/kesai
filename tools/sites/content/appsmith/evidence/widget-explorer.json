@@ -1,0 +1,210 @@
+{
+  "capturedAt": "2026-12-08T03:07:43.210Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx",
+      "line": 25,
+      "component": "UIEntitySidebar",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx#L25",
+      "text": "function UIEntitySidebar({"
+    },
+    "tagged": {
+      "path": "app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx",
+      "line": 111,
+      "component": "UIEntitySidebar",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx#L111",
+      "element": "div",
+      "text": "<div className=\"sticky top-0 px-3 mt-0.5\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "editor.widget-explorer.default.light.webp",
+      "box": {
+        "x": 0.0347,
+        "y": 0.1344,
+        "w": 0.1764,
+        "h": 0.8244
+      },
+      "rect": {
+        "x": 50,
+        "y": 121,
+        "width": 254,
+        "height": 742
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.922,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "editor.widget-explorer.filled.light.webp",
+      "box": {
+        "x": 0.0347,
+        "y": 0.1344,
+        "w": 0.1764,
+        "h": 0.1882
+      },
+      "rect": {
+        "x": 50,
+        "y": 121,
+        "width": 254,
+        "height": 169.390625
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.911,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "image-alt",
+        "impact": "critical",
+        "help": "Images must have alternative text",
+        "nodes": 51,
+        "targets": [
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-tablewidgetv2.sc-jTjUTQ[data-guided-tour-id=\"widget-card-tablewidgetv2\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-inputwidgetv2.sc-jTjUTQ[data-guided-tour-id=\"widget-card-inputwidgetv2\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-textwidget.sc-jTjUTQ[data-guided-tour-id=\"widget-card-textwidget\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          ".widget-tag-collapsible-suggested > .sc-HLtgk.bpRjqI.ads-v2__content > .grid.items-stretch.grid-cols-3 > .t--widget-card-draggable-selectwidget.sc-jTjUTQ[data-guided-tour-id=\"widget-card-selectwidget\"] > .sc-jRwbcX.eMlere[height=\"76\"] > img",
+          "#widget-card-draggable-currencyinputwidget > .sc-jRwbcX.eMlere[height=\"76\"] > img"
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": 1,
+        "targets": [
+          ".edjQzb"
+        ]
+      }
+    ],
+    "passes": 13,
+    "incomplete": 0,
+    "checkedAt": "2026-12-08T03:07:05.594Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "742px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "254px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T03:07:05.629Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0.0004,
+          "w": 1,
+          "h": 0.9996
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/editor.widget-explorer.keys.light.webm",
+      "frames": [
+        "recordings/editor.widget-explorer.keys.01.light.webp",
+        "recordings/editor.widget-explorer.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21134
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Appsmith logo"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Quillmark Bindery"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T03:07:43.210Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

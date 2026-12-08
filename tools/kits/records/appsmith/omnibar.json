@@ -1,0 +1,41 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/appsmith/omnibar.json",
+  "registryPath": "r/appsmith/omnibar.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/omnibar.json",
+  "files": [
+    "components/appsmith-ui.tsx",
+    "components/appsmith-omnibar.tsx",
+    "tests/appsmith-omnibar.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The dialog is named by its title."
+    }
+  ],
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass categories and entities; onRun gets the chosen row. Opens with Ctrl/Cmd+K.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "sourceFiles": [
+    "app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx",
+    "app/client/src/components/editorComponents/GlobalSearch/SearchBox.tsx",
+    "app/client/src/components/editorComponents/GlobalSearch/index.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "hash": "kh1:sha256:09b551061f0c6c80557ad75e774418ce692091dcf0135ff62f457638b180c7cd"
+}

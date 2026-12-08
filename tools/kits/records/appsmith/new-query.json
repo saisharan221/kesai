@@ -1,0 +1,47 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/appsmith/new-query.json",
+  "registryPath": "r/appsmith/new-query.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/new-query.json",
+  "files": [
+    "components/appsmith-ui.tsx",
+    "components/appsmith-new-query.tsx",
+    "tests/appsmith-new-query.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "tab-reaches-all",
+      "note": "Tab reaches the part's controls; on the original it never did."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Focused controls show a ring."
+    },
+    {
+      "check": "aria-required-parent",
+      "note": "Rows sit in a list, nav or tree that matches their role."
+    }
+  ],
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your datasources and actions; onSelect gets the row's label.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "sourceFiles": [
+    "app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "hash": "kh1:sha256:24bac4683005a1c4d582a161d60c5f480aed304c4846ff63814f09c3aeabd152"
+}

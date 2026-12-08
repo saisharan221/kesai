@@ -1,0 +1,232 @@
+{
+  "capturedAt": "2026-12-08T03:11:57.761Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/pages/AppIDE/components/UIList/UIList.tsx",
+      "line": 16,
+      "component": "ListWidgets",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/UIList/UIList.tsx#L16",
+      "text": "const ListWidgets = (props: {"
+    },
+    "tagged": {
+      "path": "app/client/src/pages/AppIDE/components/UIList/UIList.tsx",
+      "line": 55,
+      "component": "ListWidgets",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/UIList/UIList.tsx#L55",
+      "element": "Flex",
+      "text": "<Flex flexDirection=\"column\" gap=\"spaces-3\" overflow=\"hidden\" py=\"spaces-3\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "selection.widget-tree.default.light.webp",
+      "box": {
+        "x": 0.0347,
+        "y": 0.1333,
+        "w": 0.1764,
+        "h": 0.3556
+      },
+      "rect": {
+        "x": 50,
+        "y": 120,
+        "width": 254,
+        "height": 320
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.855,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "selection.widget-tree.hover.light.webp",
+      "box": {
+        "x": 0.0347,
+        "y": 0.1333,
+        "w": 0.1764,
+        "h": 0.3556
+      },
+      "rect": {
+        "x": 50,
+        "y": 120,
+        "width": 254,
+        "height": 320
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.854,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": false,
+      "note": "120 Tabs from the page start never enter it: focus stops at the last control before it"
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-required-parent",
+        "impact": "critical",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "nodes": 10,
+        "targets": [
+          "#entity-mvubsemxfo",
+          "#entity-hpy3pb4xft",
+          "#entity-urzv99hdc8",
+          "#entity-xp5u9a9nzq",
+          "#entity-nh3cu4lb1g"
+        ]
+      },
+      {
+        "id": "aria-valid-attr-value",
+        "impact": "critical",
+        "help": "ARIA attributes must conform to valid values",
+        "nodes": 6,
+        "targets": [
+          ".gICNqI[data-kesai-component=\"Box\"][data-kesai-el=\"StyledBox\"]:nth-child(1) > .jdDrmK[aria-level=\"0\"][data-depth=\"0\"]",
+          ".gICNqI[data-kesai-component=\"Box\"][data-kesai-el=\"StyledBox\"]:nth-child(2) > .jdDrmK[aria-level=\"0\"][data-depth=\"0\"]",
+          ".gICNqI[data-kesai-component=\"Box\"][data-kesai-el=\"StyledBox\"]:nth-child(3) > .jdDrmK[aria-level=\"0\"][data-depth=\"0\"]",
+          ".gICNqI[data-kesai-component=\"Box\"][data-kesai-el=\"StyledBox\"]:nth-child(4) > .jdDrmK[aria-level=\"0\"][data-depth=\"0\"]",
+          ".gICNqI[data-kesai-component=\"Box\"][data-kesai-el=\"StyledBox\"]:nth-child(5) > .jdDrmK[aria-level=\"0\"][data-depth=\"0\"]"
+        ]
+      },
+      {
+        "id": "image-alt",
+        "impact": "critical",
+        "help": "Images must have alternative text",
+        "nodes": 10,
+        "targets": [
+          "#entity-mvubsemxfo > .sc-fDnMV.haCuyU > .sc-kjUDSv.gYyojZ[data-size=\"medium\"] > img[data-kesai-component=\"WidgetIcon\"]",
+          "#entity-hpy3pb4xft > .sc-fDnMV.haCuyU > .sc-kjUDSv.gYyojZ[data-size=\"medium\"] > img[data-kesai-component=\"WidgetIcon\"]",
+          "#entity-urzv99hdc8 > .sc-fDnMV.haCuyU > .sc-kjUDSv.gYyojZ[data-size=\"medium\"] > img[data-kesai-component=\"WidgetIcon\"]",
+          "#entity-xp5u9a9nzq > .sc-fDnMV.haCuyU > .sc-kjUDSv.gYyojZ[data-size=\"medium\"] > img[data-kesai-component=\"WidgetIcon\"]",
+          "#entity-nh3cu4lb1g > .sc-fDnMV.haCuyU > .sc-kjUDSv.gYyojZ[data-size=\"medium\"] > img[data-kesai-component=\"WidgetIcon\"]"
+        ]
+      }
+    ],
+    "passes": 15,
+    "incomplete": 0,
+    "checkedAt": "2026-12-08T03:11:16.061Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "0px 8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "320px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "254px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T03:11:16.096Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/selection.widget-tree.keys.light.webm",
+      "frames": [
+        "recordings/selection.widget-tree.keys.01.light.webp",
+        "recordings/selection.widget-tree.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 23626
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Appsmith logo"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T03:11:57.761Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

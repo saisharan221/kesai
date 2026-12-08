@@ -1,0 +1,63 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/appsmith/widget-tree.json",
+  "registryPath": "r/appsmith/widget-tree.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/widget-tree.json",
+  "files": [
+    "components/appsmith-ui.tsx",
+    "components/appsmith-widget-tree.tsx",
+    "tests/appsmith-widget-tree.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "tab-reaches-all",
+      "note": "Tab reaches the part's controls; on the original it never did."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Focused controls show a ring."
+    },
+    {
+      "check": "aria-required-parent",
+      "note": "Rows sit in a list, nav or tree that matches their role."
+    },
+    {
+      "check": "aria-valid-attr-value",
+      "note": "ARIA references point at elements that exist."
+    },
+    {
+      "check": "image-alt",
+      "note": "Icons are hidden from assistive tech."
+    }
+  ],
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your nodes; onSelect gets the chosen id.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "sourceFiles": [
+    "app/client/src/pages/AppIDE/components/UIList/UIList.tsx",
+    "app/client/src/pages/AppIDE/components/UIEntityListTree/WidgetTreeItem.tsx",
+    "app/client/src/widgets/ContainerWidget/icon.svg",
+    "app/client/src/widgets/TableWidgetV2/icon.svg",
+    "app/client/src/widgets/TextWidget/icon.svg",
+    "app/client/src/widgets/ButtonWidget/icon.svg",
+    "app/client/src/widgets/ModalWidget/icon.svg",
+    "app/client/src/widgets/JSONFormWidget/icon.svg",
+    "app/client/src/widgets/ChartWidget/icon.svg"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "hash": "kh1:sha256:7316e87d125bcc259e7f1d02dda299d73624bd4e5ebbc42c32d0812492f81643"
+}

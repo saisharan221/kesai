@@ -1,0 +1,288 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.94,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.95
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 500,
+            "h": 214
+          },
+          "original": {
+            "w": 500,
+            "h": 214
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 500,
+            "h": 142
+          },
+          "original": {
+            "w": 500,
+            "h": 142
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-08T04:05:31.511Z",
+  "kitHash": "kh1:sha256:09b551061f0c6c80557ad75e774418ce692091dcf0135ff62f457638b180c7cd",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/appsmith/omnibar/kit-default-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/appsmith/omnibar/kit-filled-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 4,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-08T04:05:34.594Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=appsmith/omnibar",
+      "checkedAt": "2026-12-08T04:05:31.511Z",
+      "kitHash": "kh1:sha256:09b551061f0c6c80557ad75e774418ce692091dcf0135ff62f457638b180c7cd",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Search widgets, queries or create new",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Search",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "filled.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 94,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.978,
+            "colour": 0.991,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 500,
+                "h": 214
+              },
+              "original": {
+                "w": 500,
+                "h": 214
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.965,
+            "colour": 0.989,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 500,
+                "h": 142
+              },
+              "original": {
+                "w": 500,
+                "h": 142
+              }
+            },
+            "render": "kit-filled-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Search the app",
+              "combobox, Search widgets, queries or create new, has popup listbox, expanded, active descendant Navigate Navigate to any page, widget or file across this project. ⌘ P, 1 control"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-08T04:05:34.580Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/appsmith/site.json",
+      "checkedAt": "2026-12-08T04:05:34.594Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 4,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Appsmith logo"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-08T03:27:11.410Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "site": "appsmith",
+  "repo": "https://github.com/appsmithorg/appsmith",
+  "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a",
+  "generatedAt": "2026-12-08T03:28:23.119Z",
+  "files": {
+    "app/client/src/PluginActionEditor/components/PluginActionResponse/PluginActionResponse.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/PluginActionEditor/components/PluginActionResponse/components/Table.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/ce/pages/Applications/index.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/ce/pages/workspace/InviteUsersForm.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/components/common/Card.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/components/editorComponents/EntityBottomTabs.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/components/editorComponents/GlobalSearch/SearchBox.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/components/editorComponents/GlobalSearch/SearchModal.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/components/editorComponents/GlobalSearch/index.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/AppIDE/components/UIEntityListTree/WidgetTreeItem.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/AppIDE/components/UIList/UIList.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/Editor/PropertyPane/PropertyPaneView.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/pages/Editor/widgetSidebar/UIEntitySidebar.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/ButtonWidget/icon.svg": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/ChartWidget/icon.svg": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/ContainerWidget/icon.svg": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/JSONFormWidget/component/index.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/JSONFormWidget/icon.svg": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/ModalWidget/icon.svg": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/TableWidgetV2/component/Table.tsx": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/TableWidgetV2/icon.svg": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    },
+    "app/client/src/widgets/TextWidget/icon.svg": {
+      "licence": "Apache-2.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

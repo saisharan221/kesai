@@ -1,0 +1,208 @@
+{
+  "capturedAt": "2026-12-08T03:15:42.166Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx",
+      "line": 22,
+      "component": "ListQuery",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx#L22",
+      "text": "export const ListQuery = () => {"
+    },
+    "tagged": {
+      "path": "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx",
+      "line": 40,
+      "component": "ListQuery",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx#L40",
+      "element": "Flex",
+      "text": "<Flex",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "queries.query-list.default.light.webp",
+      "box": {
+        "x": 0.0403,
+        "y": 0.1333,
+        "w": 0.1653,
+        "h": 0.2378
+      },
+      "rect": {
+        "x": 58,
+        "y": 120,
+        "width": 238,
+        "height": 214
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.793,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "queries.query-list.hover.light.webp",
+      "box": {
+        "x": 0.0403,
+        "y": 0.1333,
+        "w": 0.1653,
+        "h": 0.2378
+      },
+      "rect": {
+        "x": 58,
+        "y": 120,
+        "width": 238,
+        "height": 214
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfdfe",
+        "share": 0.791,
+        "distance": 4
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": false,
+      "note": "120 Tabs from the page start never enter it: focus stops at the last control before it"
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-required-parent",
+        "impact": "critical",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "nodes": 6,
+        "targets": [
+          "#entity-6b1762b4d1d2fcd4f3f1fa1a",
+          "#entity-6b1762b4d1d2fcd4f3f1fa18",
+          "#entity-6b1762edd1d2fcd4f3f1fa1d",
+          "#entity-6b1762edd1d2fcd4f3f1fa1c",
+          "#entity-6b1762b4d1d2fcd4f3f1fa19"
+        ]
+      }
+    ],
+    "passes": 13,
+    "incomplete": 0,
+    "checkedAt": "2026-12-08T03:15:04.026Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "app/client/src/pages/AppIDE/components/QueryExplorer/QuerySegmentList.tsx",
+          "line": 60
+        }
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "214px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "238px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T03:15:04.074Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/queries.query-list.keys.light.webm",
+      "frames": [
+        "recordings/queries.query-list.keys.01.light.webp",
+        "recordings/queries.query-list.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21638
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-08T03:15:42.165Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

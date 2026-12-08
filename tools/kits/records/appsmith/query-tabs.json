@@ -1,0 +1,49 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/appsmith/query-tabs.json",
+  "registryPath": "r/appsmith/query-tabs.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/appsmith/query-tabs.json",
+  "files": [
+    "components/appsmith-ui.tsx",
+    "components/appsmith-query-tabs.tsx",
+    "tests/appsmith-query-tabs.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "tab-reaches-all",
+      "note": "Tab reaches the part's controls; on the original it never did."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Focused controls show a ring."
+    },
+    {
+      "check": "button-name",
+      "note": "Every button has a name."
+    }
+  ],
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass the query name, columns and rows; other tabs take any node.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "sourceFiles": [
+    "app/client/src/components/editorComponents/EntityBottomTabs.tsx",
+    "app/client/src/PluginActionEditor/components/PluginActionResponse/PluginActionResponse.tsx",
+    "app/client/src/PluginActionEditor/components/PluginActionResponse/components/Table.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "hash": "kh1:sha256:c9de2dc6c8703254d7b9718b9254c67fb0fd636874ff414d3bc3b615293111db"
+}

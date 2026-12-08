@@ -1,0 +1,19 @@
+name: kesai-appsmith
+services:
+  appsmith:
+    image: appsmith/appsmith-ce:v2.7.3
+    mem_limit: 2800m
+    ports: ["127.0.0.1:3120:80"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      APPSMITH_DISABLE_TELEMETRY: "true"
+      APPSMITH_DISABLE_INTERCOM: "true"
+      APPSMITH_ENCRYPTION_PASSWORD: kesai-local-only
+      APPSMITH_ENCRYPTION_SALT: kesai-local-only
+      APPSMITH_JAVA_ARGS: "-Xms256m -Xmx900m"
+    volumes:
+      - stacks:/appsmith-stacks
+      # The client built from source with Kesai source tags (see up.sh).
+      - ${APPSMITH_BUILD:?}:/opt/appsmith/editor:ro
+volumes:
+  stacks: {}
