@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T02:48:33.535Z",
+  "capturedAt": "2026-12-08T03:05:10.190Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
@@ -29,21 +29,21 @@
       "file": "new-query.new-query.default.light.webp",
       "box": {
         "x": 0.3972,
-        "y": 0.0933,
+        "y": 0.17,
         "w": 0.4167,
-        "h": 0.05
+        "h": 0.2856
       },
       "rect": {
         "x": 584,
-        "y": 96,
+        "y": 165,
         "width": 576,
-        "height": 21
+        "height": 233
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
         "observed": "#ffffff",
-        "share": 0.949,
+        "share": 0.965,
         "distance": 0
       }
     },
@@ -53,22 +53,22 @@
       "file": "new-query.new-query.hover.light.webp",
       "box": {
         "x": 0.3972,
-        "y": 0.0933,
+        "y": 0.17,
         "w": 0.4167,
-        "h": 0.05
+        "h": 0.2856
       },
       "rect": {
         "x": 584,
-        "y": 96,
+        "y": 165,
         "width": 576,
-        "height": 21
+        "height": 233
       },
       "background": {
         "pass": true,
         "measured": "#ffffff",
-        "observed": "#ffffff",
-        "share": 0.949,
-        "distance": 0
+        "observed": "#fdfefe",
+        "share": 0.965,
+        "distance": 2
       }
     }
   ],
@@ -104,12 +104,22 @@
         ]
       }
     ],
-    "passes": 18,
+    "passes": 9,
     "incomplete": 0,
-    "checkedAt": "2026-12-08T02:47:52.178Z"
+    "checkedAt": "2026-12-08T03:04:28.753Z"
   },
   "measured": {
     "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "0px 0px 8px"
+      },
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "12px"
+      },
       {
         "element": "root",
         "property": "fontSize",
@@ -132,18 +142,8 @@
       },
       {
         "element": "root",
-        "property": "background",
-        "value": "#ffffff",
-        "source": {
-          "path": "app/client/src/IDE/Components/SegmentAddHeader.tsx",
-          "line": 14
-        },
-        "token": "--ads-v2-color-white"
-      },
-      {
-        "element": "root",
         "property": "height",
-        "value": "21px"
+        "value": "233px"
       },
       {
         "element": "root",
@@ -152,15 +152,15 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T02:47:52.224Z",
+    "checkedAt": "2026-12-08T03:04:28.803Z",
     "elements": [
       {
         "element": "root",
         "rect": {
           "x": 0.0304,
-          "y": 0.3182,
+          "y": 0.0677,
           "w": 0.9391,
-          "h": 0.358
+          "h": 0.8608
         },
         "variant": "light"
       }
@@ -185,7 +185,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 23303
+      "durationMs": 23363
     }
   ],
   "screenReader": {
@@ -201,10 +201,9 @@
         "spoken": []
       }
     ],
-    "checkedAt": "2026-12-08T02:48:33.535Z"
+    "checkedAt": "2026-12-08T03:05:10.190Z"
   },
   "refusedHosts": [
-    "assets.appsmith.com",
     "pkg.betterbugs.io"
   ]
 }

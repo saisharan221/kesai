@@ -39,4 +39,6 @@ for _ in $(seq 1 120); do
   sleep 3
 done
 (cd "$here/../.." && bun run selfhost/appsmith/seed/seed.ts)
+"$here/overlay/assets.sh" "$APPSMITH_BUILD"
+docker compose -f compose.yml restart
 echo "Appsmith $TAG on http://localhost:3120"

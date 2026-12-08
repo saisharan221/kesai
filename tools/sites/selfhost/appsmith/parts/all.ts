@@ -154,7 +154,7 @@ const TABS = "[role=tablist]:has-text('Linter')";
 const OMNI = "[data-testid=t--global-search-modal]";
 const MODAL = ".ads-v2-modal__content";
 const PROPS = ".t--property-pane-sidebar";
-const PICKER = "[data-testid=t--ide-add-pane] > div > div";
+const PICKER = "[data-testid=t--ide-add-pane] > div > div:last-child";
 const TABLE = ".t--widget-tablewidgetv2";
 const FORM = ".t--widget-jsonformwidget";
 const openOmni = async (page: Page) => {

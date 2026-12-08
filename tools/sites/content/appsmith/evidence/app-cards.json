@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T02:02:30.737Z",
+  "capturedAt": "2026-12-08T02:53:52.099Z",
   "instance": {
     "tag": "v2.7.3",
     "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
@@ -43,7 +43,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#ffffff",
-        "share": 0.776,
+        "share": 0.775,
         "distance": 0
       }
     },
@@ -67,7 +67,7 @@
         "pass": true,
         "measured": "#ffffff",
         "observed": "#ffffff",
-        "share": 0.428,
+        "share": 0.429,
         "distance": 0
       }
     },
@@ -136,7 +136,7 @@
     ],
     "passes": 8,
     "incomplete": 1,
-    "checkedAt": "2026-12-08T02:02:23.917Z"
+    "checkedAt": "2026-12-08T02:53:45.498Z"
   },
   "measured": {
     "values": [
@@ -177,7 +177,7 @@
       }
     ],
     "motion": [],
-    "checkedAt": "2026-12-08T02:02:23.931Z",
+    "checkedAt": "2026-12-08T02:53:45.510Z",
     "elements": [
       {
         "element": "root",
@@ -210,7 +210,7 @@
         }
       ],
       "variant": "light",
-      "durationMs": 4466
+      "durationMs": 4438
     }
   ],
   "screenReader": {
@@ -230,10 +230,9 @@
         ]
       }
     ],
-    "checkedAt": "2026-12-08T02:02:30.737Z"
+    "checkedAt": "2026-12-08T02:53:52.099Z"
   },
   "refusedHosts": [
-    "assets.appsmith.com",
     "pkg.betterbugs.io"
   ]
 }
