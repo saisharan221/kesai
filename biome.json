@@ -14,7 +14,8 @@
       "!**/.wrangler",
       "!**/routeTree.gen.ts",
       "!**/drizzle",
-      "!apps/web/public/media/design/builds"
+      "!apps/web/public/media/design/builds",
+      "!skills/**/SKILL.md"
     ]
   },
   "formatter": {

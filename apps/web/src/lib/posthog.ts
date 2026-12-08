@@ -21,6 +21,26 @@ export const POSTHOG_HOST =
 
 export const POSTHOG_ENABLED = Boolean(POSTHOG_TOKEN);
 
+/**
+ * Optional consent-respecting cookieless counting (`VITE_PUBLIC_POSTHOG_COOKIELESS=on_reject`).
+ * Off unless explicitly set. When on, visitors who have not accepted analytics are still counted
+ * with PostHog's server-side privacy-preserving hash: no cookies or local/session storage, no
+ * identify, no session replay. Accepting analytics still opts in to full capture exactly as before.
+ * Requires "Enable cookieless tracking" in the PostHog project's Web analytics settings.
+ */
+export function parseCookielessMode(raw: unknown): "on_reject" | undefined {
+  return typeof raw === "string" && raw.trim() === "on_reject" ? "on_reject" : undefined;
+}
+export const POSTHOG_COOKIELESS_MODE = parseCookielessMode(
+  import.meta.env.VITE_PUBLIC_POSTHOG_COOKIELESS,
+);
+
+/**
+ * Extra query params recorded like UTM params (event props + initial person props), so share links
+ * such as `kesai.dev/?ref=x` are attributable. PostHog already captures `utm_*`, `gclid`, etc.
+ */
+export const POSTHOG_CAMPAIGN_PARAMS = ["ref", "via", "source"];
+
 const readyListeners = new Set<() => void>();
 let postHogLoaded = false;
 
@@ -62,6 +82,8 @@ export const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
   defaults: "2026-01-30",
   opt_out_capturing_by_default: true,
   opt_out_persistence_by_default: true,
+  custom_campaign_params: POSTHOG_CAMPAIGN_PARAMS,
+  ...(POSTHOG_COOKIELESS_MODE ? { cookieless_mode: POSTHOG_COOKIELESS_MODE } : {}),
   capture_exceptions: true,
   debug: import.meta.env.DEV,
   logs: {
