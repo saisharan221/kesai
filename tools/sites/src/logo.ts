@@ -2,7 +2,7 @@
  * Fetch each product's own official icon (apple-touch-icon, icon links, or the standard favicon
  * paths on the product's site) and store it next to the site's content as `logo.png`.
  *
- *   bun run src/logo.ts --only grafana,plausible
+ *   bun run src/logo.ts --only plane,twenty
  *
  * Identification only: the icon is kept as the product ships it (resized down to 128px, never
  * recoloured, cropped or redrawn). robots.txt is checked for every URL, one request at a time.

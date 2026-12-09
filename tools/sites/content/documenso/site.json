@@ -34,7 +34,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Busy: three header buttons, two bright green, plus a folders block above the table.",
       "why": [],
       "capture": {
         "waitFor": "text=Venue hire agreement",
@@ -556,7 +556,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Upload step dominated by an empty dropzone; field placement is the editor reference.",
       "why": [],
       "capture": {
         "waitFor": "text=Add recipients to your document",
@@ -709,13 +709,18 @@
       "title": "Field placement",
       "route": "/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit?step=addFields",
       "patterns": [
-        "editor"
+        "editor",
+        "form"
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Three columns: a step list with a step 2/3 progress bar on the left, the document page in the centre, and a field palette on the right.",
+        "Field types are a two-column grid of equal 40px outlined buttons, each an icon plus label, with the Signature tile set in a script face.",
+        "The current step card is tinted pale green with a green border; the other steps stay white with a grey border.",
+        "Zoom and view toggles float in a small pill at the bottom of the canvas, leaving the page itself unobstructed."
+      ],
       "capture": {
         "waitFor": "text=Selected Recipient",
         "settleMs": 1500,
@@ -837,7 +842,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Same as the editor capture; the send dialog is a part.",
       "why": [],
       "capture": {
         "waitFor": "text=Add recipients to your document",
@@ -1002,9 +1007,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "The signer sees only what they must fill: a left panel with Full Name and a signature box, while the document takes the rest of the width.",
+        "Progress is stated as text twice: a '1 Field Remaining' badge in the panel and beside the Next Field button top-right.",
+        "The lime Next Field button is the only saturated colour; everything else is slate text on white and #f9fafb.",
+        "Secondary actions (Download PDF, Reject Document) are plain icon-and-text rows under an Actions label, not buttons."
+      ],
       "capture": {
         "waitFor": "[data-kesai-src*=\"pdf-viewer-page-image\"]",
         "settleMs": 1500,
@@ -1181,7 +1190,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Glow backdrop and sign-up pitch beside the success state: not a calm reference.",
       "why": [],
       "capture": {
         "waitFor": "text=Document Signed",
@@ -1305,7 +1314,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Same busy header as documents: stacked green buttons and folders above a three-row table.",
       "why": [],
       "capture": {
         "waitFor": "text=Model release form",

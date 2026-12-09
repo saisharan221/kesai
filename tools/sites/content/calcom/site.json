@@ -33,9 +33,13 @@
       ],
       "mode": "website",
       "density": "airy",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Three panes share one white card: event summary on the left, month grid in the centre, time slots on the right, so picking a day and a time never changes page.",
+        "Bookable days are filled grey tiles about 50px square while unavailable days are bare numbers, so availability reads before any text.",
+        "Time slots are one column of full-width outlined buttons, each with a small green dot, under a 12h/24h segmented toggle.",
+        "The selected day is the only dark fill; the card stays white on a #eeeff2 page with one green accent."
+      ],
       "capture": {
         "waitFor": "[data-testid=\"day\"]",
         "settleMs": 1500,
@@ -207,9 +211,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Each event is a row in one bordered list: bold title with its muted URL slug inline, a one-line description, then a small grey duration chip.",
+        "Row controls sit right-aligned as a toggle plus a joined group of three icon buttons, so every row's actions line up in one column.",
+        "A hidden event keeps its place but greys its toggle and adds a muted 'Hidden' label instead of moving to another list.",
+        "Title and one-line description sit top-left, with search and a single dark New button top-right."
+      ],
       "capture": {
         "waitFor": "text=Intro call",
         "settleMs": 1500,
@@ -754,9 +762,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "A second column lists setup sections, each a 14px label over a muted 12px status (such as '0 active'), with the current one on a grey fill and chevron.",
+        "Fields are grouped into separate white cards (basics, duration, location) about 24px apart, so each card holds one decision.",
+        "Inputs carry their unit or prefix inside the field: 'Minutes' right-aligned in duration and the muted host prefix before the URL slug.",
+        "Header actions are a toggle, a joined icon-button group and a disabled Save, separated by thin vertical dividers."
+      ],
       "capture": {
         "waitFor": "input[name=\"title\"]",
         "settleMs": 1500,
@@ -1010,7 +1022,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Plain settings form with a floating side column; event setup is the stronger settings reference.",
       "why": [],
       "capture": {
         "waitFor": "text=Monday",
@@ -1290,7 +1302,7 @@
       "mode": "platform",
       "density": "balanced",
       "reference": "hidden",
-      "referenceReview": "Not reviewed yet.",
+      "referenceReview": "Rows are mostly empty height and the capture cuts off the pager; event types covers lists.",
       "why": [],
       "capture": {
         "waitFor": "text=Odile Brannock",

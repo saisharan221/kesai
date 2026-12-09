@@ -40,10 +40,12 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "approved",
       "why": [
-        "Each workflow row shows its channels as a stack of step icons, so the mix reads without opening it",
-        "Search, tag and status filters sit directly above the table they filter"
+        "Each name cell stacks the workflow name over its id in 12px JetBrains Mono, so the identifier used in code sits under the label.",
+        "Channels show as an overlapping stack of step icons in each row, so the mix reads without opening the workflow.",
+        "Search, Tags and Status are dashed-outline chips with a plus icon above the table, so unused filters read as empty slots.",
+        "A green status pill and purple tag pills are the only colour in otherwise grey rows about 53px tall."
       ],
       "capture": {
         "waitFor": "tbody tr:nth-child(8)",
@@ -494,9 +496,12 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "approved",
       "why": [
-        "The selected step is outlined on the canvas and edited in the column beside it"
+        "The workflow is a vertical chain of step cards about 300px wide on a dotted connector, each with a tinted type badge top right.",
+        "The selected step gets a coloured outline and its settings open in a fixed right panel about 350px wide, so the canvas never moves.",
+        "Delay type is a three-option segmented control above a compact number and unit field at 28px control height.",
+        "Delete step sits alone at the foot of the panel in red, apart from the settings above it."
       ],
       "capture": {
         "waitFor": ".react-flow__node-sms",
@@ -687,7 +692,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Busy: mono, serif and sans text mixed in the run detail; not a calm reference.",
       "why": [
         "Status is the leftmost mark of each run, so failures can be found by running down one edge",
         "The list and the selected run share the screen instead of navigating away"
@@ -1020,7 +1026,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Same table shell as workflows; that screen is the reference.",
       "why": [
         "Name and subscriber id share one cell, so the id used by the API is always next to the person"
       ],
@@ -1149,9 +1156,11 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "approved",
       "why": [
-        "The public identifier and the secret key sit in separate cards with their own explanation"
+        "Three cards sit in one centred column about 690px wide, each with a grey header band holding a 14px title and a one-line explanation.",
+        "Inside each card a label with a help icon sits left and a read-only mono field with icon buttons sits right, one row per value.",
+        "The secret is masked except its last four characters, with reveal, copy and regenerate as separate square buttons beside it."
       ],
       "capture": {
         "waitFor": "text=Application Identifier",

@@ -52,7 +52,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Filter menu state; better shown as a part.",
       "why": [],
       "capture": {
         "waitFor": "#filters_menu_trigger",
@@ -281,7 +282,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Command palette overlay; better shown as a part.",
       "why": [],
       "capture": {
         "waitFor": "button[data-kesai-component=\"Searchbar\"]",
@@ -459,7 +461,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state; the parent screen is the reference.",
       "why": [],
       "capture": {
         "waitFor": "#filters_menu_trigger",
@@ -623,8 +626,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Two columns: a main column of cards about 740px wide and a side column about 440px wide for channels, organisation and attributes.",
+        "Each card is a title row with a trailing ellipsis menu over label and value rows split by 1px dividers, labels muted at 13px.",
+        "Option values and variant attributes are small grey tag chips, so multi-value fields stay on one line.",
+        "The variants table lives in its own card, with filter, sort, search and Create in the card header and pagination in the footer."
+      ],
       "capture": {
         "waitFor": "[data-kesai-src$=\"product-variant-section.tsx:160\"] tbody tr",
         "settleMs": 1200,
@@ -859,7 +867,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Confirm dialog over the product page; that screen is the reference.",
       "why": [],
       "capture": {
         "waitFor": "[data-kesai-src$=\"product-general-section.tsx:119\"]",
@@ -1029,7 +1038,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Selection bar state; better shown as a part.",
       "why": [],
       "capture": {
         "waitFor": "tbody [role=\"checkbox\"]",
@@ -1178,8 +1188,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "The form is a full-screen modal with a step tab bar at the top (Details, Organize, Variants), each tab showing its progress icon.",
+        "Fields sit in one centred column about 720px wide, with Title, Subtitle and Handle as three equal 28px inputs on one row.",
+        "Optional fields say so in muted text after the label instead of marking required ones with asterisks.",
+        "Cancel, Save as draft and Continue sit bottom right in a footer bar above a 1px border."
+      ],
       "capture": {
         "waitFor": "[role=\"dialog\"]:not(:has(~ [role=\"dialog\"])) #media button",
         "settleMs": 1200,
@@ -1409,8 +1424,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Line items stack name, SKU and variant at 13px beside a thumbnail, with unit price, quantity and total in right-aligned columns.",
+        "Totals are grouped into blocks split by dashed dividers (subtotals, discounts, paid), each a muted label left and amount right.",
+        "Payment and fulfilment states are small bordered chips with a coloured square dot, repeated in each card header.",
+        "The side column holds the customer card and a vertical activity timeline with relative times right-aligned."
+      ],
       "capture": {
         "waitFor": "[data-kesai-src$=\"order-timeline.tsx:95\"]",
         "settleMs": 1200,

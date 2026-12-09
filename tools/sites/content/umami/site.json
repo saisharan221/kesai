@@ -1223,8 +1223,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "Settings are a stack of separate white cards in one centred column about 800px wide, one concern per card.",
+        "Fields stack a bold 14px label over a 36px input, and Save sits right-aligned at the foot of its card.",
+        "The read-only website ID and tracking snippet sit in grey filled fields with a copy icon inside the top right.",
+        "Transfer, Reset and Delete share the last card as rows of title, one-line description and a right-aligned button, with only Delete in red."
+      ],
       "capture": {
         "waitFor": "form[data-kesai-component=\"WebsiteEditForm\"]",
         "settleMs": 1500,

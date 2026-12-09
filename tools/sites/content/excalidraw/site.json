@@ -423,7 +423,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Same canvas and chrome as main-menu; that screen is the reference.",
       "why": [],
       "capture": {
         "waitFor": ".App-toolbar",
@@ -601,8 +602,13 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
-      "why": [],
+      "reference": "approved",
+      "why": [
+        "The property panel is one left column of short 12px labels (Stroke, Background, Fill, Stroke width) each over a row of 30px square toggles, so every setting is a one-click choice with no dropdowns.",
+        "The current option in each row is marked only by a lavender fill against pale grey siblings, so the selection state reads straight down the column.",
+        "Colour opens a second floating card beside the panel: a 5-column swatch grid with a keyboard letter in each swatch and a hex field below.",
+        "Panels float over the canvas as white 8px-radius cards with a soft shadow, while toolbar, zoom and undo stay pinned to the corners."
+      ],
       "capture": {
         "waitFor": ".App-toolbar",
         "settleMs": 1200,

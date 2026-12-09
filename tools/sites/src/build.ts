@@ -5,7 +5,7 @@
  *   dist/sites/<site>/<screen>-thumb-<hash>.webp       960px gallery card (desktop light)
  *   dist/rows.json                                     sites, screens and parts for the database
  *
- *   bun run build-sites [--only grafana,gitlab]
+ *   bun run build-sites [--only plane,gitlab]
  *
  * Hashed keys never change content, so R2 serves them as immutable and a re-publish of the same
  * content uploads nothing new.

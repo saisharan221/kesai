@@ -40,7 +40,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture cropped: header and side menu missing.",
       "why": [
         "Filters sit directly above the table they filter",
         "Each status pairs a colour with its own icon and word"
@@ -333,7 +334,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture broken: side menu with an empty content area.",
       "why": [
         "Project and environment switchers sit above the links they scope",
         "Links are grouped under small headings that can be collapsed"
@@ -561,7 +563,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture cropped: header and side menu missing.",
       "why": [
         "Each span's bar sits on the same row as its name, on one shared time axis",
         "The inspector opens beside the tree and keeps the selected row highlighted"
@@ -691,7 +694,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture cropped: header and side menu missing.",
       "why": [
         "Secret values show a lock and the word Secret in place of the value",
         "Environment tabs and the add action share one row above the table"
@@ -815,7 +819,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture cropped: form panel only, page chrome missing.",
       "why": [
         "Each field carries its format rule as one line of help below it",
         "Cancel and Create sit at opposite ends of a pinned footer"
@@ -940,7 +945,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture cropped: header and side menu missing.",
       "why": [
         "A task's source file path is set in a mono face beside its name",
         "A day of run results is drawn as small bars in each row"
@@ -1066,7 +1072,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture cropped: header and side menu missing.",
       "why": [
         "The running version carries a Current tag beside its deploy id",
         "Status words are coloured and paired with an icon"

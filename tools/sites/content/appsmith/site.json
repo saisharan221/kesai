@@ -40,7 +40,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Sparse page of pastel placeholder cards; not a strong reference.",
       "why": [
         "Each app is a tinted tile, so apps are told apart by colour before the name is read",
         "Share and Create new sit on the workspace heading, scoping both to that workspace"
@@ -170,7 +171,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Busy/dated: crowded builder with red button columns; not a modern reference.",
       "why": [
         "Widgets are drawn as small pictures of the result, grouped by job",
         "The left pane switches between Queries, JS and UI with one segmented control"
@@ -296,7 +298,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Busy/dated: same crowded builder with the property pane; not a modern reference.",
       "why": [
         "The selected widget is outlined with its name on the frame, matching the pane on the right",
         "The property pane splits Content from Style and keeps a search over every control"
@@ -487,7 +490,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Popover state over the busy editor; not a full-screen reference.",
       "why": [
         "Two categories come first, so the same box both navigates and creates",
         "Each category shows its shortcut on the right"
@@ -622,7 +626,8 @@
       ],
       "mode": "platform",
       "density": "dense",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture flawed: onboarding tooltip covers the header actions.",
       "why": [
         "The schema browser sits under the SQL, so column names are read while writing",
         "Queries are grouped under the datasource they run against"
@@ -798,7 +803,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Capture flawed: onboarding tooltip covers the header actions.",
       "why": [
         "Existing datasources are listed above the generic API options",
         "One search narrows both groups"
@@ -930,7 +936,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Modal state over the busy editor; not a full-screen reference.",
       "why": [
         "Email, role and Invite share one row, so inviting is a single line",
         "Members and the public toggle live in the same dialog as the invite"
@@ -1067,7 +1074,8 @@
       ],
       "mode": "platform",
       "density": "balanced",
-      "reference": "draft",
+      "reference": "hidden",
+      "referenceReview": "Busy/dated: generated CRUD table with red delete buttons per row.",
       "why": [
         "The table and the form for its selected row sit side by side",
         "Row actions are a fixed last column that stays while the others scroll"
