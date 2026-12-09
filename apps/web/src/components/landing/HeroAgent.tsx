@@ -8,6 +8,7 @@ import { useId, useState } from "react";
 import { HERO_CLIENTS, mcpClients } from "../../lib/mcp-clients.ts";
 import { POSTHOG_ENABLED } from "../../lib/posthog.ts";
 import { site } from "../../lib/site.ts";
+import { track } from "../../lib/track.ts";
 import { ClientMark } from "./ClientMark.tsx";
 import { useGooFill } from "./GooFill.tsx";
 import { tabKeys, useCopied } from "./mcp-ui.ts";
@@ -136,6 +137,7 @@ export function HeroAgent({
                 copied={copied === active}
                 onCopy={() => {
                   copy(active, client.code, client.toast);
+                  track("copy_mcp", { client: isPrompt ? "onboarding_prompt" : active });
                   if (POSTHOG_ENABLED) {
                     posthog?.capture(
                       isPrompt ? "agent_prompt_copied" : "mcp_setup_copied",
