@@ -1,0 +1,34 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "registryUrl": "http://localhost:3421/r/twenty/command-menu.json",
+  "registryPath": "r/twenty/command-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/command-menu.json",
+  "files": [
+    "components/twenty-command-menu.tsx",
+    "components/twenty-command-menu-data.ts",
+    "tests/command-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "highlight-announced",
+      "note": "The search field is a combobox whose aria-activedescendant follows the highlighted role=option row (aria-selected)."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Every close (Escape, Close, running an item, ⌘K) returns focus to the element focused before opening."
+    }
+  ],
+  "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "wiring": "Works unwired: <CommandMenuTrigger/> plus <CommandMenu open onOpenChange/>; every row dispatches kesai:run and calls onRun(value, item); pass groups/items/run to customise.",
+  "theme": "Twenty's measured look as scoped --kcm-* variables (light, dark); theme=\"host\" uses your shadcn tokens. Deviation: muted text (previews, hints, placeholder) is darker than Twenty's #b3b3b3, for 4.5:1.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/twenty/command-menu.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:fbb4cdd74465755eeb6b3cea676435b562e9498cb0e4318d2e19384884273afb"
+}

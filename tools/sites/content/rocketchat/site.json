@@ -1,0 +1,1342 @@
+{
+  "slug": "rocketchat",
+  "name": "Rocket.Chat",
+  "url": "https://www.rocket.chat",
+  "category": "productivity",
+  "summary": "Self-hostable team chat: channels, threads and direct messages, with a directory and an admin console.",
+  "ossAlternativeTo": "Slack",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/RocketChat/Rocket.Chat",
+  "version": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/rocketchat/seed: a made-up ferry operator, Harbourline, with invented members on .example addresses, channels, threads, reactions, a pinned message and a drawn route image.",
+    "fictional": true
+  },
+  "position": 210,
+  "logo": {
+    "source": "https://raw.githubusercontent.com/RocketChat/Rocket.Chat/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/public/images/logo/icon.svg"
+  },
+  "hero": "room/composer",
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Fuselage",
+      "tag": "confirmed",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/fuselage/package.json",
+      "note": "Rocket.Chat's own React component library and icon font, in the same repository."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "room",
+      "title": "Channel",
+      "route": "/channel/dispatch",
+      "patterns": [
+        "chat",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "approved",
+      "why": [
+        "The room list stays dark in the light theme, so the white message column reads as the work area",
+        "Messages are flat rows with a 36px avatar column; name, role tags and time share one line",
+        "Thread replies collapse to one row under the message: a View thread button, repliers and a count",
+        "The composer is one bordered box with the formatting actions inside its lower edge"
+      ],
+      "capture": {
+        "waitFor": "footer textarea",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T23:30:16.809Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 24],
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#156ff5"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f7f8fa",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#2f343d",
+          "border": "#404754",
+          "accent": "#156ff5"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "room-list",
+          "label": "Room list",
+          "summary": "Channels and direct messages in two collapsible groups, with unread counts.",
+          "type": "sidebar",
+          "selector": "nav[aria-label=\"Sidebar\"]",
+          "pad": 0,
+          "box": { "x": 0, "y": 0.05, "w": 0.1944, "h": 0.95 },
+          "boxPhone": { "x": 0, "y": 0.0533, "w": 0.7179, "h": 0.9467 },
+          "builtWith": {
+            "name": "RoomList and SidebarV2",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/sidebar/RoomList/RoomList.tsx",
+            "note": "A virtualised list of rooms inside the sidebar."
+          },
+          "notes": "280px column; 36px rows with a 28px avatar, room-type icon and name; group headers with a chevron; unread count pill on the right.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/sidebar/Sidebar.tsx",
+            "line": 13,
+            "component": "Sidebar",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/sidebar/Sidebar.tsx#L13"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The sidebar with #dispatch open and three unread direct messages"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third room"
+            }
+          ],
+          "a11y": {
+            "role": "navigation",
+            "keyboard": [
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": false, "note": "1 of 3 Tab stops show neither an outline nor a box-shadow (div \"Channels\")" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T23:43:25.689Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's sidebars are app navigation menus; none is a chat room list with collapsible Channels and Direct message groups, room-type icons, avatars and unread counts."
+          }
+        },
+        {
+          "slug": "room-header",
+          "label": "Room header",
+          "summary": "Favourite, room name and topic, with the room's actions on the right.",
+          "type": "toolbar",
+          "selector": "header:has([aria-label=\"Primary room actions\"])",
+          "pad": 0,
+          "box": { "x": 0.1944, "y": 0.05, "w": 0.8056, "h": 0.0478 },
+          "boxPhone": { "x": 0, "y": 0.0533, "w": 1, "h": 0.0509 },
+          "builtWith": {
+            "name": "Header",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/Header/Header.tsx",
+            "note": "Rocket.Chat's own header row and toolbar."
+          },
+          "notes": "43px row: star, room icon, name in 16px bold, topic after it; 28px icon buttons on the right.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/views/room/Header/RoomHeader.tsx",
+            "line": 35,
+            "component": "RoomHeader",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/views/room/Header/RoomHeader.tsx#L35"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The header of #dispatch"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third action"
+            }
+          ],
+          "a11y": {
+            "role": "sectionheader",
+            "keyboard": [
+              { "id": "tools-named", "check": "Every action has an accessible name", "pass": true },
+              { "id": "one-tab-stop", "check": "The actions are one Tab stop", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T23:44:04.880Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue toolbar carries a favourite star, room name and topic with a row of room tools; the toolbars are formatting or canvas tools."
+          }
+        },
+        {
+          "slug": "composer",
+          "label": "Message composer",
+          "summary": "A message box with emoji, formatting, recording and attach actions under the input.",
+          "type": "chat",
+          "selector": "footer[aria-label=\"Room composer\"] [role=\"group\"]",
+          "pad": 0,
+          "box": { "x": 0.2111, "y": 0.8778, "w": 0.7722, "h": 0.1 },
+          "boxPhone": { "x": 0.0615, "y": 0.8697, "w": 0.8769, "h": 0.1066 },
+          "builtWith": {
+            "name": "MessageComposer",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-composer/src/MessageComposer/MessageComposer.tsx",
+            "note": "Composer parts shared by rooms and threads."
+          },
+          "notes": "One bordered box with 4px radius; auto-growing textarea above a tinted 36px action bar; Send sits at the right and stays disabled while empty.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/ui-composer/src/MessageComposer/MessageComposer.tsx",
+            "line": 11,
+            "component": "MessageComposer",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-composer/src/MessageComposer/MessageComposer.tsx#L11"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Empty composer in #dispatch"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"Gate is open, boarding from berth 3.\" typed: Send turns on"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Bold"
+            }
+          ],
+          "a11y": {
+            "role": "group",
+            "keyboard": [
+              { "id": "tools-named", "check": "Every action has an accessible name", "pass": true },
+              { "id": "group-named", "check": "The actions share one named group", "pass": true },
+              { "id": "one-tab-stop", "check": "The actions are one Tab stop", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-08T00:02:54.775Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's chat blocks are whole conversations or AI prompt inputs; none has a message box with a formatting, recording and attach bar under the textarea."
+          }
+        },
+        {
+          "slug": "thread-message",
+          "label": "Message with thread",
+          "summary": "A message with its reactions and the row that opens its thread.",
+          "type": "chat",
+          "selector": "[role=\"listitem\"]:has-text(\"Ramp motor on berth 2\")",
+          "pad": 0,
+          "box": { "x": 0.1944, "y": 0.2978, "w": 0.8056, "h": 0.1222 },
+          "boxPhone": { "x": 0, "y": 0.1659, "w": 1, "h": 0.1635 },
+          "builtWith": {
+            "name": "RoomMessage",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/components/message/variants/RoomMessage.tsx",
+            "note": "A message row with reactions and thread metrics."
+          },
+          "notes": "36px avatar column; name, handle and time on one line; reaction chips with counts; View thread button, follow bell, replier avatars and reply count.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/components/message/variants/RoomMessage.tsx",
+            "line": 65,
+            "component": "RoomMessage",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/components/message/variants/RoomMessage.tsx#L65"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "A message with one reaction and a three-reply thread"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the message: its action toolbar appears"
+            }
+          ],
+          "a11y": {
+            "role": "listitem",
+            "keyboard": [
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": false, "note": "Tab never landed on a control inside the part" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T23:45:43.029Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue chat block shows a flat message row with role tags, reaction chips and a thread summary row."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "message-actions",
+      "title": "Message actions menu",
+      "route": "/channel/dispatch",
+      "patterns": [
+        "chat"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "A state of the room screen; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "[role=\"listitem\"]:has-text(\"Ramp motor on berth 2\")",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "hover",
+            "selector": "[role=\"listitem\"]:has-text(\"Ramp motor on berth 2\")"
+          },
+          {
+            "do": "click",
+            "selector": "[aria-label=\"Message actions\"] button[aria-label=\"More\"]"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[role=\"menu\"]"
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T23:30:29.370Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 24],
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#9b1325"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f7f8fa",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#2f343d",
+          "border": "#cbced1",
+          "accent": "#9b1325"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "message-actions",
+          "label": "Message actions menu",
+          "summary": "The overflow menu of a message: reply, pin, star, copy, edit and delete in groups.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 0,
+          "box": { "x": 0.8407, "y": 0.3244, "w": 0.1426, "h": 0.4033 },
+          "boxPhone": { "x": 0.0026, "y": 0.436, "w": 0.9949, "h": 0.5438 },
+          "builtWith": {
+            "name": "GenericMenu",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/GenericMenu/GenericMenu.tsx",
+            "note": "A react-stately menu in a Fuselage popover."
+          },
+          "notes": "Rows with a 16px icon and 14px label, 28px high; rules between groups; Report and Delete in red.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/components/message/toolbar/MessageToolbarActionMenu.tsx",
+            "line": 43,
+            "component": "MessageToolbarActionMenu",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/components/message/toolbar/MessageToolbarActionMenu.tsx#L43"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Trigger pressed: the More menu of a message, opened with a click"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Trigger pressed: pointer over the fourth action"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-focuses-first", "check": "Opening moves focus into the part", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is announced", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back where it opened from", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-allowed-role", "impact": "minor", "nodes": 12, "help": "ARIA role should be appropriate for the element" }
+              ],
+              "checkedAt": "2026-12-08T00:30:45.474Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue dropdown menus are generic demo menus; none is a message overflow menu with its groups of reply, pin, copy and destructive actions."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "emoji-picker",
+      "title": "Emoji picker open",
+      "route": "/channel/dispatch",
+      "patterns": [
+        "chat"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "A state of the room screen; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "footer textarea",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "footer button[title=\"Emoji\"]"
+          },
+          {
+            "do": "waitFor",
+            "selector": ".rcx-tile--elevation-2"
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T23:30:41.721Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 24, 20],
+        "fonts": [
+          "Inter",
+          "Apple Color Emoji"
+        ],
+        "spacing": [2, 4, 8, 12, 24],
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#156ff5"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f7f8fa",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#2f343d",
+          "border": "#6c737a",
+          "accent": "#156ff5"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "emoji-picker",
+          "label": "Emoji picker",
+          "summary": "Category tabs, search, a scrolling grid by group and a preview row.",
+          "type": "popover",
+          "selector": ".rcx-tile--elevation-2",
+          "pad": 0,
+          "box": { "x": 0.2111, "y": 0.3333, "w": 0.2375, "h": 0.5356 },
+          "boxPhone": { "x": 0, "y": 0.4194, "w": 1, "h": 0.5806 },
+          "builtWith": {
+            "name": "EmojiPicker",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/views/composer/EmojiPicker/EmojiPicker.tsx",
+            "note": "Rocket.Chat's own picker over Fuselage EmojiPicker parts."
+          },
+          "notes": "Floating panel: a row of category tabs, a search field, 28px emoji cells under group names, and a footer previewing the hovered emoji.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/ui-emoji-picker/src/components/EmojiPicker.tsx",
+            "line": 37,
+            "component": "EmojiPicker",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-emoji-picker/src/components/EmojiPicker.tsx#L37"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened from the composer: search focused, Smileys & People below"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"boat\" typed: matching emoji only"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over an emoji"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Opening moves focus to the search field", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back where it opened from", "pass": false, "note": "Focus was on the trigger before Enter; after Escape it went to the document body" },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "heading-order", "impact": "moderate", "nodes": 1, "help": "Heading levels should only increase by one" }
+              ],
+              "checkedAt": "2026-12-08T00:32:52.832Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no emoji picker: its popovers hold short content, not category tabs, search and a grouped emoji grid."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "user-info",
+      "title": "User profile panel",
+      "route": "/channel/dispatch/user-info/mateo.silva",
+      "patterns": [
+        "detail",
+        "chat"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "A state of the room screen; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "[role=\"dialog\"] button:has-text(\"Direct message\")",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T23:30:52.566Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 24],
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#095ad2"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f7f8fa",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#2f343d",
+          "border": "#cbced1",
+          "accent": "#095ad2"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "user-info",
+          "label": "User info panel",
+          "summary": "A member's profile beside the conversation: status, actions and details.",
+          "type": "drawer",
+          "selector": "[role=\"dialog\"].rcx-vertical-bar",
+          "pad": 0,
+          "box": { "x": 0.7361, "y": 0.0978, "w": 0.2639, "h": 0.9022 },
+          "boxPhone": { "x": 0, "y": 0.1043, "w": 1, "h": 0.8957 },
+          "builtWith": {
+            "name": "Contextualbar and InfoPanel",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/Contextualbar/ContextualbarDialog.tsx",
+            "note": "The right panel used by every room tool."
+          },
+          "notes": "Right panel with a titled header and close button; avatar beside name and status; two wide buttons and a kebab; label over value fields.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/ui-client/src/components/UserInfo/UserInfo.tsx",
+            "line": 50,
+            "component": "UserInfo",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/UserInfo/UserInfo.tsx#L50"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Mateo Silva's profile beside #dispatch"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Direct message"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "heading-order", "impact": "moderate", "nodes": 1, "help": "Heading levels should only increase by one" }
+              ],
+              "checkedAt": "2026-12-07T23:58:23.980Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue drawer is a docked member profile with presence, action buttons and label-value fields."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "directory",
+      "title": "Directory",
+      "route": "/directory/channels",
+      "patterns": [
+        "table",
+        "search"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "approved",
+      "why": [
+        "Tabs switch between channels, users and teams while the search field and table keep their places",
+        "Each row stacks the name over its description, so one column carries what two would",
+        "Pagination and the result range sit pinned under the table"
+      ],
+      "capture": {
+        "waitFor": "table tbody tr",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T23:31:01.954Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 16],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8, 12],
+        "grid": 4,
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#095ad2"
+        ],
+        "controlHeight": 22,
+        "palette": {
+          "background": "#f7f8fa",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#6c737a",
+          "border": "#cbced1",
+          "accent": "#095ad2"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "directory-table",
+          "label": "Directory table",
+          "summary": "Channels with search, sortable columns and pagination.",
+          "type": "data-table",
+          "selector": "[role=\"tablist\"] ~ * table, table",
+          "pad": 0,
+          "box": { "x": 0.2111, "y": 0.2644, "w": 0.7722, "h": 0.5333 },
+          "boxPhone": { "x": 0.0615, "y": 0.282, "w": 0.8769, "h": 0.5687 },
+          "builtWith": {
+            "name": "GenericTable",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-client/src/components/GenericTable/GenericTable.tsx",
+            "note": "Fuselage Table with sortable header cells."
+          },
+          "notes": "56px rows with a 28px avatar, name over topic; sortable headers with arrows; items per page and result range below.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx",
+            "line": 24,
+            "component": "ChannelsTable",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx#L24"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Channels, sorted by name"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row"
+            }
+          ],
+          "a11y": {
+            "role": "table",
+            "keyboard": [
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": false, "note": "8 of 8 Tab stops show neither an outline nor a box-shadow (tr \"booking-siteThe new booking pages5December 7th, 2026\", tr \"dispatchSailings, delays and crew swaps7December 7th, 2026D\", tr \"generalde" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-08T00:03:25.469Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue tables don't stack a room name over its description beside an avatar with sortable headers in this arrangement; a generic data table would need its cells rebuilt."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "create-channel",
+      "title": "Create channel dialog",
+      "route": "/channel/dispatch",
+      "patterns": [
+        "form"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "A state of the room screen; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "footer textarea",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-label=\"Create new\"]"
+          },
+          {
+            "do": "click",
+            "selector": "[role=\"menuitem\"]:has-text(\"Channel\")"
+          },
+          {
+            "do": "waitFor",
+            "selector": "dialog"
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T23:31:14.462Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16, 24],
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#156ff5"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#97999d",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#2f343d",
+          "border": "#cbced1",
+          "accent": "#156ff5"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "manual",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "create-channel",
+          "label": "Create channel dialog",
+          "summary": "Name, topic, members and a private switch, with advanced settings folded away.",
+          "type": "dialog",
+          "selector": "dialog",
+          "pad": 0,
+          "box": { "x": 0.2889, "y": 0.1394, "w": 0.4222, "h": 0.7211 },
+          "boxPhone": { "x": 0, "y": 0.1155, "w": 1, "h": 0.769 },
+          "builtWith": {
+            "name": "CreateChannelModal",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx",
+            "note": "A Fuselage modal driven by react-hook-form."
+          },
+          "notes": "640px modal; labelled fields with hints under them; a Private toggle on the right; Advanced settings accordion; Cancel and Create at the lower right.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx",
+            "line": 81,
+            "component": "CreateChannelModal",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx#L81"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened from Create new: name focused, Private on"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"night-crossings\" typed in Name"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Advanced settings unfolded",
+              "box": { "x": 0.2889, "y": 0.0178, "w": 0.4222, "h": 0.9644 }
+            }
+          ],
+          "a11y": {
+            "role": "form",
+            "keyboard": [
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab stays inside the dialog", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": false, "note": "2 of 7 Tab stops gain no outline or box-shadow when focused (input \"Add people\", input \"\")" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-08T00:34:03.091Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue dialogs are confirmations or short forms; none has name, topic, a member picker, a private switch and a folding advanced section."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "search",
+      "title": "Room search",
+      "route": "/channel/dispatch",
+      "patterns": [
+        "search",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "A state of the room screen; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "footer textarea",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "fill",
+            "selector": "input[placeholder^=\"Search rooms\"]",
+            "text": "ti"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[role=\"listbox\"]"
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T23:31:21.119Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 24],
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#6292da"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f7f8fa",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#2f343d",
+          "border": "#cbced1",
+          "accent": "#6292da"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "room-search",
+          "label": "Room search",
+          "summary": "The top bar's field that lists matching rooms as you type.",
+          "type": "combobox",
+          "selector": "[role=\"search\"]",
+          "pad": 0,
+          "box": { "x": 0.2965, "y": 0.0089, "w": 0.4319, "h": 0.0311 },
+          "boxPhone": { "x": 0.0615, "y": 0.0095, "w": 0.8769, "h": 0.0332 },
+          "builtWith": {
+            "name": "NavBarSearch",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx",
+            "note": "A combobox with a listbox popover."
+          },
+          "notes": "620px field in the dark top bar; results drop below under a small heading, each with an avatar, room icon and name.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx",
+            "line": 17,
+            "component": "NavBarSearch",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx#L17"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The top bar's search field, focused"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"ti\" typed: one room listed below"
+            }
+          ],
+          "a11y": {
+            "role": "search",
+            "keyboard": [
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus ring", "pass": false, "note": "1 of 1 Tab stops show neither an outline nor a box-shadow (input \"Search rooms (⌘+K)\")" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "scrollable-region-focusable", "impact": "serious", "nodes": 1, "help": "Scrollable region must have keyboard access" }
+              ],
+              "checkedAt": "2026-12-07T23:54:37.496Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue comboboxes are selects over a fixed list; none is a top-bar room search whose results carry avatars and room-type icons."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "status-menu",
+      "title": "User menu open",
+      "route": "/channel/dispatch",
+      "patterns": [
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "A state of the room screen; that screen is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "footer textarea",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-label=\"User menu\"]"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[role=\"menu\"]"
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T23:31:31.158Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12, 10, 20],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 24],
+        "radius": [4, 2],
+        "accentCount": 1,
+        "accents": [
+          "#156ff5"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#f7f8fa",
+          "surface": "#ffffff",
+          "text": "#1f2329",
+          "mutedText": "#2f343d",
+          "border": "#cbced1",
+          "accent": "#156ff5"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "status-menu",
+          "label": "Status and account menu",
+          "summary": "Presence choices as radios above the account links.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]",
+          "pad": 0,
+          "box": { "x": 0.816, "y": 0.0589, "w": 0.1722, "h": 0.4933 },
+          "boxPhone": { "x": 0.0026, "y": 0.3495, "w": 0.9949, "h": 0.6303 },
+          "builtWith": {
+            "name": "UserMenu",
+            "tag": "confirmed",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx",
+            "note": "A GenericMenu with radio items for status."
+          },
+          "notes": "248px menu headed by the avatar and name; status rows with a coloured dot and a radio; account links with icons below a rule.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/meteor/client/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx",
+            "line": 13,
+            "component": "UserMenu",
+            "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/apps/meteor/client/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx#L13"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Trigger pressed: the user menu, the current status checked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Trigger pressed: pointer over away"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "arrow-down-moves", "check": "Arrow Down moves to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is announced", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back where it opened from", "pass": true }
+            ],
+            "axe": {
+              "violations": 4,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "label", "impact": "critical", "nodes": 5, "help": "Form elements must have labels" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 5, "help": "Interactive controls must not be nested" },
+                { "id": "aria-allowed-role", "impact": "minor", "nodes": 11, "help": "ARIA role should be appropriate for the element" }
+              ],
+              "checkedAt": "2026-12-08T00:34:59.198Z"
+            }
+          },
+          "noMatch": {
+            "reason": "No catalogue menu mixes presence radios with coloured dots, a profile header and account links."
+          }
+        }
+      ]
+    }
+  ]
+}

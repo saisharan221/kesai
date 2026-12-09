@@ -1,0 +1,315 @@
+{
+  "capturedAt": "2026-12-07T14:20:23.159Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/space/components/settings-modal.tsx",
+      "line": 36,
+      "component": "SpaceSettingsModal",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/space/components/settings-modal.tsx#L36",
+      "text": "export default function SpaceSettingsModal({"
+    },
+    "tagged": {
+      "path": "apps/client/src/features/space/components/settings-modal.tsx",
+      "line": 70,
+      "component": "SpaceSettingsModal",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/space/components/settings-modal.tsx#L70",
+      "element": "Text",
+      "text": "<Text fw={500} lineClamp={1}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "space.space-settings.default.light.webp",
+      "box": {
+        "x": 0.2917,
+        "y": 0.1,
+        "w": 0.4167,
+        "h": 0.7689
+      },
+      "rect": {
+        "x": 420,
+        "y": 90,
+        "width": 600,
+        "height": 692
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.946,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "space.space-settings.default.dark.webp",
+      "box": {
+        "x": 0.2917,
+        "y": 0.1,
+        "w": 0.4167,
+        "h": 0.7689
+      },
+      "rect": {
+        "x": 420,
+        "y": 90,
+        "width": 600,
+        "height": 692
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#252525",
+        "share": 0.946,
+        "distance": 2
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "space.space-settings.selected.light.webp",
+      "box": {
+        "x": 0.2917,
+        "y": 0.1,
+        "w": 0.4167,
+        "h": 0.7689
+      },
+      "rect": {
+        "x": 420,
+        "y": 90,
+        "width": 600,
+        "height": 692
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.968,
+        "distance": 3
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "space.space-settings.selected.dark.webp",
+      "box": {
+        "x": 0.2917,
+        "y": 0.1,
+        "w": 0.4167,
+        "h": 0.7689
+      },
+      "rect": {
+        "x": 420,
+        "y": 90,
+        "width": 600,
+        "height": 692
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.817,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Close",
+        "inPart": true,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": true,
+      "observed": {
+        "role": "dialog",
+        "name": "Operations",
+        "labelledby": "mantine-nje3tk7jq-title"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back where it was",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Space settings",
+        "inPart": false,
+        "isTrigger": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "help": "Table header text should not be empty",
+        "nodes": 1,
+        "targets": [
+          "th[aria-label=\"Action\"]"
+        ]
+      },
+      {
+        "id": "landmark-no-duplicate-banner",
+        "impact": "moderate",
+        "help": "Document should not have more than one banner landmark",
+        "nodes": 1,
+        "targets": [
+          "section[aria-describedby=\"mantine-8r1mvn6le-body\"] > .m_b5489c3c.m_d0e2b9cd.mantine-Modal-header"
+        ]
+      }
+    ],
+    "passes": 29,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T14:20:14.852Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24.8px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.05) 0px 1px 3px 0px, rgba(0, 0, 0, 0.05) 0px 36px 28px -7px, rgba(0, 0, 0, 0.04) 0px 17px 17px -7px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "692px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "600px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#242424",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "opacity, transform",
+        "durationMs": 200,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T14:20:14.884Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/space.space-settings.keys.light.webm",
+      "frames": [
+        "recordings/space.space-settings.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5273
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Space settings",
+          "dialog, Operations, Settings Members Security Add space members Member Role, modal",
+          "button, Close"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T14:20:23.159Z"
+  },
+  "refusedHosts": []
+}

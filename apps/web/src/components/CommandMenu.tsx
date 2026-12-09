@@ -114,7 +114,7 @@ const QUICK_NAV: Hit[] = [
   {
     id: "nav:sites",
     group: "nav",
-    title: "Sites",
+    title: "Teardowns",
     sub: "Real product UI, taken apart",
     url: "/sites",
     icon: "desktop",

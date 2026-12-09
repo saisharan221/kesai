@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "registryUrl": "http://localhost:3421/r/formbricks/response-filter.json",
+  "registryPath": "r/formbricks/response-filter.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/formbricks/response-filter.json",
+  "files": [
+    "components/formbricks-response-filter.tsx",
+    "tests/response-filter.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "wiring": "Works unwired: <ResponseFilter />. Leaves dispatch kesai:run and call onSelect(value); onChange gets the ticked set; pass filters to change the submenus.",
+  "theme": "Light only, like the product. Deviation: a keyboard-focused row adds a 2px left bar, for 3:1 focus.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/response-filter.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:c861cedb781131915a143627ffd550c33e3f187da807e23ecdc37367d126aa39"
+}

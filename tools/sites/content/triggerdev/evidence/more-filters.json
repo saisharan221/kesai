@@ -1,0 +1,250 @@
+{
+  "capturedAt": "2026-12-07T17:44:16.272Z",
+  "instance": {
+    "tag": "v4.9.3",
+    "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/webapp/app/components/runs/v3/RunFilters.tsx",
+      "line": 523,
+      "component": "FilterMenu",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/runs/v3/RunFilters.tsx#L523",
+      "text": "function FilterMenu(props: RunFiltersProps) {"
+    },
+    "tagged": {
+      "path": "apps/webapp/app/components/primitives/Select.tsx",
+      "line": 713,
+      "component": "ComboBox",
+      "url": "https://github.com/triggerdotdev/trigger.dev/blob/8270e5615e561e8f4f6fa95d4f1742f803ded363/apps/webapp/app/components/primitives/Select.tsx#L713",
+      "element": "div",
+      "text": "<div className=\"flex h-9 w-full flex-none items-center border-b border-grid-dimmed bg-transparent pl-0 pr-3 text-xs text-text-dimmed outline-hidden\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "runs.more-filters.default.light.webp",
+      "box": {
+        "x": 0.5509,
+        "y": 0.0859,
+        "w": 0.1396,
+        "h": 0.4867
+      },
+      "rect": {
+        "x": 793.3333129882812,
+        "y": 77.33333587646484,
+        "width": 201,
+        "height": 437.9999771118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1a1b1f",
+        "observed": "#1a1b1f",
+        "share": 0.896,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "runs.more-filters.default.phone.webp",
+      "box": {
+        "x": 0.4641,
+        "y": 0.1268,
+        "w": 0.5154,
+        "h": 0.519
+      },
+      "rect": {
+        "x": 181,
+        "y": 107,
+        "width": 201,
+        "height": 438
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1a1b1f",
+        "observed": "#1a1b1f",
+        "share": 0.934,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "runs.more-filters.hover.light.webp",
+      "box": {
+        "x": 0.5509,
+        "y": 0.0859,
+        "w": 0.1396,
+        "h": 0.4867
+      },
+      "rect": {
+        "x": 793.3333129882812,
+        "y": 77.33333587646484,
+        "width": 201,
+        "height": 437.9999771118164
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1a1b1f",
+        "observed": "#1a1b1f",
+        "share": 0.838,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening it from the keyboard moves focus into it",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#\\:r0\\:"
+        ]
+      }
+    ],
+    "passes": 22,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T17:44:00.447Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#878c99"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#1a1b1f"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #272a2e"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "438px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "201px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T17:44:00.495Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9983,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/runs.more-filters.keys.light.webm",
+      "frames": [
+        "recordings/runs.more-filters.keys.01.light.webp",
+        "recordings/runs.more-filters.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 9933
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Ti Tidepool Labs, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T17:44:16.271Z"
+  },
+  "refusedHosts": []
+}

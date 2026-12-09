@@ -22,6 +22,24 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
+      # tools/verify's suite drives a real Chromium against its fixtures.
+      - name: Playwright version
+        id: pw
+        working-directory: tools/verify
+        run: echo "version=$(bun -e 'console.log(require("playwright/package.json").version)')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - name: Install Playwright Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        working-directory: tools/verify
+        run: bunx playwright install --with-deps chromium
+      - name: Playwright system dependencies
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        working-directory: tools/verify
+        run: bunx playwright install-deps chromium
       - run: bun run lint
       - run: bun run db:check
       - run: bun --filter @cc/design-tool skill:check

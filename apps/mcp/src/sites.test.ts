@@ -20,6 +20,7 @@ const part = (
     builtWith: null,
     notes: null,
     matches: [],
+    legacy: false,
     ...extra,
   };
 };
@@ -205,7 +206,10 @@ describe("get_site", () => {
 describe("find_components_like", () => {
   test("site + part returns matches and a ready prompt", async () => {
     const call = setup();
-    const res = await call("find_components_like", { site: "grafana", part: "settings dialog" });
+    const res = await call("find_components_like", {
+      site: "grafana",
+      part: "settings dialog",
+    });
     const [view] = res.structuredContent.parts;
     expect(view.matches[0].id).toBe("mui/dialog");
     expect(view.matches[0].imageLight).toBe("https://previews.test/mui/cards/dialog-light.webp");
@@ -261,5 +265,127 @@ describe("helpers", () => {
     expect(partUrl("https://kesai.dev/", { siteSlug: "a", screenSlug: "b", slug: "c" })).toBe(
       "https://kesai.dev/sites/a?part=b%2Fc",
     );
+  });
+});
+
+describe("Sites v2 fields", () => {
+  const SHA = "0123456789abcdef0123456789abcdef01234567";
+  const FILE = "packages/twenty-front/src/modules/ui/layout/modal/components/Modal.tsx";
+  const twenty = () =>
+    createMemorySites({
+      sites: [
+        {
+          slug: "twenty",
+          name: "Twenty",
+          url: "https://twenty.com",
+          category: "productivity",
+          summary: "Open-source CRM.",
+          ossAlternativeTo: "Salesforce",
+          builtWith: [],
+          captureMethod: "self-hosted",
+          licence: "AGPL-3.0",
+          repo: "https://github.com/twentyhq/twenty",
+          version: { tag: "v0.40.0", commit: SHA },
+        },
+      ],
+      screens: [],
+      parts: [
+        part("twenty/people/modal", {
+          status: "approved",
+          label: "Delete modal",
+          source: {
+            path: FILE,
+            line: 12,
+            component: "Modal",
+            url: `https://github.com/twentyhq/twenty/blob/${SHA}/${FILE}#L12`,
+          },
+          states: [
+            {
+              state: "default",
+              variants: ["light"],
+              crops: {
+                light: {
+                  key: "sites/twenty/people-modal-default-light-abc.webp",
+                  width: 400,
+                  height: 300,
+                  tone: "#ffffff",
+                },
+              },
+            },
+            { state: "focus", variants: ["light"] },
+          ],
+          gate: { pass: true, failures: [], checkedAt: "2026-12-06T09:00:00.000Z" },
+          reviewedBy: "keenan",
+          reviewedAt: "2026-12-06T09:00:00.000Z",
+          matches: [
+            { id: "mui/dialog", score: 0.9 },
+            {
+              id: "shadcn/dialog",
+              score: 0.6,
+              grade: "close",
+              diff: { same: ["Focus-trapped modal"], missing: ["Danger footer"], differs: [] },
+            },
+          ],
+        }),
+        part("twenty/people/editor", {
+          status: "approved",
+          label: "Field editor",
+          noMatch: { reason: "No catalogued dialog edits a typed record field in place." },
+          matches: [{ id: "mui/dialog", score: 0.9 }],
+        }),
+      ],
+    });
+
+  test("get_site carries licence, the copy verdict, source, states and graded matches", async () => {
+    const call = setup(twenty);
+    const res = await call("get_site", { slug: "twenty" });
+    const data = res.structuredContent;
+    expect(data.source).toMatchObject({
+      licence: "AGPL-3.0",
+      captureMethod: "self-hosted",
+      canCopyIntoClosedSource: false,
+      version: { tag: "v0.40.0", commit: SHA },
+    });
+    const [modal, editor] = data.parts;
+    expect(modal.source.component).toBe("Modal");
+    expect(modal.states.map((s: { state: string }) => s.state)).toEqual(["default", "focus"]);
+    expect(modal.reviewed).toEqual({ by: "keenan", at: "2026-12-06T09:00:00.000Z" });
+    expect(modal.states[0].images).toEqual({
+      light: "https://previews.test/sites/twenty/people-modal-default-light-abc.webp",
+    });
+    expect(modal.states[1].images).toEqual({});
+    expect(modal.gate).toEqual({ pass: true, failures: [] });
+    // Reviewed grades outrank raw similarity.
+    expect(modal.matches.map((m: { id: string; grade: string | null }) => [m.id, m.grade])).toEqual(
+      [
+        ["shadcn/dialog", "close"],
+        ["mui/dialog", null],
+      ],
+    );
+    expect(modal.matches[0].diff.missing).toEqual(["Danger footer"]);
+    expect(editor.matches).toEqual([]);
+    expect(editor.noMatch.reason).toContain("typed record field");
+    expect(res.content[0]?.text).toContain("do not copy into closed source");
+    expect(res.content[0]?.text).toContain("No installable match");
+  });
+
+  test("the prompt names the source, the licence verdict, the states and the gaps", async () => {
+    const call = setup(twenty);
+    const res = await call("find_components_like", {
+      site: "twenty",
+      part: "delete modal",
+    });
+    const { prompt } = res.structuredContent.parts[0];
+    expect(prompt).toContain(`Twenty renders it with Modal in ${FILE}:12 at v0.40.0`);
+    expect(prompt).toContain("do not copy its code into a closed-source project");
+    expect(prompt).toContain("States to support: default; focus.");
+    expect(prompt).toContain("a close match");
+    expect(prompt).toContain("It lacks, so add: Danger footer.");
+    const none = await call("find_components_like", {
+      site: "twenty",
+      part: "field editor",
+    });
+    expect(none.structuredContent.parts[0].prompt).toContain("No installable component is close");
+    expect(none.content[0]?.text).not.toContain("Closest components");
   });
 });

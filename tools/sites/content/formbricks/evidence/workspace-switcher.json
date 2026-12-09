@@ -1,0 +1,358 @@
+{
+  "capturedAt": "2026-12-07T09:32:05.165Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/settings/components/switcher-dropdown-body.tsx",
+      "line": 55,
+      "component": "SwitcherDropdownBody",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/settings/components/switcher-dropdown-body.tsx#L55",
+      "text": "export const SwitcherDropdownBody = ({"
+    },
+    "tagged": {
+      "path": "apps/web/modules/settings/components/switcher-dropdown-body.tsx",
+      "line": 81,
+      "component": "SwitcherDropdownBody",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/settings/components/switcher-dropdown-body.tsx#L81",
+      "element": "div",
+      "text": "<div className=\"px-2 py-1.5 text-sm font-medium text-slate-500\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "surveys.workspace-switcher.default.light.webp",
+      "box": {
+        "x": 0.1565,
+        "y": 0.6444,
+        "w": 0.1544,
+        "h": 0.2167
+      },
+      "rect": {
+        "x": 233.3333282470703,
+        "y": 588,
+        "width": 206.31248474121094,
+        "height": 179
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.902,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "surveys.workspace-switcher.hover.light.webp",
+      "box": {
+        "x": 0.1565,
+        "y": 0.6444,
+        "w": 0.1544,
+        "h": 0.2167
+      },
+      "rect": {
+        "x": 233.3333282470703,
+        "y": 588,
+        "width": 206.31248474121094,
+        "height": 179
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfdfe",
+        "share": 0.901,
+        "distance": 4
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "surveys.workspace-switcher.focus.light.webp",
+      "box": {
+        "x": 0.1565,
+        "y": 0.6444,
+        "w": 0.1544,
+        "h": 0.2167
+      },
+      "rect": {
+        "x": 233.3333282470703,
+        "y": 588,
+        "width": 206.31248474121094,
+        "height": 179
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfdfe",
+        "share": 0.9,
+        "distance": 4
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "Settings",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": false,
+      "note": "highlight \"Settings\" → \"Settings\"",
+      "observed": {
+        "from": "Settings",
+        "to": "Settings"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": false,
+      "note": "back on \"Add new workspace\", not \"Settings\"",
+      "observed": {
+        "first": "Settings",
+        "back": "Add new workspace"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row has focus, so a screen reader announces it",
+      "pass": true,
+      "observed": {
+        "onRow": true,
+        "role": "menuitemcheckbox"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Quillfern AppWorkspace",
+        "src": "apps/web/app/(app)/workspaces/[workspaceId]/components/MainNavigation.tsx:551"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The highlighted row shows a visible focus indicator",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 18,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T09:31:53.592Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "179px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "206.3px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "6px 8px 6px 32px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#314158"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "196.3px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T09:31:53.609Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0621,
+          "y": 0.0703,
+          "w": 0.8742,
+          "h": 0.8578
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0833,
+          "y": 0.2476,
+          "w": 0.8305,
+          "h": 0.1534
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/surveys.workspace-switcher.tab-through.light.webm",
+      "frames": [
+        "recordings/surveys.workspace-switcher.tab-through.01.light.webp",
+        "recordings/surveys.workspace-switcher.tab-through.02.light.webp",
+        "recordings/surveys.workspace-switcher.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from its button"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 7713
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Quillfern App Workspace, not expanded, has popup menu",
+          "menu, orientated vertically",
+          "menuitemcheckbox, Settings, not checked, position 1, set size 1"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Quillfern App Workspace, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T09:32:05.164Z"
+  },
+  "refusedHosts": []
+}

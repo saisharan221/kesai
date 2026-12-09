@@ -6,10 +6,19 @@ import type {
   BuiltWithClaim,
   BuiltWithTag,
   CaptureMethod,
+  GateOutcome,
+  NoMatch,
+  PartA11y,
   PartBox,
   PartCrop,
+  PartDeep,
+  PartKit,
   PartMatch,
+  PartReview,
+  PartSource,
   PartStatus,
+  PartVerification,
+  PublishedPartState,
   ScreenDensity,
   ScreenMode,
   ScreenPattern,
@@ -17,6 +26,8 @@ import type {
   ScreenTheme,
   SiteCategory,
   SiteLogo,
+  SiteSeed,
+  SiteVersion,
 } from "@cc/core/sites";
 import { sql } from "drizzle-orm";
 import {
@@ -51,6 +62,21 @@ export const sites = appSchema.table(
     /** The proprietary product this one is an open-source alternative to, if any. */
     ossAlternativeTo: text("oss_alternative_to"),
     captureMethod: text("capture_method").$type<CaptureMethod>().notNull().default("public"),
+    /**
+     * Sites v2 (0006_sites_v2): the product's licence (SPDX id), its repository and the exact
+     * version captured. `canCopyIntoClosedSource` is derived from the licence, never stored.
+     */
+    licence: text("licence"),
+    repo: text("repo"),
+    version: jsonb("version").$type<SiteVersion>(),
+    /** Self-hosted captures: the (fictional) seed data they ran on. */
+    seed: jsonb("seed").$type<SiteSeed>(),
+    /** Quality gate roll-up over the approved parts, written by build-sites. */
+    gate: jsonb("gate").$type<GateOutcome>(),
+    /** DESIGN.md generated from the product's source (markdown), served to agents (0007). */
+    designMd: text("design_md"),
+    /** Every part is legacy (no source, states or a11y): hidden from the gallery by default. */
+    legacy: boolean("legacy").notNull().default(true),
     /** Site-wide "built with" evidence; every confirmed/likely claim carries a source URL. */
     builtWith: jsonb("built_with").$type<BuiltWithClaim[]>().notNull().default([]),
     position: integer("position").notNull().default(0),
@@ -89,6 +115,8 @@ export const siteScreens = appSchema.table(
     capturedAt: timestamp("captured_at", { withTimezone: true }).notNull(),
     /** The public page the screenshot was taken from. */
     sourceUrl: text("source_url").notNull(),
+    /** Self-hosted screens: the app route captured (`/objects/companies`), 0007. */
+    route: text("route"),
     /** Screen patterns (a fixed taxonomy in @cc/core/sites), most fitting first. */
     patterns: jsonb("patterns").$type<ScreenPattern[]>().notNull().default([]),
     mode: text("mode").$type<ScreenMode>(),
@@ -136,11 +164,37 @@ export const siteParts = appSchema.table(
     /** Closest previews of the same type, best first. */
     matches: jsonb("matches").$type<PartMatch[]>().notNull().default([]),
     status: text("status").$type<PartStatus>().notNull().default("draft"),
+    // Sites v2 (0006_sites_v2), reviewed in git like everything else here.
+    /** Where the part lives in the product's source, pinned to the captured commit. */
+    source: jsonb("source").$type<PartSource>(),
+    /** Interaction states the part was captured in, each with a crop per captured variant. */
+    states: jsonb("states").$type<PublishedPartState[]>().notNull().default([]),
+    a11y: jsonb("a11y").$type<PartA11y>(),
+    /** Set instead of matches when no installable component is close enough. */
+    noMatch: jsonb("no_match").$type<NoMatch>(),
+    /** Who approved the part, when, and the checklist they ticked. */
+    review: jsonb("review").$type<PartReview>(),
+    /** The part's quality gate result, written by build-sites; the page reads it as is. */
+    gate: jsonb("gate").$type<GateOutcome>(),
+    /** Deep capture: measured values, keyboard recordings (storage keys), screen reader (0009). */
+    deep: jsonb("deep").$type<PartDeep>(),
+    /** One plain sentence: what the part is and where it sits (0008). */
+    summary: text("summary"),
+    /** The installable kit (shadcn registry item) for this part, from tools/kits (0007). */
+    kit: jsonb("kit").$type<PartKit>(),
+    /** Behaviour and visual results against the kit, from tools/verify (0007). */
+    verification: jsonb("verification").$type<PartVerification>(),
+    /**
+     * A public capture without source, states or a11y: not a teardown. Pages and MCP hide legacy
+     * parts unless asked. Written by build-sites (`isLegacyPart`).
+     */
+    legacy: boolean("legacy").notNull().default(true),
     updatedAt: updatedAt(),
   },
   (t) => [
     index("site_parts_screen_idx").on(t.screenId, t.position),
     index("site_parts_type_status_idx").on(t.componentType, t.status),
+    index("site_parts_legacy_idx").on(t.legacy, t.status),
     check(
       "site_parts_built_with_source",
       sql`${t.builtWith} is null or ${t.builtWith} = 'own' or ${t.builtWithUrl} is not null`,

@@ -1,3 +1,4 @@
 # Thumbnail cache, review sheets and build output.
 .cache/
 dist/
+src/.vsr-entry.ts

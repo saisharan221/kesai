@@ -40,6 +40,18 @@ describe("drizzle migrations", () => {
     expect(new Set(actualSqlFiles)).toEqual(expectedSqlFiles);
   });
 
+  // Drizzle's migrator only runs a migration whose `when` is newer than the last one applied: an
+  // entry older than its predecessor is skipped silently on any database that ran the predecessor.
+  it("orders journal timestamps strictly with idx", () => {
+    const journal = JSON.parse(
+      readFileSync(join(MIGRATIONS_FOLDER, "meta", "_journal.json"), "utf8"),
+    ) as Journal;
+    for (const [i, entry] of journal.entries.entries()) {
+      const previous = journal.entries[i - 1];
+      if (previous) expect(entry.when).toBeGreaterThan(previous.when);
+    }
+  });
+
   // Production was built with `db:push` before migrations existed, and a migration may meet tables
   // an earlier draft created by hand: every statement must be safe to run on a database that
   // already has what it creates, and must never drop anything.

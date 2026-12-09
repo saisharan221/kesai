@@ -283,7 +283,7 @@ function CompareType() {
           current={label}
         />
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-7xl lg:text-4xl lg:tracking-[-0.035em]">
+          <h1 className="text-4xl leading-none font-medium tracking-[-0.035em] sm:text-5xl lg:text-4xl">
             {label}
           </h1>
           {entries.length > 0 && (
@@ -331,26 +331,29 @@ function CompareType() {
       </section>
 
       {entries.length === 0 ? (
-        <section className="frame">
-          <div className="hairline flex flex-col items-start gap-4 rounded-stage p-8 sm:p-12">
-            <h2 className="text-2xl font-semibold tracking-[-0.03em]">
-              No live {label.toLowerCase()} previews yet
-            </h2>
-            <p className="max-w-2xl text-fg-muted">
-              {dbConfigured
-                ? `Nothing has been published for this type. If you maintain a library with a ${label.toLowerCase()}, submit it and it will show up here once previews are built.`
-                : "This deployment has no database configured, so there's nothing to compare yet."}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/compare" className={button("secondary", "md")}>
-                All comparisons
-              </Link>
-              <Link to="/submit" className={button("ghost", "md")}>
-                Submit a library
-              </Link>
+        <>
+          <section className="frame">
+            <div className="hairline flex flex-col items-start gap-4 rounded-stage p-8 sm:p-12">
+              <h2 className="text-2xl font-semibold tracking-[-0.03em]">
+                No live {label.toLowerCase()} previews yet
+              </h2>
+              <p className="max-w-2xl text-fg-muted">
+                {dbConfigured
+                  ? "If you maintain a library that has one, submit it: it appears here after its first build."
+                  : "This deployment has no database configured, so there's nothing to compare yet."}
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/compare" className={button("secondary", "md")}>
+                  All comparisons
+                </Link>
+                <Link to="/submit" className={button("ghost", "md")}>
+                  Submit a library
+                </Link>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+          <SeenIn parts={seenIn} typeLabel={label} />
+        </>
       ) : (
         <>
           <div className="frame relative">
@@ -362,8 +365,9 @@ function CompareType() {
               onStateChange={onStateChange}
             />
           </div>
+          <SeenIn parts={seenIn} typeLabel={label} />
           <section
-            className="frame mt-32 grid gap-x-12 gap-y-6 md:grid-cols-[14rem_1fr]"
+            className="frame mt-24 grid gap-x-12 gap-y-6 md:grid-cols-[14rem_1fr]"
             aria-labelledby="about"
           >
             <h2 id="about" className="text-xl font-semibold tracking-[-0.025em]">
@@ -383,8 +387,6 @@ function CompareType() {
           </section>
         </>
       )}
-
-      <SeenIn parts={seenIn} typeLabel={label} />
 
       {group && siblings.length > 0 && (
         <nav

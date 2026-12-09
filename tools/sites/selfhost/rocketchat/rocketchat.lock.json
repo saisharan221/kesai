@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/RocketChat/Rocket.Chat",
+  "tag": "9.1.0",
+  "commit": "e206626ed35f1f72b23fc00418ae5054187b3340",
+  "licence": "MIT",
+  "licenceNotes": "Root LICENSE: MIT (Expat), Copyright (c) 2015-2022 Rocket.Chat Technologies Corp., for everything outside the ee/ and apps/meteor/ee/ directories, which use apps/meteor/ee/LICENSE (Rocket.Chat Enterprise). Nothing is taken from those. Fuselage and the icon font live in this repo (packages/fuselage, packages/icons)."
+}

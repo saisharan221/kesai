@@ -1,0 +1,865 @@
+{
+  "capturedAt": "2026-12-07T02:43:35.928Z",
+  "instance": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/object-record/record-table/components/RecordTableContent.tsx",
+      "line": 47,
+      "component": "RecordTableContent",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-table/components/RecordTableContent.tsx#L47",
+      "text": "export const RecordTableContent = ({"
+    },
+    "tagged": {
+      "path": "packages/twenty-front/src/modules/object-record/record-table/components/RecordTableContent.tsx",
+      "line": 146,
+      "component": "RecordTableContent",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-table/components/RecordTableContent.tsx#L146",
+      "element": "StyledTableContainer",
+      "text": "<StyledTableContainer ref={containerRef}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "companies.record-table.default.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.965,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "companies.record-table.default.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.94,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "companies.record-table.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1122,
+        "w": 1,
+        "h": 0.8878
+      },
+      "rect": {
+        "x": 0,
+        "y": 94.671875,
+        "width": 1280.421875,
+        "height": 749.328125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.938,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "companies.record-table.hover.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.964,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "companies.record-table.hover.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.94,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "companies.record-table.selected.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.96,
+        "distance": 2
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "companies.record-table.selected.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.869,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "companies.record-table.focus.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.965,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "companies.record-table.focus.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.8458,
+        "h": 0.9022
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 1218,
+        "height": 812
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.939,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the table is always shown",
+    "filled": "not applicable: cells are edited in their own inputs, not the table",
+    "empty": "not captured: the seed has twelve companies; an empty view shows a separate empty state",
+    "loading": "not captured: the rows load in well under a frame on this machine",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not applicable: nothing in the table is disabled"
+  },
+  "keyboard": [
+    {
+      "id": "rows-are-a-table",
+      "check": "The rows expose table semantics (rows, cells, column headers)",
+      "pass": false,
+      "note": "rows and cells are plain divs: a screen reader reads a stream of chips and text with no row, column or header",
+      "observed": {
+        "roles": [
+          "checkbox",
+          "button",
+          "separator"
+        ]
+      }
+    },
+    {
+      "id": "select-all",
+      "check": "The header checkbox selects every row",
+      "pass": true,
+      "observed": {
+        "checked": 12,
+        "rows": 12
+      }
+    },
+    {
+      "id": "row-checkbox-named",
+      "check": "Each row's checkbox has an accessible name that says which record it selects",
+      "pass": false,
+      "note": "all 12 row checkboxes are named \"Select row\": a screen reader can't tell which company each one selects",
+      "observed": {
+        "names": [
+          "Select row",
+          "Select row",
+          "Select row"
+        ],
+        "distinct": 1
+      }
+    },
+    {
+      "id": "checkbox-space",
+      "check": "Space on a focused row checkbox toggles it",
+      "pass": true,
+      "observed": {
+        "focused": true,
+        "checked": 1,
+        "active": {
+          "tag": "span",
+          "name": "Select row",
+          "src": null
+        }
+      }
+    },
+    {
+      "id": "cell-arrows",
+      "check": "With a cell focused, Arrow Left and Arrow Down move to the neighbouring cell",
+      "pass": true,
+      "observed": {
+        "a": {
+          "x": 995,
+          "y": 154
+        },
+        "b": {
+          "x": 845,
+          "y": 154
+        },
+        "c": {
+          "x": 845,
+          "y": 187
+        }
+      }
+    },
+    {
+      "id": "row-links-reachable",
+      "check": "Tab reaches each record's name link",
+      "pass": true,
+      "observed": {
+        "reached": [
+          "LLumen Harbor Bank",
+          "lumen-harbor.example",
+          "AAurora Kiln Ceramics",
+          "aurora-kiln.example",
+          "PPinecrest Learning",
+          "pinecrest-learning.example",
+          "SSaffron Lane Retail",
+          "saffron-lane.example",
+          "IIronbark Security",
+          "ironbark-sec.example",
+          "TTidewater Studio",
+          "tidewater-studio.example"
+        ],
+        "links": 12
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-command-name",
+        "impact": "serious",
+        "help": "ARIA commands must have an accessible name",
+        "nodes": 15,
+        "targets": [
+          ".si3e5pu[data-kesai-component=\"RecordTableRowSlotContainer\"][data-kesai-el=\"StyledRowSlotContainer\"]:nth-child(2) > .slojy2m[data-active=\"false\"][data-focused=\"false\"] > .record-table-column-drag-and-drop[data-without-bottom-border=\"true\"][data-select-disable=\"true\"] > .s1f5mhhy[aria-describedby=\"dnd-kit-description-2\"][aria-roledescription=\"draggable\"]",
+          ".si3e5pu[data-kesai-component=\"RecordTableRowSlotContainer\"][data-kesai-el=\"StyledRowSlotContainer\"]:nth-child(3) > .slojy2m[data-active=\"false\"][data-focused=\"false\"] > .record-table-column-drag-and-drop[data-without-bottom-border=\"true\"][data-select-disable=\"true\"] > .s1f5mhhy[aria-describedby=\"dnd-kit-description-2\"][aria-roledescription=\"draggable\"]",
+          ".si3e5pu[data-kesai-component=\"RecordTableRowSlotContainer\"][data-kesai-el=\"StyledRowSlotContainer\"]:nth-child(4) > .slojy2m[data-active=\"false\"][data-focused=\"false\"] > .record-table-column-drag-and-drop[data-without-bottom-border=\"true\"][data-select-disable=\"true\"] > .s1f5mhhy[aria-describedby=\"dnd-kit-description-2\"][aria-roledescription=\"draggable\"]",
+          ".si3e5pu[data-kesai-component=\"RecordTableRowSlotContainer\"][data-kesai-el=\"StyledRowSlotContainer\"]:nth-child(5) > .slojy2m[data-active=\"false\"][data-focused=\"false\"] > .record-table-column-drag-and-drop[data-without-bottom-border=\"true\"][data-select-disable=\"true\"] > .s1f5mhhy[aria-describedby=\"dnd-kit-description-2\"][aria-roledescription=\"draggable\"]",
+          ".si3e5pu[data-kesai-component=\"RecordTableRowSlotContainer\"][data-kesai-el=\"StyledRowSlotContainer\"]:nth-child(6) > .slojy2m[data-active=\"false\"][data-focused=\"false\"] > .record-table-column-drag-and-drop[data-without-bottom-border=\"true\"][data-select-disable=\"true\"] > .s1f5mhhy[aria-describedby=\"dnd-kit-description-2\"][aria-roledescription=\"draggable\"]"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 12,
+        "targets": [
+          "#base-ui-_r_5f_",
+          "#base-ui-_r_5j_",
+          "#base-ui-_r_5n_",
+          "#base-ui-_r_5r_",
+          "#base-ui-_r_5v_"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 6,
+        "targets": [
+          ".s1jglerr.header-cell.record-table-column-field-1 > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s1jglerr.header-cell.record-table-column-field-2 > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s1jglerr.header-cell.record-table-column-field-3 > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s1jglerr.header-cell.record-table-column-field-4 > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s1jglerr.header-cell.record-table-column-field-5 > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]"
+        ]
+      }
+    ],
+    "passes": 18,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T02:42:57.472Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "table",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "table",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "table",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "table",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "table",
+        "property": "height",
+        "value": "812px"
+      },
+      {
+        "element": "table",
+        "property": "width",
+        "value": "1218px"
+      },
+      {
+        "element": "header-cell",
+        "property": "padding",
+        "value": "0px 8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-table/record-table-header/components/RecordTableColumnHead.tsx",
+          "line": 23
+        }
+      },
+      {
+        "element": "header-cell",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-table/record-table-header/components/RecordTableColumnHead.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "header-cell",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "header-cell",
+        "property": "fontWeight",
+        "value": "500",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-table/record-table-header/components/RecordTableColumnHead.tsx",
+          "line": 20
+        }
+      },
+      {
+        "element": "header-cell",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "header-cell",
+        "property": "color",
+        "value": "#999999"
+      },
+      {
+        "element": "header-cell",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "header-cell",
+        "property": "width",
+        "value": "179px"
+      },
+      {
+        "element": "checkbox",
+        "property": "padding",
+        "value": "5px"
+      },
+      {
+        "element": "checkbox",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "checkbox",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "checkbox",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "checkbox",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "checkbox",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "checkbox",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "checkbox",
+        "property": "width",
+        "value": "24px"
+      },
+      {
+        "element": "name-chip",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "name-chip",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "name-chip",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "name-chip",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "name-chip",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "name-chip",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "name-chip",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "name-chip",
+        "property": "background",
+        "value": "color(display-p3 0 0 0 / 0.039)"
+      },
+      {
+        "element": "name-chip",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "name-chip",
+        "property": "width",
+        "value": "148.3px"
+      },
+      {
+        "element": "cell",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "cell",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "cell",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "cell",
+        "property": "color",
+        "value": "#333333",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-table/record-table-cell/components/RecordTableCellBaseContainer.tsx",
+          "line": 35
+        }
+      },
+      {
+        "element": "cell",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "cell",
+        "property": "width",
+        "value": "179px"
+      },
+      {
+        "element": "footer",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "footer",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "footer",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "footer",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "footer",
+        "property": "width",
+        "value": "1218px"
+      },
+      {
+        "element": "table",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "header-cell",
+        "property": "color",
+        "value": "#818181",
+        "variant": "dark"
+      },
+      {
+        "element": "checkbox",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "name-chip",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "name-chip",
+        "property": "background",
+        "value": "color(display-p3 1 1 1 / 0.059)",
+        "variant": "dark"
+      },
+      {
+        "element": "cell",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-table/record-table-cell/components/RecordTableCellBaseContainer.tsx",
+          "line": 35
+        }
+      },
+      {
+        "element": "footer",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T02:42:57.560Z",
+    "elements": [
+      {
+        "element": "table",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9997,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "header-cell",
+        "rect": {
+          "x": 0.0326,
+          "y": 0,
+          "w": 0.147,
+          "h": 0.0394
+        },
+        "variant": "light"
+      },
+      {
+        "element": "checkbox",
+        "rect": {
+          "x": 0.0096,
+          "y": 0.0043,
+          "w": 0.0197,
+          "h": 0.0296
+        },
+        "variant": "light"
+      },
+      {
+        "element": "name-chip",
+        "rect": {
+          "x": 0.0391,
+          "y": 0.048,
+          "w": 0.1218,
+          "h": 0.0246
+        },
+        "variant": "light"
+      },
+      {
+        "element": "cell",
+        "rect": {
+          "x": 0.0326,
+          "y": 0.0406,
+          "w": 0.147,
+          "h": 0.0394
+        },
+        "variant": "light"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0,
+          "y": 0.5677,
+          "w": 0.9997,
+          "h": 0.0394
+        },
+        "variant": "light"
+      },
+      {
+        "element": "table",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9997,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "header-cell",
+        "rect": {
+          "x": 0.0326,
+          "y": 0,
+          "w": 0.147,
+          "h": 0.0394
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "checkbox",
+        "rect": {
+          "x": 0.0096,
+          "y": 0.0043,
+          "w": 0.0197,
+          "h": 0.0296
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "name-chip",
+        "rect": {
+          "x": 0.0391,
+          "y": 0.048,
+          "w": 0.1218,
+          "h": 0.0246
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "cell",
+        "rect": {
+          "x": 0.0326,
+          "y": 0.0406,
+          "w": 0.147,
+          "h": 0.0394
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "footer",
+        "rect": {
+          "x": 0,
+          "y": 0.5677,
+          "w": 0.9997,
+          "h": 0.0394
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-into-table",
+      "file": "recordings/companies.record-table.tab-into-table.light.webm",
+      "frames": [
+        "recordings/companies.record-table.tab-into-table.01.light.webp",
+        "recordings/companies.record-table.tab-into-table.02.light.webp",
+        "recordings/companies.record-table.tab-into-table.03.light.webp",
+        "recordings/companies.record-table.tab-into-table.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "From the view bar into the table: the select-all checkbox"
+        },
+        {
+          "key": "Tab",
+          "note": "A column header"
+        },
+        {
+          "key": "Tab",
+          "note": "The next header"
+        },
+        {
+          "key": "Space",
+          "note": "Nothing to toggle on a header"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 20258
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-into-table",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "checkbox, Select all rows, not checked"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Name, not expanded, has popup menu"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "The company name"
+        ]
+      },
+      {
+        "key": "Space",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T02:43:35.927Z"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
+}

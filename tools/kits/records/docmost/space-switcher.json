@@ -1,0 +1,24 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "command"
+  },
+  "registryUrl": "http://localhost:3421/r/docmost/space-switcher.json",
+  "registryPath": "r/docmost/space-switcher.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/space-switcher.json",
+  "files": [
+    "components/docmost-space-switcher.tsx",
+    "tests/docmost-space-switcher.kesai.spec.ts"
+  ],
+  "fixes": [],
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "wiring": "Works unwired: <SpaceSwitcher />. Picking a space dispatches kesai:run and calls onSelect; pass current and spaces.",
+  "theme": "Light and dark looks as scoped --kdsw-* variables; dark follows .dark on <html>.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/space-switcher.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:e4810246496e045af59d21cc061a1f5f2ef807aa46e715f6bc825813bf4579bb"
+}

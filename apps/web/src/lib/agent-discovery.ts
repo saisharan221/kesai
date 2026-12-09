@@ -120,8 +120,8 @@ export function buildKesaiSkillMarkdown(site: AgentDiscoverySite): string {
     "- `get_site`: List real product UI teardowns on `/sites` (omit `slug`) or inspect one site's screens, outlined parts, evidence links, and closest installable components.",
     "- `find_components_like`: Find open-source components matching a real product UI pattern (e.g. Grafana's time range picker or Linear's command menu), returning static `imageLight` / `imageDark` preview URLs alongside `previewUrl`.",
     "- `find_references`: Find curated real-product reference screens by pattern, mode, theme, and density with measured specs and matched components.",
-    "- `get_design_playbook`: Playbook v3.8 (`kesai-audit/8`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); automatically mints a scoped 2h `kdu_...` upload token for zero-401 audit uploads. Call before building or redesigning UI.",
-    '- `check_design`: Score a rendered page (inline `kesai-audit/8` JSON or ephemeral `auditId`) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across rounds to track progress.',
+    "- `get_design_playbook`: Playbook v3.12 (`kesai-audit/13`) anti-slop UI workflow with `aggressiveness` levels (`subtle` | `bold` [default] | `overhaul`); automatically mints a scoped 2h `kdu_...` upload token for zero-401 audit uploads. Call before building or redesigning UI.",
+    '- `check_design`: Score a rendered page (inline `kesai-audit/13` JSON or ephemeral `auditId`) for AI-slop tells, task priority (multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`), `visual-appeal` (website visual richness & canvas/motion), accessibility basics, and brand-kit `specs.shape` (`controlRadii` / `containerRadii` / `radii`) drift; pass `sessionId` across rounds to track progress.',
     "- `send_feedback`: Report bottlenecks, missing capabilities, weak UI refactoring results, or tool friction directly to the Kesai team.",
     "",
     "## Workflow",
@@ -370,12 +370,12 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
     {
       name: "get_design_playbook",
       description:
-        "Playbook v3.8 (kesai-audit/8) anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states, checks, and an auto-minted scoped 2h kdu_ upload token for zero-401 audit uploads.",
+        "Playbook v3.12 (kesai-audit/13) anti-slop UI workflow with aggressiveness levels (subtle, bold, overhaul), references, specs, components, states, checks, and an auto-minted scoped 2h kdu_ upload token for zero-401 audit uploads.",
     },
     {
       name: "check_design",
       description:
-        "Score a rendered page (inline kesai-audit/8 JSON or ephemeral auditId) for AI-slop tells, multi-language primaryAction arrays, visual-appeal, brand-kit specs.shape (controlRadii/containerRadii/radii) drift, and multi-round sessionId progress.",
+        "Score a rendered page (inline kesai-audit/13 JSON or ephemeral auditId) for AI-slop tells, multi-language primaryAction arrays, visual-appeal, brand-kit specs.shape (controlRadii/containerRadii/radii) drift, and multi-round sessionId progress.",
     },
     {
       name: "send_feedback",
@@ -397,9 +397,9 @@ export function buildMcpServerCard(site: AgentDiscoverySite) {
       "Match a real product UI pattern to OSS components with static and live preview URLs.",
     find_references: "Get diverse real-product reference screens and measured specs by pattern.",
     get_design_playbook:
-      "Get Playbook v3.8 specs, checks, and a scoped 2h upload token before building UI.",
+      "Get Playbook v3.12 specs, checks, and a scoped 2h upload token before building UI.",
     check_design:
-      "Audit a page (kesai-audit/8 or auditId) for slop, visual-appeal, specs.shape, and rounds.",
+      "Audit a page (kesai-audit/13 or auditId) for slop, visual-appeal, specs.shape, and rounds.",
     send_feedback: "Send tool friction, bug reports, or missing-capability feedback to Kesai.",
   };
   return {
@@ -713,7 +713,7 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
       : []),
     "## Zero-Token Audit Runner",
     "",
-    "Run the local DOM audit runner (`kesai-audit/8`, Playbook v3.8) without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`.",
+    "Run the local DOM audit runner (`kesai-audit/13`, Playbook v3.12) without pasting large JSON payloads into your model context. Uploading compact metrics returns a short `auditId` you pass directly to `check_design`.",
     "",
     `- **Zero-401 OAuth MCP uploads (\`kdu_...\`):** \`get_design_playbook\` automatically mints and returns a scoped ephemeral upload token (\`kdu_...\`, 2-hour TTL, valid **only** for \`POST ${mcpOrigin}/design/audits\`, never accepted by \`POST ${site.mcpUrl}\`) so OAuth MCP clients (Claude Code, Cursor, VS Code, Codex) can upload audits without exporting credentials.`,
     "- **Headless / CLI auth (`KESAI_TOKEN` / `ksm_...`):** Autonomous agents and scripts can also authenticate uploads via `KESAI_TOKEN=<ksm_...>` (or `--token <ksm_...>`).",
@@ -728,7 +728,7 @@ export function buildAuthMarkdown(site: AgentDiscoverySite): string {
     `curl -fsSL ${mcpOrigin}/design/run.mjs | node - <url> --upload`,
     "```",
     "",
-    'Pass the returned `auditId` to `check_design` (Playbook v3.8 / `kesai-audit/8` supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.',
+    'Pass the returned `auditId` to `check_design` (Playbook v3.12 / `kesai-audit/13` supports multi-language `primaryAction` arrays like `["Rent a GPU", "Hyr en GPU"]`, the `visual-appeal` website visual-richness & canvas/motion check, and brand-kit `specs.shape` with `controlRadii` / `containerRadii` / `radii`). Round 1 returns a `sessionId`; pass that same `sessionId` on follow-up `check_design` rounds to track score progression, resolved issues, and regressions.',
     "",
     "## Data & Privacy",
     "",
@@ -746,7 +746,7 @@ export function buildMarkdownForPage(pathname: string, site: AgentDiscoverySite)
 
   const frontmatter = [
     "---",
-    `title: "${site.siteName} — ${site.siteTagline.replace(/"/g, '\\"')}"`,
+    `title: "${site.siteName} — ${site.siteTagline.replace(/[\\"]/g, "\\$&")}"`,
     `url: "${canonical}"`,
     "agent:",
     '  instructions: "Use this search API to find UI component libraries, component types, and measured previews across Kesai instead of crawling individual pages. Results are returned in Markdown."',

@@ -26,7 +26,7 @@ Each tell: what it looks like, the fix, and when it is fine. Live examples of ev
 - **Looks like:** A value, then '+12% vs last week', then 'previous: 1,204', then a sentence restating the change.
 - **Why it reads as generated:** Redundancy reads as padding and makes the real comparison harder to find.
 - **Instead:** State each comparison once, next to the value it qualifies.
-- **Measured by:** `subtitle-stack`
+- **Measured by:** `subtitle-stack`, `repeated-text`
 
 ### Orphan labels and sprinkled pills
 
@@ -211,7 +211,7 @@ Each tell: what it looks like, the fix, and when it is fine. Live examples of ev
 
 - **Looks like:** Grey two-tone headings as decoration, tight tracking on body text, random monospace labels, too many sizes or weights, grey-on-grey low contrast, text shrunk to fit.
 - **Why it reads as generated:** Sizes and weights chosen per element instead of per role.
-- **Instead:** 4–6 sizes with named roles, 2–3 weights, body ≥14px in apps (≥16px on websites), contrast ≥4.5:1.
+- **Instead:** 4–6 sizes with named roles, 2–3 weights, body 14–15px, nothing under 13px (the house floor; a token scale doesn't lower it), h2 ≥1.25× body, contrast ≥4.5:1.
 - **Measured by:** `type-scale`, `min-text-size`, `contrast`, `gradient-text`, `type-details`
 
 ### Too many accents, red for non-errors

@@ -145,11 +145,15 @@ export class LibraryProject {
         config.registries = { [this.lib.namespace]: url };
       }
       fs.writeFileSync(path.join(this.dir, "components.json"), JSON.stringify(config, null, 2));
-      fs.copyFileSync(path.join(RUNTIME, "bridge.ts"), path.join(this.dir, "src/bridge.ts"));
       this.basePkg = readJson(path.join(this.dir, "package.json"));
       fs.writeFileSync(path.join(this.dir, ".base-package.json"), JSON.stringify(this.basePkg));
     } else {
       this.basePkg = readJson(path.join(this.dir, ".base-package.json"));
+    }
+    // The bridge and the pure origin rule it imports, refreshed on cached projects too: a stale
+    // bridge is how every preview reported a height of 0 to the gate.
+    for (const file of ["bridge.ts", "origin.ts"]) {
+      fs.copyFileSync(path.join(RUNTIME, file), path.join(this.dir, "src", file));
     }
     return fresh;
   }
@@ -262,8 +266,13 @@ export class LibraryProject {
     // Idempotent: a patch applies only while its `find` text is still present.
     for (const patch of this.override.patches ?? []) {
       const file = path.join(this.dir, patch.file);
-      if (!fs.existsSync(file)) continue;
-      const text = fs.readFileSync(file, "utf8");
+      let text;
+      try {
+        text = fs.readFileSync(file, "utf8");
+      } catch (e) {
+        if (e.code === "ENOENT") continue;
+        throw e;
+      }
       if (text.includes(patch.find))
         fs.writeFileSync(file, text.replace(patch.find, patch.replace));
     }

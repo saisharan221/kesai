@@ -1,0 +1,391 @@
+{
+  "behaviour": {
+    "passed": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.91,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.85
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.86
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 256,
+            "h": 852
+          },
+          "original": {
+            "w": 256,
+            "h": 852
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 256,
+            "h": 852
+          },
+          "original": {
+            "w": 256,
+            "h": 852
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 256,
+            "h": 852
+          },
+          "original": {
+            "w": 256,
+            "h": 852
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 256,
+            "h": 852
+          },
+          "original": {
+            "w": 256,
+            "h": 852
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T21:06:03.567Z",
+  "kitHash": "kh1:sha256:e636579e4e8e3fb5ef6f38aeed995d1fdc4506eb37445ecf8ab707993f6d33e7",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/infisical/sidebar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/infisical/sidebar/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/infisical/sidebar/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/infisical/sidebar/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 3,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T21:06:06.858Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=infisical/sidebar",
+      "checkedAt": "2026-12-07T21:06:03.567Z",
+      "kitHash": "kh1:sha256:e636579e4e8e3fb5ef6f38aeed995d1fdc4506eb37445ecf8ab707993f6d33e7",
+      "behaviour": {
+        "passed": 3,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 10,
+              "reached": 10
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "a \"Projects\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Secrets\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Access Control\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Integrations\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Insights\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Approvals\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Administration\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Audit Logs\"",
+                "visible": true
+              },
+              {
+                "name": "a \"Settings\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Toggle sidebar\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 91,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.986,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 852
+              },
+              "original": {
+                "w": 256,
+                "h": 852
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 85,
+            "structure": 0.944,
+            "colour": 0.965,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 852
+              },
+              "original": {
+                "w": 256,
+                "h": 852
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.987,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 852
+              },
+              "original": {
+                "w": 256,
+                "h": 852
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 86,
+            "structure": 0.946,
+            "colour": 0.965,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 256,
+                "h": 852
+              },
+              "original": {
+                "w": 256,
+                "h": 852
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Projects"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Secrets, current page"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T21:06:06.837Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/infisical/site.json",
+      "checkedAt": "2026-12-07T21:06:06.858Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Brightfern Labs, current page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, switch-org, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T12:04:31.868Z"
+      }
+    }
+  ]
+}

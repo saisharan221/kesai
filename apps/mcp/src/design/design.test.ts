@@ -17,6 +17,7 @@ import {
   CHECK_IDS,
   type CheckInput,
   checkDesign,
+  checkSite,
   consoleErrors,
   renderCheckResult,
 } from "./checks.ts";
@@ -48,6 +49,8 @@ const run = (name: string, extra: Partial<CheckInput> = {}) => {
     ...extra,
   });
 };
+const findId = (r: ReturnType<typeof checkDesign>, id: string) =>
+  r.findings.find((f) => f.id === id);
 const ids = (r: ReturnType<typeof checkDesign>, s: "fail" | "warn") =>
   r.findings.filter((f) => f.status === s).map((f) => f.id);
 
@@ -177,7 +180,9 @@ describe("check_design rules", () => {
     });
     const m = r.missing.join("\n");
     expect(m).toContain("Phone audit");
-    expect(m).toContain("Tablet audit");
+    // A tablet audit is suggested, not required for a pass.
+    expect(m).not.toContain("Tablet audit");
+    expect(r.suggested?.join(" ")).toContain("Tablet audit");
     expect(m).toContain("dark theme");
     expect(m).toContain("no-results, error, long, selected");
     expect(m).toContain("/invoices, /customers");
@@ -452,6 +457,293 @@ describe("overlap, clipping, images, console (benchmark misses)", () => {
   });
 });
 
+describe("readability (playbook v3.6+, audit v8+)", () => {
+  // Real Chromium audits of small pages built to show each problem (and a clean twin).
+  const bad = audit("readability-bad", "desktop");
+  const good = audit("readability-good", "desktop");
+  const find = (r: ReturnType<typeof checkDesign>, id: string) =>
+    r.findings.find((f) => f.id === id);
+
+  test("each readability problem is measured and named", () => {
+    const r = checkDesign({ audits: [bad], verbose: true });
+    expect(find(r, "line-length")?.status).toBe("fail");
+    expect(find(r, "line-length")?.measured).toContain("118ch");
+    expect(find(r, "label-gap")?.status).toBe("warn");
+    expect(find(r, "label-gap")?.evidence?.join(" ")).toContain('187px after "Licence"');
+    expect(find(r, "repeated-text")?.status).toBe("warn");
+    expect(find(r, "empty-truth")?.status).toBe("fail");
+    expect(find(r, "empty-truth")?.evidence?.[0]).toContain("beside 2 items");
+    expect(find(r, "media-crop")?.measured).toBe("1 letterboxed, 0 blurred fills");
+    expect(find(r, "side-panel")?.status).toBe("warn");
+    expect(find(r, "disclosure-summary")?.evidence).toEqual(["Details"]);
+    expect(find(r, "copy-command")?.measured).toBe("1 without a Copy button");
+  });
+
+  test("a marked reproduction keeps its original's density without failing Kesai's rules", () => {
+    // The same page twice in real Chromium: an 11px, label-column copy of an original, once marked
+    // data-kesai-reproduction and once not. Only the unmarked one is judged by the playbook.
+    const unmarked = checkDesign({
+      audits: [audit("reproduction-unmarked", "desktop")],
+      verbose: true,
+    });
+    expect(find(unmarked, "min-text-size")?.status).toBe("fail");
+    expect(find(unmarked, "label-gap")?.status).not.toBe("pass");
+    expect(unmarked.scope).toBeUndefined();
+
+    const marked = checkDesign({
+      audits: [audit("reproduction-marked", "desktop")],
+      verbose: true,
+    });
+    for (const id of ["min-text-size", "label-gap", "line-length"])
+      expect(find(marked, id)?.status ?? "pass").toBe("pass");
+    expect(marked.scope).toContain("1 reproduction region (twenty/command-menu; 79% of the text)");
+    expect(marked.scope).toContain("tests/<part>.kesai.spec.ts");
+    expect(renderCheckResult(marked)).toContain("Scope: 1 reproduction region");
+  });
+
+  test("a specimen on a mat is shown whole without counting as letterboxed (audit/10)", () => {
+    const marked = checkDesign({ audits: [audit("specimen-marked", "desktop")], verbose: true });
+    const unmarked = checkDesign({
+      audits: [audit("specimen-unmarked", "desktop")],
+      verbose: true,
+    });
+    expect(find(unmarked, "media-crop")?.measured).toBe("1 letterboxed, 0 blurred fills");
+    expect(find(marked, "media-crop")?.status ?? "pass").toBe("pass");
+    expect(find(unmarked, "media-crop")?.fix).toContain("data-kesai-specimen");
+  });
+
+  test("spacing names its top off-grid values; a declared scale exempts them", () => {
+    const a = audit("specimen-marked", "desktop");
+    const plain = find(checkDesign({ audits: [a], verbose: true }), "spacing-scale");
+    expect(plain?.measured).toContain("top off-grid: 6px ×4, 10px ×4, 15px ×2, 18px ×2");
+    const declared = find(
+      checkDesign({ audits: [a], specs: { spacing: [6, 10] }, verbose: true }),
+      "spacing-scale",
+    );
+    expect(declared?.measured).toContain("top off-grid: 15px ×2, 18px ×2");
+    expect(declared?.measured).toContain("18.2% off the 4px grid");
+  });
+
+  test("a page review is decided by measurements; a design review names what's missing in one line", () => {
+    const a = audit("readability-good", "desktop");
+    const design = checkDesign({ audits: [a] });
+    const process = ["References", "Character", "Shape", "Composition", "Decisions"];
+    for (const p of process) expect(design.missing.join("\n")).toContain(`${p}:`);
+    const page = checkDesign({ audits: [a], review: "page" });
+    for (const p of process) expect(page.missing.join("\n")).not.toContain(`${p}:`);
+    expect(page.suggested?.join(" ")).toContain(
+      `Design inputs (not needed for a page review): ${process.join(", ")}`,
+    );
+    // With no failures, only uncovered viewports can hold the verdict back.
+    const clean = { ...page, findings: [] };
+    expect(clean.missing).toEqual(["Phone audit (390×844)."]);
+    // The INCOMPLETE line itself names what's missing.
+    const zero = checkDesign({ audits: [a], review: "page", exceptions: [] });
+    if (zero.verdict === "incomplete")
+      expect(renderCheckResult(zero).split("\n")[0]).toContain("but missing: Phone audit");
+  });
+
+  test("a positioned tooltip isn't text overflow, but still counts when it widens the page (audit/11)", () => {
+    // Real Chromium: a [data-tip] link with its absolute ::after shown, a 60px label holding
+    // 247px of text, and a right-edge tooltip that pushes the page 60px wide.
+    const f = find(
+      checkDesign({ audits: [audit("tooltip-overflow", "desktop")], verbose: true }),
+      "overflow",
+    );
+    const ev = f?.evidence?.join("\n") ?? "";
+    expect(f?.status).toBe("fail");
+    expect(ev).toContain("span.tight");
+    expect(ev).not.toContain("p:nth-of-type(1) > a");
+    expect(ev).toContain(
+      "a.edge [1320,8 120×24]::after/::before (tooltip) widens the page by 60px",
+    );
+  });
+
+  test("the clean twin passes every readability check", () => {
+    const r = checkDesign({ audits: [good], verbose: true });
+    for (const id of [
+      "line-length",
+      "label-gap",
+      "repeated-text",
+      "empty-truth",
+      "media-crop",
+      "side-panel",
+      "disclosure-summary",
+      "copy-command",
+    ])
+      expect(find(r, id)?.status).toBe("pass");
+    // An explicit comparison shown twice is not a repeat (it was in the bad page too).
+    expect(JSON.stringify(find(checkDesign({ audits: [bad] }), "repeated-text"))).not.toContain(
+      "original 7 of 9",
+    );
+  });
+
+  test("anchor-to-action: a first-viewport jump link satisfies the primary action", () => {
+    const r = checkDesign({ audits: [bad], primaryAction: "Copy install command", verbose: true });
+    expect(find(r, "primary-action")?.status).toBe("pass");
+    expect(find(r, "primary-action")?.measured).toContain('"Install" in the first viewport');
+  });
+
+  test("type scale: steps on the declared token scale are not near-duplicates", () => {
+    const sized = base({
+      type: {
+        ...JSON.parse(base()).type,
+        sizes: [
+          [16, 900],
+          [15, 700],
+          [14, 500],
+          [13, 300],
+          [20, 100],
+        ],
+      },
+    });
+    const free = find(checkDesign({ audits: [sized], verbose: true }), "type-scale");
+    expect(free?.measured).toContain("near-duplicate");
+    const declared = find(
+      checkDesign({ audits: [sized], specs: { typeSizes: [13, 14, 15, 16, 20] }, verbose: true }),
+      "type-scale",
+    );
+    expect(declared?.status).toBe("pass");
+    const off = find(
+      checkDesign({ audits: [sized], specs: { typeSizes: [14, 16, 20] }, verbose: true }),
+      "type-scale",
+    );
+    expect(off?.measured).toContain("off your scale: 13/15px");
+  });
+
+  test("targets: WCAG 2.2 spacing exception, and 44px on phone only for controls", () => {
+    // Two 16px buttons 4px apart fail; an isolated 16px link passes; a 36px button warns on
+    // phone; 30px chips (links) are not counted against 44px.
+    const t = JSON.parse(audit("readability-targets", "phone")).targets;
+    expect(t).toMatchObject({ under24: 2, under44: 1 });
+    expect(t.examples).toEqual(['16×16 button "a"', '16×16 button "b"']);
+  });
+
+  test("audits from audit v7 skip the readability checks", () => {
+    const old = JSON.parse(bad);
+    delete old.read;
+    const r = checkDesign({ audits: [JSON.stringify(old)], verbose: true });
+    for (const id of ["line-length", "label-gap", "empty-truth", "copy-command"])
+      expect(find(r, id)).toBeUndefined();
+  });
+});
+
+describe("visual quality gate (playbook v3.9, audit/12 + screenshot probe)", () => {
+  // Real Chromium: one good page and one with every flaw planted, each captured at 1440 and 390,
+  // light and dark, plus 1440 with prefers-reduced-motion, all with the screenshot probe.
+  const QUALITY = ["desktop", "desktop-dark", "phone", "phone-dark", "desktop-reduced"];
+  const sweep = (name: string) =>
+    QUALITY.map((v) => readFileSync(join(FIX, "audits", `quality-${name}.${v}.json`), "utf8"));
+  const NEW = [
+    "state-delta",
+    "focus-order",
+    "apca-contrast",
+    "invisible-borders",
+    "image-blowout",
+    "reduced-motion",
+    "focal-point",
+    "vertical-rhythm",
+    "image-scale",
+    "alignment",
+    "heading-breaks",
+  ];
+  const good = checkDesign({ audits: sweep("good"), review: "page", verbose: true });
+  const bad = checkDesign({ audits: sweep("bad"), review: "page", verbose: true });
+
+  test("the good page passes every new rule in every width, theme and motion setting", () => {
+    for (const id of NEW) expect([id, findId(good, id)?.status]).toEqual([id, "pass"]);
+    expect(good.summary.fail).toBe(0);
+    expect(
+      good.byViewport?.every((v) => !v.fail.length && v.warn.every((id) => !NEW.includes(id))),
+    ).toBe(true);
+  });
+
+  test("the bad page fails or warns on every planted flaw, with evidence", () => {
+    expect(ids(bad, "fail")).toEqual(
+      expect.arrayContaining(["state-delta", "focus-order", "invisible-borders", "reduced-motion"]),
+    );
+    expect(ids(bad, "warn")).toEqual(
+      expect.arrayContaining([
+        "apca-contrast",
+        "image-blowout",
+        "focal-point",
+        "vertical-rhythm",
+        "image-scale",
+        "alignment",
+        "heading-breaks",
+      ]),
+    );
+    const ev = (id: string) => findId(bad, id)?.evidence?.join("\n") ?? "";
+    expect(ev("focus-order")).toContain('Tab jumps back: a "Jump" → a "Learn more"');
+    expect(ev("focus-order")).toContain("row-reverse");
+    expect(ev("apca-contrast")).toContain("Lc 26");
+    expect(ev("vertical-rhythm")).toContain("84px vs 92px");
+    expect(ev("alignment")).toContain("x=200 vs p.indent");
+    expect(ev("heading-breaks")).toContain('nothing after h3 "Lonely heading"');
+    expect(ev("reduced-motion")).toContain("span.spin animates transform");
+    expect(findId(bad, "image-blowout")?.where).toEqual(["phone 390×844 dark"]);
+  });
+
+  test("dark-only flaws are pinned to the dark viewports in the per-width verdict", () => {
+    const by = new Map(bad.byViewport?.map((v) => [v.viewport, v]));
+    expect(by.get("desktop 1440×900 dark")?.fail).toContain("invisible-borders");
+    expect(by.get("desktop 1440×900 light")?.fail).not.toContain("invisible-borders");
+    expect(by.get("desktop 1440×900 light reduced-motion")?.fail).toContain("reduced-motion");
+    expect(renderCheckResult(bad)).toContain("By viewport: desktop 1440×900 light FIX (");
+  });
+
+  test("without a probe the new pixel rules skip and the result suggests --matrix", () => {
+    const r = checkDesign({
+      audits: [audit("readability-good", "desktop")],
+      review: "page",
+      verbose: true,
+    });
+    for (const id of ["state-delta", "image-blowout", "reduced-motion", "focal-point"])
+      expect(findId(r, id)).toBeUndefined();
+    expect(r.suggested?.join(" ")).toContain("--matrix");
+    expect(r.byViewport).toBeUndefined();
+  });
+});
+
+describe("audit/11 calibration bugs from the /sites pages", () => {
+  test("a tooltip on a link inside a paragraph, with an allow-discrete display transition, isn't text overflow", () => {
+    const r = checkDesign({
+      audits: [audit("tooltip-discrete", "desktop"), audit("tooltip-discrete", "phone")],
+      verbose: true,
+    });
+    const f = findId(r, "overflow");
+    const ev = f?.evidence?.join("\n") ?? "";
+    expect(ev).not.toContain("content 416px");
+    expect(f?.measured).not.toContain("text elements overflow");
+    // Page widening by the tooltip at 390px is real and still reported.
+    expect(ev).toContain("(tooltip) widens the page by 50px");
+  });
+
+  test("an on-grid scale with too many steps says so and lists them, never '0% off the grid'", () => {
+    const f = findId(
+      checkDesign({ audits: [audit("spacing-steps", "desktop")], verbose: true }),
+      "spacing-scale",
+    );
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toContain(
+      "18 distinct steps (4/8/12/16/20/24/28/32/36/40/44/48/56/64/72/80/96/112px)",
+    );
+    expect(f?.measured).not.toContain("0% off");
+    expect(f?.fix).toContain("Merge to 5–8 steps");
+  });
+
+  test("inline links in running text are exempt from the 44px phone target; standalone controls aren't", () => {
+    const f = findId(
+      checkDesign({ audits: [audit("inline-links", "phone")], verbose: true }),
+      "targets",
+    );
+    expect(f?.status).toBe("warn");
+    expect(f?.measured).toBe(
+      '3 controls under 44px on phone (60×32 button "Copy", 63×32 button "Share", 68×32 button "Export")',
+    );
+  });
+});
+
 describe("playbook content", () => {
   test("every tell maps to real checks and every pattern to real tells", () => {
     expect(TELLS.length).toBe(30);
@@ -516,8 +808,18 @@ describe("playbook content", () => {
       audits: [
         base({ vp: { w: 1440, h: 900 } }),
         base({ vp: { w: 820, h: 1180 } }),
-        base({ vp: { w: 390, h: 844 } }),
+        // The table fixture's phone stand-in: its 32px desktop buttons grown to 44px on touch.
+        base({
+          vp: { w: 390, h: 844 },
+          targets: { n: 8, under24: 0, under44: 0, examples: [], examples44: [] },
+          gate: {
+            ...JSON.parse(audit("strong-table", "desktop")).gate,
+            primary44: { n: 0, examples: [] },
+          },
+        }),
       ],
+      // The fixture's 12px initials marks: a project override of the 13px website floor.
+      textFloorPx: 12,
       pattern: "pricing",
       references: ["linear/pricing"],
       states: ["monthly", "yearly: n/a - no yearly billing", "phone"],
@@ -544,8 +846,10 @@ describe("playbook content", () => {
   test("default view stays compact and points at find_references with a fallback", () => {
     for (const p of PATTERNS) {
       const text = renderPlaybook({ pattern: p, auditUrl: "https://mcp.test/design/audit.js" });
-      // ~4K tokens: v3 added Character, v3.2 Shape, v3.4 Composition; keep new text in sections, not the default view.
-      expect(text.length).toBeLessThan(16_000);
+      // ~4K tokens: v3 added Character, v3.2 Shape, v3.4 Composition, v3.6 the readability
+      // principles (flagship first, headings above content, ~65ch, data truth); keep new text in
+      // sections, not the default view.
+      expect(text.length).toBeLessThan(17_000);
       expect(text).toContain(`find_references({ pattern: "${PATTERN_GUIDES[p].refs.pattern ?? p}"`);
       expect(text).toContain("get_site");
       expect(text).toContain("https://mcp.test/design/audit.js");
@@ -572,8 +876,11 @@ describe("playbook content", () => {
     expect(AUDIT_SCRIPT).not.toContain("__name");
     // Served from auditUrl; the inline copy is only a fallback. Overlap/clipping sampling grew it.
     // v3.4 added chart spill and entity marks, v3.5 label collisions, explainers, same marks,
-    // v3.6 added region scoping, data-kesai-ignore, wider scroll cues and false-positive guards.
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    // v3.6 (audit/8) readability: measure, label gap, repeats, empty truth, media, panels, commands.
+    // audit/11 measures elements without their positioned tooltips (+~1K).
+    // v3.7 (main) added region scoping, data-kesai-ignore, wider scroll cues and guards.
+    // audit/12 adds APCA, invisible borders, rhythm, image scale, alignment and heading breaks (+~7K).
+    expect(AUDIT_SCRIPT.length).toBeLessThan(100_000);
   });
 });
 
@@ -914,6 +1221,164 @@ describe("per-role shape specs and spec-type tolerances (playbook v3.7)", () => 
   });
 });
 
+describe("design-lead gate (audit/12): what a reviewer caught that the rules passed", () => {
+  const strong = JSON.parse(audit("strong-table", "desktop")) as Audit;
+  const gate = (g: Record<string, unknown>, over: Audit = {}) =>
+    base({ ...over, gate: { ...strong.gate, ...g } as Audit["gate"] });
+  const one = (audits: string[], extra: Partial<CheckInput> = {}) =>
+    checkDesign({ audits, review: "page", verbose: true, ...extra });
+  const status = (r: ReturnType<typeof checkDesign>, id: string) => findId(r, id)?.status;
+
+  test("the clean strong screens pass every gate rule", () => {
+    for (const id of ["flat-headings", "cut-copy", "stills", "edgeless-surfaces", "said-twice"])
+      expect([id, status(run("strong-table", { verbose: true }), id)]).not.toEqual([id, "fail"]);
+  });
+
+  test("h2 at body size fails on Kesai's own UI and websites; a dense app's panel titles only warn", () => {
+    const flat = {
+      flatHeads: { n: 4, same: 0, h2: 4, body: 15, examples: ['15px 600 h2 "Get it"'] },
+    };
+    expect(status(one([gate(flat)], { house: true }), "flat-headings")).toBe("fail");
+    expect(status(one([gate(flat)], { mode: "website" }), "flat-headings")).toBe("fail");
+    expect(status(one([gate(flat)]), "flat-headings")).toBe("pass");
+    const same = { flatHeads: { ...flat.flatHeads, same: 2 } };
+    expect(status(one([gate(same)]), "flat-headings")).toBe("warn");
+  });
+
+  test("the 13px floor wins over a token scale that lists 11px, and the floor is recorded", () => {
+    const tiny = gate({ sub13: { chars: 3, examples: ['11px kbd.keycap [12,40 18×16] "⌘K"'] } });
+    const r = one([tiny], { house: true, specs: { typeSizes: [11, 12, 13, 15, 20] } });
+    expect(status(r, "min-text-size")).toBe("fail");
+    expect(findId(r, "min-text-size")?.evidence?.[0]).toContain("kbd.keycap");
+    expect(r.textFloor).toEqual({ px: 13, from: "default" });
+    const own = one([base()], { textFloorPx: 12 });
+    expect(own.textFloor).toEqual({ px: 12, from: "project" });
+    expect(renderCheckResult(own)).toContain("Text floor: 12px (project override");
+  });
+
+  test("a cut command fails even with a title; a cut caption warns", () => {
+    const cmd = { cutCopy: { n: 1, examples: ['code "npx shadcn add …" cut at 300 of 520px'] } };
+    expect(status(one([gate(cmd)]), "cut-copy")).toBe("fail");
+    const cap = {
+      cutCopy: { n: 0, examples: [] },
+      cutCaptions: { n: 1, examples: ["figcaption"] },
+    };
+    expect(status(one([gate(cap)]), "cut-copy")).toBe("warn");
+  });
+
+  test("a blank still fails; a mismatched pair warns", () => {
+    const blank = base({
+      probe: { stills: { checked: 2, blank: 1, examples: ['img "stage" is 99.6% one colour'] } },
+    } as Audit);
+    expect(status(one([blank]), "stills")).toBe("fail");
+    const pair = { pairs: { n: 1, examples: ["img 1400×1205 beside img 1296×1107"] } };
+    expect(status(one([gate(pair)]), "stills")).toBe("warn");
+  });
+
+  test("an anchor that jumps over a screen is not the primary action", () => {
+    const far = gate({ jumps: [["Get it", 1648]], filled: 1 });
+    expect(status(one([far], { mode: "website" }), "primary-action")).toBe("fail");
+    expect(status(one([far], { primaryAction: "Get it" }), "primary-action")).toBe("fail");
+    const near = gate({ jumps: [["Get it", 400]], filled: 1 });
+    expect(status(one([near], { mode: "website" }), "primary-action")).toBe("pass");
+  });
+
+  test("far controls warn at 1440 and are skipped at phone width", () => {
+    const g = { farControls: { n: 1, examples: ["div[role=radiogroup] span 1008px"] } };
+    expect(status(one([gate(g)]), "far-controls")).toBe("warn");
+    expect(findId(one([gate(g, { vp: { w: 390, h: 844 } })]), "far-controls")).toBeUndefined();
+  });
+
+  test("label columns, said-twice and edgeless dark surfaces warn", () => {
+    const r = one([
+      gate({
+        labelCols: { lists: 3, xs: [397, 364, 369] },
+        twice: { n: 1, examples: ['"Fixes" then "Fixes 2 issues"'] },
+        surfaces: { n: 1, examples: ["figure fill 0.122 on 0.141 OKLCH L, no edge"] },
+      }),
+    ]);
+    expect(status(r, "label-columns")).toBe("warn");
+    expect(findId(r, "label-columns")?.measured).toContain("397/364/369px");
+    expect(status(r, "said-twice")).toBe("warn");
+    expect(status(r, "edgeless-surfaces")).toBe("warn");
+  });
+
+  test("touch widths fail on more than 5 small controls or any small filled action", () => {
+    const t = (w: number, under44: number, p44: number) =>
+      status(
+        one([
+          gate(
+            { primary44: { n: p44, examples: [] } },
+            { vp: { w, h: 900 }, targets: { n: 9, under24: 0, under44, examples: [] } },
+          ),
+        ]),
+        "targets",
+      );
+    expect(t(768, 6, 0)).toBe("fail");
+    expect(t(390, 0, 1)).toBe("fail");
+    expect(t(390, 5, 0)).toBe("warn");
+    expect(t(1024, 9, 3)).toBe("pass");
+  });
+
+  test("an unmarked kit demo gets one finding and nothing else", () => {
+    const demo = base({ url: "http://localhost:3421/demo/", scope: {} } as Audit);
+    const r = checkDesign({ audits: [demo] });
+    expect(r.findings.map((f) => f.id)).toEqual(["reproduction-unmarked"]);
+    expect(r.findings[0]?.fix).toContain('data-kesai-reproduction="<site>/<part>"');
+    const marked = base({
+      url: "http://localhost:3421/demo/",
+      scope: { reproduction: { regions: 1, names: ["twenty/command-menu"], share: 950 } },
+    } as Audit);
+    expect(
+      checkDesign({ audits: [marked] }).findings.some((f) => f.id === "reproduction-unmarked"),
+    ).toBe(false);
+  });
+
+  test("a not-found page's own 404 document is not a console error", () => {
+    const nf = base({ url: "http://x.test/sites/nope", resources: { failed: 0, examples: [] } });
+    const doc404 = {
+      type: "error",
+      text: "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      url: "http://x.test/sites/nope",
+    };
+    expect(status(one([nf], { console: [doc404] }), "console-errors")).toBe("pass");
+    const asset = { ...doc404, url: "http://x.test/assets/app.js" };
+    expect(status(one([nf], { console: [asset] }), "console-errors")).toBe("fail");
+  });
+
+  test("pages that contradict each other fail the site pass", () => {
+    const page = (url: string, claims: Record<string, unknown>) =>
+      JSON.parse(
+        gate({ claims: { empty: [], counts: [], items: 0, ...claims } }, { url } as Audit),
+      ) as Audit;
+    const index = page("http://x.test/compare", { empty: ["No comparisons published yet"] });
+    const child = page("http://x.test/compare/command-menu", {
+      items: 45,
+      counts: [[38, "libraries"]],
+    });
+    const f = checkSite([index, child]);
+    expect(f?.status).toBe("fail");
+    expect(f?.evidence?.[0]).toContain(
+      '/compare says "No comparisons published yet" but /compare/command-menu shows 45 items',
+    );
+    const zero = page("http://x.test/sites", { counts: [[0, "libraries"]] });
+    expect(checkSite([zero, child])?.evidence?.join(" ")).toContain(
+      "/sites counts 0 but /compare/command-menu says 38 libraries",
+    );
+    expect(checkSite([child])).toBeNull();
+    // In check_design, several pages bring the site pass in and name each audit by its path.
+    const r = checkDesign({
+      audits: [JSON.stringify(index), JSON.stringify(child)],
+      review: "page",
+    });
+    expect(r.findings.some((x) => x.id === "site-claims")).toBe(true);
+    expect(r.byViewport?.map((v) => v.viewport.split(" ")[0])).toEqual([
+      "/compare",
+      "/compare/command-menu",
+    ]);
+  });
+});
+
 describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook v3.8)", () => {
   const makeAudit = (
     // biome-ignore lint/suspicious/noExplicitAny: unit tests mutate individual audit fields
@@ -927,10 +1392,10 @@ describe("wave 3 anti-slop checks, visual appeal & playbook precision (playbook 
   };
 
   test("version and count invariants stay in sync", () => {
-    expect(CHECK_COUNT).toBe(66);
-    expect(CHECK_IDS.length).toBe(66);
-    expect(AUDIT_VERSION).toBe("kesai-audit/8");
-    expect(PLAYBOOK_VERSION).toBe("2026-12-07.v3.9");
+    expect(CHECK_COUNT).toBe(92);
+    expect(CHECK_IDS.length).toBe(92);
+    expect(AUDIT_VERSION).toBe("kesai-audit/14");
+    expect(PLAYBOOK_VERSION).toBe("2026-12-08.v3.13");
     expect(TELLS.length).toBe(30);
     expect(CHECK_IDS).toContain("visual-appeal");
   });
@@ -1387,7 +1852,7 @@ describe("Wave A.1: truthful selfReport, bounded shares, and check IDs", () => {
 
     expect(AUDIT_SCRIPT).toContain("Math.min(1000");
     expect(AUDIT_SCRIPT).toContain('shareUnit:"permille"');
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(100_000);
   });
 
   test("renderCheckResult prints finding titles beside check IDs and default playbook surfaces tell check IDs", () => {
@@ -1482,8 +1947,8 @@ describe("Wave A.2: focus-visible, settle coverage, DOM edge cases, and selector
     expect(renderCheckResult(r)).toContain("shadow DOM");
   });
 
-  test("audit script stays under 70k cap, parses cleanly, and includes Wave A.2 guards", () => {
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+  test("audit script stays under 100k cap, parses cleanly, and includes Wave A.2 guards", () => {
+    expect(AUDIT_SCRIPT.length).toBeLessThan(100_000);
     expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
     expect(AUDIT_SCRIPT).toContain("focusVisible");
     expect(AUDIT_SCRIPT).toContain("getAnimations");
@@ -1630,7 +2095,7 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
   });
 
   test("audit.js prioritizes non-chrome fold buttons (up to 24), ignores masked bullet runs in sepDots, and checks.ts honors session auditedScreens", () => {
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(100_000);
     expect(() => new Function(`return ${AUDIT_SCRIPT}`)).not.toThrow();
     expect(AUDIT_SCRIPT).toContain("foldBtnLabels");
     expect(AUDIT_SCRIPT).toContain("slice(0,24)");
@@ -1649,7 +2114,7 @@ describe("Wave B: brand preservation, direction checkpoint, calibration overhaul
 
   test("text-economy surfaces long-line CSS selectors and section:checks states spacing/target thresholds", () => {
     expect(AUDIT_SCRIPT).toContain("longLineExamples");
-    expect(AUDIT_SCRIPT.length).toBeLessThan(70_000);
+    expect(AUDIT_SCRIPT.length).toBeLessThan(100_000);
 
     const a = JSON.parse(audit("strong-landing", "desktop"));
     a.text = {

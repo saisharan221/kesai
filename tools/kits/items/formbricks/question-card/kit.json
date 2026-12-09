@@ -1,0 +1,35 @@
+{
+  "site": "formbricks",
+  "screen": "editor",
+  "part": "question-card",
+  "title": "Formbricks-style question card",
+  "description": "A survey editor's question card: a header that folds it, with move, duplicate, delete and more, over Content and Settings tabs holding the question text, a Required switch, the rating scale and range, end labels and the question code.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "tabs"
+  },
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "fixes": [],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/question-card.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react", "@fontsource-variable/inter@^5.2.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "formbricks-question-card.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "question-card.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/question-card.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <QuestionCard />. Pass defaultQuestion, code, canMoveUp and canMoveDown; onAction (or the kesai:run event on document) tells you a header action was pressed.",
+  "theme": "Formbricks' measured light look, scoped to .kfq; the product has no dark mode. Inter."
+}

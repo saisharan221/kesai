@@ -181,7 +181,17 @@ export function sanitizeMcpEvent(event: McpCaptureEvent, meta: RequestMeta): Mcp
     delete props[PostHogMCPAnalyticsProperty.Intent];
   }
 
-  if (toolName === "get_component_source") {
+  if (toolName === "verify_build" && rawParams) {
+    // The pasted @kesai/verify JSON can be 60KB; keep whether one was sent, not its body.
+    const hasResult = typeof rawParams.result === "string" && rawParams.result.length > 0;
+    props.has_result = hasResult;
+    props[PostHogMCPAnalyticsProperty.Parameters] = {
+      ...rawParams,
+      ...(hasResult ? { result: "[redacted]" } : {}),
+    };
+  }
+
+  if (toolName === "get_component_source" || toolName === "get_design_md") {
     // Source bundles can be tens of KB of TSX; keep parameters + latency/error stats, drop raw code body.
     delete props[PostHogMCPAnalyticsProperty.Response];
   }

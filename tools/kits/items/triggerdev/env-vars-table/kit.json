@@ -1,0 +1,50 @@
+{
+  "site": "triggerdev",
+  "screen": "environment-variables",
+  "part": "env-vars-table",
+  "title": "Trigger.dev environment variables table",
+  "description": "Keys with hidden values, environment and last change, with row selection.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/geist@^5.2.8"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "triggerdev-env-vars-table-icons.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-env-vars-table.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-env-vars-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/triggerdev-env-vars-table.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your variables; open one in onOpen.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx",
+    "apps/webapp/app/components/primitives/Table.tsx",
+    "apps/webapp/app/tailwind.css"
+  ]
+}

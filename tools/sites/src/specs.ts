@@ -185,6 +185,24 @@ export function labToRgb(L: number, a: number, b: number): Rgb {
  * Computed colours as rgb: `rgb()`/`rgba()`, `#rrggbb`, `oklch()`/`oklab()` (Tailwind 4),
  * `lab()`/`lch()` and `color(srgb …)`. Mostly transparent colours (alpha under 0.5) are ignored.
  */
+/** display-p3 (gamma-encoded, 0–1) to sRGB, via linear light; out-of-gamut values are clipped. */
+export function displayP3ToRgb(r: number, g: number, b: number): Rgb {
+  const lin = (v: number) => {
+    const a = Math.abs(v);
+    return Math.sign(v) * (a <= 0.04045 ? a / 12.92 : ((a + 0.055) / 1.055) ** 2.4);
+  };
+  const enc = (v: number) => {
+    const c = Math.min(1, Math.max(0, v));
+    return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055) * 255);
+  };
+  const [R, G, B] = [lin(r), lin(g), lin(b)];
+  return {
+    r: enc(1.2249401 * R - 0.2249404 * G),
+    g: enc(-0.0420569 * R + 1.0420571 * G),
+    b: enc(-0.0196376 * R - 0.0786361 * G + 1.0982735 * B),
+  };
+}
+
 export function parseColor(css: string): Rgb | null {
   const value = css.trim();
   const ok =
@@ -217,6 +235,16 @@ export function parseColor(css: string): Rgb | null {
     if (alphaOf(srgb[4]) < 0.5) return null;
     const v = (n: string | undefined) => Math.round(Math.min(1, Math.max(0, Number(n))) * 255);
     return { r: v(srgb[1]), g: v(srgb[2]), b: v(srgb[3]) };
+  }
+  // Chrome reports colours authored in display-p3 (or computed from one) in that space. Unparsed,
+  // they fell through to the "nothing painted, so white" fallback: a dark page measured as white.
+  const p3 =
+    /^color\(display-p3\s+([-\d.e]+)\s+([-\d.e]+)\s+([-\d.e]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/i.exec(
+      value,
+    );
+  if (p3) {
+    if (alphaOf(p3[4]) < 0.5) return null;
+    return displayP3ToRgb(Number(p3[1]), Number(p3[2]), Number(p3[3]));
   }
   const hex = /^#([0-9a-f]{6})$/i.exec(value);
   if (hex?.[1]) {
@@ -394,7 +422,9 @@ export function summarizeSamples(samples: StyleSamples): ScreenSpecs {
       const share = (n: number) =>
         samples.spacing.filter((v) => v % n === 0).length / samples.spacing.length;
       const grid = share(8) >= 0.85 ? 8 : share(4) >= 0.85 ? 4 : undefined;
-      if (grid) {
+      // Declared only when every listed value is on it: a frequent off-grid step (6px) means
+      // the interface is not on that grid, whatever share of the rest is.
+      if (grid && spacing.every((v) => v % grid === 0)) {
         specs.grid = grid;
         specs.method.grid = "dom";
       }

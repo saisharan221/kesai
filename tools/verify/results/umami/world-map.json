@@ -1,0 +1,626 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "map-tab-stops",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "map-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "country-data-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "country-hover-tooltip",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 1
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.98
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.95
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 753,
+            "h": 632
+          },
+          "original": {
+            "w": 753,
+            "h": 632
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 753,
+            "h": 632
+          },
+          "original": {
+            "w": 753,
+            "h": 632
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 366,
+            "h": 275
+          },
+          "original": {
+            "w": 366,
+            "h": 275
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 753,
+            "h": 632
+          },
+          "original": {
+            "w": 753,
+            "h": 632
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 753,
+            "h": 632
+          },
+          "original": {
+            "w": 753,
+            "h": 632
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T21:06:24.972Z",
+  "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/umami/world-map/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/world-map/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/umami/world-map/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/umami/world-map/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/umami/world-map/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 1,
+      "total": 4,
+      "checks": [
+        {
+          "id": "map-tab-stops",
+          "pass": false,
+          "note": "177 tab stops inside the map: one per country",
+          "kind": "keyboard"
+        },
+        {
+          "id": "map-named",
+          "pass": false,
+          "note": "The map has no image role or no name",
+          "kind": "keyboard"
+        },
+        {
+          "id": "country-data-reachable",
+          "pass": false,
+          "note": "No country's visitors are in the map's text: only a pointer tooltip shows them",
+          "kind": "keyboard"
+        },
+        {
+          "id": "country-hover-tooltip",
+          "pass": true,
+          "kind": "keyboard"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.99,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 1
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 1
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 753,
+              "h": 632
+            },
+            "original": {
+              "w": 753,
+              "h": 632
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 753,
+              "h": 632
+            },
+            "original": {
+              "w": 753,
+              "h": 632
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 366,
+              "h": 275
+            },
+            "original": {
+              "w": 366,
+              "h": 275
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 753,
+              "h": 632
+            },
+            "original": {
+              "w": 753,
+              "h": 632
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 753,
+              "h": 632
+            },
+            "original": {
+              "w": 753,
+              "h": 632
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-07T04:53:16.553Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=umami/world-map",
+      "checkedAt": "2026-12-07T21:06:24.972Z",
+      "kitHash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "map-tab-stops",
+            "pass": true,
+            "observed": {
+              "stops": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "map-named",
+            "pass": true,
+            "observed": {
+              "role": "img",
+              "name": "Visitors by country"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "country-data-reachable",
+            "pass": true,
+            "observed": {
+              "text": "Visitors by country Visitors by country Country Visitors France 8 India 8 United Kingdom 8 Sweden 7 Japan 6 Netherlands 6 Germany 5 Canada 5 United States 3 Brazil 2"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "country-hover-tooltip",
+            "pass": true,
+            "observed": {
+              "tip": "Germany: 5 visitors"
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 98,
+            "structure": 0.995,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 275
+              },
+              "original": {
+                "w": 366,
+                "h": 275
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.963,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 95,
+            "structure": 0.966,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-into-the-map",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T21:06:28.996Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3040/websites/00000000-0000-4000-8000-00000000a002",
+      "checkedAt": "2026-12-07T04:53:16.553Z",
+      "behaviour": {
+        "passed": 1,
+        "total": 4,
+        "checks": [
+          {
+            "id": "map-tab-stops",
+            "pass": false,
+            "note": "177 tab stops inside the map: one per country",
+            "observed": {
+              "stops": 177
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "map-named",
+            "pass": false,
+            "note": "The map has no image role or no name",
+            "observed": {
+              "role": null,
+              "name": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "country-data-reachable",
+            "pass": false,
+            "note": "No country's visitors are in the map's text: only a pointer tooltip shows them",
+            "observed": {
+              "text": ""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "country-hover-tooltip",
+            "pass": true,
+            "observed": {
+              "tip": "Germany: 5 visitors"
+            },
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 366,
+                "h": 275
+              },
+              "original": {
+                "w": 366,
+                "h": 275
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.999,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 100,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 753,
+                "h": 632
+              },
+              "original": {
+                "w": 753,
+                "h": 632
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-into-the-map",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T04:48:59.703Z"
+      }
+    }
+  ]
+}

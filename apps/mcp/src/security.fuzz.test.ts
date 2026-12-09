@@ -51,6 +51,12 @@ describe("security & parser property-based fuzz tests", () => {
     );
   });
 
+  test("searchTokenGroups treats Object.prototype keys as plain words", () => {
+    for (const word of ["__proto__", "constructor", "toString", "hasOwnProperty"]) {
+      expect(searchTokenGroups(word)).toEqual([[word.toLowerCase()]]);
+    }
+  });
+
   test("stripUrlQueryAndFragment and validateRawAudit handle arbitrary input without throwing or keeping queries", () => {
     fc.assert(
       fc.property(fc.string({ maxLength: 400 }), (raw) => {

@@ -15,3 +15,35 @@
     padding-left: var(--sidebar-w);
   }
 }
+
+/* The part inside its product's screenshot (PartHero): a soft blue light rather than a border.
+   Layered, tightest first: hairline, halo, bloom, wide ambient, then the dimming of everything
+   else underneath. Sizes follow the screenshot (cqw), so a phone gets a smaller bloom. Shadows
+   only: no effect on layout. */
+.part-glow {
+  border-radius: clamp(5px, 1cqw, 10px);
+  box-shadow:
+    0 0 0 1px rgb(147 187 255 / 0.85),
+    0 0 0 clamp(2px, 0.4cqw, 4px) rgb(76 141 255 / 0.22),
+    0 0 clamp(8px, 1.8cqw, 18px) clamp(1px, 0.3cqw, 3px) rgb(61 126 255 / 0.5),
+    0 0 clamp(24px, 6cqw, 60px) clamp(4px, 1cqw, 10px) rgb(56 108 255 / 0.32),
+    0 0 0 200vmax rgb(8 12 28 / 0.26);
+}
+/* A faint inner light along the edge, over the screenshot. */
+.part-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    inset 0 0 clamp(8px, 1.6cqw, 16px) rgb(96 155 255 / 0.14);
+}
+:root:not([data-theme="light"]) .part-glow {
+  box-shadow:
+    0 0 0 1px rgb(150 190 255 / 0.7),
+    0 0 0 clamp(2px, 0.4cqw, 4px) rgb(76 141 255 / 0.2),
+    0 0 clamp(8px, 1.8cqw, 18px) clamp(1px, 0.3cqw, 3px) rgb(66 130 255 / 0.5),
+    0 0 clamp(24px, 6cqw, 60px) clamp(4px, 1cqw, 10px) rgb(60 112 255 / 0.34),
+    0 0 0 200vmax rgb(0 0 0 / 0.4);
+}

@@ -1,0 +1,628 @@
+{
+  "capturedAt": "2026-12-07T04:39:12.041Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/components/general/filter-pill.tsx",
+      "line": 65,
+      "component": "FilterPill",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/filter-pill.tsx#L65",
+      "text": "export const FilterPill = (props: FilterPillProps) => {"
+    },
+    "tagged": {
+      "path": "apps/remix/app/components/general/filter-pill.tsx",
+      "line": 167,
+      "component": "FilterPill",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/filter-pill.tsx#L167",
+      "element": "span",
+      "text": "<span className=\"ml-auto pl-4 text-muted-foreground text-xs\">{option.trailing}</span>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "documents.status-filter.default.light.webp",
+      "box": {
+        "x": 0.2333,
+        "y": 0.5089,
+        "w": 0.1556,
+        "h": 0.2778
+      },
+      "rect": {
+        "x": 344,
+        "y": 466,
+        "width": 208,
+        "height": 234
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfe",
+        "share": 0.939,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "documents.status-filter.default.dark.webp",
+      "box": {
+        "x": 0.2333,
+        "y": 0.5089,
+        "w": 0.1556,
+        "h": 0.2778
+      },
+      "rect": {
+        "x": 344,
+        "y": 466,
+        "width": 208,
+        "height": 234
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.807,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "documents.status-filter.default.phone.webp",
+      "box": {
+        "x": 0.4462,
+        "y": 0.5664,
+        "w": 0.5538,
+        "h": 0.2962
+      },
+      "rect": {
+        "x": 182,
+        "y": 486,
+        "width": 208,
+        "height": 234
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.92,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "documents.status-filter.hover.light.webp",
+      "box": {
+        "x": 0.2333,
+        "y": 0.5089,
+        "w": 0.1556,
+        "h": 0.2778
+      },
+      "rect": {
+        "x": 344,
+        "y": 466,
+        "width": 208,
+        "height": 234
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.938,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "documents.status-filter.hover.dark.webp",
+      "box": {
+        "x": 0.2333,
+        "y": 0.5089,
+        "w": 0.1556,
+        "h": 0.2778
+      },
+      "rect": {
+        "x": 344,
+        "y": 466,
+        "width": 208,
+        "height": 234
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.816,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the list is the part: default is its open state",
+    "selected": "not applicable: a pick closes the list and filters the table",
+    "focus": "not captured: focus lands on the popover itself, which shows no ring",
+    "empty": "not applicable: the statuses are fixed",
+    "loading": "not captured: the counts arrive with the page",
+    "error": "not applicable",
+    "filled": "not applicable: no search field",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "div",
+        "name": "Inbox0Pending3Completed2Canceled0Draft2Rejected1Expired0",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": false,
+      "note": "highlight \"1. Inbox0\" → \"1. Inbox0\"",
+      "observed": {
+        "from": "1. Inbox0",
+        "to": "1. Inbox0"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "1. Inbox0",
+        "back": "1. Inbox0"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row has focus, so a screen reader announces it",
+      "pass": false,
+      "note": "focus is not on the highlighted row",
+      "observed": {
+        "onRow": false,
+        "role": "dialog"
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter runs the highlighted row",
+      "pass": false,
+      "note": "Enter on the first row did nothing visible",
+      "observed": {
+        "url": "http://localhost:3070/t/harbourline/documents",
+        "closed": false
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "Status",
+        "src": "packages/ui/primitives/button.tsx:70"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The highlighted row shows a visible focus indicator",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_R_38qsj5_"
+        ]
+      }
+    ],
+    "passes": 19,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T04:39:02.353Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "list",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "list",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "list",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "list",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "list",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "list",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "list",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      {
+        "element": "list",
+        "property": "height",
+        "value": "234px"
+      },
+      {
+        "element": "list",
+        "property": "width",
+        "value": "208px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "row",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "row",
+        "property": "background",
+        "value": "#f1f5f9"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "198px"
+      },
+      {
+        "element": "row-hover",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "row-hover",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "row-hover",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row-hover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row-hover",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row-hover",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "row-hover",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "row-hover",
+        "property": "width",
+        "value": "198px"
+      },
+      {
+        "element": "count",
+        "property": "padding",
+        "value": "0px 0px 0px 16px",
+        "source": {
+          "path": "apps/remix/app/components/general/filter-pill.tsx",
+          "line": 167
+        }
+      },
+      {
+        "element": "count",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "apps/remix/app/components/general/filter-pill.tsx",
+          "line": 167
+        }
+      },
+      {
+        "element": "count",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "count",
+        "property": "lineHeight",
+        "value": "16px"
+      },
+      {
+        "element": "count",
+        "property": "color",
+        "value": "#64748b"
+      },
+      {
+        "element": "count",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "count",
+        "property": "width",
+        "value": "23.6px"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "list",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "list",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#a2e771",
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "property": "background",
+        "value": "#474747",
+        "variant": "dark"
+      },
+      {
+        "element": "row-hover",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "count",
+        "property": "color",
+        "value": "#d9d9d9",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "list",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:39:02.379Z",
+    "elements": [
+      {
+        "element": "list",
+        "rect": {
+          "x": 0.0618,
+          "y": 0.0557,
+          "w": 0.8764,
+          "h": 0.8886
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0829,
+          "y": 0.0747,
+          "w": 0.8343,
+          "h": 0.1215
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row-hover",
+        "rect": {
+          "x": 0.0829,
+          "y": 0.3177,
+          "w": 0.8343,
+          "h": 0.1215
+        },
+        "variant": "light"
+      },
+      {
+        "element": "count",
+        "rect": {
+          "x": 0.7841,
+          "y": 0.1051,
+          "w": 0.0993,
+          "h": 0.0608
+        },
+        "variant": "light"
+      },
+      {
+        "element": "list",
+        "rect": {
+          "x": 0.0618,
+          "y": 0.0557,
+          "w": 0.8764,
+          "h": 0.8886
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0829,
+          "y": 0.0747,
+          "w": 0.8343,
+          "h": 0.1215
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row-hover",
+        "rect": {
+          "x": 0.0829,
+          "y": 0.3177,
+          "w": 0.8343,
+          "h": 0.1215
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "count",
+        "rect": {
+          "x": 0.7841,
+          "y": 0.1051,
+          "w": 0.0993,
+          "h": 0.0608
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-enter",
+      "file": "recordings/documents.status-filter.open-arrow-enter.light.webm",
+      "frames": [
+        "recordings/documents.status-filter.open-arrow-enter.01.light.webp",
+        "recordings/documents.status-filter.open-arrow-enter.02.light.webp",
+        "recordings/documents.status-filter.open-arrow-enter.03.light.webp",
+        "recordings/documents.status-filter.open-arrow-enter.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the Status button"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next status"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next status"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6637
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-enter",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Status, not expanded, has popup dialog",
+          "dialog"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, Status, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:39:12.041Z"
+  },
+  "refusedHosts": []
+}

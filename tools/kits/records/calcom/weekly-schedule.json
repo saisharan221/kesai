@@ -1,0 +1,41 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "registryUrl": "http://localhost:3421/r/calcom/weekly-schedule.json",
+  "registryPath": "r/calcom/weekly-schedule.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/calcom/weekly-schedule.json",
+  "files": [
+    "components/calcom-weekly-schedule.tsx",
+    "tests/weekly-schedule.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "time-fields-named",
+      "note": "Each time field is a combobox named with its day and end: \"Monday start time\", \"Monday end time\" (\", range 2\" for extra ranges)."
+    },
+    {
+      "check": "buttons-named",
+      "note": "The icon buttons carry their names: \"Add time range for Monday\", \"Copy Monday's times\", \"Remove time range\"."
+    },
+    {
+      "check": "button-name",
+      "note": "axe button-name (critical) passes: no icon-only button is left without a name."
+    },
+    {
+      "check": "label",
+      "note": "axe label (critical) passes: every time field and copy-menu checkbox has a label."
+    }
+  ],
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "wiring": "Works unwired: <WeeklySchedule /> keeps its own value (Mon-Fri 09:00-17:00). Pass value and onChange to own it; weekStart, timeFormat, step and labels to adjust it.",
+  "theme": "Cal.com's measured light and dark looks as scoped --kws-* variables on the card and its menus; dark follows .dark on <html>, or the system setting when <html> has neither class.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/weekly-schedule.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:f53aa2544e6cc4c7f6c021343a4426f97e9e9de33fbebee4698f2b4903271e5f"
+}

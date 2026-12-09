@@ -1,0 +1,683 @@
+{
+  "capturedAt": "2026-12-07T03:01:15.484Z",
+  "instance": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx",
+      "line": 89,
+      "component": "OrderSummarySection",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx#L89",
+      "text": "export const OrderSummarySection = ({"
+    },
+    "tagged": {
+      "path": "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx",
+      "line": 222,
+      "component": "OrderSummarySection",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx#L222",
+      "element": "Container",
+      "text": "<Container className=\"divide-y divide-dashed p-0\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "order.order-summary.default.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.1664,
+        "w": 0.525,
+        "h": 0.7306
+      },
+      "rect": {
+        "x": 232,
+        "y": 157.796875,
+        "width": 740,
+        "height": 641.578125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.977,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "order.order-summary.default.dark.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.1664,
+        "w": 0.525,
+        "h": 0.7306
+      },
+      "rect": {
+        "x": 232,
+        "y": 157.796875,
+        "width": 740,
+        "height": 641.578125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#212124",
+        "share": 0.977,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "order.order-summary.default.phone.webp",
+      "box": {
+        "x": 0.0103,
+        "y": 0.2268,
+        "w": 0.9795,
+        "h": 0.7732
+      },
+      "rect": {
+        "x": 12,
+        "y": 199.390625,
+        "width": 366,
+        "height": 763.171875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.962,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "order.order-summary.open.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.1664,
+        "w": 0.525,
+        "h": 0.7662
+      },
+      "rect": {
+        "x": 232,
+        "y": 157.796875,
+        "width": 740,
+        "height": 673.578125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.977,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "order.order-summary.open.dark.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.1664,
+        "w": 0.525,
+        "h": 0.7662
+      },
+      "rect": {
+        "x": 232,
+        "y": 157.796875,
+        "width": 740,
+        "height": 673.578125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#212124",
+        "observed": "#212124",
+        "share": 0.977,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "hover": "not captured: nothing in the card changes under the pointer",
+    "focus": "not reachable: the card's one control, the shipping toggle, isn't focusable",
+    "selected": "not applicable",
+    "filled": "not applicable",
+    "loading": "not captured: the order arrives before the card paints",
+    "empty": "not applicable: an order has at least one line",
+    "error": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "toggle-focusable",
+      "check": "The shipping breakdown's toggle is a tab stop",
+      "pass": false,
+      "note": "the toggle is a div with a click handler and no tabindex or role: the keyboard can't reach it",
+      "observed": {
+        "tag": "div",
+        "role": null,
+        "tabIndex": -1
+      }
+    },
+    {
+      "id": "toggle-with-keyboard",
+      "check": "Enter or Space opens the shipping breakdown",
+      "pass": false,
+      "note": "neither Enter nor Space opened it",
+      "observed": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "id": "toggle-state-exposed",
+      "check": "The toggle says whether the breakdown is open",
+      "pass": false,
+      "note": "no aria-expanded: only the arrow's rotation shows it",
+      "observed": {
+        "expanded": null
+      }
+    },
+    {
+      "id": "lines-structured",
+      "check": "Line items are exposed as a list or table",
+      "pass": false,
+      "note": "lines and totals are divs in a grid: no table or list semantics tie a price to its line",
+      "observed": {
+        "tables": 0,
+        "lists": 0
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_1a_"
+        ]
+      }
+    ],
+    "passes": 10,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T03:01:10.090Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "card",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "card",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "card",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "card",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 1px 2px -1px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px"
+      },
+      {
+        "element": "card",
+        "property": "height",
+        "value": "641.6px"
+      },
+      {
+        "element": "card",
+        "property": "width",
+        "value": "740px"
+      },
+      {
+        "element": "heading",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "heading",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "heading",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#18181b"
+      },
+      {
+        "element": "heading",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "heading",
+        "property": "width",
+        "value": "72.7px"
+      },
+      {
+        "element": "line-item",
+        "property": "padding",
+        "value": "16px 24px",
+        "source": {
+          "path": "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx",
+          "line": 470
+        }
+      },
+      {
+        "element": "line-item",
+        "property": "gap",
+        "value": "normal 16px",
+        "source": {
+          "path": "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx",
+          "line": 470
+        }
+      },
+      {
+        "element": "line-item",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "line-item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "line-item",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "line-item",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "line-item",
+        "property": "height",
+        "value": "93.6px"
+      },
+      {
+        "element": "line-item",
+        "property": "width",
+        "value": "740px"
+      },
+      {
+        "element": "thumbnail",
+        "property": "radius",
+        "value": "4px",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx",
+          "line": 14
+        }
+      },
+      {
+        "element": "thumbnail",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "thumbnail",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "thumbnail",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "thumbnail",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "thumbnail",
+        "property": "background",
+        "value": "#fafafa",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx",
+          "line": 14
+        }
+      },
+      {
+        "element": "thumbnail",
+        "property": "border",
+        "value": "1px solid #e4e4e7",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx",
+          "line": 14
+        }
+      },
+      {
+        "element": "thumbnail",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "thumbnail",
+        "property": "width",
+        "value": "24px"
+      },
+      {
+        "element": "shipping-toggle",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "shipping-toggle",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "shipping-toggle",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "shipping-toggle",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "shipping-toggle",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "shipping-toggle",
+        "property": "width",
+        "value": "108.6px"
+      },
+      {
+        "element": "cost-row",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "cost-row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "cost-row",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "cost-row",
+        "property": "color",
+        "value": "#52525b"
+      },
+      {
+        "element": "cost-row",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "cost-row",
+        "property": "width",
+        "value": "692px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "property": "background",
+        "value": "#212124",
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.06) 0px -1px 0px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px, rgb(39, 39, 42) 0px 0px 0px 1px, rgba(0, 0, 0, 0.32) 0px 1px 2px 0px, rgba(0, 0, 0, 0.32) 0px 2px 4px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#f4f4f5",
+        "variant": "dark"
+      },
+      {
+        "element": "line-item",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "thumbnail",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "thumbnail",
+        "property": "background",
+        "value": "#27272a",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx",
+          "line": 14
+        }
+      },
+      {
+        "element": "thumbnail",
+        "property": "border",
+        "value": "1px solid rgba(255, 255, 255, 0.08)",
+        "variant": "dark",
+        "source": {
+          "path": "packages/admin/dashboard/src/components/common/thumbnail/thumbnail.tsx",
+          "line": 14
+        }
+      },
+      {
+        "element": "shipping-toggle",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      },
+      {
+        "element": "cost-row",
+        "property": "color",
+        "value": "#a1a1aa",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T03:01:10.112Z",
+    "elements": [
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0191,
+          "y": 0.0216,
+          "w": 0.9619,
+          "h": 0.9566
+        },
+        "variant": "light"
+      },
+      {
+        "element": "heading",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.0484,
+          "w": 0.0945,
+          "h": 0.0358
+        },
+        "variant": "light"
+      },
+      {
+        "element": "line-item",
+        "rect": {
+          "x": 0.0191,
+          "y": 0.1125,
+          "w": 0.9619,
+          "h": 0.1396
+        },
+        "variant": "light"
+      },
+      {
+        "element": "thumbnail",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.1364,
+          "w": 0.0312,
+          "h": 0.0477
+        },
+        "variant": "light"
+      },
+      {
+        "element": "shipping-toggle",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.5983,
+          "w": 0.1412,
+          "h": 0.0298
+        },
+        "variant": "light"
+      },
+      {
+        "element": "cost-row",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.5565,
+          "w": 0.8995,
+          "h": 0.0298
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0191,
+          "y": 0.0216,
+          "w": 0.9619,
+          "h": 0.9566
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "heading",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.0484,
+          "w": 0.0945,
+          "h": 0.0358
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "line-item",
+        "rect": {
+          "x": 0.0191,
+          "y": 0.1125,
+          "w": 0.9619,
+          "h": 0.1396
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "thumbnail",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.1364,
+          "w": 0.0312,
+          "h": 0.0477
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "shipping-toggle",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.5983,
+          "w": 0.1412,
+          "h": 0.0298
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "cost-row",
+        "rect": {
+          "x": 0.0503,
+          "y": 0.5565,
+          "w": 0.8995,
+          "h": 0.0298
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-past",
+      "file": "recordings/order.order-summary.tab-past.light.webm",
+      "frames": [
+        "recordings/order.order-summary.tab-past.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "From the header's menu, Tab skips the whole card"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 3219
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-past",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T03:01:15.484Z"
+  },
+  "refusedHosts": []
+}

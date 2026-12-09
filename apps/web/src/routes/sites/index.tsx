@@ -1,12 +1,15 @@
 import { typeLabel } from "@cc/core";
 import { patternLabel, SCREEN_PATTERNS } from "@cc/core/sites";
-import { button, chip, chipCount } from "@cc/ui";
+import { button, chip, chipCount, Icon } from "@cc/ui";
 import { createFileRoute, Link, type SearchSchemaInput } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { PairCard } from "../../components/sites/PairCard.tsx";
+import { darkPartFor, TeardownCard } from "../../components/sites/TeardownCard.tsx";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript, seo } from "../../lib/seo.ts";
 import { site } from "../../lib/site.ts";
 import { fetchSites } from "../../lib/sites.functions.ts";
+import type { GalleryPart, SiteSummary } from "../../lib/sites.server.ts";
+import { isVerified, teardownTotals } from "../../lib/teardown.ts";
 
 interface SitesSearch {
   /** A component type: browse real parts of that type instead of products. */
@@ -16,7 +19,7 @@ interface SitesSearch {
 }
 
 const DESCRIPTION =
-  "Real product UI, part by part: Grafana's time range picker, Plausible's range calendar and more, each next to the closest open-source component you can install, with what the product builds it with.";
+  "Open-source product UI taken apart, part by part: Twenty's command menu, Excalidraw's help dialog and more, each with its source, states and behaviour checks, and a licence-safe kit you can install.";
 
 export const Route = createFileRoute("/sites/")({
   validateSearch: (search: Record<string, unknown> & SearchSchemaInput): SitesSearch =>
@@ -33,12 +36,12 @@ export const Route = createFileRoute("/sites/")({
       ...seo({
         siteUrl: site.SITE_URL,
         siteName: site.SITE_NAME,
-        title: "Sites: real product UI, part by part",
+        title: "Teardowns: real product UI, part by part",
         description: DESCRIPTION,
         path: "/sites",
       }),
       scripts: [
-        jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Sites", path: "/sites" }])),
+        jsonLdScript(breadcrumbJsonLd(site.SITE_URL, [{ name: "Teardowns", path: "/sites" }])),
         ...(list.length
           ? [
               jsonLdScript(
@@ -56,129 +59,79 @@ export const Route = createFileRoute("/sites/")({
   component: SitesIndex,
 });
 
-/** One row of filters; scrolls sideways when it doesn't fit, and keeps the active one in view. */
-function TypeFilter({
-  current,
-  types,
-  total,
-  filtered = false,
-}: {
-  current?: string;
-  types: { type: string; count: number }[];
-  total: number;
-  /** Another filter (a screen pattern) is on, so "All products" is not the current view. */
-  filtered?: boolean;
-}) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const rail = ref.current;
-    const on = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!rail || !on) return;
-    rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2;
-  }, [current]);
+/** Component types with a teardown, each linking to its pattern page (every product's version). */
+function TypeLinks({ types }: { types: { type: string; count: number }[] }) {
+  // Chips of "1" add nothing: they wait until a component has two or more products.
+  if (!types.some((t) => t.count >= 2)) return null;
   return (
-    <nav
-      ref={ref}
-      aria-label="Browse by"
-      className="-mx-[var(--frame-x)] mt-8 flex gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
-    >
-      <Link
-        to="/sites"
-        search={{}}
-        replace
-        resetScroll={false}
-        aria-current={!current && !filtered ? "page" : undefined}
-        className={chip(!current && !filtered)}
-      >
-        All products
-        <span className={chipCount(!current && !filtered)}>{total}</span>
-      </Link>
-      {types.map((t) => {
-        const on = t.type === current;
-        return (
-          <Link
-            key={t.type}
-            to="/sites"
-            search={{ type: t.type }}
-            replace
-            resetScroll={false}
-            aria-current={on ? "page" : undefined}
-            className={chip(on)}
-          >
-            {typeLabel(t.type)}
-            <span className={chipCount(on)}>{t.count}</span>
-          </Link>
-        );
-      })}
+    <nav aria-labelledby="by-component" className="mt-16">
+      <h2 id="by-component" className="text-xl font-semibold tracking-[-0.025em]">
+        Parts by component
+      </h2>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {types.map((t) => (
+          <li key={t.type}>
+            <Link to="/sites/patterns/$type" params={{ type: t.type }} className={chip(false)}>
+              {typeLabel(t.type)}
+              <span className={chipCount(false)}>{t.count}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
 
-/** Screen patterns with reviewed screens, as a second row: products by the kind of screen. */
-function PatternFilter({
-  current,
-  patterns,
-}: {
-  current?: string;
-  patterns: { pattern: string; count: number }[];
-}) {
-  if (!patterns.length) return null;
-  return (
-    <nav
-      aria-label="Screens"
-      className="-mx-[var(--frame-x)] mt-3 flex items-center gap-2 overflow-x-auto px-[var(--frame-x)] pb-1 [mask-image:linear-gradient(to_right,transparent,#000_var(--frame-x),#000_calc(100%-var(--frame-x)),transparent)] [scrollbar-width:none]"
-    >
-      <span className="shrink-0 pr-1 text-meta text-fg-subtle">Screens</span>
-      {patterns.map((p) => {
-        const on = p.pattern === current;
-        return (
-          <Link
-            key={p.pattern}
-            to="/sites"
-            search={on ? {} : { pattern: p.pattern }}
-            replace
-            resetScroll={false}
-            aria-current={on ? "page" : undefined}
-            className={chip(on)}
-          >
-            {patternLabel(p.pattern)}
-            <span className={chipCount(on)}>{p.count}</span>
-          </Link>
-        );
-      })}
-    </nav>
-  );
+/**
+ * A product's card line, counted over its teardown parts: "3 components, 1 live" (live: it has a
+ * kit running on its page), or the one part's name. The checks live on each component's page.
+ */
+function cardLines(
+  s: SiteSummary,
+  parts: readonly GalleryPart[],
+): { lead: string; detail: string | null } {
+  const t = teardownTotals(parts);
+  const live = parts.filter((p) => p.teardown?.kit).length;
+  if (t.parts === 1 && s.hero)
+    return { lead: live ? `${s.hero.label}, live` : s.hero.label, detail: null };
+  const count = `${t.parts} components`;
+  return { lead: live ? `${count}, ${live} live` : count, detail: null };
 }
 
 function SitesIndex() {
   const { sites, parts, dbConfigured } = Route.useLoaderData();
   const { type, pattern } = Route.useSearch();
-  const patterns = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of sites) for (const p of s.patterns) counts.set(p, (counts.get(p) ?? 0) + 1);
-    return SCREEN_PATTERNS.filter((p) => counts.has(p)).map((p) => ({
-      pattern: p,
-      count: counts.get(p) ?? 0,
-    }));
-  }, [sites]);
-  const shownSites = pattern ? sites.filter((s) => s.patterns.includes(pattern)) : sites;
-
+  // Only component types with a teardown; the count is how many products show one.
   const types = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const p of parts) counts.set(p.type, (counts.get(p.type) ?? 0) + 1);
+    const counts = new Map<string, Set<string>>();
+    for (const p of parts) {
+      counts.set(p.type, (counts.get(p.type) ?? new Set()).add(p.site));
+    }
     return [...counts]
-      .map(([t, count]) => ({ type: t, count }))
+      .map(([t, sites]) => ({ type: t, count: sites.size }))
       .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
   }, [parts]);
-  const ofType = type ? parts.filter((p) => p.type === type) : [];
+  // Reviewed first, then in review.
+  const deep = sites
+    .filter((s) => s.hero)
+    .sort((a, b) => Number(isVerified(b.teardown?.gate)) - Number(isVerified(a.teardown?.gate)));
+  // ?type= and ?pattern= still work as links (search, screen notes): a flat list of real parts.
+  const filter = type
+    ? { label: `${typeLabel(type)} in real products`, parts: parts.filter((p) => p.type === type) }
+    : pattern
+      ? {
+          label: `${patternLabel(pattern)} screens`,
+          parts: sites.filter((s) => s.patterns.includes(pattern)).flatMap((s) => s.hero ?? []),
+        }
+      : null;
 
   return (
     <div className="frame pt-14 pb-16 lg:pt-10 [&_:focus-visible]:outline-fg">
       <h1 className="text-5xl leading-none font-medium tracking-[-0.045em] sm:text-6xl lg:text-4xl lg:tracking-[-0.035em]">
-        Sites
+        Teardowns
       </h1>
-      <p className="mt-4 max-w-2xl text-lg text-fg-muted lg:mt-2 lg:text-ui">
-        Real product UI, part by part, next to the open-source component that builds it.
+      <p className="mt-4 text-lg text-fg-muted lg:mt-3 lg:text-ui">
+        Real product UI, part by part, with a kit to install.
       </p>
 
       {sites.length === 0 ? (
@@ -195,58 +148,67 @@ function SitesIndex() {
         </div>
       ) : (
         <>
-          <TypeFilter
-            current={type}
-            types={types}
-            total={sites.length}
-            filtered={Boolean(pattern)}
-          />
-          <PatternFilter current={pattern} patterns={patterns} />
-
-          {type ? (
-            ofType.length ? (
-              <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
-                {ofType.map((p, i) => (
-                  <li key={`${p.site}/${p.key}`} className="min-w-0">
-                    <PairCard part={p} title={p.siteName} eager={i < 2} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="mt-10 flex flex-col items-start gap-3">
-                <p className="text-fg-muted">
-                  No reviewed {typeLabel(type).toLowerCase()} parts yet.
-                </p>
-                <Link to="/sites" search={{}} className={button("secondary", "sm")}>
+          {filter ? (
+            <>
+              <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3">
+                <h2 className="text-xl font-semibold tracking-[-0.025em]">{filter.label}</h2>
+                <Link
+                  to="/sites"
+                  search={{}}
+                  className="inline-flex items-center gap-2 text-meta font-medium text-fg-muted hover:text-fg"
+                >
                   All products
+                  <Icon name="arrowRight" size={13} />
                 </Link>
               </div>
-            )
-          ) : (
-            <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
-              {shownSites.map((s, i) =>
-                s.hero ? (
-                  <li key={s.slug} className="min-w-0">
-                    <PairCard
-                      part={s.hero}
-                      title={s.name}
-                      aside={`${s.partCount} ${s.partCount === 1 ? "part" : "parts"}`}
-                      eager={i < 2}
-                    />
-                  </li>
-                ) : null,
+              {filter.parts.length ? (
+                <ul className="mt-6 grid gap-x-8 gap-y-14 md:grid-cols-2">
+                  {filter.parts.map((p, i) => (
+                    <li key={`${p.site}/${p.key}`} className="min-w-0">
+                      <PairCard part={p} title={p.siteName} eager={i < 2} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-6 text-fg-muted">Nothing reviewed here yet.</p>
               )}
-            </ul>
+            </>
+          ) : (
+            <>
+              {deep.length > 0 && (
+                <ul aria-label="Teardowns" className="mt-12 grid gap-x-5 gap-y-12 md:grid-cols-2">
+                  {deep.map((s, i) => {
+                    const own = parts.filter((p) => p.site === s.slug);
+                    return s.hero && s.teardown ? (
+                      <li key={s.slug} className="min-w-0">
+                        <TeardownCard
+                          slug={s.slug}
+                          name={s.name}
+                          logo={s.logo}
+                          part={s.hero}
+                          darkPart={darkPartFor(s.hero, own)}
+                          reviewed={isVerified(s.teardown.gate)}
+                          {...cardLines(s, own)}
+                          eager={i === 0}
+                          heading="span"
+                        />
+                      </li>
+                    ) : null;
+                  })}
+                </ul>
+              )}
+              <TypeLinks types={types} />
+            </>
           )}
 
-          <p className="mt-20 max-w-2xl text-meta text-fg-subtle">
-            Screenshots are of public pages only, credited and linked to each product, with personal
-            details blurred. Every Confirmed or Likely claim links to its source. Products can ask
-            for removal through{" "}
-            <Link to="/submit" className="underline decoration-line-strong underline-offset-4">
-              Submit
+          <p className="mt-20">
+            <Link
+              to="/about/methodology"
+              className="inline-flex min-h-11 items-center gap-2 text-ui text-fg-muted transition-colors hover:text-fg"
+            >
+              How we capture and credit
+              <Icon name="arrowRight" size={13} />
             </Link>
-            .
           </p>
         </>
       )}

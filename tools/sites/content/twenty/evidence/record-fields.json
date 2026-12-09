@@ -1,0 +1,992 @@
+{
+  "capturedAt": "2026-12-07T05:18:00.151Z",
+  "instance": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx",
+      "line": 52,
+      "component": "FieldsWidget",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx#L52",
+      "text": "export const FieldsWidget = ({ widget }: FieldsWidgetProps) => {"
+    },
+    "tagged": {
+      "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx",
+      "line": 124,
+      "component": "FieldsWidget",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx#L124",
+      "element": "StyledWidgetScrollContainer",
+      "text": "<StyledWidgetScrollContainer>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "company.record-fields.default.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fcfcfc",
+        "observed": "#fcfcfc",
+        "share": 0.954,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "company.record-fields.default.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1b1b1b",
+        "observed": "#1b1b1b",
+        "share": 0.94,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "company.record-fields.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1123,
+        "w": 1,
+        "h": 0.5204
+      },
+      "rect": {
+        "x": 0,
+        "y": 94.75,
+        "width": 390,
+        "height": 439.234375
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.967,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "company.record-fields.hover.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fcfcfc",
+        "observed": "#fcfcfc",
+        "share": 0.954,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "company.record-fields.hover.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1b1b1b",
+        "observed": "#1b1b1b",
+        "share": 0.927,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "company.record-fields.focus.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fcfcfc",
+        "observed": "#fcfcfc",
+        "share": 0.942,
+        "distance": 0
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "company.record-fields.focus.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1b1b1b",
+        "observed": "#1b1b1b",
+        "share": 0.928,
+        "distance": 0
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "company.record-fields.open.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fcfcfc",
+        "observed": "#fafbfb",
+        "share": 0.938,
+        "distance": 2
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "company.record-fields.open.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1b1b1b",
+        "observed": "#191919",
+        "share": 0.915,
+        "distance": 3
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "company.record-fields.filled.light.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fcfcfc",
+        "observed": "#fcfcfc",
+        "share": 0.933,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "company.record-fields.filled.dark.webp",
+      "box": {
+        "x": 0.1535,
+        "y": 0.0978,
+        "w": 0.241,
+        "h": 0.4533
+      },
+      "rect": {
+        "x": 221,
+        "y": 88,
+        "width": 347,
+        "height": 408
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1b1b1b",
+        "observed": "#1b1b1b",
+        "share": 0.934,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "selected": "not applicable: field rows can't be selected",
+    "empty": "shown in default: an empty value shows its field name in light grey (Account Owner, Linkedin)",
+    "loading": "not captured: the record loads in under a frame here",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not captured: read-only system fields (Creation date, Created by) look the same as the others until pressed"
+  },
+  "keyboard": [
+    {
+      "id": "fields-labelled",
+      "check": "Each value is tied to its field's label for assistive tech",
+      "pass": false,
+      "note": "7 of 7 values aren't tied to their label (no description list, aria-label or aria-labelledby)",
+      "observed": [
+        {
+          "tag": "div",
+          "named": false
+        },
+        {
+          "tag": "div",
+          "named": false
+        },
+        {
+          "tag": "div",
+          "named": false
+        },
+        {
+          "tag": "div",
+          "named": false
+        },
+        {
+          "tag": "div",
+          "named": false
+        },
+        {
+          "tag": "div",
+          "named": false
+        },
+        {
+          "tag": "div",
+          "named": false
+        }
+      ]
+    },
+    {
+      "id": "fields-reachable",
+      "check": "Tab reaches every field's value",
+      "pass": false,
+      "note": "Tab reached 1 of 7 field values: the rest can only be edited with a pointer",
+      "observed": {
+        "total": 7,
+        "reached": 1
+      }
+    },
+    {
+      "id": "enter-edits",
+      "check": "Enter on a focused value opens its editor",
+      "pass": false,
+      "note": "the empty field's value can't take keyboard focus, so Enter can't edit it"
+    },
+    {
+      "id": "escape-cancels-edit",
+      "check": "Escape in an editor closes it and discards what was typed",
+      "pass": true,
+      "observed": {
+        "before": "Linkedin",
+        "after": "LinkedinLinkedin",
+        "editorStillOpen": false
+      }
+    },
+    {
+      "id": "edit-escape-returns-focus",
+      "check": "After Escape, focus returns to the field that was being edited",
+      "pass": false,
+      "note": "after Escape focus is on body, not the field: a keyboard user loses their place",
+      "observed": {
+        "on": false,
+        "tag": "body"
+      }
+    },
+    {
+      "id": "editor-labelled",
+      "check": "The editor's input is named after its field",
+      "pass": false,
+      "note": "the Linkedin editor is named \"URL\", not after its field",
+      "observed": {
+        "label": "Linkedin",
+        "name": "URL"
+      }
+    },
+    {
+      "id": "group-collapses",
+      "check": "Enter on a group header collapses its fields; Enter again opens them",
+      "pass": true,
+      "observed": {
+        "name": "General",
+        "before": 7,
+        "fewer": 5,
+        "collapsed": "false",
+        "reopened": "true"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop in the field list shows a visible focus indicator",
+      "pass": true,
+      "observed": [
+        {
+          "name": "button \"General\"",
+          "visible": true
+        },
+        {
+          "name": "span \"Domain Name\"",
+          "visible": true
+        },
+        {
+          "name": "a \"lumen-harbor.example\"",
+          "visible": true
+        },
+        {
+          "name": "span \"Account Owner\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Business\"",
+          "visible": true
+        },
+        {
+          "name": "span \"Annual Revenue\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Contact\"",
+          "visible": true
+        },
+        {
+          "name": "span \"Address\"",
+          "visible": true
+        },
+        {
+          "name": "span \"Linkedin\"",
+          "visible": true
+        },
+        {
+          "name": "button \"System\"",
+          "visible": true
+        },
+        {
+          "name": "span \"Creation date\"",
+          "visible": true
+        },
+        {
+          "name": "span \"Created by\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 9,
+        "targets": [
+          "#base-ui-_r_6c_",
+          "#base-ui-_r_6g_",
+          "#fields-6c10be73-3de8-49d5-bfe0-5b81d062f8a2-2f487e24-ed82-4ae0-904f-45faa1e62b6b-2f487e24-ed82-4ae0-904f-45faa1e62b6b-accountOwner > .stnirlz[data-kesai-component=\"RecordInlineCellValue\"][data-kesai-el=\"StyledClickableContainer\"] > .s8fyxo[data-kesai-component=\"RecordInlineCellDisplayMode\"] > .s1u9v1rs[data-kesai-component=\"RecordInlineCellDisplayMode\"] > .s1vaiy3a[data-kesai-el=\"StyledEmptyField\"][data-kesai-component=\"RecordInlineCellDisplayMode\"]",
+          "#base-ui-_r_6l_",
+          "#base-ui-_r_6q_"
+        ]
+      }
+    ],
+    "passes": 13,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T05:17:20.302Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "list",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "list",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "list",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "list",
+        "property": "height",
+        "value": "408px"
+      },
+      {
+        "element": "list",
+        "property": "width",
+        "value": "347px"
+      },
+      {
+        "element": "group-header",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidgetGroupContainer.tsx",
+          "line": 31
+        }
+      },
+      {
+        "element": "group-header",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidgetGroupContainer.tsx",
+          "line": 26
+        }
+      },
+      {
+        "element": "group-header",
+        "property": "fontSize",
+        "value": "13px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidgetGroupContainer.tsx",
+          "line": 30
+        }
+      },
+      {
+        "element": "group-header",
+        "property": "fontWeight",
+        "value": "400",
+        "source": {
+          "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidgetGroupContainer.tsx",
+          "line": 30
+        }
+      },
+      {
+        "element": "group-header",
+        "property": "lineHeight",
+        "value": "normal",
+        "source": {
+          "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidgetGroupContainer.tsx",
+          "line": 30
+        }
+      },
+      {
+        "element": "group-header",
+        "property": "color",
+        "value": "#333333",
+        "source": {
+          "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidgetGroupContainer.tsx",
+          "line": 27
+        }
+      },
+      {
+        "element": "group-header",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "group-header",
+        "property": "width",
+        "value": "315px"
+      },
+      {
+        "element": "row",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-inline-cell/components/RecordInlineCellContainer.tsx",
+          "line": 53
+        }
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "315px"
+      },
+      {
+        "element": "label",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-inline-cell/components/RecordInlineCellContainer.tsx",
+          "line": 30
+        }
+      },
+      {
+        "element": "label",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "label",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "label",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#999999",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-inline-cell/components/RecordInlineCellContainer.tsx",
+          "line": 28
+        }
+      },
+      {
+        "element": "label",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "label",
+        "property": "width",
+        "value": "110px"
+      },
+      {
+        "element": "value",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "value",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "value",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "value",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "value",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "value",
+        "property": "width",
+        "value": "201px"
+      },
+      {
+        "element": "link-pill",
+        "property": "padding",
+        "value": "4px 8px"
+      },
+      {
+        "element": "link-pill",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "link-pill",
+        "property": "radius",
+        "value": "999px"
+      },
+      {
+        "element": "link-pill",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "link-pill",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "link-pill",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "link-pill",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "link-pill",
+        "property": "background",
+        "value": "color(display-p3 0 0 0 / 0.02)"
+      },
+      {
+        "element": "link-pill",
+        "property": "border",
+        "value": "1px solid #d6d6d6"
+      },
+      {
+        "element": "link-pill",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "link-pill",
+        "property": "width",
+        "value": "156.9px"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "group-header",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidgetGroupContainer.tsx",
+          "line": 27
+        }
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#818181",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-inline-cell/components/RecordInlineCellContainer.tsx",
+          "line": 28
+        }
+      },
+      {
+        "element": "value",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "link-pill",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "link-pill",
+        "property": "background",
+        "value": "color(display-p3 1 1 1 / 0.031)",
+        "variant": "dark"
+      },
+      {
+        "element": "link-pill",
+        "property": "border",
+        "value": "1px solid #484848",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T05:17:20.413Z",
+    "elements": [
+      {
+        "element": "list",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9981,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "group-header",
+        "rect": {
+          "x": 0.0451,
+          "y": 0.0294,
+          "w": 0.9069,
+          "h": 0.0588
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0451,
+          "y": 0.1078,
+          "w": 0.9069,
+          "h": 0.0588
+        },
+        "variant": "light"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0451,
+          "y": 0.1078,
+          "w": 0.3167,
+          "h": 0.0588
+        },
+        "variant": "light"
+      },
+      {
+        "element": "value",
+        "rect": {
+          "x": 0.3733,
+          "y": 0.1078,
+          "w": 0.5787,
+          "h": 0.0588
+        },
+        "variant": "light"
+      },
+      {
+        "element": "link-pill",
+        "rect": {
+          "x": 0.3848,
+          "y": 0.1127,
+          "w": 0.4517,
+          "h": 0.049
+        },
+        "variant": "light"
+      },
+      {
+        "element": "list",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0.9981,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "group-header",
+        "rect": {
+          "x": 0.0451,
+          "y": 0.0294,
+          "w": 0.9069,
+          "h": 0.0588
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0451,
+          "y": 0.1078,
+          "w": 0.9069,
+          "h": 0.0588
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0451,
+          "y": 0.1078,
+          "w": 0.3167,
+          "h": 0.0588
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "value",
+        "rect": {
+          "x": 0.3733,
+          "y": 0.1078,
+          "w": 0.5787,
+          "h": 0.0588
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "link-pill",
+        "rect": {
+          "x": 0.3848,
+          "y": 0.1127,
+          "w": 0.4517,
+          "h": 0.049
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through-fields",
+      "file": "recordings/company.record-fields.tab-through-fields.light.webm",
+      "frames": [
+        "recordings/company.record-fields.tab-through-fields.01.light.webp",
+        "recordings/company.record-fields.tab-through-fields.02.light.webp",
+        "recordings/company.record-fields.tab-through-fields.03.light.webp",
+        "recordings/company.record-fields.tab-through-fields.04.light.webp",
+        "recordings/company.record-fields.tab-through-fields.05.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "From the General header: the Domain Name label (its description tooltip)"
+        },
+        {
+          "key": "Tab",
+          "note": "The domain link"
+        },
+        {
+          "key": "Tab",
+          "note": "The Account Owner label: its value is skipped"
+        },
+        {
+          "key": "Tab",
+          "note": "The Business header"
+        },
+        {
+          "key": "Tab",
+          "note": "The Annual Revenue label"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21553
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through-fields",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, General, 1 control, expanded"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "The company website URL. We use this url to fetch the company icon"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, lumen-harbor.example"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "Your team member responsible for managing the company account"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Business, 1 control, expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T05:18:00.151Z"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
+}

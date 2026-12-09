@@ -1,0 +1,401 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-required-parent",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "nested-interactive",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.95,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 284,
+            "h": 417
+          },
+          "original": {
+            "w": 284,
+            "h": 417
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 284,
+            "h": 417
+          },
+          "original": {
+            "w": 284,
+            "h": 417
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 284,
+            "h": 417
+          },
+          "original": {
+            "w": 284,
+            "h": 417
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 284,
+            "h": 417
+          },
+          "original": {
+            "w": 284,
+            "h": 417
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T20:41:16.529Z",
+  "kitHash": "kh1:sha256:8407fb51d5be948d1e6139c86b50083d3ae29c443909a930d6dad5d78da3ac86",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/prompt-versions/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/prompt-versions/kit-default-dark.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/langfuse/prompt-versions/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/langfuse/prompt-versions/kit-hover-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 2,
+      "total": 4,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-required-parent",
+          "pass": false,
+          "note": "axe aria-required-parent (critical): Certain ARIA roles must be contained by particular parents",
+          "kind": "axe"
+        },
+        {
+          "id": "nested-interactive",
+          "pass": false,
+          "note": "axe nested-interactive (serious): Interactive controls must not be nested",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T20:41:19.808Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=langfuse/prompt-versions",
+      "checkedAt": "2026-12-07T20:41:16.529Z",
+      "kitHash": "kh1:sha256:8407fb51d5be948d1e6139c86b50083d3ae29c443909a930d6dad5d78da3ac86",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 5,
+              "reached": 5
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"# 5lateststagingTry the tide table07/12/2026, 18:55:47 by AP\"",
+                "visible": true
+              },
+              {
+                "name": "button \"# 4productionHand off when unsure07/12/2026, 18:55:47 by API\"",
+                "visible": true
+              },
+              {
+                "name": "button \"# 3Shorter replies07/12/2026, 18:55:47 by API\"",
+                "visible": true
+              },
+              {
+                "name": "button \"# 2Ground answers in the notes07/12/2026, 18:55:47 by API\"",
+                "visible": true
+              },
+              {
+                "name": "button \"# 1First draft07/12/2026, 18:55:47 by API\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-parent",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "nested-interactive",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "hover.light",
+                "hover.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 95,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.985,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 284,
+                "h": 417
+              },
+              "original": {
+                "w": 284,
+                "h": 417
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 284,
+                "h": 417
+              },
+              "original": {
+                "w": 284,
+                "h": 417
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.97,
+            "colour": 0.994,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 284,
+                "h": 417
+              },
+              "original": {
+                "w": 284,
+                "h": 417
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.964,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 284,
+                "h": 417
+              },
+              "original": {
+                "w": 284,
+                "h": 417
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, # 5 latest staging Try the tide table 07/12/2026, 18:55:47 by API, current item"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, # 4 production Hand off when unsure 07/12/2026, 18:55:47 by API"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T20:41:19.781Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/langfuse/site.json",
+      "checkedAt": "2026-12-07T20:41:19.808Z",
+      "behaviour": {
+        "passed": 2,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-parent",
+            "pass": false,
+            "note": "axe aria-required-parent (critical): Certain ARIA roles must be contained by particular parents",
+            "kind": "axe"
+          },
+          {
+            "id": "nested-interactive",
+            "pass": false,
+            "note": "axe nested-interactive (serious): Interactive controls must not be nested",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse sidebar, 1 control, expanded"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Guest Concierge, not expanded, has popup menu"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T19:33:13.518Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/langfuse/langfuse",
+  "tag": "v4.94.0",
+  "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9",
+  "licence": "MIT",
+  "licenceNotes": "Root LICENSE: MIT Expat (Copyright (c) 2023-2026 ClickHouse, Inc.) for everything outside ee/, web/src/ee/, worker/src/ee/ and packages/shared/src/server/ee/, which are under ee/LICENSE (commercial). Nothing is extracted from those folders."
+}

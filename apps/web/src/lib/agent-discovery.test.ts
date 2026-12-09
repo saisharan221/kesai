@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
-import { handleAgentDiscovery } from "./agent-discovery.ts";
+import { buildMarkdownForPage, handleAgentDiscovery } from "./agent-discovery.ts";
 import { registerWebMcpTools, type WebMcpToolDefinition } from "./webmcp.ts";
 
 const SITE = {
@@ -82,9 +82,9 @@ describe("agent-discovery endpoints", () => {
     expect(toolByName.search_components).toContain("Natural-language");
     expect(toolByName.get_component_source).toContain("24 KB");
     expect(toolByName.get_component_source).toContain("lintClean");
-    expect(toolByName.get_design_playbook).toContain("Playbook v3.8");
+    expect(toolByName.get_design_playbook).toContain("Playbook v3.12");
     expect(toolByName.get_design_playbook).toContain("kdu_");
-    expect(toolByName.check_design).toContain("kesai-audit/8");
+    expect(toolByName.check_design).toContain("kesai-audit/13");
     expect(toolByName.check_design).toContain("visual-appeal");
     expect(toolByName.check_design).toContain("specs.shape");
   });
@@ -143,8 +143,8 @@ describe("agent-discovery endpoints", () => {
     expect(mdText).toContain("summaryOnly");
     expect(mdText).toContain("lintClean");
     expect(mdText).toContain("lintNotes");
-    expect(mdText).toContain("Playbook v3.8");
-    expect(mdText).toContain("kesai-audit/8");
+    expect(mdText).toContain("Playbook v3.12");
+    expect(mdText).toContain("kesai-audit/13");
     expect(mdText).toContain("visual-appeal");
     expect(mdText).toContain("specs.shape");
     expect(mdText).toContain("kdu_...");
@@ -418,8 +418,8 @@ describe("agent-discovery endpoints", () => {
     expect(authMd).toContain("kdu_...");
     expect(authMd).toContain("--browser-path");
     expect(authMd).toContain("--channel");
-    expect(authMd).toContain("Playbook v3.8");
-    expect(authMd).toContain("kesai-audit/8");
+    expect(authMd).toContain("Playbook v3.12");
+    expect(authMd).toContain("kesai-audit/13");
     expect(authMd).toContain("primaryAction");
     expect(authMd).toContain("visual-appeal");
     expect(authMd).toContain("specs.shape");
@@ -547,5 +547,12 @@ describe("/mcp on the site origin", () => {
       site: { ...SITE, mcpUrl: "https://kesai.dev/mcp" },
     });
     expect(res).toBeNull();
+  });
+});
+
+describe("buildMarkdownForPage", () => {
+  it("escapes backslashes and quotes in the frontmatter title", () => {
+    const md = buildMarkdownForPage("/", { ...SITE, siteTagline: 'A "quoted" \\ tagline\\' });
+    expect(md).toContain('title: "Kesai — A \\"quoted\\" \\\\ tagline\\\\"');
   });
 });

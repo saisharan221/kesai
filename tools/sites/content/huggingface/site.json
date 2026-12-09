@@ -161,7 +161,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Top match (aicanvas/expanding-tabs) shows a placeholder thumbnail, not tabs.",
+          "review": {
+            "note": "Top match (aicanvas/expanding-tabs) shows a placeholder thumbnail, not tabs."
+          },
           "matches": [
             { "id": "aicanvas/expanding-tabs", "score": 0.639 },
             { "id": "astryx/example-tab-menu-basic", "score": 0.587 },

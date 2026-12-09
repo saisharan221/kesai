@@ -1,0 +1,58 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/umami/world-map.json",
+  "registryPath": "r/umami/world-map.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/umami/world-map.json",
+  "files": [
+    "components/umami-world-map.tsx",
+    "components/umami-world-map-geo.ts",
+    "tests/world-map.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "map-tab-stops",
+      "note": "The countries are not tab stops. In Umami each of the 177 paths has tabindex 0, so Tab walks 177 unnamed stops before the next panel."
+    },
+    {
+      "check": "map-named",
+      "note": "The map is one image named Visitors by country. In Umami the svg has no role and no name."
+    },
+    {
+      "check": "country-data-reachable",
+      "note": "Visitors per country are also a visually hidden table. In Umami they are only in a tooltip that follows the mouse."
+    }
+  ],
+  "credit": "From Umami v3.5.1 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Render <WorldMap data={countryMetrics} /> with Umami's country metrics ([{ x: \"FR\", y: 8 }]). The card fills its container's height and centres the map.",
+  "theme": "Umami's colours as --umami-* variables on the card (light, and .dark), so the host's styles are untouched; theme=\"host\" uses your shadcn tokens. Inter, as in Umami.",
+  "sourceFiles": [
+    "src/components/metrics/WorldMap.tsx",
+    "src/components/metrics/WorldMap.module.css",
+    "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx",
+    "src/components/common/Panel.tsx",
+    "src/lib/constants.ts",
+    "src/lib/colors.ts",
+    "src/lib/filters.ts",
+    "src/lib/format.ts",
+    "public/datamaps.world.json",
+    "public/intl/country/en-US.json",
+    "src/components/messages.ts",
+    "public/intl/messages/en-US.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "@umami/react-zen",
+      "version": "0.255.0",
+      "licence": "MIT",
+      "note": "Column, Box and FloatingTooltip structure and styles"
+    },
+    {
+      "package": "colord",
+      "version": "2.14.0",
+      "licence": "MIT",
+      "note": "lighten and darken, re-implemented as shade()"
+    }
+  ],
+  "hash": "kh1:sha256:7c9638526deeb8336619a6338413393686c9b0ee45189459e45ca6bffbbf10c1"
+}

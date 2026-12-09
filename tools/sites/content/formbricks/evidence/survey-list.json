@@ -1,0 +1,305 @@
+{
+  "capturedAt": "2026-12-07T09:32:37.836Z",
+  "instance": {
+    "tag": "6.2.4",
+    "commit": "f627af90b725a9d476249a957a7ae88ab34d6a96"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/web/modules/ui/components/table-toolbar/components/list-table.tsx",
+      "line": 37,
+      "component": "ListTable",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/list-table.tsx#L37",
+      "text": "export const ListTable = <TData,>({"
+    },
+    "tagged": {
+      "path": "apps/web/modules/ui/components/table-toolbar/components/list-table.tsx",
+      "line": 222,
+      "component": "ListTable",
+      "url": "https://github.com/formbricks/formbricks/blob/f627af90b725a9d476249a957a7ae88ab34d6a96/apps/web/modules/ui/components/table-toolbar/components/list-table.tsx#L222",
+      "element": "div",
+      "text": "<div className=\"space-y-4\" data-testid={testId}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "surveys.survey-list.default.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.2144,
+        "w": 0.8222,
+        "h": 0.4306
+      },
+      "rect": {
+        "x": 248,
+        "y": 201,
+        "width": 1168,
+        "height": 371.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#ffffff",
+        "share": 0.912,
+        "distance": 9
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "surveys.survey-list.hover.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.2144,
+        "w": 0.8222,
+        "h": 0.4306
+      },
+      "rect": {
+        "x": 248,
+        "y": 201,
+        "width": 1168,
+        "height": 371.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#fefefe",
+        "share": 0.912,
+        "distance": 7
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "surveys.survey-list.focus.light.webp",
+      "box": {
+        "x": 0.1667,
+        "y": 0.2144,
+        "w": 0.8222,
+        "h": 0.4306
+      },
+      "rect": {
+        "x": 248,
+        "y": 201,
+        "width": 1168,
+        "height": 371.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#ffffff",
+        "share": 0.912,
+        "distance": 9
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "rows-are-a-table",
+      "check": "Rows are exposed as a table with column headers",
+      "pass": true,
+      "observed": {
+        "n": 8
+      }
+    },
+    {
+      "id": "row-links-reachable",
+      "check": "Tab reaches each row's link",
+      "pass": true,
+      "observed": {
+        "ok": true
+      }
+    },
+    {
+      "id": "buttons-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": false,
+      "note": "7 controls without a name",
+      "observed": {
+        "bad": [
+          "<button data-kesai-src=\"apps/web/modules/ui/components/table-toolbar/components/",
+          "<button data-kesai-src=\"apps/web/modules/ui/components/table-toolbar/components/",
+          "<button data-kesai-src=\"apps/web/modules/ui/components/table-toolbar/components/",
+          "<button data-kesai-src=\"apps/web/modules/ui/components/table-toolbar/components/"
+        ]
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Controls show a visible focus ring",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 16,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T09:32:28.394Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "371.5px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1168px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "apps/web/modules/ui/components/table/index.tsx",
+          "line": 44
+        }
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "55px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "1166px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "item",
+        "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from (+2 more)",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T09:32:28.414Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0122,
+          "y": 0.0374,
+          "w": 0.9755,
+          "h": 0.9272
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0131,
+          "y": 0.277,
+          "w": 0.9738,
+          "h": 0.1373
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/surveys.survey-list.tab-through.light.webm",
+      "frames": [
+        "recordings/surveys.survey-list.tab-through.01.light.webp",
+        "recordings/surveys.survey-list.tab-through.02.light.webp",
+        "recordings/surveys.survey-list.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus a control"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Shift+Tab",
+          "note": "Back"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6214
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Open options, not expanded, has popup menu"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "row, Shared Boards feedback , Visible to Quillfern App Active 42 Link Oct 28, 2026 11 days ago Ines Varga-Holm Open options"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "spoken": [
+          "button, Open options, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T09:32:37.834Z"
+  },
+  "refusedHosts": []
+}

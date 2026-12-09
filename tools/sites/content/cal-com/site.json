@@ -133,7 +133,9 @@
           "builtWith": null,
           "notes": "Stack of outlined time buttons, full width.",
           "status": "hidden",
-          "review": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead.",
+          "review": {
+            "note": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead."
+          },
           "matches": [
             { "id": "shadcn/button", "score": 0.399 },
             { "id": "magicui/shiny-button-demo", "score": 0.365 }
@@ -168,7 +170,9 @@
           "builtWith": null,
           "notes": "Text-only time zone trigger with a globe icon and chevron.",
           "status": "hidden",
-          "review": "A text link-style trigger; the select previews are boxed fields.",
+          "review": {
+            "note": "A text link-style trigger; the select previews are boxed fields."
+          },
           "matches": [
             { "id": "shadcn/native-select", "score": 0.685 },
             { "id": "mui/select", "score": 0.607 },
@@ -188,7 +192,9 @@
           "builtWith": null,
           "notes": "Event summary column: host, title, description and icon rows for duration, location and time zone.",
           "status": "hidden",
-          "review": "The card previews are decorative Magic UI cards; none is a stat or detail card.",
+          "review": {
+            "note": "The card previews are decorative Magic UI cards; none is a stat or detail card."
+          },
           "matches": [
             { "id": "magicui/bento-demo", "score": 0.613 },
             { "id": "magicui/dither-card-demo", "score": 0.575 },
@@ -270,7 +276,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "The top match is an alert block, not a sign-in form.",
+          "review": {
+            "note": "The top match is an alert block, not a sign-in form."
+          },
           "matches": [
             { "id": "shadcn-space/alert-18", "score": 0.878 },
             { "id": "diceui/pending-form-demo", "score": 0.861 },
@@ -290,7 +298,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Matches are generic or novelty buttons, not a social sign-in button.",
+          "review": {
+            "note": "Matches are generic or novelty buttons, not a social sign-in button."
+          },
           "matches": [
             { "id": "ballmac/button-demo", "score": 0.668 },
             { "id": "kokonutui/tear-button", "score": 0.646 },
@@ -378,7 +388,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "The top match is a near-empty pricing link thumbnail, not plan cards.",
+          "review": {
+            "note": "The top match is a near-empty pricing link thumbnail, not plan cards."
+          },
           "matches": [
             { "id": "microkit/pricing-slide-link", "score": 0.626 },
             { "id": "componentry/pricing-01", "score": 0.585 },

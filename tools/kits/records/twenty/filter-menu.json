@@ -1,0 +1,38 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "popover"
+  },
+  "registryUrl": "http://localhost:3421/r/twenty/filter-menu.json",
+  "registryPath": "r/twenty/filter-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/filter-menu.json",
+  "files": [
+    "components/twenty-filter-menu.tsx",
+    "components/twenty-filter-menu-data.ts",
+    "tests/filter-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "search-labelled",
+      "note": "The search field is named \"Search fields\" by aria-label; Twenty's only name is its placeholder, which goes as soon as you type."
+    },
+    {
+      "check": "highlight-announced",
+      "note": "The search field is a combobox whose aria-activedescendant follows the highlighted role=option row (aria-selected), inside a listbox grouped by section."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Every close (Escape, Close, choosing a field, a click outside) returns focus to the Filter button; Twenty dropped it to the page body."
+    }
+  ],
+  "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "wiring": "Works unwired: <FilterMenu />. Choosing a row fires kesai:run, calls onSelect(field, query), closes and refocuses Filter (no value step: open yours in onSelect). Pass fields, actions, open.",
+  "theme": "Twenty's look as scoped --kfm-* variables (light, dark); theme=\"host\" uses shadcn tokens. Deviation: section labels, placeholder and query are #6e6e6e (dark #8f8f8f), darker than Twenty's, for 4.5:1.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/twenty/filter-menu.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:3792e275fdc49953c334e2df4df8d346c77d74a86a9c24491fa5797fb2729419"
+}

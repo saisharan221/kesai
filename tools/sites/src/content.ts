@@ -8,9 +8,22 @@ import {
   builtWithClaimSchema,
   CAPTURE_METHODS,
   componentTypeSchema,
+  designMdPathSchema,
+  noMatchSchema,
   PART_STATUSES,
+  type PartState,
+  parseGithubBlob,
+  partA11ySchema,
   partBoxSchema,
+  partDeepSchema,
+  partKitSchema,
   partMatchSchema,
+  partReviewSchema,
+  partSourceSchema,
+  partStatesSchema,
+  partSummarySchema,
+  partVerificationSchema,
+  repoUrlSchema,
   SCREEN_DENSITIES,
   SCREEN_MODES,
   SCREEN_PATTERNS,
@@ -18,7 +31,10 @@ import {
   type ScreenVariant,
   SITE_CATEGORIES,
   screenSpecsSchema,
+  siteSeedSchema,
+  siteVersionSchema,
   slugSchema,
+  spdxSchema,
   whyNoteSchema,
 } from "@cc/core/sites";
 import { z } from "zod";
@@ -68,12 +84,14 @@ export const partSchema = z
   .object({
     slug: slugSchema,
     label: z.string().trim().min(1).max(60),
+    /** One plain sentence: what it is and where it sits (≤ 90 characters). */
+    summary: partSummarySchema.optional(),
     type: componentTypeSchema,
     /** DOM selector the capture measures for `box` (preferred: re-capturable and auditable). */
     selector: selector.optional(),
     /** Selector on the phone layout, if the part is visible there. */
     phoneSelector: selector.optional(),
-    /** Pixels added around the measured element. */
+    /** CSS px added on every side of the measured element; `box` and `boxPhone` include it. */
     pad: z.number().int().min(0).max(40).default(4),
     box: partBoxSchema.optional(),
     boxPhone: partBoxSchema.optional(),
@@ -81,13 +99,40 @@ export const partSchema = z
     /** Visible style in words, for the "Build it like this" prompt. */
     notes: z.string().trim().min(1).max(400).nullable().default(null),
     status: z.enum(PART_STATUSES).default("draft"),
-    /** Why a part is hidden or still a draft, for whoever reviews it next. */
-    review: z.string().trim().max(300).optional(),
+    /**
+     * The reviewer's note (why hidden or still a draft) and, for approval under the quality gate,
+     * the ticked checklist with who reviewed it and when. Old string notes still parse.
+     */
+    review: partReviewSchema.optional(),
     matches: z.array(partMatchSchema).max(12).default([]),
+    // Sites v2 (all optional; the quality gate requires them where they apply).
+    /** Where the part lives in the product's own source, at the site's pinned commit. */
+    source: partSourceSchema.optional(),
+    /** Interaction states the part was captured in. */
+    states: partStatesSchema.optional(),
+    a11y: partA11ySchema.optional(),
+    /** An honest "no installable component is close enough", instead of a weak match. */
+    noMatch: noMatchSchema.optional(),
+    /**
+     * The installable kit and its verification. Normally merged in at build from
+     * `tools/kits/records/<site>/<part>.json` and `tools/verify/results/<site>/<part>.json`
+     * (src/records.ts); inline here only for tests.
+     */
+    kit: partKitSchema.optional(),
+    verification: partVerificationSchema.optional(),
+    /**
+     * Deep capture: measured values, keyboard recordings, screen-reader transcript. Normally
+     * merged in from `content/<site>/evidence/<part>.json` (src/records.ts).
+     */
+    deep: partDeepSchema.optional(),
   })
   .strict()
   .refine((p) => p.selector || p.box, {
     message: "A part needs a selector (measured at capture) or a manual box",
+  })
+  .refine((p) => !p.noMatch || !p.matches.some((m) => m.grade), {
+    message: "A part with noMatch cannot also have graded matches",
+    path: ["noMatch"],
   });
 export type Part = z.infer<typeof partSchema>;
 
@@ -95,8 +140,20 @@ export const screenSchema = z
   .object({
     slug: slugSchema,
     title: z.string().trim().min(1).max(60),
-    /** The public page this screen shows. */
-    url: z.string().url(),
+    /**
+     * The public page this screen shows (public sites, https). Self-hosted screens leave it out:
+     * a localhost link would be broken for readers and leak the local setup.
+     */
+    url: z.string().url().optional(),
+    /**
+     * Self-hosted: the app route captured (`/objects/companies`), resolved against the local
+     * instance's origin from `selfhost/<slug>/session.ts` at capture time.
+     */
+    route: z
+      .string()
+      .max(300)
+      .regex(/^\/[^\s]*$/, "A route is an absolute path such as /objects/companies")
+      .optional(),
     /** Screen patterns this screen is a reference for, most fitting first. */
     patterns: z.array(z.enum(SCREEN_PATTERNS)).max(3).default([]),
     /** A product screen (platform) or a public page (website). */
@@ -134,6 +191,14 @@ export const siteSchema = z
     summary: z.string().trim().min(10).max(240),
     ossAlternativeTo: z.string().trim().min(1).max(60).nullable().default(null),
     captureMethod: z.enum(CAPTURE_METHODS).default("public"),
+    /** Sites v2: the product's licence (SPDX), its repository and the exact version captured. */
+    licence: spdxSchema.optional(),
+    repo: repoUrlSchema.optional(),
+    version: siteVersionSchema.optional(),
+    /** Self-hosted: what the capture was seeded with; must be fictional (CHECKLIST seed-fictional). */
+    seed: siteSeedSchema.optional(),
+    /** DESIGN.md generated from the product's source, relative to this site's folder. */
+    designMd: designMdPathSchema.optional(),
     position: z.number().int().min(0).default(100),
     /**
      * The product's own icon, fetched by `src/logo.ts` into `logo.png` next to this file.
@@ -152,8 +217,88 @@ export const siteSchema = z
     builtWith: z.array(builtWithClaimSchema).max(12).default([]),
     screens: z.array(screenSchema).min(1).max(8),
   })
-  .strict();
+  .strict()
+  .superRefine((site, ctx) => {
+    const traced = site.captureMethod === "self-hosted" || site.repo !== undefined;
+    if (traced) {
+      for (const key of ["repo", "licence", "version"] as const) {
+        if (site[key] === undefined) {
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: `A ${site.captureMethod === "self-hosted" ? "self-hosted" : "source-traced"} site needs ${key}`,
+          });
+        }
+      }
+    }
+    const selfHosted = site.captureMethod === "self-hosted";
+    for (const [i, screen] of site.screens.entries()) {
+      const issue = (key: string, message: string) =>
+        ctx.addIssue({ code: "custom", path: ["screens", i, key], message });
+      if (selfHosted) {
+        if (!screen.route) issue("route", "A self-hosted screen needs its app route");
+        if (screen.url) issue("url", "A self-hosted screen has a route, not a public url");
+        if (typeof screen.capture.dark === "object") {
+          issue("capture", "A self-hosted screen cannot capture dark from another url");
+        }
+      } else {
+        if (!screen.url) issue("url", "A public screen needs its url");
+        else if (!screen.url.startsWith("https://")) issue("url", "A public screen url is https");
+        if (screen.route) issue("route", "Only self-hosted screens have a route");
+      }
+    }
+    for (const [i, screen] of site.screens.entries()) {
+      for (const [j, part] of screen.parts.entries()) {
+        if (!part.source) continue;
+        const path = ["screens", i, "parts", j, "source", "url"];
+        if (!site.repo || !site.version) {
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: "A part source needs the site's repo and version",
+          });
+          continue;
+        }
+        const blob = parseGithubBlob(part.source.url);
+        if (blob && blob.repo.toLowerCase() !== site.repo.toLowerCase()) {
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: `Source is in ${blob.repo}, not ${site.repo}`,
+          });
+        }
+        if (blob && blob.commit !== site.version.commit) {
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: `Source is pinned to ${blob.commit.slice(0, 7)}, not the captured ${site.version.commit.slice(0, 7)} (${site.version.tag})`,
+          });
+        }
+      }
+    }
+  });
 export type Site = z.infer<typeof siteSchema>;
+
+/**
+ * Where a screen is credited to ("captured from …"). Public: the page itself. Self-hosted: the
+ * source tree at the captured commit, never the local instance.
+ */
+export function screenSourceUrl(
+  site: Pick<Site, "captureMethod" | "repo" | "version">,
+  screen: Pick<Screen, "url">,
+): string {
+  if (site.captureMethod === "self-hosted") {
+    if (!site.repo || !site.version) throw new Error("a self-hosted site needs repo and version");
+    return `${site.repo}/tree/${site.version.commit}`;
+  }
+  if (!screen.url) throw new Error("a public screen needs a url");
+  return screen.url;
+}
+
+/** A site that declares its source (repo, licence, version): the quality gate is enforced. */
+export function isSourceTraced(site: Pick<Site, "captureMethod" | "repo">): boolean {
+  return site.captureMethod === "self-hosted" || site.repo !== undefined;
+}
 
 export { BUILT_WITH_TAGS };
 
@@ -173,6 +318,38 @@ export function imageFile(
   contentDir = CONTENT_DIR,
 ): string {
   return path.join(siteDir(site, contentDir), `${screen}.${variant}.webp`);
+}
+
+/**
+ * `content/<site>/<screen>.<part>.<state>.<variant>.webp`: the whole screen with the part in that
+ * state. `default` may use the screen's own screenshot instead.
+ */
+export function stateImageFile(
+  site: string,
+  screen: string,
+  part: string,
+  state: PartState,
+  variant: ScreenVariant,
+  contentDir = CONTENT_DIR,
+): string {
+  return path.join(siteDir(site, contentDir), `${screen}.${part}.${state}.${variant}.webp`);
+}
+
+/** The screenshot a state is cut from, or null when there is none for that variant. */
+export function stateSourceFile(
+  site: string,
+  screen: Pick<Screen, "slug" | "variants">,
+  part: string,
+  state: PartState,
+  variant: ScreenVariant,
+  contentDir = CONTENT_DIR,
+): string | null {
+  const own = stateImageFile(site, screen.slug, part, state, variant, contentDir);
+  if (fs.existsSync(own)) return own;
+  if (state === "default" && screen.variants.includes(variant)) {
+    return imageFile(site, screen.slug, variant, contentDir);
+  }
+  return null;
 }
 
 /** `content/<site>/logo.png`: the product's own icon, 128px, unchanged otherwise. */
@@ -248,11 +425,7 @@ export function formatSite(site: Site): string {
   // Collapse small objects ({ x, y, w, h } and { id, score }) onto one line for readable diffs.
   return `${json.replace(
     /\{\n\s+"(x|id)": ([^\n]+)\n(?:\s+"[a-z]+": [^\n{}[\]]+\n)+\s+\}/g,
-    (block) =>
-      block
-        .replace(/\s*\n\s*/g, " ")
-        .replace("{ ", "{ ")
-        .replace(" }", " }"),
+    (block) => block.replace(/\s*\n\s*/g, " "),
   )}\n`;
 }
 
@@ -273,6 +446,9 @@ export interface ContentProblem {
 export function checkSite(site: Site, contentDir = CONTENT_DIR): ContentProblem[] {
   const problems: ContentProblem[] = [];
   const add = (message: string) => problems.push({ site: site.slug, message });
+  if (site.designMd && !fs.existsSync(path.join(siteDir(site.slug, contentDir), site.designMd))) {
+    add(`designMd ${site.designMd} does not exist`);
+  }
   for (const screen of site.screens) {
     if (!screen.variants.includes("light"))
       add(`${screen.slug}: not captured yet (no light image)`);
@@ -298,7 +474,12 @@ export function checkSite(site: Site, contentDir = CONTENT_DIR): ContentProblem[
     }
     if (screen.specs) {
       for (const key of Object.keys(screen.specs) as (keyof typeof screen.specs)[]) {
-        if (key !== "method" && screen.specs[key] !== undefined && !screen.specs.method[key]) {
+        if (
+          key !== "method" &&
+          key !== "notes" &&
+          screen.specs[key] !== undefined &&
+          !screen.specs.method[key]
+        ) {
           add(`${screen.slug}: specs.${key} has no method (how it was obtained)`);
         }
       }
@@ -306,10 +487,24 @@ export function checkSite(site: Site, contentDir = CONTENT_DIR): ContentProblem[
     for (const part of screen.parts) {
       const id = `${screen.slug}/${part.slug}`;
       if (!part.box) add(`${id}: no box (capture did not find "${part.selector}")`);
-      if (part.status === "approved" && part.matches.length === 0) {
-        add(`${id}: approved without matches`);
+      if (part.status === "approved" && part.matches.length === 0 && !part.noMatch) {
+        add(`${id}: approved without matches (or a noMatch reason)`);
       }
-      if (part.status === "hidden" && !part.review) add(`${id}: hidden without a review note`);
+      for (const st of part.states ?? []) {
+        for (const variant of st.variants) {
+          if (!stateSourceFile(site.slug, screen, part.slug, st.state, variant, contentDir)) {
+            add(
+              `${id}: state ${st.state} lists ${variant} but ${screen.slug}.${part.slug}.${st.state}.${variant}.webp is missing`,
+            );
+          }
+        }
+        if (st.variants.includes("phone") && !st.boxPhone && !part.boxPhone) {
+          add(`${id}: state ${st.state} lists phone but has no phone box`);
+        }
+      }
+      if (part.status === "hidden" && !part.review?.note) {
+        add(`${id}: hidden without a review note`);
+      }
     }
   }
   return problems;

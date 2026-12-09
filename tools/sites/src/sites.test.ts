@@ -3,6 +3,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
+import { RECORDS_DIR } from "../../kits/src/build.ts";
+import { loadKits } from "../../kits/src/manifest.ts";
+import { POSTERS_DIR, posterSource } from "../../kits/src/poster.ts";
 import {
   buildSite,
   cropRect,
@@ -22,6 +25,7 @@ import {
   loadSite,
   parseSite,
   type Site,
+  screenSourceUrl,
 } from "./content.ts";
 import { overlapAt3 } from "./evaluate.ts";
 import { featuresOf, similarity } from "./image.ts";
@@ -29,6 +33,8 @@ import { iconLinks, LOGO_SIZE, normaliseIcon, pngFromIco } from "./logo.ts";
 import { diversify, rankCandidates } from "./match.ts";
 import { CONTENT_DIR } from "./paths.ts";
 import { planPublish } from "./publish.ts";
+
+const isLoopback = (u: URL) => ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
 
 const solid = (r: number, g: number, b: number, width = 200, height = 120) =>
   sharp({ create: { width, height, channels: 3, background: { r, g, b } } });
@@ -138,7 +144,7 @@ describe("content schema", () => {
     const messages = checkSite(s, dir).map((p) => p.message);
     expect(messages).toContain("home: missing light screenshot");
     expect(messages).toContain('home/nav: no box (capture did not find "nav")');
-    expect(messages).toContain("home/tabs: approved without matches");
+    expect(messages).toContain("home/tabs: approved without matches (or a noMatch reason)");
     expect(messages).toContain("home/weak: hidden without a review note");
   });
 
@@ -200,20 +206,81 @@ describe("committed content", () => {
         formatSite(s),
       );
       for (const screen of s.screens) {
-        expect(new URL(screen.url).protocol).toBe("https:");
+        // What the page credits the screen to: always a public https link, never the local instance.
+        const source = new URL(screenSourceUrl(s, screen));
+        expect(source.protocol).toBe("https:");
+        expect(isLoopback(source)).toBe(false);
       }
     });
   }
 
-  it("keeps screenshots small", () => {
-    let bytes = 0;
-    for (const slug of slugs) {
-      for (const f of fs.readdirSync(path.join(CONTENT_DIR, slug))) {
-        if (f.endsWith(".webp")) bytes += fs.statSync(path.join(CONTENT_DIR, slug, f)).size;
+  // Media budget per site (`content/<slug>/`), so each new product brings its own:
+  // - top-level screenshot .webp: at most 5 MB per site and 300 KB per file;
+  // - recordings/ (.webm plus their frame .webp): at most 4 MB per site and 300 KB per .webm.
+  // Earlier captures (legacy sites) sit well under both today, so they keep their totals with no
+  // exception. Capture runs src/slim.ts on state screenshots and recordings as it writes them;
+  // shrink files, don't raise these.
+  const MB = 1024 * 1024;
+  const KB = 1024;
+  const SCREENSHOTS_PER_SITE = 5 * MB;
+  const SCREENSHOT_PER_FILE = 300 * KB;
+  const RECORDINGS_PER_SITE = 4 * MB;
+  const WEBM_PER_FILE = 300 * KB;
+  const kb = (bytes: number) => `${Math.round(bytes / KB)} KB`;
+  const filesIn = (dir: string) =>
+    fs.existsSync(dir)
+      ? fs
+          .readdirSync(dir, { withFileTypes: true })
+          .filter((e) => e.isFile())
+          .map((e) => ({ name: e.name, bytes: fs.statSync(path.join(dir, e.name)).size }))
+      : [];
+
+  for (const slug of slugs) {
+    it(`${slug} keeps screenshots and recordings within budget`, () => {
+      const problems: string[] = [];
+      const shots = filesIn(path.join(CONTENT_DIR, slug)).filter((f) => f.name.endsWith(".webp"));
+      for (const f of shots) {
+        if (f.bytes > SCREENSHOT_PER_FILE)
+          problems.push(`${slug}/${f.name} is ${kb(f.bytes)}; a screenshot may be 300 KB`);
       }
-    }
-    expect(bytes).toBeLessThan(8 * 1024 * 1024);
-  });
+      const shotTotal = shots.reduce((sum, f) => sum + f.bytes, 0);
+      if (shotTotal > SCREENSHOTS_PER_SITE)
+        problems.push(`${slug} screenshots total ${kb(shotTotal)}; a site may have 5 MB`);
+
+      const recordings = filesIn(path.join(CONTENT_DIR, slug, "recordings")).filter(
+        (f) => f.name.endsWith(".webm") || f.name.endsWith(".webp"),
+      );
+      for (const f of recordings.filter((r) => r.name.endsWith(".webm"))) {
+        const file = `${slug}/recordings/${f.name}`;
+        if (f.bytes > WEBM_PER_FILE)
+          problems.push(`${file} is ${kb(f.bytes)}; a recording may be 300 KB`);
+      }
+      const recTotal = recordings.reduce((sum, f) => sum + f.bytes, 0);
+      if (recTotal > RECORDINGS_PER_SITE)
+        problems.push(`${slug}/recordings totals ${kb(recTotal)}; a site may have 4 MB`);
+
+      expect(problems).toEqual([]);
+    });
+  }
+});
+
+// Every kit has a poster of its current files and demo, and posters stay small.
+describe("kit posters", () => {
+  for (const { manifest } of loadKits()) {
+    const { site, part } = manifest;
+    it(`${site}/${part} has a fresh poster within budget`, () => {
+      const dir = path.join(POSTERS_DIR, site, part);
+      const poster = JSON.parse(fs.readFileSync(path.join(dir, "poster.json"), "utf8"));
+      const record = JSON.parse(
+        fs.readFileSync(path.join(RECORDS_DIR, site, `${part}.json`), "utf8"),
+      );
+      // Stale? Rebuild the proof app and run `bun run proof:posters` in tools/kits.
+      expect(poster.source).toBe(posterSource(site, part, record.hash));
+      for (const name of ["desktop-light", "desktop-dark", "phone-light", "phone-dark"]) {
+        expect(fs.statSync(path.join(dir, `${name}.webp`)).size).toBeLessThan(150 * 1024);
+      }
+    });
+  }
 });
 
 describe("image similarity", () => {
@@ -364,6 +431,15 @@ describe("crops", () => {
     expect(edge.width).toBeLessThanOrEqual(1000);
   });
 
+  it("crops a flush part (pad 0) to its box exactly", () => {
+    expect(cropRect({ x: 0.7222, y: 0, w: 0.2778, h: 1 }, 2160, 1350, 0)).toEqual({
+      left: 1560,
+      top: 0,
+      width: 600,
+      height: 1350,
+    });
+  });
+
   it("reads the dominant edge colour so the stage can match it", async () => {
     const tone = await edgeTone(sharp(await rows(250, 30, 300, 200).png().toBuffer()));
     expect(tone).toBe("#fafafa");
@@ -506,5 +582,96 @@ describe("logos", () => {
       expect(fs.existsSync(path.join(CONTENT_DIR, slug, "logo.png"))).toBe(true);
       expect(s.logo?.source?.startsWith("https://")).toBe(true);
     }
+  });
+});
+
+describe("re-matching reviewed parts", () => {
+  const diff = { same: ["Popover under a trigger"], missing: ["Relative presets"], differs: [] };
+  const ranked = [
+    { id: "ballmac/delivery-date-picker", score: 0.9 },
+    { id: "mui/date-picker", score: 0.7 },
+  ];
+
+  it("replaces matches on unreviewed drafts", async () => {
+    const { rematch } = await import("./match.ts");
+    const out = rematch({ status: "draft", matches: [{ id: "x/y", score: 0.1 }] }, ranked);
+    expect(out.map((m) => m.id)).toContain("ballmac/delivery-date-picker");
+  });
+
+  it("keeps approved and graded matches, refreshing only their scores", async () => {
+    const { rematch } = await import("./match.ts");
+    const graded = { id: "mui/date-picker", score: 0.5, grade: "close" as const, diff };
+    expect(rematch({ status: "draft", matches: [graded] }, ranked)).toEqual([
+      { ...graded, score: 0.7 },
+    ]);
+    expect(
+      rematch({ status: "approved", matches: [{ id: "gone/x", score: 0.4 }] }, ranked),
+    ).toEqual([{ id: "gone/x", score: 0.4 }]);
+  });
+
+  it("never adds suggestions to a part marked no match", async () => {
+    const { rematch } = await import("./match.ts");
+    expect(
+      rematch(
+        {
+          status: "draft",
+          matches: [],
+          noMatch: { reason: "No catalogued picker combines presets and an absolute range." },
+        },
+        ranked,
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe("self-hosted screens", () => {
+  const base = {
+    slug: "demo",
+    name: "Demo",
+    url: "https://demo.example",
+    category: "productivity",
+    summary: "A fictional product used to test the content schema.",
+    licence: "AGPL-3.0-only",
+    repo: "https://github.com/example/demo",
+    version: { tag: "v1.0.0", commit: "0123456789abcdef0123456789abcdef01234567" },
+  };
+  const screen = { slug: "home", title: "Home" };
+  const parse = (site: object) => () => parseSite(site, "test");
+
+  it("needs a route and no public url", () => {
+    expect(parse({ ...base, captureMethod: "self-hosted", screens: [screen] })).toThrow(/route/);
+    expect(
+      parse({
+        ...base,
+        captureMethod: "self-hosted",
+        screens: [{ ...screen, route: "/home", url: "http://localhost:3020/home" }],
+      }),
+    ).toThrow(/route, not a public url/);
+    expect(
+      parse({
+        ...base,
+        captureMethod: "self-hosted",
+        screens: [{ ...screen, route: "/home", capture: { dark: { url: "http://localhost/x" } } }],
+      }),
+    ).toThrow(/dark/);
+    const ok = parseSite(
+      { ...base, captureMethod: "self-hosted", screens: [{ ...screen, route: "/home" }] },
+      "test",
+    );
+    expect(screenSourceUrl(ok, { url: ok.screens[0]?.url })).toBe(
+      "https://github.com/example/demo/tree/0123456789abcdef0123456789abcdef01234567",
+    );
+  });
+
+  it("keeps public screens on an https url, without a route", () => {
+    expect(parse({ ...base, screens: [screen] })).toThrow(/needs its url/);
+    expect(parse({ ...base, screens: [{ ...screen, url: "http://demo.example/" }] })).toThrow(
+      /https/,
+    );
+    expect(
+      parse({ ...base, screens: [{ ...screen, url: "https://demo.example/", route: "/" }] }),
+    ).toThrow(/Only self-hosted/);
+    const ok = parseSite({ ...base, screens: [{ ...screen, url: "https://demo.example/" }] }, "t");
+    expect(screenSourceUrl(ok, { url: ok.screens[0]?.url })).toBe("https://demo.example/");
   });
 });

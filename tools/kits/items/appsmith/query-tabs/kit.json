@@ -1,0 +1,72 @@
+{
+  "site": "appsmith",
+  "screen": "queries",
+  "part": "query-tabs",
+  "title": "Appsmith query result pane",
+  "description": "Bottom pane tabs over a query's result table.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Appsmith v2.7.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "tab-reaches-all",
+      "note": "Tab reaches the part's controls; on the original it never did."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Focused controls show a ring."
+    },
+    {
+      "check": "button-name",
+      "note": "Every button has a name."
+    }
+  ],
+  "sourceFiles": [
+    "app/client/src/components/editorComponents/EntityBottomTabs.tsx",
+    "app/client/src/PluginActionEditor/components/PluginActionResponse/PluginActionResponse.tsx",
+    "app/client/src/PluginActionEditor/components/PluginActionResponse/components/Table.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "@appsmith/ads",
+      "version": "2.1.43",
+      "licence": "ISC",
+      "note": "Copyright (c) 2021 Appsmith Inc. The design system package declares ISC; its tokens and component looks are followed"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Copyright (c) Remix Design. Icons imported from react-icons/ri, the set Appsmith uses"
+    }
+  ],
+  "dependencies": ["react-icons@^5.5.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "appsmith-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "appsmith-query-tabs.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "appsmith-query-tabs.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/appsmith-query-tabs.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass the query name, columns and rows; other tabs take any node.",
+  "theme": "Appsmith's light colours inline; PT Root UI with system fallback, no theme variables.",
+  "css": {
+    ".appsmith-ui": {
+      "font-family": "\"PTRootUI\", \"PT Root UI\", -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif",
+      "color": "#4c5664",
+      "letter-spacing": "-0.1px",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

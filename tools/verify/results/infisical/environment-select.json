@@ -1,0 +1,512 @@
+{
+  "behaviour": {
+    "passed": 7,
+    "total": 7,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-required-children",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-required-parent",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "nested-interactive",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.91,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.95
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.95
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.89
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.84
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 320,
+            "h": 252
+          },
+          "original": {
+            "w": 320,
+            "h": 252
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 320,
+            "h": 252
+          },
+          "original": {
+            "w": 320,
+            "h": 252
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 320,
+            "h": 252
+          },
+          "original": {
+            "w": 320,
+            "h": 252
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 320,
+            "h": 147
+          },
+          "original": {
+            "w": 320,
+            "h": 147
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 320,
+            "h": 147
+          },
+          "original": {
+            "w": 320,
+            "h": 147
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T21:04:31.868Z",
+  "kitHash": "kh1:sha256:30e6e0bbe2a034720a4a4d253ff71ebdbfa6b26b4b24fd612502fd3131d83024",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/infisical/environment-select/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/infisical/environment-select/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/infisical/environment-select/kit-default-phone.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/infisical/environment-select/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/infisical/environment-select/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 7,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-required-children",
+          "pass": false,
+          "note": "axe aria-required-children (critical): Certain ARIA roles must contain particular children",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-required-parent",
+          "pass": false,
+          "note": "axe aria-required-parent (critical): Certain ARIA roles must be contained by particular parents",
+          "kind": "axe"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        },
+        {
+          "id": "nested-interactive",
+          "pass": false,
+          "note": "axe nested-interactive (serious): Interactive controls must not be nested",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T21:04:34.983Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=infisical/environment-select",
+      "checkedAt": "2026-12-07T21:04:31.868Z",
+      "kitHash": "kh1:sha256:30e6e0bbe2a034720a4a4d253ff71ebdbfa6b26b4b24fd612502fd3131d83024",
+      "behaviour": {
+        "passed": 7,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "input",
+              "name": "Filter environments",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Development",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-required-parent",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "nested-interactive",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 91,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 95,
+            "structure": 0.972,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 252
+              },
+              "original": {
+                "w": 320,
+                "h": 252
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.955,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 252
+              },
+              "original": {
+                "w": 320,
+                "h": 252
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 95,
+            "structure": 0.974,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 252
+              },
+              "original": {
+                "w": 320,
+                "h": 252
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 89,
+            "structure": 0.931,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 147
+              },
+              "original": {
+                "w": 320,
+                "h": 147
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 84,
+            "structure": 0.899,
+            "colour": 0.992,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 320,
+                "h": 147
+              },
+              "original": {
+                "w": 320,
+                "h": 147
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Environments",
+              "textbox, Filter environments, placeholder Filter environments"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, All Environments"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T21:04:34.967Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/infisical/site.json",
+      "checkedAt": "2026-12-07T21:04:34.983Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-required-children",
+            "pass": false,
+            "note": "axe aria-required-children (critical): Certain ARIA roles must contain particular children",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-required-parent",
+            "pass": false,
+            "note": "axe aria-required-parent (critical): Certain ARIA roles must be contained by particular parents",
+            "kind": "axe"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          },
+          {
+            "id": "nested-interactive",
+            "pass": false,
+            "note": "axe nested-interactive (serious): Interactive controls must not be nested",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Brightfern Labs, current page"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T12:08:13.776Z"
+      }
+    }
+  ]
+}

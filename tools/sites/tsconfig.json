@@ -4,5 +4,11 @@
     "types": ["bun", "node"],
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["src"]
+  "include": ["src", "selfhost/**/*.ts"],
+  "exclude": [
+    "selfhost/*/overlay",
+    "selfhost/medusa/app",
+    "selfhost/medusa/seed",
+    "selfhost/formbricks/seed/seed.ts"
+  ]
 }

@@ -1,0 +1,1479 @@
+{
+  "slug": "twenty",
+  "name": "Twenty",
+  "url": "https://twenty.com",
+  "category": "productivity",
+  "summary": "An open-source CRM: record tables, kanban pipelines and record pages, with a docked side panel for search and commands.",
+  "ossAlternativeTo": "Salesforce",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0-only",
+  "repo": "https://github.com/twentyhq/twenty",
+  "version": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/twenty/seed: 12 companies, 16 people, 14 opportunities, notes, tasks and two views. Twenty's own sample records were deleted.",
+    "fictional": true
+  },
+  "position": 100,
+  "logo": {
+    "source": "https://twenty.com/favicon.ico?favicon.32uhsgd5leeaf.ico?dpl=dpl-a54da4eb-47129880394-1"
+  },
+  "archived": false,
+  "builtWith": [],
+  "screens": [
+    {
+      "slug": "companies",
+      "title": "Companies table",
+      "route": "/objects/companies",
+      "patterns": [
+        "table",
+        "search"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Lumen Harbor Bank",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "press",
+            "key": "ControlOrMeta+k"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[data-testid=\"side-panel-focus\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 700
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-06T18:53:29.679Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 8],
+        "grid": 4,
+        "radius": [4, 8, 12],
+        "accentCount": 5,
+        "accents": [
+          "#3e63dd",
+          "#5c271f",
+          "#0d3c48",
+          "#651249"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#f9f9f9",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#d6d6d6",
+          "accent": "#3e63dd"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "command-menu",
+          "label": "Command menu",
+          "summary": "A search-and-run panel docked to the right edge.",
+          "type": "command-menu",
+          "selector": "aside[data-kesai-el=\"StyledSidePanel\"]",
+          "pad": 0,
+          "box": { "x": 0.7222, "y": 0, "w": 0.2778, "h": 1 },
+          "boxPhone": { "x": 0, "y": 0, "w": 1, "h": 1 },
+          "builtWith": null,
+          "notes": "Docked 400px non-modal side panel. Rows are buttons; one carries data-highlighted while focus stays in the search field. Go to and Create record collapse to a preview of their items; a chevron with aria-expanded toggles them. Typing filters in the browser; no match still offers Ask AI and Search. Phones open it full screen.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "shadcn/command",
+              "score": 0.72,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Search field above a filtered list of grouped commands, filtered in the browser",
+                  "Arrow keys move one highlighted row while focus stays in the field; Enter runs it",
+                  "Group headings and right-aligned shortcut hints on rows"
+                ],
+                "missing": [
+                  "Collapsible groups whose collapsed heading previews their first items",
+                  "Fallback rows (Ask AI, Search) in place of an empty message",
+                  "Groups that change with the current page (View, Object)"
+                ],
+                "differs": [
+                  "Usually mounted in a centred modal dialog; Twenty docks it as a 400px non-modal side panel",
+                  "cmdk exposes the highlight (combobox, aria-activedescendant, option); Twenty's is visual only"
+                ]
+              }
+            },
+            {
+              "id": "react-aria-components/command-menu",
+              "score": 0.66,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "Search field driving a sectioned list with a virtual highlight; focus stays in the field",
+                  "Enter runs the highlighted item; Escape closes"
+                ],
+                "missing": [
+                  "Collapsible sections with a preview of their contents",
+                  "Fallback rows (Ask AI, Search) in place of an empty state",
+                  "Shortcut hints such as G then C on navigation rows"
+                ],
+                "differs": [
+                  "Opens in a modal with a focus trap and returns focus to the trigger; Twenty's panel does neither",
+                  "Highlight announced via aria-activedescendant; Twenty sets only data-highlighted"
+                ]
+              }
+            },
+            {
+              "id": "mantine/command-menu",
+              "score": 0.55,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Grouped actions filtered as you type, opened with mod+K",
+                  "Arrow keys move a highlight while focus stays in the search field"
+                ],
+                "missing": [
+                  "Collapsible groups with previews",
+                  "A docked, non-modal placement next to the page",
+                  "Section headings tied to the current page's context"
+                ],
+                "differs": [
+                  "Spotlight is built on Modal: overlay, centred, closes on outside click",
+                  "Shows a nothingFound message where Twenty offers Ask AI and Search"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx",
+            "line": 101,
+            "component": "SidePanelCommandMenuItemDisplayPage",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx#L101"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with ⌘K (phone: the Command Menu button); the first action is pre-highlighted"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down ×3 from the input moves the highlight to \"Import Companies\""
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over \"Import Companies\" (the highlight stays on the first row)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab ×2 from the search field (past Close) puts keyboard focus on the \"Export View\" row: solid 2px outline. The search field, focused on open, shows no ring, only the caret"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The \"Go to\" section's chevron (aria-expanded) expands its destinations: 21 → 62 rows"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Typed \"compan\": the actions are filtered to the matching ones"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "With focus on the Filter button, ⌘K opens the menu and moves focus to the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next item", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted item is exposed to screen readers as it moves", "pass": false, "note": "Focus stays in the input with no aria-activedescendant, role=option or aria-selected; the highlight is visual only" },
+              { "id": "enter-runs", "check": "Enter runs the highlighted item (See deleted Companies)", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Filter button, where it was before ⌘K", "pass": false, "note": "Focus was on the Filter button before ⌘K; after Escape it went to the document body" },
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the panel before moving on to the page", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-06T18:52:29.035Z"
+            }
+          }
+        },
+        {
+          "slug": "filter-menu",
+          "label": "Filter menu",
+          "summary": "A searchable list of fields to filter a view by, split into visible and hidden.",
+          "type": "combobox",
+          "selector": "[id^=\"view-bar-main-filter-dropdown-id-\"]:not([id$=\"-options\"])",
+          "pad": 16,
+          "box": { "x": 0.6817, "y": 0.0804, "w": 0.2444, "h": 0.707 },
+          "boxPhone": { "x": 0.0436, "y": 0.093, "w": 0.6614, "h": 0.8084 },
+          "builtWith": null,
+          "notes": "Opens from Filter in the view bar. Focus goes to the search field and stays there; Arrow keys move a data-highlighted row (not exposed to assistive tech). Fields are grouped Visible / Hidden by the view, with Search any field and Advanced filter at the foot. Enter opens the chosen field’s value step; Escape closes and drops focus to the page.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "mui/combobox",
+              "score": 0.601,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Filtered list in a popover, narrowed as you type",
+                  "Keyboard highlight moved with Arrow keys while typing"
+                ],
+                "missing": [
+                  "Grouped sections with headings",
+                  "Persistent footer actions below the options",
+                  "Icons per option"
+                ],
+                "differs": [
+                  "Autocomplete fills its own input with the choice; Twenty's choice opens the field's value step",
+                  "Material styling: outlined field and elevated paper, not Twenty's flat 13px menu"
+                ]
+              }
+            },
+            {
+              "id": "chakra-ui/combobox",
+              "score": 0.572,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Search-as-you-type over a list of options in a floating panel",
+                  "Arrow Up and Down highlight; Enter selects; Escape closes"
+                ],
+                "missing": [
+                  "Visible and Hidden field groups",
+                  "Search any field and Advanced filter actions at the foot",
+                  "Header row with a close button and title"
+                ],
+                "differs": [
+                  "Opens from the input itself, not from a separate button with the search inside",
+                  "Escape returns focus to the input; Twenty drops focus to the page"
+                ]
+              }
+            },
+            {
+              "id": "react-aria-components/combobox",
+              "score": 0.536,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A text field that filters a popover list as you type",
+                  "Arrow keys move the active option while focus stays in the field; Enter chooses it"
+                ],
+                "missing": [
+                  "Section headings for visible and hidden fields",
+                  "Footer actions (Search any field, Advanced filter) that stay when nothing matches",
+                  "A field-type icon on every row"
+                ],
+                "differs": [
+                  "The field is the trigger; Twenty opens the list from a Filter button and puts the search inside the popover",
+                  "Exposes the active option with aria-activedescendant; Twenty's highlight is visual only"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/views/components/ViewBarFilterDropdownFieldSelectMenu.tsx",
+            "line": 26,
+            "component": "ViewBarFilterDropdownFieldSelectMenu",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/views/components/ViewBarFilterDropdownFieldSelectMenu.tsx#L26"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: search field focused, the first field highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third field"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: the highlight on the third field"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"dom\" typed in the search: the list narrows to Domain Name",
+              "box": { "x": 0.6817, "y": 0.0804, "w": 0.2444, "h": 0.2613 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light"
+              ],
+              "note": "\"zzz\" typed: no field matches, only the footer actions remain",
+              "box": { "x": 0.6817, "y": 0.0804, "w": 0.2444, "h": 0.1933 }
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "open-with-keyboard", "check": "Enter on the focused Filter button opens the menu", "pass": true },
+              { "id": "open-moves-focus", "check": "Opening moves focus to the search field", "pass": true },
+              { "id": "search-labelled", "check": "The search field has an accessible name of its own (not only a placeholder)", "pass": false, "note": "only a placeholder (\"Search fields\"), which disappears as soon as you type" },
+              { "id": "type-filters", "check": "Typing in the search narrows the list", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next field", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted field is exposed to assistive tech (focus, aria-activedescendant or a selected option)", "pass": false, "note": "focus stays in the search field and the highlight is only data-highlighted: a screen reader hears nothing as it moves" },
+              { "id": "enter-runs", "check": "Enter on the highlighted field chooses it (the value step opens)", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Filter button", "pass": false, "note": "focus went to the document body" }
+            ],
+            "axe": {
+              "violations": 4,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 2, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 2, "help": "ARIA input fields must have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "listitem", "impact": "serious", "nodes": 1, "help": "<li> elements must be contained in a <ul> or <ol>" }
+              ],
+              "checkedAt": "2026-12-07T02:07:15.012Z"
+            }
+          }
+        },
+        {
+          "slug": "record-table",
+          "label": "Record table",
+          "summary": "A spreadsheet-like table of records with checkboxes, typed cells and a totals row.",
+          "type": "data-table",
+          "selector": "[data-kesai-src$=\"RecordTableContent.tsx:146\"]",
+          "pad": 0,
+          "box": { "x": 0.1535, "y": 0.0978, "w": 0.8458, "h": 0.9022 },
+          "boxPhone": { "x": 0, "y": 0.1122, "w": 1, "h": 0.8878 },
+          "builtWith": null,
+          "notes": "Built from divs with no table roles. Columns carry a field-type icon; the first column shows the record as a chip link. Each row has a checkbox; a header checkbox selects all. Clicking a cell gives it a soft-focus outline; arrow keys then move between cells. The footer row aggregates per column (Count all).",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "moduix-react/data-table",
+              "score": 0.793,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Dense rows with hairline borders and muted header labels",
+                  "Typed columns side by side with a count below"
+                ],
+                "missing": [
+                  "A checkbox column with select-all",
+                  "Field-type icons in the column headers",
+                  "Record names as chip links with a letter avatar",
+                  "An Add New row and a per-column totals footer"
+                ],
+                "differs": [
+                  "Search and pagination around the table; Twenty scrolls one long view",
+                  "Uses table semantics; Twenty's rows are divs"
+                ]
+              }
+            },
+            {
+              "id": "hextaui/data-table-demo",
+              "score": 0.758,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Row selection with checkboxes and a select-all header",
+                  "Muted headers over compact rows"
+                ],
+                "missing": [
+                  "Header icons naming each field's type",
+                  "Chip links for the record name",
+                  "Add New row and aggregate footer (Count all, Empty of …)"
+                ],
+                "differs": [
+                  "Sortable headers and a toolbar above; Twenty sorts from the view bar",
+                  "Status badges and amounts styled per column, not Twenty's plain cells with vertical grid lines"
+                ]
+              }
+            },
+            {
+              "id": "niko-table/tickets-table",
+              "score": 0.714,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Many typed columns with chips and muted metadata",
+                  "Compact rows with borders between them"
+                ],
+                "missing": [
+                  "Vertical grid lines between every column",
+                  "Header icons per field type",
+                  "Add New row and the per-column totals footer"
+                ],
+                "differs": [
+                  "Two-line rows with a subtitle; Twenty keeps one 32px line per row",
+                  "Filters and pagination built into the card; Twenty puts them in the view bar"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/record-table/components/RecordTableContent.tsx",
+            "line": 47,
+            "component": "RecordTableContent",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-table/components/RecordTableContent.tsx#L47"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Twelve companies, nothing selected, footer counting all"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third row"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The first two rows checked"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Soft focus outline on the second row's Linkedin cell (Address clicked, Escape, Arrow Left)"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "rows-are-a-table", "check": "The rows expose table semantics (rows, cells, column headers)", "pass": false, "note": "rows and cells are plain divs: a screen reader reads a stream of chips and text with no row, column or header" },
+              { "id": "select-all", "check": "The header checkbox selects every row", "pass": true },
+              { "id": "row-checkbox-named", "check": "Each row's checkbox has an accessible name that says which record it selects", "pass": false, "note": "all 12 row checkboxes are named \"Select row\": a screen reader can't tell which company each one selects" },
+              { "id": "checkbox-space", "check": "Space on a focused row checkbox toggles it", "pass": true },
+              { "id": "cell-arrows", "check": "With a cell focused, Arrow Left and Arrow Down move to the neighbouring cell", "pass": true },
+              { "id": "row-links-reachable", "check": "Tab reaches each record's name link", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-command-name", "impact": "serious", "nodes": 15, "help": "ARIA commands must have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 12, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 6, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T02:42:57.472Z"
+            }
+          }
+        },
+        {
+          "slug": "navigation-drawer",
+          "label": "Navigation drawer",
+          "summary": "The left sidebar: workspace switcher, Home / AI / Settings tabs and the object links.",
+          "type": "sidebar",
+          "selector": "[data-kesai-src$=\"DefaultLayoutNavigationDrawer.tsx:21\"]",
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.1528, "h": 1 },
+          "builtWith": null,
+          "notes": "A 220px column on a light grey surface. The workspace switcher (letter avatar, name, chevron) sits beside Search and Collapse icon buttons; a row of Home, AI and Settings tabs follows; then a Workspace section of object links with coloured icons, the current page on a grey pill, and two groups that expand in place.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "panelo/sidebars-4",
+              "score": 0.678,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A workspace switcher at the top, then Search and a short list of top-level links",
+                  "A highlighted current item on a light grey row",
+                  "Icon plus label rows at one small size"
+                ],
+                "missing": [
+                  "Twenty’s per-object coloured icons",
+                  "An Automations group that expands in place",
+                  "The icon buttons (search, settings) beside the workspace name"
+                ],
+                "differs": [
+                  "Three demo panels side by side; Twenty is one fixed-width drawer",
+                  "An upgrade card at the foot; Twenty has none"
+                ]
+              }
+            },
+            {
+              "id": "hextaui/sidebar-demo",
+              "score": 0.629,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Workspace name and switcher at the top",
+                  "Grouped navigation with a section label",
+                  "Collapsible sub-items under a parent"
+                ],
+                "missing": [
+                  "Coloured object icons",
+                  "Home, chat and settings icon buttons in one row"
+                ],
+                "differs": [
+                  "A user footer with name and email; Twenty puts nothing at the foot",
+                  "Larger rows and a darker active state"
+                ]
+              }
+            },
+            {
+              "id": "siteplane/sidebar-demo",
+              "score": 0.625,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Workspace switcher, then a Workspace section of links",
+                  "A plan or workspace card near the foot"
+                ],
+                "missing": [
+                  "Object list with coloured icons",
+                  "Expandable Automations and Campaigns groups"
+                ],
+                "differs": [
+                  "Breadcrumbed content panel shown beside it",
+                  "Bigger type and spacing than Twenty’s 13px rows"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx",
+            "line": 92,
+            "component": "NavigationDrawer",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx#L92"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Workspace list with Companies as the current page, both groups collapsed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the People link"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start until keyboard focus reaches the first link (Companies)"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The Automations group clicked open (its child links shown)"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "nav-landmark", "check": "The drawer is a named navigation landmark", "pass": false, "note": "the drawer is not a navigation landmark (no nav element or role): a screen reader can't jump to it" },
+              { "id": "current-page-marked", "check": "Exactly one link, the current page's, carries aria-current", "pass": true },
+              { "id": "nav-links-reachable", "check": "Tab from the page start reaches every link and group in the drawer", "pass": true },
+              { "id": "enter-follows-link", "check": "Enter on a focused link goes to its page", "pass": false, "note": "Enter on \"People\" neither navigated nor fired kesai:run" },
+              { "id": "group-expands", "check": "Enter on a collapsed group opens it and shows its links; Enter again closes it", "pass": true },
+              { "id": "switcher-opens", "check": "Enter on the workspace switcher opens its menu; Escape closes it and leaves focus on the switcher", "pass": true },
+              { "id": "controls-named", "check": "Every control in the drawer (links, icon buttons, resize handle) has a name", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop in the drawer shows a visible focus indicator", "pass": false, "note": "1 of 16 Tab stops show neither an outline nor a box-shadow (button \"Edit navigation\")" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T04:42:32.754Z"
+            }
+          }
+        },
+        {
+          "slug": "view-picker",
+          "label": "View picker",
+          "summary": "The current view's name and count; opens a menu of the object's saved views.",
+          "type": "select",
+          "selector": "div[id^=\"view-picker-\"]:not([id$=\"-options\"])",
+          "pad": 16,
+          "box": { "x": 0.1516, "y": 0.0804, "w": 0.1611, "h": 0.1611 },
+          "boxPhone": { "x": 0, "y": 0.093, "w": 0.6292, "h": 0.182 },
+          "builtWith": null,
+          "notes": "Opens only by pointer from the view name at the top left of the view bar: the button is a div with role=button and no tabindex, so Tab skips it. The current view's row is tinted (data-highlighted) but not exposed as selected; arrow keys do nothing and Escape drops focus to the page. Hovering a row shows its More options button; rows can be dragged to reorder.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "radix-themes/select",
+              "score": 0.629,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A trigger button showing the current choice opens a short list below it",
+                  "One choice is current and marked; picking another closes the list"
+                ],
+                "missing": [
+                  "An Add view action under a separator",
+                  "A per-row ⋮ menu that appears on hover",
+                  "The record count beside the view name on the trigger"
+                ],
+                "differs": [
+                  "Select positions its list over the trigger; Twenty drops a menu 8px below",
+                  "Select is a form field; Twenty switches the page to another saved view"
+                ]
+              }
+            },
+            {
+              "id": "diceui/listbox-demo",
+              "score": 0.781,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A short list of options with one selected and a visible highlight",
+                  "Arrow keys move through the rows"
+                ],
+                "missing": [
+                  "A trigger button that opens it in a popover",
+                  "Icons per view and an Add view footer row"
+                ],
+                "differs": [
+                  "Always on the page as a listbox; Twenty shows it as a dropdown menu from the view bar"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx",
+            "line": 28,
+            "component": "ViewPickerListContent",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx#L28"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: the current view, All Companies, tinted as highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row (Key accounts): its tint and its More options button"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "trigger-tabbable", "check": "Tab from the page start reaches the view picker button", "pass": false, "note": "Tab skips the button (it is a div with role=button and no tabindex): the menu opens only by pointer" },
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": false, "note": "focus stayed on the document body" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next view", "pass": false, "note": "the highlight stayed on \"All Companies\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves the highlight back", "pass": false, "note": "the highlight never left \"All Companies\"" },
+              { "id": "current-marked", "check": "The current view's row is exposed as selected (aria-selected, aria-checked or aria-current)", "pass": false, "note": "\"All Companies\" is a plain button inside a draggable role=button wrapper; only its tint says it is current" },
+              { "id": "highlight-announced", "check": "The highlighted view is exposed to assistive tech (focus or a selected option)", "pass": false, "note": "focus stays on the page body and the highlight is only data-highlighted" },
+              { "id": "enter-runs", "check": "Enter on a highlighted view switches to it", "pass": false, "note": "Enter did nothing: the highlight was on \"All Companies\" and the view is still \"All Companies\"" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the view picker button", "pass": false, "note": "focus went to the document body" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 2, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 2, "help": "ARIA input fields must have an accessible name" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 2, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T04:47:45.867Z"
+            }
+          }
+        },
+        {
+          "slug": "sort-menu",
+          "label": "Sort menu",
+          "summary": "A direction select and a searchable list of fields to sort a view by.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"][data-dropdown-content]:has(input[aria-label=\"Search fields\"])",
+          "pad": 16,
+          "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.627 },
+          "boxPhone": { "x": 0, "y": 0.0918, "w": 0.9375, "h": 0.7165 },
+          "builtWith": null,
+          "notes": "Opens from Sort in the view bar. Focus goes to the labelled search; Arrow Down moves real focus onto the field rows (wrapping back to the search). Ascending/Descending is a nested select at the top. Enter adds an unsaved sort chip and closes; Escape closes and returns focus to Sort. A search with no match shows and announces nothing.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "mui/combobox",
+              "score": 0.605,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Search-as-you-type over a list of fields in a floating panel",
+                  "Arrow keys highlight; Enter chooses"
+                ],
+                "missing": [
+                  "An Ascending/Descending direction select above the search",
+                  "Visible and Hidden field groups with headings",
+                  "Header row with a close button and title"
+                ],
+                "differs": [
+                  "Opens from its own input; Twenty opens from a Sort text button with the search inside",
+                  "Material styling, not Twenty’s flat translucent 13px menu"
+                ]
+              }
+            },
+            {
+              "id": "diceui/combobox-demo",
+              "score": 0.584,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A filtered option list in a popover, narrowed as you type",
+                  "Keyboard highlight that moves while focus stays in the field"
+                ],
+                "missing": [
+                  "The sort direction choice",
+                  "Grouped sections and per-field icons"
+                ],
+                "differs": [
+                  "Choosing fills the combobox value; Twenty adds a sort to the view and closes"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx",
+            "line": 30,
+            "component": "ObjectSortDropdownButton",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx#L30"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with a click: focus in the search field, no row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third field (Created by)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: focus on the second field (Domain Name)"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The direction select (Ascending) opened: Ascending and Descending listed over the menu"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"dom\" typed in the search: the list narrows to Domain Name",
+              "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.2168 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"zzz\" typed: no field matches; only the header and the direction select remain",
+              "box": { "x": 0.7144, "y": 0.0793, "w": 0.2444, "h": 0.1467 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the focused Sort button opens the menu with focus in the search field", "pass": true },
+              { "id": "search-labelled", "check": "The search field has an accessible name of its own (not only a placeholder)", "pass": true },
+              { "id": "type-filters", "check": "Typing in the search narrows the list", "pass": true },
+              { "id": "arrows-browse", "check": "Arrow Down from the search reaches the first field, Down again the next, and Up comes back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted field is exposed to assistive tech (it has focus)", "pass": true },
+              { "id": "enter-runs", "check": "Enter on a focused field adds the sort (a chip appears in the view bar)", "pass": true },
+              { "id": "empty-announced", "check": "When nothing matches, a live region says so", "pass": false, "note": "the list just empties: no message, and nothing announced" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns focus to the Sort button", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T08:16:58.997Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "company",
+      "title": "Company record",
+      "route": "/object/company/2f487e24-ed82-4ae0-904f-45faa1e62b6b",
+      "patterns": [
+        "detail",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Annual Revenue",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:19:18.334Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 11],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16],
+        "grid": 4,
+        "radius": [4, 8],
+        "accentCount": 2,
+        "accents": [
+          "#5c271f",
+          "#1f2d5c"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#ffffff",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#d6d6d6",
+          "accent": "#5c271f"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "record-fields",
+          "label": "Record fields",
+          "summary": "A record page's field list: grouped label / value rows, each value edited in place.",
+          "type": "form",
+          "selector": "[data-kesai-src$=\"FieldsWidget.tsx:124\"]",
+          "pad": 0,
+          "box": { "x": 0.1535, "y": 0.0978, "w": 0.241, "h": 0.4533 },
+          "boxPhone": { "x": 0, "y": 0.1123, "w": 1, "h": 0.5204 },
+          "builtWith": null,
+          "notes": "Collapsible groups (General, Business, Contact, System) with a bold title and chevron. Each row pairs an icon and grey label in a fixed 110px column with a value: a link pill, a currency, plain text or a greyed placeholder for an empty field. Pressing a value opens an inline editor over it; Escape discards.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "panelo/settings-1",
+              "score": 0.3,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Labelled rows: a muted label on the left, the value or control on the right",
+                  "Sections separated with headings"
+                ],
+                "missing": [
+                  "Inline editing by clicking the value",
+                  "Collapsible groups (General, Business, Contact, System)",
+                  "An icon before each label"
+                ],
+                "differs": [
+                  "A settings form with Save and Cancel; Twenty saves each field as you leave it",
+                  "Real controls (swatches, toggles) instead of plain values"
+                ]
+              }
+            },
+            {
+              "id": "moduix-react/settings-page",
+              "score": 0.25,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Label and value pairs in sections",
+                  "Plain text values"
+                ],
+                "missing": [
+                  "Icons, collapsible groups and inline editing",
+                  "Placeholder labels for empty fields (Account Owner)"
+                ],
+                "differs": [
+                  "Tabs and a Save changes footer; Twenty has neither",
+                  "Label above value, not beside it"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx",
+            "line": 52,
+            "component": "FieldsWidget",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx#L52"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Four groups open; empty values (Account Owner, Linkedin) show their field name greyed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Address field (its value gets a grey pill)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the Contact group header"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The Address field's editor open (a pointer press on its value)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The Linkedin field's editor open with linkedin.com/company/lumen-harbor typed"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "fields-labelled", "check": "Each value is tied to its field's label for assistive tech", "pass": false, "note": "7 of 7 values aren't tied to their label (no description list, aria-label or aria-labelledby)" },
+              { "id": "fields-reachable", "check": "Tab reaches every field's value", "pass": false, "note": "Tab reached 1 of 7 field values: the rest can only be edited with a pointer" },
+              { "id": "enter-edits", "check": "Enter on a focused value opens its editor", "pass": false, "note": "the empty field's value can't take keyboard focus, so Enter can't edit it" },
+              { "id": "escape-cancels-edit", "check": "Escape in an editor closes it and discards what was typed", "pass": true },
+              { "id": "edit-escape-returns-focus", "check": "After Escape, focus returns to the field that was being edited", "pass": false, "note": "after Escape focus is on body, not the field: a keyboard user loses their place" },
+              { "id": "editor-labelled", "check": "The editor's input is named after its field", "pass": false, "note": "the Linkedin editor is named \"URL\", not after its field" },
+              { "id": "group-collapses", "check": "Enter on a group header collapses its fields; Enter again opens them", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop in the field list shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "color-contrast", "impact": "serious", "nodes": 9, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T05:17:20.302Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "opportunities",
+      "title": "Opportunities board",
+      "route": "/objects/opportunities",
+      "patterns": [
+        "gallery"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Lumen Harbor partner portal",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:19:56.751Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8],
+        "radius": [4, 8],
+        "accentCount": 6,
+        "accents": [
+          "#00826d",
+          "#a06e00",
+          "#8145b5",
+          "#5c271f"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#f9f9f9",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#ebebeb",
+          "accent": "#00826d"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "kanban-board",
+          "label": "Kanban board",
+          "summary": "Opportunities by stage: a column per stage with a tag and total, and cards of fields.",
+          "type": "kanban",
+          "selector": "[data-kesai-src$=\"RecordBoard.tsx:56\"]",
+          "pad": 0,
+          "box": { "x": 0.159, "y": 0.0978, "w": 0.841, "h": 0.8933 },
+          "boxPhone": { "x": 0.0221, "y": 0.1122, "w": 0.9779, "h": 0.8776 },
+          "builtWith": null,
+          "notes": "Five fixed-width stage columns separated by hairlines. Each header shows the stage as a coloured tag and the column total; cards are white boxes with a title chip and a stack of icon-led fields (amount, created by, close date, company, contact). A New row closes each column. Cards are dragged with the pointer or picked up with Space.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "diceui/kanban-demo",
+              "score": 0.649,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Columns by status with a count beside the title",
+                  "Cards with a bold title and small metadata, movable between columns"
+                ],
+                "missing": [
+                  "Coloured stage pills and a column total (€550k)",
+                  "Per-field rows on each card: amount, owner, date, company, contact",
+                  "A + New row at the foot of each column"
+                ],
+                "differs": [
+                  "Priority and tag badges instead of record fields",
+                  "Rounded grey column wells; Twenty’s columns are flat with hairlines"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx",
+            "line": 41,
+            "component": "RecordBoard",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx#L41"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Five stage columns, fourteen cards, nothing selected"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the Quartzline card (second in Screening)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the first card (Lumen Harbor partner portal)"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The first card's checkbox checked"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The New column's menu, opened from its stage tag"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "columns-named", "check": "Each column is a group named after its stage", "pass": false, "note": "5 of 5 columns are unnamed divs: a screen reader can't tell which stage a card is in" },
+              { "id": "cards-reachable", "check": "Tab from the first column's header reaches every card", "pass": true },
+              { "id": "card-named", "check": "Each card's accessible name is its record's name", "pass": false, "note": "a card reads as \"LLumen Harbor partner portal€145kKesai seed17 Mar, 2027 00:0…\" (96 characters): every field run together, not the record's name" },
+              { "id": "card-checkbox-named", "check": "A card's selection checkbox is named after its record", "pass": false, "note": "the checkbox on \"LLumen Harbor partner portal\" has no accessible name" },
+              { "id": "card-moves-by-keyboard", "check": "Space picks a focused card up, Arrow Right moves it to the next column, Escape puts it back", "pass": true },
+              { "id": "move-announced-by-name", "check": "Moving a card by keyboard is announced with the card's and column's names", "pass": false, "note": "the move is announced with internal ids (\"Draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2 was moved over droppable target fe9e14\"), not the card and column names" },
+              { "id": "column-menu-opens", "check": "Enter on a column's stage tag opens its menu with focus inside; Escape closes it and returns focus", "pass": true },
+              { "id": "card-title-opens", "check": "Enter on a card's title link opens the record", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop on the board shows a visible focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "aria-toggle-field-name", "impact": "serious", "nodes": 14, "help": "ARIA toggle fields must have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 7, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 19, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T04:51:49.265Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "people",
+      "title": "People table",
+      "route": "/objects/people",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "text=Nadia Brannstrom",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T08:26:12.284Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 5, 8],
+        "radius": [4, 8],
+        "accentCount": 6,
+        "accents": [
+          "#3e63dd",
+          "#651249",
+          "#0d3c48",
+          "#402060"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#f1f1f1",
+          "surface": "#f9f9f9",
+          "text": "#333333",
+          "mutedText": "#666666",
+          "border": "#d6d6d6",
+          "accent": "#3e63dd"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "relation-picker",
+          "label": "Relation picker",
+          "summary": "A searchable list of records to link from a table cell, the current one checked.",
+          "type": "combobox",
+          "selector": "[data-kesai-component=\"RecordTableCellEditMode\"][data-kesai-el=\"StyledOverlayPortalLayer\"] [data-kesai-component=\"LegacyDropdownContent\"]",
+          "pad": 16,
+          "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.3178 },
+          "builtWith": null,
+          "notes": "Opens with Enter on a soft-focused Company cell. Focus goes to a search with only a placeholder; No Company comes first, then the companies (fetched on open), the current one checked, and Add New at the foot. Arrow keys move a highlight while focus stays in the search, with nothing announced. Enter chooses and saves; Escape closes and focus drops to the page.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "react-aria-components/combobox",
+              "score": 0.592,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filtering a list of records; the current one is checked",
+                  "Arrow keys move the highlight while focus stays in the field; Enter chooses"
+                ],
+                "missing": [
+                  "A No Company row to clear the link",
+                  "An Add New action at the foot",
+                  "Letter avatars per row"
+                ],
+                "differs": [
+                  "Opens from its own input; Twenty opens over a table cell on Enter",
+                  "Choosing fills the input; Twenty saves the link at once and closes"
+                ]
+              }
+            },
+            {
+              "id": "headless-ui/combobox",
+              "score": 0.573,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Search-as-you-type over options with a check on the selected one",
+                  "Escape closes and Enter picks the active option"
+                ],
+                "missing": [
+                  "The empty (No Company) choice and the Add New footer",
+                  "The soft-focused cell trigger it opens from"
+                ],
+                "differs": [
+                  "Unstyled; Twenty has a translucent, blurred 202px panel"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx",
+            "line": 24,
+            "component": "SingleRecordPickerMenuItemsWithSearch",
+            "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx#L24"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Opened with Enter on Nadia Brannstrom's Company cell: search focused, Lumen Harbor Bank checked, no row highlighted"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row (Halcyon Freight)"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down twice: the highlight on the second row (Lumen Harbor Bank, the checked one)"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"cop\" typed in the search: No Company and Copperleaf Foods remain",
+              "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.2044 }
+            },
+            {
+              "state": "empty",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "\"zzz\" typed: No Company, then a grey \"No records found\" line, then Add New",
+              "box": { "x": 0.5229, "y": 0.1167, "w": 0.1611, "h": 0.2044 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the soft-focused Company cell opens the picker with focus in the search", "pass": true },
+              { "id": "search-labelled", "check": "The search field has an accessible name of its own (not only a placeholder)", "pass": false, "note": "only a placeholder (\"Search\"), which goes as soon as you type" },
+              { "id": "type-filters", "check": "Typing in the search narrows the companies", "pass": true },
+              { "id": "arrows-browse", "check": "Arrow Down highlights a row, Down again the next, and Up comes back", "pass": true },
+              { "id": "current-marked", "check": "The current company's row is exposed as selected", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive tech (focus, aria-activedescendant or a selected option)", "pass": false, "note": "focus stays in the search and the highlight is only data-highlighted; aria-selected marks the saved company, not the highlight" },
+              { "id": "enter-runs", "check": "Enter on a highlighted company chooses it (the picker closes and the record is saved)", "pass": true },
+              { "id": "empty-announced", "check": "When nothing matches, a live region says so", "pass": false, "note": "\"No records found\" appears in the list, but not in a live region, so nothing is announced" },
+              { "id": "escape-closes", "check": "Escape closes the picker", "pass": true },
+              { "id": "escape-restores-focus", "check": "Escape returns keyboard focus to the cell it opened from", "pass": false, "note": "the cell keeps its soft-focus frame, but DOM focus went to the document body" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "aria-input-field-name", "impact": "serious", "nodes": 2, "help": "ARIA input fields must have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T09:04:42.478Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

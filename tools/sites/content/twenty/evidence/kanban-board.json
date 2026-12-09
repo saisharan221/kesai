@@ -1,0 +1,1165 @@
+{
+  "capturedAt": "2026-12-07T04:52:28.419Z",
+  "instance": {
+    "tag": "twenty/v2.68.1",
+    "commit": "39f1800726f42361ac719098c9e96965cf490047"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx",
+      "line": 41,
+      "component": "RecordBoard",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx#L41",
+      "text": "export const RecordBoard = () => {"
+    },
+    "tagged": {
+      "path": "packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx",
+      "line": 56,
+      "component": "RecordBoard",
+      "url": "https://github.com/twentyhq/twenty/blob/39f1800726f42361ac719098c9e96965cf490047/packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx#L56",
+      "element": "StyledContainerContainer",
+      "text": "<StyledContainerContainer id={getRecordBoardHtmlId(recordBoardId)}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "opportunities.kanban-board.default.light.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.938,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "opportunities.kanban-board.default.dark.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#191919",
+        "share": 0.88,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "opportunities.kanban-board.default.phone.webp",
+      "box": {
+        "x": 0.0221,
+        "y": 0.1122,
+        "w": 0.9779,
+        "h": 0.8776
+      },
+      "rect": {
+        "x": 8.609375,
+        "y": 94.671875,
+        "width": 381.390625,
+        "height": 740.703125
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfcfc",
+        "share": 0.907,
+        "distance": 5
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "opportunities.kanban-board.hover.light.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.938,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "opportunities.kanban-board.hover.dark.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#191919",
+        "share": 0.878,
+        "distance": 3
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "opportunities.kanban-board.focus.light.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.938,
+        "distance": 3
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "opportunities.kanban-board.focus.dark.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#191919",
+        "share": 0.88,
+        "distance": 3
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "opportunities.kanban-board.selected.light.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.933,
+        "distance": 3
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "opportunities.kanban-board.selected.dark.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#191919",
+        "share": 0.856,
+        "distance": 3
+      }
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "file": "opportunities.kanban-board.open.light.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.936,
+        "distance": 3
+      }
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "file": "opportunities.kanban-board.open.dark.webp",
+      "box": {
+        "x": 0.159,
+        "y": 0.0978,
+        "w": 0.841,
+        "h": 0.8933
+      },
+      "rect": {
+        "x": 229,
+        "y": 88,
+        "width": 1211,
+        "height": 804
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#191919",
+        "share": 0.881,
+        "distance": 3
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "filled": "not applicable: the board has no field of its own; cards are edited in their cells",
+    "empty": "not captured: every stage holds cards in the seed; an empty column shows only its New row",
+    "loading": "not captured: the cards load in under a frame here",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not applicable: nothing on the board is disabled"
+  },
+  "keyboard": [
+    {
+      "id": "columns-named",
+      "check": "Each column is a group named after its stage",
+      "pass": false,
+      "note": "5 of 5 columns are unnamed divs: a screen reader can't tell which stage a card is in",
+      "observed": [
+        {
+          "role": "div",
+          "name": ""
+        },
+        {
+          "role": "div",
+          "name": ""
+        },
+        {
+          "role": "div",
+          "name": ""
+        },
+        {
+          "role": "div",
+          "name": ""
+        },
+        {
+          "role": "div",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "id": "cards-reachable",
+      "check": "Tab from the first column's header reaches every card",
+      "pass": true,
+      "observed": {
+        "total": 14
+      }
+    },
+    {
+      "id": "card-named",
+      "check": "Each card's accessible name is its record's name",
+      "pass": false,
+      "note": "a card reads as \"LLumen Harbor partner portal€145kKesai seed17 Mar, 2027 00:0…\" (96 characters): every field run together, not the record's name",
+      "observed": [
+        {
+          "name": "LLumen Harbor partner portal€145kKesai seed17 Mar, 2027 00:00LLumen Harbor BankNNadia Brannstrom",
+          "length": 96,
+          "title": "LLumen Harbor partner portal"
+        },
+        {
+          "name": "SSaffron Lane loyalty integration€330kKesai seed6 Apr, 2027 00:00SSaffron Lane RetailGGiulia Ferraresi",
+          "length": 102,
+          "title": "SSaffron Lane loyalty integration"
+        },
+        {
+          "name": "HHalcyon Bremen depot expansion€75kKesai seed7 Mar, 2027 00:00HHalcyon FreightMMara Okonkwo",
+          "length": 91,
+          "title": "HHalcyon Bremen depot expansion"
+        },
+        {
+          "name": "LLumen Harbor client onboarding€520kKesai seed20 Feb, 2027 00:00LLumen Harbor BankHHugo Weyland-Diaz",
+          "length": 100,
+          "title": "LLumen Harbor client onboarding"
+        },
+        {
+          "name": "QQuartzline forecasting module€64kKesai seed26 Jan, 2027 00:00QQuartzline EnergyDDuarte Pinheiro",
+          "length": 96,
+          "title": "QQuartzline forecasting module"
+        },
+        {
+          "name": "CCopperleaf cold-chain tracking€180kKesai seed5 Feb, 2027 00:00CCopperleaf FoodsCCéline Marchetti",
+          "length": 97,
+          "title": "CCopperleaf cold-chain tracking"
+        }
+      ]
+    },
+    {
+      "id": "card-checkbox-named",
+      "check": "A card's selection checkbox is named after its record",
+      "pass": false,
+      "note": "the checkbox on \"LLumen Harbor partner portal\" has no accessible name",
+      "observed": {
+        "name": "",
+        "title": "LLumen Harbor partner portal"
+      }
+    },
+    {
+      "id": "card-moves-by-keyboard",
+      "check": "Space picks a focused card up, Arrow Right moves it to the next column, Escape puts it back",
+      "pass": true,
+      "observed": {
+        "before": {
+          "column": 0,
+          "grabbed": false,
+          "title": "LLumen Harbor partner portal"
+        },
+        "lifted": {
+          "column": 0,
+          "grabbed": true,
+          "title": "LLumen Harbor partner portal"
+        },
+        "liftSaid": "Picked up draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2.",
+        "moveSaid": "Draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2 was moved over droppable target fe9e1427-822a-4eef-b598-ff3d47ebb7d8.",
+        "after": {
+          "column": 0,
+          "grabbed": false,
+          "title": "LLumen Harbor partner portal"
+        }
+      }
+    },
+    {
+      "id": "move-announced-by-name",
+      "check": "Moving a card by keyboard is announced with the card's and column's names",
+      "pass": false,
+      "note": "the move is announced with internal ids (\"Draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2 was moved over droppable target fe9e14\"), not the card and column names",
+      "observed": {
+        "title": "LLumen Harbor partner portal",
+        "lift": "Picked up draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2.",
+        "move": "Draggable item 8ab606d8-619f-4682-ad90-54f8b42e88c2 was moved over droppable target fe9e1427-822a-4eef-b598-ff3d47ebb7d8."
+      }
+    },
+    {
+      "id": "column-menu-opens",
+      "check": "Enter on a column's stage tag opens its menu with focus inside; Escape closes it and returns focus",
+      "pass": true,
+      "observed": {
+        "opened": "true",
+        "inMenu": true,
+        "closed": "false",
+        "back": true
+      }
+    },
+    {
+      "id": "card-title-opens",
+      "check": "Enter on a card's title link opens the record",
+      "pass": true,
+      "observed": {
+        "name": "LLumen Harbor partner portal",
+        "moved": true,
+        "runs": 0,
+        "url": "http://localhost:3020/objects/opportunities?panel=%2Fobject%2Fopportunity%2F8ab606d8-619f-4682-ad90-54f8b42e88c2"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop on the board shows a visible focus indicator",
+      "pass": true,
+      "observed": [
+        {
+          "name": "div \"New550k\"",
+          "visible": true
+        },
+        {
+          "name": "div \"New\"",
+          "visible": true
+        },
+        {
+          "name": "button \"550k\"",
+          "visible": true
+        },
+        {
+          "name": "button \"More options\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Add new\"",
+          "visible": true
+        },
+        {
+          "name": "div \"Screening764k\"",
+          "visible": true
+        },
+        {
+          "name": "div \"Screening\"",
+          "visible": true
+        },
+        {
+          "name": "button \"764k\"",
+          "visible": true
+        },
+        {
+          "name": "button \"More options\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Add new\"",
+          "visible": true
+        },
+        {
+          "name": "div \"Meeting234.5k\"",
+          "visible": true
+        },
+        {
+          "name": "div \"Meeting\"",
+          "visible": true
+        },
+        {
+          "name": "button \"234.5k\"",
+          "visible": true
+        },
+        {
+          "name": "button \"More options\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Add new\"",
+          "visible": true
+        },
+        {
+          "name": "div \"Proposal702k\"",
+          "visible": true
+        },
+        {
+          "name": "div \"Proposal\"",
+          "visible": true
+        },
+        {
+          "name": "button \"702k\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-toggle-field-name",
+        "impact": "serious",
+        "help": "ARIA toggle fields must have an accessible name",
+        "nodes": 14,
+        "targets": [
+          "#base-ui-_r_6o_",
+          "#base-ui-_r_7g_",
+          "#base-ui-_r_88_",
+          "#base-ui-_r_90_",
+          "#base-ui-_r_9o_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 7,
+        "targets": [
+          "#base-ui-_r_63_",
+          "#base-ui-_r_6b_",
+          ".sgbo4hz[data-kesai-component=\"RecordBoardColumn\"][data-kesai-el=\"StyledColumn\"]:nth-child(1) > .s1m3lf5l[data-kesai-el=\"StyledColumnCardsContainer\"][data-replay-ignore-mutations=\"true\"] > .sq8ncdp[data-kesai-el=\"StyledNewButtonContainer\"] > ._button_k3e4y_1[data-emphasis=\"subtle\"][data-variant=\"ghost\"] > ._content_iemdt_208[data-kesai-component=\"Button\"] > ._label_iemdt_217[data-kesai-component=\"Button\"]",
+          ".sgbo4hz[data-kesai-component=\"RecordBoardColumn\"][data-kesai-el=\"StyledColumn\"]:nth-child(2) > .s1m3lf5l[data-kesai-el=\"StyledColumnCardsContainer\"][data-replay-ignore-mutations=\"true\"] > .sq8ncdp[data-kesai-el=\"StyledNewButtonContainer\"] > ._button_k3e4y_1[data-emphasis=\"subtle\"][data-variant=\"ghost\"] > ._content_iemdt_208[data-kesai-component=\"Button\"] > ._label_iemdt_217[data-kesai-component=\"Button\"]",
+          ".sgbo4hz[data-kesai-component=\"RecordBoardColumn\"][data-kesai-el=\"StyledColumn\"]:nth-child(3) > .s1m3lf5l[data-kesai-el=\"StyledColumnCardsContainer\"][data-replay-ignore-mutations=\"true\"] > .sq8ncdp[data-kesai-el=\"StyledNewButtonContainer\"] > ._button_k3e4y_1[data-emphasis=\"subtle\"][data-variant=\"ghost\"] > ._content_iemdt_208[data-kesai-component=\"Button\"] > ._label_iemdt_217[data-kesai-component=\"Button\"]"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 19,
+        "targets": [
+          ".s5e6ds0[data-kesai-component=\"DragDropItemSortableCell\"][data-kesai-el=\"StyledSortableRoot\"]:nth-child(2) > .sgp4clb[data-kesai-el=\"StyledColumn\"][data-kesai-component=\"RecordBoardColumnHeader\"] > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s5e6ds0[data-kesai-component=\"DragDropItemSortableCell\"][data-kesai-el=\"StyledSortableRoot\"]:nth-child(4) > .sgp4clb[data-has-left-border=\"true\"][data-kesai-el=\"StyledColumn\"] > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s5e6ds0[data-kesai-component=\"DragDropItemSortableCell\"][data-kesai-el=\"StyledSortableRoot\"]:nth-child(6) > .sgp4clb[data-has-left-border=\"true\"][data-kesai-el=\"StyledColumn\"] > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s5e6ds0[data-kesai-component=\"DragDropItemSortableCell\"][data-kesai-el=\"StyledSortableRoot\"]:nth-child(8) > .sgp4clb[data-has-left-border=\"true\"][data-kesai-el=\"StyledColumn\"] > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]",
+          ".s5e6ds0[data-kesai-component=\"DragDropItemSortableCell\"][data-kesai-el=\"StyledSortableRoot\"]:nth-child(10) > .sgp4clb[data-has-left-border=\"true\"][data-kesai-el=\"StyledColumn\"] > .s15hjodz[data-kesai-component=\"DragDropItemSortableHandle\"][data-kesai-el=\"StyledSortableHandle\"]"
+        ]
+      }
+    ],
+    "passes": 17,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:51:49.265Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "board",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "board",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "board",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "board",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "board",
+        "property": "height",
+        "value": "804px"
+      },
+      {
+        "element": "board",
+        "property": "width",
+        "value": "1211px"
+      },
+      {
+        "element": "column-header",
+        "property": "padding",
+        "value": "8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumnHeader.tsx",
+          "line": 101
+        }
+      },
+      {
+        "element": "column-header",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "column-header",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "column-header",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "column-header",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "column-header",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumnHeader.tsx",
+          "line": 89
+        }
+      },
+      {
+        "element": "column-header",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "column-header",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "stage-tag",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "stage-tag",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "stage-tag",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "stage-tag",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "stage-tag",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "stage-tag",
+        "property": "width",
+        "value": "43.8px"
+      },
+      {
+        "element": "column",
+        "property": "padding",
+        "value": "0px 8px 8px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumn.tsx",
+          "line": 32
+        }
+      },
+      {
+        "element": "column",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "column",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "column",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "column",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "column",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumn.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "column",
+        "property": "height",
+        "value": "764px"
+      },
+      {
+        "element": "column",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "card",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "card",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "card",
+        "property": "height",
+        "value": "178px"
+      },
+      {
+        "element": "card",
+        "property": "width",
+        "value": "184px"
+      },
+      {
+        "element": "card-title",
+        "property": "padding",
+        "value": "4px 4px 4px 0px"
+      },
+      {
+        "element": "card-title",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "card-title",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "card-title",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "card-title",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "card-title",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "card-title",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "card-title",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "card-title",
+        "property": "width",
+        "value": "170px"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "padding",
+        "value": "5px"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "width",
+        "value": "24px"
+      },
+      {
+        "element": "card-field",
+        "property": "gap",
+        "value": "4px",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-inline-cell/components/RecordInlineCellContainer.tsx",
+          "line": 53
+        }
+      },
+      {
+        "element": "card-field",
+        "property": "fontSize",
+        "value": "13px"
+      },
+      {
+        "element": "card-field",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card-field",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "card-field",
+        "property": "color",
+        "value": "#333333"
+      },
+      {
+        "element": "card-field",
+        "property": "height",
+        "value": "24px"
+      },
+      {
+        "element": "card-field",
+        "property": "width",
+        "value": "164px"
+      },
+      {
+        "element": "board",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "column-header",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "column-header",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumnHeader.tsx",
+          "line": 89
+        }
+      },
+      {
+        "element": "stage-tag",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "column",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "column",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "packages/twenty-front/src/modules/object-record/record-board/record-board-column/components/RecordBoardColumn.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "card-title",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "card-checkbox",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "card-field",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "card",
+        "property": "background",
+        "durationMs": 100,
+        "easing": "ease",
+        "trigger": "hover",
+        "source": {
+          "path": "packages/twenty-front/src/modules/ui/utilities/drag-and-drop/components/DragDropItemSortableCell.tsx",
+          "line": 57
+        }
+      }
+    ],
+    "checkedAt": "2026-12-07T04:51:49.353Z",
+    "elements": [
+      {
+        "element": "board",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.9997,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "column-header",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.1651,
+          "h": 0.0498
+        },
+        "variant": "light"
+      },
+      {
+        "element": "stage-tag",
+        "rect": {
+          "x": 0.0069,
+          "y": 0.0124,
+          "w": 0.0361,
+          "h": 0.0249
+        },
+        "variant": "light"
+      },
+      {
+        "element": "column",
+        "rect": {
+          "x": 0.0003,
+          "y": 0.0498,
+          "w": 0.1651,
+          "h": 0.9502
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0069,
+          "y": 0.0498,
+          "w": 0.1519,
+          "h": 0.2214
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card-title",
+        "rect": {
+          "x": 0.0143,
+          "y": 0.0609,
+          "w": 0.137,
+          "h": 0.0249
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card-field",
+        "rect": {
+          "x": 0.016,
+          "y": 0.0908,
+          "w": 0.1354,
+          "h": 0.0299
+        },
+        "variant": "light"
+      },
+      {
+        "element": "board",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.9997,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "column-header",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.1651,
+          "h": 0.0498
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "stage-tag",
+        "rect": {
+          "x": 0.0069,
+          "y": 0.0124,
+          "w": 0.0361,
+          "h": 0.0249
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "column",
+        "rect": {
+          "x": 0.0003,
+          "y": 0.0498,
+          "w": 0.1651,
+          "h": 0.9502
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0069,
+          "y": 0.0498,
+          "w": 0.1519,
+          "h": 0.2214
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card-title",
+        "rect": {
+          "x": 0.0143,
+          "y": 0.0609,
+          "w": 0.137,
+          "h": 0.0249
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card-field",
+        "rect": {
+          "x": 0.016,
+          "y": 0.0908,
+          "w": 0.1354,
+          "h": 0.0299
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "move-card-by-keyboard",
+      "file": "recordings/opportunities.kanban-board.move-card-by-keyboard.light.webm",
+      "frames": [
+        "recordings/opportunities.kanban-board.move-card-by-keyboard.01.light.webp",
+        "recordings/opportunities.kanban-board.move-card-by-keyboard.02.light.webp",
+        "recordings/opportunities.kanban-board.move-card-by-keyboard.03.light.webp",
+        "recordings/opportunities.kanban-board.move-card-by-keyboard.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Space",
+          "note": "Focus the first card, then Space picks it up"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Over the Screening column"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Over the Meeting column"
+        },
+        {
+          "key": "Escape",
+          "note": "Cancelled: the card goes back to New"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 20857
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "move-card-by-keyboard",
+    "steps": [
+      {
+        "key": "Space",
+        "spoken": [
+          "draggable, Lumen Harbor partner portal €145k Kesai seed 17 Mar, 2027 00:00 Lumen Harbor Bank Nadia Brannstrom, To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item in a given direction. Press space again to drop the item in its new position, or press escape to cancel., not disabled, not pressed"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": []
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T04:52:28.418Z"
+  },
+  "refusedHosts": [
+    "twenty-icons.com"
+  ]
+}

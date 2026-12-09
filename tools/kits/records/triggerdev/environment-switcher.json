@@ -1,0 +1,41 @@
+{
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "registryUrl": "http://localhost:3421/r/triggerdev/environment-switcher.json",
+  "registryPath": "r/triggerdev/environment-switcher.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/triggerdev/environment-switcher.json",
+  "files": [
+    "components/triggerdev-environment-switcher-icons.tsx",
+    "components/triggerdev-environment-switcher.tsx",
+    "tests/triggerdev-environment-switcher.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Environments."
+    }
+  ],
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "wiring": "Pass your environments, the current id and onChange.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/navigation/EnvironmentSelector.tsx",
+    "apps/webapp/app/components/environments/EnvironmentLabel.tsx",
+    "apps/webapp/app/tailwind.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "hash": "kh1:sha256:2cc305c6daaf3487df4a7d2e98d7f1d55e7d798f1f19f8b49197f45c6d70df9f"
+}

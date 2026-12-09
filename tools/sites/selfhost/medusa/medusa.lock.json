@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/medusajs/medusa",
+  "tag": "v2.23.2",
+  "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0",
+  "licence": "MIT",
+  "licenceNotes": "LICENSE at the repo root is MIT (Copyright (c) 2021 Medusajs) except the Enterprise Materials named in ENTERPRISE-LICENSE.md: packages/modules/rbac/, packages/modules/providers/auth-oidc/, packages/modules/audit/. None of those is read or extracted. The admin dashboard (packages/admin/dashboard) and Medusa UI (packages/design-system/ui, @medusajs/ui, its own MIT LICENSE, Copyright (c) 2023 Medusajs) are MIT."
+}

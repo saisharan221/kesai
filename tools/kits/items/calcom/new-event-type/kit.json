@@ -1,0 +1,64 @@
+{
+  "site": "calcom",
+  "screen": "event-types",
+  "part": "new-event-type",
+  "title": "Cal.com-style new event type dialog",
+  "description": "A modal form to create an event type: Title, a URL slug that follows the title, a Bold/Italic description, and a duration in minutes, with Close and Continue in a grey footer. Named and described dialog, focus starts in Title and returns to New on close.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "credit": "Behaviour modelled on Cal.com (AGPL-3.0); no Cal.com code",
+  "fixes": [
+    {
+      "check": "open-moves-focus",
+      "note": "Opening puts focus in the Title field; the original left it on the page."
+    },
+    {
+      "check": "dialog-named",
+      "note": "The dialog's aria-labelledby points at its title and aria-describedby at the subtitle, so it is announced as \"Add a new event type\"."
+    },
+    {
+      "check": "aria-dialog-name",
+      "note": "axe aria-dialog-name (serious) passes: same change as dialog-named."
+    },
+    {
+      "check": "aria-input-field-name",
+      "note": "axe aria-input-field-name (serious) passes: the description editor is a textbox labelled by \"Description\"."
+    },
+    {
+      "check": "color-contrast",
+      "note": "axe color-contrast (serious) passes: the /mara/ prefix and the minutes suffix are #6b7280 (4.8:1) instead of #9ca3b0."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape (or Close) focus returns to the New button that opened the dialog; the original dropped it on the page body."
+    },
+    {
+      "check": "focus-visible",
+      "note": "Every field shows a 2px ring (border plus a 1px shadow at 4.8:1) and the toolbar and footer buttons a 2px outline."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/calcom/new-event-type.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-dialog@^1.1.6"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "calcom-new-event-type.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "calcom-new-event-type.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/calcom-new-event-type.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <NewEventTypeDialog /> renders \"New\" and its dialog. onSubmit(values) gets the form; open/onOpenChange (and trigger={null}) open it from your own UI.",
+  "theme": "Cal.com's measured look as scoped --kne-* variables (light, and .dark on <html>); theme=\"host\" uses your shadcn tokens. Focus rings are 2px."
+}

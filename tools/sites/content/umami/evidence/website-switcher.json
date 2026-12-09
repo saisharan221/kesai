@@ -1,0 +1,1010 @@
+{
+  "capturedAt": "2026-12-06T22:18:32.034Z",
+  "instance": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "source": {
+    "chosen": {
+      "path": "src/components/input/WebsiteSelect.tsx",
+      "line": 12,
+      "component": "WebsiteSelect",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/WebsiteSelect.tsx#L12",
+      "text": "export function WebsiteSelect({"
+    },
+    "tagged": {
+      "path": "src/components/input/WebsiteSelect.tsx",
+      "line": 110,
+      "component": "WebsiteSelect",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/input/WebsiteSelect.tsx#L110",
+      "element": "ListItem",
+      "text": "<ListItem key={id} id={id}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "website-switcher.website-switcher.default.light.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.2181,
+        "h": 0.2156
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 282,
+        "height": 162
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.919,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "website-switcher.website-switcher.default.dark.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.2181,
+        "h": 0.2156
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 282,
+        "height": 162
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.72,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "website-switcher.website-switcher.default.phone.webp",
+      "box": {
+        "x": 0.2231,
+        "y": 0.109,
+        "w": 0.7769,
+        "h": 0.2299
+      },
+      "rect": {
+        "x": 103,
+        "y": 108,
+        "width": 282,
+        "height": 162
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.922,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "website-switcher.website-switcher.hover.light.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.2181,
+        "h": 0.2156
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 282,
+        "height": 162
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.919,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "website-switcher.website-switcher.hover.dark.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.2181,
+        "h": 0.2156
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 282,
+        "height": 162
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.711,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "website-switcher.website-switcher.filled.light.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.2181,
+        "h": 0.1267
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 282,
+        "height": 82
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.913,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "website-switcher.website-switcher.filled.dark.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.2181,
+        "h": 0.1267
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 282,
+        "height": 82
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.909,
+        "distance": 0
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "light",
+      "file": "website-switcher.website-switcher.empty.light.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.1958,
+        "h": 0.1711
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 250,
+        "height": 122
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.939,
+        "distance": 0
+      }
+    },
+    {
+      "state": "empty",
+      "variant": "dark",
+      "file": "website-switcher.website-switcher.empty.dark.webp",
+      "box": {
+        "x": 0.3736,
+        "y": 0.0356,
+        "w": 0.1958,
+        "h": 0.1711
+      },
+      "rect": {
+        "x": 554,
+        "y": 48,
+        "width": 250,
+        "height": 122
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.924,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the list is the part: default is its open state",
+    "selected": "not listed separately: the current website's check mark shows in default",
+    "focus": "not listed separately: opening with a click focuses the search field (default)",
+    "loading": "not captured: the list loads in well under a frame on this machine",
+    "error": "not applicable: a failed search shows the empty state",
+    "disabled": "not applicable: the switcher is never disabled"
+  },
+  "keyboard": [
+    {
+      "id": "open-with-keyboard",
+      "check": "Enter on the focused switcher opens the list",
+      "pass": true,
+      "observed": {
+        "open": true
+      }
+    },
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the list",
+      "pass": true,
+      "observed": {
+        "focused": {
+          "tag": "div",
+          "name": "Tidepool Docs",
+          "src": "src/components/input/WebsiteSelect.tsx:110"
+        }
+      }
+    },
+    {
+      "id": "open-focus-consistent",
+      "check": "Every open lands focus in the same place (the search field)",
+      "pass": false,
+      "note": "search focused on 7 of 8 opens (first: key: option \"Tidepool Docs\"). zen's search has autoFocus while Base UI focuses the selected item",
+      "observed": {
+        "landed": [
+          "key: option \"Tidepool Docs\"",
+          "click: search",
+          "key: search",
+          "click: search",
+          "key: search",
+          "click: search",
+          "key: search",
+          "click: search"
+        ],
+        "why": "@umami/react-zen 0.255 Select renders SearchField with autoFocus: true inside Base UI's Select popup, which focuses the selected item on open"
+      }
+    },
+    {
+      "id": "search-reachable",
+      "check": "From the list, Shift+Tab reaches the search field",
+      "pass": false,
+      "note": "Shift+Tab from an option went to button \"Tidepool Docs\": once focus is in the list the search can't be reached, and typing jumps to a name instead",
+      "observed": {
+        "landed": {
+          "tag": "input",
+          "name": "Search",
+          "src": null
+        },
+        "from": {
+          "tag": "div",
+          "name": "Tidepool Docs",
+          "src": "src/components/input/WebsiteSelect.tsx:110"
+        },
+        "to": {
+          "tag": "button",
+          "name": "Tidepool Docs",
+          "src": null
+        },
+        "open": false
+      }
+    },
+    {
+      "id": "search-labelled",
+      "check": "The search field has an accessible name",
+      "pass": true,
+      "observed": {
+        "label": "Search"
+      }
+    },
+    {
+      "id": "type-filters",
+      "check": "Typing in the search narrows the list",
+      "pass": true,
+      "observed": {
+        "focused": true,
+        "items": [
+          "Fernway Journal"
+        ]
+      }
+    },
+    {
+      "id": "arrows-move",
+      "check": "Arrow Up and Down move between websites",
+      "pass": true,
+      "observed": {
+        "a": {
+          "tag": "input",
+          "name": "Search",
+          "src": null
+        },
+        "b": {
+          "tag": "div",
+          "name": "Fernway Journal",
+          "src": "src/components/input/WebsiteSelect.tsx:110"
+        },
+        "c": {
+          "tag": "div",
+          "name": "Tidepool Docs",
+          "src": "src/components/input/WebsiteSelect.tsx:110"
+        }
+      }
+    },
+    {
+      "id": "current-exposed",
+      "check": "The current website is marked selected for assistive tech",
+      "pass": true,
+      "observed": {
+        "selected": [
+          "Tidepool Docs"
+        ]
+      }
+    },
+    {
+      "id": "empty-announced",
+      "check": "\"No results found\" is announced when a search matches nothing",
+      "pass": false,
+      "note": "\"No results found\" is shown but not in a live region, so a screen reader says nothing as the list empties",
+      "observed": {
+        "text": "No results found",
+        "live": 0,
+        "listbox": null
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "Escape closes the list and returns focus to the switcher",
+      "pass": true,
+      "observed": {
+        "open": false,
+        "onTrigger": true,
+        "after": {
+          "tag": "button",
+          "name": "Tidepool Docs",
+          "src": null
+        }
+      }
+    },
+    {
+      "id": "enter-chooses",
+      "check": "Enter on a website switches to it",
+      "pass": true,
+      "observed": {
+        "target": "Fernway Journal",
+        "url": "/websites/00000000-0000-4000-8000-00000000a001"
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 22,
+    "incomplete": 0,
+    "checkedAt": "2026-12-06T22:18:20.748Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "popover",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "popover",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "popover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "popover",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "popover",
+        "property": "border",
+        "value": "1px solid #d4d4d4"
+      },
+      {
+        "element": "popover",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px"
+      },
+      {
+        "element": "popover",
+        "property": "height",
+        "value": "162px"
+      },
+      {
+        "element": "popover",
+        "property": "width",
+        "value": "282px"
+      },
+      {
+        "element": "trigger",
+        "property": "padding",
+        "value": "0px 12px"
+      },
+      {
+        "element": "trigger",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "trigger",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "trigger",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "trigger",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "trigger",
+        "property": "background",
+        "value": "#f5f5f5"
+      },
+      {
+        "element": "trigger",
+        "property": "border",
+        "value": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "element": "trigger",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      {
+        "element": "trigger",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "trigger",
+        "property": "width",
+        "value": "200px"
+      },
+      {
+        "element": "search",
+        "property": "radius",
+        "value": "6px 6px 0px 0px"
+      },
+      {
+        "element": "search",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "search",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "search",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "search",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "search",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      {
+        "element": "search",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "search",
+        "property": "width",
+        "value": "280px"
+      },
+      {
+        "element": "search-input",
+        "property": "padding",
+        "value": "4px 12px"
+      },
+      {
+        "element": "search-input",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "search-input",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "search-input",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "search-input",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      {
+        "element": "search-input",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "search-input",
+        "property": "width",
+        "value": "252px"
+      },
+      {
+        "element": "list",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "list",
+        "property": "gap",
+        "value": "4px"
+      },
+      {
+        "element": "list",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "list",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "list",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "list",
+        "property": "height",
+        "value": "124px"
+      },
+      {
+        "element": "list",
+        "property": "width",
+        "value": "280px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "8px 12px"
+      },
+      {
+        "element": "item",
+        "property": "gap",
+        "value": "12px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "272px"
+      },
+      {
+        "element": "item-current",
+        "property": "padding",
+        "value": "8px 12px"
+      },
+      {
+        "element": "item-current",
+        "property": "gap",
+        "value": "12px"
+      },
+      {
+        "element": "item-current",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "item-current",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item-current",
+        "property": "fontWeight",
+        "value": "600"
+      },
+      {
+        "element": "item-current",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item-current",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "item-current",
+        "property": "background",
+        "value": "#f5f5f5"
+      },
+      {
+        "element": "item-current",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "item-current",
+        "property": "width",
+        "value": "272px"
+      },
+      {
+        "element": "check",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "check",
+        "property": "fontWeight",
+        "value": "600"
+      },
+      {
+        "element": "check",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "check",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "check",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "check",
+        "property": "width",
+        "value": "16px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark"
+      },
+      {
+        "element": "popover",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "trigger",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "search",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark"
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "list",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "item-current",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "item-current",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "check",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "popover",
+        "property": "transform",
+        "durationMs": 200,
+        "easing": "ease-out",
+        "trigger": "open"
+      },
+      {
+        "element": "popover",
+        "property": "opacity",
+        "durationMs": 200,
+        "easing": "ease-out",
+        "trigger": "open"
+      },
+      {
+        "element": "trigger",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "trigger",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "trigger",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "search",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "search",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "search",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "search-input",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "search-input",
+        "property": "box-shadow",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "search-input",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-06T22:18:20.813Z"
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/website-switcher.website-switcher.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/website-switcher.website-switcher.open-arrow-escape.01.light.webp",
+        "recordings/website-switcher.website-switcher.open-arrow-escape.02.light.webp",
+        "recordings/website-switcher.website-switcher.open-arrow-escape.03.light.webp",
+        "recordings/website-switcher.website-switcher.open-arrow-escape.04.light.webp",
+        "recordings/website-switcher.website-switcher.open-arrow-escape.05.light.webp",
+        "recordings/website-switcher.website-switcher.open-arrow-escape.06.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the focused switcher"
+        },
+        {
+          "key": "ArrowUp",
+          "note": "Previous website"
+        },
+        {
+          "key": "ArrowUp",
+          "note": "And the first"
+        },
+        {
+          "key": "f",
+          "note": "A letter jumps to a match; it does not search"
+        },
+        {
+          "key": "Shift+Tab",
+          "note": "Out to the switcher, past the search field"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8207
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "combobox, has popup listbox, not expanded",
+          "searchbox, Search"
+        ]
+      },
+      {
+        "key": "ArrowUp",
+        "spoken": [
+          "option, Fernway Journal, not selected, position 2, set size 3"
+        ]
+      },
+      {
+        "key": "ArrowUp",
+        "spoken": [
+          "option, Brightmoor Shop, not selected, position 1, set size 3"
+        ]
+      },
+      {
+        "key": "f",
+        "spoken": [
+          "option, Fernway Journal, not selected, position 2, set size 3"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-06T22:18:32.033Z"
+  },
+  "refusedHosts": []
+}

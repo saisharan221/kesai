@@ -1,0 +1,901 @@
+{
+  "capturedAt": "2026-12-06T21:33:50.013Z",
+  "instance": {
+    "tag": "v0.18.1",
+    "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/excalidraw/components/ColorPicker/Picker.tsx",
+      "line": 40,
+      "component": "Picker",
+      "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/ColorPicker/Picker.tsx#L40",
+      "text": "export const Picker = ({"
+    },
+    "tagged": {
+      "path": "packages/excalidraw/components/ColorPicker/Picker.tsx",
+      "line": 119,
+      "component": "Picker",
+      "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/ColorPicker/Picker.tsx#L119",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "properties.colour-picker.default.light.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.734,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "properties.colour-picker.default.dark.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.719,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "properties.colour-picker.hover.light.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.731,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "properties.colour-picker.hover.dark.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.715,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "properties.colour-picker.selected.light.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.658,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "file": "properties.colour-picker.selected.dark.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.643,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "properties.colour-picker.filled.light.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.724,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "properties.colour-picker.filled.dark.webp",
+      "box": {
+        "x": 0.1597,
+        "y": 0.1015,
+        "w": 0.15,
+        "h": 0.3456
+      },
+      "rect": {
+        "x": 246,
+        "y": 107.33333587646484,
+        "width": 184,
+        "height": 279.00000762939453
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.71,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "loading": "not applicable: the palette is static",
+    "error": "not applicable: nothing is fetched; an invalid hex is ignored, not flagged",
+    "empty": "not applicable: the palette is fixed",
+    "disabled": "not applicable: no swatch is ever disabled",
+    "open": "the popover is the part: default is its open state",
+    "focus": "not listed separately: opening already focuses the current swatch (shown in default)"
+  },
+  "keyboard": [
+    {
+      "id": "open-with-keyboard",
+      "check": "Enter on the focused Stroke swatch opens the picker",
+      "pass": true,
+      "observed": {
+        "open": true
+      }
+    },
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the picker, onto the current colour",
+      "pass": true,
+      "observed": {
+        "focused": {
+          "tag": "button",
+          "name": "Black — r",
+          "src": "packages/excalidraw/components/ColorPicker/PickerColorList.tsx:59"
+        },
+        "current": "Black"
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The picker is a named dialog",
+      "pass": true,
+      "observed": {
+        "role": "dialog",
+        "label": "Color picker"
+      }
+    },
+    {
+      "id": "arrow-moves",
+      "check": "Arrow Right moves to the next colour",
+      "pass": true,
+      "observed": {
+        "from": "Black",
+        "to": "Bronze",
+        "focused": {
+          "tag": "button",
+          "name": "Bronze — t",
+          "src": "packages/excalidraw/components/ColorPicker/PickerColorList.tsx:59"
+        },
+        "strokeBefore": "#1e1e1e",
+        "strokeAfter": "#846358"
+      }
+    },
+    {
+      "id": "hotkey-picks",
+      "check": "The letter shown on a swatch picks that colour",
+      "pass": true,
+      "observed": {
+        "name": "Transparent",
+        "key": "q",
+        "now": "Transparent"
+      }
+    },
+    {
+      "id": "current-exposed",
+      "check": "The current colour is exposed to assistive tech (aria-pressed, -checked or -current)",
+      "pass": false,
+      "note": "the active swatch (\"Black — r\") is marked only by a class; nothing tells a screen reader which colour is current",
+      "observed": {
+        "label": "Black — r",
+        "pressed": null,
+        "checked": null,
+        "current": null,
+        "selected": null
+      }
+    },
+    {
+      "id": "tab-cycles-sections",
+      "check": "Tab moves between colours, shades and the hex field, and wraps",
+      "pass": true,
+      "observed": {
+        "from": "Bronze",
+        "seen": [
+          "button Shade",
+          "input Stroke",
+          "button Bronze — t",
+          "button Shade"
+        ]
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the picker",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the picker",
+      "pass": true,
+      "observed": {
+        "closed": true
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "Escape returns focus to the Stroke swatch that opened it",
+      "pass": false,
+      "note": "after Escape focus is on div \"Selected shape actionsStrokeBackgroundFi\", not the Stroke swatch",
+      "observed": {
+        "after": {
+          "tag": "div",
+          "name": "Selected shape actionsStrokeBackgroundFillStroke widthStroke",
+          "src": "packages/excalidraw/components/App.tsx:1542"
+        },
+        "onTrigger": false
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The focused swatch and the hex field show a visible focus indicator",
+      "pass": true,
+      "observed": {
+        "swatch": true,
+        "next": true,
+        "hex": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 1,
+        "targets": [
+          ".color-picker__button--no-focus-visible"
+        ]
+      }
+    ],
+    "passes": 19,
+    "incomplete": 1,
+    "checkedAt": "2026-12-06T21:32:37.979Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "popover",
+        "property": "gap",
+        "value": "12px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 206
+        }
+      },
+      {
+        "element": "popover",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "popover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "popover",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "popover",
+        "property": "height",
+        "value": "279px"
+      },
+      {
+        "element": "popover",
+        "property": "width",
+        "value": "184px"
+      },
+      {
+        "element": "heading",
+        "property": "padding",
+        "value": "0px 8px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 11
+        }
+      },
+      {
+        "element": "heading",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 12
+        }
+      },
+      {
+        "element": "heading",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "heading",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "heading",
+        "property": "height",
+        "value": "15px"
+      },
+      {
+        "element": "heading",
+        "property": "width",
+        "value": "184px"
+      },
+      {
+        "element": "swatch",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 40
+        },
+        "token": "--radius"
+      },
+      {
+        "element": "swatch",
+        "property": "fontSize",
+        "value": "13.3333px"
+      },
+      {
+        "element": "swatch",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "swatch",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "swatch",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "swatch",
+        "property": "border",
+        "value": "1px solid #d6d6d6",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 39
+        },
+        "token": "--color-gray-30"
+      },
+      {
+        "element": "swatch",
+        "property": "height",
+        "value": "30px"
+      },
+      {
+        "element": "swatch",
+        "property": "width",
+        "value": "30px"
+      },
+      {
+        "element": "swatch-active",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 40
+        },
+        "token": "--radius"
+      },
+      {
+        "element": "swatch-active",
+        "property": "fontSize",
+        "value": "13.3333px"
+      },
+      {
+        "element": "swatch-active",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "swatch-active",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "swatch-active",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "swatch-active",
+        "property": "background",
+        "value": "#1e1e1e",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 42
+        },
+        "token": "--swatch-color"
+      },
+      {
+        "element": "swatch-active",
+        "property": "border",
+        "value": "1px solid #d6d6d6",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 39
+        },
+        "token": "--color-gray-30"
+      },
+      {
+        "element": "swatch-active",
+        "property": "height",
+        "value": "30px"
+      },
+      {
+        "element": "swatch-active",
+        "property": "width",
+        "value": "30px"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "radius",
+        "value": "9px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 71
+        },
+        "token": "--radius"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "fontSize",
+        "value": "13.3333px"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "shadow",
+        "value": "rgb(74, 71, 177) 0px 0px 0px 1px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 69
+        },
+        "token": "--color-primary-darkest"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "width",
+        "value": "32px"
+      },
+      {
+        "element": "key-hint",
+        "property": "fontSize",
+        "value": "11px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 129
+        }
+      },
+      {
+        "element": "key-hint",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "key-hint",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "key-hint",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "key-hint",
+        "property": "height",
+        "value": "13px"
+      },
+      {
+        "element": "key-hint",
+        "property": "width",
+        "value": "6.8px"
+      },
+      {
+        "element": "hex-field",
+        "property": "padding",
+        "value": "0px 12px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 323
+        }
+      },
+      {
+        "element": "hex-field",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 319
+        }
+      },
+      {
+        "element": "hex-field",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 322
+        }
+      },
+      {
+        "element": "hex-field",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "hex-field",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "hex-field",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "hex-field",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "hex-field",
+        "property": "border",
+        "value": "1px solid #f1f0ff",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 321
+        },
+        "token": "--default-border-color"
+      },
+      {
+        "element": "hex-field",
+        "property": "height",
+        "value": "34px"
+      },
+      {
+        "element": "hex-field",
+        "property": "width",
+        "value": "168px"
+      },
+      {
+        "element": "hex-input",
+        "property": "radius",
+        "value": "0px 8px 8px 0px"
+      },
+      {
+        "element": "hex-input",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 341
+        }
+      },
+      {
+        "element": "hex-input",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "hex-input",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "hex-input",
+        "property": "color",
+        "value": "#1b1b1f",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 344
+        },
+        "token": "--text-primary-color"
+      },
+      {
+        "element": "hex-input",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "hex-input",
+        "property": "width",
+        "value": "77.2px"
+      },
+      {
+        "element": "popover",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "heading",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "swatch-ring",
+        "property": "shadow",
+        "value": "rgb(190, 185, 255) 0px 0px 0px 1px",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 69
+        },
+        "token": "--color-primary-darkest"
+      },
+      {
+        "element": "hex-field",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "hex-field",
+        "property": "border",
+        "value": "1px solid #31303b",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 321
+        },
+        "token": "--default-border-color"
+      },
+      {
+        "element": "hex-input",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+          "line": 344
+        },
+        "token": "--text-primary-color"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-06T21:33:08.548Z"
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-tab-close",
+      "file": "recordings/properties.colour-picker.open-arrow-tab-close.light.webm",
+      "frames": [
+        "recordings/properties.colour-picker.open-arrow-tab-close.01.light.webp",
+        "recordings/properties.colour-picker.open-arrow-tab-close.02.light.webp",
+        "recordings/properties.colour-picker.open-arrow-tab-close.03.light.webp",
+        "recordings/properties.colour-picker.open-arrow-tab-close.04.light.webp",
+        "recordings/properties.colour-picker.open-arrow-tab-close.05.light.webp",
+        "recordings/properties.colour-picker.open-arrow-tab-close.06.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the focused Stroke swatch"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "Next colour, applied at once"
+        },
+        {
+          "key": "ArrowRight",
+          "note": "And the next"
+        },
+        {
+          "key": "Tab",
+          "note": "To the shades"
+        },
+        {
+          "key": "Tab",
+          "note": "To the hex field"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8707
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-tab-close",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "dialog, modal",
+          "button, Stroke, Show stroke color picker, not expanded, has popup dialog",
+          "dialog, Color picker, modal",
+          "button, Black — r, Black #1e1e1e — r"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": [
+          "button, Bronze — t, Bronze #846358 — t"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "spoken": [
+          "button, Cyan — a, Cyan #0c8599 — a"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Shade, cyan - 5"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, Stroke, 0c8599"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-06T21:33:50.013Z"
+  },
+  "refusedHosts": [
+    "excalidraw.nyc3.cdn.digitaloceanspaces.com",
+    "scripts.simpleanalyticscdn.com"
+  ]
+}

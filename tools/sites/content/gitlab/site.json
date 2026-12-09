@@ -118,7 +118,9 @@
           "builtWith": null,
           "notes": "Light grey sidebar: project header, pinned items, collapsible groups with chevrons, a tinted active row.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -193,7 +195,9 @@
           "builtWith": null,
           "notes": "Dense list rows: title, reference and metadata line, wrapped scoped labels, status pill on the right.",
           "status": "hidden",
-          "review": "A list of rich rows, not a table; the table previews would mislead.",
+          "review": {
+            "note": "A list of rich rows, not a table; the table previews would mislead."
+          },
           "matches": [
             { "id": "shadcn/table", "score": 0.584 },
             { "id": "radix-themes/data-table", "score": 0.556 },

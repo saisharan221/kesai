@@ -136,7 +136,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "A server info column with CTAs, not an app navigation sidebar; the sidebar previews would mislead.",
+          "review": {
+            "note": "A server info column with CTAs, not an app navigation sidebar; the sidebar previews would mislead."
+          },
           "matches": [
             { "id": "panelo/sidebars-3", "score": 0.544 },
             { "id": "esuiss/sidebar-demo", "score": 0.477 },
@@ -236,7 +238,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Card previews are decorative showcase cards (halo, bento); none is a social post.",
+          "review": {
+            "note": "Card previews are decorative showcase cards (halo, bento); none is a social post."
+          },
           "matches": [
             { "id": "cult-ui/halo-card-demo", "score": 0.649 },
             { "id": "flx/bento-grids-01", "score": 0.616 },
@@ -256,7 +260,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Top dropdown-menu matches are right-click context menus, not a filter trigger.",
+          "review": {
+            "note": "Top dropdown-menu matches are right-click context menus, not a filter trigger."
+          },
           "matches": [
             { "id": "shadcnuikit/context-menu1", "score": 0.578 },
             { "id": "watermelon/dropdown-disclosure", "score": 0.543 },

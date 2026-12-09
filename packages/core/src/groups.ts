@@ -25,6 +25,7 @@ export const TYPE_GROUPS: readonly TypeGroup[] = [
       "date-range-picker",
       "calendar",
       "otp-input",
+      "color-picker",
       "file-upload",
       "form",
     ],
@@ -52,7 +53,7 @@ export const TYPE_GROUPS: readonly TypeGroup[] = [
   {
     id: "navigation",
     label: "Navigation",
-    types: ["navbar", "sidebar", "tabs", "accordion", "stepper", "footer"],
+    types: ["navbar", "sidebar", "toolbar", "tabs", "accordion", "stepper", "footer"],
   },
   {
     id: "motion",

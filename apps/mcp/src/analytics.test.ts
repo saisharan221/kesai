@@ -202,6 +202,37 @@ describe("analytics privacy helpers", () => {
     const scrubbedSource = sanitizeMcpEvent(sourceEvent, {});
     expect(scrubbedSource.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
 
+    const verify = sanitizeMcpEvent(
+      {
+        ...sourceEvent,
+        properties: {
+          [PostHogMCPAnalyticsProperty.ToolName]: "verify_build",
+          [PostHogMCPAnalyticsProperty.Parameters]: {
+            site: "twenty",
+            part: "command-menu",
+            result: '{"behaviour":{}}',
+          },
+        },
+      },
+      {},
+    );
+    expect(verify.properties.has_result).toBe(true);
+    expect(verify.properties[PostHogMCPAnalyticsProperty.Parameters]).toEqual({
+      site: "twenty",
+      part: "command-menu",
+      result: "[redacted]",
+    });
+    const design = sanitizeMcpEvent(
+      {
+        ...sourceEvent,
+        properties: {
+          ...sourceEvent.properties,
+          [PostHogMCPAnalyticsProperty.ToolName]: "get_design_md",
+        },
+      },
+      {},
+    );
+    expect(design.properties[PostHogMCPAnalyticsProperty.Response]).toBeUndefined();
     const secretUploadToken = "kdu_0123456789abcdef0123456789abcdef";
     const playbookEvent: McpCaptureEvent = {
       type: "capture",

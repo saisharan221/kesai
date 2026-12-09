@@ -1,0 +1,764 @@
+{
+  "capturedAt": "2026-12-07T04:43:06.749Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/components/general/app-command-menu.tsx",
+      "line": 71,
+      "component": "AppCommandMenu",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/app-command-menu.tsx#L71",
+      "text": "export const AppCommandMenu = ({ open, onOpenChange }: AppCommandMenuProps) => {"
+    },
+    "tagged": {
+      "path": "apps/remix/app/components/general/app-command-menu.tsx",
+      "line": 449,
+      "component": "AppCommandMenu",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/app-command-menu.tsx#L449",
+      "element": "div",
+      "text": "<div className=\"relative flex-none\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "documents.command-menu.default.light.webp",
+      "box": {
+        "x": 0.2736,
+        "y": 0.0922,
+        "w": 0.4528,
+        "h": 0.6578
+      },
+      "rect": {
+        "x": 410,
+        "y": 99,
+        "width": 620,
+        "height": 560
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.96,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "documents.command-menu.default.dark.webp",
+      "box": {
+        "x": 0.2736,
+        "y": 0.0922,
+        "w": 0.4528,
+        "h": 0.6578
+      },
+      "rect": {
+        "x": 410,
+        "y": 99,
+        "width": 620,
+        "height": 560
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.8,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "documents.command-menu.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.091,
+        "w": 1,
+        "h": 0.7014
+      },
+      "rect": {
+        "x": 16,
+        "y": 92.828125,
+        "width": 358,
+        "height": 560
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.942,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "documents.command-menu.filled.light.webp",
+      "box": {
+        "x": 0.2736,
+        "y": 0.0922,
+        "w": 0.4528,
+        "h": 0.3944
+      },
+      "rect": {
+        "x": 410,
+        "y": 99,
+        "width": 620,
+        "height": 323
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfdfe",
+        "share": 0.947,
+        "distance": 4
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "documents.command-menu.filled.dark.webp",
+      "box": {
+        "x": 0.2736,
+        "y": 0.0922,
+        "w": 0.4528,
+        "h": 0.3944
+      },
+      "rect": {
+        "x": 410,
+        "y": 99,
+        "width": 620,
+        "height": 323
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.689,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the menu is the part: default is its open state",
+    "hover": "not captured: the highlight follows the pointer like the arrows",
+    "focus": "focus stays in the search field; the highlight moves",
+    "selected": "not captured separately: the first row is highlighted in default",
+    "loading": "not captured: results arrive as you type",
+    "empty": "not captured",
+    "error": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "⌘K opens the menu and focus lands in the search field",
+      "pass": true,
+      "observed": {
+        "inInput": true
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name",
+      "pass": false,
+      "note": "named \"\"",
+      "observed": {
+        "name": ""
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true,
+      "observed": {
+        "from": "All documentsND",
+        "to": "Draft documents"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "All documentsND",
+        "back": "All documentsND"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row is exposed to a screen reader (aria-activedescendant on the search field)",
+      "pass": true,
+      "observed": {
+        "ad": "radix-_r_ak_",
+        "id": "radix-_r_ak_"
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter runs the highlighted row",
+      "pass": true,
+      "observed": {
+        "url": "http://localhost:3070/t/harbourline/documents?status=DRAFT"
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to where it was before ⌘K",
+      "pass": false,
+      "note": "focus went to body \"\"",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "src": null
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_R_eqj5_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_aj_ > .min-w-0.gap-3 > .tracking-widest.text-xs[data-kesai-component=\"PromptCommandItem\"]"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 9,
+        "targets": [
+          "#radix-_r_aj_",
+          "#radix-_r_ak_",
+          "#radix-_r_al_",
+          "#radix-_r_am_",
+          "#radix-_r_an_"
+        ]
+      }
+    ],
+    "passes": 24,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T04:42:56.472Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "560px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "620px"
+      },
+      {
+        "element": "input",
+        "property": "padding",
+        "value": "12px 56px 12px 0px"
+      },
+      {
+        "element": "input",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "input",
+        "property": "fontSize",
+        "value": "15px"
+      },
+      {
+        "element": "input",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "input",
+        "property": "lineHeight",
+        "value": "22.5px"
+      },
+      {
+        "element": "input",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "input",
+        "property": "height",
+        "value": "56px"
+      },
+      {
+        "element": "input",
+        "property": "width",
+        "value": "570px"
+      },
+      {
+        "element": "chip",
+        "property": "padding",
+        "value": "2px 6px",
+        "source": {
+          "path": "apps/remix/app/components/general/app-command-menu.tsx",
+          "line": 469
+        }
+      },
+      {
+        "element": "chip",
+        "property": "radius",
+        "value": "5px",
+        "source": {
+          "path": "apps/remix/app/components/general/app-command-menu.tsx",
+          "line": 469
+        }
+      },
+      {
+        "element": "chip",
+        "property": "fontSize",
+        "value": "11px"
+      },
+      {
+        "element": "chip",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "chip",
+        "property": "lineHeight",
+        "value": "16.5px"
+      },
+      {
+        "element": "chip",
+        "property": "color",
+        "value": "#64748b"
+      },
+      {
+        "element": "chip",
+        "property": "background",
+        "value": "#f1f5f9",
+        "source": {
+          "path": "apps/remix/app/components/general/app-command-menu.tsx",
+          "line": 469
+        }
+      },
+      {
+        "element": "chip",
+        "property": "border",
+        "value": "1px solid #e2e8f0",
+        "source": {
+          "path": "apps/remix/app/components/general/app-command-menu.tsx",
+          "line": 469
+        }
+      },
+      {
+        "element": "chip",
+        "property": "height",
+        "value": "22.5px"
+      },
+      {
+        "element": "chip",
+        "property": "width",
+        "value": "33.9px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "row",
+        "property": "gap",
+        "value": "12px"
+      },
+      {
+        "element": "row",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "50px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "602px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "padding",
+        "value": "8px 10px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "gap",
+        "value": "12px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "radius",
+        "value": "8px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "background",
+        "value": "#f1f5f9"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "height",
+        "value": "50px"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "width",
+        "value": "602px"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "property": "color",
+        "value": "#d9d9d9",
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "property": "background",
+        "value": "#3c3c3c",
+        "variant": "dark",
+        "source": {
+          "path": "apps/remix/app/components/general/app-command-menu.tsx",
+          "line": 469
+        }
+      },
+      {
+        "element": "chip",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark",
+        "source": {
+          "path": "apps/remix/app/components/general/app-command-menu.tsx",
+          "line": 469
+        }
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "color",
+        "value": "#a2e771",
+        "variant": "dark"
+      },
+      {
+        "element": "row-highlighted",
+        "property": "background",
+        "value": "#474747",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "dialog",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:42:56.494Z",
+    "elements": [
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0341,
+          "y": 0.038,
+          "w": 0.9319,
+          "h": 0.9251
+        },
+        "variant": "light"
+      },
+      {
+        "element": "input",
+        "rect": {
+          "x": 0.0897,
+          "y": 0.0396,
+          "w": 0.8567,
+          "h": 0.0925
+        },
+        "variant": "light"
+      },
+      {
+        "element": "chip",
+        "rect": {
+          "x": 0.8955,
+          "y": 0.0681,
+          "w": 0.0509,
+          "h": 0.0372
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0476,
+          "y": 0.3544,
+          "w": 0.9048,
+          "h": 0.0826
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row-highlighted",
+        "rect": {
+          "x": 0.0476,
+          "y": 0.2718,
+          "w": 0.9048,
+          "h": 0.0826
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0341,
+          "y": 0.038,
+          "w": 0.9319,
+          "h": 0.9251
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "input",
+        "rect": {
+          "x": 0.0897,
+          "y": 0.0396,
+          "w": 0.8567,
+          "h": 0.0925
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "chip",
+        "rect": {
+          "x": 0.8955,
+          "y": 0.0681,
+          "w": 0.0509,
+          "h": 0.0372
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0476,
+          "y": 0.3544,
+          "w": 0.9048,
+          "h": 0.0826
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row-highlighted",
+        "rect": {
+          "x": 0.0476,
+          "y": 0.2718,
+          "w": 0.9048,
+          "h": 0.0826
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/documents.command-menu.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/documents.command-menu.open-arrow-escape.01.light.webp",
+        "recordings/documents.command-menu.open-arrow-escape.02.light.webp",
+        "recordings/documents.command-menu.open-arrow-escape.03.light.webp",
+        "recordings/documents.command-menu.open-arrow-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "⌘K",
+          "note": "Open from the page"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6942
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "⌘K",
+        "spoken": [
+          "button, Search ⌘+K",
+          "dialog",
+          "combobox, has popup listbox, expanded, autocomplete in list, 1 control"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T04:43:06.749Z"
+  },
+  "refusedHosts": []
+}

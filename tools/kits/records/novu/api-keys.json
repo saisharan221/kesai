@@ -1,0 +1,48 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/novu/api-keys.json",
+  "registryPath": "r/novu/api-keys.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/novu/api-keys.json",
+  "files": [
+    "components/novu-ui.tsx",
+    "components/novu-api-keys.tsx",
+    "tests/novu-api-keys.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Copy, reveal and rotate buttons are named."
+    },
+    {
+      "check": "label",
+      "note": "Each field is labelled."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Descriptions and values are darker."
+    }
+  ],
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your keys and hostnames and rotate in onRotate.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "sourceFiles": [
+    "apps/dashboard/src/pages/api-keys.tsx",
+    "apps/dashboard/src/components/primitives/card.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Most icons are imported from react-icons/ri; novu-ui.tsx also copies four SVG icons from Novu's dashboard, some of which carry Remix Icon names"
+    }
+  ],
+  "hash": "kh1:sha256:3b05fb861690ad415ccb204f80c973f39f000c5e73250c914846343b5a3bcad2"
+}

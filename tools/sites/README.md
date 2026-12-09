@@ -35,7 +35,7 @@ bun run check --fix                                             # validate + can
 ```
 
 Then set each part's `status`: `approved` only when the type and the top matches are genuinely
-sensible, `hidden` (with a `review` note) when they would mislead, `draft` while no previews of
+sensible (on source-traced sites: only after [CHECKLIST.md](CHECKLIST.md)), `hidden` (with a `review` note) when they would mislead, `draft` while no previews of
 that type exist yet. Only approved parts are public.
 
 Parts are measured from DOM selectors at capture time, so a re-capture keeps boxes right. Use a
@@ -51,6 +51,72 @@ only to identify it next to its name (16–24px). `bun run src/logo.ts --only <s
 from the product's site (apple-touch-icon, icon links, then `/favicon.ico`, robots.txt checked),
 resizes it to 128px without recolouring, and records the URL in `logo.source`. Set `logo.from`
 when the icon lives on a different page than `url`. Without a logo the pages show an initial.
+
+## Sites v2: source-traced teardowns
+
+Open-source products can be captured `self-hosted`: their own code, run locally at a pinned
+release with seeded data. Such a site declares `licence` (SPDX), `repo` and
+`version: { tag, commit }`. Each part can then carry:
+
+- `source`: `{ path, line, component, url }`, where the URL is a GitHub blob pinned to the
+  site's commit
+- `states`: the states captured (default, hover, focus, open, …) per variant, each from its own
+  screenshot `content/<site>/<screen>.<part>.<state>.<variant>.webp` (`default` falls back to
+  the screen's), with an optional per-state `box`. `build-sites` crops each one like the part.
+- `a11y`: the computed role, the keyboard checks done by hand, and an axe run (count plus
+  `rules: [{ id, impact, nodes, help? }]`)
+- graded `matches`: `grade` (`exact`, `close`, `adapt`) plus a `diff` of `same`, `missing` and
+  `differs`; or `noMatch: { reason }` when nothing in the catalogue is fair
+- `review`: `{ checklist, by, at }`, plus an optional `note`
+
+Self-hosted sites also declare `seed: { description, fictional: true }`. Seed records must be made
+up, company names and logos included. `build-sites` writes the gate result,
+`gate: { pass, failures, checkedAt }`, for each part and for the site, and publish stores it, so
+pages read the result instead of re-deriving it.
+
+### Teardowns: kits, verification, licences, legacy
+
+- **Kit posters** live at `tools/kits/posters/<site>/<part>/`: screenshots of the running kit
+  (desktop and phone, light and dark) plus the frame the part page reserves for it. build-sites
+  attaches them as `kit.preview`. After changing a kit or its demo: `build-proof.sh`, serve the
+  demo, `bun run proof:posters` (in `tools/kits`), then `proof/check-seamless.ts` against a dev
+  server to confirm nothing jumps.
+- **Kit records** (D) live at `tools/kits/records/<site>/<part>.json` (`partKitSchema`) and
+  **verification results** (E) at `tools/verify/results/<site>/<part>.json` (the kit run, an
+  optional `original` run in the same shape, and raw `runs`, which are dropped). `check`, `audit`
+  and `build-sites` attach both to the part named by the file (`src/records.ts`); a record for an
+  unknown part, or one that duplicates an inline field, is an error.
+- **Deep capture** (A) lives at `content/<site>/evidence/<part>.json`. Its `measured`,
+  `recordings` attach to the part as `deep` (`partDeepSchema`), and its `screenReader` as `a11y.screenReader`. `build-sites`
+  stores each recording's webm and frames under content-hashed keys, and `publish-sites`
+  uploads them with the screenshots (`--skip-upload` skips both). The gate fails a
+  screen-reader step that doesn't name its key.
+- **Kit renders** (E's `tools/verify/results/<site>/<part>/kit-<state>-<variant>.webp`) attach as
+  `verification.renders` and are stored under content-hashed keys like crops, so production shows
+  them. An original run transcribed from the capture carries `origin: "recorded"`.
+- **Publish guards**: a `build-sites --only X` bundle records `only`, and publish deletes nothing
+  outside those sites. Publish refuses an empty `app.previews`, or one missing more than half the
+  previews the build matches against (`--allow-shrink` to override the second).
+- **Licence per file**: `bun run licences --only <site>` reads every file the site's parts and
+  kits touch at the pinned commit (from GitHub, or `--repo <clone>`) and writes
+  `licences/<site>.json` with each file's licence and the evidence (SPDX header, `@license`
+  header, nearest LICENSE, package.json). The gate fails files that are missing from the scan,
+  scanned at another commit, commercial (`ee/` and friends) or under another licence.
+- **DESIGN.md**: a site may set `designMd` to a markdown file in its content folder; the build
+  stores its text on the site row.
+- **Screen route**: self-hosted screens keep their `route`, stored on the screen row.
+- **Legacy**: a part without `source`, `states` or `a11y` is `legacy` (`isLegacyPart`), and a
+  site is legacy when all its parts are. Both are stored, so the gallery and MCP can hide legacy
+  captures by default.
+
+Whether the product's code may be copied into closed source (`canCopyIntoClosedSource`) is
+derived from the licence in `@cc/core` and never stored.
+
+On source-traced sites, an approved part must pass the quality gate: the human checklist in
+[CHECKLIST.md](CHECKLIST.md) and the machine rules in `src/gate.ts`. `check` and `build-sites`
+refuse parts that fail it. `bun run audit` reports every site against the gate without changing
+anything. Re-matching never replaces the matches of a part that is approved, graded or marked
+`noMatch`. It only refreshes their scores and logs better candidates for review.
 
 ## Screens as references (`find_references`)
 

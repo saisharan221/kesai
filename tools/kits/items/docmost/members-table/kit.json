@@ -1,0 +1,40 @@
+{
+  "site": "docmost",
+  "screen": "members",
+  "part": "members-table",
+  "title": "Docmost-style members table",
+  "description": "A workspace members table: initials avatar, name and email, an Active badge, a role menu and a row actions menu.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "table"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [
+    {
+      "check": "empty-table-header",
+      "note": "The actions column has a visually hidden header; the original's was empty."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/members-table.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-members-table.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-members-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-members-table.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <MembersTable /> shows five fictional members and keeps role changes and removals itself. Pass members, onRoleChange and onRemove to own them.",
+  "theme": "Docmost's measured light and dark looks as scoped --kdm-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px."
+}

@@ -1,0 +1,22 @@
+# ClickHouse (runs list and traces) and Redis. Postgres is the shared kesai-pg. Compose project
+# kesai-triggerdev, about 1.4 GB at most.
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--maxmemory", "150mb"]
+    ports: ["127.0.0.1:16150:6379"]
+    mem_limit: 192m
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.2.19.43
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: password
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    ports: ["127.0.0.1:18150:8123"]
+    volumes: ["./overlay/clickhouse.xml:/etc/clickhouse-server/config.d/kesai.xml:ro"]
+    mem_limit: 1200m
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--password", "password", "-q", "select 1"]
+      interval: 2s
+      retries: 60

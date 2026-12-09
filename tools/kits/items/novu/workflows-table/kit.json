@@ -1,0 +1,74 @@
+{
+  "site": "novu",
+  "screen": "workflows",
+  "part": "workflows-table",
+  "title": "Novu workflows table",
+  "description": "Workflows with status, step icons, tags, run times and a pager.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Novu v3.21.0 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "Every icon button has a name."
+    },
+    {
+      "check": "empty-table-header",
+      "note": "The actions column has a header."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Muted, status and tag text are darker."
+    }
+  ],
+  "sourceFiles": [
+    "apps/dashboard/src/components/workflow-list.tsx",
+    "apps/dashboard/src/components/workflow-row.tsx",
+    "apps/dashboard/src/components/workflow-status.tsx",
+    "apps/dashboard/src/components/workflow-steps.tsx",
+    "apps/dashboard/src/components/workflow-tags.tsx",
+    "apps/dashboard/src/components/primitives/table.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The dashboard's primitives these files come from are built on shadcn/ui and Radix"
+    },
+    {
+      "package": "Remix Icon",
+      "version": "as shipped in react-icons 5.5.0",
+      "licence": "Apache-2.0",
+      "note": "Most icons are imported from react-icons/ri; novu-ui.tsx also copies four SVG icons from Novu's dashboard, some of which carry Remix Icon names"
+    }
+  ],
+  "dependencies": ["react-icons@^5.5.0"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "novu-ui.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-workflows-table.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "novu-workflows-table.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/novu-workflows-table.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass your workflows and handle onOpen, onMenu and onSort.",
+  "theme": "Novu's light colours inline; Inter with system fallback, no theme variables.",
+  "css": {
+    ".novu-ui": {
+      "font-family": "Inter, system-ui, sans-serif",
+      "color": "#0e121b",
+      "-webkit-font-smoothing": "auto",
+      "-moz-osx-font-smoothing": "auto"
+    }
+  }
+}

@@ -1,0 +1,703 @@
+{
+  "behaviour": {
+    "passed": 7,
+    "total": 7,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "presets-reachable",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "selected-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "custom-dates-labelled",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.92,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.92
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.82
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.96
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.93
+      },
+      {
+        "state": "open",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "open",
+        "variant": "dark",
+        "score": 0.89
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 300,
+            "h": 200
+          },
+          "original": {
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 300,
+            "h": 200
+          },
+          "original": {
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 300,
+            "h": 200
+          },
+          "original": {
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 300,
+            "h": 200
+          },
+          "original": {
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 300,
+            "h": 200
+          },
+          "original": {
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 300,
+            "h": 200
+          },
+          "original": {
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 300,
+            "h": 200
+          },
+          "original": {
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "state": "open",
+          "variant": "light",
+          "kit": {
+            "w": 300,
+            "h": 353
+          },
+          "original": {
+            "w": 300,
+            "h": 353
+          }
+        },
+        {
+          "state": "open",
+          "variant": "dark",
+          "kit": {
+            "w": 300,
+            "h": 353
+          },
+          "original": {
+            "w": 300,
+            "h": 353
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T09:01:00.941Z",
+  "kitHash": "kh1:sha256:4ebf356784efaaa2a81a398aae88f12922d2153bca24ed605f4b6446cb2b10c3",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/date-filter/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/date-filter/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/medusa/date-filter/kit-default-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/date-filter/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/date-filter/kit-hover-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/date-filter/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/date-filter/kit-selected-dark.webp"
+    },
+    {
+      "state": "open",
+      "variant": "light",
+      "key": "tools/verify/results/medusa/date-filter/kit-open-light.webp"
+    },
+    {
+      "state": "open",
+      "variant": "dark",
+      "key": "tools/verify/results/medusa/date-filter/kit-open-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 3,
+      "total": 7,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "presets-reachable",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "selected-exposed",
+          "pass": false,
+          "note": "the chosen preset shows a dot and nothing else: no aria-pressed, aria-checked or aria-current",
+          "kind": "keyboard"
+        },
+        {
+          "id": "custom-dates-labelled",
+          "pass": false,
+          "note": "2 date fields; 0 named From or To (the words above them are plain text)",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "button \"Last 7 days\" only darkens its background on focus: no outline or ring",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T09:01:05.110Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:4060/demo/?part=medusa/date-filter",
+      "checkedAt": "2026-12-07T09:01:00.941Z",
+      "kitHash": "kh1:sha256:4ebf356784efaaa2a81a398aae88f12922d2153bca24ed605f4b6446cb2b10c3",
+      "behaviour": {
+        "passed": 7,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "div",
+              "name": "Created filter",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "presets-reachable",
+            "pass": true,
+            "observed": {
+              "presets": 6
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "selected-exposed",
+            "pass": true,
+            "observed": {
+              "pressed": "true",
+              "checked": null,
+              "current": null,
+              "selected": null
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "custom-dates-labelled",
+            "pass": true,
+            "observed": {
+              "groups": [
+                "From",
+                "To"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Today\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Last 7 days\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Last 30 days\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Last 90 days\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Last 12 months\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Custom\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "hover.light",
+                "hover.dark",
+                "selected.light",
+                "selected.dark",
+                "open.light",
+                "open.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 92,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.964,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 200
+              },
+              "original": {
+                "w": 300,
+                "h": 200
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 92,
+            "structure": 0.952,
+            "colour": 0.993,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 200
+              },
+              "original": {
+                "w": 300,
+                "h": 200
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 82,
+            "structure": 0.879,
+            "colour": 0.995,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 200
+              },
+              "original": {
+                "w": 300,
+                "h": 200
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.978,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 200
+              },
+              "original": {
+                "w": 300,
+                "h": 200
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 200
+              },
+              "original": {
+                "w": 300,
+                "h": 200
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 96,
+            "structure": 0.977,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 200
+              },
+              "original": {
+                "w": 300,
+                "h": 200
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 200
+              },
+              "original": {
+                "w": 300,
+                "h": 200
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "open",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.963,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 353
+              },
+              "original": {
+                "w": 300,
+                "h": 353
+              }
+            },
+            "render": "kit-open-light.webp"
+          },
+          {
+            "state": "open",
+            "variant": "dark",
+            "score": 89,
+            "structure": 0.931,
+            "colour": 0.996,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 300,
+                "h": 353
+              },
+              "original": {
+                "w": 300,
+                "h": 353
+              }
+            },
+            "render": "kit-open-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "preset",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "dialog, Created filter"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": [
+              "button, Created, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T09:01:05.095Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/medusa/site.json",
+      "checkedAt": "2026-12-07T09:01:05.110Z",
+      "behaviour": {
+        "passed": 3,
+        "total": 7,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "presets-reachable",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "selected-exposed",
+            "pass": false,
+            "note": "the chosen preset shows a dot and nothing else: no aria-pressed, aria-checked or aria-current",
+            "kind": "keyboard"
+          },
+          {
+            "id": "custom-dates-labelled",
+            "pass": false,
+            "note": "2 date fields; 0 named From or To (the words above them are plain text)",
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "button \"Last 7 days\" only darkens its background on focus: no outline or ring",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "preset",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Add filter, not expanded, has popup dialog",
+              "dialog",
+              "dialog",
+              "button, Today",
+              "button, Last 7 days"
+            ]
+          },
+          {
+            "key": "Enter",
+            "spoken": []
+          },
+          {
+            "key": "Escape",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-07T03:21:51.455Z"
+      }
+    }
+  ]
+}

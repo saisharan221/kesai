@@ -1,0 +1,1272 @@
+{
+  "slug": "novu",
+  "name": "Novu",
+  "url": "https://novu.co",
+  "category": "developer-tools",
+  "summary": "Open-source notification infrastructure; its dashboard builds multi-channel workflows and shows every run.",
+  "ossAlternativeTo": "Knock",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/novuhq/novu",
+  "version": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/novu/seed: a made-up freight company, Larkspur Freight, with eight workflows, twelve subscribers on example.com, five topics, a run history, and demo providers with fake credentials added after the runs so nothing was sent.",
+    "fictional": true
+  },
+  "position": 160,
+  "logo": {
+    "source": "https://raw.githubusercontent.com/novuhq/novu/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/public/favicon-gradient.svg"
+  },
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Radix UI and Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/package.json",
+      "note": "The dashboard's primitives wrap Radix and style it with Tailwind CSS; the canvas is React Flow."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "workflows",
+      "title": "Workflows",
+      "route": "/env/dev_env_h6QXCEymfanXi756/workflows",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Each workflow row shows its channels as a stack of step icons, so the mix reads without opening it",
+        "Search, tag and status filters sit directly above the table they filter"
+      ],
+      "capture": {
+        "waitFor": "tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T22:21:16.295Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter",
+          "JetBrains Mono"
+        ],
+        "spacing": [4, 6, 8, 24],
+        "radius": [8, 6],
+        "accentCount": 2,
+        "accents": [
+          "#7e52f4",
+          "#1fc16b"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#525866",
+          "border": "#e1e4ea",
+          "accent": "#7e52f4"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "workflows-table",
+          "label": "Workflows table",
+          "summary": "Workflows with status, step icons, tags and run times.",
+          "type": "data-table",
+          "selector": "div:has(> table)",
+          "pad": 0,
+          "box": { "x": 0.1965, "y": 0.1156, "w": 0.7979, "h": 0.5678 },
+          "boxPhone": { "x": 0.0205, "y": 0.1706, "w": 0.959, "h": 0.6671 },
+          "builtWith": null,
+          "notes": "Two-line first column with the workflow id in mono; sortable headers; a pager in the footer.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/workflow-list.tsx",
+            "line": 71,
+            "component": "WorkflowList",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-list.tsx#L71"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the second workflow"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 17, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T22:38:28.874Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue tables have no two-line name and id cell with a stack of channel icons."
+          }
+        },
+        {
+          "slug": "sidebar",
+          "label": "Sidebar",
+          "summary": "Organization, environment picker and grouped navigation.",
+          "type": "sidebar",
+          "selector": "aside",
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.191, "h": 1 },
+          "builtWith": null,
+          "notes": "Collapsible groups with 32px rows; the environment picker sits above them.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/side-navigation/side-navigation.tsx",
+            "line": 119,
+            "component": "SideNavigation",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/side-navigation/side-navigation.tsx#L119"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Subscribers"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 5, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T22:38:49.835Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue sidebars have no environment picker between the organization and the groups."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "environments",
+      "title": "Environment switcher open",
+      "route": "/env/dev_env_h6QXCEymfanXi756/workflows",
+      "patterns": [
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "An opened state of a screen that is listed on its own.",
+      "why": [],
+      "capture": {
+        "waitFor": "tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[role=combobox]:has-text('Development')"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T22:21:21.720Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter",
+          "JetBrains Mono"
+        ],
+        "spacing": [4, 6, 8, 24],
+        "radius": [8, 6],
+        "accentCount": 2,
+        "accents": [
+          "#7e52f4",
+          "#1fc16b"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#525866",
+          "border": "#e1e4ea",
+          "accent": "#7e52f4"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "environment-switcher",
+          "label": "Environment switcher",
+          "summary": "Picks Development or a live environment.",
+          "type": "select",
+          "selector": "[data-radix-popper-content-wrapper] > div",
+          "pad": 12,
+          "box": { "x": 0, "y": 0.06, "w": 0.1924, "h": 0.1712 },
+          "builtWith": null,
+          "notes": "The editable environment first, live ones under a labelled rule; the current one is checked.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/side-navigation/environment-dropdown.tsx",
+            "line": 62,
+            "component": "EnvironmentDropdown",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/side-navigation/environment-dropdown.tsx#L62"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears",
+              "box": { "x": 0, "y": 0.0956, "w": 0.1924, "h": 0.1356 }
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Production",
+              "box": { "x": 0, "y": 0.0956, "w": 0.1924, "h": 0.1356 }
+            }
+          ],
+          "a11y": {
+            "role": "listbox",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into the part", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 1, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T22:39:18.333Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue selects do not separate editable from live environments with a labelled rule."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "add-step",
+      "title": "Add step menu open",
+      "route": "/env/dev_env_h6QXCEymfanXi756/workflows/shipment-delayed",
+      "patterns": [
+        "editor"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "An opened state of a screen that is listed on its own.",
+      "why": [],
+      "capture": {
+        "waitFor": ".react-flow__node-sms",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "[data-testid=add-step-menu-button] >> nth=-1"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T22:21:32.411Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 14],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8],
+        "radius": [8, 7, 6],
+        "accentCount": 3,
+        "accents": [
+          "#fb3747",
+          "#22d3bb",
+          "#335cff"
+        ],
+        "controlHeight": 32,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#525866",
+          "border": "#ffffff",
+          "accent": "#fb3747"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "add-step-menu",
+          "label": "Add step menu",
+          "summary": "Step types grouped into channels and actions.",
+          "type": "dropdown-menu",
+          "selector": "[data-radix-popper-content-wrapper] > div:has([data-kesai-src*='add-step-menu'])",
+          "pad": 12,
+          "box": { "x": 0.3819, "y": 0.5111, "w": 0.2167, "h": 0.4889 },
+          "boxPhone": { "x": 0.5128, "y": 0.4787, "w": 0.4872, "h": 0.5213 },
+          "builtWith": null,
+          "notes": "A two-column grid of step types, each with its channel colour.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/workflow-editor/add-step-menu.tsx",
+            "line": 37,
+            "component": "MenuItem",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/add-step-menu.tsx#L37"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "The add button pressed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Email"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into the part", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": false, "note": "Focus is on Development/Workflows/Shipment delayed⌘K" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T22:44:20.358Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue menus are single-column action lists without grouped, colour-coded step types."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "delay-step",
+      "title": "Delay step settings",
+      "route": "/env/dev_env_h6QXCEymfanXi756/workflows/shipment-delayed",
+      "patterns": [
+        "editor",
+        "settings"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "The selected step is outlined on the canvas and edited in the column beside it"
+      ],
+      "capture": {
+        "waitFor": ".react-flow__node-sms",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": ".react-flow__node-delay"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T22:21:43.068Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [1, 2, 4, 6, 8, 10, 12],
+        "radius": [8, 6, 7],
+        "accentCount": 3,
+        "accents": [
+          "#fb3747",
+          "#22d3bb",
+          "#335cff"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#525866",
+          "border": "#e1e4ea",
+          "accent": "#fb3747"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "step-config",
+          "label": "Step settings panel",
+          "summary": "A delay step's type, duration and conditions.",
+          "type": "form",
+          "selector": "aside",
+          "pad": 0,
+          "box": { "x": 0.7569, "y": 0.0533, "w": 0.2431, "h": 0.9467 },
+          "builtWith": null,
+          "notes": "Segmented delay type, a number with a unit select, a switch, then a row that opens conditions.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/workflow-editor/steps/configure-step-form.tsx",
+            "line": 125,
+            "component": "ConfigureStepForm",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/steps/configure-step-form.tsx#L125"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "The delay changed to 6"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 4,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 3, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 1, "help": "Form elements must have labels" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 5, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "link-name", "impact": "serious", "nodes": 2, "help": "Links must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T21:25:42.440Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue forms do not pair a segmented mode switch with an amount and unit in a narrow inspector."
+          }
+        },
+        {
+          "slug": "workflow-canvas",
+          "label": "Workflow canvas",
+          "summary": "Trigger and steps as a vertical chain of cards.",
+          "type": "stepper",
+          "selector": ".react-flow",
+          "pad": 0,
+          "box": { "x": 0, "y": 0.1033, "w": 0.7569, "h": 0.8956 },
+          "boxPhone": { "x": 0, "y": 0.1102, "w": 1, "h": 0.8886 },
+          "builtWith": null,
+          "notes": "300px step cards joined by dashed edges with an add button between and after them.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/workflow-editor/workflow-canvas.tsx",
+            "line": 181,
+            "component": "WorkflowCanvas",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/workflow-canvas.tsx#L181"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the Email step"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-allowed-attr", "impact": "critical", "nodes": 9, "help": "Elements must only use supported ARIA attributes" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 5, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T22:24:14.525Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue steppers are fixed progress indicators, not an editable chain of steps on a pannable canvas."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "activity",
+      "title": "Activity feed",
+      "route": "/env/dev_env_h6QXCEymfanXi756/activity/workflow-runs",
+      "patterns": [
+        "table",
+        "feed"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Status is the leftmost mark of each run, so failures can be found by running down one edge",
+        "The list and the selected run share the screen instead of navigating away"
+      ],
+      "capture": {
+        "waitFor": "tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "tbody tr:has-text('Shipment delayed') >> nth=0"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T22:21:54.029Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 10, 14, 11],
+        "fonts": [
+          "Inter",
+          "JetBrains Mono"
+        ],
+        "spacing": [2, 4, 6, 8],
+        "radius": [8, 6, 4],
+        "accentCount": 3,
+        "accents": [
+          "#f5a524",
+          "#99e3bb",
+          "#7e52f4"
+        ],
+        "controlHeight": 26,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#525866",
+          "border": "#e1e4ea",
+          "accent": "#f5a524"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "activity-runs",
+          "label": "Run feed with filters",
+          "summary": "Workflow runs with status, ids, subscriber and channel marks.",
+          "type": "data-table",
+          "selector": "div:has(> div > div > table):has(tbody tr)",
+          "pad": 0,
+          "box": { "x": 0.1979, "y": 0.1656, "w": 0.3948, "h": 0.8111 },
+          "boxPhone": { "x": 0.0256, "y": 0.3045, "w": 0.4641, "h": 0.6955 },
+          "builtWith": null,
+          "notes": "Two-line rows: name over transaction id and subscriber; time and channel icons on the right.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/activity/activity-table.tsx",
+            "line": 38,
+            "component": "ActivityTable",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-table.tsx#L38"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light"
+              ],
+              "note": "A delayed shipment run selected"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 11, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 21, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T22:40:26.501Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue tables have no two-line run rows with a leading status and trailing channel marks."
+          }
+        },
+        {
+          "slug": "run-detail",
+          "label": "Run detail panel",
+          "summary": "One run's ids and a timeline of what each step did.",
+          "type": "timeline",
+          "selector": "div.h-full.overflow-auto.rounded-lg.border",
+          "pad": 0,
+          "box": { "x": 0.5983, "y": 0.1656, "w": 0.3948, "h": 0.8111 },
+          "builtWith": null,
+          "notes": "Mono key and value rows, then one card per step on a status rail.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/activity/activity-panel.tsx",
+            "line": 7,
+            "component": "ActivityPanel",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-panel.tsx#L7"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Show more"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": false, "note": "120 Tabs from the page start never enter it: focus stops at the last control before it" },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 16, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "nested-interactive", "impact": "serious", "nodes": 1, "help": "Interactive controls must not be nested" }
+              ],
+              "checkedAt": "2026-12-07T22:29:23.518Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue timelines do not carry a key and value header and per-step execution cards."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "date-filter",
+      "title": "Date filter open",
+      "route": "/env/dev_env_h6QXCEymfanXi756/activity/workflow-runs",
+      "patterns": [
+        "calendar"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "An opened state of a screen that is listed on its own.",
+      "why": [],
+      "capture": {
+        "waitFor": "tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button:has-text('Today')"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          }
+        ],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T22:22:05.715Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 10, 14, 11],
+        "fonts": [
+          "Inter",
+          "JetBrains Mono"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [8, 6],
+        "accentCount": 4,
+        "accents": [
+          "#dd224e",
+          "#99e3bb",
+          "#f5a524",
+          "#7e52f4"
+        ],
+        "controlHeight": 38,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#525866",
+          "border": "#e1e4ea",
+          "accent": "#dd224e"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "date-filter",
+          "label": "Date range filter",
+          "summary": "Preset ranges beside two months and exact times.",
+          "type": "date-range-picker",
+          "selector": "[data-radix-popper-content-wrapper] > div",
+          "pad": 12,
+          "box": { "x": 0.1898, "y": 0.1459, "w": 0.5215, "h": 0.4256 },
+          "boxPhone": { "x": 0, "y": 0.1552, "w": 0.9744, "h": 0.4727 },
+          "builtWith": null,
+          "notes": "Preset list on the left, two calendars, then start and end with times and Apply.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/activity/activity-date-range-filter.tsx",
+            "line": 78,
+            "component": "ActivityDateRangeFilter",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/activity/activity-date-range-filter.tsx#L78"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on Last 7 days"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening it moves focus into the part", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus is back on the trigger", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 17, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T22:29:57.829Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue range pickers lack the preset column with editable start and end times."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "subscribers",
+      "title": "Subscribers",
+      "route": "/env/dev_env_h6QXCEymfanXi756/subscribers",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "Name and subscriber id share one cell, so the id used by the API is always next to the person"
+      ],
+      "capture": {
+        "waitFor": "tbody tr:nth-child(8)",
+        "settleMs": 2500,
+        "steps": [],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T22:22:14.311Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 24],
+        "radius": [8, 6],
+        "accentCount": 2,
+        "accents": [
+          "#ff8547",
+          "#7e52f4"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#525866",
+          "border": "#e1e4ea",
+          "accent": "#ff8547"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "subscribers-table",
+          "label": "Subscribers table",
+          "summary": "People with their email, phone and dates.",
+          "type": "data-table",
+          "selector": "div:has(> table)",
+          "pad": 0,
+          "box": { "x": 0.1965, "y": 0.1156, "w": 0.7979, "h": 0.73 },
+          "boxPhone": { "x": 0.0205, "y": 0.1232, "w": 0.959, "h": 0.7974 },
+          "builtWith": null,
+          "notes": "Initial avatar, two-line name and id, sortable date headers, a row menu.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/components/subscribers/subscriber-list.tsx",
+            "line": 135,
+            "component": "SubscriberList",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/subscribers/subscriber-list.tsx#L135"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the second subscriber"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": false, "note": "No outline or ring on the focused control" }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 11, "help": "Buttons must have discernible text" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 2, "help": "Elements must meet minimum color contrast ratio thresholds" },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 1, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T22:40:51.879Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue tables have no name over id cell with these filters and pager."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "api-keys",
+      "title": "API keys",
+      "route": "/env/dev_env_h6QXCEymfanXi756/api-keys",
+      "patterns": [
+        "settings",
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [
+        "The public identifier and the secret key sit in separate cards with their own explanation"
+      ],
+      "capture": {
+        "waitFor": "text=Application Identifier",
+        "settleMs": 2500,
+        "steps": [],
+        "hide": [
+          "[data-kesai-component=MobileDesktopPrompt]"
+        ],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": false,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T22:22:22.834Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 14],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 10, 12, 16],
+        "radius": [8, 12],
+        "accentCount": 2,
+        "accents": [
+          "#ff8547",
+          "#7e52f4"
+        ],
+        "controlHeight": 34,
+        "palette": {
+          "background": "#ffffff",
+          "surface": "#fafafa",
+          "text": "#0e121b",
+          "mutedText": "#717784",
+          "border": "#e1e4ea",
+          "accent": "#ff8547"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "api-keys",
+          "label": "API keys panel",
+          "summary": "Application identifier, masked secret key and API URLs.",
+          "type": "form",
+          "selector": "div.max-w-\\[800px\\]",
+          "pad": 0,
+          "box": { "x": 0.3177, "y": 0.0622, "w": 0.5556, "h": 0.7198 },
+          "boxPhone": { "x": 0.0205, "y": 0.0664, "w": 0.959, "h": 0.8623 },
+          "builtWith": null,
+          "notes": "Cards with a titled header and one read-only field per value, each with copy and reveal buttons.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/dashboard/src/pages/api-keys.tsx",
+            "line": 43,
+            "component": "ApiKeysPage",
+            "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/pages/api-keys.tsx#L43"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "phone"
+              ],
+              "note": "As it first appears"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the first copy button"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab reaches the controls in the part", "pass": true },
+              { "id": "focus-visible", "check": "The first control Tab reaches shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 4, "help": "Form elements must have labels" },
+                { "id": "color-contrast", "impact": "serious", "nodes": 10, "help": "Elements must meet minimum color contrast ratio thresholds" }
+              ],
+              "checkedAt": "2026-12-07T22:41:15.806Z"
+            }
+          },
+          "noMatch": {
+            "reason": "Catalogue settings forms have no read-only credential fields with copy and reveal."
+          }
+        }
+      ]
+    }
+  ]
+}

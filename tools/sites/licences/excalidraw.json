@@ -1,0 +1,208 @@
+{
+  "site": "excalidraw",
+  "repo": "https://github.com/excalidraw/excalidraw",
+  "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "generatedAt": "2026-12-07T00:49:07.903Z",
+  "files": {
+    "packages/excalidraw/actions/actionCanvas.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/actions/shortcuts.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/clipboard.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/colors.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Actions.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/App.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ButtonSeparator.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/ColorInput.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/ColorPicker.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/ColorPicker.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/CustomColorList.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/HotkeyLabel.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/Picker.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/PickerColorList.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/PickerHeading.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/ShadeList.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/TopPicks.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/colorPickerUtils.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ColorPicker/keyboardNavHandlers.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Dialog.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Dialog.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/EyeDropper.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/HandButton.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/HelpButton.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/HelpDialog.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/HelpDialog.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Island.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Island.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/LayerUI.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/LockButton.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/MobileMenu.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Modal.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Modal.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/PropertiesPopover.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Stack.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Stack.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ToolButton.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/ToolIcon.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/Toolbar.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/dropdownMenu/DropdownMenu.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/dropdownMenu/DropdownMenuTrigger.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/components/icons.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/constants.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/css/styles.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/css/theme.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/css/variables.module.scss": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/keys.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/locales/en.json": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/shapes.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    },
+    "packages/excalidraw/utils.ts": {
+      "licence": "MIT",
+      "evidence": "package.json at packages/excalidraw"
+    }
+  }
+}

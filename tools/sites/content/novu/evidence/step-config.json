@@ -1,0 +1,229 @@
+{
+  "capturedAt": "2026-12-07T21:25:53.013Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/workflow-editor/steps/configure-step-form.tsx",
+      "line": 125,
+      "component": "ConfigureStepForm",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/steps/configure-step-form.tsx#L125",
+      "text": "export const ConfigureStepForm = (props: ConfigureStepFormProps) => {"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/workflow-editor/steps/configure-step-form.tsx",
+      "line": 295,
+      "component": "ConfigureStepForm",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/steps/configure-step-form.tsx#L295",
+      "element": "motion.div",
+      "text": "<motion.div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "delay-step.step-config.default.light.webp",
+      "box": {
+        "x": 0.7569,
+        "y": 0.0533,
+        "w": 0.2431,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 1090,
+        "y": 48,
+        "width": 350,
+        "height": 852
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.963,
+        "distance": 0
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "delay-step.step-config.filled.light.webp",
+      "box": {
+        "x": 0.7569,
+        "y": 0.0533,
+        "w": 0.2431,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 1090,
+        "y": 48,
+        "width": 350,
+        "height": 852
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.963,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 3,
+        "targets": [
+          "a[data-discover=\"true\"]:nth-child(1) > .disabled\\:border-transparent.disabled\\:bg-transparent.disabled\\:shadow-none",
+          "button[data-testid=\"configure-step-form-close\"]",
+          ".border-input"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 5,
+        "targets": [
+          ".gap-6.justify-between[data-kesai-component=\"ConfigureStepForm\"] > .gap-1\\.5.items-center[data-kesai-component=\"ConfigureStepForm\"] > .font-code.text-xs[data-kesai-component=\"ConfigureStepForm\"]",
+          ".space-y-1\\.5[data-kesai-component=\"FormItem\"]:nth-child(2) > .justify-between.group[data-kesai-component=\"ConfigureStepForm\"] > .gap-1\\.5.items-center[data-kesai-component=\"ConfigureStepForm\"] > .font-code.text-xs[data-kesai-component=\"ConfigureStepForm\"]",
+          "#radix-_r_4n_-trigger-timed",
+          "#radix-_r_4n_-trigger-dynamic",
+          ".hover\\:bg-red-alpha-10"
+        ]
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "nodes": 1,
+        "targets": [
+          ".bg-none"
+        ]
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "help": "Links must have discernible text",
+        "nodes": 2,
+        "targets": [
+          "div[data-kesai-component=\"SidebarHeader\"] > a[data-discover=\"true\"]:nth-child(1)",
+          "a[data-discover=\"true\"]:nth-child(3)"
+        ]
+      }
+    ],
+    "passes": 24,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T21:25:42.440Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "852px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "350px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T21:25:42.593Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/delay-step.step-config.keys.light.webm",
+      "frames": [
+        "recordings/delay-step.step-config.keys.01.light.webp",
+        "recordings/delay-step.step-config.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5695
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T21:25:53.013Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

@@ -1,0 +1,698 @@
+{
+  "capturedAt": "2026-12-07T04:34:09.824Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/components/general/org-menu-switcher.tsx",
+      "line": 36,
+      "component": "OrgMenuSwitcher",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/org-menu-switcher.tsx#L36",
+      "text": "export const OrgMenuSwitcher = () => {"
+    },
+    "tagged": {
+      "path": "apps/remix/app/components/general/org-menu-switcher.tsx",
+      "line": 148,
+      "component": "OrgMenuSwitcher",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/general/org-menu-switcher.tsx#L148",
+      "element": "div",
+      "text": "<div className=\"flex h-[400px] w-full divide-x\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "documents.org-menu.default.light.webp",
+      "box": {
+        "x": 0.4722,
+        "y": 0.057,
+        "w": 0.4556,
+        "h": 0.4644
+      },
+      "rect": {
+        "x": 688,
+        "y": 59.33333206176758,
+        "width": 640,
+        "height": 402.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.966,
+        "distance": 1
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "documents.org-menu.default.dark.webp",
+      "box": {
+        "x": 0.4722,
+        "y": 0.057,
+        "w": 0.4556,
+        "h": 0.4644
+      },
+      "rect": {
+        "x": 688,
+        "y": 59.33333206176758,
+        "width": 640,
+        "height": 402.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.908,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "documents.org-menu.hover.light.webp",
+      "box": {
+        "x": 0.4722,
+        "y": 0.057,
+        "w": 0.4556,
+        "h": 0.4644
+      },
+      "rect": {
+        "x": 688,
+        "y": 59.33333206176758,
+        "width": 640,
+        "height": 402.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.966,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "documents.org-menu.hover.dark.webp",
+      "box": {
+        "x": 0.4722,
+        "y": 0.057,
+        "w": 0.4556,
+        "h": 0.4644
+      },
+      "rect": {
+        "x": 688,
+        "y": 59.33333206176758,
+        "width": 640,
+        "height": 402.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.878,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the menu is the part: default is its open state",
+    "focus": "not captured separately: keyboard focus on a row looks like hover",
+    "selected": "not captured: the current organisation and team are marked in default",
+    "empty": "not applicable",
+    "loading": "not applicable",
+    "error": "not applicable",
+    "filled": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "a",
+        "name": "Harbourline Studio",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": false,
+      "note": "highlight \"Harbourline Studio\" → \"Harbourline Studio\"",
+      "observed": {
+        "from": "Harbourline Studio",
+        "to": "Harbourline Studio"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "Harbourline Studio",
+        "back": "Harbourline Studio"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row has focus, so a screen reader announces it",
+      "pass": true,
+      "observed": {
+        "onRow": true,
+        "role": "menuitem"
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter runs the highlighted row",
+      "pass": true,
+      "observed": {
+        "url": "http://localhost:3070/o/org_oyakszzdsotcatvm",
+        "closed": true
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "HHarbourline StudioTeam Admin",
+        "src": "packages/ui/primitives/button.tsx:70"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The highlighted row shows a visible focus indicator",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 1,
+        "targets": [
+          "#radix-_R_2aj5H1_"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          "a[href$=\"org_oyakszzdsotcatvm\"] > .min-w-0.flex-1[data-kesai-component=\"OrgMenuSwitcher\"]",
+          ".min-w-0.font-semibold.flex-1"
+        ]
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "help": "Links must have discernible text",
+        "nodes": 2,
+        "targets": [
+          ".md\\:opacity-0",
+          ".opacity-0"
+        ]
+      }
+    ],
+    "passes": 19,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:33:59.949Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "402px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "640px"
+      },
+      {
+        "element": "column",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "column",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "column",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "column",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "column",
+        "property": "height",
+        "value": "400px"
+      },
+      {
+        "element": "column",
+        "property": "width",
+        "value": "638px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "8px 32px 8px 16px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#64748b"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#f1f5f9"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "200.7px"
+      },
+      {
+        "element": "item-hover",
+        "property": "padding",
+        "value": "8px 16px"
+      },
+      {
+        "element": "item-hover",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "item-hover",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item-hover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item-hover",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item-hover",
+        "property": "color",
+        "value": "#64748b"
+      },
+      {
+        "element": "item-hover",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "item-hover",
+        "property": "width",
+        "value": "199.7px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark"
+      },
+      {
+        "element": "column",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#d9d9d9",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "background",
+        "value": "#474747",
+        "variant": "dark"
+      },
+      {
+        "element": "item-hover",
+        "property": "color",
+        "value": "#d9d9d9",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "menu",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item-hover",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:33:59.978Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0219,
+          "y": 0.034,
+          "w": 0.9562,
+          "h": 0.932
+        },
+        "variant": "light"
+      },
+      {
+        "element": "column",
+        "rect": {
+          "x": 0.0234,
+          "y": 0.0363,
+          "w": 0.9532,
+          "h": 0.9274
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0324,
+          "y": 0.1615,
+          "w": 0.2998,
+          "h": 0.0835
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-hover",
+        "rect": {
+          "x": 0.6693,
+          "y": 0.1615,
+          "w": 0.2983,
+          "h": 0.0835
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0219,
+          "y": 0.034,
+          "w": 0.9562,
+          "h": 0.932
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "column",
+        "rect": {
+          "x": 0.0234,
+          "y": 0.0363,
+          "w": 0.9532,
+          "h": 0.9274
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0324,
+          "y": 0.1615,
+          "w": 0.2998,
+          "h": 0.0835
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-hover",
+        "rect": {
+          "x": 0.6693,
+          "y": 0.1615,
+          "w": 0.2983,
+          "h": 0.0835
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/documents.org-menu.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/documents.org-menu.open-arrow-escape.01.light.webp",
+        "recordings/documents.org-menu.open-arrow-escape.02.light.webp",
+        "recordings/documents.org-menu.open-arrow-escape.03.light.webp",
+        "recordings/documents.org-menu.open-arrow-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the team name"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next row"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6687
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, H Harbourline Studio Team Admin, not expanded, has popup menu",
+          "menuitem, Harbourline Studio, position 1, set size 1",
+          "menu, H Harbourline Studio Team Admin, orientated vertically"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitem, Harbourline Studio, position 1, set size 1"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitem, Inbox, position 1, set size 7"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, H Harbourline Studio Team Admin, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:34:09.824Z"
+  },
+  "refusedHosts": []
+}

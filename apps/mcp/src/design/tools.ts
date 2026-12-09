@@ -227,8 +227,8 @@ const specsSchema = z
     shape: shapeSchema.optional(),
     composition: compositionSchema.optional(),
     protectedBrand: protectedBrandSchema.optional(),
-    typeSizes: z.array(z.number().positive().max(200)).max(8).optional(),
-    spacing: z.array(z.number().nonnegative().max(400)).max(8).optional(),
+    typeSizes: z.array(z.number().positive().max(200)).max(16).optional(),
+    spacing: z.array(z.number().nonnegative().max(400)).max(24).optional(),
     radius: z.array(z.number().nonnegative().max(99999)).max(8).optional(),
     accentCount: z.number().int().min(0).max(6).optional(),
     fontFamilies: z.array(z.string().min(1).max(60)).max(3).optional(),
@@ -434,6 +434,12 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
       description:
         "Scores a rendered UI for AI-slop tells, task priority, accessibility basics and drift from your committed specs. Pass uploaded `auditIds` from `POST /design/audits` / `@kesai/audit --upload` (or raw `audits` JSON strings, or `selfReport` without a browser), plus `console` errors. Pass `sessionId` from an earlier round so pattern, dials, specs, references, states, decisions and exceptions carry forward automatically.",
       inputSchema: {
+        review: z
+          .enum(["design", "page"])
+          .optional()
+          .describe(
+            "`design` (default) while you design a screen: references, character, shape, composition and decisions are required for a pass. `page` to audit an existing page: only the measurements decide.",
+          ),
         sessionId: z
           .string()
           .regex(SESSION_ID_RE, "Expected a sessionId returned by check_design (`ds_<24hex>`).")
@@ -523,6 +529,20 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .optional()
           .describe(
             "Console errors captured while rendering (page.on('console') of type error + page.on('pageerror')), as plain strings (`{ type, text }` also accepted). Up to 10; errors fail `console-errors`.",
+          ),
+        textFloorPx: z
+          .number()
+          .min(9)
+          .max(16)
+          .optional()
+          .describe(
+            "The project's smallest allowed text size, px (default 13 on websites and Kesai's own UI, 12 in apps). Recorded in the result.",
+          ),
+        house: z
+          .boolean()
+          .optional()
+          .describe(
+            "Kesai's own UI: house rules (13px floor, section headings ≥1.25× body) fail instead of warn.",
           ),
         verbose: z.boolean().default(false).describe("Include passing checks."),
       },

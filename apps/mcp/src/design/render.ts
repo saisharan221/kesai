@@ -8,6 +8,7 @@ import {
   CALIBRATION,
   CONTEXT_RULES,
   DIALS,
+  ELEMENT_PATTERNS,
   MODE_GUIDE,
   type Mode,
   PATTERN_GUIDES,
@@ -96,6 +97,16 @@ function patternSection(p: Pattern): string {
   ].join("\n");
 }
 
+function elementPatterns(): string {
+  return [
+    "## Element patterns",
+    ...ELEMENT_PATTERNS.map(
+      (e) =>
+        `- **${e.name}** (\`${e.id}\`): ${e.use} ${e.rules.join(" ")} Checked by ${e.checks.map((c) => `\`${c}\``).join(", ")}.${e.example ? `\n  - Do: ${e.example.do}\n  - Don't: ${e.example.dont}` : ""}`,
+    ),
+  ].join("\n");
+}
+
 function modeSection(m: Mode): string {
   return [`## Mode: ${m}`, ...MODE_GUIDE[m].map((s) => `- ${s}`)].join("\n");
 }
@@ -177,7 +188,7 @@ export function renderPlaybook(args: PlaybookArgs): string {
         `Other patterns: ${PATTERNS.filter((p) => p !== args.pattern).join(", ")}. Omit \`pattern\` to list all.`,
       ].join("\n\n");
     }
-    return [head, ...PATTERNS.map(patternSection)].join("\n\n");
+    return [head, ...PATTERNS.map(patternSection), elementPatterns()].join("\n\n");
   }
   if (section === "checks") return [head, checksSection()].join("\n\n");
   if (section === "audit")
@@ -217,6 +228,9 @@ export function renderPlaybook(args: PlaybookArgs): string {
     args.pattern
       ? patternSection(args.pattern)
       : `## Patterns\nCall again with \`pattern\` for one of: ${PATTERNS.join(", ")}.`,
+    full
+      ? elementPatterns()
+      : `Element patterns (${ELEMENT_PATTERNS.length}, from disclosures to evidence tables): \`section: "patterns"\`.`,
     full
       ? block("Tells", [
           ...TELLS.map(tellLine),

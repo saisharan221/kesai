@@ -1,0 +1,86 @@
+{
+  "site": "excalidraw",
+  "screen": "properties",
+  "part": "colour-picker",
+  "title": "Excalidraw colour picker",
+  "description": "Excalidraw's colour picker: the quick colours, the swatch that opens the popover, a 5×3 palette with a letter key per colour, the picked colour's shades and a hex field. Standalone: no editor state, English inlined, Tailwind over CSS variables.",
+  "kind": "extracted",
+  "licence": "MIT",
+  "credit": "From Excalidraw v0.18.1 (MIT); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "arrow-moves",
+      "note": "Arrow Right applies the next colour and marks it current (aria-pressed); the editor moved focus and colour but marked nothing."
+    },
+    {
+      "check": "current-exposed",
+      "note": "Every swatch and shade carries aria-pressed, so a screen reader hears which colour is current; the editor marked it only with a class."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Escape returns focus to the swatch that opened the picker; the editor sent it to its canvas container."
+    },
+    {
+      "check": "focus-visible",
+      "note": "The current swatch, shade and the hex field are Tab stops with a visible ring; in the editor nothing in the picker was tabbable."
+    },
+    {
+      "check": "button-name",
+      "note": "axe button-name (critical) passes: the no-shades placeholder is a plain box, not an empty unnamed button."
+    }
+  ],
+  "sourceFiles": [
+    "packages/excalidraw/components/ColorPicker/ColorPicker.tsx",
+    "packages/excalidraw/components/ColorPicker/ColorPicker.scss",
+    "packages/excalidraw/components/ColorPicker/Picker.tsx",
+    "packages/excalidraw/components/ColorPicker/PickerColorList.tsx",
+    "packages/excalidraw/components/ColorPicker/ShadeList.tsx",
+    "packages/excalidraw/components/ColorPicker/CustomColorList.tsx",
+    "packages/excalidraw/components/ColorPicker/TopPicks.tsx",
+    "packages/excalidraw/components/ColorPicker/ColorInput.tsx",
+    "packages/excalidraw/components/ColorPicker/HotkeyLabel.tsx",
+    "packages/excalidraw/components/ColorPicker/PickerHeading.tsx",
+    "packages/excalidraw/components/ColorPicker/colorPickerUtils.ts",
+    "packages/excalidraw/components/ColorPicker/keyboardNavHandlers.ts",
+    "packages/excalidraw/components/PropertiesPopover.tsx",
+    "packages/excalidraw/components/Island.tsx",
+    "packages/excalidraw/components/Island.scss",
+    "packages/excalidraw/components/ButtonSeparator.tsx",
+    "packages/excalidraw/components/EyeDropper.scss",
+    "packages/excalidraw/components/icons.tsx",
+    "packages/excalidraw/colors.ts",
+    "packages/excalidraw/keys.ts",
+    "packages/excalidraw/utils.ts",
+    "packages/excalidraw/css/theme.scss",
+    "packages/excalidraw/css/styles.scss",
+    "packages/excalidraw/locales/en.json"
+  ],
+  "thirdParty": [
+    {
+      "package": "open-color",
+      "version": "1.9.1",
+      "licence": "MIT",
+      "note": "The palette's hex values (shades 0, 2, 4, 6 and 8 of eleven hues), as Excalidraw's colors.ts picks them"
+    }
+  ],
+  "dependencies": ["@radix-ui/react-popover@^1.1.6"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "excalidraw-color-picker.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "excalidraw-colors.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "colour-picker.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/colour-picker.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Render <ColorPicker label=\"Stroke\" />: it keeps the colour and the open state itself. Pass color and onChange (and open, onOpenChange) to own them.",
+  "theme": "Excalidraw's own colours as --excalidraw-* variables set on the picker and its popover, so the host's styles are untouched; theme=\"host\" uses your shadcn tokens instead."
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/infisical/members-table.json",
+  "registryPath": "r/infisical/members-table.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/infisical/members-table.json",
+  "files": [
+    "components/infisical-ui.tsx",
+    "components/infisical-members-table.tsx",
+    "tests/infisical-members-table.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "empty-table-header",
+      "note": "The actions column has a screen-reader name."
+    },
+    {
+      "check": "color-contrast",
+      "note": "The documentation badge meets contrast."
+    }
+  ],
+  "credit": "From Infisical v0.167.23 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your members; wire onInvite, onFilter and onActions.",
+  "theme": "Infisical's colour tokens as --color-inf-* theme entries over --inf-* values (light, and .dark); IBM Plex Sans 400/500.",
+  "sourceFiles": [
+    "frontend/src/pages/project/AccessControlPage/components/MembersTab/components/MembersSection.tsx",
+    "frontend/src/components/v3/generic/Table/Table.tsx",
+    "frontend/src/index.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The v3 components these files come from started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:636818a7e503c9872575d5e3ed72540bbf4dfe8f4e90dd8d1f4c99a1531c45d5"
+}

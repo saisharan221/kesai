@@ -1,0 +1,40 @@
+{
+  "site": "docmost",
+  "screen": "editor",
+  "part": "page-actions-menu",
+  "title": "Docmost-style page actions menu",
+  "description": "The \u2026 button in a page header and its menu: copy, favourite, full width, history, export, move and trash, with the page's details under it.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "The menu holds only menu items and separators; the page details sit outside it. Docmost's menu has other children."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/page-actions-menu.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "docmost-page-actions-menu.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "docmost-page-actions-menu.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/docmost-page-actions-menu.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <PageActionsMenu />. Rows dispatch kesai:run and call onRun; pass actions, fullWidth/onFullWidthChange and the page details.",
+  "theme": "Light and dark looks as scoped --kdpa-* variables; dark follows .dark on <html>."
+}

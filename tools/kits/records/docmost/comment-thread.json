@@ -1,0 +1,33 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "card"
+  },
+  "registryUrl": "http://localhost:3421/r/docmost/comment-thread.json",
+  "registryPath": "r/docmost/comment-thread.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/comment-thread.json",
+  "files": [
+    "components/docmost-comment-thread.tsx",
+    "tests/docmost-comment-thread.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "buttons-named",
+      "note": "Every button has a name; one icon button in the original had none."
+    },
+    {
+      "check": "focus-visible",
+      "note": "The reply field shows a focus ring; one of the original's Tab stops showed no focus mark."
+    }
+  ],
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "wiring": "Works unwired: <CommentThread /> keeps replies itself. Pass comments, author and onReply to wire it to your data.",
+  "theme": "Docmost's measured light and dark looks as scoped --kdc-* variables; dark follows .dark on <html>, or the system setting. The focus ring is 2px.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/comment-thread.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:903196637aa365e6937fb735417291270227a6e06b22c3a83bcf2b7610765e3a"
+}

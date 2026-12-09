@@ -1,0 +1,455 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "color-contrast",
+        "pass": true,
+        "kind": "axe"
+      },
+      {
+        "id": "empty-table-header",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.96,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.98
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 0.9
+      },
+      {
+        "state": "filled",
+        "variant": "light",
+        "score": 0.94
+      },
+      {
+        "state": "filled",
+        "variant": "dark",
+        "score": 0.98
+      }
+    ],
+    "size": {
+      "score": 0.996,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1104,
+            "h": 272
+          },
+          "original": {
+            "w": 1104,
+            "h": 273
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 1104,
+            "h": 272
+          },
+          "original": {
+            "w": 1104,
+            "h": 273
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 342,
+            "h": 316
+          },
+          "original": {
+            "w": 342,
+            "h": 317
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "light",
+          "kit": {
+            "w": 1104,
+            "h": 272
+          },
+          "original": {
+            "w": 1104,
+            "h": 273
+          }
+        },
+        {
+          "state": "filled",
+          "variant": "dark",
+          "kit": {
+            "w": 1104,
+            "h": 272
+          },
+          "original": {
+            "w": 1104,
+            "h": 273
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T21:04:48.629Z",
+  "kitHash": "kh1:sha256:636818a7e503c9872575d5e3ed72540bbf4dfe8f4e90dd8d1f4c99a1531c45d5",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/infisical/members-table/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/infisical/members-table/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/infisical/members-table/kit-default-phone.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "key": "tools/verify/results/infisical/members-table/kit-filled-light.webp"
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "key": "tools/verify/results/infisical/members-table/kit-filled-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 1,
+      "total": 4,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "1 of 9 Tab stops show neither an outline nor a box-shadow (a \"admin@kesai.example\")",
+          "kind": "keyboard"
+        },
+        {
+          "id": "color-contrast",
+          "pass": false,
+          "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+          "kind": "axe"
+        },
+        {
+          "id": "empty-table-header",
+          "pass": false,
+          "note": "axe empty-table-header (minor): Table header text should not be empty",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T21:04:51.913Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=infisical/members-table",
+      "checkedAt": "2026-12-07T21:04:48.629Z",
+      "kitHash": "kh1:sha256:636818a7e503c9872575d5e3ed72540bbf4dfe8f4e90dd8d1f4c99a1531c45d5",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 7,
+              "reached": 7
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "a \"Documentation\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Add Users to Project\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Search project users\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Filter users by role\"",
+                "visible": true
+              },
+              {
+                "name": "button \"name\"",
+                "visible": true
+              },
+              {
+                "name": "button \"email\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Actions for Admin User\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "default.dark",
+                "default.phone",
+                "filled.light",
+                "filled.dark"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 96,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 98,
+            "structure": 0.99,
+            "colour": 0.999,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 1104,
+                "h": 272
+              },
+              "original": {
+                "w": 1104,
+                "h": 273
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.987,
+            "colour": 0.998,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 1104,
+                "h": 272
+              },
+              "original": {
+                "w": 1104,
+                "h": 273
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 90,
+            "structure": 0.934,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.997,
+            "sizes": {
+              "kit": {
+                "w": 342,
+                "h": 316
+              },
+              "original": {
+                "w": 342,
+                "h": 317
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "light",
+            "score": 94,
+            "structure": 0.965,
+            "colour": 0.996,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 1104,
+                "h": 272
+              },
+              "original": {
+                "w": 1104,
+                "h": 273
+              }
+            },
+            "render": "kit-filled-light.webp"
+          },
+          {
+            "state": "filled",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.988,
+            "colour": 0.997,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 1104,
+                "h": 272
+              },
+              "original": {
+                "w": 1104,
+                "h": 273
+              }
+            },
+            "render": "kit-filled-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.996
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Documentation"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Add Users to Project"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T21:04:51.882Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/infisical/site.json",
+      "checkedAt": "2026-12-07T21:04:51.913Z",
+      "behaviour": {
+        "passed": 1,
+        "total": 4,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "1 of 9 Tab stops show neither an outline nor a box-shadow (a \"admin@kesai.example\")",
+            "kind": "keyboard"
+          },
+          {
+            "id": "color-contrast",
+            "pass": false,
+            "note": "axe color-contrast (serious): Elements must meet minimum color contrast ratio thresholds",
+            "kind": "axe"
+          },
+          {
+            "id": "empty-table-header",
+            "pass": false,
+            "note": "axe empty-table-header (minor): Table header text should not be empty",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "link, Brightfern Labs, current page"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, switch-org, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T12:10:38.064Z"
+      }
+    }
+  ]
+}

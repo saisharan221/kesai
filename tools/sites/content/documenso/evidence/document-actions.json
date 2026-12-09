@@ -1,0 +1,845 @@
+{
+  "capturedAt": "2026-12-07T04:33:20.427Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/components/tables/documents-table-action-dropdown.tsx",
+      "line": 55,
+      "component": "DocumentsTableActionDropdown",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/documents-table-action-dropdown.tsx#L55",
+      "text": "export const DocumentsTableActionDropdown = ({ row, onMoveDocument }: DocumentsTableActionDropdownProps) => {"
+    },
+    "tagged": {
+      "path": "apps/remix/app/components/tables/documents-table-action-dropdown.tsx",
+      "line": 161,
+      "component": "DocumentsTableActionDropdown",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/documents-table-action-dropdown.tsx#L161",
+      "element": "div",
+      "text": "<div>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "documents.document-actions.default.light.webp",
+      "box": {
+        "x": 0.85,
+        "y": 0.217,
+        "w": 0.15,
+        "h": 0.42
+      },
+      "rect": {
+        "x": 1232,
+        "y": 203.3333282470703,
+        "width": 208,
+        "height": 361.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#feffff",
+        "share": 0.935,
+        "distance": 1
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "documents.document-actions.default.dark.webp",
+      "box": {
+        "x": 0.85,
+        "y": 0.217,
+        "w": 0.15,
+        "h": 0.42
+      },
+      "rect": {
+        "x": 1232,
+        "y": 203.3333282470703,
+        "width": 208,
+        "height": 361.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.9,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "documents.document-actions.default.phone.webp",
+      "box": {
+        "x": 0.4462,
+        "y": 0.388,
+        "w": 0.5538,
+        "h": 0.4479
+      },
+      "rect": {
+        "x": 182,
+        "y": 335.5,
+        "width": 208,
+        "height": 362
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.942,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "documents.document-actions.hover.light.webp",
+      "box": {
+        "x": 0.85,
+        "y": 0.217,
+        "w": 0.15,
+        "h": 0.42
+      },
+      "rect": {
+        "x": 1232,
+        "y": 203.3333282470703,
+        "width": 208,
+        "height": 361.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.934,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "documents.document-actions.hover.dark.webp",
+      "box": {
+        "x": 0.85,
+        "y": 0.217,
+        "w": 0.15,
+        "h": 0.42
+      },
+      "rect": {
+        "x": 1232,
+        "y": 203.3333282470703,
+        "width": 208,
+        "height": 361.99998474121094
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.822,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "the menu is the part: default is its open state",
+    "focus": "not captured separately: keyboard focus on a row looks like hover",
+    "selected": "not applicable: no row stays chosen",
+    "empty": "not applicable",
+    "loading": "not applicable",
+    "error": "not applicable",
+    "filled": "not applicable",
+    "disabled": "not captured: some actions turn off for documents in other states"
+  },
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the menu",
+      "pass": true,
+      "observed": {
+        "tag": "a",
+        "name": "Edit",
+        "src": null
+      }
+    },
+    {
+      "id": "arrow-down-moves",
+      "check": "Arrow Down moves the highlight to the next row",
+      "pass": true,
+      "observed": {
+        "from": "Edit",
+        "to": "Rename"
+      }
+    },
+    {
+      "id": "arrow-up-moves",
+      "check": "Arrow Up moves it back",
+      "pass": true,
+      "observed": {
+        "first": "Rename",
+        "back": "Rename"
+      }
+    },
+    {
+      "id": "highlight-announced",
+      "check": "The highlighted row has focus, so a screen reader announces it",
+      "pass": true,
+      "observed": {
+        "onRow": true,
+        "role": "menuitem"
+      }
+    },
+    {
+      "id": "enter-runs",
+      "check": "Enter runs the highlighted row",
+      "pass": true,
+      "observed": {
+        "url": "http://localhost:3070/t/harbourline/documents/envelope_kesaivenuexxxxxx/edit",
+        "closed": true
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the menu",
+      "pass": true,
+      "observed": {
+        "still": false
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus returns to the button that opened it",
+      "pass": true,
+      "observed": {
+        "tag": "button",
+        "name": "",
+        "src": null
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "The highlighted row shows a visible focus indicator",
+      "pass": true,
+      "observed": {
+        "shown": true
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 18,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:32:10.427Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "menu",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "menu",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "menu",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "menu",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "menu",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "menu",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      {
+        "element": "menu",
+        "property": "height",
+        "value": "362px"
+      },
+      {
+        "element": "menu",
+        "property": "width",
+        "value": "208px"
+      },
+      {
+        "element": "label",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "label",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "label",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "label",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "label",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "label",
+        "property": "width",
+        "value": "198px"
+      },
+      {
+        "element": "item",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "item",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "item",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "item",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item",
+        "property": "width",
+        "value": "198px"
+      },
+      {
+        "element": "item-hover",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "item-hover",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "item-hover",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "item-hover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "item-hover",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "item-hover",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "item-hover",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "item-hover",
+        "property": "width",
+        "value": "198px"
+      },
+      {
+        "element": "danger",
+        "property": "padding",
+        "value": "6px 8px"
+      },
+      {
+        "element": "danger",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "danger",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "danger",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "danger",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "danger",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "danger",
+        "property": "height",
+        "value": "32px"
+      },
+      {
+        "element": "danger",
+        "property": "width",
+        "value": "198px"
+      },
+      {
+        "element": "menu",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "menu",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "item-hover",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      },
+      {
+        "element": "danger",
+        "property": "color",
+        "value": "#e6e6e6",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "menu",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "label",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "label",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "label",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "label",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "label",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "item-hover",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "item-hover",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "danger",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "danger",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "danger",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "danger",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "danger",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "danger",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:32:40.465Z",
+    "elements": [
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0659,
+          "y": 0.0375,
+          "w": 0.9341,
+          "h": 0.925
+        },
+        "variant": "light"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.2956,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.2138,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "light"
+      },
+      {
+        "element": "item-hover",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.4591,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "light"
+      },
+      {
+        "element": "danger",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.6227,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "light"
+      },
+      {
+        "element": "menu",
+        "rect": {
+          "x": 0.0659,
+          "y": 0.0375,
+          "w": 0.9341,
+          "h": 0.925
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.2956,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.2138,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "item-hover",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.4591,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "danger",
+        "rect": {
+          "x": 0.0883,
+          "y": 0.6227,
+          "w": 0.8892,
+          "h": 0.0818
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-arrow-escape",
+      "file": "recordings/documents.document-actions.open-arrow-escape.light.webm",
+      "frames": [
+        "recordings/documents.document-actions.open-arrow-escape.01.light.webp",
+        "recordings/documents.document-actions.open-arrow-escape.02.light.webp",
+        "recordings/documents.document-actions.open-arrow-escape.03.light.webp",
+        "recordings/documents.document-actions.open-arrow-escape.04.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open from the row's ⋯ (an unnamed button)"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next action"
+        },
+        {
+          "key": "ArrowDown",
+          "note": "Next action"
+        },
+        {
+          "key": "Escape",
+          "note": "Close, focus back on ⋯"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6774
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-arrow-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, not expanded, has popup menu",
+          "menuitem, Edit, position 1, set size 9",
+          "menu, orientated vertically"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitem, Rename, position 2, set size 9"
+        ]
+      },
+      {
+        "key": "ArrowDown",
+        "spoken": [
+          "menuitem, Download, not expanded, has popup dialog, position 3, set size 9"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": [
+          "button, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:33:20.427Z"
+  },
+  "refusedHosts": []
+}

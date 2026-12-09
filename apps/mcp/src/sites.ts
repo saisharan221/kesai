@@ -7,13 +7,26 @@ import {
   type BuiltWithClaim,
   type BuiltWithTag,
   buildPartPrompt,
+  copyVerdict,
+  type GateOutcome,
+  isLegacyPart,
   liveMatches,
+  type NoMatch,
+  type PartA11y,
+  type PartBox,
+  type PartDeep,
+  type PartKit,
   type PartMatch,
+  type PartSource,
+  type PartStateCapture,
+  type PartVerification,
+  type PublishedPartState,
   type ScreenDensity,
   type ScreenMode,
   type ScreenPattern,
   type ScreenSpecs,
   type ScreenTheme,
+  type SiteVersion,
   siteCategoryLabel,
 } from "@cc/core/sites";
 import { and, asc, type Database, eq, siteParts, siteScreens, sites, withDbClient } from "@cc/db";
@@ -41,6 +54,13 @@ export interface SiteRecord {
   summary: string;
   ossAlternativeTo: string | null;
   builtWith: BuiltWithClaim[];
+  /** Sites v2: how it was captured, and for source-traced sites the licence, repo and version. */
+  captureMethod?: string;
+  licence?: string | null;
+  repo?: string | null;
+  version?: SiteVersion | null;
+  /** Teardowns: the product's DESIGN.md generated from source (inline markdown or a preview key). */
+  designMd?: string | null;
 }
 
 export interface ScreenRecord {
@@ -52,6 +72,13 @@ export interface ScreenRecord {
   sourceUrl: string;
   capturedAt: string;
 }
+
+/** A screen in a site detail: plus its size in px and measured specs, when captured. */
+export type DetailScreenRecord = ScreenRecord & {
+  width?: number | null;
+  height?: number | null;
+  specs?: ScreenSpecs | null;
+};
 
 export interface PartRecord {
   id: string;
@@ -67,6 +94,52 @@ export interface PartRecord {
   crop?: string | null;
   /** The same crop from the dark screenshot, when the site has one. */
   cropDark?: string | null;
+  /** Sites v2: source at the pinned commit, captured states, a11y checks, an honest no-match. */
+  source?: PartSource | null;
+  states?: (PartStateCapture & { crops?: PublishedPartState["crops"] })[];
+  /** The stored quality gate result for this part. */
+  gate?: GateOutcome | null;
+  a11y?: PartA11y | null;
+  noMatch?: NoMatch | null;
+  /** When and by whom the part was reviewed (the checklist itself stays internal). */
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
+  /** Where the part sits on its screen (0–1 fractions), for measured sizes. */
+  box?: PartBox | null;
+  /** Teardowns: the installable kit and its published verification. */
+  kit?: PartKit | null;
+  verification?: PartVerification | null;
+  /** A public capture without source, states or a11y (not a teardown); hidden unless asked. */
+  legacy?: boolean;
+  /** One plain line: what the part is and where it sits (0008). */
+  summary?: string | null;
+  /** Deep capture (0009): measured values with source and token, motion, keyboard recordings. */
+  deep?: PartDeep | null;
+}
+
+/** Legacy per the stored flag, or derived from the record when the flag is absent. */
+export function partIsLegacy(p: PartRecord): boolean {
+  return p.legacy ?? isLegacyPart(p);
+}
+
+/**
+ * A site as the teardown tools show it: earlier captures (legacy parts) left out, and the screens
+ * only they were on. A site of nothing else is not a teardown: null. The screens still feed
+ * find_references, which reads them separately.
+ */
+export function teardownOf(detail: SiteDetailRecord | null): SiteDetailRecord | null {
+  if (!detail) return null;
+  const parts = detail.parts.filter((p) => !partIsLegacy(p));
+  if (!parts.length) return null;
+  const screens = new Set(parts.map((p) => p.screenSlug));
+  return { ...detail, parts, screens: detail.screens.filter((s) => screens.has(s.slug)) };
+}
+
+/** Sites with at least one teardown part, in listing order. */
+export async function teardownSites(provider: SitesProvider): Promise<SiteRecord[]> {
+  const all = await provider.listSites();
+  const details = await Promise.all(all.map((s) => provider.getSite(s.slug)));
+  return all.filter((_, i) => teardownOf(details[i] ?? null) !== null);
 }
 
 /** A whole screen offered as a design reference: approved, with patterns, notes and specs. */
@@ -86,7 +159,7 @@ export interface ReferenceRecord {
 
 export interface SiteDetailRecord {
   site: SiteRecord;
-  screens: ScreenRecord[];
+  screens: DetailScreenRecord[];
   parts: PartRecord[];
 }
 
@@ -132,6 +205,11 @@ function toSite(row: typeof sites.$inferSelect): SiteRecord {
     summary: row.summary,
     ossAlternativeTo: row.ossAlternativeTo,
     builtWith: row.builtWith ?? [],
+    captureMethod: row.captureMethod,
+    licence: row.licence ?? null,
+    repo: row.repo ?? null,
+    version: row.version ?? null,
+    designMd: row.designMd ?? null,
   };
 }
 
@@ -148,6 +226,19 @@ function toPart(row: typeof siteParts.$inferSelect, screenSlug: string): PartRec
     matches: row.matches ?? [],
     crop: row.crop?.light ?? null,
     cropDark: row.crop?.dark ?? null,
+    source: row.source ?? null,
+    states: row.states ?? [],
+    a11y: row.a11y ?? null,
+    noMatch: row.noMatch ?? null,
+    reviewedBy: row.review?.by ?? null,
+    reviewedAt: row.review?.at ?? null,
+    gate: row.gate ?? null,
+    box: row.box ?? null,
+    kit: row.kit ?? null,
+    verification: row.verification ?? null,
+    legacy: row.legacy,
+    summary: row.summary ?? null,
+    deep: row.deep ?? null,
   };
 }
 
@@ -281,6 +372,9 @@ export function createDbSites(env: Env | undefined): SitesProvider {
               imageDark: s.imageDark,
               sourceUrl: s.sourceUrl,
               capturedAt: s.capturedAt.toISOString(),
+              width: s.width ?? null,
+              height: s.height ?? null,
+              specs: s.specs ?? null,
             })),
             parts: parts.map((r) => toPart(r.part, r.screenSlug)),
           };
@@ -400,14 +494,31 @@ function claimView(claim: BuiltWithClaim | null) {
     : null;
 }
 
-function matchView(c: ComponentRecord, score: number, site: SiteConfig) {
+/** The product's own licence, repo and version, with whether its code may be copied. */
+export function sourceView(owner: SiteRecord) {
+  if (!owner.licence && !owner.repo) return null;
+  const verdict = copyVerdict(owner.licence);
+  return {
+    captureMethod: owner.captureMethod ?? "public",
+    licence: owner.licence ?? null,
+    repo: owner.repo ?? null,
+    version: owner.version ?? null,
+    canCopyIntoClosedSource: verdict.canCopyIntoClosedSource,
+    copyNote: verdict.reason,
+  };
+}
+
+function matchView(m: PartMatch, c: ComponentRecord, site: SiteConfig) {
   return {
     id: c.id,
     title: c.title,
     library: c.library,
     licence: c.licence,
     installCmd: c.installCmd,
-    similarity: Math.round(score * 100) / 100,
+    similarity: Math.round(m.score * 100) / 100,
+    /** Reviewed grade (exact, close, adapt) and diff; null for unreviewed suggestions. */
+    grade: m.grade ?? null,
+    diff: m.diff ?? null,
     previewUrl: previewAssetUrl(site.previewOrigin, c.previewPath),
     imageLight: previewAssetUrl(site.previewOrigin, c.cardLight ?? c.thumbLight),
     imageDark: previewAssetUrl(site.previewOrigin, c.cardDark ?? c.thumbDark),
@@ -415,23 +526,27 @@ function matchView(c: ComponentRecord, score: number, site: SiteConfig) {
   };
 }
 
-async function resolveMatches(
+export async function resolveMatches(
   part: PartRecord,
   catalog: CatalogProvider,
   site: SiteConfig,
   max = 3,
 ) {
+  if (part.noMatch) return [];
   const records = await Promise.all(
-    part.matches.slice(0, max + 3).map(async (m) => ({ m, c: await catalog.getComponent(m.id) })),
+    liveMatches(part.matches, () => true, max + 3).map(async (m) => ({
+      m,
+      c: await catalog.getComponent(m.id),
+    })),
   );
   const found = new Map(records.flatMap(({ m, c }) => (c ? [[m.id, { m, c }] as const] : [])));
   return liveMatches(part.matches, (id) => found.has(id), max).flatMap((m) => {
     const hit = found.get(m.id);
-    return hit ? [matchView(hit.c, m.score, site)] : [];
+    return hit ? [matchView(m, hit.c, site)] : [];
   });
 }
 
-async function partView(
+export async function partView(
   part: PartRecord,
   owner: SiteRecord,
   catalog: CatalogProvider,
@@ -447,6 +562,20 @@ async function partView(
     image: part.crop ? previewAssetUrl(site.previewOrigin, part.crop) : null,
     builtWith: claimView(part.builtWith),
     style: part.notes,
+    source: part.source ?? null,
+    states: (part.states ?? []).map(({ crops, box: _box, boxPhone: _boxPhone, ...st }) => ({
+      ...st,
+      images: Object.fromEntries(
+        Object.entries(crops ?? {}).flatMap(([variant, c]) =>
+          c ? [[variant, previewAssetUrl(site.previewOrigin, c.key)]] : [],
+        ),
+      ) as Partial<Record<"light" | "dark" | "phone", string>>,
+    })),
+    gate: part.gate ? { pass: part.gate.pass, failures: part.gate.failures } : null,
+    a11y: part.a11y ?? null,
+    noMatch: part.noMatch ?? null,
+    reviewed: part.reviewedBy ? { by: part.reviewedBy, at: part.reviewedAt ?? null } : null,
+    licence: sourceView(owner),
     matches,
     prompt: buildPartPrompt({
       site: owner.name,
@@ -460,8 +589,15 @@ async function partView(
         title: m.title,
         install: m.installCmd,
         licence: m.licence,
+        grade: m.grade,
+        diff: m.diff,
       })),
       kesaiUrl: url,
+      licence: owner.licence ?? null,
+      version: owner.version ?? null,
+      source: part.source ?? null,
+      states: part.states?.map(({ crops: _crops, ...st }) => st) ?? null,
+      noMatch: part.noMatch ?? null,
     }),
     kesaiUrl: url,
   };
@@ -476,13 +612,17 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: 
 const NOT_CONFIGURED =
   "The Kesai database is not configured on this server (dbConfigured: false), so there are no sites.";
 
-const siteSlugSchema = z
+export const siteSlugSchema = z
   .string()
   .min(1)
   .max(60)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Site slugs are lower-case-kebab, e.g. `grafana`");
 
-function ok(markdown: string, data: Record<string, unknown>, configured: boolean): CallToolResult {
+export function ok(
+  markdown: string,
+  data: Record<string, unknown>,
+  configured: boolean,
+): CallToolResult {
   const payload = configured ? data : { ...data, dbConfigured: false, note: NOT_CONFIGURED };
   const text = configured ? markdown : `${markdown}\n\n> ${NOT_CONFIGURED}`;
   return {
@@ -494,11 +634,11 @@ function ok(markdown: string, data: Record<string, unknown>, configured: boolean
   };
 }
 
-function fail(message: string): CallToolResult {
+export function fail(message: string): CallToolResult {
   return { content: [{ type: "text", text: message }], isError: true };
 }
 
-function guard<A>(fn: (args: A) => Promise<CallToolResult>) {
+export function guard<A>(fn: (args: A) => Promise<CallToolResult>) {
   return async (args: A): Promise<CallToolResult> => {
     try {
       return await fn(args);
@@ -513,16 +653,31 @@ function matchLine(m: {
   title: string;
   installCmd: string | null;
   id: string;
+  grade?: string | null;
+  diff?: { missing: string[] } | null;
   imageLight?: string | null;
   imageDark?: string | null;
 }) {
+  const grade = m.grade ? ` · **${m.grade}**` : "";
+  const missing = m.diff?.missing.length ? ` · lacks: ${m.diff.missing.join("; ")}` : "";
   const imgs = [
     m.imageLight ? `[img](${m.imageLight})` : null,
     m.imageDark ? `[dark](${m.imageDark})` : null,
   ]
     .filter(Boolean)
     .join(" ");
-  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${imgs ? ` · ${imgs}` : ""}`;
+  return `  - ${m.library} ${m.title} (\`${m.id}\`)${m.installCmd ? ` · \`${m.installCmd}\`` : ""}${imgs ? ` · ${imgs}` : ""}${grade}${missing}`;
+}
+
+function licenceLine(l: NonNullable<ReturnType<typeof sourceView>>) {
+  return `Source: ${l.repo ?? "not linked"}${l.version ? ` @ ${l.version.tag} (${l.version.commit.slice(0, 7)})` : ""} · ${l.licence ?? "licence not stated"} · ${l.canCopyIntoClosedSource ? "may be copied with attribution" : "do not copy into closed source"}`;
+}
+
+function sourceLine(v: { source: PartSource | null; noMatch: NoMatch | null }) {
+  return [
+    v.source ? `  Source: \`${v.source.component}\` · ${v.source.url}` : null,
+    v.noMatch ? `  No installable match: ${v.noMatch.reason}` : null,
+  ];
 }
 
 /** Find a part by `<screen>/<part>`, by part slug, or by a words-in-label search. */
@@ -578,8 +733,7 @@ export function registerSiteTools(
     },
     guard(async (args) => {
       if (!args.slug) {
-        const all = await provider.listSites();
-        const list = all.map((s) => ({
+        const list = (await teardownSites(provider)).map((s) => ({
           slug: s.slug,
           name: s.name,
           category: siteCategoryLabel(s.category),
@@ -593,7 +747,7 @@ export function registerSiteTools(
         ].join("\n");
         return ok(md, { sites: list }, provider.configured);
       }
-      const detail = await provider.getSite(args.slug);
+      const detail = teardownOf(await provider.getSite(args.slug));
       if (!detail) {
         if (!provider.configured)
           return ok(`No site \`${args.slug}\`.`, { slug: args.slug }, false);
@@ -610,6 +764,8 @@ export function registerSiteTools(
         summary: detail.site.summary,
         ossAlternativeTo: detail.site.ossAlternativeTo,
         builtWith: detail.site.builtWith.map(claimView),
+        /** Licence, repo, pinned version and whether its code may be copied (v2 sites only). */
+        source: sourceView(detail.site),
         screens: detail.screens.map((s) => ({
           slug: s.slug,
           title: s.title,
@@ -627,9 +783,11 @@ export function registerSiteTools(
         data.builtWith.length
           ? `Built with: ${data.builtWith.map((b) => `${b?.name} (${b?.evidence})`).join(", ")}`
           : null,
+        data.source ? licenceLine(data.source) : null,
         "",
         ...parts.flatMap((p) => [
           `- **${p.label}** · ${typeLabel(p.componentType)}${p.builtWith ? ` · ${p.builtWith.name} (${p.builtWith.evidence})` : ""}`,
+          ...sourceLine(p),
           ...p.matches.map(matchLine),
         ]),
       ]
@@ -665,19 +823,20 @@ export function registerSiteTools(
     },
     guard(async (args) => {
       if (args.site) {
-        const detail = await provider.getSite(args.site);
+        const detail = teardownOf(await provider.getSite(args.site));
         if (!detail) {
           if (!provider.configured)
             return ok(`No site \`${args.site}\`.`, { site: args.site }, false);
           return fail(await unknownSiteMessage(provider, args.site));
         }
         const type = args.type ? typeSlug(args.type) : undefined;
-        let parts = type ? detail.parts.filter((p) => p.componentType === type) : detail.parts;
+        const visibleParts = detail.parts;
+        let parts = type ? visibleParts.filter((p) => p.componentType === type) : visibleParts;
         if (args.part) {
           const found = findPart(parts, args.part);
           if (!found) {
             return fail(
-              `No part "${args.part}" on ${detail.site.name}. Parts: ${detail.parts.map((p) => `${p.screenSlug}/${p.slug} (${p.label})`).join(", ") || "none yet"}.`,
+              `No part "${args.part}" on ${detail.site.name}. Parts: ${visibleParts.map((p) => `${p.screenSlug}/${p.slug} (${p.label})`).join(", ") || "none yet"}.`,
             );
           }
           parts = [found];
@@ -691,9 +850,14 @@ export function registerSiteTools(
             v.builtWith
               ? `Built with ${v.builtWith.name} — ${v.builtWith.evidence}${v.builtWith.source ? ` (${v.builtWith.source})` : ""}`
               : null,
-            ...(v.matches.length
-              ? ["Closest components:", ...v.matches.map(matchLine)]
-              : ["No matching previews yet."]),
+            v.licence ? licenceLine(v.licence) : null,
+            ...sourceLine(v),
+            v.states.length ? `States: ${v.states.map((s) => s.state).join(", ")}` : null,
+            ...(v.noMatch
+              ? []
+              : v.matches.length
+                ? ["Closest components:", ...v.matches.map(matchLine)]
+                : ["No matching previews yet."]),
             "",
             "Prompt:",
             "```",
@@ -712,7 +876,9 @@ export function registerSiteTools(
       if (!args.type) return fail("Give `site` (optionally with `part`), or a component `type`.");
       const type = typeSlug(args.type);
       if (!type) return fail("type must be a component type slug, e.g. `date-picker`.");
-      const found = await provider.partsOfType(type, args.limit);
+      const found = (await provider.partsOfType(type, 50))
+        .filter(({ part }) => !partIsLegacy(part))
+        .slice(0, args.limit);
       const views = await Promise.all(
         found.map(({ site: s, part }) => partView(part, s, catalog, site)),
       );

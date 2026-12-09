@@ -62,3 +62,51 @@ describe("licenceClassOf / licenceLabel", () => {
     );
   });
 });
+
+describe("copying into closed source", () => {
+  it("allows permissive licences", async () => {
+    const { canCopyIntoClosedSource } = await import("./licence.ts");
+    for (const id of ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD"]) {
+      expect(canCopyIntoClosedSource(id), id).toBe(true);
+    }
+  });
+
+  it("refuses copyleft, network copyleft and weak copyleft (the copied file keeps its licence)", async () => {
+    const { canCopyIntoClosedSource, copyVerdict } = await import("./licence.ts");
+    for (const id of [
+      "AGPL-3.0",
+      "AGPL-3.0-only",
+      "AGPL-3.0-or-later",
+      "GPL-2.0",
+      "GPL-3.0-only",
+      "GPL-2.0+",
+      "LGPL-2.1",
+      "LGPL-3.0-or-later",
+      "MPL-2.0",
+    ]) {
+      expect(canCopyIntoClosedSource(id), id).toBe(false);
+    }
+    expect(copyVerdict("AGPL-3.0").policy).toBe("network-copyleft");
+    expect(copyVerdict("GPL-3.0-only").policy).toBe("copyleft");
+    expect(copyVerdict("LGPL-2.1-or-later").policy).toBe("weak-copyleft");
+    expect(copyVerdict("AGPL-3.0").reason).toContain("hosted");
+  });
+
+  it("is conservative about unknown or missing licences", async () => {
+    const { canCopyIntoClosedSource, copyVerdict } = await import("./licence.ts");
+    expect(canCopyIntoClosedSource(null)).toBe(false);
+    expect(canCopyIntoClosedSource("NOASSERTION")).toBe(false);
+    expect(canCopyIntoClosedSource("BUSL-1.1")).toBe(false);
+    expect(copyVerdict(undefined).policy).toBe("unknown");
+  });
+
+  it("reads SPDX expressions", async () => {
+    const { canCopyIntoClosedSource } = await import("./licence.ts");
+    expect(canCopyIntoClosedSource("MIT OR GPL-3.0")).toBe(true);
+    expect(canCopyIntoClosedSource("(GPL-2.0 OR MIT)")).toBe(true);
+    expect(canCopyIntoClosedSource("MIT AND AGPL-3.0")).toBe(false);
+    expect(canCopyIntoClosedSource("Apache-2.0 AND MIT")).toBe(true);
+    expect(canCopyIntoClosedSource("GPL-2.0 WITH Classpath-exception-2.0")).toBe(false);
+    expect(canCopyIntoClosedSource("Apache-2.0 WITH LLVM-exception")).toBe(true);
+  });
+});

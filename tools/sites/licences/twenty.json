@@ -1,0 +1,44 @@
+{
+  "site": "twenty",
+  "repo": "https://github.com/twentyhq/twenty",
+  "commit": "39f1800726f42361ac719098c9e96965cf490047",
+  "generatedAt": "2026-12-07T09:35:16.306Z",
+  "files": {
+    "packages/twenty-front/src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/object-record/object-sort-dropdown/components/ObjectSortDropdownButton.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/object-record/record-board/components/RecordBoard.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/object-record/record-picker/single-record-picker/components/SingleRecordPickerMenuItemsWithSearch.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/object-record/record-table/components/RecordTableContent.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/page-layout/widgets/fields/components/FieldsWidget.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/ui/navigation/navigation-drawer/components/NavigationDrawer.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/views/components/ViewBarFilterDropdownFieldSelectMenu.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    },
+    "packages/twenty-front/src/modules/views/view-picker/components/ViewPickerListContent.tsx": {
+      "licence": "AGPL-3.0",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

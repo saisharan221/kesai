@@ -1,0 +1,1621 @@
+{
+  "slug": "medusa",
+  "name": "Medusa",
+  "url": "https://medusajs.com",
+  "category": "developer-tools",
+  "summary": "Open-source commerce platform; its admin dashboard lists products and orders in filterable tables and edits them in focus modals.",
+  "ossAlternativeTo": "Shopify",
+  "captureMethod": "self-hosted",
+  "licence": "MIT",
+  "repo": "https://github.com/medusajs/medusa",
+  "version": {
+    "tag": "v2.23.2",
+    "commit": "4e12db5d15ed6199a97d1568c7752c6c8097f3b0"
+  },
+  "seed": {
+    "description": "Fictional seed from selfhost/medusa/seed: a made-up homewares store, Halden & Moss, with 24 invented products (no images), eight customers on example.com with invented names, and ten orders taken through payment, shipment and delivery.",
+    "fictional": true
+  },
+  "position": 130,
+  "logo": {
+    "source": "https://medusajs.com/favicon.png?v=2"
+  },
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "Medusa UI (@medusajs/ui)",
+      "tag": "confirmed",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/package.json",
+      "note": "Medusa's own component library, in the same repo (packages/design-system/ui, MIT)."
+    },
+    {
+      "name": "Radix UI and Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/package.json",
+      "note": "Medusa UI wraps Radix primitives and styles them with Tailwind CSS 4 and the @medusajs/ui-preset tokens."
+    },
+    {
+      "name": "TanStack Table",
+      "tag": "confirmed",
+      "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/package.json",
+      "note": "The DataTable block is built on @tanstack/react-table."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "products",
+      "title": "Products: add filter",
+      "route": "/products",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "#filters_menu_trigger",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "#filters_menu_trigger"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[data-name=\"filters_menu_content\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:04:07.574Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 24],
+        "radius": [6, 4, 2],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f97316"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "sidebar",
+          "label": "Sidebar",
+          "summary": "Store switcher, search, destinations with the current section's pages nested, and account.",
+          "type": "sidebar",
+          "selector": "aside:has(nav)",
+          "pad": 0,
+          "box": { "x": 0, "y": 0, "w": 0.1521, "h": 1 },
+          "builtWith": null,
+          "notes": "220px column on a sunken surface; 32px rows with a 15px icon and 13px label; the current item sits on a raised white pill with a hairline border.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "siteplane/sidebar-demo",
+              "score": 0.595,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Left column with a workspace switcher on top, a search entry, then icon and label links",
+                  "The current link sits on a filled row"
+                ],
+                "missing": [
+                  "The current section's pages nested under its link",
+                  "Medusa's account menu at the foot"
+                ],
+                "differs": [
+                  "The match is wider and groups links under headings; Medusa's column is one flat list"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx",
+            "line": 57,
+            "component": "MainSidebar",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/layout/main-layout/main-layout.tsx#L57"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "On Products: its pages (Collections, Categories, Options) open beneath it"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the page start, past the store menu and Search, to the first link, Orders"
+            }
+          ],
+          "a11y": {
+            "role": "complementary",
+            "keyboard": [
+              { "id": "sidebar-named", "check": "The sidebar is a navigation landmark, named when there are several", "pass": true },
+              { "id": "sidebar-current-exposed", "check": "The current page's link is marked aria-current", "pass": true },
+              { "id": "links-reachable", "check": "Tab reaches every link", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:58:25.025Z"
+            }
+          }
+        },
+        {
+          "slug": "filter-menu",
+          "label": "Add filter menu",
+          "summary": "The fields a table can filter on, one per row; picking one adds its filter.",
+          "type": "dropdown-menu",
+          "selector": "[data-name=\"filters_menu_content\"]",
+          "pad": 12,
+          "box": { "x": 0.1694, "y": 0.1844, "w": 0.225, "h": 0.2489 },
+          "boxPhone": { "x": 0.0615, "y": 0.2204, "w": 0.8308, "h": 0.2654 },
+          "builtWith": null,
+          "notes": "Dropdown under the Add filter button: 8px padding, 32px items in 13px text, a raised shadow and 8px radius.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "shadcnui-blocks/dropdown-menu-01",
+              "score": 0.372,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A button opens a short floating list of choices, one per row"
+                ],
+                "missing": [
+                  "Adding the chosen field to the table as a filter"
+                ],
+                "differs": [
+                  "The match has a heading and account items; Medusa's list is only the field names"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx",
+            "line": 177,
+            "component": "DataTableFilter",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/table/data-table/data-table-filter/data-table-filter.tsx#L177"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Add filter, from the keyboard: the fields that can be filtered on; focus sits on the menu itself"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row, Status"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the menu", "pass": true },
+              { "id": "open-focuses-first", "check": "Opening puts focus on the first field", "pass": false, "note": "The part has no focusable control" },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves to the next field", "pass": false, "note": "No row was highlighted after opening" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves back", "pass": false, "note": "After Down then Up the highlight is on \"\", not \"\"" },
+              { "id": "enter-runs", "check": "Enter adds a filter for the focused field", "pass": false, "note": "Enter on \"\" fired no kesai:run event and changed neither the URL nor anything outside the part" },
+              { "id": "escape-closes", "check": "Escape closes the menu", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to Add filter", "pass": true }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-required-parent", "impact": "critical", "nodes": 6, "help": "Certain ARIA roles must be contained by particular parents" },
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T03:50:16.644Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "search",
+      "title": "Search",
+      "route": "/orders",
+      "patterns": [
+        "search",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "button[data-kesai-component=\"Searchbar\"]",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "press",
+            "key": "ControlOrMeta+k"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[cmdk-input]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:05:10.375Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 24],
+        "radius": [6, 2],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f43f5e"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "palette": "The search palette opens over the page, under the admin's grey scrim; the background is the page's, beneath it."
+        }
+      },
+      "parts": [
+        {
+          "slug": "search",
+          "label": "Search",
+          "summary": "⌘K search: jump to any page by its shortcut, or find orders, products and customers.",
+          "type": "command-menu",
+          "selector": "[role=\"dialog\"]:has([cmdk-input])",
+          "pad": 16,
+          "box": { "x": 0.2556, "y": 0.2411, "w": 0.4889, "h": 0.5178 },
+          "boxPhone": { "x": 0, "y": 0.2239, "w": 1, "h": 0.5521 },
+          "builtWith": null,
+          "notes": "Centred 640px dialog; the input row on top, results in groups with a small heading, a highlighted row on a sunken background, and a footer listing the keys.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "blocks-so/command-menu-04",
+              "score": 0.801,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field over grouped rows in a dialog",
+                  "Arrow keys move one highlighted row and Enter runs it"
+                ],
+                "missing": [
+                  "Results from your records (orders, products, customers) alongside the pages"
+                ],
+                "differs": [
+                  "Medusa shows a two-key shortcut beside each page"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/search/search.tsx",
+            "line": 49,
+            "component": "Search",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/search/search.tsx#L49"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Opened with ⌘K from the sidebar's Search button: every Jump to destination, the first highlighted"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down ×3 from the search field moves the highlight to \"Customer Groups\""
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row, Customer Groups: the pointer moves the highlight"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"ashby\": the matching product and its variants, from the store"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-with-shortcut", "check": "⌘K opens search from anywhere on the page", "pass": true },
+              { "id": "open-focuses-input", "check": "Opening puts focus in the search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to the next row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed to assistive technology", "pass": true },
+              { "id": "enter-runs", "check": "Enter opens the highlighted destination", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes search", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the Search button", "pass": false, "note": "Focus was on the trigger before ControlOrMeta+k; after Escape it went to the document body" },
+              { "id": "tab-reaches-all", "check": "Tab reaches every control in the dialog", "pass": true },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus indicator", "pass": false, "note": "1 of 1 Tab stops gain no outline or box-shadow when focused (input \"Jump to or find anything...\")" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-allowed-attr", "impact": "critical", "nodes": 1, "help": "Elements must only use supported ARIA attributes" }
+              ],
+              "checkedAt": "2026-12-07T02:29:51.937Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "date-filter",
+      "title": "Orders: created date filter",
+      "route": "/orders",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "#filters_menu_trigger",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "#filters_menu_trigger"
+          },
+          {
+            "do": "click",
+            "selector": "[role=\"menuitem\"]:has-text(\"Created\")"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[data-name=\"date_filter_content\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:04:17.445Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 24],
+        "radius": [2, 6],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f43f5e"
+        ],
+        "controlHeight": 30,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "date-filter",
+          "label": "Date filter",
+          "summary": "Date presets from Today to Last 12 months, and Custom with From and To fields.",
+          "type": "date-range-picker",
+          "selector": "[data-name=\"date_filter_content\"]",
+          "pad": 12,
+          "box": { "x": 0.1694, "y": 0.1844, "w": 0.225, "h": 0.2489 },
+          "boxPhone": { "x": 0.0615, "y": 0.1967, "w": 0.8308, "h": 0.2654 },
+          "builtWith": null,
+          "notes": "300px popover; 32px preset rows with a leading dot for the chosen one; Custom adds two date fields under a hairline.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx",
+            "line": 144,
+            "component": "DateFilter",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/table/data-table/data-table-filter/date-filter.tsx#L144"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Add filter → Created: the presets and Custom, focus on Today"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the third preset, Last 30 days"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Last 7 days chosen: its dot shows, and the list filters"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Custom: From and To date fields open beneath the presets",
+              "box": { "x": 0.1694, "y": 0.1844, "w": 0.225, "h": 0.4189 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening the filter moves focus into it", "pass": true },
+              { "id": "presets-reachable", "check": "Tab reaches every preset and Custom", "pass": true },
+              { "id": "selected-exposed", "check": "The chosen preset is exposed as chosen", "pass": false, "note": "the chosen preset shows a dot and nothing else: no aria-pressed, aria-checked or aria-current" },
+              { "id": "custom-dates-labelled", "check": "Custom's From and To fields are labelled", "pass": false, "note": "2 date fields; 0 named From or To (the words above them are plain text)" },
+              { "id": "escape-closes", "check": "Escape closes the filter", "pass": true },
+              { "id": "focus-visible", "check": "A focused preset shows a focus indicator", "pass": false, "note": "button \"Last 7 days\" only darkens its background on focus: no outline or ring" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-dialog-name", "impact": "serious", "nodes": 1, "help": "ARIA dialog and alertdialog nodes should have an accessible name" }
+              ],
+              "checkedAt": "2026-12-07T03:21:42.483Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no date-range filter previews: nothing offers a menu of relative presets with a Custom choice that opens From and To fields."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "product",
+      "title": "Product detail",
+      "route": "/products/prod_01M973CPVYJR0H6S00Z7FN9HZ8",
+      "patterns": [
+        "detail",
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "[data-kesai-src$=\"product-variant-section.tsx:160\"] tbody tr",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1600
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:04:25.632Z",
+      "width": 1440,
+      "height": 1600,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 16],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16, 24],
+        "radius": [6, 4, 8],
+        "accentCount": 1,
+        "accents": [
+          "#10b981"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "variants-table",
+          "label": "Variants table",
+          "summary": "DataTable with filter, sort and search, sortable columns, row menus and pages of ten.",
+          "type": "data-table",
+          "selector": "[data-kesai-src$=\"product-variant-section.tsx:160\"]",
+          "pad": 4,
+          "box": { "x": 0.1583, "y": 0.5161, "w": 0.5194, "h": 0.4419 },
+          "boxPhone": { "x": 0.0205, "y": 0.1017, "w": 0.959, "h": 0.859 },
+          "builtWith": null,
+          "notes": "Card section; the header holds the title, icon buttons for filter and sort, a search field, a ⋯ menu and Create; 48px rows, then Prev and Next.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "niko-table/orders-table",
+              "score": 0.813,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A titled table with search, sortable columns and paging"
+                ],
+                "missing": [
+                  "A Create button in the header",
+                  "Option values shown as chips"
+                ],
+                "differs": [
+                  "Filters are four labelled buttons, and it adds summary figures, selection and expandable rows"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/design-system/ui/src/blocks/data-table/data-table.tsx",
+            "line": 58,
+            "component": "DataTable",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/blocks/data-table/data-table.tsx#L58"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The first ten of Ashby Tea Towel's twelve variants"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row: it takes the hover background"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the Title column's sort control"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"moss\" in Search: the Moss variants"
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "table-semantics", "check": "The rows are a table with column headers", "pass": true },
+              { "id": "controls-named", "check": "Every button has an accessible name", "pass": false, "note": "13 icon buttons have no name (the filter, sort and ⋯ menus): a screen reader says only \"button, menu\"" },
+              { "id": "sort-with-keyboard", "check": "Enter on a column header sorts by it", "pass": true },
+              { "id": "sort-state-exposed", "check": "The sorted column says so (aria-sort)", "pass": false, "note": "no header carries aria-sort: the sort shows only as an arrow icon" },
+              { "id": "rows-reachable", "check": "Each row's variant can be opened from the keyboard", "pass": false, "note": "a row opens its variant on click only: no link and no tab stop (its ⋯ menu is the keyboard's way in)" },
+              { "id": "page-with-keyboard", "check": "Next, from the keyboard, shows the next page", "pass": true },
+              { "id": "focus-visible", "check": "The header's controls show a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 13, "help": "Buttons must have discernible text" },
+                {
+                  "id": "role-img-alt",
+                  "impact": "serious",
+                  "nodes": 1,
+                  "help": "[role=\"img\"] elements must have alternative text"
+                },
+                { "id": "empty-table-header", "impact": "minor", "nodes": 2, "help": "Table header text should not be empty" }
+              ],
+              "checkedAt": "2026-12-07T03:09:09.995Z"
+            }
+          }
+        },
+        {
+          "slug": "price-grid",
+          "label": "Price grid",
+          "summary": "Spreadsheet of every variant's price by currency and region: arrows move, Enter edits.",
+          "type": "data-table",
+          "selector": "[role=\"dialog\"]:not(:has(~ [role=\"dialog\"])) [role=\"grid\"]",
+          "pad": 0,
+          "box": { "x": 0.0063, "y": 0.1278, "w": 0.9875, "h": 0.5911 },
+          "boxPhone": { "x": 0.0231, "y": 0.1363, "w": 0.9538, "h": 0.6303 },
+          "builtWith": null,
+          "notes": "Full-width grid inside a focus modal; 150px columns, 40px rows with hairline borders; the active cell has a 1px blue ring and a fill handle at its corner.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/data-grid/components/data-grid-root.tsx",
+            "line": 122,
+            "component": "DataGridRoot",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/data-grid/components/data-grid-root.tsx#L122"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Every variant's price in EUR, GBP and the Europe region; the first price cell active"
+            },
+            {
+              "state": "selected",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Arrow Down ×3: the active cell moves to Moss / Single"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Enter, then typed \"16.50\": the cell in edit mode"
+            }
+          ],
+          "a11y": {
+            "role": "grid",
+            "keyboard": [
+              { "id": "grid-named", "check": "The grid has an accessible name", "pass": false, "note": "role=grid with no aria-label or aria-labelledby: announced as an unnamed grid" },
+              { "id": "arrows-move", "check": "Arrow keys move the active cell", "pass": true },
+              { "id": "enter-edits", "check": "Enter edits the active cell; typing changes it", "pass": true },
+              { "id": "escape-cancels-edit", "check": "Escape while editing restores the cell", "pass": true },
+              { "id": "indices-valid", "check": "Row and column positions are exposed from 1", "pass": false, "note": "aria-rowindex starts at 0 and aria-colindex at 0; both must start at 1, so a screen reader reports the wrong row" },
+              { "id": "active-cell-announced", "check": "The active cell's value reaches assistive technology", "pass": false, "note": "focus sits on an unnamed div inside the cell (role none), not the gridcell: \"19.00\" isn't announced as a cell" }
+            ],
+            "axe": {
+              "violations": 2,
+              "rules": [
+                { "id": "aria-valid-attr-value", "impact": "critical", "nodes": 16, "help": "ARIA attributes must conform to valid values" },
+                { "id": "label", "impact": "critical", "nodes": 36, "help": "Form elements must have labels" }
+              ],
+              "checkedAt": "2026-12-07T03:24:28.422Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The live data-table previews show records to read, sort and filter: none we could open is a spreadsheet of price cells where arrows move and Enter edits."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "delete-prompt",
+      "title": "Product detail: delete prompt",
+      "route": "/products/prod_01M973CPVYJR0H6S00Z7FN9HZ8",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "[data-kesai-src$=\"product-general-section.tsx:119\"]",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "[data-kesai-src$=\"product-general-section.tsx:119\"] [data-kesai-el=\"IconButton\"]"
+          },
+          {
+            "do": "click",
+            "selector": "[role=\"menuitem\"]:has-text(\"Delete\")"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[role=\"alertdialog\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:04:35.919Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 16, 14, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 6, 8, 12, 16, 24],
+        "radius": [6, 8],
+        "accentCount": 2,
+        "accents": [
+          "#e11d48",
+          "#10b981"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#e11d48"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        },
+        "notes": {
+          "palette": "The delete prompt opens over the products list, under the admin's grey scrim; the background is the page's, beneath it."
+        }
+      },
+      "parts": [
+        {
+          "slug": "prompt-dialog",
+          "label": "Delete prompt",
+          "summary": "Medusa UI Prompt: a 400px alert dialog asking to confirm, with Cancel and a red Delete.",
+          "type": "dialog",
+          "selector": "[role=\"alertdialog\"]",
+          "pad": 16,
+          "box": { "x": 0.35, "y": 0.3878, "w": 0.3, "h": 0.2244 },
+          "boxPhone": { "x": 0, "y": 0.3803, "w": 1, "h": 0.2393 },
+          "builtWith": null,
+          "notes": "400px alert dialog, 8px radius, flyout shadow; 24px padding; title in 16px, description in 14px subtle text; Cancel (secondary) and Delete (danger) right-aligned.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "shadcnui-blocks/alert-dialog-01",
+              "score": 0.418,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "An alert dialog over a dimmed page: a title, a warning, then Cancel and the confirming button",
+                  "Escape closes it"
+                ],
+                "missing": [
+                  "A red button for the destructive action"
+                ],
+                "differs": [
+                  "The footer is a shaded band; Medusa's buttons sit on the dialog itself"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/design-system/ui/src/components/prompt/prompt.tsx",
+            "line": 39,
+            "component": "Prompt",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/prompt/prompt.tsx#L39"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Header ⋯ → Delete, from the keyboard: focus lands on Cancel"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Cancel"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab once: keyboard focus moves from Cancel to Delete"
+            }
+          ],
+          "a11y": {
+            "role": "alertdialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the dialog", "pass": true },
+              { "id": "dialog-named", "check": "The dialog has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside the dialog", "pass": true },
+              { "id": "tab-reaches-all", "check": "Tab reaches Cancel and Delete", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the dialog", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the ⋯ button that opened the menu", "pass": false, "note": "focus went to the page body: the prompt is rendered into its own root by usePrompt, so nothing hands focus back to the menu's button" },
+              { "id": "focus-visible", "check": "Cancel and Delete show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:01:01.814Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "command-bar",
+      "title": "Collection: products selected",
+      "route": "/collections/pcol_01M973CPVKM3GRFTW6T5H4DCCK",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "tbody [role=\"checkbox\"]",
+        "settleMs": 1200,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "tbody [role=\"checkbox\"]"
+          },
+          {
+            "do": "waitFor",
+            "selector": "[data-kesai-src=\"packages/design-system/ui/src/components/command-bar/command-bar.tsx:100\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 600
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:04:45.987Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 12],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 3, 4],
+        "accentCount": 3,
+        "accents": [
+          "#3b82f6",
+          "#10b981",
+          "#f97316"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#3b82f6"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "command-bar",
+          "label": "Bulk action bar",
+          "summary": "A dark pill while rows are selected: the count, then each command with its key.",
+          "type": "toolbar",
+          "selector": "[data-kesai-src=\"packages/design-system/ui/src/components/command-bar/command-bar.tsx:100\"]",
+          "pad": 12,
+          "box": { "x": 0.4231, "y": 0.9059, "w": 0.154, "h": 0.0711 },
+          "boxPhone": { "x": 0.2154, "y": 0.8993, "w": 0.5685, "h": 0.0758 },
+          "builtWith": null,
+          "notes": "Centred 32px above the bottom edge; inverted surface, fully rounded; the count in muted text, a hairline, then commands each followed by a small kbd chip.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/design-system/ui/src/components/command-bar/command-bar.tsx",
+            "line": 20,
+            "component": "CommandBar",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/command-bar/command-bar.tsx#L20"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Space on the first row's checkbox: 1 selected, and Remove with its key, R"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the first command, Remove"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab from the selected row (past every later row and section) to Remove: its background lightens"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "select-shows-bar", "check": "Selecting a row from the keyboard (Space) shows the bar", "pass": true },
+              { "id": "count-announced", "check": "The selection count is announced as it changes", "pass": false, "note": "\"1 selected\" sits in no live region (aria-live, role=\"status\"), so a screen reader isn't told the selection changed" },
+              { "id": "shortcut-exposed", "check": "Each command's key is exposed to assistive technology", "pass": false, "note": "1 of 1 commands show a key but don't expose it (no aria-keyshortcuts): Remove (R)" },
+              { "id": "shortcut-runs", "check": "Pressing a command's key runs it", "pass": true },
+              { "id": "commands-reachable", "check": "Tab reaches the commands", "pass": true },
+              { "id": "command-focus-visible", "check": "A focused command shows a focus indicator", "pass": false, "note": "With keyboard focus, button \"RemoveR\" gains neither an outline nor a box-shadow (only its background changes)" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:56:39.821Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no selection toolbar previews: nothing shows a floating bar with the count of selected rows and a key for each command."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "create-product",
+      "title": "Create product",
+      "route": "/products/create",
+      "patterns": [
+        "form"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "[role=\"dialog\"]:not(:has(~ [role=\"dialog\"])) #media button",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:04:54.642Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [4, 6, 8, 12, 16, 24],
+        "radius": [6, 4, 2],
+        "accentCount": 2,
+        "accents": [
+          "#10b981",
+          "#f97316"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#10b981"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "create-product",
+          "label": "Create product steps",
+          "summary": "Near full-screen modal: Details, Organize and Variants steps across the top, form below.",
+          "type": "stepper",
+          "selector": "[role=\"dialog\"]:not(:has(~ [role=\"dialog\"])):has([role=\"tablist\"])",
+          "pad": 0,
+          "box": { "x": 0.0056, "y": 0.0089, "w": 0.9889, "h": 0.9822 },
+          "boxPhone": { "x": 0.0205, "y": 0.0095, "w": 0.959, "h": 0.981 },
+          "builtWith": null,
+          "notes": "Near full-screen modal inset 8px; a 52px tab row of steps, each with a status circle (dashed, half, check); the form centred at 720px; a footer with three buttons.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx",
+            "line": 18,
+            "component": "ProgressTabs",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/design-system/ui/src/components/progress-tabs/progress-tabs.tsx#L18"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Create, from the keyboard: the Details step, focus on the modal itself"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over Close, the modal's first button"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Tab once: keyboard focus on Close"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"Rowan Napkins\" in Title"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into the modal", "pass": true },
+              { "id": "dialog-named", "check": "The modal has an accessible name", "pass": true },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab stay inside the modal", "pass": true },
+              { "id": "shift-tab-wraps", "check": "Shift+Tab from the first control wraps to the last", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes the modal", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the Create link", "pass": false, "note": "Focus was on the trigger before Enter; after Escape it went to the document body" },
+              { "id": "focus-visible", "check": "Every Tab stop shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T02:50:08.098Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's steppers show progress or step through short content: none is a near full-screen form modal with its steps across the top."
+          }
+        },
+        {
+          "slug": "media-upload",
+          "label": "Media upload",
+          "summary": "A dashed drop zone for images; chosen images list beneath it, sortable by handle.",
+          "type": "file-upload",
+          "selector": "[role=\"dialog\"]:not(:has(~ [role=\"dialog\"])) #media",
+          "pad": 8,
+          "box": { "x": 0.2444, "y": 0.4422, "w": 0.5111, "h": 0.1871 },
+          "boxPhone": { "x": 0.1667, "y": 0.6517, "w": 0.6667, "h": 0.2232 },
+          "builtWith": null,
+          "notes": "Full-width dashed 1px border, 8px radius, sunken surface; centred icon and 13px label, subtle hint below.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "uploadcn/product-media-upload",
+              "score": 0.865,
+              "grade": "close",
+              "diff": {
+                "same": [
+                  "A titled dashed zone that takes images by click or drag"
+                ],
+                "missing": [],
+                "differs": [
+                  "Icon, label and hint are stacked, where Medusa puts the icon beside the label",
+                  "Adds an image count and a note that the first image is the cover"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx",
+            "line": 28,
+            "component": "FileUpload",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/components/common/file-upload/file-upload.tsx#L28"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The empty drop zone: Upload images, drag and drop or click"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the drop zone: its dashed border takes the interactive colour"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on the drop zone: solid border and focus ring"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Two images chosen from the keyboard (Space): listed under the zone, the first marked Thumbnail",
+              "box": { "x": 0.2444, "y": 0.4422, "w": 0.5111, "h": 0.3205 }
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "opens-chooser-with-keyboard", "check": "Enter on the drop zone opens the file chooser", "pass": false, "note": "Enter does nothing on the drop zone (the product form takes Enter); only Space opens the chooser" },
+              { "id": "chosen-files-listed", "check": "Chosen images are listed by name", "pass": true },
+              { "id": "handle-named", "check": "Each image's drag handle has an accessible name", "pass": false, "note": "the handle (sortable) has no name: a screen reader says only \"sortable\"" },
+              { "id": "reorder-with-keyboard", "check": "Space on a handle, Arrow Down, Space moves the image down", "pass": true },
+              { "id": "reorder-announced", "check": "Moving an image is announced by its name", "pass": false, "note": "the live region says \"Draggable item 615900a9-d617-43de-aff6-28991b25a5b4 was moved over droppable area 03275c88-c5a6-44e4-a42d-1aceeec86ad0.\": ids, not the image's name" },
+              { "id": "focus-visible", "check": "The drop zone, handles and menus show a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T03:06:37.005Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "order",
+      "title": "Order detail",
+      "route": "/orders/order_01M973CQ0Z7KTJRKF7B8Y3S256",
+      "patterns": [
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "draft",
+      "why": [],
+      "capture": {
+        "waitFor": "[data-kesai-src$=\"order-timeline.tsx:95\"]",
+        "settleMs": 1200,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 1400
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T09:05:03.089Z",
+      "width": 1440,
+      "height": 1400,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 16],
+        "fonts": [
+          "Inter"
+        ],
+        "spacing": [2, 4, 8, 12, 16, 24],
+        "grid": 4,
+        "radius": [6, 8, 2],
+        "accentCount": 1,
+        "accents": [
+          "#3b82f6"
+        ],
+        "controlHeight": 28,
+        "palette": {
+          "background": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#18181b",
+          "mutedText": "#52525b",
+          "border": "#e4e4e7",
+          "accent": "#3b82f6"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "order-summary",
+          "label": "Order summary",
+          "summary": "Line items with SKU, price, quantity and total, then totals and the paid amount.",
+          "type": "card",
+          "selector": "[data-kesai-src=\"packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx:222\"]",
+          "pad": 8,
+          "box": { "x": 0.1556, "y": 0.1664, "w": 0.525, "h": 0.7306 },
+          "boxPhone": { "x": 0.0103, "y": 0.2268, "w": 0.9795, "h": 0.7732 },
+          "builtWith": null,
+          "notes": "Card section; each line item is a 3-column grid (thumbnail and title, price × qty, total) in 13px; totals in label/value rows split by dashed hairlines.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx",
+            "line": 89,
+            "component": "OrderSummarySection",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/routes/orders/order-detail/components/order-summary-section/order-summary-section.tsx#L89"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Order #1: three lines, then the costs with shipping folded"
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Shipping Subtotal clicked: its method, Standard delivery, opens beneath it",
+              "box": { "x": 0.1556, "y": 0.1664, "w": 0.525, "h": 0.7662 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "toggle-focusable", "check": "The shipping breakdown's toggle is a tab stop", "pass": false, "note": "the toggle is a div with a click handler and no tabindex or role: the keyboard can't reach it" },
+              { "id": "toggle-with-keyboard", "check": "Enter or Space opens the shipping breakdown", "pass": false, "note": "neither Enter nor Space opened it" },
+              { "id": "toggle-state-exposed", "check": "The toggle says whether the breakdown is open", "pass": false, "note": "no aria-expanded: only the arrow's rotation shows it" },
+              { "id": "lines-structured", "check": "Line items are exposed as a list or table", "pass": false, "note": "lines and totals are divs in a grid: no table or list semantics tie a price to its line" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T03:01:10.090Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue's card previews are sign-in, stat and feature cards: none lays out order lines with SKU, quantity and totals."
+          }
+        },
+        {
+          "slug": "order-timeline",
+          "label": "Order activity",
+          "summary": "Order events newest first, dot and connector, times, and a fold for the middle.",
+          "type": "timeline",
+          "selector": "[data-kesai-src=\"packages/admin/dashboard/src/routes/orders/order-detail/components/order-activity-section/order-timeline.tsx:95\"]",
+          "pad": 8,
+          "box": { "x": 0.6972, "y": 0.5567, "w": 0.2833, "h": 0.2404 },
+          "boxPhone": { "x": 0.0718, "y": 0.7199, "w": 0.8564, "h": 0.2564 },
+          "builtWith": null,
+          "notes": "Vertical list of events; a 12px dot on a 1px connector per event; title in 13px medium, detail in subtle text, relative time right-aligned; the middle events fold under “Show N more activities”.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "siteplane/timeline-demo",
+              "score": 0.658,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "Events in a vertical list, each with a dot and its time"
+                ],
+                "missing": [
+                  "A fold that hides the middle events behind Show more",
+                  "A full date behind each relative time"
+                ],
+                "differs": [
+                  "The match writes the time under each event; Medusa puts it at the right"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/admin/dashboard/src/routes/orders/order-detail/components/order-activity-section/order-timeline.tsx",
+            "line": 65,
+            "component": "OrderTimeline",
+            "url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/admin/dashboard/src/routes/orders/order-detail/components/order-activity-section/order-timeline.tsx#L65"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "Order #1's six events: the latest two, three folded, and Order placed"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the first relative time, \"about 1 hour ago\": the full date shows in a tooltip"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Keyboard focus on \"Show 3 more activities\""
+            },
+            {
+              "state": "open",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Enter on \"Show 3 more activities\": every event, and the control is gone",
+              "box": { "x": 0.6972, "y": 0.5567, "w": 0.2833, "h": 0.3898 }
+            }
+          ],
+          "a11y": {
+            "role": "none",
+            "keyboard": [
+              { "id": "expand-with-keyboard", "check": "Enter on Show more reveals the folded events", "pass": true },
+              { "id": "expand-keeps-focus", "check": "After expanding, focus stays in the timeline", "pass": false, "note": "focus went to the page body: Show more removes itself when it opens, taking focus with it" },
+              { "id": "events-are-a-list", "check": "The events are exposed as a list", "pass": false, "note": "the events are plain divs: a screen reader hears one run of text, not a list of six" },
+              { "id": "full-time-reachable", "check": "Each event's full date is available without a pointer", "pass": false, "note": "\"about 1 hour ago\" shows its full date only in a tooltip on pointer hover; the text isn't focusable and carries no datetime or label" },
+              { "id": "focus-visible", "check": "Show more shows a focus indicator", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T03:00:11.655Z"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

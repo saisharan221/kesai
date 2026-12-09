@@ -1,0 +1,294 @@
+{
+  "behaviour": {
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      {
+        "id": "open-moves-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-closes",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "escape-restores-focus",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "aria-dialog-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.93,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.93
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.93
+      }
+    ],
+    "size": {
+      "score": 0.996,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 224,
+            "h": 177
+          },
+          "original": {
+            "w": 224,
+            "h": 178
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 224,
+            "h": 177
+          },
+          "original": {
+            "w": 224,
+            "h": 178
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-07T18:38:37.869Z",
+  "kitHash": "kh1:sha256:464c0ae025505c0f09c67c18083fda0d07134429fbd086f5fbe0ee918072bc75",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/project-switcher/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/triggerdev/project-switcher/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 1,
+      "total": 4,
+      "checks": [
+        {
+          "id": "open-moves-focus",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-closes",
+          "pass": false,
+          "note": "Still open after Escape",
+          "kind": "keyboard"
+        },
+        {
+          "id": "escape-restores-focus",
+          "pass": false,
+          "note": "Focus is on Copy project ref proj_trakfhgzqflpbbrxoy",
+          "kind": "keyboard"
+        },
+        {
+          "id": "aria-dialog-name",
+          "pass": false,
+          "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-07T18:38:42.035Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3431/demo/?part=triggerdev/project-switcher",
+      "checkedAt": "2026-12-07T18:38:37.869Z",
+      "kitHash": "kh1:sha256:464c0ae025505c0f09c67c18083fda0d07134429fbd086f5fbe0ee918072bc75",
+      "behaviour": {
+        "passed": 4,
+        "total": 4,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "Copy project ref",
+              "inPart": true,
+              "isTrigger": false
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": true,
+            "observed": {
+              "tag": "button",
+              "name": "lumen-api",
+              "inPart": false,
+              "isTrigger": true
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 93,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 224,
+                "h": 177
+              },
+              "original": {
+                "w": 224,
+                "h": 178
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 93,
+            "structure": 0.958,
+            "colour": 0.994,
+            "reached": true,
+            "size": 0.996,
+            "sizes": {
+              "kit": {
+                "w": 224,
+                "h": 177
+              },
+              "original": {
+                "w": 224,
+                "h": 178
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 0.996
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": [
+              "dialog, Projects",
+              "button, Copy project ref"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, harbor-billing, not current item"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T18:38:41.945Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/triggerdev/site.json",
+      "checkedAt": "2026-12-07T18:38:42.035Z",
+      "behaviour": {
+        "passed": 1,
+        "total": 4,
+        "checks": [
+          {
+            "id": "open-moves-focus",
+            "pass": true,
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-closes",
+            "pass": false,
+            "note": "Still open after Escape",
+            "kind": "keyboard"
+          },
+          {
+            "id": "escape-restores-focus",
+            "pass": false,
+            "note": "Focus is on Copy project ref proj_trakfhgzqflpbbrxoy",
+            "kind": "keyboard"
+          },
+          {
+            "id": "aria-dialog-name",
+            "pass": false,
+            "note": "axe aria-dialog-name (serious): ARIA dialog and alertdialog nodes should have an accessible name",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "ArrowDown",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Ti Tidepool Labs, not expanded, has popup dialog"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-07T17:46:48.695Z"
+      }
+    }
+  ]
+}

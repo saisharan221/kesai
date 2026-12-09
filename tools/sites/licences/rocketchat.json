@@ -1,0 +1,68 @@
+{
+  "site": "rocketchat",
+  "repo": "https://github.com/RocketChat/Rocket.Chat",
+  "commit": "e206626ed35f1f72b23fc00418ae5054187b3340",
+  "generatedAt": "2026-12-08T00:14:42.455Z",
+  "files": {
+    "apps/meteor/client/components/message/toolbar/MessageToolbarActionMenu.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/components/message/variants/RoomMessage.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/navbar/NavBarPagesGroup/actions/CreateChannelModal.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/navbar/NavBarSearch/NavBarSearch.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/navbar/NavBarSettingsToolbar/UserMenu/UserMenu.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/sidebar/RoomList/RoomList.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/sidebar/Sidebar.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/views/directory/tabs/channels/ChannelsTable/ChannelsTable.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "apps/meteor/client/views/room/Header/RoomHeader.tsx": {
+      "licence": "MIT",
+      "evidence": "package.json at apps/meteor"
+    },
+    "packages/ui-client/src/components/Contextualbar/ContextualbarDialog.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "packages/ui-client/src/components/GenericMenu/GenericMenu.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "packages/ui-client/src/components/GenericTable/GenericTable.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "packages/ui-client/src/components/UserInfo/UserInfo.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "packages/ui-composer/src/MessageComposer/MessageComposer.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    },
+    "packages/ui-emoji-picker/src/components/EmojiPicker.tsx": {
+      "licence": "MIT",
+      "evidence": "LICENSE at /"
+    }
+  }
+}

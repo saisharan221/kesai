@@ -75,3 +75,124 @@ export interface LicenceInfo {
 export function licenceLabel(l: LicenceInfo): string {
   return l.licenceClass === "not-stated" ? "Licence not stated" : (l.licenceName ?? l.licence);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Copying a product's own source into closed-source work (Sites v2: derived, never stored).
+
+/** How a licence treats copying its code into a closed-source product. */
+export type CopyPolicy =
+  | "permissive"
+  | "weak-copyleft"
+  | "copyleft"
+  | "network-copyleft"
+  | "unknown";
+
+export interface CopyVerdict {
+  /** True only when copying the code into closed-source work is allowed (with attribution). */
+  canCopyIntoClosedSource: boolean;
+  policy: CopyPolicy;
+  /** One short sentence an agent or a reader can act on. */
+  reason: string;
+}
+
+const PERMISSIVE: ReadonlySet<string> = new Set([
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "0BSD",
+  "Unlicense",
+  "Zlib",
+  "CC0-1.0",
+]);
+const WEAK_COPYLEFT: ReadonlySet<string> = new Set([
+  "LGPL-2.0",
+  "LGPL-2.1",
+  "LGPL-3.0",
+  "MPL-2.0",
+  "EPL-2.0",
+]);
+const COPYLEFT: ReadonlySet<string> = new Set(["GPL-2.0", "GPL-3.0"]);
+const NETWORK_COPYLEFT: ReadonlySet<string> = new Set(["AGPL-3.0", "SSPL-1.0"]);
+
+/** `GPL-3.0-only`, `AGPL-3.0-or-later`, `GPL-2.0+` → their base SPDX id. */
+export function baseSpdx(licence: string): string {
+  return licence
+    .trim()
+    .replace(/-(only|or-later)$/i, "")
+    .replace(/\+$/, "");
+}
+
+/**
+ * Whether code from a product licensed `licence` (an SPDX id) may be copied into closed-source
+ * work. Conservative: anything not known to be permissive is false. LGPL/MPL/EPL are false too:
+ * copied (rather than linked) code stays under its licence, which is the caveat that matters here.
+ * Expressions with OR are true when any branch is permissive; AND/WITH need every part to be.
+ */
+export function copyVerdict(licence: string | null | undefined): CopyVerdict {
+  const id = (licence ?? "").trim();
+  if (!id || NOT_STATED.has(id.toUpperCase())) {
+    return {
+      canCopyIntoClosedSource: false,
+      policy: "unknown",
+      reason: "No licence stated: all rights reserved. Study it, do not copy its code.",
+    };
+  }
+  // Collapse whitespace first so the operator patterns below have no repeated quantifier to
+  // backtrack over (polynomial ReDoS on long runs of spaces).
+  const expr = (id.startsWith("(") && id.endsWith(")") ? id.slice(1, -1) : id)
+    .split(/\s/)
+    .filter(Boolean)
+    .join(" ");
+  if (/ OR /i.test(expr)) {
+    const options = expr.split(/ OR /i).map(copyVerdict);
+    return options.find((o) => o.canCopyIntoClosedSource) ?? options[0] ?? copyVerdict("");
+  }
+  if (/ (AND|WITH) /i.test(expr)) {
+    const parts = expr.split(/ (?:AND|WITH) /i);
+    const verdicts = parts.map((p, i) => (i > 0 && /exception/i.test(p) ? null : copyVerdict(p)));
+    const blocking = verdicts.find((v) => v && !v.canCopyIntoClosedSource);
+    return blocking ?? verdicts.find((v) => v) ?? copyVerdict("");
+  }
+  const base = baseSpdx(expr);
+  if (PERMISSIVE.has(base)) {
+    return {
+      canCopyIntoClosedSource: true,
+      policy: "permissive",
+      reason: `${base}: copying is allowed if you keep the copyright and licence notice.`,
+    };
+  }
+  if (WEAK_COPYLEFT.has(base)) {
+    return {
+      canCopyIntoClosedSource: false,
+      policy: "weak-copyleft",
+      reason: `${base}: copied code stays ${base} (and must be offered as source); rebuild it instead.`,
+    };
+  }
+  if (COPYLEFT.has(base)) {
+    return {
+      canCopyIntoClosedSource: false,
+      policy: "copyleft",
+      reason: `${base}: copying would make the whole product ${base}. Study the behaviour, write your own.`,
+    };
+  }
+  if (NETWORK_COPYLEFT.has(base)) {
+    return {
+      canCopyIntoClosedSource: false,
+      policy: "network-copyleft",
+      reason: `${base}: copying binds even a hosted product to publish its source. Study the behaviour, write your own.`,
+    };
+  }
+  return {
+    canCopyIntoClosedSource: false,
+    policy: "unknown",
+    reason: `${base}: not a licence we have classified. Treat it as no permission to copy.`,
+  };
+}
+
+/** The flag pages and agents show next to a product's source. */
+export function canCopyIntoClosedSource(licence: string | null | undefined): boolean {
+  return copyVerdict(licence).canCopyIntoClosedSource;
+}

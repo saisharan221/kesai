@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/twentyhq/twenty",
+  "tag": "twenty/v2.68.1",
+  "commit": "39f1800726f42361ac719098c9e96965cf490047",
+  "licence": "AGPL-3.0-only",
+  "licenceNotes": "LICENSE at the tag: AGPLv3 for most of the repo, with an additional Section 7 permission (Twenty Application Exception); files headed /* @license Enterprise */ are under the Twenty commercial licence; twenty-ui, twenty-shared, the SDKs/CLI and twenty-apps are MIT (their package.json and LICENSE say so)."
+}

@@ -1,0 +1,281 @@
+{
+  "behaviour": {
+    "passed": 3,
+    "total": 3,
+    "checks": [
+      {
+        "id": "tab-reaches-all",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "button-name",
+        "pass": true,
+        "kind": "axe"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.97,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.97
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 1134,
+            "h": 315
+          },
+          "original": {
+            "w": 1134,
+            "h": 315
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 1134,
+            "h": 315
+          },
+          "original": {
+            "w": 1134,
+            "h": 315
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-08T04:05:41.679Z",
+  "kitHash": "kh1:sha256:c9de2dc6c8703254d7b9718b9254c67fb0fd636874ff414d3bc3b615293111db",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/appsmith/query-tabs/kit-default-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/appsmith/query-tabs/kit-hover-light.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 0,
+      "total": 3,
+      "checks": [
+        {
+          "id": "tab-reaches-all",
+          "pass": false,
+          "note": "120 Tabs from the page start never enter it: focus stops at the last control before it",
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": false,
+          "note": "No outline or ring on the focused control",
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "axe button-name (critical): Buttons must have discernible text",
+          "kind": "axe"
+        }
+      ]
+    },
+    "against": "original",
+    "origin": "recorded",
+    "checkedAt": "2026-12-08T04:05:44.960Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=appsmith/query-tabs",
+      "checkedAt": "2026-12-08T04:05:41.679Z",
+      "kitHash": "kh1:sha256:c9de2dc6c8703254d7b9718b9254c67fb0fd636874ff414d3bc3b615293111db",
+      "behaviour": {
+        "passed": 3,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": true,
+            "observed": {
+              "stops": 4,
+              "reached": 4
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "button \"Response\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Collapse pane\"",
+                "visible": true
+              },
+              {
+                "name": "button \"Display on UI\"",
+                "visible": true
+              },
+              {
+                "name": "section \"Result rows\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": true,
+            "observed": {
+              "scanned": [
+                "default.light",
+                "hover.light"
+              ]
+            },
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 97,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.982,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1134,
+                "h": 315
+              },
+              "original": {
+                "w": 1134,
+                "h": 315
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.982,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 1134,
+                "h": 315
+              },
+              "original": {
+                "w": 1134,
+                "h": 315
+              }
+            },
+            "render": "kit-hover-light.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "tab, Response, selected, 1 control, position 2, set size 5"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, Collapse pane"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-08T04:05:44.943Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "recorded",
+      "url": "recorded in tools/sites/content/appsmith/site.json",
+      "checkedAt": "2026-12-08T04:05:44.960Z",
+      "behaviour": {
+        "passed": 0,
+        "total": 3,
+        "checks": [
+          {
+            "id": "tab-reaches-all",
+            "pass": false,
+            "note": "120 Tabs from the page start never enter it: focus stops at the last control before it",
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": false,
+            "note": "No outline or ring on the focused control",
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "axe button-name (critical): Buttons must have discernible text",
+            "kind": "axe"
+          }
+        ]
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "keys",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-08T03:17:41.079Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/triggerdotdev/trigger.dev",
+  "tag": "v4.9.3",
+  "commit": "8270e5615e561e8f4f6fa95d4f1742f803ded363",
+  "licence": "Apache-2.0",
+  "licenceNotes": "Root LICENSE is Apache-2.0 and covers apps/webapp. There is no ee/, enterprise/ or commercial/ directory and no enterprise licence header in the webapp at this commit."
+}

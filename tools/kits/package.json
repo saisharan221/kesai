@@ -1,0 +1,26 @@
+{
+  "name": "@cc/kits-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build-kits": "bun run src/build.ts",
+    "serve": "bun run src/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src",
+    "proof:shots": "bun run proof/screenshot.ts",
+    "proof:posters": "bun run proof/posters.ts"
+  },
+  "dependencies": {
+    "@cc/core": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cc/tsconfig": "workspace:*",
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "playwright": "^1.56.0",
+    "sharp": "^0.35.5",
+    "typescript": "catalog:"
+  }
+}

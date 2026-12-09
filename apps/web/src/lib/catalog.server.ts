@@ -1234,7 +1234,11 @@ export function getRootShellData(): Promise<RootShellData> {
           libraryCount: totalLibraries,
           previewCount: Number(previewTotals?.n ?? 0),
           previewLibraryCount,
-          compareSetCount: sets.length,
+          // Every type with a compare page (a ranked set, or live previews the page builds
+          // from), the same count /compare shows.
+          compareSetCount: [...byType.values()].filter(
+            (t) => t.compareCount > 0 || t.previewCount > 0,
+          ).length,
           popularSets: ranked.slice(0, 6).map((s) => ({
             type: s.type,
             label: s.label || typeLabel(s.type),

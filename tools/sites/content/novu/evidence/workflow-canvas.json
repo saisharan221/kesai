@@ -1,0 +1,240 @@
+{
+  "capturedAt": "2026-12-07T22:24:22.598Z",
+  "instance": {
+    "tag": "v3.21.0",
+    "commit": "e5d50580db82023e2e90b5bf46eacf6e08ccaf91"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/dashboard/src/components/workflow-editor/workflow-canvas.tsx",
+      "line": 181,
+      "component": "WorkflowCanvas",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/workflow-canvas.tsx#L181",
+      "text": "export const WorkflowCanvas = ({"
+    },
+    "tagged": {
+      "path": "apps/dashboard/src/components/workflow-editor/workflow-canvas.tsx",
+      "line": 202,
+      "component": "WorkflowCanvas",
+      "url": "https://github.com/novuhq/novu/blob/e5d50580db82023e2e90b5bf46eacf6e08ccaf91/apps/dashboard/src/components/workflow-editor/workflow-canvas.tsx#L202",
+      "element": "div",
+      "text": "<div className=\"relative h-full w-full\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "delay-step.workflow-canvas.default.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1033,
+        "w": 0.7569,
+        "h": 0.8956
+      },
+      "rect": {
+        "x": 0,
+        "y": 93,
+        "width": 1090,
+        "height": 806
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fafafa",
+        "share": 0.981,
+        "distance": 9
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "delay-step.workflow-canvas.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1102,
+        "w": 1,
+        "h": 0.8886
+      },
+      "rect": {
+        "x": 0,
+        "y": 93,
+        "width": 390,
+        "height": 750
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fcfcfc",
+        "share": 0.946,
+        "distance": 5
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "delay-step.workflow-canvas.hover.light.webp",
+      "box": {
+        "x": 0,
+        "y": 0.1033,
+        "w": 0.7569,
+        "h": 0.8956
+      },
+      "rect": {
+        "x": 0,
+        "y": 93,
+        "width": 1090,
+        "height": 806
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fafafa",
+        "share": 0.98,
+        "distance": 9
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-allowed-attr",
+        "impact": "critical",
+        "help": "Elements must only use supported ARIA attributes",
+        "nodes": 9,
+        "targets": [
+          "span[aria-controls=\"radix-_r_3p_\"]",
+          "span[aria-controls=\"radix-_r_3q_\"]",
+          "span[aria-controls=\"radix-_r_3r_\"]",
+          "span[aria-controls=\"radix-_r_3s_\"]",
+          "div[data-testid=\"in_app-node\"] > .pt-1.pl-6.-ml-6 > .scale-100.duration-500[data-kesai-component=\"AnimationStepWrapper\"] > .w-\\[300px\\].duration-500.bg-neutral-alpha-200"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 5,
+        "targets": [
+          ".react-flow__node-trigger",
+          ".react-flow__node-in_app",
+          ".react-flow__node-delay",
+          ".react-flow__node-email",
+          ".react-flow__node-sms"
+        ]
+      }
+    ],
+    "passes": 15,
+    "incomplete": 2,
+    "checkedAt": "2026-12-07T22:24:14.525Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#0e121b"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "806px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1090px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T22:24:14.600Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0.0004,
+          "w": 1,
+          "h": 0.9996
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/delay-step.workflow-canvas.keys.light.webm",
+      "frames": [
+        "recordings/delay-step.workflow-canvas.keys.01.light.webp",
+        "recordings/delay-step.workflow-canvas.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5080
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Development"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T22:24:22.598Z"
+  },
+  "refusedHosts": [
+    "fonts.googleapis.com",
+    "use.typekit.net"
+  ]
+}

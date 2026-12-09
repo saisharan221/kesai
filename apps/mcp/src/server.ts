@@ -44,6 +44,13 @@ import {
 } from "./feedback.ts";
 import { REFERENCE_RESOURCE_URIS, REFERENCE_TOOL_NAMES, registerReferences } from "./references.ts";
 import { emptySites, registerSiteTools, SITE_TOOL_NAMES, type SitesProvider } from "./sites.ts";
+import {
+  registerTeardownTools,
+  TEARDOWN_INSTRUCTIONS,
+  TEARDOWN_PROMPT_NAMES,
+  TEARDOWN_RESOURCE_URIS,
+  TEARDOWN_TOOL_NAMES,
+} from "./teardowns/tools.ts";
 
 export const SERVER_VERSION = "0.1.0";
 
@@ -55,6 +62,7 @@ export const TOOL_NAMES = [
   "get_library",
   "get_shortlist",
   ...SITE_TOOL_NAMES,
+  ...TEARDOWN_TOOL_NAMES,
   ...REFERENCE_TOOL_NAMES,
   ...DESIGN_TOOL_NAMES,
   ...FEEDBACK_TOOL_NAMES,
@@ -66,9 +74,14 @@ export const RESOURCE_URIS = [
   "kesai://component/{lib}/{item}",
   ...REFERENCE_RESOURCE_URIS,
   ...DESIGN_RESOURCE_URIS,
+  ...TEARDOWN_RESOURCE_URIS,
 ] as const;
 
-export const PROMPT_NAMES = ["pick_component", ...DESIGN_PROMPT_NAMES] as const;
+export const PROMPT_NAMES = [
+  "pick_component",
+  ...DESIGN_PROMPT_NAMES,
+  ...TEARDOWN_PROMPT_NAMES,
+] as const;
 
 export interface ServerDeps {
   catalog: CatalogProvider;
@@ -712,7 +725,7 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     {
       // One line for all UI work: the playbook routes agents to find_references, so
       // REFERENCE_INSTRUCTIONS would repeat it.
-      instructions: `${INSTRUCTIONS}\n${DESIGN_INSTRUCTIONS}`,
+      instructions: `${INSTRUCTIONS}\n${TEARDOWN_INSTRUCTIONS}\n${DESIGN_INSTRUCTIONS}`,
       // Workers forbid `eval`/`new Function`, so never fall back to AJV code generation.
       jsonSchemaValidator: new CfWorkerJsonSchemaValidator(),
       maxToolInputElements: 256,
@@ -1359,6 +1372,12 @@ export function createMcpServer(deps: ServerDeps): McpServer {
     clientId: deps.clientId,
     userAgent: deps.userAgent,
     onFeedback: deps.onFeedback,
+  });
+  registerTeardownTools(server, {
+    sites: deps.sites ?? emptySites,
+    catalog,
+    site,
+    ...(deps.fetch ? { fetch: deps.fetch as typeof fetch } : {}),
   });
 
   return server;

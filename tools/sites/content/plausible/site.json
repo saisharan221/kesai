@@ -111,7 +111,9 @@
           "builtWith": null,
           "notes": "Row of metric tiles: small caps label, large number and a coloured change arrow; the selected tile drives the chart.",
           "status": "hidden",
-          "review": "Metric tiles that act as tabs; the tab previews are ordinary tab bars.",
+          "review": {
+            "note": "Metric tiles that act as tabs; the tab previews are ordinary tab bars."
+          },
           "matches": [
             { "id": "react-aria-components/tabs", "score": 0.612 },
             { "id": "heroui/tabs", "score": 0.554 },
@@ -131,7 +133,9 @@
           "builtWith": null,
           "notes": "Single indigo line with a soft gradient fill, light grid lines, dates along the bottom.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -272,7 +276,9 @@
           },
           "notes": "Menu of preset periods in groups with dividers, keyboard shortcut chips on the right, a check on the active item.",
           "status": "draft",
-          "review": "No live previews of this type on Kesai yet; approve once matches exist.",
+          "review": {
+            "note": "No live previews of this type on Kesai yet; approve once matches exist."
+          },
           "matches": []
         },
         {
@@ -290,7 +296,9 @@
           },
           "notes": "Quiet button with a calendar icon and the current period.",
           "status": "hidden",
-          "review": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead.",
+          "review": {
+            "note": "Only two button previews exist and one is a decorative shimmer effect, so the matches would mislead."
+          },
           "matches": [
             { "id": "magicui/shiny-button-demo", "score": 0.502 },
             { "id": "shadcn/button", "score": 0.38 }
@@ -481,7 +489,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Two of the three closest previews are docks, not top navigation bars.",
+          "review": {
+            "note": "Two of the three closest previews are docks, not top navigation bars."
+          },
           "matches": [
             { "id": "esuiss/navbar-demo", "score": 0.662 },
             { "id": "glint-ui/drop-nav", "score": 0.6 },

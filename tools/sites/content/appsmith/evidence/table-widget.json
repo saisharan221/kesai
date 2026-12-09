@@ -1,0 +1,284 @@
+{
+  "capturedAt": "2026-12-08T03:22:25.065Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/widgets/TableWidgetV2/component/Table.tsx",
+      "line": 90,
+      "component": "Table",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/widgets/TableWidgetV2/component/Table.tsx#L90",
+      "text": "export function Table(props: TableProps) {"
+    },
+    "tagged": {
+      "path": "app/client/src/widgets/TableWidgetV2/component/Table.tsx",
+      "line": 354,
+      "component": "Table",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/widgets/TableWidgetV2/component/Table.tsx#L354",
+      "element": "div",
+      "text": "<div className={getTableWrapClassName} ref={tableWrapperRef}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "viewer.table-widget.default.light.webp",
+      "box": {
+        "x": 0.0111,
+        "y": 0.1378,
+        "w": 0.5904,
+        "h": 0.8622
+      },
+      "rect": {
+        "x": 16,
+        "y": 124,
+        "width": 850.1875,
+        "height": 790
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.87,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "viewer.table-widget.default.phone.webp",
+      "box": {
+        "x": 0.041,
+        "y": 0.1469,
+        "w": 0.5393,
+        "h": 0.8531
+      },
+      "rect": {
+        "x": 16,
+        "y": 124,
+        "width": 210.34375,
+        "height": 790
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.728,
+        "distance": 0
+      }
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "file": "viewer.table-widget.selected.light.webp",
+      "box": {
+        "x": 0.0111,
+        "y": 0.1378,
+        "w": 0.5904,
+        "h": 0.8622
+      },
+      "rect": {
+        "x": 16,
+        "y": 124,
+        "width": 850.1875,
+        "height": 790
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.87,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "help": "Certain ARIA roles must contain particular children",
+        "nodes": 2,
+        "targets": [
+          ".table",
+          "div[role=\"rowgroup\"]"
+        ]
+      },
+      {
+        "id": "aria-required-parent",
+        "impact": "critical",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "nodes": 155,
+        "targets": [
+          ".sc-hJEbIy",
+          "div[role=\"rowgroup\"]",
+          ".td[data-rowindex=\"0\"][data-colindex=\"0\"]",
+          ".td[data-rowindex=\"0\"][data-colindex=\"1\"]",
+          ".td[data-rowindex=\"0\"][data-colindex=\"2\"]"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 19,
+        "targets": [
+          ".t--table-filter-toggle-btn > .action-title[data-kesai-component=\"ActionItem\"]",
+          ".t--table-download-btn > .action-title[data-kesai-component=\"ActionItem\"]",
+          "div[data-rowindex=\"0\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .cnFHXM.sc-beLmPa > .sc-bSdWI.flISQQ > .sc-bdZMFl.iBbFjR.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-iSnWHG.eVGlvD > .bp3-button-text",
+          "div[data-rowindex=\"1\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .cnFHXM.sc-beLmPa > .sc-bSdWI.flISQQ > .sc-bdZMFl.iBbFjR.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-iSnWHG.eVGlvD > .bp3-button-text",
+          "div[data-rowindex=\"2\"][data-colindex=\"8\"][data-sticky-td=\"true\"] > .cnFHXM.sc-beLmPa > .sc-bSdWI.flISQQ > .sc-bdZMFl.iBbFjR.t--table-cell-tooltip-target > .gmvBxn.sc-cTVMo > .bUAtKU.sc-iSnWHG.eVGlvD > .bp3-button-text"
+        ]
+      },
+      {
+        "id": "landmark-unique",
+        "impact": "moderate",
+        "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+        "nodes": 1,
+        "targets": [
+          ".simplebar-content-wrapper[role=\"region\"][aria-label=\"scrollable content\"]"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "help": "Interactive controls must not be nested",
+        "nodes": 17,
+        "targets": [
+          ".selected-row",
+          ".even-row.t--virtual-row[data-rowindex=\"1\"]",
+          ".odd-row.t--virtual-row[data-rowindex=\"2\"]",
+          ".even-row.t--virtual-row[data-rowindex=\"3\"]",
+          ".odd-row.t--virtual-row[data-rowindex=\"4\"]"
+        ]
+      }
+    ],
+    "passes": 22,
+    "incomplete": 0,
+    "checkedAt": "2026-12-08T03:21:47.306Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "790px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "850.2px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "transform, width, height",
+        "durationMs": 100,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-08T03:21:47.323Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/viewer.table-widget.keys.light.webm",
+      "frames": [
+        "recordings/viewer.table-widget.keys.01.light.webp",
+        "recordings/viewer.table-widget.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21311
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T03:22:25.065Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

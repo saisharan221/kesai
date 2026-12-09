@@ -1,0 +1,29 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dropdown-menu"
+  },
+  "registryUrl": "http://localhost:3421/r/docmost/page-actions-menu.json",
+  "registryPath": "r/docmost/page-actions-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/docmost/page-actions-menu.json",
+  "files": [
+    "components/docmost-page-actions-menu.tsx",
+    "tests/docmost-page-actions-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-required-children",
+      "note": "The menu holds only menu items and separators; the page details sit outside it. Docmost's menu has other children."
+    }
+  ],
+  "credit": "Behaviour modelled on Docmost (AGPL-3.0); no Docmost code",
+  "wiring": "Works unwired: <PageActionsMenu />. Rows dispatch kesai:run and call onRun; pass actions, fullWidth/onFullWidthChange and the page details.",
+  "theme": "Light and dark looks as scoped --kdpa-* variables; dark follows .dark on <html>.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/docmost/page-actions-menu.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:d397a15ea707601a4880651e402a0c9a4c537910e4d0dbe8b586c8eab7640cb0"
+}

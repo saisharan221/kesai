@@ -1,0 +1,33 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/langfuse/column-menu.json",
+  "registryPath": "r/langfuse/column-menu.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/langfuse/column-menu.json",
+  "files": [
+    "components/langfuse-ui.tsx",
+    "components/langfuse-column-menu.tsx",
+    "tests/langfuse-column-menu.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Columns."
+    }
+  ],
+  "credit": "From Langfuse v4.94.0 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Pass your table's columns and toggle them in onToggle.",
+  "theme": "Langfuse's zinc tokens as --color-lf-* theme entries over --lf-* values (light, and .dark); IBM Plex Sans and Mono.",
+  "sourceFiles": [
+    "web/src/components/table/DataTableColumnVisibilityFilter.tsx"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "default",
+      "licence": "MIT",
+      "note": "Langfuse's ui components started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:14bbb93f71b6e2010d1b08d1509b41cc1cbbc31821054ea017f46b488bb016cf"
+}

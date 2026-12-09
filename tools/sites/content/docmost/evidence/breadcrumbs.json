@@ -1,0 +1,277 @@
+{
+  "capturedAt": "2026-12-07T14:13:29.503Z",
+  "instance": {
+    "tag": "v0.98.1",
+    "commit": "b1008701d2902a4189f411e274a337f600aee8fe"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/client/src/features/page/components/breadcrumbs/breadcrumb.tsx",
+      "line": 33,
+      "component": "Breadcrumb",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/components/breadcrumbs/breadcrumb.tsx#L33",
+      "text": "export default function Breadcrumb() {"
+    },
+    "tagged": {
+      "path": "apps/client/src/features/page/components/breadcrumbs/breadcrumb.tsx",
+      "line": 181,
+      "component": "Breadcrumb",
+      "url": "https://github.com/docmost/docmost/blob/b1008701d2902a4189f411e274a337f600aee8fe/apps/client/src/features/page/components/breadcrumbs/breadcrumb.tsx#L181",
+      "element": "nav",
+      "text": "<nav aria-label={t(\"Breadcrumb\")} className={classes.breadcrumbDiv}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "navigation.breadcrumbs.default.light.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.0496,
+        "w": 0.3134,
+        "h": 0.0508
+      },
+      "rect": {
+        "x": 332,
+        "y": 56.65625,
+        "width": 427.3125,
+        "height": 21.6875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.837,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "navigation.breadcrumbs.default.dark.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.0496,
+        "w": 0.3134,
+        "h": 0.0508
+      },
+      "rect": {
+        "x": 332,
+        "y": 56.65625,
+        "width": 427.3125,
+        "height": 21.6875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.839,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "navigation.breadcrumbs.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.0492,
+        "w": 0.1282,
+        "h": 0.0616
+      },
+      "rect": {
+        "x": 10,
+        "y": 53.5,
+        "width": 28,
+        "height": 28
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.911,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "navigation.breadcrumbs.hover.light.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.0496,
+        "w": 0.3134,
+        "h": 0.0508
+      },
+      "rect": {
+        "x": 332,
+        "y": 56.65625,
+        "width": 427.3125,
+        "height": 21.6875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.837,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "navigation.breadcrumbs.hover.dark.webp",
+      "box": {
+        "x": 0.2222,
+        "y": 0.0496,
+        "w": 0.3134,
+        "h": 0.0508
+      },
+      "rect": {
+        "x": 332,
+        "y": 56.65625,
+        "width": 427.3125,
+        "height": 21.6875
+      },
+      "background": {
+        "pass": true,
+        "measured": "#242424",
+        "observed": "#242424",
+        "share": 0.839,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus mark",
+      "pass": true,
+      "observed": [
+        {
+          "name": "a \"⚓ Harbour handbook\"",
+          "visible": true
+        },
+        {
+          "name": "a \"📻 Radio procedure\"",
+          "visible": true
+        },
+        {
+          "name": "a \"🆘 Distress calls\"",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "current-page-exposed",
+      "check": "The current page is marked in the breadcrumbs",
+      "pass": true,
+      "observed": {
+        "current": "🆘 Distress calls"
+      }
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 9,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T14:13:23.770Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24.8px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#000000"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "21.7px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "427.3px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c9c9c9",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T14:13:23.805Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0402,
+          "y": 0.3144,
+          "w": 0.9196,
+          "h": 0.3655
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0402,
+          "y": 0.3144,
+          "w": 0.9196,
+          "h": 0.3655
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/navigation.breadcrumbs.keys.light.webm",
+      "frames": [
+        "recordings/navigation.breadcrumbs.keys.01.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Into the part"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 3532
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-07T14:13:29.503Z"
+  },
+  "refusedHosts": []
+}

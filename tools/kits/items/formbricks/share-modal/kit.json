@@ -1,0 +1,44 @@
+{
+  "site": "formbricks",
+  "screen": "summary",
+  "part": "share-modal",
+  "title": "Formbricks-style distribute dialog",
+  "description": "The survey sharing dialog: a channel list on the left, and the anonymous link with its switches, copy, preview and help rows on the right. A named modal dialog that traps focus, closes on Escape and returns focus to its button.",
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "dialog"
+  },
+  "credit": "Behaviour modelled on Formbricks (AGPL-3.0); no Formbricks code",
+  "fixes": [
+    {
+      "check": "escape-closes",
+      "note": "Escape closes the dialog; the original did not."
+    },
+    {
+      "check": "escape-restores-focus",
+      "note": "Focus returns to the Distribute button; the original lost it."
+    }
+  ],
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/formbricks/share-modal.md",
+    "builderSawSource": false
+  },
+  "dependencies": ["@radix-ui/react-dialog@^1.1.6", "lucide-react"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "formbricks-share-modal.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "share-modal.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/share-modal.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Works unwired: <ShareModal />. Pass url; Copy dispatches kesai:run and calls onCopy(url).",
+  "theme": "Light only, like the product."
+}

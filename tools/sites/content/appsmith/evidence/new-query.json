@@ -1,0 +1,209 @@
+{
+  "capturedAt": "2026-12-08T03:05:10.190Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx",
+      "line": 21,
+      "component": "AddQuery",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx#L21",
+      "text": "const AddQuery = () => {"
+    },
+    "tagged": {
+      "path": "app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx",
+      "line": 41,
+      "component": "AddQuery",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/pages/AppIDE/components/QueryAdd/QueryAddView.tsx#L41",
+      "element": "Flex",
+      "text": "<Flex",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "new-query.new-query.default.light.webp",
+      "box": {
+        "x": 0.3972,
+        "y": 0.17,
+        "w": 0.4167,
+        "h": 0.2856
+      },
+      "rect": {
+        "x": 584,
+        "y": 165,
+        "width": 576,
+        "height": 233
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.965,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "new-query.new-query.hover.light.webp",
+      "box": {
+        "x": 0.3972,
+        "y": 0.17,
+        "w": 0.4167,
+        "h": 0.2856
+      },
+      "rect": {
+        "x": 584,
+        "y": 165,
+        "width": 576,
+        "height": 233
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.965,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": false,
+      "note": "120 Tabs from the page start never enter it: focus stops at the last control before it"
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-required-parent",
+        "impact": "critical",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "nodes": 5,
+        "targets": [
+          ".t--datasoucre-create-option-bindery_db",
+          ".entity-group.ePwIbH[data-kesai-component=\"Box\"] > .sc-kxtuKG.kgAGSN[data-rightcontrolvisibility=\"always\"]",
+          ".t--datasoucre-create-option-rest_api",
+          ".t--datasoucre-create-option-graphql_api",
+          ".t--datasoucre-create-option-new_curl_import"
+        ]
+      }
+    ],
+    "passes": 9,
+    "incomplete": 0,
+    "checkedAt": "2026-12-08T03:04:28.753Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "0px 0px 8px"
+      },
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "12px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "233px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "576px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T03:04:28.803Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0304,
+          "y": 0.0677,
+          "w": 0.9391,
+          "h": 0.8608
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/new-query.new-query.keys.light.webm",
+      "frames": [
+        "recordings/new-query.new-query.keys.01.light.webp",
+        "recordings/new-query.new-query.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "Next control"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 23363
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-08T03:05:10.190Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

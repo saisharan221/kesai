@@ -1,0 +1,11 @@
+# MongoDB 8.2 (8.0 refuses to start on this Docker kernel, SERVER-121912) as a single-node replica set, loopback only, memory-limited.
+name: kesai-rocketchat
+services:
+  mongo:
+    image: mongo:8.2
+    command: ["--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["127.0.0.1:27130:27017"]
+    mem_limit: 1g
+    volumes: ["data:/data/db"]
+volumes:
+  data:

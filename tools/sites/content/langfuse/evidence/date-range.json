@@ -1,0 +1,310 @@
+{
+  "capturedAt": "2026-12-07T19:53:01.556Z",
+  "instance": {
+    "tag": "v4.94.0",
+    "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9"
+  },
+  "source": {
+    "chosen": {
+      "path": "web/src/components/date-picker.tsx",
+      "line": 83,
+      "component": "TimeRangePicker",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/date-picker.tsx#L83",
+      "text": "export function TimeRangePicker({"
+    },
+    "tagged": {
+      "path": "web/src/components/date-picker.tsx",
+      "line": 398,
+      "component": "TimeRangePicker",
+      "url": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/components/date-picker.tsx#L398",
+      "element": "div",
+      "text": "<div className=\"p-1\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "date-range.date-range.default.light.webp",
+      "box": {
+        "x": 0.8,
+        "y": 0.0459,
+        "w": 0.2,
+        "h": 0.3667
+      },
+      "rect": {
+        "x": 1152,
+        "y": 41.33333206176758,
+        "width": 288,
+        "height": 330.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.949,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "date-range.date-range.default.dark.webp",
+      "box": {
+        "x": 0.8,
+        "y": 0.0459,
+        "w": 0.2,
+        "h": 0.3667
+      },
+      "rect": {
+        "x": 1152,
+        "y": 41.33333206176758,
+        "width": 288,
+        "height": 330.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f1f1f",
+        "observed": "#1f1f1f",
+        "share": 0.933,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "date-range.date-range.hover.light.webp",
+      "box": {
+        "x": 0.8,
+        "y": 0.0459,
+        "w": 0.2,
+        "h": 0.3667
+      },
+      "rect": {
+        "x": 1152,
+        "y": 41.33333206176758,
+        "width": 288,
+        "height": 330.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.948,
+        "distance": 3
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "date-range.date-range.hover.dark.webp",
+      "box": {
+        "x": 0.8,
+        "y": 0.0459,
+        "w": 0.2,
+        "h": 0.3667
+      },
+      "rect": {
+        "x": 1152,
+        "y": 41.33333206176758,
+        "width": 288,
+        "height": 330.0000114440918
+      },
+      "background": {
+        "pass": true,
+        "measured": "#1f1f1f",
+        "observed": "#1f1f1f",
+        "share": 0.846,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-moves-focus",
+      "check": "Opening it from the keyboard moves focus into it",
+      "pass": true
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back on the trigger",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "Tab never landed on a control inside the part"
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          "#radix-_r_6s_"
+        ]
+      }
+    ],
+    "passes": 8,
+    "incomplete": 1,
+    "checkedAt": "2026-12-07T19:52:49.765Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "6px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "24px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#27272a"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #e4e4e7"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "330px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "288px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#b3b3b3",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#1f1f1f",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #333333",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "animation enter",
+        "durationMs": 150,
+        "easing": "ease",
+        "trigger": "mount"
+      }
+    ],
+    "checkedAt": "2026-12-07T19:52:49.818Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/date-range.date-range.keys.light.webm",
+      "frames": [
+        "recordings/date-range.date-range.keys.01.light.webp",
+        "recordings/date-range.date-range.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "note": "First move"
+        },
+        {
+          "key": "Tab",
+          "note": "On from there"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8404
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "ArrowDown",
+        "spoken": []
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Collapse sidebar, 1 control, expanded"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T19:53:01.555Z"
+  },
+  "refusedHosts": [
+    "img.shields.io"
+  ]
+}

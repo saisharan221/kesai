@@ -1,0 +1,238 @@
+{
+  "capturedAt": "2026-12-08T03:05:43.367Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/components/common/Card.tsx",
+      "line": 377,
+      "component": "Card",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/common/Card.tsx#L377",
+      "text": "function Card({"
+    },
+    "tagged": {
+      "path": "app/client/src/components/common/Card.tsx",
+      "line": 171,
+      "component": "NameWrapper",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/components/common/Card.tsx#L171",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "workspace.app-cards.default.light.webp",
+      "box": {
+        "x": 0.1778,
+        "y": 0.0533,
+        "w": 0.8222,
+        "h": 0.3322
+      },
+      "rect": {
+        "x": 256,
+        "y": 48,
+        "width": 1184,
+        "height": 299
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.776,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "workspace.app-cards.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.128,
+        "w": 1,
+        "h": 0.6949
+      },
+      "rect": {
+        "x": 0,
+        "y": 108,
+        "width": 390,
+        "height": 586.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.429,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "workspace.app-cards.hover.light.webp",
+      "box": {
+        "x": 0.1778,
+        "y": 0.0533,
+        "w": 0.8222,
+        "h": 0.3322
+      },
+      "rect": {
+        "x": 256,
+        "y": 48,
+        "width": 1184,
+        "height": 299
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.78,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 4,
+        "targets": [
+          "#radix-28",
+          "#radix-33",
+          "#radix-35",
+          "#radix-37"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "#radix-27 > .gpubPz.sc-hLBbgP.ads-v2-button__content > .ads-v2-button__content-children[data-kesai-component=\"Button\"]"
+        ]
+      }
+    ],
+    "passes": 8,
+    "incomplete": 1,
+    "checkedAt": "2026-12-08T03:05:36.774Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "0px 24px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "299px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1184px"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-08T03:05:36.787Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/workspace.app-cards.keys.light.webm",
+      "frames": [
+        "recordings/workspace.app-cards.keys.01.light.webp",
+        "recordings/workspace.app-cards.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 4468
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Logo"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "textbox, Search, placeholder Search"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T03:05:43.367Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

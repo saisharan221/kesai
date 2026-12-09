@@ -1,0 +1,225 @@
+{
+  "capturedAt": "2026-12-08T03:24:41.270Z",
+  "instance": {
+    "tag": "v2.7.3",
+    "commit": "a3f40ad93fcd8c0998627a9afb503a4a201c2b7a"
+  },
+  "source": {
+    "chosen": {
+      "path": "app/client/src/widgets/JSONFormWidget/component/index.tsx",
+      "line": 120,
+      "component": "JSONFormComponent",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/widgets/JSONFormWidget/component/index.tsx#L120",
+      "text": "function JSONFormComponent<TValues>("
+    },
+    "tagged": {
+      "path": "app/client/src/widgets/JSONFormWidget/component/index.tsx",
+      "line": 214,
+      "component": "JSONFormComponent",
+      "url": "https://github.com/appsmithorg/appsmith/blob/a3f40ad93fcd8c0998627a9afb503a4a201c2b7a/app/client/src/widgets/JSONFormWidget/component/index.tsx#L214",
+      "element": "StyledContainer",
+      "text": "<StyledContainer backgroundColor={backgroundColor} {...styleProps}>",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "viewer.record-form.default.light.webp",
+      "box": {
+        "x": 0.6085,
+        "y": 0.06,
+        "w": 0.3874,
+        "h": 0.94
+      },
+      "rect": {
+        "x": 876.1875,
+        "y": 54,
+        "width": 557.8125,
+        "height": 860
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#ffffff",
+        "share": 0.979,
+        "distance": 9
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "viewer.record-form.default.phone.webp",
+      "box": {
+        "x": 0.606,
+        "y": 0.064,
+        "w": 0.3786,
+        "h": 0.936
+      },
+      "rect": {
+        "x": 236.34375,
+        "y": 54,
+        "width": 147.65625,
+        "height": 860
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#ffffff",
+        "share": 0.914,
+        "distance": 9
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "viewer.record-form.filled.light.webp",
+      "box": {
+        "x": 0.6085,
+        "y": 0.06,
+        "w": 0.3874,
+        "h": 0.94
+      },
+      "rect": {
+        "x": 876.1875,
+        "y": 54,
+        "width": 557.8125,
+        "height": 860
+      },
+      "background": {
+        "pass": true,
+        "measured": "#f8fafc",
+        "observed": "#ffffff",
+        "share": 0.973,
+        "distance": 9
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches-all",
+      "check": "Tab reaches the controls in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": false,
+      "note": "No outline or ring on the focused control"
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": 13,
+    "incomplete": 0,
+    "checkedAt": "2026-12-08T03:24:03.654Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#4c5664"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "860px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "557.8px"
+      }
+    ],
+    "motion": [
+      {
+        "element": "root",
+        "property": "transform, width, height",
+        "durationMs": 100,
+        "easing": "ease",
+        "trigger": "state change"
+      }
+    ],
+    "checkedAt": "2026-12-08T03:24:03.670Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0.0003,
+          "y": 0,
+          "w": 0.9997,
+          "h": 1
+        },
+        "variant": "light"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/viewer.record-form.keys.light.webm",
+      "frames": [
+        "recordings/viewer.record-form.keys.01.light.webp",
+        "recordings/viewer.record-form.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 21197
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-08T03:24:41.270Z"
+  },
+  "refusedHosts": [
+    "pkg.betterbugs.io"
+  ]
+}

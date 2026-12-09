@@ -1,0 +1,742 @@
+{
+  "capturedAt": "2026-12-08T00:33:04.429Z",
+  "instance": {
+    "tag": "9.1.0",
+    "commit": "e206626ed35f1f72b23fc00418ae5054187b3340"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/ui-emoji-picker/src/components/EmojiPicker.tsx",
+      "line": 37,
+      "component": "EmojiPicker",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-emoji-picker/src/components/EmojiPicker.tsx#L37",
+      "text": "const EmojiPicker = ({ reference, onClose, onPickEmoji, onAddCustomEmoji }: EmojiPickerProps) => {"
+    },
+    "tagged": {
+      "path": "packages/ui-emoji-picker/src/components/EmojiPicker.tsx",
+      "line": 205,
+      "component": "EmojiPicker",
+      "url": "https://github.com/RocketChat/Rocket.Chat/blob/e206626ed35f1f72b23fc00418ae5054187b3340/packages/ui-emoji-picker/src/components/EmojiPicker.tsx#L205",
+      "element": "TextInput",
+      "text": "<TextInput",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "emoji-picker.emoji-picker.default.light.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 304,
+        "y": 300,
+        "width": 342,
+        "height": 482
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.801,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "emoji-picker.emoji-picker.default.dark.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 304,
+        "y": 300,
+        "width": 342,
+        "height": 482
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262931",
+        "observed": "#262931",
+        "share": 0.686,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "emoji-picker.emoji-picker.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0.4194,
+        "w": 1,
+        "h": 0.5806
+      },
+      "rect": {
+        "x": 0,
+        "y": 354,
+        "width": 390,
+        "height": 490
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.838,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "emoji-picker.emoji-picker.filled.light.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 304,
+        "y": 300,
+        "width": 342,
+        "height": 482
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.935,
+        "distance": 2
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "emoji-picker.emoji-picker.filled.dark.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 304,
+        "y": 300,
+        "width": 342,
+        "height": 482
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262931",
+        "observed": "#262931",
+        "share": 0.822,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "emoji-picker.emoji-picker.hover.light.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 304,
+        "y": 300,
+        "width": 342,
+        "height": 482
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.763,
+        "distance": 2
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "emoji-picker.emoji-picker.hover.dark.webp",
+      "box": {
+        "x": 0.2111,
+        "y": 0.3333,
+        "w": 0.2375,
+        "h": 0.5356
+      },
+      "rect": {
+        "x": 304,
+        "y": 300,
+        "width": 342,
+        "height": 482
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262931",
+        "observed": "#262931",
+        "share": 0.646,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "open-focuses-input",
+      "check": "Opening moves focus to the search field",
+      "pass": true,
+      "observed": {
+        "tag": "input",
+        "name": "Search",
+        "inPart": true,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes it",
+      "pass": true
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "After Escape, focus is back where it opened from",
+      "pass": false,
+      "note": "Focus was on the trigger before Enter; after Escape it went to the document body",
+      "observed": {
+        "tag": "body",
+        "name": "",
+        "inPart": false,
+        "isTrigger": false
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every Tab stop shows a focus ring",
+      "pass": true,
+      "observed": [
+        {
+          "name": "button \"Frequently used\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Smileys & People\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Animals & Nature\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Food & Drink\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Activity\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Travel & Places\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Objects\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Symbols\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Flags\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Custom\"",
+          "visible": true
+        },
+        {
+          "name": "button \"grinning\"",
+          "visible": true
+        },
+        {
+          "name": "button \"smiley\"",
+          "visible": true
+        },
+        {
+          "name": "button \"smile\"",
+          "visible": true
+        },
+        {
+          "name": "button \"grin\"",
+          "visible": true
+        },
+        {
+          "name": "button \"laughing\"",
+          "visible": true
+        },
+        {
+          "name": "button \"sweat_smile\"",
+          "visible": true
+        },
+        {
+          "name": "button \"rofl\"",
+          "visible": true
+        },
+        {
+          "name": "button \"joy\"",
+          "visible": true
+        },
+        {
+          "name": "button \"slight_smile\"",
+          "visible": true
+        },
+        {
+          "name": "button \"upside_down\"",
+          "visible": true
+        },
+        {
+          "name": "button \"melting_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"wink\"",
+          "visible": true
+        },
+        {
+          "name": "button \"blush\"",
+          "visible": true
+        },
+        {
+          "name": "button \"innocent\"",
+          "visible": true
+        },
+        {
+          "name": "button \"smiling_face_with_3_hearts\"",
+          "visible": true
+        },
+        {
+          "name": "button \"heart_eyes\"",
+          "visible": true
+        },
+        {
+          "name": "button \"star_struck\"",
+          "visible": true
+        },
+        {
+          "name": "button \"kissing_heart\"",
+          "visible": true
+        },
+        {
+          "name": "button \"kissing\"",
+          "visible": true
+        },
+        {
+          "name": "button \"relaxed\"",
+          "visible": true
+        },
+        {
+          "name": "button \"kissing_closed_eyes\"",
+          "visible": true
+        },
+        {
+          "name": "button \"kissing_smiling_eyes\"",
+          "visible": true
+        },
+        {
+          "name": "button \"smiling_face_with_tear\"",
+          "visible": true
+        },
+        {
+          "name": "button \"yum\"",
+          "visible": true
+        },
+        {
+          "name": "button \"stuck_out_tongue\"",
+          "visible": true
+        },
+        {
+          "name": "button \"stuck_out_tongue_winking_eye\"",
+          "visible": true
+        },
+        {
+          "name": "button \"zany_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"stuck_out_tongue_closed_eyes\"",
+          "visible": true
+        },
+        {
+          "name": "button \"money_mouth\"",
+          "visible": true
+        },
+        {
+          "name": "button \"hugging\"",
+          "visible": true
+        },
+        {
+          "name": "button \"face_with_hand_over_mouth\"",
+          "visible": true
+        },
+        {
+          "name": "button \"face_with_open_eyes_and_hand_over_mouth\"",
+          "visible": true
+        },
+        {
+          "name": "button \"face_with_peeking_eye\"",
+          "visible": true
+        },
+        {
+          "name": "button \"shushing_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"thinking\"",
+          "visible": true
+        },
+        {
+          "name": "button \"saluting_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"zipper_mouth\"",
+          "visible": true
+        },
+        {
+          "name": "button \"face_with_raised_eyebrow\"",
+          "visible": true
+        },
+        {
+          "name": "button \"neutral_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"expressionless\"",
+          "visible": true
+        },
+        {
+          "name": "button \"no_mouth\"",
+          "visible": true
+        },
+        {
+          "name": "button \"dotted_line_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"face_in_clouds\"",
+          "visible": true
+        },
+        {
+          "name": "button \"smirk\"",
+          "visible": true
+        },
+        {
+          "name": "button \"unamused\"",
+          "visible": true
+        },
+        {
+          "name": "button \"rolling_eyes\"",
+          "visible": true
+        },
+        {
+          "name": "button \"grimacing\"",
+          "visible": true
+        },
+        {
+          "name": "button \"face_exhaling\"",
+          "visible": true
+        },
+        {
+          "name": "button \"lying_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"shaking_face\"",
+          "visible": true
+        },
+        {
+          "name": "button \"head_shaking_horizontally\"",
+          "visible": true
+        },
+        {
+          "name": "button \"head_shaking_vertically\"",
+          "visible": true
+        },
+        {
+          "name": "button \"relieved\"",
+          "visible": true
+        },
+        {
+          "name": "button \"pensive\"",
+          "visible": true
+        },
+        {
+          "name": "button \"Add emoji\"",
+          "visible": true
+        },
+        {
+          "name": "button \"✋\"",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "nodes": 1,
+        "targets": [
+          "#emoji-list-category-recent"
+        ]
+      }
+    ],
+    "passes": 24,
+    "incomplete": 1,
+    "checkedAt": "2026-12-08T00:32:52.832Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "12px 0px"
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#2f343d"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #ebecef"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(47, 52, 61, 0.08) 0px 0px 2px 0px, rgba(47, 52, 61, 0.12) 0px 0px 12px 0px"
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "482px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "342px"
+      },
+      {
+        "element": "control",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui-emoji-picker/src/components/EmojiPicker.tsx",
+          "line": 211
+        }
+      },
+      {
+        "element": "control",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      {
+        "element": "control",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#1f2329"
+      },
+      {
+        "element": "control",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "control",
+        "property": "width",
+        "value": "256px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#c1c7d0",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#262931",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #2f343d",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(9, 9, 9, 0.3) 0px 0px 2px 0px, rgba(9, 9, 9, 0.45) 0px 0px 12px 0px",
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "property": "color",
+        "value": "#f2f3f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "control",
+        "property": "all",
+        "durationMs": 180,
+        "easing": "ease",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-08T00:32:52.859Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.0848,
+          "y": 0.0477,
+          "w": 0.7485,
+          "h": 0.0415
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "control",
+        "rect": {
+          "x": 0.0848,
+          "y": 0.0477,
+          "w": 0.7485,
+          "h": 0.0415
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-escape",
+      "file": "recordings/emoji-picker.emoji-picker.open-tab-escape.light.webm",
+      "frames": [
+        "recordings/emoji-picker.emoji-picker.open-tab-escape.01.light.webp",
+        "recordings/emoji-picker.emoji-picker.open-tab-escape.02.light.webp",
+        "recordings/emoji-picker.emoji-picker.open-tab-escape.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Enter",
+          "note": "Open it"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 8307
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-escape",
+    "steps": [
+      {
+        "key": "Enter",
+        "spoken": [
+          "button, Emoji",
+          "dialog, Emoji picker",
+          "textbox, Search, placeholder Search"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "tab, Frequently used, selected, position 1, set size 10"
+        ]
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-08T00:33:04.428Z"
+  },
+  "refusedHosts": []
+}

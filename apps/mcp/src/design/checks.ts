@@ -20,6 +20,8 @@ type Pair = [number, number];
 /** Shape of the JSON string returned by AUDIT_SCRIPT. Every field may be missing (self-report). */
 export interface AuditReport {
   v: string;
+  /** Reproduction surfaces ([data-kesai-reproduction]) the audit left out; share in ‰ of text. */
+  scope?: { reproduction?: { regions: number; names: string[]; share: number } };
   url: string;
   title: string;
   vp: { w: number; h: number };
@@ -108,7 +110,17 @@ export interface AuditReport {
     /** CSS-path examples keyed by rounded px radius. */
     radiusExamples?: Record<string, string[]>;
   };
-  spacing: { values: Pair[]; distinct: number; off4: number; off4Examples?: string[] };
+  /** `off`: the most-used values off the 4px grid, [px, uses]; `total`: all uses (audit/10). */
+  spacing: {
+    values: Pair[];
+    distinct: number;
+    off4: number;
+    off?: Pair[];
+    total?: number;
+    /** Every distinct value with its uses (audit/12). */
+    all?: Pair[];
+    off4Examples?: string[];
+  };
   frames: {
     n: number;
     nested: number;
@@ -145,8 +157,16 @@ export interface AuditReport {
     fails: number;
     greyOnTint: number;
     worst: { t: string; r: number; px: number }[];
+    /** APCA (W3 0.0.98G): text under Lc 45 (body) / Lc 30 (large or bold); share in ‰ (audit/12). */
+    apca?: { low: number; share: number; examples: string[] };
   };
-  targets: { n: number; under24: number; under44: number; examples: string[] };
+  targets: {
+    n: number;
+    under24: number;
+    under44: number;
+    examples: string[];
+    examples44?: string[];
+  };
   focus: {
     tested: number;
     none: number;
@@ -157,6 +177,8 @@ export interface AuditReport {
   };
   fold: {
     buttons: string[];
+    /** First-viewport `#section` links: [label, buttons in the section it jumps to] (audit v8). */
+    anchors: [string, string][];
     filled: number;
     headings: string[];
     firstControlY: number;
@@ -239,6 +261,17 @@ export interface AuditReport {
   truncation: { n: number; identity: number; examples: string[] };
   resources: { failed: number; examples: string[] };
   headings: { skipped: number; rhythm: number; stragglers: number; examples?: string[] };
+  /** Readability (audit v8): measure, label columns, repeats, empty-state truth, media, panels. */
+  read: {
+    measure: { over: number; max: number; examples: string[] };
+    labelGap: { rows: number; wide: number; max: number; examples: string[] };
+    repeats: { n: number; examples: string[] };
+    emptyClaims: { n: number; examples: string[] };
+    media: { bands: number; blur: number; examples: string[] };
+    panels: { crammed: number; examples: string[] };
+    disclosure: { n: number; vague: number; examples: string[] };
+    commands: { n: number; wraps: number; noCopy: number; examples: string[] };
+  };
   polish: {
     justified: number;
     cramped: number;
@@ -247,6 +280,66 @@ export interface AuditReport {
     wideTrack: number;
     halos: number;
     blobShapes: number;
+  };
+  /** Visual quality (audit/12): borders, rhythm, image scale, alignment, heading breaks, DOM order. */
+  quality?: {
+    ghostBorders: number;
+    ghostFields: number;
+    ghostExamples: string[];
+    rhythm: { gaps: number[]; near: number; examples: string[] };
+    thumbs: number;
+    thumbExamples: string[];
+    align: { near: number; examples: string[] };
+    headings: { widows: number; orphans: number; examples: string[] };
+    focusDom: { positiveTabindex: number; reordered: number; examples: string[] };
+  };
+  /** The screenshot probe (tools/design --probe / --matrix): real input and pixels. */
+  probe?: {
+    v: string;
+    reducedMotion: boolean;
+    /** Share of the control's pixels that change from rest, per state. */
+    states: {
+      tested: number;
+      deltas: {
+        desc: string;
+        kind: "button" | "link" | "field" | "tab";
+        hover: number;
+        focus: number;
+        active: number;
+      }[];
+    };
+    focusOrder: { stops: number; backward: number; examples: string[] };
+    focal: { candidates: number; top: { desc: string; share: number }[]; ratio: number | null };
+    blowout: { n: number; examples: string[] };
+    /** Stills ≥200×120 that are ≥98.5% one flat colour: an off-frame or failed capture. */
+    stills?: { checked: number; blank: number; examples: string[] };
+    motion: { n: number; examples: string[] } | null;
+  };
+  /** The design-lead gate (audit/12): defects a reviewer caught that earlier rules passed. */
+  gate?: {
+    /** h2s under 1.25× body (or, when ≥600 weight, under body + 2px). */
+    flatHeads: { n: number; same?: number; h2: number; body: number; examples: string[] };
+    /** Characters under 13px, with `size selector "text"` examples. */
+    sub13: { chars: number; examples: string[] };
+    /** Copyable text (code, or beside a Copy control) cut by its box. */
+    cutCopy: { n: number; examples: string[] };
+    cutCaptions: { n: number; examples: string[] };
+    /** Two images shown as a pair whose natural sizes differ by 1–30%. */
+    pairs: { n: number; examples: string[] };
+    /** Panels within 0.04 OKLCH L of what's behind them with no visible edge. */
+    surfaces: { n: number; examples: string[] };
+    /** First-viewport filled CTAs that are in-page anchors: [label, px to the target]. */
+    jumps: [string, number][];
+    /** First-viewport primary fills (an accent, or far from the page background). */
+    filled: number;
+    farControls: { n: number; examples: string[] };
+    /** Label/value lists in one column; xs = where each list's values start. */
+    labelCols: { lists: number; xs: number[] };
+    twice: { n: number; examples: string[] };
+    /** Filled CTAs under 44px tall. */
+    primary44: { n: number; examples: string[] };
+    /** What the page says about its own data, for the cross-page pass. */
+    claims: { empty: string[]; counts: [number, string][]; items: number };
   };
   coverage?: { textElements: number; contrastChecked: number };
   shadowRoots?: number;
@@ -350,6 +443,12 @@ export interface Dials {
 }
 
 export interface CheckInput {
+  /**
+   * `design` (default): an agent designing a screen, so the process inputs (references,
+   * character, shape, composition, decisions) are required. `page`: auditing an existing page
+   * (CI, a route sweep), where only the measurements decide the verdict.
+   */
+  review?: "design" | "page";
   audits?: string[];
   selfReport?: SelfReport;
   pattern?: Pattern;
@@ -370,6 +469,16 @@ export interface CheckInput {
   approvedBy?: "user" | "none";
   /** Console output the agent captured while rendering (errors, warnings, page errors). */
   console?: ConsoleEntry[];
+  /**
+   * The smallest text size allowed, px. Default: 13 on websites, 12 in apps; Kesai's own UI
+   * (`--ui-tokens`) is 13. A declared type scale never lowers it.
+   */
+  textFloorPx?: number;
+  /**
+   * Kesai's own UI (`--ui-tokens`): the house rules are contracts. Text floor 13px and section
+   * headings that sit level with body text fail instead of warn.
+   */
+  house?: boolean;
   /** References resolved from `references` by the tool (find_references records). */
   resolvedRefs?: ResolvedRef[];
   /** `references` entries that matched no find_references result. */
@@ -434,7 +543,20 @@ export interface CheckResult {
   verdict: "fix" | "incomplete" | "pass";
   confidence: "measured" | "self-reported";
   summary: { fail: number; warn: number; pass: number; skipped: number; exitCode: 0 | 1 };
+  /** Worth adding, but not withholding a pass (tablet audit; design inputs in a page review). */
+  suggested?: string[];
+  /** What the checks didn't judge, and why (reproduction surfaces). */
+  scope?: string;
+  /** The text floor the min-text-size rule used, and where it came from. */
+  textFloor?: { px: number; from: "default" | "project" };
   findings: Finding[];
+  /** One verdict per audited viewport and theme, when more than one was sent (breakpoint sweep). */
+  byViewport?: {
+    viewport: string;
+    verdict: "fix" | "warn" | "pass";
+    fail: string[];
+    warn: string[];
+  }[];
   missing: string[];
   next: string[];
   aggressivenessGuidance?: string;
@@ -452,6 +574,10 @@ interface Ctx {
   specs?: Specs;
   primaryAction?: string | string[];
   phone: boolean;
+  /** Smallest allowed text, px (CheckInput.textFloorPx or the mode's default). */
+  floor: number;
+  /** Kesai's own UI: house rules fail. */
+  house: boolean;
   /** Console entries; only set for the first audit so they're counted once. */
   console: ConsoleEntry[];
 }
@@ -578,6 +704,14 @@ interface CheckDef {
 }
 
 const pass = (measured: string): Outcome => ({ status: "pass", measured });
+/** Px from a first-viewport anchor CTA to its target, when that's more than a screen; else 0. */
+function farJump(a: Audit, label: string): number {
+  const h = a.vp?.h ?? 900;
+  const j = (a.gate?.jumps ?? []).find(
+    (x) => String(x?.[0] ?? "").toLowerCase() === label.toLowerCase(),
+  );
+  return j && typeof j[1] === "number" && j[1] > h ? j[1] : 0;
+}
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const strs = (xs: unknown): string[] =>
   Array.isArray(xs) ? xs.filter((x): x is string => typeof x === "string").slice(0, 3) : [];
@@ -653,11 +787,53 @@ export const CHECKS: CheckDef[] = [
           return labels.some((l) => (l ?? "").toLowerCase().includes(lower));
         });
         if (matched) return pass(`"${matched}" visible above the fold`);
-        return {
-          status: "fail",
-          measured: `${expected} not among first-viewport buttons [${list(labels as string[], 6)}]`,
-        };
+        // Anchor-to-action: a step-ordered page may put a jump link at the top instead.
+        let anchor: readonly string[] | undefined;
+        let target = wants[0] ?? "";
+        for (const w of wants) {
+          const lower = w.toLowerCase();
+          anchor = (a.fold?.anchors ?? []).find(
+            (x) =>
+              (x?.[0] ?? "").toLowerCase().includes(lower) ||
+              (x?.[1] ?? "").toLowerCase().includes(lower),
+          );
+          if (anchor) {
+            target = w;
+            break;
+          }
+        }
+        // An anchor is a shortcut, not the action: it counts only when its target is on the next screen.
+        const far = anchor && farJump(a, anchor[0] ?? "");
+        return anchor && !far
+          ? pass(`"${anchor[0]}" in the first viewport jumps to "${target}"`)
+          : anchor
+            ? {
+                status: "fail",
+                measured: `"${anchor[0]}" only jumps ${far}px down to "${target}"; the action itself isn't in the first viewport`,
+                fix: "Put the action itself (the command, the install, the button) in the first viewport; a link to it further down is not the primary action.",
+              }
+            : {
+                status: "fail",
+                measured: `${expected} not among first-viewport buttons [${list(labels as string[], 6)}]`,
+              };
       }
+      // Every filled CTA in the first viewport only scrolls to content a screen or more below.
+      const jumps = a.gate?.jumps ?? [];
+      const h0 = a.vp?.h ?? 900;
+      const farAll =
+        jumps.length > 0 &&
+        jumps.length >= (a.gate?.filled ?? jumps.length) &&
+        jumps.every((j) => isNum(j?.[1]) && j[1] > h0);
+      if (farAll)
+        return {
+          status: c.mode === "website" ? "fail" : "warn",
+          measured: `the first viewport's filled action${jumps.length === 1 ? "" : "s"} only jump${jumps.length === 1 ? "s" : ""} down the page (${jumps.map((j) => `"${j?.[0]}" ${j?.[1]}px`).join(", ")})`,
+          fix: "Put the action itself (the command, the install, the button) in the first viewport; a link to it further down is not the primary action.",
+          evidence: jumps.map(
+            (j) =>
+              `"${j?.[0]}" is an in-page link to content ${j?.[1]}px below it (viewport ${h0}px)`,
+          ),
+        };
       if (c.mode === "website")
         return (a.fold?.filled ?? 0) >= 1
           ? pass(`${a.fold?.filled} filled CTA above the fold`)
@@ -1413,24 +1589,64 @@ export const CHECKS: CheckDef[] = [
     id: "spacing-scale",
     title: "Spacing has a scale and a rhythm",
     measures:
-      "Distinct padding/margin/gap values (>16 warns; ≤3 on long pages warns); share not on a 4px grid (>60% warns).",
+      "Distinct padding/margin/gap values (>16 warns; ≤3 on long pages warns; borders, sizes and sub-pixel values aren't spacing); share off a 4px grid (>60% warns), values on your declared `specs.spacing` exempt; the top 5 offenders.",
     fix: "Use a 4px-based scale with 5–8 steps: tight inside groups, looser between groups, headings closer to their section.",
-    run(a) {
+    run(a, c) {
       const d = a.spacing?.distinct;
       if (!isNum(d)) return null;
-      const off = a.spacing?.off4 ?? 0;
-      if (d > 16 || off > 600)
+      const declared = c.specs?.spacing ?? [];
+      const all = (a.spacing?.all ?? []).filter(
+        (p): p is Pair => !!p && isNum(p[0]) && isNum(p[1]) && p[0] > 2,
+      );
+      const total = a.spacing?.total;
+      const uses = (ps: Pair[]) => ps.reduce((n, p) => n + p[1], 0);
+      const fmtPairs = (ps: Pair[]) =>
+        [...ps]
+          .sort((x, y) => y[1] - x[1])
+          .slice(0, 5)
+          .map(([v, n]) => `${v}px ×${n}`)
+          .join(", ");
+      // A declared scale is the contract: only values outside it are strays.
+      if (declared.length && all.length && isNum(total) && total > 0) {
+        const strays = all.filter((p) => !declared.includes(p[0]));
+        const share = Math.round((uses(strays) / total) * 1000);
+        const m = `${d} values, ${strays.length} outside your scale (${fmt(share / 10)}% of uses)`;
+        if (share > 100 || strays.length >= 4)
+          return { status: "warn", measured: `${m}: ${fmtPairs(strays)}` };
+        return pass(strays.length ? `${m}: ${fmtPairs(strays)}` : m);
+      }
+      // Older audits (no `all`): declared values are still exempt from the off-grid list.
+      const offPairs = (a.spacing?.off ?? []).filter(
+        (p): p is Pair => !!p && isNum(p[0]) && isNum(p[1]) && !declared.includes(p[0]),
+      );
+      const off =
+        a.spacing?.off && isNum(total) && total > 0
+          ? Math.round((uses(offPairs) / total) * 1000)
+          : (a.spacing?.off4 ?? 0);
+      const offText = offPairs.length ? `; top off-grid: ${fmtPairs(offPairs)}` : "";
+      if (off > 600)
         return {
           status: "warn",
-          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid`,
+          measured: `${d} spacing values, ${fmt(off / 10)}% off the 4px grid${offText}`,
           evidence: strs(a.spacing?.off4Examples),
         };
+      if (d > 16) {
+        // Too many steps, on grid or not: name the ones to merge (used least, next to a neighbour).
+        const steps = all.map((p) => p[0]).sort((x, y) => x - y);
+        const rare = all.filter((p) => p[1] <= 2).map((p) => p[0]);
+        return {
+          status: "warn",
+          measured: `${d} distinct steps (${steps.join("/")}px), more than a 5–8 step scale${rare.length ? `; used ≤2×: ${rare.sort((x, y) => x - y).join("/")}px` : ""}${offText}`,
+          fix: "Merge to 5–8 steps: fold the rarely used values into their nearest neighbour, or declare your scale in specs.spacing.",
+          evidence: strs(a.spacing?.off4Examples),
+        };
+      }
       if (d <= 3 && (a.textChars ?? 0) > 400)
         return {
           status: "warn",
           measured: `only ${d} spacing values: no rhythm between and within groups`,
         };
-      return pass(`${d} spacing values`);
+      return pass(`${d} spacing values, ${fmt(off / 10)}% off the 4px grid${offText}`);
     },
   },
   // Templates --------------------------------------------------------------------------------
@@ -1565,11 +1781,15 @@ export const CHECKS: CheckDef[] = [
     id: "type-scale",
     title: "Type has roles",
     measures:
-      "Font sizes carrying ≥1% of text (limit 6 app / 8 website, +1 dense), 3+ steps closer than 1.08×, weights, families (excl. mono).",
+      "Font sizes carrying ≥1% of text (limit 6 app / 8 website, +1 dense), 3+ steps closer than 1.08× (steps on your declared `specs.typeSizes` scale are exempt; sizes off it count), weights, families (excl. mono).",
     fix: "4–6 sizes with named roles (≥1.125× apart), 2–3 weights, 1–2 families.",
     lookFor: "the reference's measured type sizes (specs.typeSizes)",
     run(a, c) {
       const limit = (c.mode === "website" ? 8 : 6) + (c.dials.density === "dense" ? 1 : 0);
+      // A declared token scale (specs.typeSizes) is a decision: steps on it are never "near
+      // duplicates" (e.g. 14 / 15 / 16 as text-sm, text-ui, body). Only off-scale sizes count.
+      const declared = c.specs?.typeSizes ?? [];
+      const onScale = (x: number) => declared.some((d) => Math.abs(d - x) <= 0.5);
       const sizes = usedSizes(a);
       if (!sizes.length) {
         const reported = a.type?.reportedDistinctSizes;
@@ -1580,8 +1800,13 @@ export const CHECKS: CheckDef[] = [
         return pass(m);
       }
       const close = sizes.filter(
-        (s, i) => i > 0 && s / (sizes[i - 1] ?? s) < 1.08 && s - (sizes[i - 1] ?? s) >= 0.5,
+        (s, i) =>
+          i > 0 &&
+          s / (sizes[i - 1] ?? s) < 1.08 &&
+          s - (sizes[i - 1] ?? s) >= 0.5 &&
+          !(onScale(s) && onScale(sizes[i - 1] ?? s)),
       );
+      const off = declared.length ? sizes.filter((x) => !onScale(x)) : [];
       const weights = (a.type?.weights ?? []).filter(
         (w) => (w?.[1] ?? 0) / Math.max(1, a.textChars ?? 1) >= 0.01,
       ).length;
@@ -1591,9 +1816,12 @@ export const CHECKS: CheckDef[] = [
           !/mono|menlo|consolas|courier/i.test(String(f[0])) &&
           (Number(f[1]) || 0) / Math.max(1, a.textChars ?? 1) >= 0.02,
       ).length;
-      const m = `${sizes.length} sizes (${sizes.join("/")}px), ${weights} weights, ${fams} families`;
-      if (sizes.length > limit + 2 || fams >= 4) return { status: "fail", measured: m };
-      if (sizes.length > limit || close.length >= 3 || weights >= 5 || fams >= 3)
+      const m = `${sizes.length} sizes (${sizes.join("/")}px), ${weights} weights, ${fams} families${off.length ? `; off your scale: ${off.join("/")}px` : ""}`;
+      const count = declared.length
+        ? off.length + Math.min(sizes.length - off.length, limit)
+        : sizes.length;
+      if (count > limit + 2 || fams >= 4) return { status: "fail", measured: m };
+      if (count > limit || off.length >= 2 || close.length >= 3 || weights >= 5 || fams >= 3)
         return {
           status: "warn",
           measured: close.length >= 3 ? `${m}; near-duplicate steps ${close.join("/")}px` : m,
@@ -1605,8 +1833,8 @@ export const CHECKS: CheckDef[] = [
     id: "min-text-size",
     title: "Readable sizes, nothing shrunk to fit",
     measures:
-      "Share of characters under 12px; smallest used size; body size by mode; tiny text on phone.",
-    fix: "Body ≥14px in apps (≥16px on websites and phones' reading text); metadata ≥12px; reflow instead of shrinking.",
+      "Any text under the floor (13px on websites and Kesai's own UI, 12px in other apps; a declared type scale doesn't lower it), with the selector of each run; share under 12px; body under 14px.",
+    fix: "Body 14–15px; nothing under the floor (13px house rule), including kbd hints, chip counts and table metadata; reflow instead of shrinking.",
     run(a, c) {
       const small = a.type?.small;
       if (!isNum(small)) {
@@ -1622,6 +1850,25 @@ export const CHECKS: CheckDef[] = [
       const min = sizes[0];
       const body = a.type?.bodyPx;
       const ex = list(a.type?.smallExamples as string[], 2);
+      // The floor wins over a declared scale: a token at 11px is still 11px text.
+      const g = a.gate?.sub13;
+      const under =
+        c.floor === 13 && isNum(g?.chars)
+          ? g.chars
+          : (a.type?.sizes ?? [])
+              .filter((p): p is Pair => Array.isArray(p) && isNum(p[0]) && p[0] < c.floor - 0.01)
+              .reduce((n, [, chars]) => n + chars, 0);
+      const where = strs((g?.examples ?? []).filter((e) => Number.parseFloat(e ?? "") < c.floor));
+      if (under > 0)
+        return {
+          status: "fail",
+          measured: `${under} characters under the ${c.floor}px floor${where.length ? ` (${where[0]})` : ex ? ` (${ex})` : ""}`,
+          evidence: where.length
+            ? (g?.examples ?? [])
+                .filter((e): e is string => Number.parseFloat(e ?? "") < c.floor)
+                .slice(0, 8)
+            : undefined,
+        };
       if ((isNum(min) && min < 11) || small > 100 || (c.phone && small > 40))
         return {
           status: "fail",
@@ -1630,8 +1877,8 @@ export const CHECKS: CheckDef[] = [
       // A body size the committed/reference specs chose is a decision, not a defect.
       const chosen =
         isNum(body) && (c.specs?.typeSizes ?? []).some((x) => Math.abs(x - body) <= 0.5);
-      if (isNum(body) && !chosen && ((c.mode === "website" && body < 15) || body < 13))
-        return { status: "warn", measured: `body text ${body}px` };
+      if (isNum(body) && !chosen && body < 14)
+        return { status: "warn", measured: `body text ${body}px (house rule 14–15px)` };
       if (small > 30)
         return {
           status: "warn",
@@ -1736,7 +1983,7 @@ export const CHECKS: CheckDef[] = [
     id: "targets",
     title: "Tap targets",
     measures:
-      "Interactive elements under 24×24px (fail) and under 44×44px on phone widths ≤480px (warn; tablet 820px reports count only); inline text links excluded.",
+      "Interactive elements under 24×24px whose 24px circle hits another target (fail, WCAG 2.2 spacing exception applies), and controls (buttons, inputs, tabs) under 44×44px: at touch widths ≤768px, more than 5 or a small filled action fails; 3+ on phone widths ≤480px warns; inline text links and chips follow the 24px rule only.",
     fix: "Min 24×24px everywhere (WCAG 2.2), 44×44px on touch; grow the hit area with padding, not the icon.",
     run(a, c) {
       const u = a.targets?.under24;
@@ -1746,8 +1993,27 @@ export const CHECKS: CheckDef[] = [
           status: "fail",
           measured: `${u} targets under 24px (${list(a.targets?.examples as string[], 2)})`,
         };
-      if (c.phone && (a.targets?.under44 ?? 0) >= 3)
-        return { status: "warn", measured: `${a.targets?.under44} targets under 44px on phone` };
+      // Touch widths (≤768): more than 5 small controls, or any small filled action, fails.
+      const w = a.vp?.w ?? 1440;
+      const u44 = a.targets?.under44 ?? 0;
+      const p44 = a.gate?.primary44?.n ?? 0;
+      if (w <= 768 && (u44 > 5 || p44 > 0))
+        return {
+          status: "fail",
+          measured: [
+            u44 > 5 ? `${u44} controls under 44px at ${w}px` : "",
+            p44 ? `${p44} filled action${p44 === 1 ? "" : "s"} under 44px tall` : "",
+          ]
+            .filter(Boolean)
+            .join("; "),
+          fix: "At touch widths give every control a 44×44px hit area (padding or min-height), the primary action first; inline text links are exempt.",
+          evidence: [...strs(a.gate?.primary44?.examples), ...strs(a.targets?.examples44)],
+        };
+      if (c.phone && u44 >= 3)
+        return {
+          status: "warn",
+          measured: `${a.targets?.under44} controls under 44px on phone${a.targets?.examples44?.length ? ` (${list(a.targets.examples44 as string[], 3)})` : ""}`,
+        };
       return pass(`${a.targets?.n} targets ok`);
     },
   },
@@ -1775,6 +2041,424 @@ export const CHECKS: CheckDef[] = [
           evidence: strs(a.focus?.unverifiedExamples),
         };
       return pass(`${t} controls show focus`);
+    },
+  },
+  // Visual quality (audit/12 + the screenshot probe) ------------------------------------------
+  {
+    id: "state-delta",
+    title: "Hover, focus and press are visible",
+    measures:
+      "Screenshot probe: drives a real mouse hover, keyboard focus and mouse press on up to 12 first-viewport controls and measures the share of each control's pixels that change from rest.",
+    fix: "Give every control a visible :hover (background or underline), a :focus-visible ring and a pressed state on buttons (a darker fill or 1px inset), all from theme tokens.",
+    run(a) {
+      const d = a.probe?.states?.deltas;
+      if (!Array.isArray(d) || !d.length) return null;
+      // Under 0.5% of the control's pixels is no visible change (a subtle #fff → #f4f5f7 hover moves 4%+).
+      const none = (v: unknown) => isNum(v) && v < 0.005;
+      const names = (xs: typeof d) => [...new Set(xs.map((x) => x?.desc ?? "?"))];
+      const noFocus = d.filter((x) => none(x?.focus));
+      const noHover = d.filter((x) => x?.kind !== "field" && none(x?.hover));
+      const noPress = d.filter((x) => x?.kind === "button" && none(x?.active));
+      const evidence = [
+        ...noFocus.map((x) => `${x?.desc}: no pixel change on keyboard focus`),
+        ...noHover.map((x) => `${x?.desc}: no pixel change on hover`),
+        ...noPress.map((x) => `${x?.desc}: no pixel change when pressed`),
+      ];
+      if (noFocus.length)
+        return {
+          status: "fail",
+          measured: `${noFocus.length} of ${d.length} controls look the same with keyboard focus (${list(names(noFocus), 3)})${noHover.length ? `; ${noHover.length} with no hover` : ""}`,
+          evidence,
+        };
+      if (noHover.length || noPress.length)
+        return {
+          status: "warn",
+          measured: [
+            noHover.length
+              ? `${noHover.length} of ${d.length} controls show no hover (${list(names(noHover), 3)})`
+              : "",
+            noPress.length
+              ? `${noPress.length} buttons show no pressed state (${list(names(noPress), 2)})`
+              : "",
+          ]
+            .filter(Boolean)
+            .join("; "),
+          evidence,
+        };
+      return pass(`${d.length} controls change visibly on hover, focus and press`);
+    },
+  },
+  {
+    id: "focus-order",
+    title: "Tab order follows the reading order",
+    measures:
+      "Screenshot probe: Tabs through the page and flags a stop that jumps back up the page within the same column; audit: positive tabindex and flex/grid reordering (row-reverse, order) around focusable children.",
+    fix: "Make DOM order match visual order: drop positive tabindex, and reorder the markup instead of using order or *-reverse on rows with links or buttons.",
+    run(a) {
+      const back = a.probe?.focusOrder?.backward;
+      const dom = a.quality?.focusDom;
+      if (!isNum(back) && !dom) return null;
+      const pos = dom?.positiveTabindex ?? 0;
+      const re = dom?.reordered ?? 0;
+      const evidence = [
+        ...strs(a.probe?.focusOrder?.examples).map((e) => `Tab jumps back: ${e}`),
+        ...(pos ? [`${pos} element${pos === 1 ? "" : "s"} with tabindex > 0`] : []),
+        ...strs(dom?.examples).map((e) => `reordered: ${e}`),
+      ];
+      const causes = [
+        pos ? `${pos} positive tabindex` : "",
+        re ? `${re} reordered row${re === 1 ? "" : "s"}` : "",
+      ].filter(Boolean);
+      // A measured backward jump with a cause in the DOM is a confirmed failure (WCAG 2.4.3).
+      if ((back ?? 0) >= 1 && causes.length)
+        return {
+          status: "fail",
+          measured: `Tab jumps back up the page ${back}× (${causes.join(", ")})`,
+          evidence,
+        };
+      if ((back ?? 0) >= 1 || causes.length)
+        return {
+          status: "warn",
+          measured:
+            (back ?? 0) >= 1
+              ? `Tab jumps back up the page ${back}×`
+              : `${causes.join(", ")}: focus order may not match what's on screen`,
+          evidence,
+        };
+      return pass(
+        isNum(back)
+          ? `${a.probe?.focusOrder?.stops} Tab stops in reading order`
+          : "no tab-order overrides",
+      );
+    },
+  },
+  {
+    id: "apca-contrast",
+    title: "Perceptual contrast (APCA)",
+    measures:
+      "APCA Lc (W3 0.0.98G) of every text node against its background, alongside WCAG: body text under Lc 45, large or bold text under Lc 30. Catches thin grey text on dark surfaces that passes the WCAG ratio.",
+    fix: "Use the theme's muted foreground token, not a hand-picked grey; on dark surfaces lift muted text to ≥ Lc 45 (about #9ca3af on #0a0a0a) or make it larger.",
+    run(a) {
+      const x = a.contrast?.apca;
+      if (!x || !isNum(x.low)) return null;
+      return x.low >= 1
+        ? {
+            status: "warn",
+            measured: `${x.low} text node${x.low === 1 ? "" : "s"} below APCA Lc 45/30 (${list(strs(x.examples), 2)})`,
+            evidence: strs(x.examples),
+          }
+        : pass("all text clears APCA Lc 45 (body) / 30 (large)");
+    },
+  },
+  {
+    id: "invisible-borders",
+    title: "Borders and fields you can see",
+    measures:
+      "Borders under 1.12:1 against both sides (they vanish, most often after switching to dark) and inputs whose edge and fill both disappear into the page.",
+    fix: "Use the theme's border token for both themes (it has a dark value); a field needs a visible edge or fill (≥ 3:1 for its boundary, WCAG 1.4.11).",
+    run(a) {
+      const q = a.quality;
+      if (!q || !isNum(q.ghostBorders)) return null;
+      const ev = strs(q.ghostExamples);
+      if ((q.ghostFields ?? 0) >= 1)
+        return {
+          status: "fail",
+          measured: `${q.ghostFields} input${q.ghostFields === 1 ? "" : "s"} with no visible edge${q.ghostBorders ? `; ${q.ghostBorders} invisible borders` : ""}`,
+          evidence: ev,
+        };
+      if (q.ghostBorders >= 3)
+        return {
+          status: "warn",
+          measured: `${q.ghostBorders} borders under 1.12:1 on both sides (${list(ev, 2)})`,
+          evidence: ev,
+        };
+      return pass("borders are visible");
+    },
+  },
+  {
+    id: "image-blowout",
+    title: "Images sit in the theme",
+    measures:
+      "Screenshot probe: images and screenshots whose mean luminance is above 0.8 while the 8px around them is under 0.2 (a white screenshot glaring on a dark page).",
+    fix: 'Serve a dark screenshot through <picture><source media="(prefers-color-scheme: dark)">, or frame the light one in a surface that steps down to it.',
+    run(a) {
+      const b = a.probe?.blowout;
+      if (!b || !isNum(b.n)) return null;
+      return b.n >= 1
+        ? {
+            status: "warn",
+            measured: `${b.n} image${b.n === 1 ? "" : "s"} glare on the ${a.theme ?? ""} surface (${list(strs(b.examples), 2)})`,
+            evidence: strs(b.examples),
+          }
+        : pass("no image glares against its surface");
+    },
+  },
+  {
+    id: "reduced-motion",
+    title: "Reduced motion means no movement",
+    measures:
+      "Screenshot probe with prefers-reduced-motion: reduce: running animations and transitions that change anything but opacity (spinners and progress bars exempt).",
+    fix: "Wrap transforms, slides and scroll effects in @media (prefers-reduced-motion: no-preference), or swap them for an opacity fade.",
+    run(a) {
+      const m = a.probe?.motion;
+      if (!m || !isNum(m.n)) return null;
+      return m.n >= 1
+        ? {
+            status: "fail",
+            measured: `${m.n} animation${m.n === 1 ? " still moves" : "s still move"} with reduced motion (${list(strs(m.examples), 2)})`,
+            evidence: strs(m.examples),
+          }
+        : pass("only opacity animates with reduced motion");
+    },
+  },
+  {
+    id: "focal-point",
+    title: "One clear focal point above the fold",
+    measures:
+      "Screenshot probe: salience (ink × contrast × height on screen) of headings, buttons and media in the first viewport; the top one should carry clearly more than the next.",
+    fix: "Make one thing win: a larger or heavier h1, or the one primary button; step the competing heading or image down in size or contrast.",
+    lookFor: "how one element (headline or product shot) owns the first viewport",
+    run(a) {
+      const f = a.probe?.focal;
+      if (!f || !isNum(f.ratio)) return null;
+      const top = f.top ?? [];
+      const first = top[0];
+      const second = top[1];
+      // Two things nearly tied and neither owning half the salience: the eye has nowhere to land.
+      if (f.ratio < 1.5 && (first?.share ?? 1) < 0.5)
+        return {
+          status: "warn",
+          measured: `no focal point: ${first?.desc} (${Math.round((first?.share ?? 0) * 100)}%) vs ${second?.desc} (${Math.round((second?.share ?? 0) * 100)}%)`,
+          evidence: top.map(
+            (t) => `${t?.desc}: ${Math.round((t?.share ?? 0) * 100)}% of first-viewport salience`,
+          ),
+        };
+      return pass(`${first?.desc ?? "one element"} leads (${fmt(f.ratio)}× the next)`);
+    },
+  },
+  {
+    id: "vertical-rhythm",
+    title: "Section gaps share a rhythm",
+    measures:
+      "Gaps between the main column's top-level sections: two gaps a few px apart (84 vs 92) read as a mistake, not a choice.",
+    fix: "Pick one section gap from the spacing scale (e.g. 64 or 96) and use it everywhere; vary it only by a clear step.",
+    run(a) {
+      const r = a.quality?.rhythm;
+      if (!r || !isNum(r.near)) return null;
+      return r.near >= 1
+        ? {
+            status: "warn",
+            measured: `section gaps almost match (${list(strs(r.examples), 2)})`,
+            evidence: strs(r.examples),
+          }
+        : pass(
+            `${(r.gaps ?? []).length} section gap${(r.gaps ?? []).length === 1 ? "" : "s"} in rhythm`,
+          );
+    },
+  },
+  {
+    id: "image-scale",
+    title: "Screenshots are readable",
+    measures:
+      "Large screenshots (≥ 1000px wide) shown under 35% of their size and under half the column: a thumbnail of text nobody can read.",
+    fix: "Show the screenshot at column width, crop to the part that matters, or link a thumbnail to the full size.",
+    run(a) {
+      const q = a.quality;
+      if (!q || !isNum(q.thumbs)) return null;
+      return q.thumbs >= 1
+        ? {
+            status: "warn",
+            measured: `${q.thumbs} screenshot${q.thumbs === 1 ? "" : "s"} shrunk to a thumbnail (${list(strs(q.thumbExamples), 2)})`,
+            evidence: strs(q.thumbExamples),
+          }
+        : pass("screenshots shown at a readable scale");
+    },
+  },
+  {
+    id: "alignment",
+    title: "Shared left edges",
+    measures:
+      "Text blocks in one section whose left edges are 3–8px apart: close enough to look intended, far enough to look wrong.",
+    fix: "Snap them to one edge: remove the stray padding or margin, or indent by a full spacing step (16px+) if the offset is meant.",
+    run(a) {
+      const al = a.quality?.align;
+      if (!al || !isNum(al.near)) return null;
+      return al.near >= 1
+        ? {
+            status: "warn",
+            measured: `${al.near} near-miss left edge${al.near === 1 ? "" : "s"}`,
+            evidence: strs(al.examples),
+          }
+        : pass("text shares left edges");
+    },
+  },
+  {
+    id: "heading-breaks",
+    title: "Headings without widows or orphans",
+    measures:
+      "Headings whose last line is one short word (under 20% of the longest line), and section headings with nothing after them.",
+    fix: "Use text-wrap: balance on headings; remove a heading with no content, or move it next to the content it names.",
+    run(a) {
+      const h = a.quality?.headings;
+      if (!h || !isNum(h.widows)) return null;
+      const n = h.widows + (h.orphans ?? 0);
+      return n >= 1
+        ? {
+            status: "warn",
+            measured: [
+              h.widows ? `${h.widows} widowed heading${h.widows === 1 ? "" : "s"}` : "",
+              h.orphans
+                ? `${h.orphans} heading${h.orphans === 1 ? "" : "s"} with nothing after`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(", "),
+            evidence: strs(h.examples),
+          }
+        : pass("headings break cleanly");
+    },
+  },
+  // The design-lead gate (audit/12) ----------------------------------------------------------
+  {
+    id: "flat-headings",
+    title: "Section headings stand above body text",
+    measures:
+      "h2s (outside nav and footer) under 1.25× the body size, or, at weight ≥600, under body + 2px: a heading the size of the text it heads doesn't start a section. Fails on websites and Kesai's own UI (2+, or every h2); in apps, where semibold panel titles sit a px over body, warns only on an h2 at body size or regular weight.",
+    fix: "Set h2 at least 1.25× body (e.g. 18–20px over 14–15px body) from the type scale; weight alone doesn't make a heading.",
+    run(a, c) {
+      const f = a.gate?.flatHeads;
+      if (!f || !isNum(f.n) || !f.h2) return null;
+      // A dense app's semibold panel titles a px over body are a convention; a page's sections,
+      // and a heading at body size or regular weight, are not.
+      const strict = c.house || c.mode === "website";
+      const n = strict ? f.n : (f.same ?? f.n);
+      if (!n) return pass(`${f.h2} h2 above ${fmt(f.body, "px")} body`);
+      return {
+        status: strict && (n >= 2 || n === f.h2) ? "fail" : "warn",
+        measured: `${n} of ${f.h2} h2 barely larger than ${fmt(f.body, "px")} body text (${strict ? "needs 1.25× body, or semibold and 2px larger" : "same size or regular weight"})`,
+        evidence: strs(f.examples),
+      };
+    },
+  },
+  {
+    id: "cut-copy",
+    title: "Copyable text shown whole",
+    measures:
+      "Code, commands and text beside a Copy control cut by an ellipsis or overflow (fail; a title tooltip doesn't count, touch never shows it); figure captions cut the same way (warn).",
+    fix: "Wrap the command (overflow-wrap: anywhere; white-space: pre-wrap) or let its row scroll with a visible cue; never ellipsize what people copy or read to compare.",
+    run(a) {
+      const g = a.gate;
+      if (!g?.cutCopy || !isNum(g.cutCopy.n)) return null;
+      if (g.cutCopy.n)
+        return {
+          status: "fail",
+          measured: `${g.cutCopy.n} copyable line${g.cutCopy.n === 1 ? "" : "s"} cut off`,
+          evidence: strs(g.cutCopy.examples),
+        };
+      if (g.cutCaptions?.n)
+        return {
+          status: "warn",
+          measured: `${g.cutCaptions.n} caption${g.cutCaptions.n === 1 ? "" : "s"} cut off`,
+          evidence: strs(g.cutCaptions.examples),
+        };
+      return pass("copyable text and captions shown whole");
+    },
+  },
+  {
+    id: "stills",
+    title: "Stills show something, pairs compare like for like",
+    measures:
+      "Screenshot probe: images ≥200×120 whose pixels are ≥98.5% one flat colour (an off-frame or failed capture: fail). Audit: two images shown as a pair whose natural sizes differ by 1–30% (one cropped or padded differently: warn).",
+    fix: "Recapture the blank still framed on the part; capture both sides of a pair at the same size and crop, so the comparison is like for like.",
+    run(a) {
+      const blank = a.probe?.stills;
+      const pairs = a.gate?.pairs;
+      if (!blank && !pairs) return null;
+      if (blank?.blank)
+        return {
+          status: "fail",
+          measured: `${blank.blank} of ${blank.checked} stills blank`,
+          evidence: strs(blank.examples),
+        };
+      if (pairs?.n)
+        return {
+          status: "warn",
+          measured: `${pairs.n} mismatched image pair${pairs.n === 1 ? "" : "s"}`,
+          evidence: strs(pairs.examples),
+        };
+      return pass(blank ? `${blank.checked} stills have content` : "image pairs match");
+    },
+  },
+  {
+    id: "edgeless-surfaces",
+    title: "Surfaces have an edge",
+    measures:
+      "Panels ≥160×80 whose fill is within 0.04 OKLCH lightness of what's behind them, with no border, ring or shadow that visibly moves lightness (the dark-theme stage that melts into the page).",
+    fix: "Give the surface a 1px hairline (--line) in both themes, or a clearer fill step; a black shadow on a near-black page shows nothing.",
+    run(a) {
+      const s = a.gate?.surfaces;
+      if (!s || !isNum(s.n)) return null;
+      return s.n
+        ? {
+            status: "warn",
+            measured: `${s.n} surface${s.n === 1 ? "" : "s"} with no visible edge`,
+            evidence: strs(s.examples),
+          }
+        : pass("surfaces have a visible edge");
+    },
+  },
+  {
+    id: "far-controls",
+    title: "Controls in view of what they change",
+    measures:
+      "At ≥1024px: a control (aria-controls, toolbar, tab list, radio group) and the top of the region it changes can't fit on one screen, so a click changes something out of view.",
+    fix: "Put the controls directly above or beside the region (sticky if it's tall), or cap the region's height so both fit.",
+    run(a) {
+      const f = a.gate?.farControls;
+      if (!f || !isNum(f.n) || (a.vp?.w ?? 1440) < 1024) return null;
+      return f.n
+        ? {
+            status: "warn",
+            measured: `${f.n} control${f.n === 1 ? "" : "s"} out of view of ${f.n === 1 ? "its" : "their"} region`,
+            evidence: strs(f.examples),
+          }
+        : pass("controls sit with what they change");
+    },
+  },
+  {
+    id: "label-columns",
+    title: "Label lists share a value column",
+    measures:
+      "Label/value lists (dl) stacked in one column whose values start at different x: the eye zig-zags between them.",
+    fix: "Give the lists one label width (a shared grid-template-columns or a fixed dt width) so every value starts on the same line.",
+    run(a) {
+      const l = a.gate?.labelCols;
+      if (!l || !isNum(l.lists)) return null;
+      const xs = (l.xs ?? []).filter(isNum);
+      return l.lists >= 2 && xs.length
+        ? {
+            status: "warn",
+            measured: `${l.lists} label lists with values starting at ${[...new Set(xs)].join("/")}px`,
+          }
+        : pass("label lists share a value column");
+    },
+  },
+  {
+    id: "said-twice",
+    title: "Each fact said once",
+    measures:
+      'A label repeated as its value\'s first word ("Fixes: Fixes 2 issues"), and two lines in one section that share a phrase and both give a percentage.',
+    fix: "Drop the repeated word from the value, or merge the two lines into one statement of the number.",
+    run(a) {
+      const t = a.gate?.twice;
+      if (!t || !isNum(t.n)) return null;
+      return t.n
+        ? {
+            status: "warn",
+            measured: `${t.n} fact${t.n === 1 ? "" : "s"} said twice`,
+            evidence: strs(t.examples),
+          }
+        : pass("no fact said twice");
     },
   },
   {
@@ -2120,7 +2804,13 @@ export const CHECKS: CheckDef[] = [
     fix: "Fix the error at its source; a page that throws or 404s is not done, however it looks.",
     run(a, c) {
       const res = a.resources;
-      const errs = consoleErrors(c.console);
+      // The page's own document status (a not-found page's intended 404) is not an error.
+      const own = (e: ConsoleEntry) =>
+        typeof e === "object" &&
+        !!e?.url &&
+        /Failed to load resource/i.test(String(e.text ?? e.message ?? "")) &&
+        e.url.split(/[?#]/)[0]?.replace(/\/+$/, "") === (a.url ?? "").replace(/\/+$/, "");
+      const errs = consoleErrors(c.console.filter((e) => !own(e)));
       if (!res && !c.console.length) return null;
       const failed = res?.failed ?? 0;
       if (!errs.length && !failed)
@@ -2254,6 +2944,143 @@ export const CHECKS: CheckDef[] = [
       return u > 150
         ? { status: "warn", measured: `${Math.round(u / 10)}% of text in caps` }
         : pass(`${Math.round(u / 10)}% uppercase`);
+    },
+  },
+  // Readability ------------------------------------------------------------------------------
+  {
+    id: "line-length",
+    title: "Readable line length",
+    measures: "Reading text (≥120 characters) wider than 75ch, measured in the element's own font.",
+    fix: "Cap reading text at ~65ch (`max-width: 65ch`); let tables and code use the width instead.",
+    run(a) {
+      const m = a.read?.measure;
+      if (!m || !isNum(m.over)) return null;
+      if (m.over === 0) return pass(`widest reading line ${m.max ?? 0}ch`);
+      return {
+        status: m.over >= 3 || (m.max ?? 0) > 100 ? "fail" : "warn",
+        measured: `${m.over} text blocks over 75ch, widest ${m.max}ch`,
+        evidence: strs(m.examples),
+      };
+    },
+  },
+  {
+    id: "label-gap",
+    title: "Headings above content, not a wide label column",
+    measures:
+      "Aligned label/value rows (2+) where the gap from the label's text to its value is ≥80px and >12% of the row.",
+    fix: "Put each label as a heading above its content, or set the label column to its content width (`grid-template-columns: max-content 1fr`, gap 16–24px).",
+    lookFor: "how the reference groups properties: headed sections or tight label/value pairs",
+    run(a) {
+      const g = a.read?.labelGap;
+      if (!g || !isNum(g.wide)) return null;
+      if (g.wide === 0) return pass(`${g.rows ?? 0} label rows, widest gap ${g.max ?? 0}px`);
+      return {
+        status: g.wide >= 4 ? "fail" : "warn",
+        measured: `${g.wide} of ${g.rows} label rows with a gap up to ${g.max}px before the value`,
+        evidence: strs(g.examples),
+      };
+    },
+  },
+  {
+    id: "repeated-text",
+    title: "Each fact once",
+    measures:
+      "The same sentence (≥4 words) shown in two places on one page; navigation, tables, buttons and comparisons (before/after, x of y vs x of y) are exempt.",
+    fix: "Keep the fact where it is used and delete the copy; link to it if another section needs it.",
+    run(a) {
+      const r = a.read?.repeats;
+      if (!r || !isNum(r.n)) return null;
+      if (r.n === 0) return pass("no repeated text");
+      return {
+        status: r.n >= 3 ? "fail" : "warn",
+        measured: `${r.n} texts shown more than once`,
+        evidence: strs(r.examples),
+      };
+    },
+  },
+  {
+    id: "empty-truth",
+    title: "The page doesn't contradict its data",
+    measures:
+      "An empty-state message (“No matches yet”, “Nothing here”, “0 results”) in a section that shows rows or list items.",
+    fix: "Render the empty state only when the data is empty; derive the message and every count from the same data the list uses.",
+    run(a) {
+      const e = a.read?.emptyClaims;
+      if (!e || !isNum(e.n)) return null;
+      if (e.n === 0) return pass("no contradicted empty states");
+      return {
+        status: "fail",
+        measured: `${e.n} empty-state messages next to items`,
+        evidence: strs(e.examples),
+      };
+    },
+  },
+  {
+    id: "media-crop",
+    title: "Media cropped to the subject",
+    measures:
+      "Images/video letterboxed (object-fit: contain with a different aspect ratio) or filled with a blurred copy / blurred backdrop. Specimens ([data-kesai-specimen]: a whole part on a mat) are exempt.",
+    fix: "Crop the asset to its subject and size the pane to its aspect ratio; no blurred bands or backdrop slivers around it. If showing it whole is the point (a specimen on a mat), mark it data-kesai-specimen.",
+    run(a) {
+      const m = a.read?.media;
+      if (!m || !isNum(m.bands)) return null;
+      const n = m.bands + (m.blur ?? 0);
+      if (!n) return pass("media fills its panes");
+      return {
+        status: "warn",
+        measured: `${m.bands} letterboxed, ${m.blur ?? 0} blurred fills`,
+        evidence: strs(m.examples),
+      };
+    },
+  },
+  {
+    id: "side-panel",
+    title: "Side panels stay light",
+    measures: "Narrow side columns (200–360px on desktop) holding 14+ separate text facts.",
+    fix: "Keep a side panel to a few facts and actions; move the rest into a headed section of the main column.",
+    run(a, c) {
+      const p = a.read?.panels;
+      if (!p || !isNum(p.crammed) || c.phone) return null;
+      if (p.crammed === 0) return pass("no crammed side panels");
+      return {
+        status: "warn",
+        measured: `${p.crammed} narrow panels crammed with facts`,
+        evidence: strs(p.examples),
+      };
+    },
+  },
+  {
+    id: "disclosure-summary",
+    title: "Disclosures state their conclusion",
+    measures:
+      "`<details>` summaries that say “Details”, “More”, “Show more” instead of what is inside.",
+    fix: "Write the conclusion in the summary (“7 of 9 keyboard checks pass”) so most readers never need to open it.",
+    run(a) {
+      const d = a.read?.disclosure;
+      if (!d || !isNum(d.n) || d.n === 0) return null;
+      if (!d.vague) return pass(`${d.n} disclosures, all state a conclusion`);
+      return {
+        status: "warn",
+        measured: `${d.vague} of ${d.n} summaries are generic`,
+        evidence: strs(d.examples),
+      };
+    },
+  },
+  {
+    id: "copy-command",
+    title: "Commands have Copy",
+    measures:
+      "Shell commands (npx, bunx, npm, curl…) in code with no Copy button beside them. A command may wrap; a cut one fails cut-copy.",
+    fix: "A monospace command with a Copy button beside it; let it wrap (overflow-wrap: anywhere) rather than truncate; Copy copies the full command.",
+    run(a) {
+      const k = a.read?.commands;
+      if (!k || !isNum(k.n) || k.n === 0) return null;
+      if (!k.noCopy) return pass(`${k.n} commands with Copy`);
+      return {
+        status: "warn",
+        measured: `${k.noCopy} without a Copy button`,
+        evidence: strs(k.examples),
+      };
     },
   },
   // Spec adherence: the rendered page against the committed / reference specs -----------------
@@ -2498,7 +3325,7 @@ export function parseAudit(raw: string): { audit?: Audit; error?: string } {
 const vpLabel = (a: Audit): string => {
   const w = a.vp?.w ?? 0;
   const kind = w <= 480 ? "phone" : w < 1100 ? "tablet" : "desktop";
-  return `${kind} ${w}×${a.vp?.h ?? "?"}${a.theme ? ` ${a.theme}` : ""}`;
+  return `${kind} ${w}×${a.vp?.h ?? "?"}${a.theme ? ` ${a.theme}` : ""}${a.probe?.reducedMotion ? " reduced-motion" : ""}`;
 };
 
 const RANK: Record<Status, number> = { fail: 2, warn: 1, pass: 0 };
@@ -2519,11 +3346,19 @@ export function checkDesign(input: CheckInput): CheckResult {
   const dials = input.dials ?? {};
   const parsed: { audit: Audit; label: string }[] = [];
   const errors: string[] = [];
+  const floor = input.textFloorPx ?? (mode === "website" || input.house ? 13 : 12);
   for (const [i, raw] of (input.audits ?? []).entries()) {
     const r = parseAudit(raw);
     if (r.audit) parsed.push({ audit: r.audit, label: vpLabel(r.audit) });
     else errors.push(`audits[${i}]: ${r.error}`);
   }
+  // A kit demo page with no reproduction marker: the rules can't tell its copied density and type
+  // from Kesai's own, so the one finding is the missing marker.
+  const unmarked = unmarkedDemo(parsed.map((p) => p.audit));
+  if (unmarked) return unmarkedResult(unmarked, input);
+  // Several pages in one call: name each audit by its path too.
+  if (new Set(parsed.map((p) => pathOf(p.audit.url))).size > 1)
+    for (const p of parsed) p.label = `${pathOf(p.audit.url)} ${p.label}`;
   const selfReported = parsed.length === 0 && !!input.selfReport;
   if (selfReported && input.selfReport) {
     const a = auditFromSelfReport(input.selfReport);
@@ -2563,6 +3398,9 @@ export function checkDesign(input: CheckInput): CheckResult {
       : undefined;
   const findings: Finding[] = [];
   let skipped = 0;
+  const perView = new Map(
+    parsed.map((p) => [p.label, { fail: [] as string[], warn: [] as string[] }]),
+  );
   for (const def of CHECKS) {
     let worst: (Outcome & { where: string[]; ev: string[] }) | null = null;
     for (const [index, { audit, label }] of parsed.entries()) {
@@ -2573,6 +3411,8 @@ export function checkDesign(input: CheckInput): CheckResult {
         specs,
         primaryAction: input.primaryAction,
         phone: (audit.vp?.w ?? 1440) <= 480,
+        floor,
+        house: !!input.house,
         console: index === 0 ? (input.console ?? []) : [],
       };
       // Task-priority checks only make sense on the widest viewport the agent rendered.
@@ -2591,6 +3431,10 @@ export function checkDesign(input: CheckInput): CheckResult {
         out = null;
       }
       if (!out) continue;
+      if (out.status !== "pass" && !exceptions.has(def.id)) {
+        const soft = def.id.startsWith("spec-") && specSource ? "warn" : out.status;
+        perView.get(label)?.[soft].push(def.id);
+      }
       const kind = label.split(" ")[0] ?? label;
       const ev = (out.evidence ?? []).map((e) => (parsed.length > 1 ? `${kind}: ${e}` : e));
       if (!worst || RANK[out.status] > RANK[worst.status])
@@ -2651,10 +3495,15 @@ export function checkDesign(input: CheckInput): CheckResult {
     }
     findings.push(finding);
   }
+  // Several pages: what they say about the same data has to agree.
+  const site = checkSite(parsed.map((p) => p.audit));
+  if (site) findings.push(site);
   findings.sort((x, y) => RANK[y.status] - RANK[x.status]);
 
   // Coverage: what the agent hasn't shown yet.
   const missing: string[] = [...errors];
+  // Worth doing, but not a reason to withhold a pass.
+  const suggested: string[] = [];
   if (!parsed.length)
     missing.push(
       "No audit: run the audit script on the rendered page (or send `selfReport` if no browser is available).",
@@ -2664,9 +3513,12 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (!widths.some((w) => w >= 1100))
       missing.push("Desktop audit (≥1280px wide, e.g. 1440×900).");
     if (!widths.some((w) => w <= 480)) missing.push("Phone audit (390×844).");
-    if (!widths.some((w) => w > 480 && w < 1100))
-      missing.push("Tablet audit (820×1180) recommended.");
+    if (!widths.some((w) => w > 480 && w < 1100)) suggested.push("Tablet audit (820×1180).");
     const themes = new Set(parsed.map((p) => p.audit.theme));
+    if (!parsed.some((p) => p.audit.probe))
+      suggested.push(
+        "Screenshot probe (hover/focus/press deltas, Tab order, focal point, image glare, reduced motion): `bun run check <url> --matrix` in tools/design.",
+      );
     if (dials.theme === "both" && themes.size < 2)
       missing.push(
         `Audit in ${themes.has("dark") ? "light" : "dark"} theme too (dials.theme = both).`,
@@ -2710,8 +3562,10 @@ export function checkDesign(input: CheckInput): CheckResult {
     if (unaudited.length)
       missing.push(`Changed screens without an audit: ${unaudited.join(", ")}.`);
   }
+  // Process inputs: required while designing, noted (not blocking) when auditing a page.
+  const process: string[] = [];
   if (!refs.length)
-    missing.push(
+    process.push(
       "References: pass the find_references results you used as `site/screen` (or site teardowns when a pattern has none).",
     );
   if (input.unknownRefs?.length)
@@ -2719,20 +3573,28 @@ export function checkDesign(input: CheckInput): CheckResult {
       `Not find_references results: ${input.unknownRefs.join(", ")}. Pass \`site/screen\` exactly as returned so their measured specs can be compared.`,
     );
   if (!input.specs?.character?.decision)
-    missing.push(
+    process.push(
       "Character: one distinctive decision for this screen in specs.character ({ decision, reason, hero?, accent? }); see the playbook's Character step.",
     );
   if (!input.specs?.shape?.style)
-    missing.push(
+    process.push(
       "Shape: the design's one shape style in specs.shape ({ style: sharp | middle | round, radii?, from, reason }); see the playbook's Shape step.",
     );
   if ((input.specs?.composition ?? []).filter((d) => d?.decision).length < 2)
-    missing.push(
+    process.push(
       "Composition: 2–3 placement decisions with their references in specs.composition ([{ decision, from }]); see the playbook's Composition step.",
     );
   if ((input.decisions ?? []).length < 3)
-    missing.push(
+    process.push(
       "Decisions: your 3 most visible decisions as 'decision → mechanism → what the user gets'.",
+    );
+
+  const scope = reproductionScope(parsed.map((p) => p.audit));
+  const pageReview = input.review === "page";
+  if (!pageReview) missing.push(...process);
+  else if (process.length)
+    suggested.push(
+      `Design inputs (not needed for a page review): ${process.map((m) => m.split(":")[0]).join(", ")}.`,
     );
 
   const fail = findings.filter((f) => f.status === "fail").length;
@@ -2799,6 +3661,29 @@ export function checkDesign(input: CheckInput): CheckResult {
     verdict,
     confidence: selfReported ? "self-reported" : "measured",
     summary: { fail, warn, pass: passN, skipped, exitCode: fail ? 1 : 0 },
+    ...(suggested.length ? { suggested } : {}),
+    ...(scope ? { scope } : {}),
+    textFloor: {
+      px: floor,
+      from: input.textFloorPx !== undefined ? "project" : "default",
+    },
+    ...(parsed.length > 1
+      ? {
+          byViewport: parsed.map(({ label }) => {
+            const v = perView.get(label) ?? { fail: [], warn: [] };
+            return {
+              viewport: label,
+              verdict: v.fail.length
+                ? ("fix" as const)
+                : v.warn.length
+                  ? ("warn" as const)
+                  : ("pass" as const),
+              fail: v.fail,
+              warn: v.warn,
+            };
+          }),
+        }
+      : {}),
     findings: input.verbose ? findings : findings.filter((f) => f.status !== "pass" || f.exception),
     missing,
     next,
@@ -2808,14 +3693,139 @@ export function checkDesign(input: CheckInput): CheckResult {
   };
 }
 
+const pathOf = (url: string | undefined): string => {
+  try {
+    return new URL(url ?? "").pathname.replace(/\/+$/, "") || "/";
+  } catch {
+    return (url ?? "").replace(/^[a-z]+:\/\/[^/]+/i, "").replace(/\/+$/, "") || "/";
+  }
+};
+
+/** Every audit is a `/demo/…` page and none marks its reproduction: the page paths, else null. */
+export function unmarkedDemo(audits: Audit[]): string[] | null {
+  if (!audits.length) return null;
+  const paths = audits.map((a) => pathOf(a.url));
+  if (!paths.every((p) => /(^|\/)demo(\/|$)/.test(p))) return null;
+  if (audits.some((a) => (a.scope?.reproduction?.regions ?? 0) > 0)) return null;
+  return [...new Set(paths)];
+}
+
+function unmarkedResult(paths: string[], input: CheckInput): CheckResult {
+  const finding: Finding = {
+    id: "reproduction-unmarked",
+    status: "fail",
+    title: "Reproduction not marked",
+    measured: `${paths.join(", ")}: a kit demo with no [data-kesai-reproduction] region, so the design rules can't tell the original's density and type from Kesai's own`,
+    fix: 'Put data-kesai-reproduction="<site>/<part>" (e.g. "twenty/command-menu") on the kit\'s root wrapper; the audit then leaves the reproduction to its behaviour spec and visual score and checks only the page around it.',
+  };
+  return {
+    playbook: PLAYBOOK_VERSION,
+    audit: AUDIT_VERSION,
+    ...(input.aggressiveness ? { aggressiveness: input.aggressiveness } : {}),
+    verdict: "fix",
+    confidence: "measured",
+    summary: { fail: 1, warn: 0, pass: 0, skipped: CHECKS.length, exitCode: 1 },
+    scope:
+      "Nothing else was judged: an unmarked demo page is a reproduction the rules would score as if it were Kesai's own UI.",
+    findings: [finding],
+    missing: [],
+    next: [`reproduction-unmarked: ${finding.fix}`],
+  };
+}
+
+/** `libraries` → `librar`, `comparisons` → `comparison`: one key per noun. */
+const nounKey = (n: string) =>
+  n
+    .toLowerCase()
+    .replace(/(ies|y)$/, "i")
+    .replace(/s$/, "");
+
+/**
+ * Claims that contradict across pages: a page saying it has nothing while a page under it lists
+ * items, or the same noun counted as 0 on one page and more on another. Null with under 2 paths.
+ */
+export function checkSite(audits: Audit[]): Finding | null {
+  const pages = new Map<string, Audit>();
+  for (const a of audits) {
+    const p = pathOf(a.url);
+    if (!pages.has(p)) pages.set(p, a);
+  }
+  if (pages.size < 2) return null;
+  const out: string[] = [];
+  for (const [p, a] of pages) {
+    const empty = strs(a.gate?.claims?.empty);
+    if (!empty.length) continue;
+    for (const [q, b] of pages) {
+      const items = b.gate?.claims?.items ?? 0;
+      if (q !== p && q.startsWith(`${p === "/" ? "" : p}/`) && items >= 3)
+        out.push(`${p} says "${empty[0]}" but ${q} shows ${items} items`);
+    }
+  }
+  const counts = new Map<string, { zero: string[]; some: [string, number, string][] }>();
+  for (const [p, a] of pages)
+    for (const c of a.gate?.claims?.counts ?? []) {
+      if (!Array.isArray(c) || !isNum(c[0]) || typeof c[1] !== "string") continue;
+      const k = nounKey(c[1]);
+      const e = counts.get(k) ?? { zero: [], some: [] };
+      if (c[0] === 0) e.zero.push(p);
+      else e.some.push([p, c[0], c[1]]);
+      counts.set(k, e);
+    }
+  for (const e of counts.values())
+    for (const z of new Set(e.zero)) {
+      const other = e.some.find((s) => s[0] !== z);
+      if (other) out.push(`${z} counts 0 but ${other[0]} says ${other[1]} ${other[2]}`);
+    }
+  if (!out.length) return null;
+  return {
+    id: "site-claims",
+    status: "fail",
+    title: "Pages agree about the same data",
+    measured: `${out.length} contradiction${out.length === 1 ? "" : "s"} across ${pages.size} pages: ${out[0]}`,
+    fix: 'Read the empty state and the counts from the same query the detail pages use, so an index never says "none" while its children list items.',
+    evidence: out.slice(0, 8),
+  };
+}
+
+/**
+ * The playbook's rules are for Kesai's own UI. A reproduction surface (a demo or proof page that
+ * clones an original, to be scored against it) copies the original's density and type, even under
+ * 13px, so the audit leaves `[data-kesai-reproduction]` out and this says so.
+ */
+export function reproductionScope(audits: Audit[]): string | null {
+  const seen = audits.map((a) => a.scope?.reproduction).filter((r) => (r?.regions ?? 0) > 0);
+  if (!seen.length) return null;
+  const names = [...new Set(seen.flatMap((r) => r?.names ?? []))].slice(0, 4);
+  const share = Math.max(...seen.map((r) => r?.share ?? 0));
+  const n = Math.max(...seen.map((r) => r?.regions ?? 0));
+  const what = `${n} reproduction region${n === 1 ? "" : "s"} (${names.join(", ")}; ${Math.round(share / 10)}% of the text)`;
+  const verify =
+    "Its fidelity is scored against the original by the kit's behaviour spec (`KESAI_URL=<page> npx playwright test tests/<part>.kesai.spec.ts`) and, from a Kesai repo checkout, the verifier's visual score, not by these rules.";
+  return share >= 900
+    ? `the page is almost all reproduction: ${what} was left out, so these findings cover only the chrome around it. ${verify}`
+    : `${what} left out: a copy of an original keeps the original's density and type. ${verify}`;
+}
+
 /** Compact Markdown for the tool's text content. */
 export function renderCheckResult(r: CheckResult): string {
   const icon: Record<Status, string> = { fail: "✗", warn: "!", pass: "✓" };
   const head =
     r.verdict === "incomplete"
-      ? `**INCOMPLETE** (hygiene check, not visual appeal) — no failures (${r.summary.warn} warn, ${r.summary.pass} pass); ${r.missing.length} input${r.missing.length === 1 ? "" : "s"} still missing, see Missing (${r.confidence}; playbook ${r.playbook})`
+      ? `**INCOMPLETE** (hygiene check, not visual appeal) — no failures (${r.summary.warn} warn, ${r.summary.pass} pass) but missing: ${r.missing.map((m) => m.split(/[:(.]/)[0]?.trim()).join(", ")} (${r.confidence}; playbook ${r.playbook})`
       : `**${r.verdict.toUpperCase()}** (hygiene check, not visual appeal) — ${r.summary.fail} fail, ${r.summary.warn} warn, ${r.summary.pass} pass (${r.confidence}; playbook ${r.playbook})`;
   const lines = [head];
+  if (r.scope) lines.push(`Scope: ${r.scope}`);
+  if (r.textFloor?.from === "project")
+    lines.push(`Text floor: ${r.textFloor.px}px (project override of the 13px house floor).`);
+  if (r.byViewport?.length)
+    lines.push(
+      `By viewport: ${r.byViewport
+        .map(
+          (v) =>
+            `${v.viewport} ${v.verdict.toUpperCase()}${v.fail.length || v.warn.length ? ` (${[...v.fail.map((id) => `✗${id}`), ...v.warn.map((id) => `!${id}`)].join(" ")})` : ""}`,
+        )
+        .join(" · ")}`,
+    );
   for (const f of r.findings) {
     lines.push(
       `${icon[f.status]} **${f.title}** (\`${f.id}\`) — ${f.measured}${f.where ? ` [${f.where.join("; ")}]` : ""}${f.exception ? ` (exception: ${f.exception})` : ""}`,
@@ -2828,6 +3838,7 @@ export function renderCheckResult(r: CheckResult): string {
     }
   }
   if (r.missing.length) lines.push("", "Missing:", ...r.missing.map((m) => `- ${m}`));
+  if (r.suggested?.length) lines.push("", "Suggested:", ...r.suggested.map((m) => `- ${m}`));
   if (r.notes?.length) lines.push("", "Notes:", ...r.notes.map((n) => `- ${n}`));
   if (r.aggressivenessGuidance) lines.push("", r.aggressivenessGuidance);
   if (r.selfCheck?.length) {

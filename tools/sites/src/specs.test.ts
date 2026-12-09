@@ -120,3 +120,37 @@ describe("CIE lab", () => {
     expect((green?.g ?? 0) > (green?.r ?? 0) && (green?.g ?? 0) > (green?.b ?? 0)).toBe(true);
   });
 });
+
+describe("display-p3 colours", () => {
+  it("converts Chrome's display-p3 computed colours to sRGB", () => {
+    expect(parseColor("color(display-p3 1 1 1)")).toEqual({ r: 255, g: 255, b: 255 });
+    // Neutral greys are the same in both spaces.
+    expect(parseColor("color(display-p3 0.09 0.09 0.09)")).toEqual({ r: 23, g: 23, b: 23 });
+    // P3 pure red is outside sRGB: clipped to sRGB red.
+    expect(parseColor("color(display-p3 1 0 0)")).toEqual({ r: 255, g: 0, b: 0 });
+    // Round trip: sRGB #3b82f6 → display-p3 (inverse matrix, CSS Color 4) → back through parseColor.
+    const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    const enc = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+    const [R, G, B] = [59, 130, 246].map((v) => lin(v / 255)) as [number, number, number];
+    const p3 = [
+      0.8224621 * R + 0.177538 * G,
+      0.0331941 * R + 0.9668058 * G,
+      0.0170827 * R + 0.0723974 * G + 0.9105199 * B,
+    ].map(enc);
+    const blue = parseColor(`color(display-p3 ${p3.join(" ")})`);
+    expect(blue).not.toBeNull();
+    for (const [got, want] of [
+      [blue?.r, 59],
+      [blue?.g, 130],
+      [blue?.b, 246],
+    ] as const) {
+      expect(Math.abs((got ?? 0) - want)).toBeLessThanOrEqual(1);
+    }
+    expect(parseColor("color(display-p3 0 0 0 / 0.1)")).toBeNull();
+  });
+
+  it("measures a display-p3 dark page as dark, not as the white fallback", () => {
+    const specs = summarizeSamples(samples({ page: "color(display-p3 0.09 0.09 0.09)" }));
+    expect(specs.palette?.background).toBe("#171717");
+  });
+});

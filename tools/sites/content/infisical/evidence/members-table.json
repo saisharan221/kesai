@@ -1,0 +1,366 @@
+{
+  "capturedAt": "2026-12-07T12:10:38.064Z",
+  "instance": {
+    "tag": "v0.167.23",
+    "commit": "9e9493b037fd86566ba61561c6d06420885b0e05"
+  },
+  "source": {
+    "chosen": {
+      "path": "frontend/src/pages/project/AccessControlPage/components/MembersTab/components/MembersSection.tsx",
+      "line": 36,
+      "component": "MembersSection",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/pages/project/AccessControlPage/components/MembersTab/components/MembersSection.tsx#L36",
+      "text": "export const MembersSection = () => {"
+    },
+    "tagged": {
+      "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+      "line": 22,
+      "component": "CardHeader",
+      "url": "https://github.com/Infisical/infisical/blob/9e9493b037fd86566ba61561c6d06420885b0e05/frontend/src/components/v3/generic/Card/Card.tsx#L22",
+      "element": "div",
+      "text": "<div",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "members.members-table.default.light.webp",
+      "box": {
+        "x": 0.2056,
+        "y": 0.2844,
+        "w": 0.7667,
+        "h": 0.3033
+      },
+      "rect": {
+        "x": 296,
+        "y": 256,
+        "width": 1104,
+        "height": 273
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.927,
+        "distance": 3
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "members.members-table.default.dark.webp",
+      "box": {
+        "x": 0.2056,
+        "y": 0.2844,
+        "w": 0.7667,
+        "h": 0.3033
+      },
+      "rect": {
+        "x": 296,
+        "y": 256,
+        "width": 1104,
+        "height": 273
+      },
+      "background": {
+        "pass": true,
+        "measured": "#16181a",
+        "observed": "#17191b",
+        "share": 0.925,
+        "distance": 2
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "members.members-table.default.phone.webp",
+      "box": {
+        "x": 0.0615,
+        "y": 0.3412,
+        "w": 0.8769,
+        "h": 0.3756
+      },
+      "rect": {
+        "x": 24,
+        "y": 288,
+        "width": 342,
+        "height": 317
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.863,
+        "distance": 3
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "light",
+      "file": "members.members-table.filled.light.webp",
+      "box": {
+        "x": 0.2056,
+        "y": 0.2844,
+        "w": 0.7667,
+        "h": 0.3033
+      },
+      "rect": {
+        "x": 296,
+        "y": 256,
+        "width": 1104,
+        "height": 273
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfdfd",
+        "share": 0.904,
+        "distance": 3
+      }
+    },
+    {
+      "state": "filled",
+      "variant": "dark",
+      "file": "members.members-table.filled.dark.webp",
+      "box": {
+        "x": 0.2056,
+        "y": 0.2844,
+        "w": 0.7667,
+        "h": 0.3033
+      },
+      "rect": {
+        "x": 296,
+        "y": 256,
+        "width": 1104,
+        "height": 273
+      },
+      "background": {
+        "pass": true,
+        "measured": "#16181a",
+        "observed": "#17191b",
+        "share": 0.903,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {},
+  "keyboard": [
+    {
+      "id": "tab-reaches",
+      "check": "Tab reaches a control in the part",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "check": "The first control Tab reaches shows a focus indicator",
+      "pass": true
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".pr-1"
+        ]
+      },
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "help": "Table header text should not be empty",
+        "nodes": 1,
+        "targets": [
+          "thead > tr > .min-w-12.pr-1\\.5.text-end"
+        ]
+      }
+    ],
+    "passes": 21,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T12:10:23.638Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "root",
+        "property": "padding",
+        "value": "20px",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "root",
+        "property": "gap",
+        "value": "20px",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "root",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "root",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "root",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "root",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#19191c"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #d6d6d7",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "root",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "root",
+        "property": "height",
+        "value": "273px"
+      },
+      {
+        "element": "root",
+        "property": "width",
+        "value": "1104px"
+      },
+      {
+        "element": "root",
+        "property": "color",
+        "value": "#ebebeb",
+        "variant": "dark"
+      },
+      {
+        "element": "root",
+        "property": "background",
+        "value": "#16181a",
+        "variant": "dark",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      },
+      {
+        "element": "root",
+        "property": "border",
+        "value": "1px solid #2b2c30",
+        "variant": "dark",
+        "source": {
+          "path": "frontend/src/components/v3/generic/Card/Card.tsx",
+          "line": 11
+        }
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T12:10:23.658Z",
+    "elements": [
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "root",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "keys",
+      "file": "recordings/members.members-table.keys.light.webm",
+      "frames": [
+        "recordings/members.members-table.keys.01.light.webp",
+        "recordings/members.members-table.keys.02.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "First stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Second stop"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 6029
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "keys",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Brightfern Labs, current page"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, switch-org, not expanded, has popup dialog"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T12:10:38.064Z"
+  },
+  "refusedHosts": []
+}

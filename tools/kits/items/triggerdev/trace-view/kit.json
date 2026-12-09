@@ -1,0 +1,67 @@
+{
+  "site": "triggerdev",
+  "screen": "trace",
+  "part": "trace-view",
+  "title": "Trigger.dev run trace",
+  "description": "A keyboard tree of spans beside their bars on one time axis.",
+  "kind": "extracted",
+  "licence": "Apache-2.0",
+  "credit": "From Trigger.dev v4.9.3 (Apache-2.0); made standalone by Kesai Teardowns",
+  "fixes": [
+    {
+      "check": "button-name",
+      "note": "No unnamed controls."
+    },
+    {
+      "check": "aria-input-field-name",
+      "note": "The tree is named."
+    },
+    {
+      "check": "aria-treeitem-name",
+      "note": "Every row is named."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Labels read at 4.5:1."
+    }
+  ],
+  "thirdParty": [
+    {
+      "package": "heroicons",
+      "version": "2",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    },
+    {
+      "package": "@tabler/icons-react",
+      "version": "3",
+      "licence": "MIT",
+      "note": "Some icon paths, as the dashboard renders them"
+    }
+  ],
+  "dependencies": ["@fontsource-variable/geist@^5.2.8"],
+  "devDependencies": ["@playwright/test", "@axe-core/playwright"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "triggerdev-trace-view-icons.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-trace-view.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "triggerdev-trace-view.kesai.spec.ts",
+      "type": "registry:file",
+      "target": "~/tests/triggerdev-trace-view.kesai.spec.ts"
+    }
+  ],
+  "wiring": "Pass spans in tree order with depth, start and duration; react in onSelect.",
+  "theme": "Dark only, as the product is: its colours are written into the classes; Geist.",
+  "sourceFiles": [
+    "apps/webapp/app/components/runs/v3/trace/TasksTreeView.tsx",
+    "apps/webapp/app/components/primitives/TreeView/TreeView.tsx",
+    "apps/webapp/app/tailwind.css"
+  ]
+}

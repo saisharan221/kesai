@@ -1,0 +1,1172 @@
+{
+  "capturedAt": "2026-12-06T21:31:11.002Z",
+  "instance": {
+    "tag": "v0.18.1",
+    "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
+  },
+  "source": {
+    "chosen": {
+      "path": "packages/excalidraw/components/HelpDialog.tsx",
+      "line": 120,
+      "component": "HelpDialog",
+      "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/HelpDialog.tsx#L120",
+      "text": "export const HelpDialog = ({ onClose }: { onClose?: () => void }) => {"
+    },
+    "tagged": {
+      "path": "packages/excalidraw/components/HelpDialog.tsx",
+      "line": 14,
+      "component": "Header",
+      "url": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/components/HelpDialog.tsx#L14",
+      "element": "div",
+      "text": "<div className=\"HelpDialog__header\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "help.help-dialog.default.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.899,
+        "distance": 1
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "help.help-dialog.default.dark.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.853,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "help.help-dialog.default.phone.webp",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefefe",
+        "share": 0.924,
+        "distance": 2
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "file": "help.help-dialog.focus.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.898,
+        "distance": 1
+      }
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "file": "help.help-dialog.focus.dark.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.853,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "help.help-dialog.hover.light.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fefeff",
+        "share": 0.899,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "help.help-dialog.hover.dark.webp",
+      "box": {
+        "x": 0.1556,
+        "y": 0.0267,
+        "w": 0.6889,
+        "h": 0.9467
+      },
+      "rect": {
+        "x": 240,
+        "y": 40,
+        "width": 960,
+        "height": 820
+      },
+      "background": {
+        "pass": true,
+        "measured": "#232329",
+        "observed": "#232329",
+        "share": 0.853,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "loading": "not applicable: the content is static, rendered with the dialog",
+    "error": "not applicable: nothing is fetched",
+    "empty": "not applicable: the shortcut list is fixed",
+    "filled": "not applicable: there is no input",
+    "selected": "not applicable: nothing is selectable",
+    "disabled": "not applicable: no control is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "open-with-shortcut",
+      "check": "\"?\" on the canvas opens the dialog",
+      "pass": true,
+      "observed": {
+        "open": true
+      }
+    },
+    {
+      "id": "open-moves-focus",
+      "check": "Opening moves focus into the dialog",
+      "pass": true,
+      "observed": {
+        "focused": {
+          "tag": "a",
+          "name": "Read our blog",
+          "src": "packages/excalidraw/components/HelpDialog.tsx:24"
+        }
+      }
+    },
+    {
+      "id": "open-focuses-first",
+      "check": "Opening moves focus to the dialog's first control",
+      "pass": false,
+      "note": "focus lands on the second control, \"Read our blog\", not \"Documentation\": Dialog.tsx focuses focusableElements[1] to skip a close button that only exists full screen",
+      "observed": {
+        "controls": [
+          "Documentation",
+          "Read our blog",
+          "Found an issue? Submit",
+          "YouTube"
+        ],
+        "focused": {
+          "tag": "a",
+          "name": "Read our blog",
+          "src": "packages/excalidraw/components/HelpDialog.tsx:24"
+        }
+      }
+    },
+    {
+      "id": "dialog-named",
+      "check": "The dialog has an accessible name (\"Help\")",
+      "pass": false,
+      "note": "aria-labelledby=\"dialog-title\" points at no element; the heading's id is \"xP3gL6QxrdZAYrToQgy94-dialog-title\", so the dialog has no name",
+      "observed": {
+        "labelledBy": "dialog-title",
+        "targetExists": false,
+        "titleId": "xP3gL6QxrdZAYrToQgy94-dialog-title",
+        "ariaLabel": null
+      }
+    },
+    {
+      "id": "focus-trapped",
+      "check": "Tab and Shift+Tab keep focus inside the dialog, wrapping at each end",
+      "pass": true,
+      "observed": {
+        "controls": [
+          "Documentation",
+          "Read our blog",
+          "Found an issue? Submit",
+          "YouTube"
+        ],
+        "forward": [
+          "Found an issue? Submit",
+          "YouTube",
+          "Documentation",
+          "Read our blog",
+          "Found an issue? Submit"
+        ],
+        "backward": [
+          "Read our blog",
+          "Documentation",
+          "YouTube",
+          "Found an issue? Submit",
+          "Read our blog"
+        ]
+      }
+    },
+    {
+      "id": "shift-tab-wraps",
+      "check": "Shift+Tab from the first control wraps to the last",
+      "pass": true,
+      "observed": {
+        "controls": [
+          "Documentation",
+          "Read our blog",
+          "Found an issue? Submit",
+          "YouTube"
+        ],
+        "focused": {
+          "tag": "a",
+          "name": "YouTube",
+          "src": "packages/excalidraw/components/HelpDialog.tsx:42"
+        }
+      }
+    },
+    {
+      "id": "page-down-scrolls",
+      "check": "Page Down scrolls the shortcut list while a link has focus",
+      "pass": true,
+      "observed": {
+        "before": 0,
+        "after": 778
+      }
+    },
+    {
+      "id": "escape-closes",
+      "check": "Escape closes the dialog",
+      "pass": true,
+      "observed": {
+        "closed": true
+      }
+    },
+    {
+      "id": "escape-restores-focus",
+      "check": "Escape returns focus to the Help button that opened it",
+      "pass": true,
+      "observed": {
+        "before": {
+          "tag": "button",
+          "name": "Help",
+          "src": "packages/excalidraw/components/HelpButton.tsx:11"
+        },
+        "after": {
+          "tag": "button",
+          "name": "Help",
+          "src": "packages/excalidraw/components/HelpButton.tsx:11"
+        }
+      }
+    },
+    {
+      "id": "focus-visible",
+      "check": "Every control shows a visible focus indicator",
+      "pass": true,
+      "observed": [
+        {
+          "name": "Read our blog",
+          "ring": true
+        },
+        {
+          "name": "Found an issue? Submit",
+          "ring": true
+        },
+        {
+          "name": "YouTube",
+          "ring": true
+        },
+        {
+          "name": "Documentation",
+          "ring": true
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "nodes": 1,
+        "targets": [
+          ".Modal"
+        ]
+      }
+    ],
+    "passes": 16,
+    "incomplete": 1,
+    "checkedAt": "2026-12-06T21:30:58.423Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "backdrop",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "backdrop",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "backdrop",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "backdrop",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "backdrop",
+        "property": "height",
+        "value": "900px"
+      },
+      {
+        "element": "backdrop",
+        "property": "width",
+        "value": "1440px"
+      },
+      {
+        "element": "dialog",
+        "property": "radius",
+        "value": "12px",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 74
+        }
+      },
+      {
+        "element": "dialog",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "dialog",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "dialog",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 70
+        },
+        "token": "--island-bg-color"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid #ebebeb",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 72
+        },
+        "token": "--dialog-border-color"
+      },
+      {
+        "element": "dialog",
+        "property": "shadow",
+        "value": "rgba(0, 0, 0, 0.07) 0px 100px 80px 0px, rgba(0, 0, 0, 0.05) 0px 41.7776px 33.4221px 0px, rgba(0, 0, 0, 0.043) 0px 22.3363px 17.869px 0px, rgba(0, 0, 0, 0.035) 0px 12.5216px 10.0172px 0px, rgba(0, 0, 0, 0.027) 0px 6.6501px 5.32008px 0px, rgba(0, 0, 0, 0.02) 0px 2.76726px 2.21381px 0px",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 73
+        },
+        "token": "--modal-shadow"
+      },
+      {
+        "element": "dialog",
+        "property": "height",
+        "value": "820px"
+      },
+      {
+        "element": "dialog",
+        "property": "width",
+        "value": "960px"
+      },
+      {
+        "element": "title",
+        "property": "padding",
+        "value": "0px 0px 12px",
+        "source": {
+          "path": "packages/excalidraw/components/Dialog.scss",
+          "line": 14
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontSize",
+        "value": "20px",
+        "source": {
+          "path": "packages/excalidraw/components/Dialog.scss",
+          "line": 12
+        }
+      },
+      {
+        "element": "title",
+        "property": "fontWeight",
+        "value": "700"
+      },
+      {
+        "element": "title",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "title",
+        "property": "height",
+        "value": "36px"
+      },
+      {
+        "element": "title",
+        "property": "width",
+        "value": "878px"
+      },
+      {
+        "element": "link",
+        "property": "padding",
+        "value": "10px 16px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 28
+        }
+      },
+      {
+        "element": "link",
+        "property": "gap",
+        "value": "normal 8px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 25
+        }
+      },
+      {
+        "element": "link",
+        "property": "radius",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 30
+        },
+        "token": "--border-radius-lg"
+      },
+      {
+        "element": "link",
+        "property": "fontSize",
+        "value": "12px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 33
+        }
+      },
+      {
+        "element": "link",
+        "property": "fontWeight",
+        "value": "600",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 32
+        }
+      },
+      {
+        "element": "link",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "link",
+        "property": "color",
+        "value": "#1b1b1f",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 31
+        },
+        "token": "--text-primary-color"
+      },
+      {
+        "element": "link",
+        "property": "background",
+        "value": "#f2f2f7",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 27
+        },
+        "token": "--background"
+      },
+      {
+        "element": "link",
+        "property": "border",
+        "value": "1px solid #f2f2f7",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 29
+        },
+        "token": "--background"
+      },
+      {
+        "element": "link",
+        "property": "height",
+        "value": "38px"
+      },
+      {
+        "element": "link",
+        "property": "width",
+        "value": "153.5px"
+      },
+      {
+        "element": "section-title",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "section-title",
+        "property": "fontWeight",
+        "value": "700"
+      },
+      {
+        "element": "section-title",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "section-title",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "section-title",
+        "property": "height",
+        "value": "18px"
+      },
+      {
+        "element": "section-title",
+        "property": "width",
+        "value": "427px"
+      },
+      {
+        "element": "group",
+        "property": "fontSize",
+        "value": "16px"
+      },
+      {
+        "element": "group",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "group",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "group",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "group",
+        "property": "height",
+        "value": "1004px"
+      },
+      {
+        "element": "group",
+        "property": "width",
+        "value": "427px"
+      },
+      {
+        "element": "row",
+        "property": "padding",
+        "value": "6px 12px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 98
+        }
+      },
+      {
+        "element": "row",
+        "property": "gap",
+        "value": "normal 8px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 103
+        }
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 102
+        }
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "normal"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "39px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "425px"
+      },
+      {
+        "element": "key",
+        "property": "padding",
+        "value": "8px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 123
+        }
+      },
+      {
+        "element": "key",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 122
+        },
+        "token": "--border-radius-md"
+      },
+      {
+        "element": "key",
+        "property": "fontSize",
+        "value": "10px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 120
+        }
+      },
+      {
+        "element": "key",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "key",
+        "property": "lineHeight",
+        "value": "10px",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 127
+        }
+      },
+      {
+        "element": "key",
+        "property": "color",
+        "value": "#1b1b1f"
+      },
+      {
+        "element": "key",
+        "property": "background",
+        "value": "#e3e2fe",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 121
+        },
+        "token": "--color-primary-light"
+      },
+      {
+        "element": "key",
+        "property": "height",
+        "value": "26px"
+      },
+      {
+        "element": "key",
+        "property": "width",
+        "value": "23.5px"
+      },
+      {
+        "element": "backdrop",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "property": "background",
+        "value": "#232329",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 70
+        },
+        "token": "--island-bg-color"
+      },
+      {
+        "element": "dialog",
+        "property": "border",
+        "value": "1px solid #3d3d3d",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 72
+        },
+        "token": "--dialog-border-color"
+      },
+      {
+        "element": "title",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 31
+        },
+        "token": "--text-primary-color"
+      },
+      {
+        "element": "link",
+        "property": "background",
+        "value": "#31303b",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 27
+        },
+        "token": "--background"
+      },
+      {
+        "element": "link",
+        "property": "border",
+        "value": "1px solid #31303b",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 29
+        },
+        "token": "--background"
+      },
+      {
+        "element": "section-title",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "group",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "key",
+        "property": "color",
+        "value": "#e3e3e8",
+        "variant": "dark"
+      },
+      {
+        "element": "key",
+        "property": "background",
+        "value": "#4f4d6f",
+        "variant": "dark",
+        "source": {
+          "path": "packages/excalidraw/components/HelpDialog.scss",
+          "line": 121
+        },
+        "token": "--color-primary-light"
+      }
+    ],
+    "motion": [
+      {
+        "element": "backdrop",
+        "property": "animation Modal__background__fade-in",
+        "durationMs": 100,
+        "easing": "linear",
+        "trigger": "open",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 52
+        }
+      },
+      {
+        "element": "dialog",
+        "property": "animation Modal__content_fade-in",
+        "durationMs": 25,
+        "easing": "ease-out",
+        "trigger": "open",
+        "source": {
+          "path": "packages/excalidraw/components/Modal.scss",
+          "line": 64
+        }
+      }
+    ],
+    "checkedAt": "2026-12-06T21:30:59.029Z",
+    "elements": [
+      {
+        "element": "backdrop",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "light"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0225,
+          "y": 0.0262,
+          "w": 0.9549,
+          "h": 0.9476
+        },
+        "variant": "light"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.0736,
+          "w": 0.8733,
+          "h": 0.0416
+        },
+        "variant": "light"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.1429,
+          "w": 0.1527,
+          "h": 0.0439
+        },
+        "variant": "light"
+      },
+      {
+        "element": "section-title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.0208
+        },
+        "variant": "light"
+      },
+      {
+        "element": "group",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.7061
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0643,
+          "y": 0.3001,
+          "w": 0.4227,
+          "h": 0.0451
+        },
+        "variant": "light"
+      },
+      {
+        "element": "key",
+        "rect": {
+          "x": 0.4517,
+          "y": 0.307,
+          "w": 0.0234,
+          "h": 0.03
+        },
+        "variant": "light"
+      },
+      {
+        "element": "backdrop",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "dialog",
+        "rect": {
+          "x": 0.0225,
+          "y": 0.0262,
+          "w": 0.9549,
+          "h": 0.9476
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.0736,
+          "w": 0.8733,
+          "h": 0.0416
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "link",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.1429,
+          "w": 0.1527,
+          "h": 0.0439
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "section-title",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.0208
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "group",
+        "rect": {
+          "x": 0.0633,
+          "y": 0.2666,
+          "w": 0.4247,
+          "h": 0.7061
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0643,
+          "y": 0.3001,
+          "w": 0.4227,
+          "h": 0.0451
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "key",
+        "rect": {
+          "x": 0.4517,
+          "y": 0.307,
+          "w": 0.0234,
+          "h": 0.03
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "open-tab-scroll-close",
+      "file": "recordings/help.help-dialog.open-tab-scroll-close.light.webm",
+      "frames": [
+        "recordings/help.help-dialog.open-tab-scroll-close.01.light.webp",
+        "recordings/help.help-dialog.open-tab-scroll-close.02.light.webp",
+        "recordings/help.help-dialog.open-tab-scroll-close.03.light.webp",
+        "recordings/help.help-dialog.open-tab-scroll-close.04.light.webp",
+        "recordings/help.help-dialog.open-tab-scroll-close.05.light.webp",
+        "recordings/help.help-dialog.open-tab-scroll-close.06.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "?",
+          "note": "Open the dialog from the canvas"
+        },
+        {
+          "key": "Tab",
+          "note": "Next link"
+        },
+        {
+          "key": "Tab",
+          "note": "Next link"
+        },
+        {
+          "key": "Shift+Tab",
+          "note": "Back one link"
+        },
+        {
+          "key": "PageDown",
+          "note": "Scroll the shortcut list"
+        },
+        {
+          "key": "Escape",
+          "note": "Close"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 9000
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "open-tab-scroll-close",
+    "steps": [
+      {
+        "key": "?",
+        "spoken": [
+          "dialog, modal",
+          "link, Read our blog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Found an issue? Submit"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, YouTube"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "spoken": [
+          "link, Found an issue? Submit"
+        ]
+      },
+      {
+        "key": "PageDown",
+        "spoken": []
+      },
+      {
+        "key": "Escape",
+        "spoken": []
+      }
+    ],
+    "checkedAt": "2026-12-06T21:31:11.002Z"
+  },
+  "refusedHosts": [
+    "excalidraw.nyc3.cdn.digitaloceanspaces.com",
+    "scripts.simpleanalyticscdn.com"
+  ]
+}

@@ -1,0 +1,1055 @@
+{
+  "slug": "plane",
+  "name": "Plane",
+  "url": "https://plane.so",
+  "category": "productivity",
+  "summary": "Self-hostable project management: work items with property pills, shown as a list, board or table.",
+  "ossAlternativeTo": "Jira",
+  "captureMethod": "self-hosted",
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/makeplane/plane",
+  "version": {
+    "tag": "v1.5.1",
+    "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86"
+  },
+  "seed": {
+    "description": "Fictional seed (selfhost/plane/seed/seed.py): the made-up Fernhill Labs workspace, three projects, six people at fernhill.example.com with initial avatars, 23 work items, three cycles, four modules, two comments. No real companies, people or logos.",
+    "fictional": true
+  },
+  "position": 40,
+  "logo": {
+    "source": "https://plane.so/favicon/apple-touch-icon.png"
+  },
+  "hero": "work-items/state-select",
+  "archived": false,
+  "builtWith": [
+    {
+      "name": "@makeplane/propel",
+      "tag": "confirmed",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/package.json",
+      "note": "Plane's own UI primitives package (AGPL-3.0), built on Base UI."
+    },
+    {
+      "name": "@plane/blocks",
+      "tag": "confirmed",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/package.json",
+      "note": "Plane's composite components: property selects, breadcrumbs, menus."
+    },
+    {
+      "name": "Tailwind CSS",
+      "tag": "confirmed",
+      "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/package.json",
+      "note": "Utility classes over Plane's own design tokens."
+    }
+  ],
+  "screens": [
+    {
+      "slug": "work-items",
+      "title": "Work items, grouped by state",
+      "route": "/fernhill/projects/00000000-0000-4000-8000-00000000b001/issues/",
+      "patterns": [
+        "table",
+        "navigation"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "approved",
+      "why": [
+        "Each row ends in a strip of property pills (state, priority, assignees, labels, dates); each opens its own picker in place, so editing never leaves the list.",
+        "Group headers carry the state icon, name, count and an add button, so a long list reads as sections without card chrome.",
+        "Rows sit about 50px apart on 1px separators with no striping; the work-item ID stays muted before the title."
+      ],
+      "capture": {
+        "waitFor": "text=ORB-17",
+        "settleMs": 1500,
+        "steps": [],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T04:33:20.998Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 13, 14],
+        "fonts": [
+          "Inter Variable"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [6, 8],
+        "accentCount": 5,
+        "accents": [
+          "#65490b",
+          "#006399",
+          "#a5261d",
+          "#5d4cb3"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#f2f2f3",
+          "surface": "#ffffff",
+          "text": "#0f0f10",
+          "mutedText": "#313435",
+          "border": "#e1e2e3",
+          "accent": "#65490b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "state-select",
+          "label": "State select",
+          "summary": "State pill: a searchable list of the project's states with group icons.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"][aria-label=\"Search states...\"]",
+          "pad": 12,
+          "box": { "x": 0.4491, "y": 0.1844, "w": 0.1583, "h": 0.2922 },
+          "boxPhone": { "x": 0.05, "y": 0.295, "w": 0.5846, "h": 0.3116 },
+          "builtWith": {
+            "name": "@plane/blocks property select on Base UI",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/state-select.tsx",
+            "note": "Plane's own blocks package wraps the @makeplane/propel select (Base UI Combobox/Select) in a pill trigger and a virtualised option list."
+          },
+          "notes": "Pill trigger opens a 204px popover: search field over 32px option rows with the state's group icon; a check marks the current state.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "diceui/combobox-demo",
+              "score": 0.603,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filters a list, and picking an option closes it"
+                ],
+                "missing": [
+                  "A state-group icon on each row"
+                ],
+                "differs": [
+                  "A labelled form field, where Plane opens the list from a small pill"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/blocks/src/property-select/state-select.tsx",
+            "line": 59,
+            "component": "StateSelect",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/state-select.tsx#L59"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The State pill on ORB-17 clicked: six states with their group icons, Backlog checked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row (In Review): it takes the highlight tint"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Typed \"in\": only In Progress and In Review are left",
+              "box": { "x": 0.4491, "y": 0.1844, "w": 0.1583, "h": 0.15 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the pill opens the list and puts focus in its search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger true, on input \"Search states...\" inside false" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:20:23.903Z"
+            }
+          }
+        },
+        {
+          "slug": "priority-select",
+          "label": "Priority select",
+          "summary": "Priority pill: five fixed levels with signal-bar icons, no search.",
+          "type": "select",
+          "selector": "[role=\"dialog\"][aria-label=\"Priority\"]",
+          "pad": 12,
+          "box": { "x": 0.5111, "y": 0.1844, "w": 0.1583, "h": 0.2156 },
+          "boxPhone": { "x": 0.2808, "y": 0.295, "w": 0.5846, "h": 0.2299 },
+          "builtWith": {
+            "name": "@plane/blocks property select on Base UI",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/priority-select.tsx",
+            "note": "Plane's own blocks package wraps the @makeplane/propel select (Base UI Combobox/Select) in a pill trigger and a virtualised option list."
+          },
+          "notes": "No search field: five 32px rows (Urgent, High, Medium, Low, None) with coloured bar icons and a check on the current level.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "mui/select",
+              "score": 0.596,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A trigger opens a short fixed list with no search; one pick closes it"
+                ],
+                "missing": [
+                  "A signal-bar icon for each level"
+                ],
+                "differs": [
+                  "An outlined form field with a floating label, not a small pill"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/blocks/src/property-select/priority-select.tsx",
+            "line": 44,
+            "component": "PrioritySelect",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/priority-select.tsx#L44"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The Priority pill on ORB-17 clicked: Urgent to None, Medium checked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the second row (High): it takes the highlight tint; the arrow keys do not move it"
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Enter on the button opens it and moves focus into it", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": false, "note": "no row was highlighted, then \"\"" },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": false, "note": "after Down, Down, Up the highlight is on \"\", not \"\"" },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": false, "note": "the highlight is visual only: no focus, aria-activedescendant or aria-selected on it" },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": false, "note": "Enter on \"\": the pill reads \"Priority, Medium Medium\"" },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:21:40.322Z"
+            }
+          }
+        },
+        {
+          "slug": "member-select",
+          "label": "Assignee select",
+          "summary": "Assignee pill: a searchable, multi-pick list of members with avatars.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"][aria-label=\"Search members...\"]",
+          "pad": 12,
+          "box": { "x": 0.6542, "y": 0.1844, "w": 0.1583, "h": 0.2922 },
+          "boxPhone": { "x": 0.05, "y": 0.3329, "w": 0.5846, "h": 0.3116 },
+          "builtWith": {
+            "name": "@plane/blocks property select on Base UI",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/member-select.tsx",
+            "note": "Plane's own blocks package wraps the @makeplane/propel select (Base UI Combobox/Select) in a pill trigger and a virtualised option list."
+          },
+          "notes": "Search field over 32px rows with a 20px initial avatar and the display name; picking toggles a check and keeps the list open.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "heroui/combobox",
+              "score": 0.541,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filters a list of options"
+                ],
+                "missing": [
+                  "Picking several, with a checkbox on each row",
+                  "Member avatars"
+                ],
+                "differs": [
+                  "A labelled form field, where Plane opens the list from a pill"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/blocks/src/property-select/member-select.tsx",
+            "line": 164,
+            "component": "MemberSelect",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/member-select.tsx#L164"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The assignee pill on ORB-17 clicked: six members, priya checked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row (jun): it takes the highlight tint"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Typed \"ma\": the list narrows to the matching members",
+              "box": { "x": 0.6542, "y": 0.1844, "w": 0.1583, "h": 0.1856 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the pill opens the list and puts focus in its search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger true, on input \"Search members...\" inside false" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:39:12.798Z"
+            }
+          }
+        },
+        {
+          "slug": "label-select",
+          "label": "Label select",
+          "summary": "Label pill: a searchable, multi-pick list of labels with colour dots.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"][aria-label=\"Search labels...\"]",
+          "pad": 12,
+          "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.3278 },
+          "boxPhone": { "x": 0.05, "y": 0.3709, "w": 0.5846, "h": 0.3495 },
+          "builtWith": {
+            "name": "@plane/blocks property select on Base UI",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/label-select.tsx",
+            "note": "Plane's own blocks package wraps the @makeplane/propel select (Base UI Combobox/Select) in a pill trigger and a virtualised option list."
+          },
+          "notes": "Search field over 32px rows with an 8px colour dot and the label name; several can be checked.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "diceui/combobox-demo",
+              "score": 0.536,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field filters a list of options"
+                ],
+                "missing": [
+                  "Picking several, with a checkbox on each row",
+                  "A colour dot on each label"
+                ],
+                "differs": [
+                  "A labelled form field, where Plane opens the list from a pill"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "packages/blocks/src/property-select/label-select/label-select.tsx",
+            "line": 71,
+            "component": "LabelSelect",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/packages/blocks/src/property-select/label-select/label-select.tsx#L71"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "The labels pill on ORB-17 clicked: seven labels, Offline and Performance checked"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Pointer over the fourth row (Feature): it takes the highlight tint"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Typed \"f\": Performance, Offline and Feature are left",
+              "box": { "x": 0.8176, "y": 0.1844, "w": 0.1583, "h": 0.1856 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the pill opens the list and puts focus in its search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger true, on input \"Search labels...\" inside false" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:26:55.844Z"
+            }
+          }
+        },
+        {
+          "slug": "display-menu",
+          "label": "Display menu",
+          "summary": "Display menu: property chips to show or hide, then group, order and two switches.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]:has([role=\"menuitemcheckbox\"])",
+          "pad": 12,
+          "box": { "x": 0.6215, "y": 0.0819, "w": 0.2222, "h": 0.3667 },
+          "builtWith": {
+            "name": "@makeplane/propel Menu (Base UI)",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/filters/header/display-filters/display-properties.tsx",
+            "note": "Display properties are menuitemcheckbox chips inside a propel Menu; group and order open submenus."
+          },
+          "notes": "296px menu: a wrap of 24px outlined chips (filled when shown), a hairline, Group by and Order by rows with the current value and a chevron, then two checkboxes.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx",
+            "line": 45,
+            "component": "FiltersDropdown",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/filters/header/helpers/dropdown.tsx#L45"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Display opened: the property chips, then grouping and ordering"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Arrow Down twice: focus moves along the property chips"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Enter on the button opens it and moves focus into it", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "enter-runs", "check": "Enter on the highlighted row applies it", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T05:16:31.172Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The dropdown previews are lists of commands: none puts property chips to show or hide, Group by and Order by rows with submenus, and two switches in one panel."
+          }
+        },
+        {
+          "slug": "filters",
+          "label": "Filters menu",
+          "summary": "Filters button: a searchable list of the fields a work item list filters by.",
+          "type": "combobox",
+          "selector": "[role=\"dialog\"][aria-label=\"Filters\"]",
+          "pad": 12,
+          "box": { "x": 0.7556, "y": 0.0785, "w": 0.1583, "h": 0.5411 },
+          "builtWith": {
+            "name": "@plane/blocks select on Base UI",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/rich-filters/add-filters/button.tsx",
+            "note": "The add-filter button opens a property select whose rows are the filterable fields."
+          },
+          "notes": "Search field over 32px rows, one per filterable property (State, Assignees, Priority, Label, Cycle, dates…).",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "heroui/combobox",
+              "score": 0.591,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A search field over a list of choices that narrows as you type"
+                ],
+                "missing": [
+                  "An icon beside each field name",
+                  "Picking a field adds it as a filter"
+                ],
+                "differs": [
+                  "A form field holding a value, not a Filters button"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/components/rich-filters/add-filters/dropdown.tsx",
+            "line": 44,
+            "component": "AddFilterDropdown",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/rich-filters/add-filters/dropdown.tsx#L44"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "The filter button clicked (hidden at phone width): the filterable properties"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Arrow Down twice from the search field"
+            },
+            {
+              "state": "filled",
+              "variants": [
+                "light"
+              ],
+              "note": "Typed \"da\": the date properties are left",
+              "box": { "x": 0.7556, "y": 0.0785, "w": 0.1583, "h": 0.1856 }
+            }
+          ],
+          "a11y": {
+            "role": "dialog",
+            "keyboard": [
+              { "id": "open-focuses-input", "check": "Enter on the pill opens the list and puts focus in its search field", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger false, on input \"Search\" inside false" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "aria-required-children", "impact": "critical", "nodes": 1, "help": "Certain ARIA roles must contain particular children" }
+              ],
+              "checkedAt": "2026-12-07T08:08:50.904Z"
+            }
+          }
+        },
+        {
+          "slug": "row-actions",
+          "label": "Work item actions menu",
+          "summary": "The ⋯ on a work item row: edit, copy link, archive, delete and more.",
+          "type": "dropdown-menu",
+          "selector": "[role=\"menu\"]:has([role=\"menuitem\"])",
+          "pad": 12,
+          "box": { "x": 0.715, "y": 0.1878, "w": 0.2715, "h": 0.2693 },
+          "builtWith": {
+            "name": "@makeplane/propel Menu (Base UI)",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/quick-action-dropdowns/project-issue.tsx",
+            "note": "The row's quick actions are a propel Menu of icon + label items."
+          },
+          "notes": "Menu of 32px rows with a 16px icon and label; destructive Delete in red at the foot.",
+          "status": "draft",
+          "matches": [
+            {
+              "id": "hextaui/dropdown-menu-demo",
+              "score": 0.567,
+              "grade": "adapt",
+              "diff": {
+                "same": [
+                  "A menu of icon and label rows with separators, the destructive action last in red"
+                ],
+                "missing": [
+                  "A disabled row that says why beneath it"
+                ],
+                "differs": [
+                  "Opens from a text button, not a ⋯ on a row, and shows keyboard shortcuts"
+                ]
+              }
+            }
+          ],
+          "source": {
+            "path": "apps/web/components/issues/issue-layouts/list/block.tsx",
+            "line": 56,
+            "component": "IssueBlock",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/list/block.tsx#L56"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "More actions on ORB-17: edit, copy, open, link, archive, delete"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Arrow Down twice: focus on the third item"
+            }
+          ],
+          "a11y": {
+            "role": "menu",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Enter on the button opens it and moves focus into it", "pass": true },
+              { "id": "arrow-down-moves", "check": "Arrow Down moves the highlight to another row", "pass": true },
+              { "id": "arrow-up-moves", "check": "Arrow Up moves it back", "pass": true },
+              { "id": "highlight-announced", "check": "The highlighted row is exposed: focused, pointed at by aria-activedescendant, or a selected option", "pass": true },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to the button that opened it", "pass": true },
+              { "id": "focus-visible", "check": "The focused button and the field or row in focus show a visible focus ring", "pass": false, "note": "ring on the trigger true, on div \"Make a copy\" inside false" }
+            ],
+            "axe": {
+              "violations": 0,
+              "checkedAt": "2026-12-07T08:10:28.462Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "peek",
+      "title": "Work item peek",
+      "route": "/fernhill/projects/00000000-0000-4000-8000-00000000b001/issues/",
+      "patterns": [
+        "detail"
+      ],
+      "mode": "platform",
+      "density": "balanced",
+      "reference": "hidden",
+      "referenceReview": "The list with one work item open in the peek; the list is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "text=ORB-17",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "text=\"ORB-17\""
+          },
+          {
+            "do": "waitFor",
+            "selector": "button[aria-label=\"Close the peek view\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 2500
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": true
+      },
+      "capturedAt": "2026-12-07T04:33:43.466Z",
+      "width": 1440,
+      "height": 900,
+      "phoneWidth": 390,
+      "phoneHeight": 844,
+      "variants": [
+        "light",
+        "dark",
+        "phone"
+      ],
+      "specs": {
+        "typeSizes": [12, 13, 16, 14],
+        "fonts": [
+          "Inter Variable"
+        ],
+        "spacing": [2, 4, 6, 8, 12],
+        "radius": [6, 8],
+        "accentCount": 4,
+        "accents": [
+          "#005685",
+          "#65490b",
+          "#a5261d",
+          "#5d4cb3"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#f2f2f3",
+          "surface": "#ffffff",
+          "text": "#0f0f10",
+          "mutedText": "#313435",
+          "border": "#e1e2e3",
+          "accent": "#005685"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "issue-peek",
+          "label": "Work item peek",
+          "summary": "A work item opened in a side peek: actions, title, pills, description.",
+          "type": "drawer",
+          "selector": "[data-kesai-src=\"apps/web/components/issues/peek-overview/view.tsx:150\"]",
+          "pad": 0,
+          "box": { "x": 0.5, "y": 0.0456, "w": 0.4938, "h": 0.9444 },
+          "boxPhone": { "x": 0.0231, "y": 0.0486, "w": 0.9538, "h": 0.9408 },
+          "builtWith": {
+            "name": "Plane peek overview",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/peek-overview/view.tsx",
+            "note": "IssueView renders the side peek over the list; its layout toggles between side, modal and full screen."
+          },
+          "notes": "Half-width panel from the right with a shadow; a 60px header of icon buttons (close, full screen, layout), the ID, a 20px title, a row of property pills and the description.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/issues/peek-overview/view.tsx",
+            "line": 48,
+            "component": "IssueView",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/peek-overview/view.tsx#L48"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark",
+                "phone"
+              ],
+              "note": "ORB-17 opened from the list: title, description, properties and activity in the side peek"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer on the State row of the property list: the row's value takes a hover tint"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "open-moves-focus", "check": "Opening moves focus into it", "pass": false, "note": "focus stayed on a \"ORB-17Cache job attachments for offline viewingBacklogMedium\"" },
+              { "id": "dialog-named", "check": "It has an accessible name", "pass": false, "note": "no aria-label, and aria-labelledby names nothing" },
+              { "id": "focus-trapped", "check": "Tab and Shift+Tab keep focus inside it", "pass": false, "note": "focus left it on 15 of 15 presses, to State, Backlog, Priority, Medium, Dec 08 - 16, 2026" },
+              { "id": "escape-closes", "check": "Escape closes it", "pass": true },
+              { "id": "escape-restores-focus", "check": "After Escape, focus returns to what opened it", "pass": true },
+              { "id": "focus-visible", "check": "Every control Tab reaches inside it shows a visible focus ring", "pass": true }
+            ],
+            "axe": {
+              "violations": 3,
+              "rules": [
+                { "id": "button-name", "impact": "critical", "nodes": 1, "help": "Buttons must have discernible text" },
+                { "id": "label", "impact": "critical", "nodes": 1, "help": "Form elements must have labels" },
+                { "id": "heading-order", "impact": "moderate", "nodes": 1, "help": "Heading levels should only increase by one" }
+              ],
+              "checkedAt": "2026-12-07T05:07:32.351Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The drawer previews are carts, share sheets and demo sheets: none shows a record in a side panel with its title, editable property pills, description and properties."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "board",
+      "title": "Work items board",
+      "route": "/fernhill/projects/00000000-0000-4000-8000-00000000b001/issues/",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "The same work items as a board; the list is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "button[aria-label=\"Display\"]",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-label=\"Board Layout\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 1500
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T04:33:52.739Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [12, 14, 13],
+        "fonts": [
+          "Inter Variable"
+        ],
+        "spacing": [4, 6, 8, 12],
+        "radius": [6, 8],
+        "accentCount": 5,
+        "accents": [
+          "#65490b",
+          "#006399",
+          "#a5261d",
+          "#5d4cb3"
+        ],
+        "controlHeight": 24,
+        "palette": {
+          "background": "#f2f2f3",
+          "surface": "#ffffff",
+          "text": "#0f0f10",
+          "mutedText": "#313435",
+          "border": "#e1e2e3",
+          "accent": "#65490b"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "grid": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": [
+        {
+          "slug": "kanban-board",
+          "label": "Kanban board",
+          "summary": "Board layout: a column per state, cards with the list's property pills.",
+          "type": "kanban",
+          "selector": "[data-kesai-src=\"apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx:225\"]",
+          "pad": 0,
+          "box": { "x": 0.1799, "y": 0.0989, "w": 0.8139, "h": 0.8911 },
+          "builtWith": {
+            "name": "Plane kanban with pragmatic-drag-and-drop",
+            "tag": "confirmed",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/kanban/default.tsx",
+            "note": "Columns and cards are Plane components; drag and drop is Atlassian's pragmatic-drag-and-drop."
+          },
+          "notes": "340px columns on a tinted background with a 16px state icon, name and count; white cards with the ID, title and a wrap of 24px property pills.",
+          "status": "draft",
+          "matches": [],
+          "source": {
+            "path": "apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx",
+            "line": 56,
+            "component": "BaseKanBanRoot",
+            "url": "https://github.com/makeplane/plane/blob/cefbcbce836f3b7519d09dd147baa125647d9a86/apps/web/components/issues/issue-layouts/kanban/base-kanban-root.tsx#L56"
+          },
+          "states": [
+            {
+              "state": "default",
+              "variants": [
+                "light",
+                "dark"
+              ],
+              "note": "Board layout: Backlog, Todo, In Progress and In Review columns with their cards"
+            },
+            {
+              "state": "hover",
+              "variants": [
+                "light"
+              ],
+              "note": "Pointer over the ORB-17 card: the card's border darkens and its actions show"
+            },
+            {
+              "state": "focus",
+              "variants": [
+                "light"
+              ],
+              "note": "Tab onto the ORB-17 card: a focus ring around it"
+            }
+          ],
+          "a11y": {
+            "role": "generic",
+            "keyboard": [
+              { "id": "tab-reaches-all", "check": "Tab visits its controls one after another without skipping any", "pass": true },
+              { "id": "focus-visible", "check": "Each control shows a visible focus ring when reached with Tab", "pass": false, "note": "no ring on 2 of 15: ORB-17Cache job attachme, ORB-12Badge count on the" }
+            ],
+            "axe": {
+              "violations": 1,
+              "rules": [
+                { "id": "link-name", "impact": "serious", "nodes": 2, "help": "Links must have discernible text" }
+              ],
+              "checkedAt": "2026-12-07T05:10:13.269Z"
+            }
+          },
+          "noMatch": {
+            "reason": "The catalogue has no kanban or board previews: nothing lays out issues as cards in per-state columns with counts, drag between columns and per-column add."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "table",
+      "title": "Work items table",
+      "route": "/fernhill/projects/00000000-0000-4000-8000-00000000b001/issues/",
+      "patterns": [
+        "table"
+      ],
+      "mode": "platform",
+      "density": "dense",
+      "reference": "hidden",
+      "referenceReview": "The same work items as a table; the list is the reference.",
+      "why": [],
+      "capture": {
+        "waitFor": "button[aria-label=\"Display\"]",
+        "settleMs": 1500,
+        "steps": [
+          {
+            "do": "click",
+            "selector": "button[aria-label=\"Table Layout\"]"
+          },
+          {
+            "do": "wait",
+            "ms": 1500
+          }
+        ],
+        "hide": [],
+        "redact": [],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dark": true,
+        "phone": false
+      },
+      "capturedAt": "2026-12-07T04:34:04.989Z",
+      "width": 1440,
+      "height": 900,
+      "variants": [
+        "light",
+        "dark"
+      ],
+      "specs": {
+        "typeSizes": [13, 12, 14],
+        "fonts": [
+          "Inter Variable"
+        ],
+        "spacing": [2, 4, 6, 8, 16],
+        "radius": [6, 8, 4],
+        "accentCount": 5,
+        "accents": [
+          "#006399",
+          "#a5261d",
+          "#b54a8c",
+          "#5d4cb3"
+        ],
+        "controlHeight": 43,
+        "palette": {
+          "background": "#f2f2f3",
+          "surface": "#ffffff",
+          "text": "#0f0f10",
+          "mutedText": "#313435",
+          "border": "#eaebec",
+          "accent": "#006399"
+        },
+        "method": {
+          "typeSizes": "dom",
+          "fonts": "dom",
+          "spacing": "dom",
+          "radius": "dom",
+          "accentCount": "dom",
+          "accents": "dom",
+          "palette": "dom",
+          "controlHeight": "dom"
+        }
+      },
+      "parts": []
+    }
+  ]
+}

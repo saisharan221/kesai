@@ -1,0 +1,54 @@
+{
+  "kind": "rebuild",
+  "licence": "MIT",
+  "basis": {
+    "library": "shadcn",
+    "item": "card"
+  },
+  "registryUrl": "http://localhost:3421/r/twenty/kanban-board.json",
+  "registryPath": "r/twenty/kanban-board.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/twenty/kanban-board.json",
+  "files": [
+    "components/twenty-kanban-board.tsx",
+    "components/twenty-kanban-board-data.ts",
+    "tests/twenty-kanban-board.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "columns-named",
+      "note": "Each column's card stack is a role=\"group\" named by its stage tag; the original's are unnamed divs."
+    },
+    {
+      "check": "card-named",
+      "note": "Each card is a focusable group labelled by its title, its fields the description; the original reads every field run together."
+    },
+    {
+      "check": "card-checkbox-named",
+      "note": "Each card's checkbox is named \"Select <title>\"; the original's are unnamed."
+    },
+    {
+      "check": "move-announced-by-name",
+      "note": "Picking up, moving and cancelling are announced with the card's title and the stage's name, never internal ids."
+    },
+    {
+      "check": "nested-interactive",
+      "note": "The card is a focusable group, not a button wrapped round its link and checkbox."
+    },
+    {
+      "check": "aria-toggle-field-name",
+      "note": "Card checkboxes have names (see card-checkbox-named)."
+    },
+    {
+      "check": "color-contrast",
+      "note": "Totals and New are #6e6e6e (dark #8f8f8f), not #999999, and the light Proposal and Customer tags' text is darker, so all reach 4.5:1."
+    }
+  ],
+  "credit": "Behaviour modelled on Twenty (AGPL-3.0); no Twenty code",
+  "wiring": "Works unwired: <KanbanBoard /> in a sized box. Pass stages, cards/onCardsChange, selected/onSelectedChange, onOpen(card) and onRun(value); every action also fires kesai:run.",
+  "theme": "Twenty's look as scoped --tkb-* variables (light, dark); theme=\"host\" uses shadcn tokens. For 4.5:1: totals and New are #6e6e6e (dark #8f8f8f); Proposal and Customer tag text is darker.",
+  "cleanRoom": {
+    "specPath": "tools/kits/specs/twenty/kanban-board.md",
+    "builderSawSource": false
+  },
+  "hash": "kh1:sha256:7693d93748f0125358d7b27c727b3a20b45e49c9cd7bee147fd1ef77d77478b2"
+}

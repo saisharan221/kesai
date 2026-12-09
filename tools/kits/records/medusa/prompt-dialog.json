@@ -1,0 +1,53 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/medusa/prompt-dialog.json",
+  "registryPath": "r/medusa/prompt-dialog.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/medusa/prompt-dialog.json",
+  "files": [
+    "components/medusa-ui.tsx",
+    "components/medusa-prompt.tsx",
+    "tests/prompt-dialog.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "escape-restores-focus",
+      "note": "After Escape, Cancel or Confirm, focus goes back to what had it when the prompt opened; Medusa's usePrompt unmounts its own root and focus falls to the page body."
+    }
+  ],
+  "credit": "From Medusa v2.23.2 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Call usePrompt() and await prompt({ title, description, confirmText }) from your button's handler: true on confirm, false on cancel. Focus returns to that button.",
+  "theme": "Medusa UI's tokens as --color-ui-* and --shadow-* theme entries over --medusa-* values (light, and .dark); Inter 3.19 400/500 from @fontsource/inter 4.5, as the admin bundles.",
+  "sourceFiles": [
+    "packages/design-system/ui/src/components/prompt/prompt.tsx",
+    "packages/design-system/ui/src/hooks/use-prompt/use-prompt.tsx",
+    "packages/design-system/ui/src/hooks/use-prompt/render-prompt.tsx",
+    "packages/design-system/ui/src/components/button/button.tsx",
+    "packages/design-system/ui/src/components/heading/heading.tsx",
+    "packages/design-system/ui/src/components/badge/badge.tsx",
+    "packages/design-system/ui/src/components/kbd/kbd.tsx",
+    "packages/design-system/ui/src/components/text/text.tsx",
+    "packages/design-system/ui/src/components/icon-button/icon-button.tsx",
+    "packages/design-system/ui/src/components/input/input.tsx",
+    "packages/design-system/ui/src/components/label/label.tsx",
+    "packages/design-system/ui/src/utils/clx.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/colors.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/effects.ts",
+    "packages/design-system/ui-preset/src/theme/tokens/typography.ts"
+  ],
+  "thirdParty": [
+    {
+      "package": "@medusajs/ui",
+      "version": "4.3.2",
+      "licence": "MIT",
+      "note": "Prompt, usePrompt, Button, IconButton, Heading, Text, Kbd, Badge, Input and Label (the same files as sourceFiles, from Medusa's repo)"
+    },
+    {
+      "package": "@medusajs/ui-preset",
+      "version": "2.23.2",
+      "licence": "MIT",
+      "note": "Colour, shadow and text-style tokens from its generated theme.css"
+    }
+  ],
+  "hash": "kh1:sha256:2c4a7bf9b29d43f522a0c0080236cce32e7959f1cf1822c34e808bc6b4df94d4"
+}

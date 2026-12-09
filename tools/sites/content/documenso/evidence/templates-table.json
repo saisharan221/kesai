@@ -1,0 +1,680 @@
+{
+  "capturedAt": "2026-12-07T04:43:32.239Z",
+  "instance": {
+    "tag": "v2.22.0",
+    "commit": "d32d049165db230820465b4f566061ba8fa27012"
+  },
+  "source": {
+    "chosen": {
+      "path": "apps/remix/app/components/tables/templates-table.tsx",
+      "line": 41,
+      "component": "TemplatesTable",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/templates-table.tsx#L41",
+      "text": "export const TemplatesTable = ({"
+    },
+    "tagged": {
+      "path": "apps/remix/app/components/tables/templates-table.tsx",
+      "line": 245,
+      "component": "TemplatesTable",
+      "url": "https://github.com/documenso/documenso/blob/d32d049165db230820465b4f566061ba8fa27012/apps/remix/app/components/tables/templates-table.tsx#L245",
+      "element": "div",
+      "text": "<div className=\"relative\">",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "templates.templates-table.default.light.webp",
+      "box": {
+        "x": 0.0722,
+        "y": 0.5311,
+        "w": 0.8556,
+        "h": 0.3872
+      },
+      "rect": {
+        "x": 112,
+        "y": 486,
+        "width": 1216,
+        "height": 332.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.97,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "templates.templates-table.default.dark.webp",
+      "box": {
+        "x": 0.0722,
+        "y": 0.5311,
+        "w": 0.8556,
+        "h": 0.3872
+      },
+      "rect": {
+        "x": 112,
+        "y": 486,
+        "width": 1216,
+        "height": 332.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.968,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "templates.templates-table.default.phone.webp",
+      "box": {
+        "x": 0.0205,
+        "y": 0.6564,
+        "w": 0.959,
+        "h": 0.3436
+      },
+      "rect": {
+        "x": 16,
+        "y": 562,
+        "width": 358,
+        "height": 380.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#ffffff",
+        "share": 0.953,
+        "distance": 0
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "templates.templates-table.hover.light.webp",
+      "box": {
+        "x": 0.0722,
+        "y": 0.5311,
+        "w": 0.8556,
+        "h": 0.3872
+      },
+      "rect": {
+        "x": 112,
+        "y": 486,
+        "width": 1216,
+        "height": 332.5
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fdfefe",
+        "share": 0.97,
+        "distance": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "open": "not applicable: the table stands on the page",
+    "focus": "not captured separately: the documents table shows the same rings",
+    "selected": "not applicable: templates have no row checkboxes",
+    "empty": "not captured",
+    "loading": "not captured",
+    "error": "not applicable",
+    "filled": "not applicable",
+    "disabled": "not applicable"
+  },
+  "keyboard": [
+    {
+      "id": "tpl-controls-named",
+      "check": "Every control in the part has an accessible name",
+      "pass": false,
+      "note": "5 of 19 controls have no name",
+      "observed": {
+        "unnamed": [
+          "button",
+          "button",
+          "button",
+          "button",
+          "button"
+        ],
+        "total": 19
+      }
+    },
+    {
+      "id": "tpl-focus-visible",
+      "check": "Every Tab stop in the part shows a visible focus ring",
+      "pass": true,
+      "observed": {
+        "stops": 15,
+        "missing": []
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "nodes": 5,
+        "targets": [
+          ".flex-row.flex[data-kesai-component=\"TemplatesTable\"] > button[data-state=\"closed\"][type=\"button\"]",
+          "#radix-_r_d_",
+          "#radix-_r_o_",
+          "#radix-_r_13_",
+          ".bg-transparent"
+        ]
+      }
+    ],
+    "passes": 19,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:43:25.114Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "table",
+        "property": "fontSize",
+        "value": "14px",
+        "source": {
+          "path": "packages/ui/primitives/table.tsx",
+          "line": 12
+        }
+      },
+      {
+        "element": "table",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "table",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "table",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "table",
+        "property": "height",
+        "value": "266.5px"
+      },
+      {
+        "element": "table",
+        "property": "width",
+        "value": "1214px"
+      },
+      {
+        "element": "header",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "header",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "header",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "header",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "header",
+        "property": "height",
+        "value": "48px"
+      },
+      {
+        "element": "header",
+        "property": "width",
+        "value": "1214px"
+      },
+      {
+        "element": "row",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "row",
+        "property": "height",
+        "value": "73px"
+      },
+      {
+        "element": "row",
+        "property": "width",
+        "value": "1214px"
+      },
+      {
+        "element": "row-hover",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "row-hover",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "row-hover",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "row-hover",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "row-hover",
+        "property": "height",
+        "value": "73px"
+      },
+      {
+        "element": "row-hover",
+        "property": "width",
+        "value": "1214px"
+      },
+      {
+        "element": "action",
+        "property": "radius",
+        "value": "4px"
+      },
+      {
+        "element": "action",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "action",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "action",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "action",
+        "property": "color",
+        "value": "#0f172a"
+      },
+      {
+        "element": "action",
+        "property": "background",
+        "value": "#ffffff"
+      },
+      {
+        "element": "action",
+        "property": "border",
+        "value": "1px solid #e2e8f0"
+      },
+      {
+        "element": "action",
+        "property": "height",
+        "value": "16px"
+      },
+      {
+        "element": "action",
+        "property": "width",
+        "value": "16px"
+      },
+      {
+        "element": "table",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "header",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "row-hover",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "action",
+        "property": "color",
+        "value": "#f7f7f7",
+        "variant": "dark"
+      },
+      {
+        "element": "action",
+        "property": "background",
+        "value": "#262626",
+        "variant": "dark"
+      },
+      {
+        "element": "action",
+        "property": "border",
+        "value": "1px solid #474747",
+        "variant": "dark"
+      }
+    ],
+    "motion": [
+      {
+        "element": "header",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "header",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "header",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "header",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "header",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "header",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "row",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "row",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "row",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "row",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "row",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "row",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "state change"
+      },
+      {
+        "element": "row-hover",
+        "property": "color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "row-hover",
+        "property": "background-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "row-hover",
+        "property": "border-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "row-hover",
+        "property": "text-decoration-color",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "row-hover",
+        "property": "fill",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      },
+      {
+        "element": "row-hover",
+        "property": "stroke",
+        "durationMs": 150,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "trigger": "hover"
+      }
+    ],
+    "checkedAt": "2026-12-07T04:43:25.130Z",
+    "elements": [
+      {
+        "element": "table",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0433,
+          "w": 0.9748,
+          "h": 0.7362
+        },
+        "variant": "light"
+      },
+      {
+        "element": "header",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0433,
+          "w": 0.9748,
+          "h": 0.1326
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.1759,
+          "w": 0.9748,
+          "h": 0.2017
+        },
+        "variant": "light"
+      },
+      {
+        "element": "row-hover",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.3775,
+          "w": 0.9748,
+          "h": 0.2017
+        },
+        "variant": "light"
+      },
+      {
+        "element": "action",
+        "rect": {
+          "x": 0.0254,
+          "y": 0.2491,
+          "w": 0.0128,
+          "h": 0.0442
+        },
+        "variant": "light"
+      },
+      {
+        "element": "table",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0433,
+          "w": 0.9748,
+          "h": 0.7362
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "header",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0433,
+          "w": 0.9748,
+          "h": 0.1326
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.1759,
+          "w": 0.9748,
+          "h": 0.2017
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "row-hover",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.3775,
+          "w": 0.9748,
+          "h": 0.2017
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "action",
+        "rect": {
+          "x": 0.0254,
+          "y": 0.2491,
+          "w": 0.0128,
+          "h": 0.0442
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-through",
+      "file": "recordings/templates.templates-table.tab-through.light.webm",
+      "frames": [
+        "recordings/templates.templates-table.tab-through.01.light.webp",
+        "recordings/templates.templates-table.tab-through.02.light.webp",
+        "recordings/templates.templates-table.tab-through.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the first title"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control in the row"
+        },
+        {
+          "key": "Tab",
+          "note": "Next control in the row"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 4698
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-through",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "link, Venue hire agreement (template)"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Use Template, not expanded, has popup dialog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, not expanded, has popup menu"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:43:32.239Z"
+  },
+  "refusedHosts": []
+}

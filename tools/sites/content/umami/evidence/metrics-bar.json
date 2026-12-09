@@ -1,0 +1,724 @@
+{
+  "capturedAt": "2026-12-07T04:23:09.318Z",
+  "instance": {
+    "tag": "v3.5.1",
+    "commit": "4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "source": {
+    "chosen": {
+      "path": "src/components/metrics/MetricCard.tsx",
+      "line": 31,
+      "component": "MetricCard",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/MetricCard.tsx#L31",
+      "text": "export const MetricCard = ({"
+    },
+    "tagged": {
+      "path": "src/components/metrics/MetricCard.tsx",
+      "line": 75,
+      "component": "MetricCard",
+      "url": "https://github.com/umami-software/umami/blob/4ec811d74d063710dc8f1785b629e8f02fe2c92b/src/components/metrics/MetricCard.tsx#L75",
+      "element": "Column",
+      "text": "<Column",
+      "verified": true
+    }
+  },
+  "states": [
+    {
+      "state": "default",
+      "variant": "light",
+      "file": "overview.metrics-bar.default.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0906
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 138
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fffefe",
+        "share": 0.932,
+        "distance": 1
+      }
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "file": "overview.metrics-bar.default.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0906
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 138
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.878,
+        "distance": 0
+      }
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "file": "overview.metrics-bar.default.phone.webp",
+      "box": {
+        "x": 0.0103,
+        "y": 0.423,
+        "w": 0.9795,
+        "h": 0.5071
+      },
+      "rect": {
+        "x": 12,
+        "y": 365,
+        "width": 366,
+        "height": 412
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fffefe",
+        "share": 0.943,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "file": "overview.metrics-bar.hover.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0906
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 138
+      },
+      "background": {
+        "pass": true,
+        "measured": "#ffffff",
+        "observed": "#fffefe",
+        "share": 0.932,
+        "distance": 1
+      }
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "file": "overview.metrics-bar.hover.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0906
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 138
+      },
+      "background": {
+        "pass": true,
+        "measured": "#171717",
+        "observed": "#171717",
+        "share": 0.878,
+        "distance": 0
+      }
+    },
+    {
+      "state": "loading",
+      "variant": "light",
+      "file": "overview.metrics-bar.loading.light.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0906
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 138
+      },
+      "background": {
+        "pass": true,
+        "measured": "#fafafa",
+        "observed": "#fafafa",
+        "share": 0.999,
+        "distance": 0
+      }
+    },
+    {
+      "state": "loading",
+      "variant": "dark",
+      "file": "overview.metrics-bar.loading.dark.webp",
+      "box": {
+        "x": 0.1889,
+        "y": 0.1253,
+        "w": 0.8,
+        "h": 0.0906
+      },
+      "rect": {
+        "x": 280,
+        "y": 221,
+        "width": 1136,
+        "height": 138
+      },
+      "background": {
+        "pass": true,
+        "measured": "#262626",
+        "observed": "#262626",
+        "share": 0.999,
+        "distance": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "notApplicable": {
+    "focus": "not applicable: nothing in the bar takes focus (the cards are not buttons here)",
+    "selected": "not applicable: on the overview the cards are not selectable",
+    "open": "not applicable: the bar is always shown",
+    "filled": "not applicable: there is no input",
+    "empty": "not captured: the seed has visits in the range; a website with none shows zeros",
+    "error": "not captured: it would need a failing server",
+    "disabled": "not applicable: nothing in the bar is ever disabled"
+  },
+  "keyboard": [
+    {
+      "id": "metrics-grouped",
+      "check": "Each value is tied to its label (a term and its value, or a named group)",
+      "pass": false,
+      "note": "the cards are plain divs: a screen reader reads \"Visitors 58 13%\" as loose text, with nothing tying the number to its label",
+      "observed": {
+        "dl": 0,
+        "groups": [],
+        "roles": []
+      }
+    },
+    {
+      "id": "change-direction-named",
+      "check": "Each change says in words whether the metric went up or down",
+      "pass": false,
+      "note": "direction is only the arrow's rotation and the pill's colour (svg aria-hidden); a screen reader hears \"Visitors 58 13%\"",
+      "observed": {
+        "texts": [
+          "Visitors 58 13%",
+          "Visits 58 13%",
+          "Views 95 22%",
+          "Bounce rate 50% 24%",
+          "Visit duration 48s 28%"
+        ]
+      }
+    },
+    {
+      "id": "change-detail-reachable",
+      "check": "The change's raw difference is available without a pointer",
+      "pass": false,
+      "note": "the difference (-9) is only a title on a div that never takes focus: a pointer-only tooltip",
+      "observed": {
+        "title": "-9",
+        "tabindex": null,
+        "text": "13%",
+        "texts": [
+          "Visitors 58 13%",
+          "Visits 58 13%",
+          "Views 95 22%",
+          "Bounce rate 50% 24%",
+          "Visit duration 48s 28%"
+        ]
+      }
+    },
+    {
+      "id": "no-dead-tab-stops",
+      "check": "Tab passes over the bar: nothing in it takes focus without doing something",
+      "pass": true,
+      "observed": {
+        "stops": 0,
+        "seen": []
+      }
+    },
+    {
+      "id": "reduced-motion-static",
+      "check": "With reduced motion, the values show at once instead of counting up",
+      "pass": true,
+      "observed": {
+        "first": "58",
+        "later": "58"
+      }
+    }
+  ],
+  "axe": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 5,
+        "targets": [
+          ".px-6.py-4[data-kesai-component=\"MetricCard\"]:nth-child(1) > .px-2.py-1[title=\"-9\"] > .text-sm[data-kesai-component=\"ChangeLabel\"][data-kesai-el=\"Text\"] > div",
+          ".px-6.py-4[data-kesai-component=\"MetricCard\"]:nth-child(2) > .px-2.py-1[title=\"-9\"] > .text-sm[data-kesai-component=\"ChangeLabel\"][data-kesai-el=\"Text\"] > div",
+          "div[title=\"-28\"] > .text-sm[data-kesai-component=\"ChangeLabel\"][data-kesai-el=\"Text\"] > div",
+          "div[title=\"10%\"] > .text-sm[data-kesai-component=\"ChangeLabel\"][data-kesai-el=\"Text\"] > div",
+          "div[title=\"-19s \"] > .text-sm[data-kesai-component=\"ChangeLabel\"][data-kesai-el=\"Text\"] > div"
+        ]
+      }
+    ],
+    "passes": 3,
+    "incomplete": 0,
+    "checkedAt": "2026-12-07T04:23:00.402Z"
+  },
+  "measured": {
+    "values": [
+      {
+        "element": "bar",
+        "property": "radius",
+        "value": "6px",
+        "source": {
+          "path": "src/components/metrics/MetricsBar.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "bar",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "bar",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "bar",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "bar",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "bar",
+        "property": "background",
+        "value": "#ffffff",
+        "source": {
+          "path": "src/components/metrics/MetricsBar.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "bar",
+        "property": "border",
+        "value": "1px solid #d4d4d4",
+        "source": {
+          "path": "src/components/metrics/MetricsBar.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "bar",
+        "property": "height",
+        "value": "138px"
+      },
+      {
+        "element": "bar",
+        "property": "width",
+        "value": "1136px"
+      },
+      {
+        "element": "card",
+        "property": "padding",
+        "value": "16px 24px",
+        "source": {
+          "path": "src/components/metrics/MetricCard.tsx",
+          "line": 89
+        }
+      },
+      {
+        "element": "card",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "src/components/metrics/MetricCard.tsx",
+          "line": 94
+        }
+      },
+      {
+        "element": "card",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "card",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "card",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "card",
+        "property": "height",
+        "value": "137px"
+      },
+      {
+        "element": "card",
+        "property": "width",
+        "value": "227px"
+      },
+      {
+        "element": "label",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "label",
+        "property": "fontWeight",
+        "value": "700",
+        "source": {
+          "path": "src/components/metrics/MetricCard.tsx",
+          "line": 98
+        }
+      },
+      {
+        "element": "label",
+        "property": "lineHeight",
+        "value": "20px"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "label",
+        "property": "height",
+        "value": "20px"
+      },
+      {
+        "element": "label",
+        "property": "width",
+        "value": "53px"
+      },
+      {
+        "element": "value",
+        "property": "fontSize",
+        "value": "36px",
+        "source": {
+          "path": "src/components/metrics/MetricCard.tsx",
+          "line": 115
+        }
+      },
+      {
+        "element": "value",
+        "property": "fontWeight",
+        "value": "700",
+        "source": {
+          "path": "src/components/metrics/MetricCard.tsx",
+          "line": 115
+        }
+      },
+      {
+        "element": "value",
+        "property": "lineHeight",
+        "value": "40px"
+      },
+      {
+        "element": "value",
+        "property": "color",
+        "value": "#171717"
+      },
+      {
+        "element": "value",
+        "property": "height",
+        "value": "40px"
+      },
+      {
+        "element": "value",
+        "property": "width",
+        "value": "178px"
+      },
+      {
+        "element": "change",
+        "property": "padding",
+        "value": "4px 8px",
+        "source": {
+          "path": "src/components/metrics/ChangeLabel.tsx",
+          "line": 48
+        }
+      },
+      {
+        "element": "change",
+        "property": "gap",
+        "value": "8px",
+        "source": {
+          "path": "src/components/metrics/ChangeLabel.tsx",
+          "line": 50
+        }
+      },
+      {
+        "element": "change",
+        "property": "fontSize",
+        "value": "14px"
+      },
+      {
+        "element": "change",
+        "property": "fontWeight",
+        "value": "400"
+      },
+      {
+        "element": "change",
+        "property": "lineHeight",
+        "value": "21px"
+      },
+      {
+        "element": "change",
+        "property": "color",
+        "value": "#fb2c36"
+      },
+      {
+        "element": "change",
+        "property": "background",
+        "value": "#fef2f2"
+      },
+      {
+        "element": "change",
+        "property": "height",
+        "value": "28px"
+      },
+      {
+        "element": "change",
+        "property": "width",
+        "value": "68.1px"
+      },
+      {
+        "element": "bar",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "bar",
+        "property": "background",
+        "value": "#171717",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/metrics/MetricsBar.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "bar",
+        "property": "border",
+        "value": "1px solid #404040",
+        "variant": "dark",
+        "source": {
+          "path": "src/components/metrics/MetricsBar.tsx",
+          "line": 21
+        }
+      },
+      {
+        "element": "card",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      },
+      {
+        "element": "value",
+        "property": "color",
+        "value": "#f5f5f5",
+        "variant": "dark"
+      }
+    ],
+    "motion": [],
+    "checkedAt": "2026-12-07T04:23:00.435Z",
+    "elements": [
+      {
+        "element": "bar",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0857,
+          "w": 0.9748,
+          "h": 0.8247
+        },
+        "variant": "light"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0134,
+          "y": 0.0916,
+          "w": 0.1948,
+          "h": 0.8127
+        },
+        "variant": "light"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.034,
+          "y": 0.1873,
+          "w": 0.0455,
+          "h": 0.1195
+        },
+        "variant": "light"
+      },
+      {
+        "element": "value",
+        "rect": {
+          "x": 0.034,
+          "y": 0.3546,
+          "w": 0.1527,
+          "h": 0.239
+        },
+        "variant": "light"
+      },
+      {
+        "element": "change",
+        "rect": {
+          "x": 0.034,
+          "y": 0.6414,
+          "w": 0.0584,
+          "h": 0.1673
+        },
+        "variant": "light"
+      },
+      {
+        "element": "bar",
+        "rect": {
+          "x": 0.0126,
+          "y": 0.0857,
+          "w": 0.9748,
+          "h": 0.8247
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "card",
+        "rect": {
+          "x": 0.0134,
+          "y": 0.0916,
+          "w": 0.1948,
+          "h": 0.8127
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "label",
+        "rect": {
+          "x": 0.034,
+          "y": 0.1873,
+          "w": 0.0455,
+          "h": 0.1195
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "value",
+        "rect": {
+          "x": 0.034,
+          "y": 0.3546,
+          "w": 0.1527,
+          "h": 0.239
+        },
+        "variant": "dark"
+      },
+      {
+        "element": "change",
+        "rect": {
+          "x": 0.034,
+          "y": 0.6414,
+          "w": 0.0584,
+          "h": 0.1673
+        },
+        "variant": "dark"
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "flow": "tab-past-the-bar",
+      "file": "recordings/overview.metrics-bar.tab-past-the-bar.light.webm",
+      "frames": [
+        "recordings/overview.metrics-bar.tab-past-the-bar.01.light.webp",
+        "recordings/overview.metrics-bar.tab-past-the-bar.02.light.webp",
+        "recordings/overview.metrics-bar.tab-past-the-bar.03.light.webp"
+      ],
+      "steps": [
+        {
+          "key": "Tab",
+          "note": "Focus the date range"
+        },
+        {
+          "key": "Tab",
+          "note": "Past the bar: none of its numbers is a stop"
+        },
+        {
+          "key": "Tab",
+          "note": "Into the chart panel"
+        }
+      ],
+      "variant": "light",
+      "durationMs": 5921
+    }
+  ],
+  "screenReader": {
+    "tool": "@guidepup/virtual-screen-reader@0.33.0",
+    "flow": "tab-past-the-bar",
+    "steps": [
+      {
+        "key": "Tab",
+        "spoken": [
+          "combobox, has popup listbox, not expanded"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "button, Notes, not expanded, has popup dialog"
+        ]
+      },
+      {
+        "key": "Tab",
+        "spoken": [
+          "tab, Path, selected, 1 control, not disabled, position 1, set size 4"
+        ]
+      }
+    ],
+    "checkedAt": "2026-12-07T04:23:09.318Z"
+  },
+  "refusedHosts": []
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "extracted",
+  "licence": "MIT",
+  "registryUrl": "http://localhost:3421/r/infisical/project-switcher.json",
+  "registryPath": "r/infisical/project-switcher.json",
+  "installCmd": "npx shadcn@latest add http://localhost:3421/r/infisical/project-switcher.json",
+  "files": [
+    "components/infisical-ui.tsx",
+    "components/infisical-project-switcher.tsx",
+    "tests/infisical-project-switcher.kesai.spec.ts"
+  ],
+  "fixes": [
+    {
+      "check": "aria-dialog-name",
+      "note": "The popover is named Switch project."
+    },
+    {
+      "check": "nested-interactive",
+      "note": "Each row is two sibling buttons, not a button inside an option."
+    },
+    {
+      "check": "color-contrast",
+      "note": "The project description meets contrast in both themes."
+    }
+  ],
+  "credit": "From Infisical v0.167.23 (MIT); made standalone by Kesai Teardowns",
+  "wiring": "Put <ProjectSwitcher> in your breadcrumb; keep the chosen id and favourites in your state.",
+  "theme": "Infisical's colour tokens as --color-inf-* theme entries over --inf-* values (light, and .dark); IBM Plex Sans 400/500.",
+  "sourceFiles": [
+    "frontend/src/layouts/ProjectLayout/components/ProjectSelect/ProjectSelect.tsx",
+    "frontend/src/components/v3/generic/Popover/Popover.tsx",
+    "frontend/src/index.css"
+  ],
+  "thirdParty": [
+    {
+      "package": "shadcn/ui",
+      "version": "new-york",
+      "licence": "MIT",
+      "note": "The v3 components these files come from started as shadcn/ui's"
+    }
+  ],
+  "hash": "kh1:sha256:a2c1fde2420f856bcaf31e53964c5c43eaa7ee431c572de855b76b0fa2e161e1"
+}

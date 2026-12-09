@@ -75,6 +75,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@kesai/verify": "workspace:*",
     "turbo": "catalog:",
     "typescript": "catalog:"
   },

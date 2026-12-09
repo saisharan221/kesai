@@ -5,7 +5,7 @@
  *   bun run capture -- --only grafana --screen explore --variants light,dark
  *   bun run capture -- --only grafana --specs-only   re-measure specs, keep the screenshots
  *
- * Rules this tool enforces, not just documents:
+ * Rules this tool enforces, not just documents (for `captureMethod: "public"`, the default):
  * - Public pages only: no logins, no cookies carried between pages, a fresh browser context per
  *   variant.
  * - robots.txt is read before the first page of every host; a page disallowed for our token or
@@ -14,13 +14,23 @@
  *   if the host asks for a Crawl-delay), and an honest user agent that names us.
  * - No bot-challenge bypassing: a challenge, captcha or 4xx/5xx page stops that site.
  *
+ * `captureMethod: "self-hosted"` (see selfhost.ts) is for open-source products we run ourselves
+ * from source: loopback URLs only, logged in with the seeded fictional account. The public rules
+ * above are not relaxed for any other site.
+ *
  * On the light desktop variant it also reads computed styles of the visible interface (type
  * sizes, spacing, radii, colours, control heights) into `screen.specs`; see specs.ts.
  */
 import fs from "node:fs";
 import type { PartBox, ScreenSpecs, ScreenVariant } from "@cc/core/sites";
 import { normalizeBox } from "@cc/core/sites";
-import { type Browser, type BrowserContext, chromium, type Page } from "playwright";
+import {
+  type Browser,
+  type BrowserContext,
+  type BrowserContextOptions,
+  chromium,
+  type Page,
+} from "playwright";
 import sharp from "sharp";
 import {
   type CaptureConfig,
@@ -34,15 +44,22 @@ import {
 } from "./content.ts";
 import { flagValue, onlyList } from "./paths.ts";
 import { allowedForCapture, crawlDelayFor, parseRobots, type RobotsGroup } from "./robots.ts";
+import {
+  isSelfHosted,
+  loadSession,
+  loopbackOnly,
+  selfHostedGoto,
+  selfHostedSession,
+} from "./selfhost.ts";
 import { collectStyleSamples, summarizeSamples } from "./specs.ts";
 
 export const AGENT_TOKEN = "KesaiSites";
-const USER_AGENT = `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 ${AGENT_TOKEN}/1.0 (+https://kesai.dev/sites)`;
+export const USER_AGENT = `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 ${AGENT_TOKEN}/1.0 (+https://kesai.dev/sites)`;
 const MIN_HOST_GAP_MS = 6000;
-const PHONE = { width: 390, height: 844 } as const;
+export const PHONE = { width: 390, height: 844 } as const;
 /** Desktop screenshots are stored at 1.5× so text stays crisp on high-density screens. */
-const DESKTOP_SCALE = 1.5;
-const WEBP = { quality: 70, effort: 6 } as const;
+export const DESKTOP_SCALE = 1.5;
+export const WEBP = { quality: 70, effort: 6 } as const;
 
 export class CaptureRefused extends Error {}
 
@@ -131,7 +148,7 @@ async function runStep(page: Page, step: CaptureStep): Promise<void> {
 }
 
 /** A still frame: no running animations, transitions or blinking carets in the screenshot. */
-const FREEZE_CSS =
+export const FREEZE_CSS =
   "*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}";
 
 /**
@@ -186,18 +203,20 @@ interface Shot {
   specs?: ScreenSpecs;
 }
 
-async function shoot(
+/**
+ * A fresh browser context for one variant. Public sites get no cookies at all; self-hosted ones
+ * get the seeded account's session (and nothing else).
+ */
+export async function newCaptureContext(
   browser: Browser,
-  site: Site,
-  screen: Screen,
+  site: Pick<Site, "slug" | "captureMethod">,
   variant: ScreenVariant,
-  options: { specsOnly?: boolean } = {},
-): Promise<Shot> {
-  const config = screen.capture;
+  viewport: { width: number; height: number },
+  /** Extra context options for teardown scripts (video recording, reduced motion off). */
+  extra: Pick<BrowserContextOptions, "recordVideo" | "reducedMotion"> = {},
+): Promise<BrowserContext> {
   const phone = variant === "phone";
-  const viewport = phone ? PHONE : config.viewport;
-  const url = variant === "dark" && typeof config.dark === "object" ? config.dark.url : screen.url;
-  const context: BrowserContext = await browser.newContext({
+  const context = await browser.newContext({
     viewport,
     deviceScaleFactor: phone ? 2 : DESKTOP_SCALE,
     isMobile: phone,
@@ -209,10 +228,45 @@ async function shoot(
     timezoneId: "UTC",
     serviceWorkers: "block",
     javaScriptEnabled: true,
+    ...(isSelfHosted(site) ? { storageState: await selfHostedSession(browser, site.slug) } : {}),
+    ...extra,
   });
+  return isSelfHosted(site) ? loopbackOnly(context) : context;
+}
+
+/** Public: the screen's url (or its dark url). Self-hosted: its route on the local instance. */
+async function screenCaptureUrl(
+  site: Site,
+  screen: Screen,
+  variant: ScreenVariant,
+): Promise<string> {
+  if (isSelfHosted(site)) {
+    if (!screen.route)
+      throw new Error(`${site.slug}/${screen.slug}: a self-hosted screen needs a route`);
+    const { origin } = await loadSession(site.slug);
+    return new URL(screen.route, origin).toString();
+  }
+  const config = screen.capture;
+  if (variant === "dark" && typeof config.dark === "object") return config.dark.url;
+  if (!screen.url) throw new Error(`${site.slug}/${screen.slug}: a public screen needs a url`);
+  return screen.url;
+}
+
+async function shoot(
+  browser: Browser,
+  site: Site,
+  screen: Screen,
+  variant: ScreenVariant,
+  options: { specsOnly?: boolean } = {},
+): Promise<Shot> {
+  const config = screen.capture;
+  const phone = variant === "phone";
+  const viewport = phone ? PHONE : config.viewport;
+  const url = await screenCaptureUrl(site, screen, variant);
+  const context = await newCaptureContext(browser, site, variant, viewport);
   try {
     const page = await context.newPage();
-    await politeGoto(page, url);
+    await (isSelfHosted(site) ? selfHostedGoto(page, url) : politeGoto(page, url));
     if (config.waitFor) {
       await page.locator(config.waitFor).first().waitFor({ state: "visible", timeout: 30_000 });
     }

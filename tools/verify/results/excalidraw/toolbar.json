@@ -1,0 +1,1320 @@
+{
+  "behaviour": {
+    "passed": 8,
+    "total": 8,
+    "checks": [
+      {
+        "id": "number-key-selects",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tab-reaches-active-tool",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "one-tab-stop",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "arrow-moves",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "group-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "tools-named",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "shortcuts-exposed",
+        "pass": true,
+        "kind": "keyboard"
+      },
+      {
+        "id": "focus-visible",
+        "pass": true,
+        "kind": "keyboard"
+      }
+    ]
+  },
+  "visual": {
+    "score": 0.99,
+    "perState": [
+      {
+        "state": "default",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "default",
+        "variant": "phone",
+        "score": 1
+      },
+      {
+        "state": "selected",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "selected",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "selected",
+        "variant": "phone",
+        "score": 1
+      },
+      {
+        "state": "hover",
+        "variant": "light",
+        "score": 0.99
+      },
+      {
+        "state": "hover",
+        "variant": "dark",
+        "score": 0.99
+      },
+      {
+        "state": "focus",
+        "variant": "light",
+        "score": 0.97
+      },
+      {
+        "state": "focus",
+        "variant": "dark",
+        "score": 0.98
+      }
+    ],
+    "size": {
+      "score": 1,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "kit": {
+            "w": 373,
+            "h": 40
+          },
+          "original": {
+            "w": 373,
+            "h": 40
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        },
+        {
+          "state": "selected",
+          "variant": "phone",
+          "kit": {
+            "w": 373,
+            "h": 40
+          },
+          "original": {
+            "w": 373,
+            "h": 40
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "kit": {
+            "w": 550,
+            "h": 44
+          },
+          "original": {
+            "w": 550,
+            "h": 44
+          }
+        }
+      ]
+    }
+  },
+  "against": "kit",
+  "origin": "live",
+  "checkedAt": "2026-12-06T23:25:12.343Z",
+  "kitHash": "kh1:sha256:4248fdc284ccc58216f3fcee142456aa883658f7c233c04251437a6e1f821fb8",
+  "renders": [
+    {
+      "state": "default",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-default-light.webp"
+    },
+    {
+      "state": "default",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-default-dark.webp"
+    },
+    {
+      "state": "default",
+      "variant": "phone",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-default-phone.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-selected-light.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-selected-dark.webp"
+    },
+    {
+      "state": "selected",
+      "variant": "phone",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-selected-phone.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-hover-light.webp"
+    },
+    {
+      "state": "hover",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-hover-dark.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "light",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-focus-light.webp"
+    },
+    {
+      "state": "focus",
+      "variant": "dark",
+      "key": "tools/verify/results/excalidraw/toolbar/kit-focus-dark.webp"
+    }
+  ],
+  "original": {
+    "behaviour": {
+      "passed": 6,
+      "total": 9,
+      "checks": [
+        {
+          "id": "number-key-selects",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "tab-reaches-active-tool",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "one-tab-stop",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "arrow-moves",
+          "pass": false,
+          "note": "Arrow Right made Rectangle the active tool, but focus left the tools for div \"Selected shape actionsStrokeBackgroundStroke widthStroke sty\", so a second arrow does nothing",
+          "kind": "keyboard"
+        },
+        {
+          "id": "group-named",
+          "pass": false,
+          "note": "The tools sit in no toolbar, radiogroup, group or fieldset, so nothing exposes them as one group",
+          "kind": "keyboard"
+        },
+        {
+          "id": "tools-named",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "shortcuts-exposed",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "focus-visible",
+          "pass": true,
+          "kind": "keyboard"
+        },
+        {
+          "id": "button-name",
+          "pass": false,
+          "note": "New: the original did not violate this. axe button-name (critical, 1 node): Buttons must have discernible text; in default.phone, selected.phone",
+          "kind": "axe"
+        }
+      ]
+    },
+    "visual": {
+      "score": 0.99,
+      "perState": [
+        {
+          "state": "default",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "default",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "selected",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "selected",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "selected",
+          "variant": "phone",
+          "score": 1
+        },
+        {
+          "state": "hover",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "hover",
+          "variant": "dark",
+          "score": 0.99
+        },
+        {
+          "state": "focus",
+          "variant": "light",
+          "score": 0.99
+        },
+        {
+          "state": "focus",
+          "variant": "dark",
+          "score": 0.99
+        }
+      ],
+      "size": {
+        "score": 1,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "kit": {
+              "w": 373,
+              "h": 40
+            },
+            "original": {
+              "w": 373,
+              "h": 40
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "phone",
+            "kit": {
+              "w": 373,
+              "h": 40
+            },
+            "original": {
+              "w": 373,
+              "h": 40
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "kit": {
+              "w": 550,
+              "h": 44
+            },
+            "original": {
+              "w": 550,
+              "h": 44
+            }
+          }
+        ]
+      }
+    },
+    "against": "original",
+    "origin": "live",
+    "checkedAt": "2026-12-06T22:30:38.834Z"
+  },
+  "runs": [
+    {
+      "against": "kit",
+      "origin": "live",
+      "url": "http://localhost:3421/demo/?part=excalidraw/toolbar",
+      "checkedAt": "2026-12-06T23:25:12.343Z",
+      "kitHash": "kh1:sha256:4248fdc284ccc58216f3fcee142456aa883658f7c233c04251437a6e1f821fb8",
+      "behaviour": {
+        "passed": 8,
+        "total": 8,
+        "checks": [
+          {
+            "id": "number-key-selects",
+            "pass": true,
+            "observed": {
+              "key": "2",
+              "tool": "Rectangle",
+              "active": [
+                "Rectangle"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-reaches-active-tool",
+            "pass": true,
+            "observed": {
+              "presses": 2,
+              "focused": "Selection",
+              "active": "Selection"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "one-tab-stop",
+            "pass": true,
+            "observed": {
+              "from": "Selection",
+              "to": "button \"More tools\""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-moves",
+            "pass": true,
+            "observed": {
+              "from": "Selection",
+              "focused": "Rectangle",
+              "active": "Rectangle"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-named",
+            "pass": true,
+            "observed": {
+              "tools": 11,
+              "role": "radiogroup",
+              "name": "Shapes",
+              "inside": 11
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tools-named",
+            "pass": true,
+            "observed": [
+              "Hand (panning tool)",
+              "Selection",
+              "Rectangle",
+              "Diamond",
+              "Ellipse",
+              "Arrow",
+              "Line",
+              "Draw",
+              "Text",
+              "Insert image",
+              "Eraser"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "shortcuts-exposed",
+            "pass": true,
+            "observed": [
+              {
+                "name": "Hand (panning tool)",
+                "keys": "H"
+              },
+              {
+                "name": "Selection",
+                "keys": "V 1"
+              },
+              {
+                "name": "Rectangle",
+                "keys": "R 2"
+              },
+              {
+                "name": "Diamond",
+                "keys": "D 3"
+              },
+              {
+                "name": "Ellipse",
+                "keys": "O 4"
+              },
+              {
+                "name": "Arrow",
+                "keys": "A 5"
+              },
+              {
+                "name": "Line",
+                "keys": "L 6"
+              },
+              {
+                "name": "Draw",
+                "keys": "P 7"
+              },
+              {
+                "name": "Text",
+                "keys": "T 8"
+              },
+              {
+                "name": "Insert image",
+                "keys": "9"
+              },
+              {
+                "name": "Eraser",
+                "keys": "E 0"
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "input \"Keep selected tool active after drawing\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Selection\"",
+                "visible": true
+              },
+              {
+                "name": "button \"More tools\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-default-light.webp"
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-default-dark.webp"
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 373,
+                "h": 40
+              },
+              "original": {
+                "w": 373,
+                "h": 40
+              }
+            },
+            "render": "kit-default-phone.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-selected-light.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-selected-dark.webp"
+          },
+          {
+            "state": "selected",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 373,
+                "h": 40
+              },
+              "original": {
+                "w": 373,
+                "h": 40
+              }
+            },
+            "render": "kit-selected-phone.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-hover-light.webp"
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-hover-dark.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 97,
+            "structure": 0.984,
+            "colour": 0.998,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-focus-light.webp"
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 98,
+            "structure": 0.989,
+            "colour": 0.997,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            },
+            "render": "kit-focus-dark.webp"
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-arrow-number",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Keep selected tool active after drawing, not checked, key shortcuts Q"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "radio, Selection, checked, key shortcuts V 1, position 2, set size 11"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button, More tools, not expanded"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": []
+          }
+        ],
+        "checkedAt": "2026-12-06T23:25:18.367Z"
+      }
+    },
+    {
+      "against": "original",
+      "origin": "live",
+      "url": "http://localhost:3030/",
+      "checkedAt": "2026-12-06T22:30:38.834Z",
+      "behaviour": {
+        "passed": 6,
+        "total": 9,
+        "checks": [
+          {
+            "id": "number-key-selects",
+            "pass": true,
+            "observed": {
+              "key": "2",
+              "tool": "Rectangle",
+              "active": [
+                "Rectangle"
+              ]
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tab-reaches-active-tool",
+            "pass": true,
+            "observed": {
+              "presses": 3,
+              "focused": "Selection",
+              "active": "Selection"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "one-tab-stop",
+            "pass": true,
+            "observed": {
+              "from": "Selection",
+              "to": "button \"\""
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "arrow-moves",
+            "pass": false,
+            "note": "Arrow Right made Rectangle the active tool, but focus left the tools for div \"Selected shape actionsStrokeBackgroundStroke widthStroke sty\", so a second arrow does nothing",
+            "observed": {
+              "from": "Selection",
+              "focused": "div \"Selected shape actionsStrokeBackgroundStroke widthStroke sty\"",
+              "active": "Rectangle"
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "group-named",
+            "pass": false,
+            "note": "The tools sit in no toolbar, radiogroup, group or fieldset, so nothing exposes them as one group",
+            "observed": {
+              "tools": 11,
+              "role": null,
+              "name": "",
+              "inside": 0
+            },
+            "kind": "keyboard"
+          },
+          {
+            "id": "tools-named",
+            "pass": true,
+            "observed": [
+              "Hand (panning tool) — H",
+              "Selection",
+              "Rectangle",
+              "Diamond",
+              "Ellipse",
+              "Arrow",
+              "Line",
+              "Draw",
+              "Text",
+              "Insert image",
+              "Eraser"
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "shortcuts-exposed",
+            "pass": true,
+            "observed": [
+              {
+                "name": "Hand (panning tool) — H",
+                "keys": "h"
+              },
+              {
+                "name": "Selection",
+                "keys": "V or 1"
+              },
+              {
+                "name": "Rectangle",
+                "keys": "R or 2"
+              },
+              {
+                "name": "Diamond",
+                "keys": "D or 3"
+              },
+              {
+                "name": "Ellipse",
+                "keys": "O or 4"
+              },
+              {
+                "name": "Arrow",
+                "keys": "A or 5"
+              },
+              {
+                "name": "Line",
+                "keys": "L or 6"
+              },
+              {
+                "name": "Draw",
+                "keys": "P or 7"
+              },
+              {
+                "name": "Text",
+                "keys": "T or 8"
+              },
+              {
+                "name": "Insert image",
+                "keys": "9"
+              },
+              {
+                "name": "Eraser",
+                "keys": "E or 0"
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "focus-visible",
+            "pass": true,
+            "observed": [
+              {
+                "name": "input \"Keep selected tool active after drawing\"",
+                "visible": true
+              },
+              {
+                "name": "input \"Selection\"",
+                "visible": true
+              },
+              {
+                "name": "button \"\"",
+                "visible": true
+              }
+            ],
+            "kind": "keyboard"
+          },
+          {
+            "id": "button-name",
+            "pass": false,
+            "note": "New: the original did not violate this. axe button-name (critical, 1 node): Buttons must have discernible text; in default.phone, selected.phone",
+            "kind": "axe"
+          }
+        ]
+      },
+      "visual": {
+        "score": 99,
+        "perState": [
+          {
+            "state": "default",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          },
+          {
+            "state": "default",
+            "variant": "phone",
+            "score": 100,
+            "structure": 0.999,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 373,
+                "h": 40
+              },
+              "original": {
+                "w": 373,
+                "h": 40
+              }
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          },
+          {
+            "state": "selected",
+            "variant": "phone",
+            "score": 100,
+            "structure": 1,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 373,
+                "h": 40
+              },
+              "original": {
+                "w": 373,
+                "h": 40
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          },
+          {
+            "state": "hover",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "light",
+            "score": 99,
+            "structure": 0.997,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          },
+          {
+            "state": "focus",
+            "variant": "dark",
+            "score": 99,
+            "structure": 0.998,
+            "colour": 0.999,
+            "reached": true,
+            "size": 1,
+            "sizes": {
+              "kit": {
+                "w": 550,
+                "h": 44
+              },
+              "original": {
+                "w": 550,
+                "h": 44
+              }
+            }
+          }
+        ],
+        "missing": [],
+        "size": 1
+      },
+      "screenReader": {
+        "tool": "@guidepup/virtual-screen-reader@0.33.0",
+        "flow": "tab-arrow-number",
+        "steps": [
+          {
+            "key": "Tab",
+            "spoken": [
+              "button"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "checkbox, Keep selected tool active after drawing, not checked"
+            ]
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "radio, Selection, checked, key shortcuts V or 1, position 2, set size 11"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": [
+              "radio, Rectangle, not checked, key shortcuts R or 2, position 3, set size 11"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "spoken": []
+          },
+          {
+            "key": "Tab",
+            "spoken": [
+              "button"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-06T22:30:45.792Z"
+      }
+    }
+  ]
+}

@@ -113,7 +113,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Form previews are input forms (invite a teammate), not a list of labelled toggles.",
+          "review": {
+            "note": "Form previews are input forms (invite a teammate), not a list of labelled toggles."
+          },
           "matches": [
             { "id": "radix-themes/form", "score": 0.644 },
             { "id": "react-aria-components/form", "score": 0.622 },
@@ -152,7 +154,9 @@
           "builtWith": null,
           "notes": null,
           "status": "hidden",
-          "review": "Top match is a text-only placeholder thumbnail; the rest are bare switches without a label row.",
+          "review": {
+            "note": "Top match is a text-only placeholder thumbnail; the rest are bare switches without a label row."
+          },
           "matches": [
             { "id": "aicanvas/blind-pull-toggle", "score": 0.633 },
             { "id": "liquid-glass/switch", "score": 0.582 },
