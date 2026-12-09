@@ -60,6 +60,23 @@ describe("start_build", () => {
     expect(hero.count).toBeGreaterThan(5);
   });
 
+  test("a quiet landing is opt-in and relaxes only the visual quantity rules", async () => {
+    const { call } = setup();
+    const bold = await call("start_build", { target: "landing-page", brief: "an invoicing tool" });
+    expect(bold.structuredContent.landingStyle).toBe("bold");
+    expect(bold.content[0].text).not.toContain("**quiet** page");
+    const quiet = await call("start_build", {
+      target: "landing-page",
+      brief: "an invoicing tool",
+      landingStyle: "quiet",
+    });
+    expect(quiet.structuredContent.landingStyle).toBe("quiet");
+    const text: string = quiet.content[0].text;
+    expect(text.startsWith("The user asked for a **quiet** page")).toBe(true);
+    expect(text).toContain('landingStyle: "quiet"');
+    expect(text).toContain("no walls of text");
+  });
+
   test("the landing plan asks for what the caliber gate checks", async () => {
     const { call } = setup();
     for (const direction of ["product", "brand"]) {

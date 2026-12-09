@@ -414,6 +414,7 @@ function extractSessionPatch(
   if (input.decisions !== undefined) patch.decisions = input.decisions;
   if (input.exceptions !== undefined) patch.exceptions = input.exceptions;
   if (input.approvedBy !== undefined) patch.approvedBy = input.approvedBy;
+  if (input.landingStyle !== undefined) patch.landingStyle = input.landingStyle;
   return patch;
 }
 
@@ -563,6 +564,12 @@ export function registerDesignTools(server: McpServer, deps: RegisterDesignDeps 
           .optional()
           .describe(
             `Deliberate keeps as \`check-id: reason\` (reason ≥3 words). Not for the landing caliber checks (${CALIBER_CHECKS.join(", ")}): those exceptions are dropped; fix the page until they pass.`,
+          ),
+        landingStyle: z
+          .enum(["bold", "quiet"])
+          .optional()
+          .describe(
+            "Landing pages. `quiet` only when the user asked for a minimal, editorial or type-led page: the signature, visual-density, rhythm and first-screen visual checks then warn instead of fail (hero scale, section integrity and walls of text stay hard). Default `bold`.",
           ),
         approvedBy: z
           .enum(["user", "none"])

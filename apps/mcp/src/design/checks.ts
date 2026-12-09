@@ -10,7 +10,7 @@ import {
   PLAYBOOK_VERSION,
   SELF_CHECK,
 } from "@cc/core/design-playbook";
-import { CALIBER, CALIBER_CHECKS } from "@cc/core/landing-craft";
+import { CALIBER, CALIBER_CHECKS, QUIET_RELAXED_CHECKS } from "@cc/core/landing-craft";
 import { AUDIT_VERSION } from "./audit.ts";
 
 // ---------------------------------------------------------------------------------------------
@@ -484,6 +484,8 @@ export interface CheckInput {
    * messages ask for section slugs instead of find_references screens.
    */
   landing?: boolean;
+  /** `quiet` when the user asked for a minimal, editorial or type-led landing: the visual quantity caliber checks warn instead of fail. */
+  landingStyle?: "bold" | "quiet";
   /** `references` entries that matched no find_references result. */
   unknownRefs?: string[];
   /** Exact catalog match count for `pattern` when sparse (<3), skipping reference spec-drift. */
@@ -3033,6 +3035,19 @@ export function checkDesign(input: CheckInput): CheckResult {
         out = null;
       }
       if (!out) continue;
+      // A quiet landing (the user's choice) keeps the visual quantity rules as advice; a first
+      // screen with no h1 still fails.
+      if (
+        input.landingStyle === "quiet" &&
+        out.status === "fail" &&
+        (QUIET_RELAXED_CHECKS as readonly string[]).includes(def.id) &&
+        !(def.id === "first-screen" && (out.evidence ?? []).some((e) => /no h1/.test(e)))
+      )
+        out = {
+          ...out,
+          status: "warn",
+          measured: `${out.measured} (quiet page: advice, not a fail)`,
+        };
       const kind = label.split(" ")[0] ?? label;
       const ev = (out.evidence ?? []).map((e) => (parsed.length > 1 ? `${kind}: ${e}` : e));
       if (!worst || RANK[out.status] > RANK[worst.status])

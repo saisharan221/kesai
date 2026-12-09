@@ -73,6 +73,7 @@ export interface DesignSessionState {
   decisions?: string[];
   exceptions?: string[];
   approvedBy?: "user" | "none";
+  landingStyle?: "bold" | "quiet";
 }
 
 export interface StoredAuditMeta {
@@ -350,6 +351,9 @@ export function mergeSessionState(
 
   const approvedBy = patch.approvedBy !== undefined ? patch.approvedBy : base?.approvedBy;
   if (approvedBy !== undefined) out.approvedBy = approvedBy;
+
+  const landingStyle = patch.landingStyle !== undefined ? patch.landingStyle : base?.landingStyle;
+  if (landingStyle !== undefined) out.landingStyle = landingStyle;
 
   return out;
 }

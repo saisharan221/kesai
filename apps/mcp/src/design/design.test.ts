@@ -2151,6 +2151,34 @@ describe("landing caliber gate", () => {
     expect(failed(lazy)).toContain("hero-scale");
   });
 
+  test("a quiet landing (the user's choice) keeps the visual rules as advice, quality stays hard", () => {
+    const sparse = landing({
+      sig: { kind: "none", declared: 0, hero: [0, 0, 0, 0], recur: [] },
+      first: { h1: 1, visual: 120, blank: 700 },
+      sections: [[900, 800, 0, 60, 48, 0, 0, 0, "Type-led", 1200, 700, 0, 40]],
+      grounds: 0,
+      bleeds: 0,
+    });
+    // Bold (the default) fails all four visual quantity checks.
+    expect(failed(cal([sparse]))).toEqual(
+      expect.arrayContaining(["signature-presence", "first-screen", "visual-density", "rhythm"]),
+    );
+    const quiet = cal([sparse], { landingStyle: "quiet" });
+    expect(failed(quiet)).toEqual([]);
+    const warned = ids(quiet, "warn");
+    for (const id of ["signature-presence", "first-screen", "visual-density", "rhythm"])
+      expect(warned).toContain(id);
+    // Quality stays hard on a quiet page: walls of text, collapsed cards, a small hero, no h1.
+    const k = (over: Record<string, unknown>) =>
+      failed(cal([landing(over)], { landingStyle: "quiet" }));
+    expect(k({ walls: 1, wallMax: 84, wallExamples: ["p 84 words"] })).toEqual(["wall-of-text"]);
+    expect(k({ collapsed: 1, collapsedExamples: ["article.sc"] })).toEqual(["section-integrity"]);
+    expect(k({ first: { h1: 0, visual: 400, blank: 300 } })).toEqual(["first-screen"]);
+    const small = JSON.parse(landing({}));
+    small.craft.hero = [56, 600, "Geist", 1, -0.03, 1];
+    expect(failed(cal([JSON.stringify(small)], { landingStyle: "quiet" }))).toEqual(["hero-scale"]);
+  });
+
   test("exceptions never waive a caliber check", () => {
     const r = cal([landing({ grounds: 0 })], {
       exceptions: ["rhythm: the brand is one calm ground everywhere"],

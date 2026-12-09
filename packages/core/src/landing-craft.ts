@@ -1331,6 +1331,22 @@ export const CALIBER = {
 } as const;
 
 /** check_design ids of the caliber checks (landing pages only; exceptions are ignored). */
+/**
+ * Caliber checks a quiet landing (the user asked for minimal, editorial or type-led) keeps as
+ * warnings instead of failures: the visual quantity rules. Hero scale, section integrity and walls
+ * of text stay hard, and so does an h1 on the first screen.
+ */
+export const QUIET_RELAXED_CHECKS = [
+  "signature-presence",
+  "first-screen",
+  "visual-density",
+  "rhythm",
+] as const;
+
+/** The plan note for a quiet landing (start_build `landingStyle: "quiet"`). */
+export const QUIET_LANDING_NOTE =
+  'The user asked for a **quiet** page (minimal, editorial or type-led), so the visual quantity rules relax: the signature, a visual in every section, the full-bleed band and a visual-heavy first screen become optional. Quality does not relax: the headline at display scale, one strong first-screen idea (the product, a big type moment or one image), no empty or collapsed sections, no walls of text, generous and deliberate spacing. Pass `landingStyle: "quiet"` to check_design so it grades the page this way. Only use this when the user asked for it.';
+
 export const CALIBER_CHECKS = [
   "hero-scale",
   "signature-presence",

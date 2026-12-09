@@ -25,6 +25,7 @@ import {
   type ProductLook,
   pickFontPairings,
   pickProductLook,
+  QUIET_LANDING_NOTE,
   type RecentLooksStore,
   VISUAL_DENSITY_RULE,
   VISUAL_MOMENTS,
@@ -441,6 +442,12 @@ export function registerSectionTools(
           .describe(
             "Landing pages only. `product` for software (the modern SaaS look, animated and product-led); `brand` for consumer or physical products (an ownable visual world). Inferred from the brief when omitted.",
           ),
+        landingStyle: z
+          .enum(["bold", "quiet"])
+          .optional()
+          .describe(
+            "Landing pages only. `quiet` when the user asked for a minimal, editorial or type-led page; it relaxes the visual quantity rules (not the quality ones). Default `bold`. Don't pick `quiet` yourself.",
+          ),
         ...Object.fromEntries(
           TARGET_ARG_ALIASES.map((k) => [
             k,
@@ -492,7 +499,8 @@ export function registerSectionTools(
         target === "landing-page" && direction === "product"
           ? await assignProductLook(brief, recentLooks)
           : undefined;
-      const plan = PLANS[target](brief, direction, look);
+      const quiet = target === "landing-page" && raw.landingStyle === "quiet";
+      const plan = `${quiet ? `${QUIET_LANDING_NOTE}\n\n` : ""}${PLANS[target](brief, direction, look)}`;
       const text = inferred
         ? `Target inferred from the brief: \`${target}\` (it says "${inferred.matched}"). If that's wrong, call start_build again with \`target\` set.\n\n${plan}`
         : plan;
@@ -504,6 +512,7 @@ export function registerSectionTools(
         ...(target === "landing-page"
           ? {
               direction,
+              landingStyle: quiet ? "quiet" : "bold",
               fonts: pickFontPairings(brief, direction),
               ...(look ? { look } : {}),
               sectionKinds: sectionKindCounts(),
